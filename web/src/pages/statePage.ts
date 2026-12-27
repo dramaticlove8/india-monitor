@@ -2,7 +2,7 @@ import type { AppData, Lang } from '../data/types';
 import { activeAlerts } from '../data/load';
 import { getState } from '../data/states';
 import { alertStrip } from '../components/alertStrip';
-import { storyList } from '../components/storyCard';
+import { inPageLanguageFirst, storyList } from '../components/storyCard';
 import { esc } from '../lib/html';
 import { pick, t } from '../lib/i18n';
 
@@ -12,7 +12,7 @@ export function statePage(data: AppData, code: string, lang: Lang): string {
     return `<a class="back" href="#/">${esc(t('back', lang))}</a><p class="empty">${esc(t('notFound', lang))}</p>`;
   }
 
-  const stories = data.stories.filter((s) => s.state === code);
+  const stories = inPageLanguageFirst(data.stories.filter((s) => s.state === code), lang);
   const alerts = activeAlerts(data.alerts).filter((a) => a.states.includes(code));
   const kind = t(state.kind === 'ut' ? 'stateKindUt' : 'stateKindState', lang);
 

@@ -1,6 +1,6 @@
 import type { AppData, Lang, Story } from '../data/types';
 import { getState } from '../data/states';
-import { storyList } from '../components/storyCard';
+import { inPageLanguageFirst, storyList } from '../components/storyCard';
 import { esc } from '../lib/html';
 import { topicName, t } from '../lib/i18n';
 
@@ -18,7 +18,7 @@ function matches(story: Story, q: string): boolean {
 }
 
 export function searchPage(data: AppData, query: string, lang: Lang): string {
-  const results = query.trim() ? data.stories.filter((s) => matches(s, query)) : [];
+  const results = query.trim() ? inPageLanguageFirst(data.stories.filter((s) => matches(s, query)), lang) : [];
   return `
     <a class="back" href="#/">${esc(t('back', lang))}</a>
     <h1 class="page-head">${esc(t('searchTitle', lang))} “${esc(query)}”</h1>

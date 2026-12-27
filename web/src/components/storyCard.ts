@@ -21,6 +21,22 @@ const WRITTEN_IN: Record<Lang, { en: string; hi: string }> = {
   en: { en: 'In English', hi: 'अंग्रेज़ी में' },
 };
 
+/** "25 min ago" / "3 h ago" for today's news; the date after a day. Full time is in the title. */
+function shortTime(iso: string, lang: Lang, now = Date.now()): string {
+  const mins = Math.round((now - new Date(iso).getTime()) / 60000);
+  if (mins >= 0 && mins < 60) return lang === 'hi' ? `${Math.max(1, mins)} मिनट पहले` : `${Math.max(1, mins)} min ago`;
+  if (mins >= 60 && mins < 24 * 60) {
+    const h = Math.floor(mins / 60);
+    return lang === 'hi' ? `${h} घंटे पहले` : `${h} h ago`;
+  }
+  return formatTime(iso, lang);
+}
+
+const WHATSAPP_ICON =
+  '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.4.8 3.2.7.5-.1 1.5-.6 1.8-1.2.2-.6.2-1.1.1-1.2l-.4-.3Z"/></svg>';
+
+// Compact row: headline, summary cut to two lines (tap to read all),
+// then one line of state, topic, language, source, time and a WhatsApp icon.
 export function storyCard(story: Story, lang: Lang, opts: { showRank?: boolean; sample?: boolean } = {}): string {
   const url = safeUrl(story.source.url);
   // `lang` on the text so screen readers and fonts use the story's own language.
@@ -30,26 +46,19 @@ export function storyCard(story: Story, lang: Lang, opts: { showRank?: boolean; 
     <article class="story" id="story-${esc(story.id)}">
       ${opts.showRank ? `<span class="story__rank" aria-hidden="true">${story.rank}</span>` : ''}
       <div class="story__body">
-        <div class="story__chips">
-          ${stateLabel(story.state, lang)}
-          <span class="chip">${esc(topicName(story.topic, lang))}</span>
-          ${otherLang}
-          ${opts.sample ? '<span class="chip chip--sample">SAMPLE</span>' : ''}
-        </div>
         <h3 class="story__headline"${textLang}>${esc(pick(story.headline, lang))}</h3>
-        <p class="story__summary"${textLang}>${esc(pick(story.summary, lang))}</p>
+        <p class="story__summary" data-action="toggle-summary"${textLang}>${esc(pick(story.summary, lang))}</p>
         ${story.confirmed ? '' : `<p class="story__unconfirmed">${esc(t('unconfirmed', lang))}</p>`}
         <div class="story__meta">
-          <a class="story__source" href="${esc(url)}" target="_blank" rel="noopener noreferrer">
-            ${esc(story.source.name)} ↗
-          </a>
-          <span>${esc(t('updated', lang))} ${esc(formatTime(story.updatedAt, lang))}</span>
+          ${stateLabel(story.state, lang)}
+          <span class="story__topic">${esc(topicName(story.topic, lang))}</span>
+          ${otherLang}
+          ${opts.sample ? '<span class="chip chip--sample">SAMPLE</span>' : ''}
+          <a class="story__source" href="${esc(url)}" target="_blank" rel="noopener noreferrer">${esc(story.source.name)} ↗</a>
+          <time datetime="${esc(story.updatedAt)}" title="${esc(t('updated', lang))} ${esc(formatTime(story.updatedAt, lang))}">${esc(shortTime(story.updatedAt, lang))}</time>
           ${story.outlets > 1 ? `<span>${story.outlets} ${esc(t('outlets', lang))}</span>` : ''}
+          <a class="share" href="${esc(whatsappLink(story, lang))}" target="_blank" rel="noopener noreferrer" aria-label="${esc(t('share', lang))}" title="${esc(t('share', lang))}">${WHATSAPP_ICON}</a>
         </div>
-        <a class="share" href="${esc(whatsappLink(story, lang))}" target="_blank" rel="noopener noreferrer">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.4.8 3.2.7.5-.1 1.5-.6 1.8-1.2.2-.6.2-1.1.1-1.2l-.4-.3Z"/></svg>
-          ${esc(t('share', lang))}
-        </a>
       </div>
     </article>`;
 }

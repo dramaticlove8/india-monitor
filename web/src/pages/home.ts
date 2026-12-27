@@ -3,13 +3,13 @@ import { activeAlerts } from '../data/load';
 import { alertStrip } from '../components/alertStrip';
 import { liveMapShell } from '../components/liveMap';
 import { marketPanel } from '../components/marketPanel';
-import { storyList } from '../components/storyCard';
+import { inPageLanguageFirst, storyList } from '../components/storyCard';
 import { warningsPanelShell } from '../components/warningsPanel';
 import { esc } from '../lib/html';
 import { t } from '../lib/i18n';
 
 export function homePage(data: AppData, lang: Lang): string {
-  const top10 = data.stories.slice(0, 10);
+  const top10 = inPageLanguageFirst(data.stories, lang).slice(0, 10);
   return `
     ${alertStrip(activeAlerts(data.alerts), lang)}
     <div class="dash">
