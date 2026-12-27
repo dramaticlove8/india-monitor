@@ -1,504 +1,680 @@
 {
-  "sample": true,
-  "generatedAt": "2026-12-27T18:30:00+05:30",
-  "stories": [
-    {
-      "id": "s01",
-      "rank": 1,
-      "state": "DL",
-      "topic": "weather",
-      "headline": {
-        "en": "Dense fog delays morning trains and flights in Delhi",
-        "hi": "दिल्ली में घने कोहरे से सुबह की ट्रेनें और उड़ानें देर से"
-      },
-      "summary": {
-        "en": "Visibility dropped below 100 metres in several areas. Travellers are advised to check status before leaving home.",
-        "hi": "कई इलाकों में दृश्यता 100 मीटर से कम रही। यात्रियों को घर से निकलने से पहले स्थिति जांचने की सलाह दी गई है।"
-      },
-      "source": {
-        "name": "Example News Desk",
-        "url": "https://example.com/"
-      },
-      "outlets": 6,
-      "confirmed": true,
-      "updatedAt": "2026-12-27T09:15:00+05:30",
-      "place": {
-        "name": {
-          "en": "New Delhi",
-          "hi": "नई दिल्ली"
-        },
-        "lat": 28.61,
-        "lon": 77.21
-      }
-    },
-    {
-      "id": "s02",
-      "rank": 2,
-      "state": "TN",
-      "topic": "weather",
-      "headline": {
-        "en": "Heavy rain warning for coastal Tamil Nadu districts",
-        "hi": "तटीय तमिलनाडु के ज़िलों में भारी बारिश की चेतावनी"
-      },
-      "summary": {
-        "en": "Schools in some districts may stay shut tomorrow. Fishermen are asked not to go to sea.",
-        "hi": "कुछ ज़िलों में कल स्कूल बंद रह सकते हैं। मछुआरों से समुद्र में न जाने को कहा गया है।"
-      },
-      "source": {
-        "name": "Sample Daily",
-        "url": "https://example.com/"
-      },
-      "outlets": 4,
-      "confirmed": true,
-      "updatedAt": "2026-12-27T11:40:00+05:30",
-      "place": {
-        "name": {
-          "en": "Chennai coast",
-          "hi": "चेन्नई तट"
-        },
-        "lat": 13.08,
-        "lon": 80.27
-      }
-    },
-    {
-      "id": "s03",
-      "rank": 3,
-      "state": "national",
-      "topic": "economy",
-      "headline": {
-        "en": "Markets close slightly higher as IT shares gain",
-        "hi": "आईटी शेयरों में बढ़त से बाज़ार हल्की तेज़ी के साथ बंद"
-      },
-      "summary": {
-        "en": "Technology companies rose after strong global cues. Banking shares stayed mostly flat.",
-        "hi": "मज़बूत वैश्विक संकेतों के बाद टेक्नोलॉजी कंपनियों के शेयर चढ़े। बैंकिंग शेयर लगभग स्थिर रहे।"
-      },
-      "source": {
-        "name": "Demo Business Wire",
-        "url": "https://example.com/"
-      },
-      "outlets": 5,
-      "confirmed": true,
-      "updatedAt": "2026-12-27T15:45:00+05:30"
-    },
-    {
-      "id": "s04",
-      "rank": 4,
-      "state": "national",
-      "topic": "education",
-      "headline": {
-        "en": "Board exam date sheet released for Class 10 and 12",
-        "hi": "कक्षा 10 और 12 की बोर्ड परीक्षा की डेट शीट जारी"
-      },
-      "summary": {
-        "en": "Exams begin in mid-February. Students can download the full schedule from the board website.",
-        "hi": "परीक्षाएं फ़रवरी के मध्य से शुरू होंगी। छात्र पूरा कार्यक्रम बोर्ड की वेबसाइट से डाउनलोड कर सकते हैं।"
-      },
-      "source": {
-        "name": "Example News Desk",
-        "url": "https://example.com/"
-      },
-      "outlets": 7,
-      "confirmed": true,
-      "updatedAt": "2026-12-27T10:05:00+05:30"
-    },
-    {
-      "id": "s05",
-      "rank": 5,
-      "state": "MH",
-      "topic": "transport",
-      "headline": {
-        "en": "New metro section opens for passengers in Mumbai",
-        "hi": "मुंबई में मेट्रो का नया हिस्सा यात्रियों के लिए खुला"
-      },
-      "summary": {
-        "en": "The stretch connects two busy suburbs. Trains will run every 10 minutes at peak hours.",
-        "hi": "यह हिस्सा दो व्यस्त उपनगरों को जोड़ता है। व्यस्त समय में हर 10 मिनट पर ट्रेन चलेगी।"
-      },
-      "source": {
-        "name": "Sample Daily",
-        "url": "https://example.com/"
-      },
-      "outlets": 3,
-      "confirmed": true,
-      "updatedAt": "2026-12-27T08:30:00+05:30",
-      "place": {
-        "name": {
-          "en": "Mumbai",
-          "hi": "मुंबई"
-        },
-        "lat": 19.08,
-        "lon": 72.88
-      }
-    },
-    {
-      "id": "s06",
-      "rank": 6,
-      "state": "UP",
-      "topic": "transport",
-      "headline": {
-        "en": "Speed limits lowered on expressways because of fog",
-        "hi": "कोहरे के कारण एक्सप्रेसवे पर गति सीमा घटाई गई"
-      },
-      "summary": {
-        "en": "Authorities cut the speed limit for cars and trucks at night. Drivers are asked to use fog lights.",
-        "hi": "रात में कारों और ट्रकों की गति सीमा कम की गई। चालकों से फ़ॉग लाइट इस्तेमाल करने को कहा गया है।"
-      },
-      "source": {
-        "name": "Placeholder Times",
-        "url": "https://example.com/"
-      },
-      "outlets": 3,
-      "confirmed": true,
-      "updatedAt": "2026-12-27T07:50:00+05:30",
-      "place": {
-        "name": {
-          "en": "Lucknow",
-          "hi": "लखनऊ"
-        },
-        "lat": 26.85,
-        "lon": 80.95
-      }
-    },
-    {
-      "id": "s07",
-      "rank": 7,
-      "state": "HP",
-      "topic": "weather",
-      "headline": {
-        "en": "Snowfall in Shimla brings tourists, slows traffic",
-        "hi": "शिमला में बर्फ़बारी से पर्यटक बढ़े, यातायात धीमा"
-      },
-      "summary": {
-        "en": "Hill roads were slippery in the morning. Hotels report full bookings for the weekend.",
-        "hi": "सुबह पहाड़ी सड़कें फिसलन भरी रहीं। होटलों में सप्ताहांत की बुकिंग पूरी है।"
-      },
-      "source": {
-        "name": "Example News Desk",
-        "url": "https://example.com/"
-      },
-      "outlets": 2,
-      "confirmed": true,
-      "updatedAt": "2026-12-27T12:20:00+05:30",
-      "place": {
-        "name": {
-          "en": "Shimla",
-          "hi": "शिमला"
-        },
-        "lat": 31.1,
-        "lon": 77.17
-      }
-    },
-    {
-      "id": "s08",
-      "rank": 8,
-      "state": "KA",
-      "topic": "technology",
-      "headline": {
-        "en": "Bengaluru startups report more hiring this quarter",
-        "hi": "बेंगलुरु के स्टार्टअप्स में इस तिमाही ज़्यादा भर्तियां"
-      },
-      "summary": {
-        "en": "An industry survey shows more jobs in software and AI roles. Smaller firms led the growth.",
-        "hi": "एक उद्योग सर्वे के अनुसार सॉफ़्टवेयर और एआई से जुड़ी नौकरियां बढ़ीं। छोटी कंपनियां इस बढ़त में आगे रहीं।"
-      },
-      "source": {
-        "name": "Demo Business Wire",
-        "url": "https://example.com/"
-      },
-      "outlets": 2,
-      "confirmed": true,
-      "updatedAt": "2026-12-27T13:10:00+05:30",
-      "place": {
-        "name": {
-          "en": "Bengaluru",
-          "hi": "बेंगलुरु"
-        },
-        "lat": 12.97,
-        "lon": 77.59
-      }
-    },
-    {
-      "id": "s09",
-      "rank": 9,
-      "state": "national",
-      "topic": "sports",
-      "headline": {
-        "en": "India name squad for home cricket series",
-        "hi": "घरेलू क्रिकेट सीरीज़ के लिए भारतीय टीम घोषित"
-      },
-      "summary": {
-        "en": "Two young players get their first call-up. The series starts next month.",
-        "hi": "दो युवा खिलाड़ियों को पहली बार टीम में जगह मिली। सीरीज़ अगले महीने शुरू होगी।"
-      },
-      "source": {
-        "name": "Placeholder Times",
-        "url": "https://example.com/"
-      },
-      "outlets": 8,
-      "confirmed": true,
-      "updatedAt": "2026-12-27T14:00:00+05:30"
-    },
-    {
-      "id": "s10",
-      "rank": 10,
-      "state": "RJ",
-      "topic": "energy",
-      "headline": {
-        "en": "Reports of approval for a new solar park in Rajasthan",
-        "hi": "राजस्थान में नए सोलर पार्क को मंज़ूरी की ख़बर"
-      },
-      "summary": {
-        "en": "One outlet reports the project has been cleared. We are waiting for a second source.",
-        "hi": "एक स्रोत के अनुसार परियोजना को मंज़ूरी मिल गई है। हम दूसरे स्रोत की प्रतीक्षा कर रहे हैं।"
-      },
-      "source": {
-        "name": "Sample Daily",
-        "url": "https://example.com/"
-      },
-      "outlets": 1,
-      "confirmed": false,
-      "updatedAt": "2026-12-27T16:25:00+05:30",
-      "place": {
-        "name": {
-          "en": "Jodhpur",
-          "hi": "जोधपुर"
-        },
-        "lat": 26.24,
-        "lon": 73.02
-      }
-    },
-    {
-      "id": "s11",
-      "rank": 11,
-      "state": "PB",
-      "topic": "agriculture",
-      "headline": {
-        "en": "Wheat sowing nears completion in Punjab",
-        "hi": "पंजाब में गेहूं की बुआई लगभग पूरी"
-      },
-      "summary": {
-        "en": "Farmers say cold weather is good for the crop. Officials expect a normal harvest.",
-        "hi": "किसानों का कहना है कि ठंडा मौसम फ़सल के लिए अच्छा है। अधिकारियों को सामान्य पैदावार की उम्मीद है।"
-      },
-      "source": {
-        "name": "Example News Desk",
-        "url": "https://example.com/"
-      },
-      "outlets": 2,
-      "confirmed": true,
-      "updatedAt": "2026-12-27T09:45:00+05:30",
-      "place": {
-        "name": {
-          "en": "Ludhiana",
-          "hi": "लुधियाना"
-        },
-        "lat": 30.9,
-        "lon": 75.85
-      }
-    },
-    {
-      "id": "s12",
-      "rank": 12,
-      "state": "AS",
-      "topic": "environment",
-      "headline": {
-        "en": "Kaziranga sees a record number of winter visitors",
-        "hi": "काज़ीरंगा में सर्दियों में रिकॉर्ड संख्या में पर्यटक"
-      },
-      "summary": {
-        "en": "Park officials said safari bookings are full till January. Local businesses report higher income.",
-        "hi": "पार्क अधिकारियों ने कहा कि जनवरी तक सफ़ारी की बुकिंग पूरी है। स्थानीय कारोबारियों की आमदनी बढ़ी है।"
-      },
-      "source": {
-        "name": "Placeholder Times",
-        "url": "https://example.com/"
-      },
-      "outlets": 2,
-      "confirmed": true,
-      "updatedAt": "2026-12-27T11:00:00+05:30",
-      "place": {
-        "name": {
-          "en": "Kaziranga",
-          "hi": "काज़ीरंगा"
-        },
-        "lat": 26.58,
-        "lon": 93.17
-      }
-    },
-    {
-      "id": "s13",
-      "rank": 13,
-      "state": "KL",
-      "topic": "health",
-      "headline": {
-        "en": "Kerala starts winter health camps in villages",
-        "hi": "केरल में गांवों में सर्दियों के स्वास्थ्य शिविर शुरू"
-      },
-      "summary": {
-        "en": "The camps offer free check-ups for elderly people. They will run for two weeks.",
-        "hi": "इन शिविरों में बुज़ुर्गों की मुफ़्त जांच होगी। ये दो हफ़्ते तक चलेंगे।"
-      },
-      "source": {
-        "name": "Sample Daily",
-        "url": "https://example.com/"
-      },
-      "outlets": 2,
-      "confirmed": true,
-      "updatedAt": "2026-12-27T10:30:00+05:30",
-      "place": {
-        "name": {
-          "en": "Thiruvananthapuram",
-          "hi": "तिरुवनंतपुरम"
-        },
-        "lat": 8.52,
-        "lon": 76.94
-      }
-    },
-    {
-      "id": "s14",
-      "rank": 14,
-      "state": "GJ",
-      "topic": "economy",
-      "headline": {
-        "en": "Gujarat textile exporters see more orders before new year",
-        "hi": "नए साल से पहले गुजरात के कपड़ा निर्यातकों को ज़्यादा ऑर्डर"
-      },
-      "summary": {
-        "en": "Exporters in Surat say demand from Europe has picked up. They expect busy weeks ahead.",
-        "hi": "सूरत के निर्यातकों का कहना है कि यूरोप से मांग बढ़ी है। आगे के हफ़्ते व्यस्त रहने की उम्मीद है।"
-      },
-      "source": {
-        "name": "Demo Business Wire",
-        "url": "https://example.com/"
-      },
-      "outlets": 2,
-      "confirmed": true,
-      "updatedAt": "2026-12-27T12:55:00+05:30",
-      "place": {
-        "name": {
-          "en": "Surat",
-          "hi": "सूरत"
-        },
-        "lat": 21.17,
-        "lon": 72.83
-      }
-    },
-    {
-      "id": "s15",
-      "rank": 15,
-      "state": "WB",
-      "topic": "culture",
-      "headline": {
-        "en": "Kolkata book fair dates announced",
-        "hi": "कोलकाता पुस्तक मेले की तारीख़ें घोषित"
-      },
-      "summary": {
-        "en": "The fair will open in late January. Organisers expect more stalls than last year.",
-        "hi": "मेला जनवरी के आख़िर में शुरू होगा। आयोजकों को पिछले साल से ज़्यादा स्टॉल की उम्मीद है।"
-      },
-      "source": {
-        "name": "Example News Desk",
-        "url": "https://example.com/"
-      },
-      "outlets": 3,
-      "confirmed": true,
-      "updatedAt": "2026-12-27T13:35:00+05:30",
-      "place": {
-        "name": {
-          "en": "Kolkata",
-          "hi": "कोलकाता"
-        },
-        "lat": 22.57,
-        "lon": 88.36
-      }
-    },
-    {
-      "id": "s16",
-      "rank": 16,
-      "state": "TS",
-      "topic": "technology",
-      "headline": {
-        "en": "Hyderabad hosts an AI skills fair for students",
-        "hi": "हैदराबाद में छात्रों के लिए एआई कौशल मेला"
-      },
-      "summary": {
-        "en": "Colleges from across the state took part. Free short courses were offered.",
-        "hi": "राज्य भर के कॉलेजों ने हिस्सा लिया। मुफ़्त छोटे कोर्स भी दिए गए।"
-      },
-      "source": {
-        "name": "Placeholder Times",
-        "url": "https://example.com/"
-      },
-      "outlets": 1,
-      "confirmed": true,
-      "updatedAt": "2026-12-27T15:10:00+05:30",
-      "place": {
-        "name": {
-          "en": "Hyderabad",
-          "hi": "हैदराबाद"
-        },
-        "lat": 17.39,
-        "lon": 78.49
-      }
-    },
-    {
-      "id": "s17",
-      "rank": 17,
-      "state": "DL",
-      "topic": "environment",
-      "headline": {
-        "en": "Air quality in Delhi stays in the 'very poor' range",
-        "hi": "दिल्ली की हवा 'बहुत ख़राब' श्रेणी में बनी रही"
-      },
-      "summary": {
-        "en": "Low wind speed kept pollution trapped near the ground. Doctors advise masks for morning walks.",
-        "hi": "हवा की धीमी रफ़्तार से प्रदूषण ज़मीन के पास बना रहा। डॉक्टरों ने सुबह की सैर में मास्क पहनने की सलाह दी है।"
-      },
-      "source": {
-        "name": "Sample Daily",
-        "url": "https://example.com/"
-      },
-      "outlets": 4,
-      "confirmed": true,
-      "updatedAt": "2026-12-27T08:00:00+05:30",
-      "place": {
-        "name": {
-          "en": "Delhi",
-          "hi": "दिल्ली"
-        },
-        "lat": 28.7,
-        "lon": 77.1
-      }
-    },
-    {
-      "id": "s18",
-      "rank": 18,
-      "state": "TN",
-      "topic": "transport",
-      "headline": {
-        "en": "Chennai suburban trains to run on holiday timetable",
-        "hi": "चेन्नई की उपनगरीय ट्रेनें छुट्टी वाली समय-सारणी पर चलेंगी"
-      },
-      "summary": {
-        "en": "Fewer trains will run on Sunday because of maintenance work. Full list is on the railway website.",
-        "hi": "रखरखाव के काम के कारण रविवार को कम ट्रेनें चलेंगी। पूरी सूची रेलवे की वेबसाइट पर है।"
-      },
-      "source": {
-        "name": "Example News Desk",
-        "url": "https://example.com/"
-      },
-      "outlets": 1,
-      "confirmed": true,
-      "updatedAt": "2026-12-27T17:05:00+05:30",
-      "place": {
-        "name": {
-          "en": "Chennai",
-          "hi": "चेन्नई"
-        },
-        "lat": 13.0,
-        "lon": 80.2
-      }
-    }
-  ]
+ "sample": false,
+ "generatedAt": "2026-12-27T18:19:18.932Z",
+ "sources": [
+  {
+   "id": "bbc-india",
+   "name": "BBC News",
+   "url": "https://www.bbc.co.uk/news",
+   "terms": "https://www.bbc.co.uk/usingthebbc/terms/can-i-use-bbc-content/",
+   "kind": "outlet",
+   "lang": "en"
+  },
+  {
+   "id": "bbc-hindi",
+   "name": "BBC News हिंदी",
+   "url": "https://www.bbc.com/hindi",
+   "terms": "https://www.bbc.co.uk/usingthebbc/terms/can-i-use-bbc-content/",
+   "kind": "outlet",
+   "lang": "hi"
+  },
+  {
+   "id": "rbi",
+   "name": "Reserve Bank of India",
+   "url": "https://www.rbi.org.in/",
+   "terms": "https://www.rbi.org.in/Scripts/Disclaimer.aspx",
+   "kind": "official",
+   "lang": "en"
+  }
+ ],
+ "stories": [
+  {
+   "id": "bbc-hindi-9876b521ff",
+   "rank": 1,
+   "state": "UP",
+   "topic": "education",
+   "headline": {
+    "en": "'अब और कुछ बोले तो रो पड़ेंगे', यूपी में टीचर्स भर्ती का इंतज़ार कर रहे कैंडिडेट्स का छलका दर्द",
+    "hi": "'अब और कुछ बोले तो रो पड़ेंगे', यूपी में टीचर्स भर्ती का इंतज़ार कर रहे कैंडिडेट्स का छलका दर्द"
+   },
+   "summary": {
+    "en": "प्राथमिक स्कूलों में शिक्षक भर्ती का विज्ञापन जारी करने की मांग को लेकर अभ्यर्थी लखनऊ में धरने पर बैठे हैं. ख़ाली पदों पर सरकार ने क्या कहा है और नई भर्ती के इंतज़ार का छात्राओं पर क्या असर पड़ रहा है?",
+    "hi": "प्राथमिक स्कूलों में शिक्षक भर्ती का विज्ञापन जारी करने की मांग को लेकर अभ्यर्थी लखनऊ में धरने पर बैठे हैं. ख़ाली पदों पर सरकार ने क्या कहा है और नई भर्ती के इंतज़ार का छात्राओं पर क्या असर पड़ रहा है?"
+   },
+   "lang": "hi",
+   "source": {
+    "name": "BBC News हिंदी",
+    "url": "https://www.bbc.com/hindi/articles/cve88nw17d3ro"
+   },
+   "sourceId": "bbc-hindi",
+   "sourceKind": "outlet",
+   "outlets": 1,
+   "confirmed": true,
+   "updatedAt": "2026-12-27T14:02:30.000Z"
+  },
+  {
+   "id": "bbc-hindi-de32d7d305",
+   "rank": 2,
+   "state": "national",
+   "topic": "general",
+   "headline": {
+    "en": "शेख़ हसीना को नाहिद इस्लाम की चुनौती, 'हिम्मत है तो बांग्लादेश लौटकर दिखाएं', भारत को दी ये धमकी",
+    "hi": "शेख़ हसीना को नाहिद इस्लाम की चुनौती, 'हिम्मत है तो बांग्लादेश लौटकर दिखाएं', भारत को दी ये धमकी"
+   },
+   "summary": {
+    "en": "बांग्लादेश ने मांग की है कि भारत में रहते हुए शेख़ हसीना को खुलकर आने-जाने की अनुमति न दी जाए. इस बीच बांग्लादेश में शेख़ हसीना की वापसी को लेकर बयानबाज़ी तेज़ हो गई है.",
+    "hi": "बांग्लादेश ने मांग की है कि भारत में रहते हुए शेख़ हसीना को खुलकर आने-जाने की अनुमति न दी जाए. इस बीच बांग्लादेश में शेख़ हसीना की वापसी को लेकर बयानबाज़ी तेज़ हो गई है."
+   },
+   "lang": "hi",
+   "source": {
+    "name": "BBC News हिंदी",
+    "url": "https://www.bbc.com/hindi/articles/cwp8822endjlo"
+   },
+   "sourceId": "bbc-hindi",
+   "sourceKind": "outlet",
+   "outlets": 1,
+   "confirmed": true,
+   "updatedAt": "2026-12-27T12:39:19.000Z"
+  },
+  {
+   "id": "bbc-hindi-8364c619a9",
+   "rank": 3,
+   "state": "national",
+   "topic": "technology",
+   "headline": {
+    "en": "'कॉकरोच' से लेकर 'इट्स डन ब्रो' तक, 2026 में भारत की ज़बान पर चढ़े ये मीम, जुमले और नारे",
+    "hi": "'कॉकरोच' से लेकर 'इट्स डन ब्रो' तक, 2026 में भारत की ज़बान पर चढ़े ये मीम, जुमले और नारे"
+   },
+   "summary": {
+    "en": "कॉकरोच जनता पार्टी के प्रदर्शनों से लेकर सलमान ख़ान के ‘इट्स डन, ब्रो’ तक, 2026 में भारत में क्या-क्या वायरल हुआ? पाकिस्तानी ड्रामों और वैभव सूर्यवंशी की बल्लेबाज़ी ने इस साल इंटरनेट पर इतनी चर्चा क्यों बटोरी?",
+    "hi": "कॉकरोच जनता पार्टी के प्रदर्शनों से लेकर सलमान ख़ान के ‘इट्स डन, ब्रो’ तक, 2026 में भारत में क्या-क्या वायरल हुआ? पाकिस्तानी ड्रामों और वैभव सूर्यवंशी की बल्लेबाज़ी ने इस साल इंटरनेट पर इतनी चर्चा क्यों बटोरी?"
+   },
+   "lang": "hi",
+   "source": {
+    "name": "BBC News हिंदी",
+    "url": "https://www.bbc.com/hindi/articles/cv1jj0e9yxzko"
+   },
+   "sourceId": "bbc-hindi",
+   "sourceKind": "outlet",
+   "outlets": 1,
+   "confirmed": true,
+   "updatedAt": "2026-12-27T10:42:11.000Z"
+  },
+  {
+   "id": "bbc-hindi-6e3e4898c2",
+   "rank": 4,
+   "state": "KA",
+   "topic": "politics",
+   "headline": {
+    "en": "विराट कोहली बोले, 'लोगों ने कार पर हाथ मारे, मेरे बच्चे डर गए', सुरक्षा को लेकर उठे सवाल पर क्या बोले मुख्यमंत्री",
+    "hi": "विराट कोहली बोले, 'लोगों ने कार पर हाथ मारे, मेरे बच्चे डर गए', सुरक्षा को लेकर उठे सवाल पर क्या बोले मुख्यमंत्री"
+   },
+   "summary": {
+    "en": "विराट कोहली ने सोशल मीडिया पर पोस्ट कर बताया कि कर्नाटक में एयरपोर्ट से जाते समय और वापसी के दौरान कुछ लोगों ने उनकी कार रोक ली, उस पर लटक गए और खिड़कियों पर हाथ मारने लगे. इस दौरान उनकी पत्नी अनुष्का शर्मा और दोनों बच्चे भी उनके साथ थे.",
+    "hi": "विराट कोहली ने सोशल मीडिया पर पोस्ट कर बताया कि कर्नाटक में एयरपोर्ट से जाते समय और वापसी के दौरान कुछ लोगों ने उनकी कार रोक ली, उस पर लटक गए और खिड़कियों पर हाथ मारने लगे. इस दौरान उनकी पत्नी अनुष्का शर्मा और दोनों बच्चे भी उनके साथ थे."
+   },
+   "lang": "hi",
+   "source": {
+    "name": "BBC News हिंदी",
+    "url": "https://www.bbc.com/hindi/articles/c68005v4jv0xo"
+   },
+   "sourceId": "bbc-hindi",
+   "sourceKind": "outlet",
+   "outlets": 1,
+   "confirmed": true,
+   "updatedAt": "2026-12-27T09:59:25.000Z"
+  },
+  {
+   "id": "bbc-hindi-a3d21b3bd0",
+   "rank": 5,
+   "state": "MH",
+   "topic": "economy",
+   "headline": {
+    "en": "एक और बैंक ने रोकी ऑनलाइन सर्विस,बैंकों पर साइबर हमलों के बढ़ते ख़तरों के बीच कैसे बचाव करें ग्राहक",
+    "hi": "एक और बैंक ने रोकी ऑनलाइन सर्विस,बैंकों पर साइबर हमलों के बढ़ते ख़तरों के बीच कैसे बचाव करें ग्राहक"
+   },
+   "summary": {
+    "en": "भारत के कई बैंकों पर हाल के दिनों में साइबर हमलों की ख़बरें सामने आई हैं. कुछ दिन पहले ही बैंक ऑफ़ इंडिया ने अपनी इंटरनेट बैंकिंग सेवाओं को अस्थायी तौर पर निलंबित कर दिया था. इससे पहले बैंक ऑफ़ महाराष्ट्र से 92 करोड़ रुपये कुछ ख़ातों में ट्रांसफ़र हो गए थे. इस मामले में एक दंपति को गिरफ़्तार भी किया गया है.",
+    "hi": "भारत के कई बैंकों पर हाल के दिनों में साइबर हमलों की ख़बरें सामने आई हैं. कुछ दिन पहले ही बैंक ऑफ़ इंडिया ने अपनी इंटरनेट बैंकिंग सेवाओं को अस्थायी तौर पर निलंबित कर दिया था. इससे पहले बैंक ऑफ़ महाराष्ट्र से 92 करोड़ रुपये कुछ ख़ातों में ट्रांसफ़र हो गए थे. इस मामले में एक दंपति को गिरफ़्तार भी किया गया है."
+   },
+   "lang": "hi",
+   "source": {
+    "name": "BBC News हिंदी",
+    "url": "https://www.bbc.com/hindi/articles/crjwwl63wx9yo"
+   },
+   "sourceId": "bbc-hindi",
+   "sourceKind": "outlet",
+   "outlets": 1,
+   "confirmed": true,
+   "updatedAt": "2026-12-27T07:42:47.000Z"
+  },
+  {
+   "id": "bbc-hindi-d101cd939b",
+   "rank": 6,
+   "state": "WB",
+   "topic": "education",
+   "headline": {
+    "en": "पश्चिम बंगालः ट्रक ड्राइवर के कथित एनकाउंटर का मामला पहुंचा हाई कोर्ट, पत्नी ने लगाए गंभीर आरोप",
+    "hi": "पश्चिम बंगालः ट्रक ड्राइवर के कथित एनकाउंटर का मामला पहुंचा हाई कोर्ट, पत्नी ने लगाए गंभीर आरोप"
+   },
+   "summary": {
+    "en": "पश्चिम बंगाल के नादिया ज़िले में स्कूल वैन को टक्कर मारने वाले ट्रक ड्राइवर रुबेल शेख़ के पुलिस एनकाउंटर में मारे जाने पर विवाद खड़ा हो गया है. राज्य में विपक्षी दलों ने शुभेंदु सरकार पर सवाल खड़े किए हैं.",
+    "hi": "पश्चिम बंगाल के नादिया ज़िले में स्कूल वैन को टक्कर मारने वाले ट्रक ड्राइवर रुबेल शेख़ के पुलिस एनकाउंटर में मारे जाने पर विवाद खड़ा हो गया है. राज्य में विपक्षी दलों ने शुभेंदु सरकार पर सवाल खड़े किए हैं."
+   },
+   "lang": "hi",
+   "source": {
+    "name": "BBC News हिंदी",
+    "url": "https://www.bbc.com/hindi/articles/crkggngvy0p4o"
+   },
+   "sourceId": "bbc-hindi",
+   "sourceKind": "outlet",
+   "outlets": 1,
+   "confirmed": true,
+   "updatedAt": "2026-12-27T04:56:25.000Z"
+  },
+  {
+   "id": "bbc-hindi-f38b34041c",
+   "rank": 7,
+   "state": "national",
+   "topic": "economy",
+   "headline": {
+    "en": "2026 ने राजनीति, अर्थव्यवस्था और विदेश नीति में भारत के सामने क्या चुनौतियां और उम्मीदें पेश कीं- द लेंस",
+    "hi": "2026 ने राजनीति, अर्थव्यवस्था और विदेश नीति में भारत के सामने क्या चुनौतियां और उम्मीदें पेश कीं- द लेंस"
+   },
+   "summary": {
+    "en": "जाते हुए साल में युवा आंदोलन जहां राजनीतिक बहस के केंद्र में आ गया, वहीं आर्थिक मोर्चे पर सफ़लता के साथ भारत की चुनौतियां भी बढ़ी हैं. लेकिन 2026 ने कई क्षेत्रों में उम्मीदें भी जगाई हैं.",
+    "hi": "जाते हुए साल में युवा आंदोलन जहां राजनीतिक बहस के केंद्र में आ गया, वहीं आर्थिक मोर्चे पर सफ़लता के साथ भारत की चुनौतियां भी बढ़ी हैं. लेकिन 2026 ने कई क्षेत्रों में उम्मीदें भी जगाई हैं."
+   },
+   "lang": "hi",
+   "source": {
+    "name": "BBC News हिंदी",
+    "url": "https://www.bbc.com/hindi/articles/cw3ddxz0244do"
+   },
+   "sourceId": "bbc-hindi",
+   "sourceKind": "outlet",
+   "outlets": 1,
+   "confirmed": true,
+   "updatedAt": "2026-12-27T02:04:18.000Z"
+  },
+  {
+   "id": "bbc-hindi-76a07ee891",
+   "rank": 8,
+   "state": "UP",
+   "topic": "politics",
+   "headline": {
+    "en": "उदयभान करवरिया: वो बीजेपी नेता जिसे विधायक की हत्या के केस में हुई उम्रक़ैद, अब 'आरक्षण मुक्त भारत' के बयान पर विवाद",
+    "hi": "उदयभान करवरिया: वो बीजेपी नेता जिसे विधायक की हत्या के केस में हुई उम्रक़ैद, अब 'आरक्षण मुक्त भारत' के बयान पर विवाद"
+   },
+   "summary": {
+    "en": "यूपी में बीजेपी के पूर्व विधायक उदयभान करवरिया का 'आरक्षण' से जुड़ा बयान सोशल मीडिया पर वायरल है. इसको लेकर कांग्रेस नेता राहुल गांधी, सपा प्रमुख अखिलेश यादव और आज़ाद समाज पार्टी (कांशीराम) के प्रमुख चंद्रशेखर ने बीजेपी पर निशाना साधा.",
+    "hi": "यूपी में बीजेपी के पूर्व विधायक उदयभान करवरिया का 'आरक्षण' से जुड़ा बयान सोशल मीडिया पर वायरल है. इसको लेकर कांग्रेस नेता राहुल गांधी, सपा प्रमुख अखिलेश यादव और आज़ाद समाज पार्टी (कांशीराम) के प्रमुख चंद्रशेखर ने बीजेपी पर निशाना साधा."
+   },
+   "lang": "hi",
+   "source": {
+    "name": "BBC News हिंदी",
+    "url": "https://www.bbc.com/hindi/articles/ckddd6gv88qzo"
+   },
+   "sourceId": "bbc-hindi",
+   "sourceKind": "outlet",
+   "outlets": 1,
+   "confirmed": true,
+   "updatedAt": "2026-12-26T12:14:54.000Z"
+  },
+  {
+   "id": "bbc-hindi-9f9a251832",
+   "rank": 9,
+   "state": "national",
+   "topic": "health",
+   "headline": {
+    "en": "बच्चों को बचाने के लिए भारत की बड़ी हेल्थकेयर कंपनियों से कैसे भिड़ीं एक डॉक्टर?",
+    "hi": "बच्चों को बचाने के लिए भारत की बड़ी हेल्थकेयर कंपनियों से कैसे भिड़ीं एक डॉक्टर?"
+   },
+   "summary": {
+    "en": "दस्त से जूझ रहे कुछ बच्चों की हालत क्यों बिगड़ रही थी, जबकि उनके मां-बाप को लगा कि वे उन्हें ओआरएस दे रहे हैं? इस सवाल से शुरू हुई डॉक्टर शिवरंजनी संतोष की लड़ाई आठ साल बाद कहां पहुंची?",
+    "hi": "दस्त से जूझ रहे कुछ बच्चों की हालत क्यों बिगड़ रही थी, जबकि उनके मां-बाप को लगा कि वे उन्हें ओआरएस दे रहे हैं? इस सवाल से शुरू हुई डॉक्टर शिवरंजनी संतोष की लड़ाई आठ साल बाद कहां पहुंची?"
+   },
+   "lang": "hi",
+   "source": {
+    "name": "BBC News हिंदी",
+    "url": "https://www.bbc.com/hindi/articles/cqrll3rg8ejno"
+   },
+   "sourceId": "bbc-hindi",
+   "sourceKind": "outlet",
+   "outlets": 1,
+   "confirmed": true,
+   "updatedAt": "2026-12-26T09:37:33.000Z"
+  },
+  {
+   "id": "bbc-hindi-b8c1ab15eb",
+   "rank": 10,
+   "state": "GJ",
+   "topic": "politics",
+   "headline": {
+    "en": "राहुल गांधी की 'ग़द्दार' टिप्पणी और सीट शेयरिंग पर विवाद से इंडिया गठबंधन में दरार पड़ गई है?",
+    "hi": "राहुल गांधी की 'ग़द्दार' टिप्पणी और सीट शेयरिंग पर विवाद से इंडिया गठबंधन में दरार पड़ गई है?"
+   },
+   "summary": {
+    "en": "एक तरफ़ कांग्रेस नेता राहुल गांधी हैं के 'गद्दार' जैसी टिप्पणियां कर रहे हैं. दूसरी ओर समाजवादी पार्टी नेता अखिलेश यादव ने गुजरात में संकेतों में 'सबको साथ लेकर चलने' की नसीहत दी है.",
+    "hi": "एक तरफ़ कांग्रेस नेता राहुल गांधी हैं के 'गद्दार' जैसी टिप्पणियां कर रहे हैं. दूसरी ओर समाजवादी पार्टी नेता अखिलेश यादव ने गुजरात में संकेतों में 'सबको साथ लेकर चलने' की नसीहत दी है."
+   },
+   "lang": "hi",
+   "source": {
+    "name": "BBC News हिंदी",
+    "url": "https://www.bbc.com/hindi/articles/cqx22wnng4ryo"
+   },
+   "sourceId": "bbc-hindi",
+   "sourceKind": "outlet",
+   "outlets": 1,
+   "confirmed": true,
+   "updatedAt": "2026-12-26T04:25:40.000Z"
+  },
+  {
+   "id": "bbc-india-68f276d998",
+   "rank": 11,
+   "state": "national",
+   "topic": "technology",
+   "headline": {
+    "en": "Cockroaches, memes and cricket: What got India talking in 2026",
+    "hi": "Cockroaches, memes and cricket: What got India talking in 2026"
+   },
+   "summary": {
+    "en": "Here are some of the memes, personalities and moments that defined the Indian internet this year.",
+    "hi": "Here are some of the memes, personalities and moments that defined the Indian internet this year."
+   },
+   "lang": "en",
+   "source": {
+    "name": "BBC News",
+    "url": "https://www.bbc.co.uk/news/articles/c6x22n1gle1do"
+   },
+   "sourceId": "bbc-india",
+   "sourceKind": "outlet",
+   "outlets": 1,
+   "confirmed": true,
+   "updatedAt": "2026-12-26T02:46:24.000Z"
+  },
+  {
+   "id": "bbc-hindi-4ffc2af6ec",
+   "rank": 12,
+   "state": "national",
+   "topic": "politics",
+   "headline": {
+    "en": "शेख़ हसीना की वापसी और पीएम तारिक़ रहमान की भारत यात्रा: भारत-बांग्लादेश के रिश्ते किस करवट लेंगे?",
+    "hi": "शेख़ हसीना की वापसी और पीएम तारिक़ रहमान की भारत यात्रा: भारत-बांग्लादेश के रिश्ते किस करवट लेंगे?"
+   },
+   "summary": {
+    "en": "शेख़ हसीना की वापसी पर बांग्लादेश को भारत से क्या जवाब मिला है और क्या उनके मामले की दोबारा सुनवाई हो सकती है? बांग्लादेश के प्रधानमंत्री तारिक़ रहमान के भारत दौरे की क्या संभावना है और यह हसीना के मामले से कितना जुड़ा है?",
+    "hi": "शेख़ हसीना की वापसी पर बांग्लादेश को भारत से क्या जवाब मिला है और क्या उनके मामले की दोबारा सुनवाई हो सकती है? बांग्लादेश के प्रधानमंत्री तारिक़ रहमान के भारत दौरे की क्या संभावना है और यह हसीना के मामले से कितना जुड़ा है?"
+   },
+   "lang": "hi",
+   "source": {
+    "name": "BBC News हिंदी",
+    "url": "https://www.bbc.com/hindi/articles/c8622wl4vk3qo"
+   },
+   "sourceId": "bbc-hindi",
+   "sourceKind": "outlet",
+   "outlets": 1,
+   "confirmed": true,
+   "updatedAt": "2026-12-26T01:15:26.000Z"
+  },
+  {
+   "id": "bbc-hindi-0dab7ba770",
+   "rank": 13,
+   "state": "AR",
+   "topic": "general",
+   "headline": {
+    "en": "अरुणाचल प्रदेश: भारत-चीन सीमा के पास गांवों में कैसे हैं हालात?",
+    "hi": "अरुणाचल प्रदेश: भारत-चीन सीमा के पास गांवों में कैसे हैं हालात?"
+   },
+   "summary": {
+    "en": "चीन के तिब्बत क्षेत्र से सटे भारत के दूर-दराज़ के एक सीमावर्ती इलाके में लोग कैसे रहते हैं? इन्हीं सवालों के जवाब तलाशने के लिए बीबीसी के जुगल पुरोहित और प्रभात कुमार अरुणाचल प्रदेश के अपर सुबनसिरी ज़िले के कई गांवों में पहुंचे.",
+    "hi": "चीन के तिब्बत क्षेत्र से सटे भारत के दूर-दराज़ के एक सीमावर्ती इलाके में लोग कैसे रहते हैं? इन्हीं सवालों के जवाब तलाशने के लिए बीबीसी के जुगल पुरोहित और प्रभात कुमार अरुणाचल प्रदेश के अपर सुबनसिरी ज़िले के कई गांवों में पहुंचे."
+   },
+   "lang": "hi",
+   "source": {
+    "name": "BBC News हिंदी",
+    "url": "https://www.bbc.com/hindi/watch/cw62242j8p8do"
+   },
+   "sourceId": "bbc-hindi",
+   "sourceKind": "outlet",
+   "outlets": 1,
+   "confirmed": true,
+   "updatedAt": "2026-12-25T11:25:52.000Z"
+  },
+  {
+   "id": "bbc-hindi-d648ac575c",
+   "rank": 14,
+   "state": "JK",
+   "topic": "culture",
+   "headline": {
+    "en": "जम्मू-कश्मीर में सूफी संगीत की पुरानी परंपरा को ज़िंदा कर रहे नौजवान",
+    "hi": "जम्मू-कश्मीर में सूफी संगीत की पुरानी परंपरा को ज़िंदा कर रहे नौजवान"
+   },
+   "summary": {
+    "en": "इन महफ़िलों में सूफी संगीत, कश्मीरी भाषा और रूहानियत के ज़रिए पुरानी सांस्कृतिक विरासत को नई पीढ़ी से जोड़ने की कोशिश की जा रही है.",
+    "hi": "इन महफ़िलों में सूफी संगीत, कश्मीरी भाषा और रूहानियत के ज़रिए पुरानी सांस्कृतिक विरासत को नई पीढ़ी से जोड़ने की कोशिश की जा रही है."
+   },
+   "lang": "hi",
+   "source": {
+    "name": "BBC News हिंदी",
+    "url": "https://www.bbc.com/hindi/watch/c6lyyden7938o"
+   },
+   "sourceId": "bbc-hindi",
+   "sourceKind": "outlet",
+   "outlets": 1,
+   "confirmed": true,
+   "updatedAt": "2026-12-24T16:13:38.000Z"
+  },
+  {
+   "id": "bbc-hindi-ca569c6105",
+   "rank": 15,
+   "state": "UP",
+   "topic": "politics",
+   "headline": {
+    "en": "अखिलेश के ऐतराज़ के बावजूद 'गद्दार' पर अड़े राहुल गांधी, बोले- 'मुझे किसी की परवाह नहीं', क्या है इसके पीछे की राजनीति?",
+    "hi": "अखिलेश के ऐतराज़ के बावजूद 'गद्दार' पर अड़े राहुल गांधी, बोले- 'मुझे किसी की परवाह नहीं', क्या है इसके पीछे की राजनीति?"
+   },
+   "summary": {
+    "en": "उत्तर प्रदेश में कांग्रेस और समाजवादी पार्टी की सीट शेयरिंग पर बातचीत चल रही है. अखिलेश यादव की कथित आपत्ति के बावजूद राहुल गांधी ने अपने 'गद्दार' वाले बयान को दोहराया है. सवाल ये है कि राहुल को अखिलेश की आपत्ति की परवाह क्यों नहीं है?",
+    "hi": "उत्तर प्रदेश में कांग्रेस और समाजवादी पार्टी की सीट शेयरिंग पर बातचीत चल रही है. अखिलेश यादव की कथित आपत्ति के बावजूद राहुल गांधी ने अपने 'गद्दार' वाले बयान को दोहराया है. सवाल ये है कि राहुल को अखिलेश की आपत्ति की परवाह क्यों नहीं है?"
+   },
+   "lang": "hi",
+   "source": {
+    "name": "BBC News हिंदी",
+    "url": "https://www.bbc.com/hindi/articles/cmn00126kj17o"
+   },
+   "sourceId": "bbc-hindi",
+   "sourceKind": "outlet",
+   "outlets": 1,
+   "confirmed": true,
+   "updatedAt": "2026-12-24T12:58:28.000Z"
+  },
+  {
+   "id": "rbi-63cf54d4b5",
+   "rank": 16,
+   "state": "national",
+   "topic": "economy",
+   "headline": {
+    "en": "RBI Bulletin – December 2026",
+    "hi": "RBI Bulletin – December 2026"
+   },
+   "summary": {
+    "en": "Today, the Reserve Bank released the December 2026 issue of its monthly Bulletin. The Bulletin includes three speeches, four articles and current statistics. The four articles are: I. State of the Economy; II. …",
+    "hi": "Today, the Reserve Bank released the December 2026 issue of its monthly Bulletin. The Bulletin includes three speeches, four articles and current statistics. The four articles are: I. State of the Economy; II. …"
+   },
+   "lang": "en",
+   "source": {
+    "name": "Reserve Bank of India",
+    "url": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64254"
+   },
+   "sourceId": "rbi",
+   "sourceKind": "official",
+   "outlets": 1,
+   "confirmed": true,
+   "updatedAt": "2026-12-24T12:50:00.000Z"
+  },
+  {
+   "id": "rbi-815f401357",
+   "rank": 17,
+   "state": "national",
+   "topic": "economy",
+   "headline": {
+    "en": "Scheme for writing books originally in Hindi on Economics/Banking/Financial subjects - Year 2025-26 - Declaration of Result",
+    "hi": "Scheme for writing books originally in Hindi on Economics/Banking/Financial subjects - Year 2025-26 - Declaration of Result"
+   },
+   "summary": {
+    "en": "Reserve Bank of India had invited entries under the captioned scheme vide Press Release dated August 04, 2026. …",
+    "hi": "Reserve Bank of India had invited entries under the captioned scheme vide Press Release dated August 04, 2026. …"
+   },
+   "lang": "en",
+   "source": {
+    "name": "Reserve Bank of India",
+    "url": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64251"
+   },
+   "sourceId": "rbi",
+   "sourceKind": "official",
+   "outlets": 1,
+   "confirmed": true,
+   "updatedAt": "2026-12-24T10:55:00.000Z"
+  },
+  {
+   "id": "bbc-hindi-f4f1cd5ec5",
+   "rank": 18,
+   "state": "UP",
+   "topic": "sports",
+   "headline": {
+    "en": "पीएम मोदी के साथ मंच पर क्यों नज़र आए मोहम्मद शमी?",
+    "hi": "पीएम मोदी के साथ मंच पर क्यों नज़र आए मोहम्मद शमी?"
+   },
+   "summary": {
+    "en": "उत्तर प्रदेश विधानसभा चुनावों से पहले पीएम मोदी और क्रिकेटर मोहम्मद शमी की मुलाक़ात को लेकर सियासी बयानबाज़ी तेज़ हो गई है. अटकलें लगाई जा रही हैं कि वो आरएलडी में शामिल हो सकते हैं. हालांकि ख़ुद शमी ने इस बारे में कोई संकेत नहीं दिया है.",
+    "hi": "उत्तर प्रदेश विधानसभा चुनावों से पहले पीएम मोदी और क्रिकेटर मोहम्मद शमी की मुलाक़ात को लेकर सियासी बयानबाज़ी तेज़ हो गई है. अटकलें लगाई जा रही हैं कि वो आरएलडी में शामिल हो सकते हैं. हालांकि ख़ुद शमी ने इस बारे में कोई संकेत नहीं दिया है."
+   },
+   "lang": "hi",
+   "source": {
+    "name": "BBC News हिंदी",
+    "url": "https://www.bbc.com/hindi/articles/cv5yy52jw3lzo"
+   },
+   "sourceId": "bbc-hindi",
+   "sourceKind": "outlet",
+   "outlets": 1,
+   "confirmed": true,
+   "updatedAt": "2026-12-24T08:18:10.000Z"
+  },
+  {
+   "id": "bbc-india-b75493792f",
+   "rank": 19,
+   "state": "national",
+   "topic": "health",
+   "headline": {
+    "en": "The doctor taking on India's healthcare giants to save children",
+    "hi": "The doctor taking on India's healthcare giants to save children"
+   },
+   "summary": {
+    "en": "An Indian paediatrician has become a public figure by taking on powerful pharmaceutical companies.",
+    "hi": "An Indian paediatrician has become a public figure by taking on powerful pharmaceutical companies."
+   },
+   "lang": "en",
+   "source": {
+    "name": "BBC News",
+    "url": "https://www.bbc.co.uk/news/articles/crq8lngkyzndo"
+   },
+   "sourceId": "bbc-india",
+   "sourceKind": "outlet",
+   "outlets": 1,
+   "confirmed": true,
+   "updatedAt": "2026-12-23T22:54:43.000Z"
+  },
+  {
+   "id": "bbc-hindi-7c44a05e7e",
+   "rank": 20,
+   "state": "UP",
+   "topic": "politics",
+   "headline": {
+    "en": "पीएम मोदी और सीएम योगी के साथ तालमेल पर क्या बोले संजय निषाद?",
+    "hi": "पीएम मोदी और सीएम योगी के साथ तालमेल पर क्या बोले संजय निषाद?"
+   },
+   "summary": {
+    "en": "संजय निषाद उत्तर प्रदेश सरकार में मंत्री हैं, उनकी निषाद पार्टी एनडीए गठबंधन का हिस्सा है. लेकिन बीते दिनों संजय निषाद अपनी ही सरकार के ख़िलाफ़ प्रदर्शन कर रहे थे.",
+    "hi": "संजय निषाद उत्तर प्रदेश सरकार में मंत्री हैं, उनकी निषाद पार्टी एनडीए गठबंधन का हिस्सा है. लेकिन बीते दिनों संजय निषाद अपनी ही सरकार के ख़िलाफ़ प्रदर्शन कर रहे थे."
+   },
+   "lang": "hi",
+   "source": {
+    "name": "BBC News हिंदी",
+    "url": "https://www.bbc.com/hindi/watch/c8g44q94dqwno"
+   },
+   "sourceId": "bbc-hindi",
+   "sourceKind": "outlet",
+   "outlets": 1,
+   "confirmed": true,
+   "updatedAt": "2026-12-23T11:42:58.000Z"
+  },
+  {
+   "id": "bbc-hindi-13835bcb20",
+   "rank": 21,
+   "state": "UP",
+   "topic": "politics",
+   "headline": {
+    "en": "उत्तर प्रदेश विधानसभा चुनाव 2027: गठबंधन को लेकर सपा के सामने कांग्रेस की क्यों नहीं चलती?",
+    "hi": "उत्तर प्रदेश विधानसभा चुनाव 2027: गठबंधन को लेकर सपा के सामने कांग्रेस की क्यों नहीं चलती?"
+   },
+   "summary": {
+    "en": "2024 के लोकसभा चुनाव में समाजवादी पार्टी और कांग्रेस ने मिलकर उत्तर प्रदेश में बीजेपी को कड़ी टक्कर दी थी. अब दोनों दलों की नज़र 2027 के विधानसभा चुनाव पर है. लेकिन क्या लोकसभा चुनाव की कामयाबी विधानसभा चुनाव में भी दोहराई जा सकेगी?",
+    "hi": "2024 के लोकसभा चुनाव में समाजवादी पार्टी और कांग्रेस ने मिलकर उत्तर प्रदेश में बीजेपी को कड़ी टक्कर दी थी. अब दोनों दलों की नज़र 2027 के विधानसभा चुनाव पर है. लेकिन क्या लोकसभा चुनाव की कामयाबी विधानसभा चुनाव में भी दोहराई जा सकेगी?"
+   },
+   "lang": "hi",
+   "source": {
+    "name": "BBC News हिंदी",
+    "url": "https://www.bbc.com/hindi/articles/crd66q2pq1djo"
+   },
+   "sourceId": "bbc-hindi",
+   "sourceKind": "outlet",
+   "outlets": 1,
+   "confirmed": true,
+   "updatedAt": "2026-12-23T01:07:41.000Z"
+  },
+  {
+   "id": "bbc-hindi-2052511a4c",
+   "rank": 22,
+   "state": "UP",
+   "topic": "politics",
+   "headline": {
+    "en": "पीएम मोदी ने याद किया संसद में योगी का रोना, बोले- 'उनके आंसू रुक नहीं रहे थे'",
+    "hi": "पीएम मोदी ने याद किया संसद में योगी का रोना, बोले- 'उनके आंसू रुक नहीं रहे थे'"
+   },
+   "summary": {
+    "en": "वाराणसी में प्रधानमंत्री नरेंद्र मोदी ने योगी आदित्यनाथ के पुराने संसदीय भाषण का ज़िक्र किया. मोदी ने योगी सरकार की तारीफ़ की और समाजवादी पार्टी के शासन पर भी निशाना साधा. दूसरी ओर, सपा ने महिलाओं के लिए शुरू की गई सीएम कमल योजना को चुनावी घोषणा बताया है.",
+    "hi": "वाराणसी में प्रधानमंत्री नरेंद्र मोदी ने योगी आदित्यनाथ के पुराने संसदीय भाषण का ज़िक्र किया. मोदी ने योगी सरकार की तारीफ़ की और समाजवादी पार्टी के शासन पर भी निशाना साधा. दूसरी ओर, सपा ने महिलाओं के लिए शुरू की गई सीएम कमल योजना को चुनावी घोषणा बताया है."
+   },
+   "lang": "hi",
+   "source": {
+    "name": "BBC News हिंदी",
+    "url": "https://www.bbc.com/hindi/articles/cmrll8j8en5lo"
+   },
+   "sourceId": "bbc-hindi",
+   "sourceKind": "outlet",
+   "outlets": 1,
+   "confirmed": true,
+   "updatedAt": "2026-12-22T13:38:16.000Z"
+  },
+  {
+   "id": "bbc-india-3b2a80ee2e",
+   "rank": 23,
+   "state": "national",
+   "topic": "environment",
+   "headline": {
+    "en": "Hydropower project threatens one of India's richest biodiversity hotspots",
+    "hi": "Hydropower project threatens one of India's richest biodiversity hotspots"
+   },
+   "summary": {
+    "en": "A push for clean energy is raising concerns over the future of forests and communities in the Western Ghats.",
+    "hi": "A push for clean energy is raising concerns over the future of forests and communities in the Western Ghats."
+   },
+   "lang": "en",
+   "source": {
+    "name": "BBC News",
+    "url": "https://www.bbc.co.uk/news/articles/cqkgr84npymno"
+   },
+   "sourceId": "bbc-india",
+   "sourceKind": "outlet",
+   "outlets": 1,
+   "confirmed": true,
+   "updatedAt": "2026-12-22T12:25:25.000Z"
+  },
+  {
+   "id": "bbc-india-23cc1021b8",
+   "rank": 24,
+   "state": "national",
+   "topic": "politics",
+   "headline": {
+    "en": "India bans foreigners from joining anti-government protests",
+    "hi": "India bans foreigners from joining anti-government protests"
+   },
+   "summary": {
+    "en": "The order comes weeks after a Bollywood actor Imran Khan was ordered to leave India after he participated in a protest.",
+    "hi": "The order comes weeks after a Bollywood actor Imran Khan was ordered to leave India after he participated in a protest."
+   },
+   "lang": "en",
+   "source": {
+    "name": "BBC News",
+    "url": "https://www.bbc.co.uk/news/articles/cm9ddyl099qpo"
+   },
+   "sourceId": "bbc-india",
+   "sourceKind": "outlet",
+   "outlets": 1,
+   "confirmed": true,
+   "updatedAt": "2026-12-22T07:46:08.000Z"
+  },
+  {
+   "id": "bbc-hindi-3b6429e48a",
+   "rank": 25,
+   "state": "UP",
+   "topic": "culture",
+   "headline": {
+    "en": "अखिलेश यादव के राम मंदिर जाने को कैसे देख रहे हैं अयोध्या के कुछ लोग",
+    "hi": "अखिलेश यादव के राम मंदिर जाने को कैसे देख रहे हैं अयोध्या के कुछ लोग"
+   },
+   "summary": {
+    "en": "22 जनवरी, 2024 को जब राम मंदिर में प्राण प्रतिष्ठा समारोह हुआ तो निमंत्रण मिलने के बाद भी अखिलेश यादव समारोह में शामिल नहीं हुए थे, बीजेपी ने तब उन पर सवाल उठाए थे. अब अखिलेश के अयोध्या जाने पर कुछ मुसलमानों और हिंदुओं ने अपनी राय बताई है.",
+    "hi": "22 जनवरी, 2024 को जब राम मंदिर में प्राण प्रतिष्ठा समारोह हुआ तो निमंत्रण मिलने के बाद भी अखिलेश यादव समारोह में शामिल नहीं हुए थे, बीजेपी ने तब उन पर सवाल उठाए थे. अब अखिलेश के अयोध्या जाने पर कुछ मुसलमानों और हिंदुओं ने अपनी राय बताई है."
+   },
+   "lang": "hi",
+   "source": {
+    "name": "BBC News हिंदी",
+    "url": "https://www.bbc.com/hindi/articles/cmvggd3v2wg1o"
+   },
+   "sourceId": "bbc-hindi",
+   "sourceKind": "outlet",
+   "outlets": 1,
+   "confirmed": true,
+   "updatedAt": "2026-12-21T10:39:04.000Z"
+  },
+  {
+   "id": "bbc-india-c055173ca2",
+   "rank": 26,
+   "state": "PB",
+   "topic": "general",
+   "headline": {
+    "en": "Drugs and drones spark fear in India",
+    "hi": "Drugs and drones spark fear in India"
+   },
+   "summary": {
+    "en": "As the winter sun set over Attari, a village in the northern Indian state of Punjab less than a mile from the main India-Pakistan border crossing, hundreds of tourists gathered to watch the daily flag-lowering ceremony.",
+    "hi": "As the winter sun set over Attari, a village in the northern Indian state of Punjab less than a mile from the main India-Pakistan border crossing, hundreds of tourists gathered to watch the daily flag-lowering ceremony."
+   },
+   "lang": "en",
+   "source": {
+    "name": "BBC News",
+    "url": "https://www.bbc.co.uk/news/videos/cky88xlxg3xdo"
+   },
+   "sourceId": "bbc-india",
+   "sourceKind": "outlet",
+   "outlets": 1,
+   "confirmed": true,
+   "updatedAt": "2026-12-21T07:51:32.000Z"
+  },
+  {
+   "id": "bbc-india-884e5dc1a8",
+   "rank": 27,
+   "state": "PB",
+   "topic": "general",
+   "headline": {
+    "en": "Drug-carrying drones leave India's Punjab gripped by fear and addiction",
+    "hi": "Drug-carrying drones leave India's Punjab gripped by fear and addiction"
+   },
+   "summary": {
+    "en": "As drones ferry heroin across the border from Pakistan, families in India's Punjab are losing their children to drug overdose.",
+    "hi": "As drones ferry heroin across the border from Pakistan, families in India's Punjab are losing their children to drug overdose."
+   },
+   "lang": "en",
+   "source": {
+    "name": "BBC News",
+    "url": "https://www.bbc.co.uk/news/articles/c6pw4grlzepvo"
+   },
+   "sourceId": "bbc-india",
+   "sourceKind": "outlet",
+   "outlets": 1,
+   "confirmed": true,
+   "updatedAt": "2026-12-21T00:12:22.000Z"
+  }
+ ]
 }

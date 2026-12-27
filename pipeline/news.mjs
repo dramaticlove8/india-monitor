@@ -1,0 +1,317 @@
+// News job: real stories from free, credited sources → web/public/data/stories.json
+//
+//   node pipeline/news.mjs                      fetch the feeds live and write the file
+//   node pipeline/news.mjs --offline <dir> [--out <file>] [--now <ISO time>]
+//                                               test on feed files already on disk
+//                                               (<dir> holds bbc-india.xml, bbc-hindi.xml, rbi-press.xml)
+//
+// Sources (terms checked on each source's own pages, 27 Dec 2026):
+//   - BBC News, India page (English) and BBC News Hindi. BBC lets a non-business website
+//     show its RSS feed if it is not changed and BBC News is credited with a link nearby
+//     (bbc.co.uk/usingthebbc/terms/can-i-use-bbc-content/). So BBC headlines and summaries
+//     are copied exactly; nothing is rewritten, translated or summarised by us.
+//   - Reserve Bank of India press releases (official). RBI allows its material to be
+//     "reproduced accurately and without modification" with RBI credited
+//     (rbi.org.in/Scripts/Disclaimer.aspx). We show the title and the first sentences
+//     of the release, word for word.
+// Most other Indian outlets allow personal use only, or block automated reading, so they
+// are not used. See docs/news-sources.md for the full list and what each one says.
+//
+// What it does, step by step:
+//   1. Reads each feed (one request each, with a User-Agent that names this project).
+//   2. Keeps India stories only (BBC's India page also carries Bangladesh, Pakistan…;
+//      BBC Hindi carries world news too) and drops routine RBI notices (auctions, weekly
+//      statistics, penalties…).
+//   3. Finds the state from place names in the headline and summary (state names, big
+//      cities, district names). One state → that state; none or several → "national".
+//   4. Picks a topic from simple word lists.
+//   5. Keeps the last 7 days, newest first, at most 40 stories, and writes stories.json.
+//      If a feed fails, that source's stories from the last run are kept.
+// Uses only Node 20+ built-ins: no packages.
+
+import { existsSync, readFileSync, writeFileSync } from 'node:fs';
+import { createHash } from 'node:crypto';
+
+const ROOT = new URL('../', import.meta.url);
+const USER_AGENT = 'IndiaMonitor-news/0.1 (+https://github.com/dramaticlove8/india-monitor)';
+const KEEP_DAYS = 7;
+const MAX_STORIES = 40;
+
+const SOURCES = [
+  {
+    id: 'bbc-india',
+    file: 'bbc-india.xml',
+    url: 'https://feeds.bbci.co.uk/news/world/asia/india/rss.xml',
+    lang: 'en',
+    kind: 'outlet',
+    name: 'BBC News',
+    home: 'https://www.bbc.co.uk/news',
+    terms: 'https://www.bbc.co.uk/usingthebbc/terms/can-i-use-bbc-content/',
+  },
+  {
+    id: 'bbc-hindi',
+    file: 'bbc-hindi.xml',
+    url: 'https://feeds.bbci.co.uk/hindi/rss.xml',
+    lang: 'hi',
+    kind: 'outlet',
+    name: 'BBC News हिंदी',
+    home: 'https://www.bbc.com/hindi',
+    terms: 'https://www.bbc.co.uk/usingthebbc/terms/can-i-use-bbc-content/',
+  },
+  {
+    id: 'rbi',
+    file: 'rbi-press.xml',
+    url: 'https://rbi.org.in/pressreleases_rss.xml',
+    lang: 'en',
+    kind: 'official',
+    name: 'Reserve Bank of India',
+    home: 'https://www.rbi.org.in/',
+    terms: 'https://www.rbi.org.in/Scripts/Disclaimer.aspx',
+  },
+];
+
+// ---------- command line
+
+const args = process.argv.slice(2);
+const opt = (name) => {
+  const i = args.indexOf(name);
+  return i >= 0 ? args[i + 1] : undefined;
+};
+const offlineDir = opt('--offline');
+const toUrl = (p) => new URL(`file:///${p.replace(/\\/g, '/').replace(/^\/+/, '')}`);
+const outFile = opt('--out') ? toUrl(opt('--out')) : new URL('web/public/data/stories.json', ROOT);
+const now = opt('--now') ? new Date(opt('--now')) : new Date();
+
+// ---------- RSS reading
+
+const ENTITIES = { amp: '&', lt: '<', gt: '>', quot: '"', apos: "'", nbsp: ' ', rsquo: '’', lsquo: '‘', rdquo: '”', ldquo: '“', ndash: '–', mdash: '—', hellip: '…' };
+function decode(s) {
+  return s
+    .replace(/&#x([0-9a-f]+);/gi, (_, h) => String.fromCodePoint(parseInt(h, 16)))
+    .replace(/&#(\d+);/g, (_, d) => String.fromCodePoint(Number(d)))
+    .replace(/&([a-z]+);/gi, (m, n) => ENTITIES[n.toLowerCase()] ?? m);
+}
+/** Text of an XML tag: CDATA unwrapped, HTML tags removed, entities decoded, spaces tidied. */
+function tag(xml, name) {
+  const m = xml.match(new RegExp(`<${name}(?:\\s[^>]*)?>([\\s\\S]*?)</${name}>`));
+  if (!m) return '';
+  let s = m[1].replace(/<!\[CDATA\[([\s\S]*?)\]\]>/g, '$1');
+  s = decode(s); // feeds often escape their HTML once
+  s = s.replace(/<(br|p|div|li|tr|td|th)\b[^>]*>/gi, ' ').replace(/<[^>]+>/g, '');
+  return decode(s).replace(/\s+/g, ' ').trim();
+}
+function readItems(xml) {
+  return xml
+    .split(/<item[\s>]/)
+    .slice(1)
+    .map((raw) => ({
+      title: tag(raw, 'title'),
+      description: tag(raw, 'description'),
+      link: tag(raw, 'link').replace(/\?at_medium=RSS.*$/, ''),
+      pubDate: tag(raw, 'pubDate'),
+    }))
+    .filter((i) => i.title && i.link);
+}
+/** RBI dates have no time zone: they are India time. */
+function parseDate(s, sourceId) {
+  if (!s) return null;
+  const hasZone = /GMT|UTC|[+-]\d{4}\s*$|Z$/.test(s);
+  const d = new Date(hasZone || sourceId !== 'rbi' ? s : `${s} +0530`);
+  return Number.isNaN(d.getTime()) ? null : d;
+}
+
+// ---------- India filter and state matching
+
+/** Read state names (English + Hindi) from the site's own list, so both stay the same. */
+function loadStates() {
+  const src = readFileSync(new URL('web/src/data/states.ts', ROOT), 'utf8');
+  return [...src.matchAll(/code: '([A-Z]{2})', name: \{ en: '([^']+)', hi: '([^']+)' \}/g)].map((m) => ({ code: m[1], en: m[2], hi: m[3] }));
+}
+const escapeRe = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+
+/** Place name → state code. Built from state names, big cities (places.json) and district names. */
+function buildPlaces(states) {
+  const places = JSON.parse(readFileSync(new URL('web/public/data/places.json', ROOT), 'utf8'));
+  const districts = JSON.parse(readFileSync(new URL('web/public/data/india-districts.json', ROOT), 'utf8')).labels; // [name, state, lon, lat]
+  const byName = new Map(); // lower-case name → Set of state codes
+  // Place names that are also everyday words ("Surat" = face, "Sagar" = sea, "Kota" = quota…).
+  const COMMON_WORDS = new Set(['सूरत', 'सागर', 'कोटा', 'मंडी', 'बस्ती', 'धार', 'गया', 'मऊ', 'देश', 'बीड']);
+  const add = (name, code) => {
+    if (!name || name.length < 4 || COMMON_WORDS.has(name.toLowerCase())) return;
+    const k = name.toLowerCase();
+    if (!byName.has(k)) byName.set(k, new Set());
+    byName.get(k).add(code);
+  };
+  for (const s of states) {
+    add(s.en, s.code);
+    add(s.hi, s.code);
+  }
+  // Cities: state = state of the nearest district centre (checked by hand for all capitals and big cities).
+  const nearestState = (lat, lon) => {
+    let best = null;
+    let bd = Infinity;
+    for (const [, st, x, y] of districts) {
+      const d = (x - lon) ** 2 + (y - lat) ** 2;
+      if (d < bd) [bd, best] = [d, st];
+    }
+    return best;
+  };
+  for (const [en, hi, lat, lon] of places.cities) {
+    const st = nearestState(lat, lon);
+    add(en, st);
+    add(hi, st);
+  }
+  // District names: English only, and only names that are not also common words.
+  const SKIP = new Set(['mumbai suburban', 'north', 'south', 'east', 'west', 'central', 'city', 'rural', 'urban', 'nicobar']);
+  for (const [name, st] of districts) if (!SKIP.has(name.toLowerCase())) add(name, st);
+  // Common other names.
+  const ALIASES = { Bombay: 'MH', Bangalore: 'KA', Calcutta: 'WB', Madras: 'TN', Gurugram: 'HR', Gurgaon: 'HR', Noida: 'UP', 'Greater Noida': 'UP', Ghaziabad: 'UP', Kashmir: 'JK', Manipur: 'MN', Ladakh: 'LA', 'J&K': 'JK', 'बेंगलुरु': 'KA', 'बेंगलुरू': 'KA', 'कश्मीर': 'JK', 'नोएडा': 'UP', 'गुरुग्राम': 'HR', 'यूपी': 'UP', 'एमपी': 'MP', 'बिहार': 'BR' };
+  for (const [n, c] of Object.entries(ALIASES)) add(n, c);
+  // Names in more than one state (Aurangabad, Bilaspur, Hamirpur…) are only used when the state is named too.
+  const list = [...byName.entries()].map(([name, set]) => ({
+    name,
+    codes: [...set],
+    re: new RegExp(`(^|[^\\p{L}\\p{M}])${escapeRe(name)}(?=$|[^\\p{L}\\p{M}])`, 'iu'),
+  }));
+  return list.sort((a, b) => b.name.length - a.name.length);
+}
+
+/** Words that mark a story as about India. */
+const INDIA = /\b(india|indian|indians|delhi|modi|lok sabha|rajya sabha|supreme court of india|rupee|rbi)\b|भारत|भारतीय|हिंदुस्तान|दिल्ली|मोदी|लोकसभा|राज्यसभा|सुप्रीम कोर्ट|रुपय/i;
+/** Neighbours and other countries that BBC's India and Hindi feeds also cover. */
+const ABROAD = /\b(bangladesh|pakistan|nepal|sri lanka|bhutan|myanmar|afghanistan|maldives|china|usa|america|trump|russia|ukraine|israel|gaza|iran|britain)\b|बांग्लादेश|पाकिस्तान|नेपाल|श्रीलंका|भूटान|म्यांमार|अफ़ग़ानिस्तान|अफगानिस्तान|मालदीव|चीन|अमेरिका|ट्रंप|रूस|यूक्रेन|इसराइल|इज़राइल|ग़ज़ा|गाजा|ईरान|ब्रिटेन/i;
+
+function findStates(text, places) {
+  const hits = new Set();
+  findStates.matched = [];
+  let rest = text;
+  for (const p of places) {
+    if (!p.re.test(rest)) continue;
+    rest = rest.replace(p.re, '$1 '); // "New Delhi" should not also count as "Delhi" elsewhere
+    findStates.matched.push(`${p.name}→${p.codes.join('/')}`);
+    // A name found in more than one state (Aurangabad, Bilaspur, Hamirpur…) is not used.
+    if (p.codes.length === 1) hits.add(p.codes[0]);
+  }
+  return [...hits];
+}
+
+// ---------- topics (Topic type in web/src/data/types.ts)
+
+const TOPICS = [
+  ['weather', /weather|rain|monsoon|cyclone|flood|fog|cold wave|heatwave|heat wave|snow|मौसम|बारिश|मानसून|चक्रवात|बाढ़|कोहरा|ठंड|शीतलहर|लू|बर्फ़|बर्फ/i],
+  ['economy', /rbi|reserve bank|bank|economy|inflation|gdp|budget|tax|rupee|market|trade|export|import|repo|loan|अर्थव्यवस्था|महंगाई|बजट|टैक्स|रुपय|बाज़ार|बैंक|व्यापार|निर्यात|कर्ज़/i],
+  ['education', /school|college|university|exam|student|education|neet|jee|clat|cbse|स्कूल|कॉलेज|यूनिवर्सिटी|विश्वविद्यालय|परीक्षा|छात्र|शिक्षा|शिक्षक|भर्ती/i],
+  ['transport', /train|railway|flight|airport|road|highway|metro|bus|traffic|ट्रेन|रेल|उड़ान|हवाई|सड़क|हाईवे|मेट्रो|बस/i],
+  ['technology', /tech|internet|phone|app\b|cyber|ai\b|artificial intelligence|space|isro|satellite|तकनीक|इंटरनेट|फ़ोन|साइबर|अंतरिक्ष|इसरो|उपग्रह/i],
+  ['sports', /cricket|football|hockey|olympic|match|tournament|ipl|क्रिकेट|फ़ुटबॉल|हॉकी|ओलंपिक|मैच|टूर्नामेंट/i],
+  ['health', /health|hospital|doctor|disease|virus|medicine|पैथ|स्वास्थ्य|अस्पताल|डॉक्टर|बीमारी|वायरस|दवा/i],
+  ['environment', /pollution|air quality|climate|forest|wildlife|tiger|प्रदूषण|जलवायु|जंगल|वन्यजीव|बाघ/i],
+  ['agriculture', /farmer|farm|crop|agricultur|किसान|खेती|फ़सल|फसल|कृषि/i],
+  ['energy', /power|electricity|energy|coal|solar|petrol|diesel|fuel|बिजली|ऊर्जा|कोयला|सौर|पेट्रोल|डीज़ल/i],
+  ['politics', /election|minister|government|parliament|party|bjp|congress|vote|court|police|चुनाव|मंत्री|सरकार|संसद|पार्टी|भाजपा|कांग्रेस|वोट|अदालत|कोर्ट|पुलिस/i],
+  ['culture', /film|movie|music|festival|temple|art|book|culture|meme|फ़िल्म|फिल्म|संगीत|त्योहार|मंदिर|कला|किताब|संस्कृति/i],
+];
+const topicOf = (text, source) => (source.id === 'rbi' ? 'economy' : TOPICS.find(([, re]) => re.test(text))?.[0] ?? 'general');
+
+// ---------- RBI: keep notable releases, show the first sentences word for word
+
+const RBI_ROUTINE = /auction|statistical supplement|money market operations|treasury bill|cut-off|underwriting|reserve money|sale of|conversion|buyback|switch|ways and means|issuance calendar|lending rate|liquidity adjustment|variable rate|repo auction|reverse repo auction|result of|penalty|imposes|cancels|cancellation|certificate of registration|directions under section|35a|amalgamation|voluntary|extends.*directions|withdraws|lapse|reconstitut|appoint|digital lending apps|forex|reference rate|overnight|call money|weekly|monthly data|data on|sectoral deployment/i;
+function firstSentences(text, max = 240) {
+  const t = text.replace(/\s+/g, ' ').trim();
+  if (t.length <= max) return t;
+  const cut = t.slice(0, max);
+  const end = Math.max(cut.lastIndexOf('. '), cut.lastIndexOf('? '));
+  return end > 60 ? `${cut.slice(0, end + 1)} …` : `${cut.slice(0, cut.lastIndexOf(' '))} …`;
+}
+
+// ---------- fetching
+
+async function getFeed(source) {
+  if (offlineDir) {
+    const f = new URL(source.file, toUrl(offlineDir.endsWith('/') || offlineDir.endsWith('\\') ? offlineDir : `${offlineDir}/`));
+    return readFileSync(f, 'utf8');
+  }
+  const res = await fetch(source.url, { headers: { 'User-Agent': USER_AGENT, Accept: 'application/rss+xml, application/xml, text/xml' }, signal: AbortSignal.timeout(30000) });
+  if (!res.ok) throw new Error(`HTTP ${res.status}`);
+  return res.text();
+}
+
+// ---------- main
+
+const states = loadStates();
+const places = buildPlaces(states);
+const cutoff = now.getTime() - KEEP_DAYS * 864e5;
+const old = existsSync(outFile) ? JSON.parse(readFileSync(outFile, 'utf8')) : null;
+const oldReal = old && !old.sample ? old.stories ?? [] : [];
+
+const stories = [];
+const report = [];
+for (const source of SOURCES) {
+  let items;
+  try {
+    items = readItems(await getFeed(source));
+  } catch (e) {
+    const kept = oldReal.filter((s) => s.sourceId === source.id && new Date(s.updatedAt).getTime() >= cutoff);
+    stories.push(...kept);
+    report.push(`${source.id}: FAILED (${e.message}); kept ${kept.length} from last run`);
+    continue;
+  }
+  let kept = 0;
+  const dropped = { old: 0, abroad: 0, routine: 0 };
+  for (const it of items) {
+    const date = parseDate(it.pubDate, source.id);
+    if (!date || date.getTime() < cutoff || date.getTime() > now.getTime() + 36e5) {
+      dropped.old++;
+      continue;
+    }
+    if (source.id === 'rbi' && RBI_ROUTINE.test(it.title)) {
+      dropped.routine++;
+      continue;
+    }
+    const summary = source.id === 'rbi' ? firstSentences(it.description) : it.description;
+    const text = `${it.title} ${summary}`;
+    const st = source.id === 'rbi' ? [] : findStates(text, places);
+    if (source.id !== 'rbi' && !INDIA.test(text) && st.length === 0) {
+      dropped.abroad++;
+      continue;
+    }
+    if (source.id !== 'rbi' && ABROAD.test(it.title) && !INDIA.test(it.title) && st.length === 0) {
+      dropped.abroad++;
+      continue;
+    }
+    const one = (s) => ({ en: s, hi: s }); // one language only: the same text in both slots, `lang` says which
+    stories.push({
+      id: `${source.id}-${createHash('sha1').update(it.link).digest('hex').slice(0, 10)}`,
+      rank: 0,
+      state: st.length === 1 ? st[0] : 'national',
+      topic: topicOf(text, source),
+      headline: one(it.title),
+      summary: one(summary),
+      lang: source.lang,
+      source: { name: source.name, url: it.link },
+      sourceId: source.id,
+      sourceKind: source.kind,
+      ...(args.includes("--debug") && source.id !== "rbi" ? { _matched: findStates.matched } : {}),
+      outlets: 1,
+      confirmed: true,
+      updatedAt: date.toISOString(),
+    });
+    kept++;
+  }
+  report.push(`${source.id}: ${items.length} in feed, kept ${kept} (dropped: ${dropped.old} older than ${KEEP_DAYS} days, ${dropped.abroad} not India, ${dropped.routine} routine)`);
+}
+
+stories.sort((a, b) => b.updatedAt.localeCompare(a.updatedAt));
+const seen = new Set();
+const final = stories.filter((s) => !seen.has(s.source.url) && seen.add(s.source.url)).slice(0, MAX_STORIES);
+final.forEach((s, i) => (s.rank = i + 1));
+
+const out = {
+  sample: false,
+  generatedAt: now.toISOString(),
+  sources: SOURCES.map(({ id, name, home, terms, kind, lang }) => ({ id, name, url: home, terms, kind, lang })),
+  stories: final,
+};
+writeFileSync(outFile, `${JSON.stringify(out, null, 1)}\n`);
+console.log(report.join('\n'));
+console.log(`Wrote ${final.length} stories (${final.filter((s) => s.state !== 'national').length} with a state) → ${outFile.pathname}`);

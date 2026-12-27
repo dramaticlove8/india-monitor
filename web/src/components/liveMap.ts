@@ -97,7 +97,7 @@ export function liveMapShell(data: AppData, lang: Lang): string {
       <header class="livemap__head">
         <h2 id="map-title"><span class="live-dot" aria-hidden="true"></span>${esc(t('mapTitle', lang))}</h2>
         <span class="livemap__time">
-          ${data.sample ? '<span class="badge-sample">SAMPLE</span>' : ''}
+          ${data.storiesSample ? '<span class="badge-sample">SAMPLE</span>' : ''}
           ${esc(t('updated', lang))} ${esc(formatTime(data.generatedAt, lang))}
         </span>
       </header>
@@ -352,6 +352,19 @@ export async function mountLiveMap(
   const dotItems = data.stories
     .filter((s) => s.place || centres.has(s.state))
     .map((s) => ({ s, xy: s.place ? project(s.place.lon, s.place.lat) : centres.get(s.state)! }));
+  // Real stories have no exact place yet, so several in one state share the state centre:
+  // spread them in a small ring (newest/most important stays in the middle).
+  const sameSpot = new Map<string, number>();
+  for (const d of dotItems) {
+    const key = `${Math.round(d.xy[0])},${Math.round(d.xy[1])}`;
+    const n = sameSpot.get(key) ?? 0;
+    sameSpot.set(key, n + 1);
+    if (n > 0) {
+      const ring = n <= 6 ? 1 : 2;
+      const a = ((n - 1) % 6) * (Math.PI / 3) + (ring === 2 ? Math.PI / 6 : 0);
+      d.xy = [d.xy[0] + Math.cos(a) * 9 * ring, d.xy[1] + Math.sin(a) * 9 * ring];
+    }
+  }
   const dots = dotItems
     .map(({ s, xy: [x, y] }) =>
       `<g class="dot${s.rank <= 3 ? ' dot--top' : ''}" data-id="${esc(s.id)}" transform="translate(${x},${y})"
@@ -888,10 +901,10 @@ export async function mountLiveMap(
       <button type="button" class="pop__close" aria-label="${esc(t('close', lang))}">×</button>
       <div class="pop__chips">
         <span>${esc(placeName(s, lang))}</span><span>${esc(topicName(s.topic, lang))}</span>
-        ${data.sample ? '<span class="badge-sample">SAMPLE</span>' : ''}
+        ${data.storiesSample ? '<span class="badge-sample">SAMPLE</span>' : ''}
       </div>
-      <h3>${esc(pick(s.headline, lang))}</h3>
-      <p>${esc(pick(s.summary, lang))}</p>
+      <h3${s.lang ? ` lang="${s.lang}"` : ''}>${esc(pick(s.headline, lang))}</h3>
+      <p${s.lang ? ` lang="${s.lang}"` : ''}>${esc(pick(s.summary, lang))}</p>
       ${s.confirmed ? '' : `<p class="pop__warn">${esc(t('unconfirmed', lang))}</p>`}
       <div class="pop__meta">
         <a href="${esc(safeUrl(s.source.url))}" target="_blank" rel="noopener noreferrer">${esc(s.source.name)} ↗</a>

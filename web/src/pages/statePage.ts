@@ -24,5 +24,5 @@ export function statePage(data: AppData, code: string, lang: Lang): string {
     </header>
     ${alerts.length ? `<h2 class="section-title">${esc(t('stateAlerts', lang))}</h2>${alertStrip(alerts, lang)}` : ''}
     <h2 class="section-title">${esc(t('stateNews', lang))} · ${stories.length}</h2>
-    ${stories.length ? storyList(stories, lang, { sample: data.sample }) : `<p class="empty">${esc(t('stateNoStories', lang))}</p>`}`;
+    ${stories.length ? storyList(stories, lang, { sample: data.storiesSample }) : `<p class="empty">${esc(t('stateNoStories', lang))}</p>`}`;
 }

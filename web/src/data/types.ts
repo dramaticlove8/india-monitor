@@ -42,6 +42,27 @@ export interface Story {
   updatedAt: string;
   /** Where it happened, for the dot on the map. Optional. */
   place?: { name: Bilingual; lat: number; lon: number };
+  /**
+   * The one language the source wrote it in. Real stories are shown exactly as the
+   * source wrote them (never translated), so `headline.en` and `headline.hi` hold the
+   * same text and the card says "In Hindi" / "In English" when it differs from the page.
+   * Missing on SAMPLE stories, which are written in both languages.
+   */
+  lang?: Lang;
+  /** "official" = government body; "outlet" = news organisation. */
+  sourceKind?: 'official' | 'outlet';
+  /** Which feed it came from (see `sources` in stories.json). */
+  sourceId?: string;
+}
+
+/** A news source listed in stories.json, with the page where its terms were checked. */
+export interface NewsSource {
+  id: string;
+  name: string;
+  url: string;
+  terms: string;
+  kind: 'official' | 'outlet';
+  lang: Lang;
 }
 
 export interface Alert {
@@ -68,9 +89,14 @@ export interface MarketData {
 }
 
 export interface AppData {
+  /** True while anything on the page is SAMPLE (news or market): shows the test strip. */
   sample: boolean;
+  /** True only when the news stories themselves are SAMPLE: shows SAMPLE on story cards. */
+  storiesSample: boolean;
   generatedAt: string;
   stories: Story[];
+  /** News sources with their terms pages (real news only). */
+  newsSources: NewsSource[];
   alerts: Alert[];
   market: MarketData;
 }

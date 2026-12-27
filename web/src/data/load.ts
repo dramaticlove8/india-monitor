@@ -1,4 +1,4 @@
-import type { Alert, AppData, MarketData, Story } from './types';
+import type { Alert, AppData, MarketData, NewsSource, Story } from './types';
 
 async function getJson<T>(file: string): Promise<T> {
   const res = await fetch(`./data/${file}`, { cache: 'no-cache' });
@@ -9,15 +9,18 @@ async function getJson<T>(file: string): Promise<T> {
 /** Loads everything the page needs. Sample files now; pipeline output later. */
 export async function loadData(): Promise<AppData> {
   const [stories, alerts, market] = await Promise.all([
-    getJson<{ sample: boolean; generatedAt: string; stories: Story[] }>('stories.json'),
+    getJson<{ sample: boolean; generatedAt: string; stories: Story[]; sources?: NewsSource[] }>('stories.json'),
     getJson<{ sample: boolean; alerts: Alert[] }>('alerts.json'),
     getJson<MarketData>('market.json'),
   ]);
 
   return {
-    sample: stories.sample || alerts.sample || market.sample,
+    // SAMPLE alerts are never shown (below), so they do not count here.
+    sample: stories.sample || market.sample,
+    storiesSample: stories.sample,
     generatedAt: stories.generatedAt,
     stories: [...stories.stories].sort((a, b) => a.rank - b.rank),
+    newsSources: stories.sources ?? [],
     // SAMPLE alerts are never shown: on a public site a made-up "Official warning"
     // could be screenshotted and shared as real. Real official weather warnings
     // (SACHET) show on the map's Weather layer.

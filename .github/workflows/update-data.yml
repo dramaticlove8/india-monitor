@@ -2,11 +2,13 @@
 #   - Official weather warnings (SACHET):  every 30 minutes
 #   - City and district weather (MET Norway): every 3 hours (MET Norway updates India
 #     forecasts every 6 hours and asks for no repeat request within 3 hours)
+#   - News (BBC News, BBC News Hindi, RBI press releases): on every run, so every
+#     30 minutes. Sources and their terms: docs/news-sources.md
 # After each run the site is rebuilt and sent to Cloudflare Pages, once the two
 # Cloudflare secrets exist (see docs/hosting.md). Until then the data is still
 # refreshed and kept on the `data` branch.
 #
-# The latest weather.json lives on the `data` branch (one commit, replaced each run),
+# The latest weather.json and stories.json live on the `data` branch (one commit, replaced each run),
 # so the main branch's history does not fill up with data changes.
 
 name: Update data
@@ -27,7 +29,7 @@ permissions:
   contents: write
 
 concurrency:
-  group: update-data # never two runs writing weather.json at once
+  group: update-data # never two runs writing the data files at once
   cancel-in-progress: false
 
 jobs:
@@ -71,6 +73,12 @@ jobs:
           if git fetch --depth 1 origin data 2>/dev/null; then
             git show FETCH_HEAD:weather.json > web/public/data/weather.json
             echo "Restored weather.json from the data branch"
+            # stories.json is there from the first news run on; the news job keeps a
+            # source's last stories if that source's feed fails.
+            if git show FETCH_HEAD:stories.json > /tmp/stories.json 2>/dev/null; then
+              cp /tmp/stories.json web/public/data/stories.json
+              echo "Restored stories.json from the data branch"
+            fi
           else
             echo "No data branch yet: starting from the file in main"
           fi
@@ -86,15 +94,19 @@ jobs:
         continue-on-error: true
         run: node pipeline/weather-forecast.mjs --contact "https://github.com/${{ github.repository }}"
 
+      - name: News (BBC News, BBC News Hindi, RBI)
+        continue-on-error: true # a feed outage must not stop the weather update or the site
+        run: node pipeline/news.mjs
+
       - name: Save the data on the data branch
         run: |
           tmp=$(mktemp -d)
-          cp web/public/data/weather.json "$tmp/"
+          cp web/public/data/weather.json web/public/data/stories.json "$tmp/"
           cd "$tmp"
           git init -q -b data
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add weather.json
+          git add weather.json stories.json
           git commit -q -m "Data update $(date -u +%Y-%m-%dT%H:%MZ)"
           git push -q --force "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git" data
 

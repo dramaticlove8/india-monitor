@@ -15,8 +15,17 @@ function whatsappLink(story: Story, lang: Lang): string {
   return `https://wa.me/?text=${encodeURIComponent(text)}`;
 }
 
+/** Real stories are shown in the one language the source wrote them in, never translated. */
+const WRITTEN_IN: Record<Lang, { en: string; hi: string }> = {
+  hi: { en: 'In Hindi', hi: 'हिंदी में' },
+  en: { en: 'In English', hi: 'अंग्रेज़ी में' },
+};
+
 export function storyCard(story: Story, lang: Lang, opts: { showRank?: boolean; sample?: boolean } = {}): string {
   const url = safeUrl(story.source.url);
+  // `lang` on the text so screen readers and fonts use the story's own language.
+  const textLang = story.lang ? ` lang="${story.lang}"` : '';
+  const otherLang = story.lang && story.lang !== lang ? `<span class="chip chip--lang">${esc(WRITTEN_IN[story.lang][lang])}</span>` : '';
   return `
     <article class="story" id="story-${esc(story.id)}">
       ${opts.showRank ? `<span class="story__rank" aria-hidden="true">${story.rank}</span>` : ''}
@@ -24,10 +33,11 @@ export function storyCard(story: Story, lang: Lang, opts: { showRank?: boolean; 
         <div class="story__chips">
           ${stateLabel(story.state, lang)}
           <span class="chip">${esc(topicName(story.topic, lang))}</span>
+          ${otherLang}
           ${opts.sample ? '<span class="chip chip--sample">SAMPLE</span>' : ''}
         </div>
-        <h3 class="story__headline">${esc(pick(story.headline, lang))}</h3>
-        <p class="story__summary">${esc(pick(story.summary, lang))}</p>
+        <h3 class="story__headline"${textLang}>${esc(pick(story.headline, lang))}</h3>
+        <p class="story__summary"${textLang}>${esc(pick(story.summary, lang))}</p>
         ${story.confirmed ? '' : `<p class="story__unconfirmed">${esc(t('unconfirmed', lang))}</p>`}
         <div class="story__meta">
           <a class="story__source" href="${esc(url)}" target="_blank" rel="noopener noreferrer">

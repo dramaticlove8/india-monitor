@@ -22,5 +22,5 @@ export function searchPage(data: AppData, query: string, lang: Lang): string {
   return `
     <a class="back" href="#/">${esc(t('back', lang))}</a>
     <h1 class="page-head">${esc(t('searchTitle', lang))} “${esc(query)}”</h1>
-    ${results.length ? storyList(results, lang, { sample: data.sample }) : `<p class="empty">${esc(t('searchNone', lang))}</p>`}`;
+    ${results.length ? storyList(results, lang, { sample: data.storiesSample }) : `<p class="empty">${esc(t('searchNone', lang))}</p>`}`;
 }

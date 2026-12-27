@@ -43,3 +43,29 @@ node pipeline/weather-forecast.mjs --contact https://github.com/OWNER/REPO
 - **What it takes:** temperature, humidity, wind speed and direction, and sky right now; rain expected in the next 6 hours (MET Norway gives no "chance of rain %" for India, so we show the amount); and the next-24-hour high and low, **worked out by us** from the hourly values. The card says so, as MET Norway's terms ask for derived numbers.
 - **Credit:** "Data from MET Norway (CC BY 4.0)", shown in every card and under the map. Commercial use is allowed.
 - **Test first:** `--limit 3` fetches 3 places and prints them without changing the file.
+
+## news.mjs
+
+Real news stories → `web/public/data/stories.json`. Sources and why: [docs/news-sources.md](../docs/news-sources.md).
+
+```powershell
+node pipeline/news.mjs
+```
+
+1. Reads three free feeds, one request each, with a User-Agent that names this project: **BBC News** India page (English), **BBC News हिंदी**, and **Reserve Bank of India** press releases.
+2. Keeps India stories only (BBC's feeds also cover other countries) and drops routine RBI notices (auctions, weekly figures, penalties…).
+3. Finds the state from place names in the headline and summary: state names (English and Hindi, from `web/src/data/states.ts`), big cities (`places.json`) and district names. Exactly one state found → that state; none or several → "national" (no dot on the map). A place name found in two states (Aurangabad, Bilaspur…) is not used.
+4. Picks a topic from simple word lists (RBI is always "economy"; otherwise "general" if nothing fits).
+5. Keeps the last 7 days, newest first, at most 40, and writes `sample: false`, the list of sources with their terms pages, and the stories.
+6. If a feed cannot be read, that source's stories from the last run are kept.
+
+What it never does: rewrite, shorten (BBC), translate or summarise a story. BBC's terms require the feed unchanged; RBI's allow reproduction "without modification". Each story is shown in the one language its source wrote it in; `lang` says which.
+
+Test without the internet on feed files already on disk (`bbc-india.xml`, `bbc-hindi.xml`, `rbi-press.xml` in one folder):
+
+```powershell
+node pipeline/news.mjs --offline C:\path\to\feeds --out C:\path\to\copy-of-stories.json --now 2026-12-27T17:00:00Z
+```
+
+Add `--debug` to see which place names each story matched.
+
