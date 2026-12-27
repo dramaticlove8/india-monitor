@@ -68,6 +68,12 @@ Follows the build plan in the project draft. Tick items as they are done.
   - [x] `ports.json`: 12 major ports, 25 other seaports, 21 harbours, from two saved OSM downloads (`npm run ports`)
   - [x] Map layer: anchor markers (bigger for major ports), names as you zoom in without overlaps, tap card, key and source line, English and Hindi
   - [ ] Later: Hindi names for more ports (official source), the 2 major ports not yet operational, NGA World Port Index when its site can be read
+- [ ] Internet layer
+  - [x] Sources checked (`docs/outage-sources.md`): SFLC.in tracker (CC BY-NC-SA 4.0) and Cloudflare Radar (CC BY-NC 4.0) usable with credit; IODA needs permission
+  - [x] Job `pipeline/outages.mjs` (SFLC.in list + "Active" list + recent entry pages, cached; Cloudflare Radar API with a read-only token) → `outages.json`, every scheduled run
+  - [x] Map layer: states shaded (ongoing / ended in the last 7 days) with an icon, tap card with the source's own words and link, national/network notice under the map, legend and source line, English and Hindi
+  - [ ] Cloudflare Radar token added as a GitHub secret by the owner (until then only SFLC.in is read)
+  - [ ] Later: ask IODA (Georgia Tech) for permission to show its state-level signals
 - [ ] Hindi names for districts (district names show in English for now)
 - [ ] More towns and famous places in `web/public/data/places.json`
 - [ ] More detailed borders for close zoom (the current source file is coarse)

@@ -10,6 +10,7 @@ import { getState } from '../data/states';
 import { esc, formatTime, safeUrl } from '../lib/html';
 import { pick, t, topicName } from '../lib/i18n';
 import { countByState } from './indiaMap';
+import { internetLayer } from './internetLayer';
 import { MAP_LAYERS, bindLayersControl, layerOn, layersControl } from './mapLayers';
 import {
   BADGE, activeWarnings, badgeSvg, badgeWidth, isStale, levelRank, loadWeather, topLevel, warnLegend, warnPop,
@@ -137,6 +138,7 @@ export function liveMapShell(data: AppData, lang: Lang): string {
         ${portsLegend(lang)}
         <p class="livemap__wxsrc livemap__portsrc"></p>
       </div>
+      <div class="livemap__net" hidden></div>
       <p class="livemap__hint">${esc(t('mapHintFull', lang))}</p>
       <p class="livemap__src">${esc(t('mapSource', lang))} ${esc(t('mapSourceNeighbours', lang))}</p>
     </section>`;
@@ -417,6 +419,19 @@ export async function mountLiveMap(
   const g = svgEl.querySelector<SVGGElement>('.zoomable')!;
   const placesG = svgEl.querySelector<SVGGElement>('.places')!;
   const dotEls = [...svgEl.querySelectorAll<SVGGElement>('.dot')].map((el, i) => ({ el, xy: dotItems[i].xy }));
+
+  // ---- Internet layer (internetLayer.ts): states the source names, plus a national notice under the map
+  const net = internetLayer({
+    section, group: svgEl.querySelector<SVGGElement>('.layer-internet')!, features, path, lang,
+    openPop: (html, el) => {
+      hideTip();
+      clearActive();
+      pop.innerHTML = html;
+      pop.hidden = false;
+      pop.querySelector<HTMLButtonElement>('.pop__close')!.focus();
+      el?.classList.add('is-active');
+    },
+  });
 
   // ---- weather badges: weather.json is fetched the first time the layer is switched on
   type Badge = { c: CityWeather; el: SVGGElement; x: number; y: number; w: number; minK: number };
@@ -714,6 +729,7 @@ export async function mountLiveMap(
     const px = ctm.a; // screen pixels per map unit at zoom 1
     const s = 1 / px; // map units per screen pixel: keeps markers and text a fixed screen size
     const k = transform.k;
+    net.resize(s / k);
     const rect = svgEl.getBoundingClientRect();
     const viewW = rect.width;
     const viewH = rect.height;
@@ -896,9 +912,11 @@ export async function mountLiveMap(
   // ---- Layers panel
   ensureWeather();
   ensurePorts();
+  net.sync();
   bindLayersControl(section, () => {
     ensureWeather();
     ensurePorts();
+    net.sync();
     applyLayers(section);
     scheduleUpdate();
   });
@@ -933,6 +951,7 @@ export async function mountLiveMap(
       const n = counts.get(code) ?? 0;
       html = `<strong>${esc(s ? pick(s.name, lang) : code)}</strong><span>${n} ${esc(t(n === 1 ? 'storyCountOne' : 'storiesCount', lang))}${alertStates.has(code) ? ` · ⚠ ${esc(t('alertTitle', lang))}` : ''}</span>`;
     }
+    if (!html && !dotId) html = net.tip(target);
     if (!html && country) {
       const name = neighbourNames.get(country);
       if (name) html = `<strong>${esc(name)}</strong><span>${esc(t('legendNeighbour', lang))}</span>`;
@@ -995,6 +1014,7 @@ export async function mountLiveMap(
       target.closest('.wxw-d')!.classList.add('is-active');
       return;
     }
+    if (net.activate(target)) return;
     const code = target.closest('.st')?.getAttribute('data-code');
     const inDistrict = at && code ? districtAt(at.x, at.y) : null;
     if (inDistrict && weather) {
@@ -1042,7 +1062,7 @@ export async function mountLiveMap(
     el?.classList.add('is-active');
   }
   function clearActive() {
-    svgEl.querySelectorAll('.dot.is-active, .wx.is-active, .wxw-d.is-active, .pt.is-active').forEach((d) => d.classList.remove('is-active'));
+    svgEl.querySelectorAll('.dot.is-active, .wx.is-active, .wxw-d.is-active, .pt.is-active, .net-st.is-active').forEach((d) => d.classList.remove('is-active'));
   }
 
   pop.addEventListener('click', (e) => {

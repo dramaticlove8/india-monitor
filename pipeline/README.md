@@ -69,3 +69,23 @@ node pipeline/news.mjs --offline C:\path\to\feeds --out C:\path\to\copy-of-stori
 
 Add `--debug` to see which place names each story matched.
 
+## outages.mjs
+
+Internet shutdowns and outages affecting India → `web/public/data/outages.json`. Sources and why: [docs/outage-sources.md](../docs/outage-sources.md).
+
+```powershell
+node pipeline/outages.mjs
+```
+
+1. **SFLC.in Internet Shutdowns Tracker** (CC BY-NC-SA 4.0): reads page 1 of the public list (newest first) and the list filtered to "Active", then the pages of entries listed in the last 60 days or still active, one at a time with a 1.5 s pause and a User-Agent that names this project. Ended entries are saved in `pipeline/.cache/sflc/` (not in git) and never read twice. SFLC.in's times have no time zone; they are read as India time.
+2. **Cloudflare Radar** (CC BY-NC 4.0): one API request for India outages in the last 7 days. Needs a free read-only token (Account → Radar → Read) in the environment variable `CLOUDFLARE_RADAR_TOKEN`; on GitHub it is the secret of the same name. Without it, this source is skipped and marked as not checked.
+3. Keeps what is ongoing or ended in the last 7 days. SFLC.in entries still "Active" more than 14 days after they were listed get `stale: true` (shown greyed as "not updated"; their pages are cached too, so they are not read every run). A state is given only when the source names it (SFLC.in's state column; for Cloudflare, a state name in its `scope` text). Others are national or network notices.
+4. Writes `sample: false`, the sources (with licence and whether they worked) and the events. If a source fails, its events from the last real run are kept.
+
+What it never does: state a cause, or change the source's words. Only SFLC.in's own description and "Preventive"/"Reactive" label, and Cloudflare's own cause label, are copied.
+
+Test without the internet on files already on disk (`sflc-list.html`, optional `sflc-active.html`, `sflc-<id>.html` entry pages, `cloudflare.json`):
+
+```powershell
+node pipeline/outages.mjs --offline C:\path\to\files --out C:\path\to\copy-of-outages.json --now 2026-12-28T06:00:00Z
+```

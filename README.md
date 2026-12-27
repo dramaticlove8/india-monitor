@@ -38,6 +38,7 @@ india monitor/
     │       ├── alerts.json
     │       ├── weather.json   ← weather badges for the map (SAMPLE now; see "Weather layer" below)
     │       ├── ports.json     ← seaports for the Ports layer (made by `npm run ports` from OpenStreetMap; ODbL; don't edit)
+    │       ├── outages.json   ← internet shutdowns and outages (see "Internet layer" below)
     │       └── market.json
     └── src/
         ├── main.ts        ← starts the app
@@ -47,14 +48,15 @@ india monitor/
         ├── components/    ← pieces of the page (top bar, map, story card…)
         │   ├── mapLayers.ts ← the list of map layers in the Layers panel (add new layers here)
         │   ├── weatherLayer.ts ← the Weather layer: badges, icons, detail card
-        │   └── portsLayer.ts ← the Ports layer: anchor markers, card, key
+        │   ├── portsLayer.ts ← the Ports layer: anchor markers, card, key
+        │   └── internetLayer.ts ← the Internet layer: shaded states, icons, card, national notice
         ├── pages/         ← whole screens (home, state, search, info pages)
         └── styles/        ← CSS
 ```
 
-The `pipeline/` folder next to `web/` holds the small programs that fetch official data and write the JSON files in `web/public/data/`. `weather-warnings.mjs` copies official weather warnings from SACHET, `weather-forecast.mjs` gets city and district weather from MET Norway, and `news.mjs` gets real news from BBC News, BBC News Hindi and RBI (sources and their terms: `docs/news-sources.md`). **They run on a free schedule on GitHub** (`.github/workflows/update-data.yml`): warnings and news every 30 minutes, weather every 3 hours. The latest `weather.json` and `stories.json` are kept on the repo's `data` branch, and each run rebuilds the site and sends it to **https://india-monitor.pages.dev** (Cloudflare Pages; public test version, not listed by search engines; see `docs/hosting.md`). SAMPLE alerts are never shown (`alerts.json` with `sample: true` is ignored), so no made-up "Official warning" can appear.
+The `pipeline/` folder next to `web/` holds the small programs that fetch official data and write the JSON files in `web/public/data/`. `weather-warnings.mjs` copies official weather warnings from SACHET, `weather-forecast.mjs` gets city and district weather from MET Norway, `news.mjs` gets real news from BBC News, BBC News Hindi and RBI (sources and their terms: `docs/news-sources.md`), and `outages.mjs` gets internet shutdowns and outages from SFLC.in and Cloudflare Radar (`docs/outage-sources.md`). **They run on a free schedule on GitHub** (`.github/workflows/update-data.yml`): warnings and news every 30 minutes, weather every 3 hours. The latest `weather.json` and `stories.json` are kept on the repo's `data` branch, and each run rebuilds the site and sends it to **https://india-monitor.pages.dev** (Cloudflare Pages; public test version, not listed by search engines; see `docs/hosting.md`). SAMPLE alerts are never shown (`alerts.json` with `sample: true` is ignored), so no made-up "Official warning" can appear.
 
-Code: https://github.com/dramaticlove8/india-monitor, licensed **AGPL-3.0**. The licence covers our own code only. Data from others keeps its own licence and credit: map data (udit-001/india-maps-data), Natural Earth, GeoNames (CC BY 4.0), MET Norway (CC BY 4.0), SACHET/NDMA alerts, the LGD district list, and OpenStreetMap (ports; `web/public/data/ports.json` is published under the ODbL, the same licence as its OSM source).
+Code: https://github.com/dramaticlove8/india-monitor, licensed **AGPL-3.0**. The licence covers our own code only. Data from others keeps its own licence and credit: map data (udit-001/india-maps-data), Natural Earth, GeoNames (CC BY 4.0), MET Norway (CC BY 4.0), SACHET/NDMA alerts, the LGD district list, OpenStreetMap (ports; `web/public/data/ports.json` is published under the ODbL, the same licence as its OSM source), SFLC.in's Internet Shutdowns Tracker (CC BY-NC-SA 4.0, so `outages.json` is CC BY-NC-SA 4.0 too) and Cloudflare Radar (CC BY-NC 4.0).
 
 ## Run it on your computer
 
@@ -127,6 +129,16 @@ Switch on **Ports** in the map's Layers panel (group "Transport and infrastructu
 - Names appear as you zoom in, only where they don't cover another label. Tap a port for its kind, state, who runs it (official authority for major ports; operator as tagged on OpenStreetMap for others), the UN port code if known, and links to OpenStreetMap and the Ministry page.
 - Data: `web/public/data/ports.json` (58 ports), made once by `npm run ports` (`web/scripts/prepare-ports.mjs`) from two saved OpenStreetMap downloads in `web/map-source/ports/` (see `SOURCE.md` there). Which OSM features count as ports is a hand list in that script. Positions and the few Hindi names (OSM `name:hi`) come from OSM; nothing is filled in from memory. Sources and their terms: `docs/ports-sources.md`.
 - Deendayal (Kandla) and Visakhapatnam have no named OSM point for the whole port, so their markers sit at a named terminal inside the port, and the card says so.
+
+## Internet layer
+
+Switch on **Internet** in the map's Layers panel (under Transport and infrastructure). It shows where internet access in India was down or disrupted in the last 7 days.
+
+- **States named by the source** are shaded pink, with a small "no signal" icon so tiny states such as Delhi can be seen: filled = ongoing, hatched with a dashed edge = ended in the last 7 days, grey = still marked "Active" by SFLC.in but listed more than 14 days ago and never updated (some date from 2021; the card says it may have ended long ago). Tap one for a card: what happened, since when (or the date it was listed), ongoing or ended, area, network, the source's own label and its own words, and links to the source and, if there is one, the official order.
+- **Outages that name no state** (all of India or one network) are listed under the map as a notice. We never shade a state we would have to guess.
+- **We never add a cause.** The card shows only the source's own words: SFLC.in's description and its "Preventive"/"Reactive" label, or Cloudflare Radar's own cause label (for example "Government directed"), marked as that source's label.
+- Sources, both non-commercial licences with credit (details: `docs/outage-sources.md`): **SFLC.in Internet Shutdowns Tracker** (ordered shutdowns, state and district; built from news reports and orders, so new entries can be days late; an entry stays "ongoing" while SFLC.in lists it as "Active", and the card says so) and **Cloudflare Radar** (confirmed outages, mostly country and network level; needs the free read-only `CLOUDFLARE_RADAR_TOKEN` GitHub secret, otherwise it is skipped and marked "not checked this time"). IODA (Georgia Tech) would give state-level signals but needs permission.
+- Data: `web/public/data/outages.json`, written by `pipeline/outages.mjs` on every scheduled run and fetched only when someone switches the layer on.
 
 ## Rules we follow (from the draft)
 

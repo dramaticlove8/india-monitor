@@ -101,6 +101,35 @@ const PAGES: Record<string, Info> = {
         ],
       },
       {
+        heading: { en: 'Internet outages', hi: 'इंटरनेट रुकावटें' },
+        items: [
+          {
+            name: 'SFLC.in Internet Shutdowns Tracker',
+            url: 'https://internetshutdowns.in/india-shutdowns/',
+            terms: 'https://sflc.in/terms-and-conditions/',
+            what: {
+              en: 'Internet shutdowns ordered in India, by state and district; listed from news reports and orders, so new ones can appear days late.',
+              hi: 'भारत में आदेश से हुई इंटरनेट बंदी, राज्य और ज़िलेवार; ख़बरों और आदेशों से दर्ज, इसलिए नई बंदी कुछ दिन बाद दिख सकती है।',
+            },
+          },
+          {
+            name: 'Cloudflare Radar',
+            url: 'https://radar.cloudflare.com/outage-center',
+            terms: 'https://developers.cloudflare.com/radar/',
+            what: {
+              en: 'Internet outages confirmed by Cloudflare, mostly for all of India or one network.',
+              hi: 'Cloudflare की पुष्टि वाली इंटरनेट रुकावटें, ज़्यादातर पूरे भारत या एक नेटवर्क के लिए।',
+            },
+          },
+        ],
+        paragraphs: [
+          {
+            en: 'Both are free for non-commercial use with credit (SFLC.in: CC BY-NC-SA 4.0; Cloudflare Radar: CC BY-NC 4.0). Our outages file is shared under CC BY-NC-SA 4.0, like SFLC.in’s data. We show only the sources’ own words and never add a cause.',
+            hi: 'दोनों बिना कारोबारी इस्तेमाल के लिए श्रेय देकर मुफ़्त हैं (SFLC.in: CC BY-NC-SA 4.0; Cloudflare Radar: CC BY-NC 4.0)। हमारी रुकावटों वाली फ़ाइल SFLC.in के डेटा की तरह CC BY-NC-SA 4.0 के तहत साझा है। हम सिर्फ़ स्रोतों के अपने शब्द दिखाते हैं और अपनी तरफ़ से कोई कारण नहीं जोड़ते।',
+          },
+        ],
+      },
+      {
         heading: { en: 'Map', hi: 'नक्शा' },
         items: [
           {

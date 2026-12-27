@@ -1,0 +1,373 @@
+// Internet outages job: where internet access in India is down or disrupted → web/public/data/outages.json
+//
+//   node pipeline/outages.mjs                   read both sources live and write the file
+//   node pipeline/outages.mjs --offline <dir> [--out <file>] [--now <ISO time>]
+//                                               test on files already on disk: <dir> holds
+//                                               sflc-list.html, sflc-active.html (optional), sflc-<id>.html (entry pages) and
+//                                               cloudflare.json (an API answer); a missing file = that source fails
+//
+// Sources (terms checked on each source's own pages, 28 Dec 2026; see docs/outage-sources.md):
+//   - SFLC.in Internet Shutdowns Tracker (internetshutdowns.in): shutdowns ordered in India, with
+//     state and district. CC BY-NC-SA 4.0 (sflc.in/terms-and-conditions). robots.txt allows all.
+//     No API: the job reads page 1 of the public list (newest first), the list filtered to
+//     "Active", and the pages of recent
+//     entries, one at a time with a pause. Ended entries are saved in pipeline/.cache/sflc/
+//     so they are read only once. Because of share-alike, outages.json is CC BY-NC-SA 4.0 too.
+//   - Cloudflare Radar outage annotations (api.cloudflare.com/client/v4/radar/annotations/outages):
+//     outages Cloudflare has confirmed, mostly per country and network. CC BY-NC 4.0
+//     (developers.cloudflare.com/radar). Needs a free read-only API token in the environment
+//     variable CLOUDFLARE_RADAR_TOKEN (a GitHub Actions secret; never in code). Without it this
+//     source is skipped.
+//
+// Rules this job keeps:
+//   - Never states a cause. Only the source's own wording (description, "Preventive"/"Reactive",
+//     Cloudflare's own cause label) is copied, unchanged.
+//   - A state is given only when the source names it. Cloudflare outages that name no state are
+//     national or network notices.
+//   - Keeps what is ongoing, or ended in the last 7 days. SFLC.in entries still marked "Active" more
+//     than 14 days after they were listed (some date from 2021) get `stale: true`: the site shows
+//     them greyed as "marked Active, not updated", never as "down now". If a source fails, its events from the
+//     last run are kept and the failure is noted in `sources`.
+// Uses only Node 20+ built-ins: no packages.
+
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+
+const ROOT = new URL('../', import.meta.url);
+const USER_AGENT = 'IndiaMonitor-outages/0.1 (+https://github.com/dramaticlove8/india-monitor)';
+const KEEP_DAYS = 7;
+/** An SFLC.in entry still marked "Active" this long after it was listed is shown as "not updated" (greyed). */
+const STALE_DAYS = 14;
+const DAY = 86400000;
+const SFLC_BASE = 'https://internetshutdowns.in';
+const SFLC_LIST = `${SFLC_BASE}/india-shutdowns/`;
+const SFLC_GAP_MS = 1500;
+const CF_API = 'https://api.cloudflare.com/client/v4/radar/annotations/outages';
+
+const SOURCES = {
+  sflc: {
+    id: 'sflc',
+    name: 'SFLC.in Internet Shutdowns Tracker',
+    url: SFLC_LIST,
+    licence: 'CC BY-NC-SA 4.0',
+    licenceUrl: 'https://creativecommons.org/licenses/by-nc-sa/4.0/',
+    terms: 'https://sflc.in/terms-and-conditions/',
+  },
+  cloudflare: {
+    id: 'cloudflare',
+    name: 'Cloudflare Radar',
+    url: 'https://radar.cloudflare.com/outage-center',
+    licence: 'CC BY-NC 4.0',
+    licenceUrl: 'https://creativecommons.org/licenses/by-nc/4.0/',
+    terms: 'https://developers.cloudflare.com/radar/',
+  },
+};
+
+// ---------- command line
+
+const args = process.argv.slice(2);
+const opt = (name) => {
+  const i = args.indexOf(name);
+  return i >= 0 ? args[i + 1] : undefined;
+};
+const toUrl = (p) => new URL(`file:///${p.replace(/\\/g, '/').replace(/^\/+/, '')}`);
+const offlineDir = opt('--offline') ? toUrl(opt('--offline').replace(/[\\/]*$/, '/')) : null;
+const outFile = opt('--out') ? toUrl(opt('--out')) : new URL('web/public/data/outages.json', ROOT);
+const now = opt('--now') ? new Date(opt('--now')) : new Date();
+const CACHE = new URL('pipeline/.cache/sflc/', ROOT);
+
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+
+// ---------- states
+
+/** State names → code, from the site's own list, plus the other spellings SFLC.in uses. */
+function loadStateNames() {
+  const src = readFileSync(new URL('web/src/data/states.ts', ROOT), 'utf8');
+  const map = new Map();
+  for (const m of src.matchAll(/code: '([A-Z]{2})', name: \{ en: '([^']+)'/g)) map.set(norm(m[2]), m[1]);
+  const EXTRA = {
+    'jammu & kashmir': 'JK', 'j&k': 'JK', 'nct of delhi': 'DL', 'new delhi': 'DL', uttrakhand: 'UK', uttaranchal: 'UK',
+    orissa: 'OD', pondicherry: 'PY', 'andaman & nicobar islands': 'AN', 'andaman and nicobar': 'AN',
+    'dadra and nagar haveli': 'DH', 'daman and diu': 'DH',
+  };
+  for (const [k, v] of Object.entries(EXTRA)) map.set(k, v);
+  return map;
+}
+function norm(s) {
+  return s.toLowerCase().replace(/\s+/g, ' ').trim();
+}
+const STATE_NAMES = loadStateNames();
+
+/** Every state named in a free text (Cloudflare's `scope`), longest names first. */
+function statesInText(text) {
+  if (!text) return [];
+  let rest = ` ${text.toLowerCase()} `;
+  const found = new Set();
+  for (const [name, code] of [...STATE_NAMES].sort((a, b) => b[0].length - a[0].length)) {
+    const re = new RegExp(`(^|[^a-z])${name.replace(/[.*+?^${}()|[\]\\&]/g, '\\$&')}(?=$|[^a-z])`);
+    if (re.test(rest)) {
+      found.add(code);
+      rest = rest.replace(re, '$1 ');
+    }
+  }
+  return [...found];
+}
+
+// ---------- small HTML helpers
+
+const ENTITIES = { amp: '&', lt: '<', gt: '>', quot: '"', apos: "'", nbsp: ' ', rsquo: '’', lsquo: '‘', rdquo: '”', ldquo: '“', ndash: '–', mdash: '—' };
+function text(html) {
+  return html
+    .replace(/<[^>]+>/g, ' ')
+    .replace(/&#x([0-9a-f]+);/gi, (_, h) => String.fromCodePoint(parseInt(h, 16)))
+    .replace(/&#(\d+);/g, (_, d) => String.fromCodePoint(Number(d)))
+    .replace(/&([a-z]+);/gi, (m, n) => ENTITIES[n.toLowerCase()] ?? m)
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+const MONTHS = { jan: 0, feb: 1, mar: 2, apr: 3, may: 4, jun: 5, jul: 6, aug: 7, sep: 8, oct: 9, nov: 10, dec: 11 };
+/** "13 Dec 2026" or "13 Dec 2026 17:00", India time (SFLC.in gives no zone; it is an Indian site). */
+function parseIst(s) {
+  const m = s?.match(/(\d{1,2})\s+([A-Za-z]{3})[a-z]*\s+(\d{4})(?:\s+(\d{1,2}):(\d{2}))?/);
+  if (!m || MONTHS[m[2].toLowerCase()] === undefined) return null;
+  const utc = Date.UTC(+m[3], MONTHS[m[2].toLowerCase()], +m[1], +(m[4] ?? 0), +(m[5] ?? 0)) - 5.5 * 3600000;
+  return new Date(utc);
+}
+
+// ---------- SFLC.in
+
+async function getText(url) {
+  const res = await fetch(url, { headers: { 'User-Agent': USER_AGENT, Accept: 'text/html' }, signal: AbortSignal.timeout(30000) });
+  if (!res.ok) throw new Error(`${url}: HTTP ${res.status}`);
+  return res.text();
+}
+
+/** Rows of the list page: [{id, path, state, districts, network, nature, published, status, orderUrl, description}] */
+function readList(html) {
+  const rows = [];
+  const re = /<tr class="expandable-row"[^>]*>([\s\S]*?)<\/tr>\s*<tr class="description-row"[^>]*>([\s\S]*?)<\/tr>/g;
+  for (const m of html.matchAll(re)) {
+    const cells = [...m[1].matchAll(/<td>([\s\S]*?)<\/td>/g)].map((c) => c[1]);
+    const link = cells[0]?.match(/href="(\/india-shutdowns\/(\d+)\/[^"]*)"/);
+    if (!link || cells.length < 7) continue;
+    const order = cells[6].match(/href="([^"]+)"/);
+    rows.push({
+      id: link[2],
+      path: link[1],
+      state: text(cells[0]),
+      districts: text(cells[1]),
+      network: text(cells[2]),
+      nature: text(cells[3]),
+      published: text(cells[4]),
+      status: text(cells[5]),
+      orderUrl: order ? new URL(order[1], SFLC_BASE).href : null,
+      description: text(m[2]),
+    });
+  }
+  return rows;
+}
+
+/** From an entry page: the shutdown window and duration, exactly as written. */
+function readEntry(html) {
+  const field = (label) => {
+    const m = html.match(new RegExp(`<th>\\s*${label}\\s*</th>\\s*<td>([\\s\\S]*?)</td>`, 'i'));
+    return m ? text(m[1]) : '';
+  };
+  const window = field('Shutdown Window');
+  const [from, to] = window.split(/\s+-\s+/);
+  // Some entries have no times at all ("- - Present"): then there is no window to show.
+  const hasTime = /\d/.test(window);
+  return { window: hasTime ? window : '', from: hasTime ? from?.trim() || '' : '', to: hasTime ? to?.trim() || '' : '', duration: field('Duration \\(hours\\)'), status: field('Status') };
+}
+
+async function entryPage(row, live, stale) {
+  const name = `sflc-${row.id}.html`;
+  if (offlineDir) {
+    const f = new URL(name, offlineDir);
+    return existsSync(f) ? readFileSync(f, 'utf8') : null;
+  }
+  // The cache name includes the status, so an entry is read again when SFLC.in changes it to "Ended".
+  const cached = new URL(`sflc-${row.id}-${/active/i.test(row.status) ? 'active' : 'ended'}.html`, CACHE);
+  if (existsSync(cached)) return readFileSync(cached, 'utf8');
+  await sleep(SFLC_GAP_MS);
+  const html = await getText(new URL(row.path, SFLC_BASE).href);
+  // Ended entries do not change any more, and old "Active" ones have not been updated in weeks,
+  // so both are kept; recent active ones are read again next time.
+  if (!/active/i.test(row.status) || stale) {
+    mkdirSync(CACHE, { recursive: true });
+    writeFileSync(cached, html);
+  }
+  live.fetched++;
+  return html;
+}
+
+async function fromSflc() {
+  const live = { fetched: 0 };
+  let html;
+  if (offlineDir) {
+    const f = new URL('sflc-list.html', offlineDir);
+    if (!existsSync(f)) throw new Error('sflc-list.html not found');
+    html = readFileSync(f, 'utf8');
+  } else {
+    html = await getText(SFLC_LIST);
+    live.fetched++;
+  }
+  const rows = readList(html);
+  if (!rows.length) throw new Error('no rows found on the list page (page layout changed?)');
+  // Older entries still marked active are not on page 1: SFLC.in's own "Active" filter lists them.
+  let activeHtml = null;
+  if (offlineDir) {
+    const f = new URL('sflc-active.html', offlineDir);
+    if (existsSync(f)) activeHtml = readFileSync(f, 'utf8');
+  } else {
+    await sleep(SFLC_GAP_MS);
+    activeHtml = await getText(`${SFLC_LIST}?status=active`);
+    live.fetched++;
+  }
+  if (activeHtml) for (const r of readList(activeHtml)) if (!rows.some((x) => x.id === r.id)) rows.push(r);
+  const events = [];
+  const cutoff = now.getTime() - KEEP_DAYS * DAY;
+  for (const row of rows) {
+    const published = parseIst(row.published);
+    const active = /active/i.test(row.status);
+    // The list is newest first. Entries published more than 60 days ago can only matter if still active.
+    if (!active && published && published.getTime() < now.getTime() - 60 * DAY) continue;
+    const stale = active && !!published && published.getTime() < now.getTime() - STALE_DAYS * DAY;
+    const page = await entryPage(row, live, stale);
+    const entry = page ? readEntry(page) : { window: '', from: '', to: '', duration: '', status: '' };
+    // Start time only from the shutdown window. Without one, only the date it was listed is known.
+    const start = parseIst(entry.from);
+    const end = active ? null : parseIst(entry.to);
+    const ongoing = active || /active/i.test(entry.status);
+    // Keep: ongoing, or ended in the last 7 days. With no end time, the published date decides.
+    const lastSeen = end ?? (ongoing ? now : published);
+    if (!ongoing && (!lastSeen || lastSeen.getTime() < cutoff)) continue;
+    const code = STATE_NAMES.get(norm(row.state));
+    events.push({
+      id: `sflc-${row.id}`,
+      source: 'sflc',
+      kind: 'shutdown',
+      scope: code ? 'state' : 'national',
+      states: code ? [code] : [],
+      stateText: row.state,
+      places: row.districts && !/^na$/i.test(row.districts) ? row.districts : null,
+      start: start?.toISOString() ?? null,
+      end: end?.toISOString() ?? null,
+      listedOn: published ? new Date(published.getTime() + 5.5 * 3600000).toISOString().slice(0, 10) : null, // the date in India
+      ongoing,
+      // Still "Active" at SFLC.in, but listed more than 14 days ago and not updated since: shown greyed.
+      stale: ongoing && stale,
+      windowText: entry.window || null,
+      durationText: entry.duration || null,
+      network: row.network && !/^na$/i.test(row.network) ? row.network : null,
+      nature: row.nature || null,
+      cause: null,
+      text: row.description,
+      url: new URL(row.path, SFLC_BASE).href,
+      orderUrl: row.orderUrl,
+    });
+  }
+  console.log(`SFLC.in: ${rows.length} rows on page 1, ${live.fetched} pages read, ${events.length} kept`);
+  return events;
+}
+
+// ---------- Cloudflare Radar
+
+const CF_TYPES = new Set(['NATIONWIDE', 'REGIONAL', 'NETWORK', 'PLATFORM']);
+
+async function fromCloudflare() {
+  let body;
+  if (offlineDir) {
+    const f = new URL('cloudflare.json', offlineDir);
+    if (!existsSync(f)) throw new Error('cloudflare.json not found');
+    body = JSON.parse(readFileSync(f, 'utf8'));
+  } else {
+    const token = process.env.CLOUDFLARE_RADAR_TOKEN;
+    if (!token) throw new Error('skipped: no CLOUDFLARE_RADAR_TOKEN');
+    const url = `${CF_API}?location=IN&dateRange=${KEEP_DAYS}d&limit=100&format=json`;
+    const res = await fetch(url, { headers: { Authorization: `Bearer ${token}`, 'User-Agent': USER_AGENT, Accept: 'application/json' }, signal: AbortSignal.timeout(30000) });
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    body = await res.json();
+  }
+  if (body.success === false) throw new Error(`API error: ${JSON.stringify(body.errors ?? []).slice(0, 200)}`);
+  const list = body.result?.annotations ?? [];
+  const cutoff = now.getTime() - KEEP_DAYS * DAY;
+  const events = [];
+  for (const a of list) {
+    const locs = (a.locations ?? []).map((l) => String(l).toUpperCase());
+    if (locs.length && !locs.includes('IN')) continue;
+    const end = a.endDate ? new Date(a.endDate) : null;
+    if (end && end.getTime() < cutoff) continue;
+    const type = CF_TYPES.has(a.outage?.outageType) ? a.outage.outageType : null;
+    const states = statesInText(a.scope);
+    const networks = (a.asnsDetails ?? []).map((d) => (d.name ? `${d.name} (AS${d.asn})` : `AS${d.asn}`));
+    events.push({
+      id: `cf-${a.id}`,
+      source: 'cloudflare',
+      kind: 'outage',
+      scope: states.length ? 'state' : type === 'NETWORK' || type === 'PLATFORM' ? 'network' : 'national',
+      states,
+      stateText: a.scope || null,
+      places: null,
+      start: a.startDate ? new Date(a.startDate).toISOString() : null,
+      end: end?.toISOString() ?? null,
+      ongoing: !end,
+      windowText: null,
+      durationText: null,
+      network: networks.length ? networks.join(', ') : null,
+      outageType: type,
+      nature: null,
+      // Cloudflare's own label, copied as given (e.g. GOVERNMENT_DIRECTED, POWER_OUTAGE, UNKNOWN).
+      cause: a.outage?.outageCause || null,
+      text: a.description || '',
+      url: a.linkedUrl || SOURCES.cloudflare.url,
+      orderUrl: null,
+    });
+  }
+  console.log(`Cloudflare Radar: ${list.length} annotations, ${events.length} kept`);
+  return events;
+}
+
+// ---------- main
+
+let previous = null;
+try {
+  previous = JSON.parse(readFileSync(outFile, 'utf8'));
+} catch {
+  /* first run */
+}
+
+const sources = [];
+const events = [];
+for (const [id, run] of [['sflc', fromSflc], ['cloudflare', fromCloudflare]]) {
+  const info = { ...SOURCES[id], ok: true, checkedAt: now.toISOString() };
+  try {
+    events.push(...(await run()));
+  } catch (err) {
+    info.ok = false;
+    info.error = String(err.message ?? err);
+    console.log(`${SOURCES[id].name}: ${info.error}`);
+    // Keep this source's events from the last real run (never sample ones), still within 7 days.
+    if (previous && previous.sample === false) {
+      const keep = (previous.events ?? []).filter((e) => e.source === id && (e.ongoing || (e.end && Date.parse(e.end) >= now.getTime() - KEEP_DAYS * DAY)));
+      events.push(...keep);
+      const prevInfo = (previous.sources ?? []).find((s) => s.id === id);
+      if (prevInfo?.ok) info.checkedAt = prevInfo.checkedAt;
+      if (keep.length) console.log(`  kept ${keep.length} from the last run`);
+    }
+  }
+  sources.push(info);
+}
+
+events.sort((a, b) => Number(b.ongoing) - Number(a.ongoing) || (Date.parse(b.start ?? b.listedOn ?? 0) || 0) - (Date.parse(a.start ?? a.listedOn ?? 0) || 0));
+
+const out = {
+  sample: false,
+  generatedAt: now.toISOString(),
+  windowDays: KEEP_DAYS,
+  licence: 'CC BY-NC-SA 4.0 (because SFLC.in data is share-alike); Cloudflare Radar data CC BY-NC 4.0',
+  credit: 'SFLC.in Internet Shutdowns Tracker (CC BY-NC-SA 4.0); Cloudflare Radar (CC BY-NC 4.0)',
+  sources,
+  events,
+};
+writeFileSync(outFile, `${JSON.stringify(out, null, 1)}\n`);
+console.log(`Wrote ${events.length} events to ${outFile.pathname}`);

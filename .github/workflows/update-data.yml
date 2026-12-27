@@ -4,6 +4,9 @@
 #     forecasts every 6 hours and asks for no repeat request within 3 hours)
 #   - News (BBC News, BBC News Hindi, RBI press releases): on every run, so every
 #     30 minutes. Sources and their terms: docs/news-sources.md
+#   - Internet outages (SFLC.in shutdowns tracker, Cloudflare Radar): on every run.
+#     Sources and their terms: docs/outage-sources.md. Cloudflare Radar needs the
+#     CLOUDFLARE_RADAR_TOKEN secret (read-only); without it only SFLC.in is read.
 # After each run the site is rebuilt and sent to Cloudflare Pages, once the two
 # Cloudflare secrets exist (see docs/hosting.md). Until then the data is still
 # refreshed and kept on the `data` branch.
@@ -79,6 +82,11 @@ jobs:
               cp /tmp/stories.json web/public/data/stories.json
               echo "Restored stories.json from the data branch"
             fi
+            # outages.json: the outages job keeps a source's last events if that source fails.
+            if git show FETCH_HEAD:outages.json > /tmp/outages.json 2>/dev/null; then
+              cp /tmp/outages.json web/public/data/outages.json
+              echo "Restored outages.json from the data branch"
+            fi
           else
             echo "No data branch yet: starting from the file in main"
           fi
@@ -98,15 +106,23 @@ jobs:
         continue-on-error: true # a feed outage must not stop the weather update or the site
         run: node pipeline/news.mjs
 
+      - name: Internet outages (SFLC.in, Cloudflare Radar)
+        continue-on-error: true # an outage source failing must not stop the rest
+        env:
+          CLOUDFLARE_RADAR_TOKEN: ${{ secrets.CLOUDFLARE_RADAR_TOKEN }}
+        run: node pipeline/outages.mjs
+
       - name: Save the data on the data branch
         run: |
           tmp=$(mktemp -d)
           cp web/public/data/weather.json web/public/data/stories.json "$tmp/"
+          cp web/public/data/outages.json "$tmp/" # internet layer
           cd "$tmp"
           git init -q -b data
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add weather.json stories.json
+          git add outages.json # internet layer
           git commit -q -m "Data update $(date -u +%Y-%m-%dT%H:%MZ)"
           git push -q --force "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git" data
 

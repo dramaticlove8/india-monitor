@@ -96,8 +96,11 @@ export const MAP_LAYERS: MapLayer[] = [
     name: { en: 'Ports', hi: 'बंदरगाह' },
     about: { en: 'Major and other seaports (fixed places, not ships)', hi: 'बड़े और अन्य बंदरगाह (स्थायी जगहें, जहाज़ नहीं)' } },
   { id: 'power', group: 'infrastructure', ready: false, colour: '#fde047',
-    name: { en: 'Power and internet', hi: 'बिजली और इंटरनेट' },
-    about: { en: 'Power cuts and network outages', hi: 'बिजली कटौती और नेटवर्क बंद' } },
+    name: { en: 'Power cuts', hi: 'बिजली कटौती' },
+    about: { en: 'Where the power is out', hi: 'कहां बिजली गई है' } },
+  { id: 'internet', group: 'infrastructure', ready: true, colour: '#e879f9',
+    name: { en: 'Internet', hi: 'इंटरनेट' },
+    about: { en: 'Internet shutdowns and outages, last 7 days', hi: 'इंटरनेट बंद और ठप, पिछले 7 दिन' } },
 ];
 
 /** Which layers are switched on. Kept while the visitor moves between pages. */
