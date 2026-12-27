@@ -47,7 +47,8 @@ Follows the build plan in the project draft. Tick items as they are done.
   - [x] Weather job for MET Norway built (`pipeline/weather-forecast.mjs`): cities + 726 districts, cached, credited
   - [x] Public GitHub repo created (github.com/dramaticlove8/india-monitor, AGPL-3.0) and first live MET Norway run (27 Dec 2026, 9:43 pm IST): city and district weather is real, SAMPLE removed
   - [x] Free schedule on GitHub Actions: warnings every 30 min, weather every 3 h, data kept on the `data` branch
-  - [ ] Cloudflare account + 2 GitHub secrets + Access login wall (user's steps, `docs/hosting.md`), then the site redeploys after each run
+  - [x] Live test site, public by the owner's choice: https://india-monitor.pages.dev (redeployed after every scheduled run). Safety for the test phase: SAMPLE alerts never shown, a "Test version" strip, and search engines asked not to list it (noindex meta + `_headers`)
+  - [ ] Before launch or sharing: check map boundaries against Survey of India, real news, then remove noindex
   - [ ] Confirm from an official IMD/NDMA source how CAP severity words match IMD colours (until then show the word as issued)
   - [ ] Parent districts for the 52 districts created after 2011 (from an official source), or a newer district map
   - [ ] Later: rain by district, fog, cyclone track, monsoon line, forecast slider

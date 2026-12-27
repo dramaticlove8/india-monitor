@@ -18,7 +18,10 @@ export async function loadData(): Promise<AppData> {
     sample: stories.sample || alerts.sample || market.sample,
     generatedAt: stories.generatedAt,
     stories: [...stories.stories].sort((a, b) => a.rank - b.rank),
-    alerts: alerts.alerts,
+    // SAMPLE alerts are never shown: on a public site a made-up "Official warning"
+    // could be screenshotted and shared as real. Real official weather warnings
+    // (SACHET) show on the map's Weather layer.
+    alerts: alerts.sample ? [] : alerts.alerts,
     market,
   };
 }

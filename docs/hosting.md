@@ -1,8 +1,8 @@
-# Hosting: private test site on Cloudflare Pages
+# Hosting: test site on Cloudflare Pages
 
-The schedule (`.github/workflows/update-data.yml`) runs on GitHub for free and refreshes the data every 30 minutes (warnings) and every 3 hours (weather). Once the two secrets below exist, each run also rebuilds the site and sends it to **Cloudflare Pages**. A free **Cloudflare Access** login wall keeps the site private: only the email addresses you allow can open it.
+**Decision (27 Dec 2026):** the owner chose to keep the test site **public** at https://india-monitor.pages.dev. Cloudflare Access can't protect a `pages.dev` address with a hand-made Zero Trust app (only domains in your own account), so the steps in section 6 below are not used. Safety while testing: SAMPLE alerts are never shown, a "Test version" strip says the news is sample, and search engines are asked not to list the site (noindex). Remove the noindex at launch, after the Survey of India boundary check.
 
-Why private for now: the news stories are still SAMPLE, and the map boundaries must be checked against Survey of India before the site goes public.
+The schedule (`.github/workflows/update-data.yml`) runs on GitHub for free and refreshes the data every 30 minutes (warnings) and every 3 hours (weather). Once the two secrets below exist, each run also rebuilds the site and sends it to **Cloudflare Pages**.
 
 ## Steps only you can do (about 10 minutes)
 

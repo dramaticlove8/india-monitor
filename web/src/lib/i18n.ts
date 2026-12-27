@@ -6,8 +6,8 @@ const STRINGS = {
   appName: { en: 'India Monitor', hi: 'इंडिया मॉनिटर' },
   tagline: { en: 'Understand India today in two minutes', hi: 'दो मिनट में जानिए आज का भारत' },
   sampleBanner: {
-    en: 'Sample page. Example data, not real news.',
-    hi: 'नमूना पेज। उदाहरण के लिए डेटा, असली ख़बरें नहीं।',
+    en: 'Test version: the news stories are sample data, not real news. Weather and official weather warnings on the map are real.',
+    hi: 'टेस्ट वर्ज़न: ख़बरें नमूना डेटा हैं, असली ख़बरें नहीं। नक्शे पर मौसम और आधिकारिक मौसम चेतावनियां असली हैं।',
   },
   searchPlaceholder: { en: 'Search news', hi: 'ख़बरें खोजें' },
   searchLabel: { en: 'Search', hi: 'खोजें' },

@@ -50,7 +50,7 @@ india monitor/
         └── styles/        ← CSS
 ```
 
-The `pipeline/` folder next to `web/` holds the small programs that fetch official data and write the JSON files in `web/public/data/`. `weather-warnings.mjs` copies official weather warnings from SACHET, and `weather-forecast.mjs` gets city and district weather from MET Norway. **They run on a free schedule on GitHub** (`.github/workflows/update-data.yml`): warnings every 30 minutes, weather every 3 hours. The latest `weather.json` is kept on the repo's `data` branch, and each run rebuilds the site and sends it to a private Cloudflare Pages site once the Cloudflare secrets are added (steps in `docs/hosting.md`).
+The `pipeline/` folder next to `web/` holds the small programs that fetch official data and write the JSON files in `web/public/data/`. `weather-warnings.mjs` copies official weather warnings from SACHET, and `weather-forecast.mjs` gets city and district weather from MET Norway. **They run on a free schedule on GitHub** (`.github/workflows/update-data.yml`): warnings every 30 minutes, weather every 3 hours. The latest `weather.json` is kept on the repo's `data` branch, and each run rebuilds the site and sends it to **https://india-monitor.pages.dev** (Cloudflare Pages; public test version, not listed by search engines; see `docs/hosting.md`). SAMPLE alerts are never shown (`alerts.json` with `sample: true` is ignored), so no made-up "Official warning" can appear.
 
 Code: https://github.com/dramaticlove8/india-monitor, licensed **AGPL-3.0**. The licence covers our own code only. Data from others keeps its own licence and credit: map data (udit-001/india-maps-data), Natural Earth, GeoNames (CC BY 4.0), MET Norway (CC BY 4.0), SACHET/NDMA alerts and the LGD district list.
 
