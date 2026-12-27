@@ -7,6 +7,8 @@
 #   - Internet outages (SFLC.in shutdowns tracker, Cloudflare Radar): on every run.
 #     Sources and their terms: docs/outage-sources.md. Cloudflare Radar needs the
 #     CLOUDFLARE_RADAR_TOKEN secret (read-only); without it only SFLC.in is read.
+#   - Air quality (CPCB on data.gov.in, hourly readings): on every run. Needs the
+#     DATA_GOV_IN_KEY secret. Terms: docs/air-quality-sources.md
 # After each run the site is rebuilt and sent to Cloudflare Pages, once the two
 # Cloudflare secrets exist (see docs/hosting.md). Until then the data is still
 # refreshed and kept on the `data` branch.
@@ -91,6 +93,15 @@ jobs:
             echo "No data branch yet: starting from the file in main"
           fi
 
+      # Air quality: start from the last saved file, so a failed update keeps the old readings
+      # (the site marks readings older than 3 hours as old).
+      - name: Start from the latest air quality data
+        run: |
+          if git show FETCH_HEAD:air-quality.json > /tmp/air-quality.json 2>/dev/null; then
+            cp /tmp/air-quality.json web/public/data/air-quality.json
+            echo "Restored air-quality.json from the data branch"
+          fi
+
       - name: Official weather warnings (SACHET)
         if: steps.what.outputs.job == 'warnings' || steps.what.outputs.job == 'both'
         continue-on-error: true # a SACHET outage must not stop the weather update or the site
@@ -112,17 +123,25 @@ jobs:
           CLOUDFLARE_RADAR_TOKEN: ${{ secrets.CLOUDFLARE_RADAR_TOKEN }}
         run: node pipeline/outages.mjs
 
+      - name: Air quality (CPCB, data.gov.in)
+        continue-on-error: true # a data.gov.in outage must not stop the news, weather or the site
+        env:
+          DATA_GOV_IN_KEY: ${{ secrets.DATA_GOV_IN_KEY }}
+        run: node pipeline/air-quality.mjs
+
       - name: Save the data on the data branch
         run: |
           tmp=$(mktemp -d)
           cp web/public/data/weather.json web/public/data/stories.json "$tmp/"
           cp web/public/data/outages.json "$tmp/" # internet layer
+          cp web/public/data/air-quality.json "$tmp/" 2>/dev/null || true # air quality
           cd "$tmp"
           git init -q -b data
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add weather.json stories.json
           git add outages.json # internet layer
+          if [ -f air-quality.json ]; then git add air-quality.json; fi # air quality
           git commit -q -m "Data update $(date -u +%Y-%m-%dT%H:%MZ)"
           git push -q --force "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git" data
 

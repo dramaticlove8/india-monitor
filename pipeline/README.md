@@ -44,6 +44,21 @@ node pipeline/weather-forecast.mjs --contact https://github.com/OWNER/REPO
 - **Credit:** "Data from MET Norway (CC BY 4.0)", shown in every card and under the map. Commercial use is allowed.
 - **Test first:** `--limit 3` fetches 3 places and prints them without changing the file.
 
+## air-quality.mjs
+
+Air quality (AQI) at every CPCB monitoring station → `web/public/data/air-quality.json`. Source and terms: [docs/air-quality-sources.md](../docs/air-quality-sources.md).
+
+```powershell
+node pipeline/air-quality.mjs --key-file C:\path\to\.env
+```
+
+- **Key:** a free data.gov.in API key, read ONLY from the `DATA_GOV_IN_KEY` environment variable (the GitHub Actions secret) or from the file given with `--key-file` (a line `DATA_GOV_IN_KEY=...`; keep that file out of git, `.env` is ignored). The key is never written anywhere.
+- **What it reads:** CPCB's "Real time Air Quality Index from various locations" (resource `3b01bcb8-0b14-4abf-b6f2-c1bfd384ba69`), 1,000 records a request, one request a second (about 4 requests). Each record is one pollutant's sub-index at one station.
+- **What it works out:** a station's AQI = its highest pollutant sub-index, and that pollutant is the main one (CPCB's method). As CPCB requires, only stations with at least 3 pollutants including PM2.5 or PM10. Stations with readings older than 6 hours are left out.
+- **Writes:** station, city, state code, lat/lon (4 decimals), AQI, CPCB category, main pollutant, every sub-index, reading time; plus `sample: false`, the source, the licence and the time. If the API cannot be read, the old file stays and the job fails (the workflow carries on).
+- **Credit (GODL):** CPCB, the dataset, the year and date, data.gov.in, the dataset's URL, and the licence with its URL. Shown under the map, in every card and on the Sources page.
+- **Test without the internet:** `--save raw.json` keeps the raw records of a live run; `--offline raw.json --out copy.json --now 2026-12-28T01:00:00+05:30` reruns on them.
+
 ## news.mjs
 
 Real news stories → `web/public/data/stories.json`. Sources and why: [docs/news-sources.md](../docs/news-sources.md).

@@ -1,0 +1,39 @@
+/* Air quality layer (components/airLayer.ts).
+   CPCB's official National AQI colours. They are official colours, so they never change
+   with the light/dark theme (rule 9); the map itself stays dark in both themes. */
+.aq--good { --aq: #00b050; --aq-ink: #ffffff; }
+.aq--satisfactory { --aq: #92d050; --aq-ink: #0a0a0a; }
+.aq--moderate { --aq: #ffff00; --aq-ink: #0a0a0a; }
+.aq--poor { --aq: #ff9900; --aq-ink: #0a0a0a; }
+.aq--veryPoor { --aq: #ff0000; --aq-ink: #ffffff; }
+.aq--severe { --aq: #c00000; --aq-ink: #ffffff; }
+
+.aq { cursor: pointer; outline: none; }
+.aq__c { fill: var(--aq); stroke: #0a0a0a; stroke-width: 1.4; }
+.aq--old .aq__c { fill-opacity: 0.35; stroke: var(--aq); stroke-dasharray: 2 1.5; }
+.aq:hover .aq__c, .aq:focus-visible .aq__c, .aq.is-active .aq__c { stroke: #ffffff; stroke-width: 2.2; }
+
+/* Key and source under the map (inside the always-dark map box) */
+.livemap__aq {
+  margin: 0; padding: 0.5rem 1rem 0; display: flex; flex-wrap: wrap; align-items: center; gap: 0.3rem 1rem;
+  font-size: 0.74rem; color: var(--m-muted);
+}
+.livemap__aq[hidden] { display: none; }
+.livemap__aq ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0.3rem 1rem; }
+.livemap__aq li { display: inline-flex; align-items: center; gap: 0.35rem; }
+.livemap__aq svg { width: 14px; height: 14px; flex: none; }
+.livemap__aq .aq__c { stroke-width: 1; }
+.livemap__aqhead { font-weight: 700; }
+.aq-range { color: #8b8b8b; font-variant-numeric: tabular-nums; }
+.livemap__aqhint { flex-basis: 100%; margin: 0; font-size: 0.78rem; color: #9a9a9a; }
+.livemap__aqsrc { flex-basis: 100%; margin: 0; }
+.livemap__aqsrc a { color: var(--m-dot); text-decoration: none; }
+
+/* Tap card */
+.aq-chip { background: var(--aq) !important; color: var(--aq-ink) !important; font-weight: 700; }
+.pop__aqhead { display: flex; align-items: center; gap: 0.55rem; }
+.pop__aqnum {
+  flex: none; min-width: 2.6em; padding: 0.1rem 0.4rem; border-radius: 6px; text-align: center;
+  background: var(--aq); color: var(--aq-ink); font-size: 1.2rem; font-weight: 800; font-variant-numeric: tabular-nums;
+}
+.livemap__pop .pop__meta a + a { margin-left: 0.6rem; }

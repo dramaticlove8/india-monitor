@@ -1,0 +1,58 @@
+# Air quality sources
+
+Which air quality (AQI) sources India Monitor uses, and why. Every source's terms were read on its own website (rule 6). A source is used only if its terms allow a free website to show its readings with credit, and only if it allows an automated job to read it. We never get around a block.
+
+Last checked: 28 December 2026.
+
+## Main source: CPCB real-time AQI on data.gov.in (allowed)
+
+| | |
+|---|---|
+| **Dataset** | "Real time Air Quality Index from various locations", Central Pollution Control Board (CPCB): https://www.data.gov.in/resource/real-time-air-quality-index-various-locations |
+| **Publisher** | Central Pollution Control Board, on the Open Government Data (OGD) Platform India (run by NIC, MeitY) |
+| **Licence** | Government Open Data License – India (GODL), shown on the dataset's API tab: https://www.data.gov.in/Godl |
+| **Updates** | Hourly ("Granularity: Hourly"). Page last updated 27/12/2026. |
+| **API** | `GET https://api.data.gov.in/resource/3b01bcb8-0b14-4abf-b6f2-c1bfd384ba69?api-key=…&format=json&offset=…&limit=…` |
+| **Key** | A free personal key from "My Account" after signing in to data.gov.in. The public sample key on the page returns only 10 records at a time, so it is not enough for the job. Our key lives only in a GitHub Actions secret (`DATA_GOV_IN_KEY`), never in code. |
+
+What the licence (GODL) says:
+- Users get "a worldwide, royalty-free, non-exclusive license" to use, adapt, publish and display the data, "for all lawful commercial and non-commercial purposes". So a free public website may show it, and so may a paid one later.
+- **Credit is required**: "acknowledge the provider, source, and license of data", with the data's URL. GODL gives this template: *[Name of Data Provider], [Year of Publication], [Name of Data], [Name of Data Repository/Website], [Version Number and/or Date of Publication (dd/mm)], [DOI / URL / URI]. Published under [Name of License]: [URL of License].*
+- Several datasets may be credited on one separate page (we use the Sources page) instead of next to each.
+- **No endorsement**: we must not suggest that CPCB or data.gov.in supports India Monitor.
+- No warranty: the providers are not responsible for errors, and they don't promise the data will keep coming.
+- Not covered: CPCB's name, logo and other official symbols. We use the name as plain text in the credit only, and never the logo.
+
+Our credit line (map and Sources page):
+
+> Central Pollution Control Board (CPCB), Real time Air Quality Index from various locations, Open Government Data Platform India, updated *dd/mm*, https://www.data.gov.in/resource/real-time-air-quality-index-various-locations. Published under the Government Open Data License – India: https://www.data.gov.in/Godl
+
+What the data.gov.in Terms of Use say (https://www.data.gov.in/terms-of-use):
+- Reproduced material "have to be accurate", and must not be used in a derogatory manner or in a misleading context. So we show readings as given and never "fix" them.
+- "the source must be prominently acknowledged".
+- The portal accepts no responsibility for accuracy; users should check with the department.
+- Each dataset's own "license" field decides its terms (here: GODL).
+
+The dataset page also says: "The real-time data as collected from the field instruments is displayed live without human intervention", and "may display some errors or abnormal values". The tap card says so in a short note.
+
+How data.gov.in can be reached: its website refuses simple automated page readers (403), so we read the pages above in a normal browser. The API (api.data.gov.in) is the documented way for programs to get the data, with a key.
+
+Not found on the site: a stated rate limit for the API.
+
+## Backup: OpenAQ (allowed with conditions, not used)
+
+Read on 28 December 2026: https://docs.openaq.org/about/terms , https://docs.openaq.org/resources/licenses , https://docs.openaq.org/using-the-api/rate-limits , https://docs.openaq.org/using-the-api/api-key
+
+- Needs a free API key (an account at explore.openaq.org).
+- Free tier: 60 requests a minute, 2,000 an hour.
+- Credit to OpenAQ is required, and to the original source too.
+- Each data provider's own terms still apply, so Indian stations still come under CPCB's terms (GODL above).
+- Scraping the website is forbidden; use the API only.
+- Why not used: it adds a middle step and a second credit, and CPCB's own feed is allowed.
+
+## CPCB's own websites (not used)
+
+| Site | Status |
+|---|---|
+| https://cpcb.nic.in/ (copyright policy) | Could not read: the site's security certificate failed to verify. |
+| https://airquality.cpcb.gov.in/AQI_India/ | Opens, but the page is built by JavaScript. We found no terms text, and there is no documented feed. |

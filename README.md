@@ -4,7 +4,7 @@ What is happening across India, on one screen: news by state, disaster alerts an
 
 > **Promise:** understand India today in two minutes.
 
-**Current stage:** public test version. **News is real** (BBC News, BBC News Hindi, RBI press releases, every 30 minutes), weather and official weather warnings are real; the market section is still **sample data** and says so.
+**Current stage:** public test version. **News is real** (BBC News, BBC News Hindi, RBI press releases, every 30 minutes), weather, official weather warnings and air quality (CPCB) are real; the market section is still **sample data** and says so.
 
 ## Folder layout
 
@@ -13,7 +13,8 @@ india monitor/
 ├── README.md              ← you are here
 ├── .gitignore
 ├── pipeline/              ← jobs that fetch official data into web/public/data/ (see pipeline/README.md)
-│   └── weather-warnings.mjs ← official weather warnings from SACHET (NDMA)
+│   ├── weather-warnings.mjs ← official weather warnings from SACHET (NDMA)
+│   └── air-quality.mjs    ← air quality (AQI) at CPCB stations, from data.gov.in
 ├── docs/
 │   ├── India Monitor project draft.docx   ← the original plan
 │   ├── India Monitor project draft (text).txt
@@ -50,8 +51,9 @@ india monitor/
         │   ├── mapLayers.ts ← the list of map layers in the Layers panel (add new layers here)
         │   ├── weatherLayer.ts ← the Weather layer: badges, icons, detail card
         │   ├── portsLayer.ts ← the Ports layer: anchor markers, card, key
-        │   └── internetLayer.ts ← the Internet layer: shaded states, icons, card, national notice
-        │   └── oilGasLayer.ts ← the Oil & gas layer: markers, card, key
+        │   ├── internetLayer.ts ← the Internet layer: shaded states, icons, card, national notice
+        │   ├── oilGasLayer.ts ← the Oil & gas layer: markers, card, key
+        │   └── airLayer.ts  ← the Air quality layer: station dots, key, card (CSS in styles/air.css)
         ├── pages/         ← whole screens (home, state, search, info pages)
         └── styles/        ← CSS
 ```
@@ -150,6 +152,16 @@ Switch on **Oil & gas** in the Layers panel (group "Economy"). India's oil and g
 - Data: `web/public/data/oil-gas.json`, 27 fields (17 offshore, 10 onshore), from **Global Energy Monitor**, Global Oil and Gas Extraction Tracker, March 2026 release, **CC BY 4.0**, credited under the map and in every card. It is fetched only when someone switches the layer on.
 - Made by `npm run oilgas` (`web/scripts/prepare-oil-gas.mjs`) from GEM's spreadsheet (downloaded by the owner through GEM's form; not in git). It keeps the India rows in `web/map-source/gem/goget-india.csv`. Nothing is made up; 3 fields without coordinates are left out. See `web/map-source/gem/SOURCE.md`.
 - Why not single platforms: OpenStreetMap has almost none mapped around India (2 unnamed ones in Mumbai harbour, checked 28 Dec 2026). ONGC's website does not allow reuse. Full source check: `docs/oil-gas-sources.md`.
+
+## Air quality layer
+
+Switch on **Air quality** in the map's Layers panel. Each CPCB monitoring station is a dot in CPCB's official AQI colours: Good (0–50), Satisfactory (51–100), Moderate (101–200), Poor (201–300), Very Poor (301–400), Severe (401–500). Where stations crowd together the worst reading shows first; zoom in to see them all. Tap a dot for the station, AQI, category, main pollutant, each pollutant's sub-index, the reading time, and the credit with links to the data and its licence. Readings older than 3 hours are drawn faded and marked "old".
+
+- Data: `web/public/data/air-quality.json`, written by `pipeline/air-quality.mjs` from CPCB's "Real time Air Quality Index from various locations" on data.gov.in, under the Government Open Data License – India. Terms and the credit we show: `docs/air-quality-sources.md`.
+- The job needs a free data.gov.in API key, kept only in the GitHub Actions secret `DATA_GOV_IN_KEY` (for a local test: a `.env` file with `DATA_GOV_IN_KEY=...`, which git ignores, passed with `--key-file`). It runs on every scheduled data run.
+- A station's AQI is its highest pollutant sub-index (CPCB's method), given only when at least 3 pollutants have values, one of them PM2.5 or PM10. The card says so, and says live readings may have errors.
+- CPCB's colours are official, so they never change with the light/dark theme.
+- Note: the news layer's amber story dots look a little like CPCB's orange ("Poor"); story dots are bigger and glow.
 
 ## Rules we follow (from the draft)
 

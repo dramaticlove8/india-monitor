@@ -79,6 +79,12 @@ Follows the build plan in the project draft. Tick items as they are done.
   - [x] `npm run oilgas` makes `oil-gas.json` from GEM's March 2026 release: 27 fields (17 offshore, 10 onshore)
   - [x] Map layer: offshore/onshore signs, bigger sign for groups of fields, names on zoom without overlaps, tap card with operator, status, accuracy and credit, key and source line, "fixed locations, not live" note, English and Hindi
   - [ ] Later: refresh when GEM publishes a new release; field outlines if GEM adds them for India
+- [x] Air quality layer (CPCB on data.gov.in, GODL; terms in `docs/air-quality-sources.md`)
+  - [x] Licence and terms read (GODL: any lawful use, credit required, no endorsement)
+  - [x] Job `pipeline/air-quality.mjs`: all stations, AQI = highest pollutant sub-index (needs 3 pollutants incl. PM2.5 or PM10), readings over 6 h dropped; key only from the `DATA_GOV_IN_KEY` secret. First live run 28 Dec 2026 (00:00 IST readings): 547 stations, 525 shown
+  - [x] Map: one dot per station in CPCB's official colours and categories, worst reading wins where crowded, key, tap card (AQI, category, main pollutant, each sub-index, time, credit, licence), old readings (over 3 h) marked; English and Hindi
+  - [x] Runs on every scheduled data job; file kept on the `data` branch
+  - [ ] Later: city or district averages, 24-hour AQI (CPCB's official daily figure), trend
 - [ ] Hindi names for districts (district names show in English for now)
 - [ ] More towns and famous places in `web/public/data/places.json`
 - [ ] More detailed borders for close zoom (the current source file is coarse)

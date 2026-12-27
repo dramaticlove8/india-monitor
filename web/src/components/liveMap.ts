@@ -19,6 +19,7 @@ import {
 } from './weatherLayer';
 import { PORT_R, PORT_SHOW_AT, loadPorts, portPop, portSvg, portTip, portsLegend, portsSourceLine, type Port, type PortsData } from './portsLayer';
 import { groupSites, markerLabel, markerRadius, markerSvg as ogMarkerSvg, ogLegend, ogPop, ogSourceLine, ogTip, type OilGasData, type OilGasMarker } from './oilGasLayer';
+import { airShell, createAirLayer } from './airLayer'; // air quality layer
 
 // Interactive dark map of India, in the spirit of World Monitor.
 //  - clear state borders and a bold national outline
@@ -146,6 +147,7 @@ export function liveMapShell(data: AppData, lang: Lang): string {
         ${ogLegend(lang)}
         <p class="livemap__ogsrc"></p>
       </div>
+      ${airShell(lang) /* air quality layer */}
       <p class="livemap__hint">${esc(t('mapHintFull', lang))}</p>
       <p class="livemap__src">${esc(t('mapSource', lang))} ${esc(t('mapSourceNeighbours', lang))}</p>
     </section>`;
@@ -544,6 +546,8 @@ export async function mountLiveMap(
         section.querySelector('.livemap__portsrc')!.textContent = t('portsLoadError', lang);
       });
   }
+  // ---- air quality layer (airLayer.ts): station dots, fetched the first time it is switched on
+  const air = createAirLayer({ section, svgEl, project, lang, redraw: () => scheduleUpdate() });
 
   // ---- official warnings: districts shaded by the highest active level.
   // Redrawn when a warning expires, so an ended warning disappears even if the page stays open.
@@ -846,6 +850,8 @@ export async function mountLiveMap(
         m.el.setAttribute('display', 'none');
       }
     }
+    // Air quality dots (air quality layer): after badges, before labels.
+    air.place({ toScreen, scale, viewW, viewH, taken, dotBoxes, own: new BoxGrid() });
 
     // Oil & gas markers: always shown while the layer is on. Other labels keep clear of them,
     // except capitals (base map first), which may sit over a marker if there is no other room.
@@ -979,11 +985,13 @@ export async function mountLiveMap(
   ensurePorts();
   ensureOilGas();
   net.sync();
+  air.sync(); // air quality layer
   bindLayersControl(section, () => {
     ensureWeather();
     ensurePorts();
     ensureOilGas();
     net.sync();
+    air.sync(); // air quality layer
     applyLayers(section);
     scheduleUpdate();
   });
@@ -1002,8 +1010,10 @@ export async function mountLiveMap(
     const warned = districtWarnings(target);
     const ptIndex = target.closest('.pt')?.getAttribute('data-pt');
     const ogIndex = target.closest('.og')?.getAttribute('data-og');
-    let html = '';
-    if (ptIndex != null && ports) {
+    let html = air.tip(target); // air quality layer
+    if (html) {
+      // station dot
+    } else if (ptIndex != null && ports) {
       const p = ports.ports[Number(ptIndex)];
       if (p) html = portTip(p, lang);
     } else if (ogIndex != null && ogMarkers[Number(ogIndex)]) {
@@ -1049,6 +1059,16 @@ export async function mountLiveMap(
   }
 
   function activate(target: Element, at?: { x: number; y: number }) {
+    const aq = air.card(target); // air quality layer
+    if (aq) {
+      hideTip();
+      clearActive();
+      pop.innerHTML = aq.html;
+      pop.hidden = false;
+      pop.querySelector<HTMLButtonElement>('.pop__close')!.focus();
+      aq.el.classList.add('is-active');
+      return;
+    }
     const ptEl = target.closest('.pt');
     if (ptEl && ports) {
       const p = ports.ports[Number(ptEl.getAttribute('data-pt'))];
@@ -1143,7 +1163,7 @@ export async function mountLiveMap(
     el?.classList.add('is-active');
   }
   function clearActive() {
-    svgEl.querySelectorAll('.dot.is-active, .wx.is-active, .wxw-d.is-active, .pt.is-active, .net-st.is-active, .og.is-active').forEach((d) => d.classList.remove('is-active'));
+    svgEl.querySelectorAll('.dot.is-active, .wx.is-active, .wxw-d.is-active, .pt.is-active, .net-st.is-active, .og.is-active, .aq.is-active').forEach((d) => d.classList.remove('is-active'));
   }
 
   pop.addEventListener('click', (e) => {

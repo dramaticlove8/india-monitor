@@ -237,6 +237,36 @@ const STRINGS = {
   netLoading: { en: 'Loading internet data…', hi: 'इंटरनेट का डेटा लोड हो रहा है…' },
   netLoadError: { en: 'Internet data could not be loaded.', hi: 'इंटरनेट का डेटा लोड नहीं हो सका।' },
 
+  // ---- Air quality layer (CPCB). Category names follow CPCB's National AQI.
+  aqLayerName: { en: 'Air quality', hi: 'हवा की गुणवत्ता' },
+  aqLegend: { en: 'Air Quality Index (CPCB):', hi: 'वायु गुणवत्ता सूचकांक (CPCB):' },
+  aqGood: { en: 'Good', hi: 'अच्छा' },
+  aqSatisfactory: { en: 'Satisfactory', hi: 'संतोषजनक' },
+  aqModerate: { en: 'Moderate', hi: 'मध्यम' },
+  aqPoor: { en: 'Poor', hi: 'ख़राब' },
+  aqVeryPoor: { en: 'Very Poor', hi: 'बहुत ख़राब' },
+  aqSevere: { en: 'Severe', hi: 'गंभीर' },
+  aqHint: {
+    en: 'One dot per monitoring station. Where stations are close together, the worst reading shows first; zoom in to see them all.',
+    hi: 'हर निगरानी स्टेशन का एक बिंदु। जहां स्टेशन पास-पास हैं, वहां सबसे ख़राब रीडिंग पहले दिखती है; सभी देखने के लिए ज़ूम करें।',
+  },
+  aqMainPollutant: { en: 'Main pollutant', hi: 'मुख्य प्रदूषक' },
+  aqReadingAt: { en: 'Reading', hi: 'रीडिंग' },
+  aqCategory: { en: 'Category', hi: 'श्रेणी' },
+  aqByPollutant: { en: 'Sub-index by pollutant', hi: 'प्रदूषक के हिसाब से उप-सूचकांक' },
+  aqMethod: {
+    en: 'AQI is the highest pollutant sub-index (CPCB method).',
+    hi: 'AQI सबसे ऊंचा प्रदूषक उप-सूचकांक है (CPCB का तरीक़ा)।',
+  },
+  aqLiveNote: {
+    en: 'Live reading from the instruments, not checked by a person: it may have errors (CPCB).',
+    hi: 'उपकरणों से सीधी रीडिंग, किसी व्यक्ति ने जांची नहीं: इसमें गलती हो सकती है (CPCB)।',
+  },
+  aqOld: { en: 'Old reading: more than 3 hours old', hi: 'पुरानी रीडिंग: 3 घंटे से ज़्यादा पुरानी' },
+  aqStations: { en: 'stations', hi: 'स्टेशन' },
+  aqLicence: { en: 'Licence', hi: 'लाइसेंस' },
+  aqLoadError: { en: 'Air quality could not be loaded.', hi: 'हवा की गुणवत्ता लोड नहीं हो सकी।' },
+
   loadError: { en: 'Could not load the news. Please try again.', hi: 'ख़बरें लोड नहीं हो सकीं। कृपया फिर कोशिश करें।' },
 
   // ---- Oil & gas layer (components/oilGasLayer.ts)

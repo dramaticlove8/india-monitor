@@ -100,6 +100,21 @@ const PAGES: Record<string, Info> = {
           },
         ],
       },
+      // ---- Air quality layer (CPCB). GODL asks for this credit; it allows one page for all credits.
+      {
+        heading: { en: 'Air quality', hi: 'हवा की गुणवत्ता' },
+        items: [
+          {
+            name: 'Central Pollution Control Board (CPCB)',
+            url: 'https://www.data.gov.in/resource/real-time-air-quality-index-various-locations',
+            terms: 'https://www.data.gov.in/Godl',
+            what: {
+              en: 'AQI at CPCB monitoring stations, hourly readings, checked every 30 minutes. Credit: Central Pollution Control Board (CPCB), Real time Air Quality Index from various locations, Open Government Data Platform India, https://www.data.gov.in/resource/real-time-air-quality-index-various-locations. Published under the Government Open Data License – India: https://www.data.gov.in/Godl. A station’s AQI is its highest pollutant sub-index (CPCB method), worked out by India Monitor from the dataset. Readings come live from the instruments and may have errors. CPCB does not endorse India Monitor.',
+              hi: 'CPCB निगरानी स्टेशनों पर AQI, हर घंटे की रीडिंग, हर 30 मिनट में जांची जाती है। श्रेय: केंद्रीय प्रदूषण नियंत्रण बोर्ड (CPCB), Real time Air Quality Index from various locations, Open Government Data Platform India, https://www.data.gov.in/resource/real-time-air-quality-index-various-locations। Government Open Data License – India के तहत प्रकाशित: https://www.data.gov.in/Godl। किसी स्टेशन का AQI उसका सबसे ऊंचा प्रदूषक उप-सूचकांक है (CPCB का तरीक़ा), जो इंडिया मॉनिटर डेटासेट से निकालता है। रीडिंग सीधे उपकरणों से आती हैं और उनमें गलती हो सकती है। CPCB इंडिया मॉनिटर का समर्थन नहीं करता।',
+            },
+          },
+        ],
+      },
       {
         heading: { en: 'Internet outages', hi: 'इंटरनेट रुकावटें' },
         items: [
@@ -206,6 +221,11 @@ const PAGES: Record<string, Info> = {
             name: 'News sources: full list and reasons',
             url: `${REPO}/blob/main/docs/news-sources.md`,
             what: { en: 'Which news sources we checked, which we use, and why others are not used.', hi: 'हमने कौन-से समाचार स्रोत जांचे, कौन-से इस्तेमाल करते हैं, और बाक़ी क्यों नहीं (अंग्रेज़ी में)।' },
+          },
+          {
+            name: 'Air quality sources: terms and credit',
+            url: `${REPO}/blob/main/docs/air-quality-sources.md`,
+            what: { en: 'What the CPCB data licence allows, and the credit it asks for.', hi: 'CPCB डेटा का लाइसेंस क्या अनुमति देता है, और कौन-सा श्रेय मांगता है (अंग्रेज़ी में)।' },
           },
         ],
       },
