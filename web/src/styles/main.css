@@ -413,6 +413,38 @@ a { color: inherit; }
 .footer nav a:hover { color: var(--accent); }
 .footer p { margin: 0.35rem 0; }
 
+
+/* State page block: capital weather, districts map, the state's warnings */
+.sdash { display: grid; gap: 1rem; margin: 0 0 1.25rem; }
+@media (min-width: 900px) {
+  .sdash { grid-template-columns: 1fr 1fr; grid-template-areas: "map wx" "map warn"; align-items: start; }
+  .sdash__map { grid-area: map; }
+  .sdash__wx { grid-area: wx; }
+  .sdash__warn { grid-area: warn; }
+}
+@media (max-width: 899px) { .sdash--calm .sdash__warn { order: 3; } }
+.sdwx { display: flex; align-items: center; gap: 0.75rem; margin-bottom: 0.75rem; }
+.sdwx__icon { width: 40px; height: 40px; flex: none; }
+.sdwx__city { margin: 0; font-weight: 700; }
+.sdwx__now { margin: 0; color: var(--ink-soft); }
+.sdwx__now b { font-size: 1.6rem; color: var(--ink); margin-right: 0.3rem; }
+.sdwx__list { list-style: none; margin: 0 0 0.6rem; padding: 0; display: grid; grid-template-columns: repeat(2, 1fr); gap: 0.5rem 1rem; }
+.sdwx__list li { display: grid; gap: 0.1rem; font-size: 0.8rem; }
+.sdwx__list span { color: var(--muted); }
+.sdwx__list b { font-size: 0.98rem; color: var(--ink); }
+.sdwx__old { margin: 0 0 0.5rem; font-size: 0.8rem; color: var(--amber); }
+.sdash__src, .sdash__note { margin: 0 0 0.5rem; font-size: 0.78rem; color: var(--muted); }
+.sdash__src a { color: var(--accent); }
+/* The small districts map stays dark in both themes, like the main map. */
+.smap { display: block; width: 100%; height: auto; max-height: 360px; background: #0d0d0d; border-radius: 8px; margin-bottom: 0.6rem; }
+.smap__d { fill: #1c1c1c; stroke: #3a3a3a; stroke-width: 0.8; vector-effect: non-scaling-stroke; }
+.smap__d:hover { stroke: #ffffff; stroke-width: 1.6; }
+.smap__d--none { fill: rgb(196 181 253 / 24%); stroke: #c4b5fd; }
+.smap__d--yellow { fill: rgb(250 204 21 / 22%); stroke: #facc15; }
+.smap__d--orange { fill: rgb(249 115 22 / 30%); stroke: #f97316; }
+.smap__d--red { fill: rgb(239 68 68 / 38%); stroke: #ef4444; }
+.smap__cap { fill: #22c55e; stroke: #0a0a0a; stroke-width: 1.5; }
+
 /* ---------- Live map (dark, World Monitor style) ---------- */
 
 .livemap {

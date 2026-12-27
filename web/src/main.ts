@@ -7,6 +7,7 @@ import { mountLiveMap } from './components/liveMap';
 import { layerOn } from './components/mapLayers';
 import { fillStatusBar } from './components/statusBar';
 import { fillWarningsPanel } from './components/warningsPanel';
+import { fillStateDash } from './components/stateDash';
 import { topBar } from './components/topBar';
 import { loadData } from './data/load';
 import { esc } from './lib/html';
@@ -48,6 +49,7 @@ function render(): void {
   // If that fails, the simple tile map takes its place.
   fillStatusBar(root, lang);
   fillWarningsPanel(root, lang);
+  fillStateDash(root, lang);
 
   const mapEl = root.querySelector<HTMLElement>('#india-map');
   if (mapEl) {

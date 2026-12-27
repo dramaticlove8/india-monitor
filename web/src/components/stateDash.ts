@@ -1,0 +1,173 @@
+import { feature } from 'topojson-client';
+import { geoMercator, geoPath, type GeoPermissibleObjects } from 'd3-geo';
+import type { Feature, FeatureCollection, Geometry } from 'geojson';
+import type { Topology } from 'topojson-specification';
+import type { CityWeather, Lang, WeatherData, WeatherWarning } from '../data/types';
+import { getState } from '../data/states';
+import { esc, formatTime, safeUrl } from '../lib/html';
+import { pick, t } from '../lib/i18n';
+import { activeWarnings, conditionName, isStale, levelRank, loadWeather, topLevel, warningsAreSample, warnSourceLine, wxIcon, type ShadeLevel } from './weatherLayer';
+import { warningRow } from './warningsPanel';
+
+// State page block: the state's official weather warnings, its capital's
+// weather and a small map of its districts (warned districts coloured).
+// Everything comes from weather.json (MET Norway + SACHET) and the district map.
+
+/** Capital shown for each state or UT (names as in weather.json). */
+const CAPITAL: Record<string, string> = {
+  JK: 'Srinagar', LA: 'Leh', CH: 'Chandigarh', PB: 'Chandigarh', HP: 'Shimla', UK: 'Dehradun', AR: 'Itanagar',
+  RJ: 'Jaipur', HR: 'Chandigarh', DL: 'New Delhi', UP: 'Lucknow', BR: 'Patna', SK: 'Gangtok', AS: 'Dispur',
+  NL: 'Kohima', GJ: 'Gandhinagar', MP: 'Bhopal', CG: 'Raipur', JH: 'Ranchi', WB: 'Kolkata', ML: 'Shillong',
+  MN: 'Imphal', DH: 'Daman', MH: 'Mumbai', TS: 'Hyderabad', OD: 'Bhubaneswar', TR: 'Agartala', MZ: 'Aizawl',
+  GA: 'Panaji', KA: 'Bengaluru', AP: 'Amaravati', LD: 'Kavaratti', KL: 'Thiruvananthapuram', TN: 'Chennai',
+  PY: 'Puducherry', AN: 'Sri Vijaya Puram',
+};
+
+interface DistrictsFile {
+  labels: [name: string, state: string, lon: number, lat: number][];
+  topo: Topology;
+}
+
+let districtsPromise: Promise<DistrictsFile> | null = null;
+function loadDistricts(): Promise<DistrictsFile> {
+  if (!districtsPromise) {
+    districtsPromise = fetch('./data/india-districts.json').then((r) => {
+      if (!r.ok) throw new Error(`india-districts.json: ${r.status}`);
+      return r.json() as Promise<DistrictsFile>;
+    });
+    districtsPromise.catch(() => (districtsPromise = null));
+  }
+  return districtsPromise;
+}
+
+const deg = (n: number) => `${Math.round(n)}°`;
+
+export function stateDashShell(code: string, lang: Lang): string {
+  return `
+    <div class="sdash" data-state-dash="${esc(code)}" hidden>
+      <section class="panel sdash__wx" aria-labelledby="sd-wx">
+        <header class="panel__head"><h2 id="sd-wx">${esc(t('sdCapitalWx', lang))}</h2></header>
+        <div class="panel__body" data-sd="wx"></div>
+      </section>
+      <section class="panel sdash__map" aria-labelledby="sd-map">
+        <header class="panel__head"><h2 id="sd-map">${esc(t('sdMapTitle', lang))}</h2></header>
+        <div class="panel__body" data-sd="map"></div>
+      </section>
+      <section class="panel wpanel sdash__warn" aria-labelledby="sd-warn">
+        <header class="panel__head"><h2 id="sd-warn">${esc(t('wpTitle', lang))}</h2><span class="wpanel__count" data-sd="count"></span></header>
+        <div class="wpanel__body" data-sd="warn"></div>
+      </section>
+    </div>`;
+}
+
+function weatherCard(c: CityWeather, d: WeatherData, lang: Lang): string {
+  const rain = c.rainMm > 0 ? `${c.rainMm < 1 ? c.rainMm.toFixed(1) : Math.round(c.rainMm)} mm` : t('wxNoRain', lang);
+  return `
+    <div class="sdwx">
+      <svg class="sdwx__icon" viewBox="-7 -7 14 14" aria-hidden="true">${wxIcon(c.condition)}</svg>
+      <div>
+        <p class="sdwx__city">${esc(pick(c.name, lang))}</p>
+        <p class="sdwx__now"><b>${deg(c.tempC)}</b> ${esc(conditionName(c.condition, lang))}</p>
+      </div>
+    </div>
+    <ul class="sdwx__list">
+      <li><span>${esc(t('wxHighLow', lang))}</span><b>${deg(c.maxC)} / ${deg(c.minC)}</b></li>
+      <li><span>${esc(t('wxRain6h', lang))}</span><b>${esc(rain)}</b></li>
+      <li><span>${esc(t('wxHumidity', lang))}</span><b>${Math.round(c.humidity)}%</b></li>
+      ${c.windKph != null ? `<li><span>${esc(t('wxWind', lang))}</span><b>${Math.round(c.windKph)} ${esc(t('wxKmh', lang))}</b></li>` : ''}
+    </ul>
+    ${isStale(d) ? `<p class="sdwx__old">${esc(t('wxOld', lang))}</p>` : ''}
+    <p class="sdash__src">${d.sample ? '<span class="badge-sample">SAMPLE</span> ' : ''}<a href="${esc(safeUrl(d.source.url))}" target="_blank" rel="noopener noreferrer">${esc(d.credit ?? d.source.name)} ↗</a> · ${esc(t('updated', lang))} ${esc(formatTime(d.generatedAt, lang))}</p>`;
+}
+
+function mapSvg(code: string, dist: DistrictsFile, warned: Map<string, ShadeLevel>, capital: CityWeather | undefined, lang: Lang): string {
+  const all = (feature(dist.topo, dist.topo.objects.districts as never) as unknown as FeatureCollection<Geometry, { st: string }>).features;
+  const mine: { f: Feature<Geometry>; name: string }[] = [];
+  all.forEach((f, i) => {
+    const [name, st] = dist.labels[i] ?? [];
+    if (st === code) mine.push({ f, name });
+  });
+  if (!mine.length) return '';
+  const W = 400;
+  const H = 300;
+  const fc = { type: 'FeatureCollection', features: mine.map((m) => m.f) } as FeatureCollection<Geometry>;
+  const projection = geoMercator().fitExtent([[10, 10], [W - 10, H - 10]], fc as GeoPermissibleObjects);
+  const path = geoPath(projection);
+  const shapes = mine
+    .map(({ f, name }) => {
+      const level = warned.get(name);
+      const cls = level ? `smap__d smap__d--${level}` : 'smap__d';
+      return `<path class="${cls}" d="${path(f) ?? ''}"><title>${esc(name)}</title></path>`;
+    })
+    .join('');
+  let dot = '';
+  if (capital) {
+    const xy = projection([capital.lon, capital.lat]);
+    if (xy && xy[0] >= 0 && xy[0] <= W && xy[1] >= 0 && xy[1] <= H) {
+      dot = `<circle class="smap__cap" cx="${xy[0].toFixed(1)}" cy="${xy[1].toFixed(1)}" r="4"><title>${esc(pick(capital.name, lang))}</title></circle>`;
+    }
+  }
+  return `<svg class="smap" viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(t('sdMapTitle', lang))}">${shapes}${dot}</svg>`;
+}
+
+function warnBody(d: WeatherData, mine: WeatherWarning[], lang: Lang): string {
+  const sorted = [...mine].sort(
+    (a, b) => levelRank(b.level ?? 'none') - levelRank(a.level ?? 'none') || a.expiresAt.localeCompare(b.expiresAt),
+  );
+  const list = sorted.length
+    ? `<ul class="wpanel__list">${sorted.map((w) => warningRow(w, lang, false)).join('')}</ul>`
+    : `<p class="wpanel__none">${esc(t('sdNoWarnings', lang))}</p>`;
+  return `${list}<div class="wpanel__foot"><p class="wpanel__src">${warnSourceLine(d, lang)} · ${esc(t('alertAsIssued', lang))}</p></div>`;
+}
+
+/** Fills the block on a state page. Safe to call after every render. */
+export function fillStateDash(root: HTMLElement, lang: Lang): void {
+  const box = root.querySelector<HTMLElement>('[data-state-dash]');
+  if (!box) return;
+  const code = box.dataset.stateDash!;
+  if (!getState(code)) return;
+  loadWeather()
+    .then(async (d) => {
+      if (!box.isConnected) return;
+      const capital = d.cities.find((c) => c.name.en === CAPITAL[code]);
+      const active = d.warnings ? activeWarnings(d) : [];
+      const mine = active.filter((w) => w.districts.some(([st]) => st === code));
+      // Strongest warning per district of this state.
+      const byDistrict = new Map<string, WeatherWarning[]>();
+      for (const w of mine) {
+        for (const [st, name] of w.districts) {
+          if (st === code) byDistrict.set(name, [...(byDistrict.get(name) ?? []), w]);
+        }
+      }
+      const warned = new Map<string, ShadeLevel>([...byDistrict].map(([name, ws]) => [name, topLevel(ws)]));
+      const wxEl = box.querySelector<HTMLElement>('[data-sd="wx"]')!;
+      wxEl.closest<HTMLElement>('.panel')!.hidden = !capital;
+      if (capital) wxEl.innerHTML = weatherCard(capital, d, lang);
+
+      if (d.warnings) {
+        box.querySelector('[data-sd="count"]')!.innerHTML = `${warningsAreSample(d) ? '<span class="badge-sample">SAMPLE</span> ' : ''}${mine.length}`;
+        box.querySelector('[data-sd="warn"]')!.innerHTML = warnBody(d, mine, lang);
+      } else {
+        box.querySelector<HTMLElement>('.sdash__warn')!.hidden = true;
+      }
+      // No warnings: weather and map come first on phones.
+      box.classList.toggle('sdash--calm', mine.length === 0);
+      box.hidden = false;
+
+      const dist = await loadDistricts();
+      if (!box.isConnected) return;
+      const svg = mapSvg(code, dist, warned, capital, lang);
+      const mapEl = box.querySelector<HTMLElement>('[data-sd="map"]')!;
+      if (!svg) {
+        mapEl.closest<HTMLElement>('.panel')!.hidden = true;
+        return;
+      }
+      mapEl.innerHTML = `
+        ${svg}
+        <p class="sdash__note">${esc(t(warned.size ? 'sdMapNoteWarn' : 'sdMapNote', lang))}</p>
+        <button type="button" class="wpanel__map" data-action="show-warnings">${esc(t('sdFullMap', lang))} →</button>`;
+    })
+    .catch(() => {
+      /* block stays hidden */
+    });
+}

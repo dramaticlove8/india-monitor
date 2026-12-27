@@ -41,7 +41,8 @@ function whereText(w: WeatherWarning, lang: Lang): string {
   return `${shown}${more}${states.length ? ` · ${states.join(', ')}` : ''}`;
 }
 
-function row(w: WeatherWarning, lang: Lang, hidden: boolean): string {
+/** One warning row (also used on state pages). */
+export function warningRow(w: WeatherWarning, lang: Lang, hidden: boolean): string {
   const level = w.level ?? 'none';
   const head = issued(w.text, lang);
   const instr = issued(w.instruction, lang);
@@ -76,7 +77,7 @@ function body(data: WeatherData, active: WeatherWarning[], lang: Lang): string {
     (a, b) => levelRank(b.level ?? 'none') - levelRank(a.level ?? 'none') || a.expiresAt.localeCompare(b.expiresAt),
   );
   const list = sorted.length
-    ? `<ul class="wpanel__list">${sorted.map((w, i) => row(w, lang, i >= SHOW_FIRST)).join('')}</ul>
+    ? `<ul class="wpanel__list">${sorted.map((w, i) => warningRow(w, lang, i >= SHOW_FIRST)).join('')}</ul>
        ${sorted.length > SHOW_FIRST ? `<button type="button" class="wpanel__all" data-action="warn-all">${esc(t('wpShowAll', lang))} (${sorted.length})</button>` : ''}`
     : `<p class="wpanel__none">${esc(t('statusNoWarnings', lang))}</p>`;
   return `
