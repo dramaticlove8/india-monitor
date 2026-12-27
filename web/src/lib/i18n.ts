@@ -28,6 +28,9 @@ const STRINGS = {
   wpUntilAfter: { en: '', hi: 'तक' },
   wpMore: { en: 'more', hi: 'और' },
 
+  themeToLight: { en: 'Switch to light mode', hi: 'हल्के रंग (लाइट मोड) में देखें' },
+  themeToDark: { en: 'Switch to dark mode', hi: 'गहरे रंग (डार्क मोड) में देखें' },
+  infoTerms: { en: 'Terms / licence', hi: 'शर्तें / लाइसेंस' },
   searchPlaceholder: { en: 'Search news', hi: 'ख़बरें खोजें' },
   searchLabel: { en: 'Search', hi: 'खोजें' },
   langSwitch: { en: 'हिंदी', hi: 'English' },

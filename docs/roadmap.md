@@ -25,7 +25,9 @@ Follows the build plan in the project draft. Tick items as they are done.
   - [x] Step 2: layout. Map full width on top (tall on desktop), slim panels below with small capital headings (Top 10 as rows split by lines, Market at the side), live status bar under the top bar (official warning count with "See on map", weather update time, Test version note), tagline beside the logo on wide screens, one-line alert row that opens on tap
   - [x] Warnings panel: every active official weather warning as a row (colour, hazard as issued, districts, until when; tap for full text, issuer, official link; first 6 then "Show all"; drops out when it expires). Right of the news on desktop, straight after the map on phones. Market panel has its own SAMPLE badge.
   - [x] Step 3: compact news rows. Headline, summary cut to two lines (tap to read all), one meta line (state, topic, language, source, "3 h ago" with the full time on hover, outlets) and a small round WhatsApp button
-  - [ ] Later: bottom tab bar on phones, light/dark switch, Hindi spacing check
+  - [x] Light/dark switch: sun/moon button in the top bar; charcoal stays the default, light is remembered on the device and applied before the page draws; the map stays dark in both
+  - [x] Info pages rewritten to match the real site: Sources (every real source with credit and terms link), Corrections (stories are word for word, so the source corrects them), Privacy (language + light/dark saved on device, no tracking, Cloudflare host), Contact (GitHub issues until an email exists)
+  - [ ] Later: bottom tab bar on phones, Hindi spacing check
 - [ ] Show the page to 10 people and write down what they say
 
 ## Weeks 4–5: real data

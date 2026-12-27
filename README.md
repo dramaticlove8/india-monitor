@@ -94,6 +94,8 @@ Dark "control room" theme, chosen by the owner on 27 Dec 2026 (palette B, charco
 
 **Layout (home page):** top bar → status bar (live official warning count with "See on map", weather update time, and the "Test version" note while anything is SAMPLE; `web/src/components/statusBar.ts`) → official alerts as one-line rows that open on tap → the map, full width → panels: Top 10 (rows), official weather warnings (`web/src/components/warningsPanel.ts`; on phones it comes right after the map) and Market (own SAMPLE badge while market data is sample). Panels use `.panel` / `.panel__head` in `main.css`.
 
+**Light mode:** a sun/moon button in the top bar switches the page to a light version (white panels, darker green), for reading outdoors. Charcoal is the default; the choice is saved on the device (`im-theme` in localStorage) and applied by a tiny script in `index.html` before the page draws. The map stays dark in both. Light colours are the `:root[data-theme="light"]` block in `main.css`; every page colour is a variable, so new parts must use variables too.
+
 Weather-warning colours (yellow, orange, red, and lavender for "colour not given") are official meanings and never change with the theme.
 
 ## Weather layer

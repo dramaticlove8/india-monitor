@@ -1,52 +1,326 @@
 import type { Bilingual, Lang } from '../data/types';
-import { esc } from '../lib/html';
+import { esc, safeUrl } from '../lib/html';
 import { pick, t } from '../lib/i18n';
 
-// Placeholder text for the footer pages. Final text is written in week 7.
+// Footer pages: sources, corrections, privacy, contact.
+// Keep these true to what the site really does. Update them whenever a source,
+// a stored setting or a contact changes. Simple words, both languages.
+
+interface SourceItem {
+  name: string;
+  url: string;
+  what: Bilingual;
+  /** Terms or licence page, shown as a second link. */
+  terms?: string;
+}
+
+interface Section {
+  heading?: Bilingual;
+  /** Short line under a folded heading when it has no source names. */
+  hint?: Bilingual;
+  paragraphs?: Bilingual[];
+  items?: SourceItem[];
+}
 
 interface Info {
   title: Bilingual;
-  paragraphs: Bilingual[];
+  sections: Section[];
 }
+
+const REPO = 'https://github.com/dramaticlove8/india-monitor';
 
 const PAGES: Record<string, Info> = {
   sources: {
     title: { en: 'Our sources', hi: 'हमारे स्रोत' },
-    paragraphs: [
-      { en: 'We collect news from public feeds of news outlets, Press Information Bureau releases and official disaster alerts.', hi: 'हम समाचार संस्थानों की सार्वजनिक फ़ीड, पत्र सूचना कार्यालय की विज्ञप्तियों और आधिकारिक आपदा चेतावनियों से ख़बरें लेते हैं।' },
-      { en: 'Every story shows its source and a link. We write our own short summary and never copy articles or photos.', hi: 'हर ख़बर के साथ उसका स्रोत और लिंक होता है। हम अपना छोटा सार लिखते हैं और लेख या तस्वीरें कभी कॉपी नहीं करते।' },
-      { en: 'This sample page uses made-up sources. The full list will appear here before launch.', hi: 'यह नमूना पेज काल्पनिक स्रोतों का इस्तेमाल करता है। पूरी सूची लॉन्च से पहले यहां दी जाएगी।' },
+    sections: [
+      {
+        paragraphs: [
+          {
+            en: 'Everything on India Monitor comes from the sources below. Every story, forecast and warning shows where it came from, with a link to the original. We only use a source after reading its terms on its own website.',
+            hi: 'इंडिया मॉनिटर पर सब कुछ नीचे दिए स्रोतों से आता है। हर ख़बर, मौसम और चेतावनी के साथ उसका स्रोत और मूल लिंक दिखता है। किसी स्रोत को हम उसकी वेबसाइट पर उसकी शर्तें पढ़ने के बाद ही इस्तेमाल करते हैं।',
+          },
+        ],
+      },
+      {
+        heading: { en: 'News', hi: 'ख़बरें' },
+        items: [
+          {
+            name: 'BBC News',
+            url: 'https://www.bbc.co.uk/news',
+            terms: 'https://www.bbc.co.uk/usingthebbc/terms/can-i-use-bbc-content/',
+            what: { en: 'India news in English. Headline and summary exactly as in the BBC feed, with credit and a link.', hi: 'अंग्रेज़ी में भारत की ख़बरें। शीर्षक और सार ठीक वैसे ही जैसे BBC की फ़ीड में, श्रेय और लिंक के साथ।' },
+          },
+          {
+            name: 'BBC News हिंदी',
+            url: 'https://www.bbc.com/hindi',
+            terms: 'https://www.bbc.co.uk/usingthebbc/terms/can-i-use-bbc-content/',
+            what: { en: 'India news in Hindi, shown the same way.', hi: 'हिंदी में भारत की ख़बरें, उसी तरह।' },
+          },
+          {
+            name: 'Reserve Bank of India',
+            url: 'https://www.rbi.org.in/',
+            terms: 'https://www.rbi.org.in/Scripts/Disclaimer.aspx',
+            what: { en: 'Official press releases. Title and opening lines word for word, credited to RBI.', hi: 'आधिकारिक प्रेस विज्ञप्तियां। शीर्षक और शुरुआती पंक्तियां शब्दशः, RBI के श्रेय के साथ।' },
+          },
+        ],
+        paragraphs: [
+          {
+            en: 'We do not translate or rewrite stories. Each story is shown in the language it was written in. Stories stay on the site for 7 days. News is checked up to every 30 minutes.',
+            hi: 'हम ख़बरों का अनुवाद नहीं करते और उन्हें दोबारा नहीं लिखते। हर ख़बर उसी भाषा में दिखती है जिसमें वह लिखी गई। ख़बरें साइट पर 7 दिन तक रहती हैं। ख़बरें ज़्यादा से ज़्यादा हर 30 मिनट में जांची जाती हैं।',
+          },
+          {
+            en: 'We pick which stories to show: India stories only, and RBI’s main announcements, not routine notices.',
+            hi: 'कौन-सी ख़बरें दिखें, यह हम चुनते हैं: केवल भारत की ख़बरें, और RBI की मुख्य घोषणाएं, रोज़मर्रा की सूचनाएं नहीं।',
+          },
+          {
+            en: 'More national and state sources will be added as their terms allow. India Monitor is free and non-commercial.',
+            hi: 'जैसे-जैसे शर्तें अनुमति देंगी, और राष्ट्रीय और राज्य स्रोत जोड़े जाएंगे। इंडिया मॉनिटर मुफ़्त है और व्यावसायिक नहीं है।',
+          },
+        ],
+      },
+      {
+        heading: { en: 'Weather and official warnings', hi: 'मौसम और आधिकारिक चेतावनियां' },
+        items: [
+          {
+            name: 'MET Norway',
+            url: 'https://api.met.no/',
+            terms: 'https://creativecommons.org/licenses/by/4.0/',
+            what: {
+              en: 'Weather for cities and districts, updated every 3 hours. Data from MET Norway (CC BY 4.0). The day’s high and low are worked out by India Monitor, not by MET Norway.',
+              hi: 'शहरों और ज़िलों का मौसम, हर 3 घंटे में अपडेट। डेटा MET Norway से (CC BY 4.0)। दिन का अधिकतम और न्यूनतम तापमान इंडिया मॉनिटर निकालता है, MET Norway नहीं।',
+            },
+          },
+          {
+            name: 'SACHET (NDMA)',
+            url: 'https://sachet.ndma.gov.in/',
+            what: {
+              en: 'Official weather warnings from IMD and state disaster agencies, checked every 30 minutes. Shown exactly as issued and removed when they end.',
+              hi: 'IMD और राज्य आपदा एजेंसियों की आधिकारिक मौसम चेतावनियां, हर 30 मिनट में जांची जाती हैं। जैसी जारी हुईं वैसी ही दिखाई जाती हैं और समय ख़त्म होने पर हटा दी जाती हैं।',
+            },
+          },
+        ],
+      },
+      {
+        heading: { en: 'Map', hi: 'नक्शा' },
+        items: [
+          {
+            name: 'udit-001/india-maps-data',
+            url: 'https://github.com/udit-001/india-maps-data',
+            what: {
+              en: 'State and district outlines, following India’s official boundaries. Before launch we will check them against the Survey of India map.',
+              hi: 'राज्यों और ज़िलों की सीमाएं, भारत की आधिकारिक सीमाओं के अनुसार। लॉन्च से पहले हम इन्हें भारतीय सर्वेक्षण विभाग के नक्शे से मिलाएंगे।',
+            },
+          },
+          {
+            name: 'Natural Earth',
+            url: 'https://www.naturalearthdata.com/',
+            what: { en: 'Neighbouring countries (public domain), drawn under India.', hi: 'पड़ोसी देश (सार्वजनिक डेटा), भारत के नीचे दिखाए गए।' },
+          },
+          {
+            name: 'GeoNames',
+            url: 'https://www.geonames.org/',
+            terms: 'https://creativecommons.org/licenses/by/4.0/',
+            what: { en: 'Towns and areas inside districts (CC BY 4.0).', hi: 'ज़िलों के अंदर के कस्बे और इलाके (CC BY 4.0)।' },
+          },
+          {
+            name: 'Local Government Directory (LGD)',
+            url: 'https://lgdirectory.gov.in/',
+            what: { en: 'Official list of districts, used to place warnings on the right districts.', hi: 'ज़िलों की आधिकारिक सूची, चेतावनियों को सही ज़िलों पर दिखाने के लिए।' },
+          },
+        ],
+      },
+      {
+        heading: { en: 'Market', hi: 'बाज़ार' },
+        paragraphs: [
+          {
+            en: 'The market section is sample text for now and is marked SAMPLE. We never show share prices or buy/sell tips.',
+            hi: 'बाज़ार वाला हिस्सा अभी नमूना है और उस पर SAMPLE लिखा है। हम कभी शेयरों के दाम या ख़रीदने-बेचने की सलाह नहीं दिखाते।',
+          },
+        ],
+      },
+      {
+        heading: { en: 'Our code', hi: 'हमारा कोड' },
+        items: [
+          {
+            name: 'GitHub: india-monitor',
+            url: REPO,
+            what: { en: 'The website and data jobs are open source (AGPL-3.0).', hi: 'वेबसाइट और डेटा जॉब का कोड खुला है (AGPL-3.0)।' },
+          },
+          {
+            name: 'News sources: full list and reasons',
+            url: `${REPO}/blob/main/docs/news-sources.md`,
+            what: { en: 'Which news sources we checked, which we use, and why others are not used.', hi: 'हमने कौन-से समाचार स्रोत जांचे, कौन-से इस्तेमाल करते हैं, और बाक़ी क्यों नहीं (अंग्रेज़ी में)।' },
+          },
+        ],
+      },
     ],
   },
   corrections: {
     title: { en: 'Corrections', hi: 'सुधार' },
-    paragraphs: [
-      { en: 'If we get something wrong, we correct it in public and show the time of the correction.', hi: 'अगर हमसे कोई ग़लती होती है, तो हम उसे सबके सामने सुधारते हैं और सुधार का समय दिखाते हैं।' },
-      { en: 'We aim to fix reported mistakes within one hour.', hi: 'हमारी कोशिश है कि बताई गई ग़लती एक घंटे के अंदर ठीक हो।' },
+    sections: [
+      {
+        paragraphs: [
+          { en: 'How mistakes get fixed on India Monitor.', hi: 'इंडिया मॉनिटर पर ग़लतियां कैसे ठीक होती हैं।' },
+        ],
+      },
+      {
+        heading: { en: 'News stories', hi: 'ख़बरें' },
+        hint: { en: 'The source corrects them', hi: 'स्रोत ही इन्हें ठीक करता है' },
+        paragraphs: [
+          {
+            en: 'News stories are shown word for word from their source. If a story is wrong, the source has to correct it. Our copy updates on the next check (scheduled every 30 minutes).',
+            hi: 'ख़बरें अपने स्रोत से शब्दशः दिखाई जाती हैं। अगर कोई ख़बर ग़लत है, तो उसे स्रोत ही ठीक करेगा। हमारी कॉपी अगली जांच पर (हर 30 मिनट पर तय) अपडेट हो जाती है।',
+          },
+        ],
+      },
+      {
+        heading: { en: 'Official warnings', hi: 'आधिकारिक चेतावनियां' },
+        hint: { en: 'Never changed by us', hi: 'हम कभी नहीं बदलते' },
+        paragraphs: [
+          {
+            en: 'Official warnings are never changed by us. They are removed as soon as their official time ends.',
+            hi: 'आधिकारिक चेतावनियां हम कभी नहीं बदलते। उनका आधिकारिक समय ख़त्म होते ही वे हटा दी जाती हैं।',
+          },
+        ],
+      },
+      {
+        heading: { en: 'Our own work', hi: 'हमारा अपना काम' },
+        hint: { en: 'State, topic, map, labels: tell us', hi: 'राज्य, विषय, नक्शा, लेबल: हमें बताएं' },
+        paragraphs: [
+          {
+            en: 'Some things are our own work: which state and topic a story belongs to, which stories are shown, the map, labels and weather badges. State and topic come from simple word lists, so they can be wrong. If a story is on the wrong state or topic, that mistake is ours: please tell us (see Contact). We fix reported mistakes as fast as we can.',
+            hi: 'कुछ चीज़ें हमारा अपना काम हैं: ख़बर किस राज्य और विषय की है, कौन-सी ख़बरें दिखें, नक्शा, लेबल और मौसम बैज। राज्य और विषय आसान शब्द-सूचियों से तय होते हैं, इसलिए ग़लत हो सकते हैं। अगर कोई ख़बर ग़लत राज्य या विषय में है, तो वह ग़लती हमारी है: हमें बताएं (संपर्क देखें)। बताई गई ग़लती हम जितनी जल्दी हो सके ठीक करते हैं।',
+          },
+        ],
+      },
     ],
   },
   privacy: {
     title: { en: 'Privacy policy', hi: 'निजता नीति' },
-    paragraphs: [
-      { en: 'India Monitor has no accounts and does not ask for your personal details.', hi: 'इंडिया मॉनिटर में कोई अकाउंट नहीं है और यह आपकी निजी जानकारी नहीं मांगता।' },
-      { en: 'Your language choice is saved only on your own device.', hi: 'आपकी भाषा की पसंद केवल आपके अपने डिवाइस पर सहेजी जाती है।' },
+    sections: [
+      {
+        paragraphs: [
+          {
+            en: 'India Monitor has no accounts and never asks for your name, phone number or other personal details.',
+            hi: 'इंडिया मॉनिटर में कोई अकाउंट नहीं है और यह आपका नाम, फ़ोन नंबर या कोई निजी जानकारी कभी नहीं मांगता।',
+          },
+        ],
+      },
+      {
+        heading: { en: 'What is saved', hi: 'क्या सहेजा जाता है' },
+        hint: { en: 'Only on your device', hi: 'केवल आपके डिवाइस पर' },
+        paragraphs: [
+          {
+            en: 'Two choices are saved only on your own device: your language and light or dark mode. They are not sent to us.',
+            hi: 'दो पसंद केवल आपके अपने डिवाइस पर सहेजी जाती हैं: आपकी भाषा और हल्का या गहरा रंग। ये हमें नहीं भेजी जातीं।',
+          },
+        ],
+      },
+      {
+        heading: { en: 'Ads and tracking', hi: 'विज्ञापन और ट्रैकिंग' },
+        hint: { en: 'None', hi: 'कोई नहीं' },
+        paragraphs: [
+          {
+            en: 'There are no ads, no tracking and no visitor counting on this site.',
+            hi: 'इस साइट पर कोई विज्ञापन, ट्रैकिंग या विज़िटर गिनती नहीं है।',
+          },
+        ],
+      },
+      {
+        heading: { en: 'Hosting', hi: 'होस्टिंग' },
+        hint: { en: 'Cloudflare Pages', hi: 'Cloudflare Pages' },
+        paragraphs: [
+          {
+            en: 'The site is hosted on Cloudflare Pages. Like any web host, Cloudflare may keep basic technical records (such as IP addresses) to run and protect the service.',
+            hi: 'यह साइट Cloudflare Pages पर चलती है। किसी भी वेब होस्ट की तरह, Cloudflare सेवा चलाने और सुरक्षित रखने के लिए कुछ बुनियादी तकनीकी रिकॉर्ड (जैसे IP पता) रख सकता है।',
+          },
+        ],
+      },
+      {
+        heading: { en: 'Links and sharing', hi: 'लिंक और शेयर' },
+        hint: { en: 'Other sites have their own rules', hi: 'दूसरी साइटों के अपने नियम हैं' },
+        paragraphs: [
+          {
+            en: 'When you open a source link or share on WhatsApp, you go to that site or app, and its own privacy policy applies.',
+            hi: 'जब आप किसी स्रोत का लिंक खोलते हैं या WhatsApp पर शेयर करते हैं, तो आप उस साइट या ऐप पर जाते हैं और वहां उसकी अपनी निजता नीति लागू होती है।',
+          },
+        ],
+      },
     ],
   },
   contact: {
     title: { en: 'Contact', hi: 'संपर्क' },
-    paragraphs: [
-      { en: 'Contact details will be added before launch.', hi: 'संपर्क की जानकारी लॉन्च से पहले जोड़ी जाएगी।' },
+    sections: [
+      {
+        paragraphs: [
+          { en: 'Report a mistake or suggest a source.', hi: 'ग़लती बताएं या कोई स्रोत सुझाएं।' },
+        ],
+      },
+      {
+        heading: { en: 'GitHub', hi: 'GitHub' },
+        hint: { en: 'Public notes, for now', hi: 'अभी के लिए सार्वजनिक नोट' },
+        items: [
+          {
+            name: 'GitHub issues: india-monitor',
+            url: `${REPO}/issues`,
+            what: { en: 'Open a public note ("issue") about the site.', hi: 'साइट के बारे में एक सार्वजनिक नोट ("issue") खोलें।' },
+          },
+        ],
+        paragraphs: [
+          {
+            en: 'Everyone can read these notes, so please do not share personal details there.',
+            hi: 'इन नोट्स को सब पढ़ सकते हैं, इसलिए वहां कोई निजी जानकारी न लिखें।',
+          },
+        ],
+      },
+      {
+        heading: { en: 'Email', hi: 'ईमेल' },
+        hint: { en: 'Coming before launch', hi: 'लॉन्च से पहले' },
+        paragraphs: [
+          {
+            en: 'An email address will be added before launch.',
+            hi: 'लॉन्च से पहले एक ईमेल पता जोड़ा जाएगा।',
+          },
+        ],
+      },
     ],
   },
 };
 
+function itemHtml(it: SourceItem, lang: Lang): string {
+  return `
+    <li>
+      <a href="${esc(safeUrl(it.url))}" target="_blank" rel="noopener noreferrer"><strong>${esc(it.name)}</strong> ↗</a>
+      <span>${esc(pick(it.what, lang))}</span>
+      ${it.terms ? `<a class="src-list__terms" href="${esc(safeUrl(it.terms))}" target="_blank" rel="noopener noreferrer">${esc(t('infoTerms', lang))} ↗</a>` : ''}
+    </li>`;
+}
+
 export function infoPage(page: string, lang: Lang): string {
   const info = PAGES[page];
   if (!info) return `<a class="back" href="#/">${esc(t('back', lang))}</a><p class="empty">${esc(t('notFound', lang))}</p>`;
+  // Sections with a heading fold: the heading and the source names show, tap to read the rest.
+  const sections = info.sections
+    .map((s) => {
+      const body = `
+        ${s.items ? `<ul class="src-list">${s.items.map((it) => itemHtml(it, lang)).join('')}</ul>` : ''}
+        ${(s.paragraphs ?? []).map((p) => `<p>${esc(pick(p, lang))}</p>`).join('')}`;
+      if (!s.heading) return `<section>${body}</section>`;
+      const names = s.hint ? pick(s.hint, lang) : (s.items ?? []).map((it) => it.name).join(' · ');
+      return `
+      <details class="fold">
+        <summary>
+          <span class="fold__title">${esc(pick(s.heading, lang))}</span>
+          ${names ? `<span class="fold__names">${esc(names)}</span>` : ''}
+        </summary>
+        <div class="fold__body">${body}</div>
+      </details>`;
+    })
+    .join('');
   return `
     <a class="back" href="#/">${esc(t('back', lang))}</a>
     <article class="card prose">
       <h1>${esc(pick(info.title, lang))}</h1>
-      ${info.paragraphs.map((p) => `<p>${esc(pick(p, lang))}</p>`).join('')}
+      ${sections}
     </article>`;
 }

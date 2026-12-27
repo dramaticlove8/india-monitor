@@ -1,6 +1,6 @@
 import './styles/main.css';
 import { go, parseRoute } from './app/router';
-import { setLang, store } from './app/store';
+import { setLang, setTheme, store } from './app/store';
 import { footer } from './components/footer';
 import { indiaMap } from './components/indiaMap';
 import { mountLiveMap } from './components/liveMap';
@@ -40,7 +40,7 @@ function render(): void {
   }
 
   root.innerHTML = `
-    ${topBar(lang, data.sample, route.name === 'search' ? route.query : '')}
+    ${topBar(lang, data.sample, route.name === 'search' ? route.query : '', store.theme)}
     <main class="container" id="main">${body}</main>
     ${footer(lang, data.generatedAt)}`;
 
@@ -63,6 +63,17 @@ root.addEventListener('click', (e) => {
   if (target.closest('[data-action="toggle-lang"]')) {
     setLang(store.lang === 'en' ? 'hi' : 'en');
     render();
+    return;
+  }
+  // Light/dark switch: colours change by CSS; only the button is redrawn, so the map keeps its zoom.
+  const themeBtn = target.closest<HTMLElement>('[data-action="toggle-theme"]');
+  if (themeBtn) {
+    setTheme(store.theme === 'dark' ? 'light' : 'dark');
+    const tmp = document.createElement('div');
+    tmp.innerHTML = topBar(store.lang, false, '', store.theme);
+    const fresh = tmp.querySelector('[data-action="toggle-theme"]');
+    if (fresh) themeBtn.replaceWith(fresh);
+    (fresh as HTMLElement | null)?.focus();
     return;
   }
   // News summary: cut to two lines; tap to read all.
