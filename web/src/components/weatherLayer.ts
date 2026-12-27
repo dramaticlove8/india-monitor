@@ -160,7 +160,7 @@ export function wxSourceLine(data: WeatherData, lang: Lang): string {
 export type ShadeLevel = WarningLevel | 'none';
 
 const LEVEL_RANK: Record<ShadeLevel, number> = { none: 0, yellow: 1, orange: 2, red: 3 };
-const LEVEL_KEY: Record<WarningLevel, StringKey> = { yellow: 'wxWarnYellow', orange: 'wxWarnOrange', red: 'wxWarnRed' };
+export const LEVEL_KEY: Record<WarningLevel, StringKey> = { yellow: 'wxWarnYellow', orange: 'wxWarnOrange', red: 'wxWarnRed' };
 
 /** Warnings whose official time has not ended. Expired warnings are never shown. */
 export function activeWarnings(data: WeatherData, now = Date.now()): WeatherWarning[] {
@@ -179,14 +179,14 @@ export function levelRank(l: ShadeLevel): number {
 }
 
 /** Issued text in the page language if the issuer gave it, otherwise in the language it was issued. */
-function issued(x: IssuedText | undefined, lang: Lang): { text: string; other: boolean } {
+export function issued(x: IssuedText | undefined, lang: Lang): { text: string; other: boolean } {
   const mine = lang === 'hi' ? x?.hi : x?.en;
   if (mine) return { text: mine, other: false };
   const other = lang === 'hi' ? x?.en : x?.hi;
   return { text: other ?? '', other: !!other };
 }
 
-function eventName(w: WeatherWarning, lang: Lang): string {
+export function eventName(w: WeatherWarning, lang: Lang): string {
   return issued(w.event, lang).text || issued(w.text, lang).text;
 }
 

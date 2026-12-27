@@ -4,6 +4,9 @@ import { setLang, store } from './app/store';
 import { footer } from './components/footer';
 import { indiaMap } from './components/indiaMap';
 import { mountLiveMap } from './components/liveMap';
+import { layerOn } from './components/mapLayers';
+import { fillStatusBar } from './components/statusBar';
+import { fillWarningsPanel } from './components/warningsPanel';
 import { topBar } from './components/topBar';
 import { loadData } from './data/load';
 import { esc } from './lib/html';
@@ -43,6 +46,9 @@ function render(): void {
 
   // The live map is drawn after the page, once its outline file has loaded.
   // If that fails, the simple tile map takes its place.
+  fillStatusBar(root, lang);
+  fillWarningsPanel(root, lang);
+
   const mapEl = root.querySelector<HTMLElement>('#india-map');
   if (mapEl) {
     mountLiveMap(mapEl, data, lang, (code) => go(`/state/${code}`), () => {
@@ -53,10 +59,19 @@ function render(): void {
 
 // One set of listeners for the whole page (the HTML is re-rendered often).
 root.addEventListener('click', (e) => {
-  const btn = (e.target as HTMLElement).closest('[data-action="toggle-lang"]');
-  if (btn) {
+  const target = e.target as HTMLElement;
+  if (target.closest('[data-action="toggle-lang"]')) {
     setLang(store.lang === 'en' ? 'hi' : 'en');
     render();
+    return;
+  }
+  // Status bar "See on map": switch the Weather layer on and bring the map into view.
+  if (target.closest('[data-action="show-warnings"]')) {
+    layerOn.weather = true;
+    if (parseRoute().name === 'home') render();
+    else go('/');
+    // After the re-render (and after hashchange's scroll-to-top when coming from another page).
+    setTimeout(() => root.querySelector('#india-map')?.scrollIntoView({ behavior: 'smooth', block: 'start' }), 80);
   }
 });
 

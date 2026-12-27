@@ -9,6 +9,25 @@ const STRINGS = {
     en: 'Test version: the news stories are sample data, not real news. Weather and official weather warnings on the map are real.',
     hi: 'टेस्ट वर्ज़न: ख़बरें नमूना डेटा हैं, असली ख़बरें नहीं। नक्शे पर मौसम और आधिकारिक मौसम चेतावनियां असली हैं।',
   },
+  // Status bar under the top bar
+  testBadge: { en: 'Test version', hi: 'टेस्ट वर्ज़न' },
+  testNote: {
+    en: 'News is sample data. Weather and official warnings are real.',
+    hi: 'ख़बरें नमूना डेटा हैं। मौसम और आधिकारिक चेतावनियां असली हैं।',
+  },
+  statusWarnings: { en: 'official weather warnings', hi: 'आधिकारिक मौसम चेतावनियां' },
+  statusWarning1: { en: 'official weather warning', hi: 'आधिकारिक मौसम चेतावनी' },
+  statusNoWarnings: { en: 'No official weather warnings now', hi: 'अभी कोई आधिकारिक मौसम चेतावनी नहीं' },
+  statusSeeMap: { en: 'See on map', hi: 'नक्शे पर देखें' },
+  statusWeather: { en: 'Weather updated', hi: 'मौसम अपडेट' },
+  alertMore: { en: 'Details', hi: 'पूरी जानकारी' },
+  // Warnings panel
+  wpTitle: { en: 'Official weather warnings', hi: 'आधिकारिक मौसम चेतावनियां' },
+  wpShowAll: { en: 'Show all', hi: 'सभी देखें' },
+  wpUntilBefore: { en: 'until', hi: '' },
+  wpUntilAfter: { en: '', hi: 'तक' },
+  wpMore: { en: 'more', hi: 'और' },
+
   searchPlaceholder: { en: 'Search news', hi: 'ख़बरें खोजें' },
   searchLabel: { en: 'Search', hi: 'खोजें' },
   langSwitch: { en: 'हिंदी', hi: 'English' },

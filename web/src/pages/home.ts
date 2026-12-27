@@ -4,6 +4,7 @@ import { alertStrip } from '../components/alertStrip';
 import { liveMapShell } from '../components/liveMap';
 import { marketPanel } from '../components/marketPanel';
 import { storyList } from '../components/storyCard';
+import { warningsPanelShell } from '../components/warningsPanel';
 import { esc } from '../lib/html';
 import { t } from '../lib/i18n';
 
@@ -11,17 +12,18 @@ export function homePage(data: AppData, lang: Lang): string {
   const top10 = data.stories.slice(0, 10);
   return `
     ${alertStrip(activeAlerts(data.alerts), lang)}
-    <p class="tagline">${esc(t('tagline', lang))}</p>
-    <div class="layout">
-      <div class="layout__main">
-        ${liveMapShell(data, lang)}
-        <section aria-labelledby="top-title">
-          <h2 id="top-title" class="section-title">${esc(t('topTitle', lang))}</h2>
+    <div class="dash">
+      ${liveMapShell(data, lang)}
+      <div class="dash__grid">
+        <section class="panel panel--news" aria-labelledby="top-title">
+          <header class="panel__head">
+            <h2 id="top-title">${esc(t('topTitle', lang))}</h2>
+            ${data.sample ? '<span class="badge-sample">SAMPLE</span>' : ''}
+          </header>
           ${storyList(top10, lang, { showRank: true, sample: data.sample })}
         </section>
-      </div>
-      <aside class="layout__side">
+        ${warningsPanelShell(lang)}
         ${marketPanel(data.market, lang)}
-      </aside>
+      </div>
     </div>`;
 }

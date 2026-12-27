@@ -4,8 +4,9 @@ import { pick, t } from '../lib/i18n';
 
 export function marketPanel(market: MarketData, lang: Lang): string {
   return `
-    <section class="card market" aria-labelledby="market-title">
-      <h2 id="market-title">${esc(t('marketTitle', lang))}</h2>
+    <section class="panel market" aria-labelledby="market-title">
+      <header class="panel__head"><h2 id="market-title">${esc(t('marketTitle', lang))}</h2>${market.sample ? '<span class="badge-sample">SAMPLE</span>' : ''}</header>
+      <div class="panel__body">
       <h3 class="subhead">${esc(t('marketWhy', lang))}</h3>
       <ol class="market__why">
         ${market.why.map((line) => `<li>${esc(pick(line, lang))}</li>`).join('')}
@@ -23,5 +24,6 @@ export function marketPanel(market: MarketData, lang: Lang): string {
           .join('')}
       </ul>
       <p class="fine">${esc(t('marketDisclaimer', lang))}</p>
+      </div>
     </section>`;
 }

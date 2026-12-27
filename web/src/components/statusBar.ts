@@ -1,0 +1,54 @@
+import type { Lang } from '../data/types';
+import { esc, formatTime } from '../lib/html';
+import { t } from '../lib/i18n';
+import { activeWarnings, isStale, loadWeather } from './weatherLayer';
+
+// Thin bar under the top bar, World Monitor style: what is live right now,
+// plus the "Test version" note (always visible while news is SAMPLE).
+// The warning count and weather time are filled in after weather.json loads.
+
+export function statusBar(lang: Lang, sample: boolean): string {
+  return `
+    <div class="statusbar">
+      <div class="statusbar__in">
+        <span class="stat" data-stat="warn" hidden></span>
+        <span class="stat stat--muted" data-stat="wx" hidden></span>
+        ${
+          sample
+            ? `<span class="stat stat--test" role="note"><span class="badge-sample">${esc(t('testBadge', lang))}</span>${esc(t('testNote', lang))}</span>`
+            : ''
+        }
+      </div>
+    </div>`;
+}
+
+/** Fills in the live parts. Safe to call after every render. */
+export function fillStatusBar(root: HTMLElement, lang: Lang): void {
+  const warnEl = root.querySelector<HTMLElement>('[data-stat="warn"]');
+  const wxEl = root.querySelector<HTMLElement>('[data-stat="wx"]');
+  if (!warnEl || !wxEl) return;
+  loadWeather()
+    .then((d) => {
+      if (!warnEl.isConnected) return;
+      // Only real data is counted here; SAMPLE warnings never show as live.
+      if (d.warnings && d.warningsSample === false) {
+        const n = activeWarnings(d).length;
+        warnEl.innerHTML = n
+          ? `<button type="button" class="stat__btn" data-action="show-warnings">
+               <span class="live-dot" aria-hidden="true"></span>
+               <b>${n}</b> ${esc(t(n === 1 ? 'statusWarning1' : 'statusWarnings', lang))}
+               <span class="stat__go">${esc(t('statusSeeMap', lang))} →</span>
+             </button>`
+          : `<span class="live-dot" aria-hidden="true"></span>${esc(t('statusNoWarnings', lang))}`;
+        warnEl.hidden = false;
+      }
+      if (!d.sample) {
+        wxEl.textContent = `${t('statusWeather', lang)} ${formatTime(d.generatedAt, lang)}`;
+        wxEl.classList.toggle('stat--old', isStale(d));
+        wxEl.hidden = false;
+      }
+    })
+    .catch(() => {
+      /* the bar simply stays without live numbers */
+    });
+}

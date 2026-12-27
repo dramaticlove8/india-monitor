@@ -92,6 +92,8 @@ Dark "control room" theme, chosen by the owner on 27 Dec 2026 (palette B, charco
 | Second accent (story dots, highlights) | amber `#f59e0b` |
 | Small panel headings | system monospace, capitals |
 
+**Layout (home page):** top bar → status bar (live official warning count with "See on map", weather update time, and the "Test version" note while news is SAMPLE; `web/src/components/statusBar.ts`) → official alerts as one-line rows that open on tap → the map, full width → panels: Top 10 (rows), official weather warnings (`web/src/components/warningsPanel.ts`; on phones it comes right after the map) and Market (own SAMPLE badge while market data is sample). Panels use `.panel` / `.panel__head` in `main.css`.
+
 Weather-warning colours (yellow, orange, red, and lavender for "colour not given") are official meanings and never change with the theme.
 
 ## Weather layer

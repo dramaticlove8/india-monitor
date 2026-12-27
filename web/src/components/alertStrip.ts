@@ -3,7 +3,7 @@ import { getState } from '../data/states';
 import { esc, formatTime } from '../lib/html';
 import { pick, t } from '../lib/i18n';
 
-/** Red strip. Rendered only when at least one official warning is active. */
+/** Red strip, one line per warning. Rendered only when at least one official warning is active. */
 export function alertStrip(alerts: Alert[], lang: Lang): string {
   if (alerts.length === 0) return '';
   return `
@@ -19,18 +19,22 @@ function alertItem(a: Alert, lang: Lang): string {
       return s ? `<a href="#/state/${esc(code)}">${esc(pick(s.name, lang))}</a>` : esc(code);
     })
     .join(', ');
+  // One line (issuer label, states, start of the text); tap to open the full text.
+  // The text itself is never changed, only cut short on screen until opened.
   return `
-    <div class="alert alert--${esc(a.severity)}" role="alert">
-      <div class="alert__head">
+    <details class="alert alert--${esc(a.severity)}" role="alert">
+      <summary class="alert__head">
         <span class="alert__icon" aria-hidden="true">⚠</span>
         <strong>${esc(t('alertTitle', lang))}</strong>
         <span class="alert__states">${states}</span>
-      </div>
+        <span class="alert__line">${esc(pick(a.text, lang))}</span>
+        <span class="alert__more">${esc(t('alertMore', lang))}</span>
+      </summary>
       <p class="alert__text">${esc(pick(a.text, lang))}</p>
       <p class="alert__meta">
         ${esc(t('alertIssuedBy', lang))}: ${esc(a.issuedBy)} ·
         ${esc(t('alertUntil', lang))}: ${esc(formatTime(a.expiresAt, lang))} ·
         ${esc(t('alertAsIssued', lang))}
       </p>
-    </div>`;
+    </details>`;
 }
