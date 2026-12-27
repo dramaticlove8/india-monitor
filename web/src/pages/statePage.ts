@@ -2,7 +2,8 @@ import type { AppData, Lang } from '../data/types';
 import { activeAlerts } from '../data/load';
 import { getState } from '../data/states';
 import { alertStrip } from '../components/alertStrip';
-import { inPageLanguageFirst, storyList } from '../components/storyCard';
+import { storyList } from '../components/storyCard';
+import { inPageLanguageFirst } from '../lib/storyOrder';
 import { esc } from '../lib/html';
 import { pick, t } from '../lib/i18n';
 

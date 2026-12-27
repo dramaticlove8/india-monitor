@@ -1,6 +1,7 @@
 import type { AppData, Lang, Story } from '../data/types';
 import { getState } from '../data/states';
-import { inPageLanguageFirst, storyList } from '../components/storyCard';
+import { storyList } from '../components/storyCard';
+import { inPageLanguageFirst } from '../lib/storyOrder';
 import { esc } from '../lib/html';
 import { topicName, t } from '../lib/i18n';
 
