@@ -4,7 +4,7 @@ What is happening across India, on one screen: news by state, disaster alerts an
 
 > **Promise:** understand India today in two minutes.
 
-**Current stage:** sample page (build plan, week 3). All data is **example data, not live news**.
+**Current stage:** public test version. **News is real** (BBC News, BBC News Hindi, RBI press releases, every 30 minutes), weather and official weather warnings are real; the market section is still **sample data** and says so.
 
 ## Folder layout
 
@@ -28,7 +28,7 @@ india monitor/
     │   └── prepare-lgd.mjs ← matches official LGD district codes to our map districts (npm run lgd)
     ├── public/
     │   ├── favicon.svg
-    │   └── data/          ← JSON the page reads (sample now, real feeds later)
+    │   └── data/          ← JSON the page reads (written by the jobs in pipeline/)
     │       ├── india-states.topo.json  ← state outlines for the map
     │       ├── india-districts.json    ← district borders + names (loaded when zoomed in)
     │       ├── neighbours.topo.json    ← neighbouring countries (Natural Earth, drawn under India)
@@ -50,7 +50,7 @@ india monitor/
         └── styles/        ← CSS
 ```
 
-The `pipeline/` folder next to `web/` holds the small programs that fetch official data and write the JSON files in `web/public/data/`. `weather-warnings.mjs` copies official weather warnings from SACHET, and `weather-forecast.mjs` gets city and district weather from MET Norway. **They run on a free schedule on GitHub** (`.github/workflows/update-data.yml`): warnings every 30 minutes, weather every 3 hours. The latest `weather.json` is kept on the repo's `data` branch, and each run rebuilds the site and sends it to **https://india-monitor.pages.dev** (Cloudflare Pages; public test version, not listed by search engines; see `docs/hosting.md`). SAMPLE alerts are never shown (`alerts.json` with `sample: true` is ignored), so no made-up "Official warning" can appear.
+The `pipeline/` folder next to `web/` holds the small programs that fetch official data and write the JSON files in `web/public/data/`. `weather-warnings.mjs` copies official weather warnings from SACHET, `weather-forecast.mjs` gets city and district weather from MET Norway, and `news.mjs` gets real news from BBC News, BBC News Hindi and RBI (sources and their terms: `docs/news-sources.md`). **They run on a free schedule on GitHub** (`.github/workflows/update-data.yml`): warnings and news every 30 minutes, weather every 3 hours. The latest `weather.json` and `stories.json` are kept on the repo's `data` branch, and each run rebuilds the site and sends it to **https://india-monitor.pages.dev** (Cloudflare Pages; public test version, not listed by search engines; see `docs/hosting.md`). SAMPLE alerts are never shown (`alerts.json` with `sample: true` is ignored), so no made-up "Official warning" can appear.
 
 Code: https://github.com/dramaticlove8/india-monitor, licensed **AGPL-3.0**. The licence covers our own code only. Data from others keeps its own licence and credit: map data (udit-001/india-maps-data), Natural Earth, GeoNames (CC BY 4.0), MET Norway (CC BY 4.0), SACHET/NDMA alerts and the LGD district list.
 
@@ -92,7 +92,7 @@ Dark "control room" theme, chosen by the owner on 27 Dec 2026 (palette B, charco
 | Second accent (story dots, highlights) | amber `#f59e0b` |
 | Small panel headings | system monospace, capitals |
 
-**Layout (home page):** top bar → status bar (live official warning count with "See on map", weather update time, and the "Test version" note while news is SAMPLE; `web/src/components/statusBar.ts`) → official alerts as one-line rows that open on tap → the map, full width → panels: Top 10 (rows), official weather warnings (`web/src/components/warningsPanel.ts`; on phones it comes right after the map) and Market (own SAMPLE badge while market data is sample). Panels use `.panel` / `.panel__head` in `main.css`.
+**Layout (home page):** top bar → status bar (live official warning count with "See on map", weather update time, and the "Test version" note while anything is SAMPLE; `web/src/components/statusBar.ts`) → official alerts as one-line rows that open on tap → the map, full width → panels: Top 10 (rows), official weather warnings (`web/src/components/warningsPanel.ts`; on phones it comes right after the map) and Market (own SAMPLE badge while market data is sample). Panels use `.panel` / `.panel__head` in `main.css`.
 
 Weather-warning colours (yellow, orange, red, and lavender for "colour not given") are official meanings and never change with the theme.
 

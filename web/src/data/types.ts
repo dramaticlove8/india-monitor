@@ -24,7 +24,9 @@ export type Topic =
   | 'environment'
   | 'health'
   | 'culture'
-  | 'politics';
+  | 'politics'
+  /** Real stories whose topic is not clear from the words. */
+  | 'general';
 
 export interface Story {
   id: string;

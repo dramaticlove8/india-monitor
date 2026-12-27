@@ -30,10 +30,12 @@ Follows the build plan in the project draft. Tick items as they are done.
 
 ## Weeks 4–5: real data
 
-- [ ] `pipeline/` folder: fetch RSS feeds, PIB releases, SACHET alerts every 15 minutes
-- [ ] Remove duplicates and group reports of the same event
-- [ ] Tag each story with a state and a topic
-- [ ] AI summary in Hindi and English, always with a source link
+- [x] Real news, live (27 Dec 2026): `pipeline/news.mjs` reads BBC News (India), BBC News Hindi and RBI press releases every 30 minutes; headlines and summaries exactly as the source wrote them, credited with a link; each story in its own language with an "In Hindi"/"In English" label. Every source checked: `docs/news-sources.md`
+- [ ] PIB: terms allow reuse but its website blocks automated reading (parked by the owner)
+- [ ] More sources: most private outlets allow personal use only. State offices that need a permission email first: MP (has Hindi + English feeds), Rajasthan, UP, Uttarakhand, Gujarat, Odisha, Assam, Karnataka, J&K, NDMA, MEA
+- [ ] Remove duplicates and group reports of the same event (needs more than one source per event)
+- [x] Tag each story with a state (place names) and a topic (word lists)
+- [ ] Hindi and English for every story: not allowed for BBC (must show the feed unchanged); possible later for sources that allow it
 - [ ] Human check for sensitive stories
 - [ ] Remove alerts when their official time ends
 
@@ -54,7 +56,7 @@ Follows the build plan in the project draft. Tick items as they are done.
   - [x] Public GitHub repo created (github.com/dramaticlove8/india-monitor, AGPL-3.0) and first live MET Norway run (27 Dec 2026, 9:43 pm IST): city and district weather is real, SAMPLE removed
   - [x] Free schedule on GitHub Actions: warnings every 30 min, weather every 3 h, data kept on the `data` branch
   - [x] Live test site, public by the owner's choice: https://india-monitor.pages.dev (redeployed after every scheduled run). Safety for the test phase: SAMPLE alerts never shown, a "Test version" strip, and search engines asked not to list it (noindex meta + `_headers`)
-  - [ ] Before launch or sharing: check map boundaries against Survey of India, real news, then remove noindex
+  - [ ] Before launch or sharing: check map boundaries against Survey of India, more news sources, then remove noindex
   - [ ] Confirm from an official IMD/NDMA source how CAP severity words match IMD colours (until then show the word as issued)
   - [ ] Parent districts for the 52 districts created after 2011 (from an official source), or a newer district map
   - [ ] Later: rain by district, fog, cyclone track, monsoon line, forecast slider

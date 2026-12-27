@@ -18,9 +18,9 @@ export function homePage(data: AppData, lang: Lang): string {
         <section class="panel panel--news" aria-labelledby="top-title">
           <header class="panel__head">
             <h2 id="top-title">${esc(t('topTitle', lang))}</h2>
-            ${data.sample ? '<span class="badge-sample">SAMPLE</span>' : ''}
+            ${data.storiesSample ? '<span class="badge-sample">SAMPLE</span>' : ''}
           </header>
-          ${storyList(top10, lang, { showRank: true, sample: data.sample })}
+          ${storyList(top10, lang, { showRank: true, sample: data.storiesSample })}
         </section>
         ${warningsPanelShell(lang)}
         ${marketPanel(data.market, lang)}
