@@ -238,6 +238,42 @@ const STRINGS = {
   netLoadError: { en: 'Internet data could not be loaded.', hi: 'इंटरनेट का डेटा लोड नहीं हो सका।' },
 
   loadError: { en: 'Could not load the news. Please try again.', hi: 'ख़बरें लोड नहीं हो सकीं। कृपया फिर कोशिश करें।' },
+
+  // ---- Oil & gas layer (components/oilGasLayer.ts)
+  layerOilGasName: { en: 'Oil & gas', hi: 'तेल और गैस' },
+  ogLegendOffshore: { en: 'Offshore field (at sea)', hi: 'समुद्र में तेल-गैस क्षेत्र' },
+  ogLegendOnshore: { en: 'Onshore field (on land)', hi: 'ज़मीन पर तेल-गैस क्षेत्र' },
+  ogLegendGroup: { en: 'Bigger sign = group of fields', hi: 'बड़ा निशान = कई क्षेत्रों का समूह' },
+  ogNote: {
+    en: 'Fixed locations of oil and gas fields, not live tracking of rigs or ships. Each sign is about the middle of the field.',
+    hi: 'ये तेल और गैस क्षेत्रों की तय जगहें हैं, रिग या जहाज़ों की लाइव ट्रैकिंग नहीं। हर निशान लगभग क्षेत्र के बीच में है।',
+  },
+  ogZoomHint: { en: 'Zoom in to see the names; tap a sign for details.', hi: 'नाम देखने के लिए ज़ूम करें; पूरी जानकारी के लिए निशान पर टैप करें।' },
+  ogNotLive: { en: 'Fixed location, not live', hi: 'तय जगह, लाइव नहीं' },
+  ogKindField: { en: 'Oil/gas field', hi: 'तेल-गैस क्षेत्र' },
+  ogKindProject: { en: 'Group of fields', hi: 'कई क्षेत्रों का समूह' },
+  ogOffshore: { en: 'Offshore', hi: 'समुद्र में' },
+  ogOnshore: { en: 'Onshore', hi: 'ज़मीन पर' },
+  ogOffCoast: { en: '{n} km off the coast of {state}', hi: '{state} के तट से {n} किमी दूर' },
+  ogOperator: { en: 'Operator', hi: 'संचालक' },
+  ogStatus: { en: 'Status', hi: 'स्थिति' },
+  ogFuel: { en: 'Fuel', hi: 'ईंधन' },
+  ogStarted: { en: 'Producing since', hi: 'उत्पादन कब से' },
+  ogDiscovered: { en: 'Discovered', hi: 'खोज का साल' },
+  ogBasin: { en: 'Basin', hi: 'बेसिन' },
+  ogStOperating: { en: 'Producing', hi: 'उत्पादन जारी' },
+  ogStDevelopment: { en: 'Being developed', hi: 'विकास जारी' },
+  ogStDiscovered: { en: 'Found, not producing yet', hi: 'खोजा गया, उत्पादन अभी नहीं' },
+  ogFuelOil: { en: 'Oil', hi: 'तेल' },
+  ogFuelGas: { en: 'Gas', hi: 'गैस' },
+  ogFuelBoth: { en: 'Oil and gas', hi: 'तेल और गैस' },
+  ogExact: { en: 'Exact location (as given by the source)', hi: 'सटीक जगह (स्रोत के अनुसार)' },
+  ogApprox: { en: 'Approximate location', hi: 'अनुमानित जगह' },
+  ogNoAcc: { en: 'Location accuracy not given', hi: 'जगह कितनी सटीक है, यह नहीं बताया गया' },
+  ogSameSpot: { en: 'fields are shown at this same spot by the source:', hi: 'क्षेत्र स्रोत ने इसी जगह पर दिखाए हैं:' },
+  ogMore: { en: 'More on GEM.wiki', hi: 'GEM.wiki पर और जानकारी' },
+  ogSitesCount: { en: 'fields', hi: 'क्षेत्र' },
+  ogLoadError: { en: 'Oil and gas data could not be loaded.', hi: 'तेल और गैस का डेटा लोड नहीं हो सका।' },
 } satisfies Record<string, Bilingual>;
 
 export type StringKey = keyof typeof STRINGS;

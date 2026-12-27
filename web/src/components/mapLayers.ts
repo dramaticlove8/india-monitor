@@ -76,6 +76,9 @@ export const MAP_LAYERS: MapLayer[] = [
     name: { en: 'Health', hi: 'स्वास्थ्य' },
     about: { en: 'Health alerts and campaigns', hi: 'स्वास्थ्य चेतावनियां और अभियान' } },
 
+  { id: 'oilgas', group: 'economy', ready: true, colour: '#fb7185',
+    name: { en: 'Oil & gas', hi: 'तेल और गैस' },
+    about: { en: 'Oil and gas fields: fixed places, not live', hi: 'तेल और गैस क्षेत्र: तय जगहें, लाइव नहीं' } },
   { id: 'business', group: 'economy', ready: false, colour: '#facc15',
     name: { en: 'Business news', hi: 'कारोबार की ख़बरें' },
     about: { en: 'Company and industry news by place', hi: 'जगह के हिसाब से कंपनी और उद्योग की ख़बरें' } },

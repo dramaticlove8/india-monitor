@@ -11,7 +11,8 @@
     "map": "node scripts/prepare-map.mjs",
     "lgd": "node scripts/prepare-lgd.mjs",
     "areas": "node scripts/prepare-areas.mjs",
-    "ports": "node scripts/prepare-ports.mjs"
+    "ports": "node scripts/prepare-ports.mjs",
+    "oilgas": "node scripts/prepare-oil-gas.mjs"
   },
   "devDependencies": {
     "@types/d3-geo": "^3.1.1",

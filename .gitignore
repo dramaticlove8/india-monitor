@@ -15,3 +15,6 @@ pipeline/.cache/
 
 # private planning documents (kept on this computer, not in the public repo)
 docs/India Monitor project draft*
+
+# GEM oil and gas download (5 MB; the India rows are kept in web/map-source/gem/goget-india.csv)
+web/map-source/gem/*.xlsx

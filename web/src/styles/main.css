@@ -717,6 +717,41 @@ a { color: inherit; }
 .pop__wx span { color: var(--m-muted); }
 .pop__wx b { font-size: 0.95rem; color: var(--m-text); }
 
+/* Oil & gas layer (components/oilGasLayer.ts): fixed markers, a fixed size on screen. Map colours, dark in both themes. */
+.og { cursor: pointer; outline: none; }
+.og__disc { fill: #0a0a0a; stroke-width: 1.5; }
+.og__sign { fill: none; stroke-width: 1.3; stroke-linecap: round; stroke-linejoin: round; }
+.og--off .og__disc { stroke: #fb7185; }
+.og--off .og__sign { stroke: #fda4af; }
+.og--on .og__disc { stroke: #d6b88a; }
+.og--on .og__sign { stroke: #e7d3ac; }
+.og--big .og__disc { stroke-width: 2.2; }
+.og:hover .og__disc, .og:focus-visible .og__disc, .og.is-active .og__disc { fill: #262626; stroke: #ffffff; }
+.pl--og text { font-size: 10px; font-weight: 600; fill: #fecdd3; }
+.livemap__og {
+  margin: 0; padding: 0.5rem 1rem 0; display: flex; flex-wrap: wrap; align-items: center; gap: 0.3rem 1rem;
+  font-size: 0.74rem; color: var(--m-muted);
+}
+.livemap__og[hidden] { display: none; }
+.livemap__og ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0.3rem 1rem; }
+.livemap__og li { display: inline-flex; align-items: center; gap: 0.35rem; }
+.livemap__og svg { width: 16px; height: 16px; flex: none; }
+.livemap__oghead { font-weight: 700; }
+.livemap__ognote { flex-basis: 100%; margin: 0; font-size: 0.78rem; color: #9a9a9a; }
+.livemap__ogsrc { flex-basis: 100%; margin: 0; }
+.livemap__og a, .og-wiki { color: var(--m-dot); text-decoration: none; }
+.og-list { display: grid; gap: 0.7rem; max-height: 46vh; overflow-y: auto; }
+.og-site h3 { margin: 0 0 0.3rem; }
+.og-site + .og-site { border-top: 1px solid var(--m-line); padding-top: 0.6rem; }
+.og-same { margin: 0.4rem 0 0; font-size: 0.8rem; color: var(--m-muted); }
+.pop__og { list-style: none; margin: 0 0 0.35rem; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, auto)); gap: 0.25rem 1rem; justify-content: start; }
+.pop__og li { display: grid; gap: 0.05rem; font-size: 0.78rem; }
+.pop__og span { color: var(--m-muted); }
+.pop__og b { font-size: 0.88rem; color: var(--m-text); font-weight: 600; }
+.og-acc { margin: 0 0 0.25rem; font-size: 0.75rem; color: var(--m-muted); }
+.og-acc--approx { color: #fbbf24; }
+.og-wiki { font-size: 0.78rem; font-weight: 600; }
+
 .livemap__hint, .livemap__src { margin: 0; padding: 0.5rem 1rem 0; font-size: 0.76rem; color: var(--m-muted); }
 .livemap__src { padding-bottom: 0.8rem; font-size: 0.7rem; opacity: 0.8; }
 

@@ -18,6 +18,7 @@ import {
   wxLegend, wxPop, wxSourceLine, wxTip,
 } from './weatherLayer';
 import { PORT_R, PORT_SHOW_AT, loadPorts, portPop, portSvg, portTip, portsLegend, portsSourceLine, type Port, type PortsData } from './portsLayer';
+import { groupSites, markerLabel, markerRadius, markerSvg as ogMarkerSvg, ogLegend, ogPop, ogSourceLine, ogTip, type OilGasData, type OilGasMarker } from './oilGasLayer';
 
 // Interactive dark map of India, in the spirit of World Monitor.
 //  - clear state borders and a bold national outline
@@ -65,6 +66,8 @@ const SHOW_AT = {
   weatherCapital: 1,
   weatherCity: 1.8,
   weatherDistrict: 2.8,
+  oilGasGroupName: 1.8, // Oil & gas: names of groups of fields (Mumbai High, KG-D6)
+  oilGasFieldName: 2.6, // Oil & gas: names of single fields
 };
 
 // ---------- data loading (each file is fetched once) ----------
@@ -139,6 +142,10 @@ export function liveMapShell(data: AppData, lang: Lang): string {
         <p class="livemap__wxsrc livemap__portsrc"></p>
       </div>
       <div class="livemap__net" hidden></div>
+      <div class="livemap__og" hidden>
+        ${ogLegend(lang)}
+        <p class="livemap__ogsrc"></p>
+      </div>
       <p class="livemap__hint">${esc(t('mapHintFull', lang))}</p>
       <p class="livemap__src">${esc(t('mapSource', lang))} ${esc(t('mapSourceNeighbours', lang))}</p>
     </section>`;
@@ -183,7 +190,7 @@ const STAR = 'M0-7L1.9-2.3 7-2.2 3-0.9 4.3 4.8 0 2.1-4.3 4.8-3-0.9-7-2.2-1.9-2.3
 
 // ---------- labels ----------
 
-type LabelKind = 'cap0' | 'cap1' | 'city' | 'town' | 'area' | 'state' | 'district' | 'lm' | 'country' | 'ncap' | 'ncity' | 'sea' | 'island';
+type LabelKind = 'cap0' | 'cap1' | 'city' | 'town' | 'area' | 'state' | 'district' | 'lm' | 'country' | 'ncap' | 'ncity' | 'sea' | 'island' | 'og';
 
 interface Label {
   x: number;
@@ -194,6 +201,8 @@ interface Label {
   priority: number;
   minK: number;
   lmKind?: string;
+  /** Shown only while this map layer is on (names drawn by a layer, e.g. oil and gas fields). */
+  layer?: string;
   el?: SVGGElement;
   /** Text width in screen pixels (measured once). */
   w?: number;
@@ -254,6 +263,7 @@ const FONT: Record<LabelKind, { px: number; weight: number; style?: string }> = 
   ncity: { px: 10, weight: 500 },
   sea: { px: 11, weight: 600, style: 'italic' },
   island: { px: 10, weight: 600, style: 'italic' },
+  og: { px: 10, weight: 600 },
 };
 const FAMILY = "system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'Noto Sans Devanagari', 'Nirmala UI', sans-serif";
 
@@ -602,6 +612,41 @@ export async function mountLiveMap(
     return { name: label[0], stateName: st ? pick(st.name, lang) : '', ws };
   }
 
+  // ---- Oil & gas: fixed markers for oil and gas fields (oil-gas.json, fetched the first time the layer is switched on).
+  // Markers always show while the layer is on; their names are labels (kind 'og') that wait for room like any other.
+  type OgMarker = { m: OilGasMarker; el: SVGGElement; x: number; y: number; r: number };
+  let ogMarkers: OgMarker[] = [];
+  let oilGas: OilGasData | null = null;
+  let oilGasRequested = false;
+  function ensureOilGas() {
+    if (!layerOn.oilgas || oilGasRequested) return;
+    oilGasRequested = true;
+    getJson<OilGasData>('oil-gas.json')
+      .then((d) => {
+        if (!section.isConnected) return;
+        oilGas = d;
+        const groups = groupSites(d.sites);
+        const layerG = svgEl.querySelector<SVGGElement>('.layer-oilgas')!;
+        layerG.innerHTML = groups.map((m, i) => ogMarkerSvg(m, i, lang)).join('');
+        const els = layerG.querySelectorAll<SVGGElement>('.og');
+        ogMarkers = groups.map((m, i) => {
+          const [x, y] = project(m.lon, m.lat);
+          return { m, el: els[i], x, y, r: markerRadius(m) };
+        });
+        addLabels(ogMarkers.map(({ m, x, y }) => ({
+          x, y, text: markerLabel(m), kind: 'og' as const, layer: 'oilgas',
+          priority: m.big ? 4.8 : 6.8, minK: m.big ? SHOW_AT.oilGasGroupName : SHOW_AT.oilGasFieldName,
+        })));
+        section.querySelector('.livemap__ogsrc')!.innerHTML = ogSourceLine(d, lang);
+        scheduleUpdate();
+      })
+      .catch((err) => {
+        console.error(err);
+        oilGasRequested = false;
+        section.querySelector('.livemap__ogsrc')!.textContent = t('ogLoadError', lang);
+      });
+  }
+
   // ---- labels: states now, cities and landmarks when places.json arrives,
   //      districts when the visitor first zooms in
   const labels: Label[] = [];
@@ -802,9 +847,27 @@ export async function mountLiveMap(
       }
     }
 
+    // Oil & gas markers: always shown while the layer is on. Other labels keep clear of them,
+    // except capitals (base map first), which may sit over a marker if there is no other room.
+    const ogBoxes = new BoxGrid();
+    for (const o of ogMarkers) {
+      let show = !!layerOn.oilgas;
+      if (show) {
+        const [sx, sy] = toScreen(o.x, o.y);
+        show = sx > -10 && sx < viewW + 10 && sy > -10 && sy < viewH + 10;
+        if (show) ogBoxes.add(sx - o.r, sy - o.r, sx + o.r, sy + o.r);
+      }
+      if (show) {
+        o.el.setAttribute('transform', `translate(${o.x},${o.y}) ${scale}`);
+        o.el.removeAttribute('display');
+      } else {
+        o.el.setAttribute('display', 'none');
+      }
+    }
+
     for (const l of labels) {
       if (!l.el) continue;
-      let show = k >= l.minK;
+      let show = k >= l.minK && (!l.layer || !!layerOn[l.layer]);
       if (show) {
         const [sx, sy] = toScreen(l.x, l.y);
         const h = FONT[l.kind].px + 4;
@@ -813,16 +876,18 @@ export async function mountLiveMap(
           show = false;
         } else if (isCentred(l.kind)) {
           const box: [number, number, number, number] = [sx - w / 2 - 2, sy - h / 2, sx + w / 2 + 2, sy + h / 2];
-          show = free(box);
+          show = free(box) && !ogBoxes.hits(...box);
           if (show) taken.add(...box);
         } else {
           const capital = l.kind === 'cap0' || l.kind === 'cap1';
-          let side = SIDES.find((sd) => !taken.hits(...labelBox(sx, sy, w, h, sd)) && !dotBoxes.hits(...textBox(sx, sy, w, h, sd)));
-          if (!side && capital) side = SIDES.find((sd) => !taken.hits(...labelBox(sx, sy, w, h, sd)));
+          // Oil & gas names: their marker is drawn (and reserved) separately, so only the text needs room.
+          const box = l.kind === 'og' ? textBox : labelBox;
+          let side = SIDES.find((sd) => !taken.hits(...box(sx, sy, w, h, sd)) && !dotBoxes.hits(...textBox(sx, sy, w, h, sd)) && !ogBoxes.hits(...box(sx, sy, w, h, sd)));
+          if (!side && capital) side = SIDES.find((sd) => !taken.hits(...box(sx, sy, w, h, sd)));
           show = side !== undefined;
           if (side) {
             setSide(l, side);
-            taken.add(...labelBox(sx, sy, w, h, side));
+            taken.add(...box(sx, sy, w, h, side));
           }
         }
       }
@@ -912,10 +977,12 @@ export async function mountLiveMap(
   // ---- Layers panel
   ensureWeather();
   ensurePorts();
+  ensureOilGas();
   net.sync();
   bindLayersControl(section, () => {
     ensureWeather();
     ensurePorts();
+    ensureOilGas();
     net.sync();
     applyLayers(section);
     scheduleUpdate();
@@ -934,10 +1001,13 @@ export async function mountLiveMap(
     const wxIndex = target.closest('.wx')?.getAttribute('data-wx');
     const warned = districtWarnings(target);
     const ptIndex = target.closest('.pt')?.getAttribute('data-pt');
+    const ogIndex = target.closest('.og')?.getAttribute('data-og');
     let html = '';
     if (ptIndex != null && ports) {
       const p = ports.ports[Number(ptIndex)];
       if (p) html = portTip(p, lang);
+    } else if (ogIndex != null && ogMarkers[Number(ogIndex)]) {
+      html = ogTip(ogMarkers[Number(ogIndex)].m, lang);
     } else if (wxIndex != null && weather) {
       const c = wxItems[Number(wxIndex)];
       if (c) html = wxTip(c, lang);
@@ -990,6 +1060,17 @@ export async function mountLiveMap(
         pop.querySelector<HTMLButtonElement>('.pop__close')!.focus();
         ptEl.classList.add('is-active');
       }
+      return;
+    }
+    const ogEl = target.closest('.og');
+    const og = ogEl ? ogMarkers[Number(ogEl.getAttribute('data-og'))] : undefined;
+    if (ogEl && og && oilGas) {
+      hideTip();
+      clearActive();
+      pop.innerHTML = ogPop(og.m, oilGas, lang);
+      pop.hidden = false;
+      pop.querySelector<HTMLButtonElement>('.pop__close')!.focus();
+      ogEl.classList.add('is-active');
       return;
     }
     const wxEl = target.closest('.wx');
@@ -1062,7 +1143,7 @@ export async function mountLiveMap(
     el?.classList.add('is-active');
   }
   function clearActive() {
-    svgEl.querySelectorAll('.dot.is-active, .wx.is-active, .wxw-d.is-active, .pt.is-active, .net-st.is-active').forEach((d) => d.classList.remove('is-active'));
+    svgEl.querySelectorAll('.dot.is-active, .wx.is-active, .wxw-d.is-active, .pt.is-active, .net-st.is-active, .og.is-active').forEach((d) => d.classList.remove('is-active'));
   }
 
   pop.addEventListener('click', (e) => {
@@ -1134,6 +1215,7 @@ function applyLayers(section: HTMLElement) {
   }
   section.querySelector<HTMLElement>('.livemap__wx:not(.livemap__ports)')!.hidden = !layerOn.weather;
   section.querySelector<HTMLElement>('.livemap__ports')!.hidden = !layerOn.ports;
+  section.querySelector<HTMLElement>('.livemap__og')!.hidden = !layerOn.oilgas;
   // Each map key shows only while its own layer is on.
   section.querySelectorAll<HTMLElement>('.livemap__legend [data-layer]').forEach((li) => {
     li.hidden = !layerOn[li.dataset.layer!];

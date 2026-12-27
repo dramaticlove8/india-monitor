@@ -174,6 +174,15 @@ const PAGES: Record<string, Info> = {
             url: 'https://lgdirectory.gov.in/',
             what: { en: 'Official list of districts, used to place warnings on the right districts.', hi: 'ज़िलों की आधिकारिक सूची, चेतावनियों को सही ज़िलों पर दिखाने के लिए।' },
           },
+          {
+            name: 'Global Energy Monitor',
+            url: 'https://globalenergymonitor.org/projects/global-oil-gas-extraction-tracker/',
+            terms: 'https://creativecommons.org/licenses/by/4.0/',
+            what: {
+              en: 'Oil & gas layer: India’s oil and gas fields from the Global Oil and Gas Extraction Tracker, March 2026 release (CC BY 4.0). Fixed locations, not live tracking.',
+              hi: 'तेल और गैस परत: भारत के तेल और गैस क्षेत्र, Global Oil and Gas Extraction Tracker (मार्च 2026) से (CC BY 4.0)। तय जगहें, लाइव ट्रैकिंग नहीं।',
+            },
+          },
         ],
       },
       {

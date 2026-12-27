@@ -39,6 +39,7 @@ india monitor/
     │       ├── weather.json   ← weather badges for the map (SAMPLE now; see "Weather layer" below)
     │       ├── ports.json     ← seaports for the Ports layer (made by `npm run ports` from OpenStreetMap; ODbL; don't edit)
     │       ├── outages.json   ← internet shutdowns and outages (see "Internet layer" below)
+    │       ├── oil-gas.json   ← oil and gas fields for the map (made by `npm run oilgas` from GEM; see "Oil & gas layer")
     │       └── market.json
     └── src/
         ├── main.ts        ← starts the app
@@ -50,13 +51,14 @@ india monitor/
         │   ├── weatherLayer.ts ← the Weather layer: badges, icons, detail card
         │   ├── portsLayer.ts ← the Ports layer: anchor markers, card, key
         │   └── internetLayer.ts ← the Internet layer: shaded states, icons, card, national notice
+        │   └── oilGasLayer.ts ← the Oil & gas layer: markers, card, key
         ├── pages/         ← whole screens (home, state, search, info pages)
         └── styles/        ← CSS
 ```
 
 The `pipeline/` folder next to `web/` holds the small programs that fetch official data and write the JSON files in `web/public/data/`. `weather-warnings.mjs` copies official weather warnings from SACHET, `weather-forecast.mjs` gets city and district weather from MET Norway, `news.mjs` gets real news from BBC News, BBC News Hindi and RBI (sources and their terms: `docs/news-sources.md`), and `outages.mjs` gets internet shutdowns and outages from SFLC.in and Cloudflare Radar (`docs/outage-sources.md`). **They run on a free schedule on GitHub** (`.github/workflows/update-data.yml`): warnings and news every 30 minutes, weather every 3 hours. The latest `weather.json` and `stories.json` are kept on the repo's `data` branch, and each run rebuilds the site and sends it to **https://india-monitor.pages.dev** (Cloudflare Pages; public test version, not listed by search engines; see `docs/hosting.md`). SAMPLE alerts are never shown (`alerts.json` with `sample: true` is ignored), so no made-up "Official warning" can appear.
 
-Code: https://github.com/dramaticlove8/india-monitor, licensed **AGPL-3.0**. The licence covers our own code only. Data from others keeps its own licence and credit: map data (udit-001/india-maps-data), Natural Earth, GeoNames (CC BY 4.0), MET Norway (CC BY 4.0), SACHET/NDMA alerts, the LGD district list, OpenStreetMap (ports; `web/public/data/ports.json` is published under the ODbL, the same licence as its OSM source), SFLC.in's Internet Shutdowns Tracker (CC BY-NC-SA 4.0, so `outages.json` is CC BY-NC-SA 4.0 too) and Cloudflare Radar (CC BY-NC 4.0).
+Code: https://github.com/dramaticlove8/india-monitor, licensed **AGPL-3.0**. The licence covers our own code only. Data from others keeps its own licence and credit: map data (udit-001/india-maps-data), Natural Earth, GeoNames (CC BY 4.0), MET Norway (CC BY 4.0), Global Energy Monitor (CC BY 4.0, oil and gas fields), SACHET/NDMA alerts, the LGD district list, OpenStreetMap (ports; `web/public/data/ports.json` is published under the ODbL, the same licence as its OSM source), SFLC.in's Internet Shutdowns Tracker (CC BY-NC-SA 4.0, so `outages.json` is CC BY-NC-SA 4.0 too) and Cloudflare Radar (CC BY-NC 4.0).
 
 ## Run it on your computer
 
@@ -139,6 +141,15 @@ Switch on **Internet** in the map's Layers panel (under Transport and infrastruc
 - **We never add a cause.** The card shows only the source's own words: SFLC.in's description and its "Preventive"/"Reactive" label, or Cloudflare Radar's own cause label (for example "Government directed"), marked as that source's label.
 - Sources, both non-commercial licences with credit (details: `docs/outage-sources.md`): **SFLC.in Internet Shutdowns Tracker** (ordered shutdowns, state and district; built from news reports and orders, so new entries can be days late; an entry stays "ongoing" while SFLC.in lists it as "Active", and the card says so) and **Cloudflare Radar** (confirmed outages, mostly country and network level; needs the free read-only `CLOUDFLARE_RADAR_TOKEN` GitHub secret, otherwise it is skipped and marked "not checked this time"). IODA (Georgia Tech) would give state-level signals but needs permission.
 - Data: `web/public/data/outages.json`, written by `pipeline/outages.mjs` on every scheduled run and fetched only when someone switches the layer on.
+
+## Oil & gas layer
+
+Switch on **Oil & gas** in the Layers panel (group "Economy"). India's oil and gas fields appear as small signs: **rose = offshore** (at sea), **sand = onshore** (on land), and a bigger sign for a **group of fields** (for example Mumbai High or KG-D6). Names show as you zoom in (groups from 1.8×, single fields from 2.6×), never over other labels; capitals keep their names first. Tap a sign for the name, offshore/onshore with the state (or "km off the coast of" a state), operator, status, fuel, start year, basin, whether the location is exact or approximate, a GEM.wiki link and the credit. When the source puts several fields at the same point, one sign lists them all.
+
+- **These are fixed locations, not live tracking.** No free live rig tracking exists. The card, the key and the Layers panel all say so.
+- Data: `web/public/data/oil-gas.json`, 27 fields (17 offshore, 10 onshore), from **Global Energy Monitor**, Global Oil and Gas Extraction Tracker, March 2026 release, **CC BY 4.0**, credited under the map and in every card. It is fetched only when someone switches the layer on.
+- Made by `npm run oilgas` (`web/scripts/prepare-oil-gas.mjs`) from GEM's spreadsheet (downloaded by the owner through GEM's form; not in git). It keeps the India rows in `web/map-source/gem/goget-india.csv`. Nothing is made up; 3 fields without coordinates are left out. See `web/map-source/gem/SOURCE.md`.
+- Why not single platforms: OpenStreetMap has almost none mapped around India (2 unnamed ones in Mumbai harbour, checked 28 Dec 2026). ONGC's website does not allow reuse. Full source check: `docs/oil-gas-sources.md`.
 
 ## Rules we follow (from the draft)
 
