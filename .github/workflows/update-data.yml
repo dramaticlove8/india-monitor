@@ -9,6 +9,8 @@
 #     CLOUDFLARE_RADAR_TOKEN secret (read-only); without it only SFLC.in is read.
 #   - Air quality (CPCB on data.gov.in, hourly readings): on every run. Needs the
 #     DATA_GOV_IN_KEY secret. Terms: docs/air-quality-sources.md
+#   - Earthquakes (USGS, public domain): on every run, so every 30 minutes.
+#     Source and its terms: docs/earthquake-sources.md
 # After each run the site is rebuilt and sent to Cloudflare Pages, once the two
 # Cloudflare secrets exist (see docs/hosting.md). Until then the data is still
 # refreshed and kept on the `data` branch.
@@ -89,6 +91,10 @@ jobs:
               cp /tmp/outages.json web/public/data/outages.json
               echo "Restored outages.json from the data branch"
             fi
+            if git show FETCH_HEAD:earthquakes.json > /tmp/earthquakes.json 2>/dev/null; then
+              cp /tmp/earthquakes.json web/public/data/earthquakes.json
+              echo "Restored earthquakes.json from the data branch"
+            fi
           else
             echo "No data branch yet: starting from the file in main"
           fi
@@ -129,12 +135,17 @@ jobs:
           DATA_GOV_IN_KEY: ${{ secrets.DATA_GOV_IN_KEY }}
         run: node pipeline/air-quality.mjs
 
+      - name: Earthquakes (USGS)
+        continue-on-error: true # a USGS outage keeps the last earthquakes.json
+        run: node pipeline/earthquakes.mjs
+
       - name: Save the data on the data branch
         run: |
           tmp=$(mktemp -d)
           cp web/public/data/weather.json web/public/data/stories.json "$tmp/"
           cp web/public/data/outages.json "$tmp/" # internet layer
           cp web/public/data/air-quality.json "$tmp/" 2>/dev/null || true # air quality
+          cp web/public/data/earthquakes.json "$tmp/"
           cd "$tmp"
           git init -q -b data
           git config user.name "github-actions[bot]"
@@ -142,6 +153,7 @@ jobs:
           git add weather.json stories.json
           git add outages.json # internet layer
           if [ -f air-quality.json ]; then git add air-quality.json; fi # air quality
+          git add earthquakes.json
           git commit -q -m "Data update $(date -u +%Y-%m-%dT%H:%MZ)"
           git push -q --force "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git" data
 

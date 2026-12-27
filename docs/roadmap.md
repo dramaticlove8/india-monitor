@@ -85,6 +85,12 @@ Follows the build plan in the project draft. Tick items as they are done.
   - [x] Map: one dot per station in CPCB's official colours and categories, worst reading wins where crowded, key, tap card (AQI, category, main pollutant, each sub-index, time, credit, licence), old readings (over 3 h) marked; English and Hindi
   - [x] Runs on every scheduled data job; file kept on the `data` branch
   - [ ] Later: city or district averages, 24-hour AQI (CPCB's official daily figure), trend
+- [ ] Earthquakes layer
+  - [x] Sources checked (`docs/earthquake-sources.md`): USGS feeds (public domain, credit asked). NCS terms disagree with each other and it has no feed, so it is linked only.
+  - [x] `pipeline/earthquakes.mjs` → `earthquakes.json` every 30 minutes: last 7 days, M3+ inside India, M4.5+ around it, inside-India test with our own map
+  - [x] Map layer: circles by magnitude, shaded by age, tap card (IST time, depth, USGS link), key and source line, English and Hindi
+  - [x] Status-bar line for M5+ quakes inside India in the last 24 hours
+  - [ ] Later: ask NCS for permission to use India's own list (the user decides); tsunami information from INCOIS (check its terms first)
 - [ ] Hindi names for districts (district names show in English for now)
 - [ ] More towns and famous places in `web/public/data/places.json`
 - [ ] More detailed borders for close zoom (the current source file is coarse)

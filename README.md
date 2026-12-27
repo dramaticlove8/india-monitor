@@ -41,6 +41,7 @@ india monitor/
     │       ├── ports.json     ← seaports for the Ports layer (made by `npm run ports` from OpenStreetMap; ODbL; don't edit)
     │       ├── outages.json   ← internet shutdowns and outages (see "Internet layer" below)
     │       ├── oil-gas.json   ← oil and gas fields for the map (made by `npm run oilgas` from GEM; see "Oil & gas layer")
+    │       ├── earthquakes.json ← recent quakes for the Earthquakes layer (written by `pipeline/earthquakes.mjs` from USGS)
     │       └── market.json
     └── src/
         ├── main.ts        ← starts the app
@@ -53,14 +54,18 @@ india monitor/
         │   ├── portsLayer.ts ← the Ports layer: anchor markers, card, key
         │   ├── internetLayer.ts ← the Internet layer: shaded states, icons, card, national notice
         │   ├── oilGasLayer.ts ← the Oil & gas layer: markers, card, key
-        │   └── airLayer.ts  ← the Air quality layer: station dots, key, card (CSS in styles/air.css)
+        │   ├── airLayer.ts  ← the Air quality layer: station dots, key, card (CSS in styles/air.css)
+        │   └── quakeLayer.ts ← the Earthquakes layer: circles, card, key, status-bar line
         ├── pages/         ← whole screens (home, state, search, info pages)
         └── styles/        ← CSS
 ```
 
 The `pipeline/` folder next to `web/` holds the small programs that fetch official data and write the JSON files in `web/public/data/`. `weather-warnings.mjs` copies official weather warnings from SACHET, `weather-forecast.mjs` gets city and district weather from MET Norway, `news.mjs` gets real news from BBC News, BBC News Hindi and RBI (sources and their terms: `docs/news-sources.md`), and `outages.mjs` gets internet shutdowns and outages from SFLC.in and Cloudflare Radar (`docs/outage-sources.md`). **They run on a free schedule on GitHub** (`.github/workflows/update-data.yml`): warnings and news every 30 minutes, weather every 3 hours. The latest `weather.json` and `stories.json` are kept on the repo's `data` branch, and each run rebuilds the site and sends it to **https://india-monitor.pages.dev** (Cloudflare Pages; public test version, not listed by search engines; see `docs/hosting.md`). SAMPLE alerts are never shown (`alerts.json` with `sample: true` is ignored), so no made-up "Official warning" can appear.
 
+`earthquakes.mjs` gets recent earthquakes in and around India from the USGS feed on every run (every 30 minutes); `earthquakes.json` is kept on the `data` branch too. Source and its terms: `docs/earthquake-sources.md`.
+
 Code: https://github.com/dramaticlove8/india-monitor, licensed **AGPL-3.0**. The licence covers our own code only. Data from others keeps its own licence and credit: map data (udit-001/india-maps-data), Natural Earth, GeoNames (CC BY 4.0), MET Norway (CC BY 4.0), Global Energy Monitor (CC BY 4.0, oil and gas fields), SACHET/NDMA alerts, the LGD district list, OpenStreetMap (ports; `web/public/data/ports.json` is published under the ODbL, the same licence as its OSM source), SFLC.in's Internet Shutdowns Tracker (CC BY-NC-SA 4.0, so `outages.json` is CC BY-NC-SA 4.0 too) and Cloudflare Radar (CC BY-NC 4.0).
+Earthquake data comes from the U.S. Geological Survey (public domain; credited on the map as USGS asks).
 
 ## Run it on your computer
 
@@ -162,6 +167,16 @@ Switch on **Air quality** in the map's Layers panel. Each CPCB monitoring statio
 - A station's AQI is its highest pollutant sub-index (CPCB's method), given only when at least 3 pollutants have values, one of them PM2.5 or PM10. The card says so, and says live readings may have errors.
 - CPCB's colours are official, so they never change with the light/dark theme.
 - Note: the news layer's amber story dots look a little like CPCB's orange ("Poor"); story dots are bigger and glow.
+
+## Earthquakes layer
+
+Switch on **Earthquakes** in the map's Layers panel (group "Weather and environment"). Circles show quakes from the **last 7 days**: magnitude 3 and up inside India, 4.5 and up in the box around it (0–42° N, 60–100° E: neighbours and seas).
+
+- **Bigger circle = stronger quake.** Colour shows age: bright and pulsing = last hour, half-filled = last 24 hours, faint with a dashed edge = last 7 days. The map redraws every minute, so the shading moves on while the page stays open.
+- **Tap a circle** for magnitude, the state from our own map (or "Outside India"), the place exactly as USGS words it, time in IST, depth, whether USGS has reviewed it, and links to the official USGS event page and India's own NCS list.
+- "Inside India" is decided by our own India outline (`india-states.topo.json`), never by the USGS place text, which may name another country for areas on India's official map. The card shows both, labelled.
+- **Status bar:** a real quake of magnitude 5 or more inside India in the last 24 hours also shows as one line under the top bar ("M5.0 earthquake · Himachal Pradesh · 3 h ago · See on map →"). SAMPLE data never shows there.
+- Data: `web/public/data/earthquakes.json`, written by `pipeline/earthquakes.mjs` from the USGS `2.5_week.geojson` feed (public domain). First live run: 28 Dec 2026, 6 quakes kept. India's National Center for Seismology is only linked: its terms disagree with each other and it has no feed (`docs/earthquake-sources.md`).
 
 ## Rules we follow (from the draft)
 

@@ -15,6 +15,7 @@
   --alert: #ef4444;
   --alert-bg: #2a0f0f;
   --sample: #fcd34d;
+  --quake: #f43f5e; /* earthquake line in the status bar */
   --sample-bg: #3a2e05;
   --mono: ui-monospace, 'SF Mono', 'Cascadia Mono', Consolas, 'Roboto Mono', monospace;
 
@@ -76,6 +77,7 @@
   --alert: #b91c1c;
   --alert-bg: #fef2f2;
   --sample: #7a5b00;
+  --quake: #be123c;
   --sample-bg: #fff4cc;
   --l0: #eceae4; --l1: #d1fae5; --l2: #86efac; --l3: #22c55e; --l4: #15803d;
   --bar: #ffffff;
@@ -143,6 +145,11 @@ a { color: inherit; }
 .stat__btn b { color: var(--ink); }
 .stat__go { color: var(--accent); font-weight: 600; }
 .stat__btn:hover .stat__go { text-decoration: underline; }
+.stat__eq { color: var(--quake); } /* earthquake line (quakeLayer.ts); rose like the map layer */
+/* The quake line flows as text, so on phones it wraps as words instead of squeezed columns. */
+.stat--quake .stat__btn { display: inline; text-align: start; line-height: 1.6; }
+.stat--quake .stat__eq { margin-right: 0.3rem; }
+.stat--quake .stat__go { margin-left: 0.4rem; white-space: nowrap; }
 @media (max-width: 700px) {
   .stat--test { margin-left: 0; }
 }
@@ -690,6 +697,25 @@ a { color: inherit; }
 .pop__ptrows li { display: grid; grid-template-columns: minmax(6.5rem, auto) 1fr; gap: 0.75rem; }
 .pop__ptrows span { color: var(--m-muted); }
 .pop__ptrows b { color: var(--m-text); font-weight: 600; }
+
+/* ---- Earthquakes layer (quakeLayer.ts). The map is dark in both themes, so these colours are fixed.
+   Newer = brighter and more solid; the last hour also pulses. */
+.eq { cursor: pointer; outline: none; }
+.eq__c, .lg-eq { stroke-width: 1.4; }
+.eq--hour .eq__c, .lg-eq--hour { fill: rgb(244 63 94 / 90%); stroke: #ffffff; stroke-width: 1.8; }
+.eq--day .eq__c, .lg-eq--day { fill: rgb(244 63 94 / 50%); stroke: #fb7185; stroke-width: 1.6; }
+.eq--week .eq__c, .lg-eq--week { fill: rgb(244 63 94 / 10%); stroke: rgb(251 113 133 / 75%); stroke-dasharray: 2.5 1.8; }
+.eq__dot { fill: #ffe4e6; pointer-events: none; }
+.eq__pulse { fill: none; stroke: #f43f5e; stroke-width: 2; transform-box: fill-box; transform-origin: center; animation: eqpulse 1.8s ease-out infinite; pointer-events: none; }
+@keyframes eqpulse { from { transform: scale(1); opacity: 0.9; } to { transform: scale(2.6); opacity: 0; } }
+.eq:hover .eq__c, .eq:focus-visible .eq__c, .eq.is-active .eq__c { stroke: #ffffff; stroke-width: 2.4; }
+.pop__eqhead { display: flex; align-items: center; gap: 0.4rem; }
+.pop__eqhead svg { width: 20px; height: 20px; flex: none; }
+.pop__eqhead small { font-size: 0.75rem; font-weight: 400; color: var(--m-muted); }
+.livemap__eqkey { display: contents; }
+.livemap__eq .livemap__eqkey svg { width: auto; height: auto; }
+.eq-old { color: #f59e0b; }
+@media (prefers-reduced-motion: reduce) { .eq__pulse { animation: none; opacity: 0.6; } }
 .livemap__wxwarn { flex-basis: 100%; display: flex; flex-wrap: wrap; align-items: center; gap: 0.3rem 1rem; }
 .livemap__wxwarn[hidden] { display: none; }
 .wxw-list { display: grid; gap: 0.55rem; max-height: 46vh; overflow-y: auto; }

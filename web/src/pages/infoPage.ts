@@ -144,6 +144,27 @@ const PAGES: Record<string, Info> = {
           },
         ],
       },
+      // ---- Earthquakes layer (USGS)
+      {
+        heading: { en: 'Earthquakes', hi: 'भूकंप' },
+        items: [
+          {
+            name: 'U.S. Geological Survey (USGS)',
+            url: 'https://earthquake.usgs.gov/earthquakes/',
+            terms: 'https://www.usgs.gov/information-policies-and-instructions/copyrights-and-credits',
+            what: {
+              en: 'Earthquakes in and around India from the last 7 days: M3+ inside India, M4.5+ around it. Public domain.',
+              hi: 'भारत और आसपास पिछले 7 दिनों के भूकंप: भारत के अंदर तीव्रता 3 या ज़्यादा, आसपास 4.5 या ज़्यादा। पब्लिक डोमेन।',
+            },
+          },
+        ],
+        paragraphs: [
+          {
+            en: 'India’s National Center for Seismology is only linked, because its terms don’t allow copying its data.',
+            hi: 'भारत के राष्ट्रीय भूकंप विज्ञान केंद्र (NCS) का सिर्फ़ लिंक दिया गया है, क्योंकि उसकी शर्तें उसका डेटा कॉपी करने की अनुमति नहीं देतीं।',
+          },
+        ],
+      },
       {
         heading: { en: 'Map', hi: 'नक्शा' },
         items: [
@@ -226,6 +247,11 @@ const PAGES: Record<string, Info> = {
             name: 'Air quality sources: terms and credit',
             url: `${REPO}/blob/main/docs/air-quality-sources.md`,
             what: { en: 'What the CPCB data licence allows, and the credit it asks for.', hi: 'CPCB डेटा का लाइसेंस क्या अनुमति देता है, और कौन-सा श्रेय मांगता है (अंग्रेज़ी में)।' },
+          },
+          {
+            name: 'Earthquake sources: terms and credit',
+            url: `${REPO}/blob/main/docs/earthquake-sources.md`,
+            what: { en: 'Why USGS is used and India’s NCS is only linked.', hi: 'USGS क्यों इस्तेमाल होता है और भारत के NCS का सिर्फ़ लिंक क्यों है (अंग्रेज़ी में)।' },
           },
         ],
       },

@@ -104,3 +104,26 @@ Test without the internet on files already on disk (`sflc-list.html`, optional `
 ```powershell
 node pipeline/outages.mjs --offline C:\path\to\files --out C:\path\to\copy-of-outages.json --now 2026-12-28T06:00:00Z
 ```
+
+## earthquakes.mjs
+
+Recent earthquakes in and around India → `web/public/data/earthquakes.json`. Source and why: [docs/earthquake-sources.md](../docs/earthquake-sources.md).
+
+```powershell
+node pipeline/earthquakes.mjs
+```
+
+1. Reads one feed, one request, with a User-Agent that names this project: the **USGS** GeoJSON feed of quakes of magnitude 2.5 and up in the last 7 days (`2.5_week.geojson`, about 250 KB, updated every minute by USGS). USGS data is public domain; USGS asks for credit, which the site shows.
+2. Keeps quakes inside the box 0–42° N, 60–100° E (India, its neighbours and the seas around it).
+3. Decides "inside India" with the site's own India outline (`web/public/data/india-states.topo.json`), not with the feed's place text, and notes the state code.
+4. Keeps **magnitude 3 and up inside India, 4.5 and up around it** (agreed with the user, 28 Dec 2026).
+5. Copies magnitude, depth, place text exactly as USGS gives it, time (UTC), position, review status and the link to the official USGS event page. Nothing is changed or invented. Newest first.
+6. If the feed cannot be read, the job stops with an error and the last `earthquakes.json` is kept.
+
+Runs on every workflow run (every 30 minutes). India's National Center for Seismology is not used: its terms disagree with each other and it has no feed.
+
+Test without the internet on a feed file already on disk:
+
+```powershell
+node pipeline/earthquakes.mjs --offline C:\path\to\2.5_week.geojson --out C:\path\to\copy.json --now 2026-12-28T06:00:00Z
+```

@@ -20,6 +20,7 @@ import {
 import { PORT_R, PORT_SHOW_AT, loadPorts, portPop, portSvg, portTip, portsLegend, portsSourceLine, type Port, type PortsData } from './portsLayer';
 import { groupSites, markerLabel, markerRadius, markerSvg as ogMarkerSvg, ogLegend, ogPop, ogSourceLine, ogTip, type OilGasData, type OilGasMarker } from './oilGasLayer';
 import { airShell, createAirLayer } from './airLayer'; // air quality layer
+import { currentQuakes, loadQuakes, quakePop, quakeSvg, quakeTip, quakesLegend, quakesSourceLine, type Quake, type QuakesData } from './quakeLayer';
 
 // Interactive dark map of India, in the spirit of World Monitor.
 //  - clear state borders and a bold national outline
@@ -148,6 +149,10 @@ export function liveMapShell(data: AppData, lang: Lang): string {
         <p class="livemap__ogsrc"></p>
       </div>
       ${airShell(lang) /* air quality layer */}
+      <div class="livemap__wx livemap__eq" hidden>
+        <div class="livemap__eqkey">${quakesLegend(lang)}</div>
+        <p class="livemap__wxsrc livemap__eqsrc"></p>
+      </div>
       <p class="livemap__hint">${esc(t('mapHintFull', lang))}</p>
       <p class="livemap__src">${esc(t('mapSource', lang))} ${esc(t('mapSourceNeighbours', lang))}</p>
     </section>`;
@@ -549,6 +554,48 @@ export async function mountLiveMap(
   // ---- air quality layer (airLayer.ts): station dots, fetched the first time it is switched on
   const air = createAirLayer({ section, svgEl, project, lang, redraw: () => scheduleUpdate() });
 
+  // ---- earthquakes (quakeLayer.ts): earthquakes.json is fetched the first time the layer is switched on.
+  // Older quakes are drawn first, so the newest sit on top. Redrawn every minute, so
+  // the age shading moves on and quakes older than 7 days drop off while the page stays open.
+  let quakes: QuakesData | null = null;
+  let quakeList: Quake[] = [];
+  let quakeMarks: { el: SVGGElement; x: number; y: number }[] = [];
+  let quakesRequested = false;
+  function drawQuakes() {
+    if (!quakes) return;
+    const now = Date.now();
+    quakeList = currentQuakes(quakes, now).reverse();
+    const layerG = svgEl.querySelector<SVGGElement>('.layer-earthquakes')!;
+    layerG.innerHTML = quakeList.map((q, i) => quakeSvg(q, i, lang, now)).join('');
+    const els = layerG.querySelectorAll<SVGGElement>('.eq');
+    quakeMarks = quakeList.map((q, i) => {
+      const [x, y] = project(q.lon, q.lat);
+      return { el: els[i], x, y };
+    });
+    section.querySelector('.livemap__eqkey')!.innerHTML = quakesLegend(lang, quakes.minMag);
+    section.querySelector('.livemap__eqsrc')!.innerHTML = quakesSourceLine(quakes, quakeList.length, lang);
+    scheduleUpdate();
+  }
+  function ensureQuakes() {
+    if (!layerOn.earthquakes || quakesRequested) return;
+    quakesRequested = true;
+    loadQuakes()
+      .then((d) => {
+        if (!section.isConnected) return;
+        quakes = d;
+        drawQuakes();
+      })
+      .catch((err) => {
+        console.error(err);
+        quakesRequested = false;
+        section.querySelector('.livemap__eqsrc')!.textContent = t('eqLoadError', lang);
+      });
+  }
+  const quakeTimer = window.setInterval(() => {
+    if (!section.isConnected) return window.clearInterval(quakeTimer);
+    drawQuakes();
+  }, 60_000);
+
   // ---- official warnings: districts shaded by the highest active level.
   // Redrawn when a warning expires, so an ended warning disappears even if the page stays open.
   let warnByDistrict = new Map<number, WeatherWarning[]>();
@@ -826,6 +873,9 @@ export async function mountLiveMap(
       }
     }
 
+    // Earthquake circles keep a fixed screen size; they do not push labels away.
+    for (const m of quakeMarks) m.el.setAttribute('transform', `translate(${m.x},${m.y}) ${scale}`);
+
     // Port markers: like story dots, other labels keep their text off them.
     // A smaller port waits for more zoom when it would cover a bigger one.
     const portBoxes = new BoxGrid();
@@ -986,12 +1036,14 @@ export async function mountLiveMap(
   ensureOilGas();
   net.sync();
   air.sync(); // air quality layer
+  ensureQuakes();
   bindLayersControl(section, () => {
     ensureWeather();
     ensurePorts();
     ensureOilGas();
     net.sync();
     air.sync(); // air quality layer
+    ensureQuakes();
     applyLayers(section);
     scheduleUpdate();
   });
@@ -1010,9 +1062,12 @@ export async function mountLiveMap(
     const warned = districtWarnings(target);
     const ptIndex = target.closest('.pt')?.getAttribute('data-pt');
     const ogIndex = target.closest('.og')?.getAttribute('data-og');
+    const eqIndex = target.closest('.eq')?.getAttribute('data-eq');
     let html = air.tip(target); // air quality layer
     if (html) {
       // station dot
+    } else if (eqIndex != null && quakeList[Number(eqIndex)]) {
+      html = quakeTip(quakeList[Number(eqIndex)], lang);
     } else if (ptIndex != null && ports) {
       const p = ports.ports[Number(ptIndex)];
       if (p) html = portTip(p, lang);
@@ -1067,6 +1122,19 @@ export async function mountLiveMap(
       pop.hidden = false;
       pop.querySelector<HTMLButtonElement>('.pop__close')!.focus();
       aq.el.classList.add('is-active');
+      return;
+    }
+    const eqEl = target.closest('.eq');
+    if (eqEl && quakes) {
+      const q = quakeList[Number(eqEl.getAttribute('data-eq'))];
+      if (q) {
+        hideTip();
+        clearActive();
+        pop.innerHTML = quakePop(q, quakes, lang);
+        pop.hidden = false;
+        pop.querySelector<HTMLButtonElement>('.pop__close')!.focus();
+        eqEl.classList.add('is-active');
+      }
       return;
     }
     const ptEl = target.closest('.pt');
@@ -1163,7 +1231,7 @@ export async function mountLiveMap(
     el?.classList.add('is-active');
   }
   function clearActive() {
-    svgEl.querySelectorAll('.dot.is-active, .wx.is-active, .wxw-d.is-active, .pt.is-active, .net-st.is-active, .og.is-active, .aq.is-active').forEach((d) => d.classList.remove('is-active'));
+    svgEl.querySelectorAll('.dot.is-active, .wx.is-active, .wxw-d.is-active, .pt.is-active, .net-st.is-active, .og.is-active, .aq.is-active, .eq.is-active').forEach((d) => d.classList.remove('is-active'));
   }
 
   pop.addEventListener('click', (e) => {
@@ -1236,6 +1304,7 @@ function applyLayers(section: HTMLElement) {
   section.querySelector<HTMLElement>('.livemap__wx:not(.livemap__ports)')!.hidden = !layerOn.weather;
   section.querySelector<HTMLElement>('.livemap__ports')!.hidden = !layerOn.ports;
   section.querySelector<HTMLElement>('.livemap__og')!.hidden = !layerOn.oilgas;
+  section.querySelector<HTMLElement>('.livemap__eq')!.hidden = !layerOn.earthquakes;
   // Each map key shows only while its own layer is on.
   section.querySelectorAll<HTMLElement>('.livemap__legend [data-layer]').forEach((li) => {
     li.hidden = !layerOn[li.dataset.layer!];

@@ -62,9 +62,9 @@ export const MAP_LAYERS: MapLayer[] = [
   { id: 'floods', group: 'environment', ready: false, colour: '#38bdf8',
     name: { en: 'Floods and cyclones', hi: 'बाढ़ और चक्रवात' },
     about: { en: 'Areas affected right now', hi: 'अभी प्रभावित इलाके' } },
-  { id: 'earthquakes', group: 'environment', ready: false, colour: '#f97316',
+  { id: 'earthquakes', group: 'environment', ready: true, colour: '#f43f5e',
     name: { en: 'Earthquakes', hi: 'भूकंप' },
-    about: { en: 'Recent earthquakes and their strength', hi: 'हाल के भूकंप और उनकी तीव्रता' } },
+    about: { en: 'Last 7 days in and around India (USGS)', hi: 'भारत और आसपास, पिछले 7 दिन (USGS)' } },
 
   { id: 'elections', group: 'society', ready: false, colour: '#f472b6',
     name: { en: 'Elections', hi: 'चुनाव' },

@@ -92,6 +92,12 @@ root.addEventListener('click', (e) => {
     // After the re-render (and after hashchange's scroll-to-top when coming from another page).
     setTimeout(() => root.querySelector('#india-map')?.scrollIntoView({ behavior: 'smooth', block: 'start' }), 80);
   }
+  if (target.closest('[data-action="show-quakes"]')) {
+    layerOn.earthquakes = true;
+    if (parseRoute().name === 'home') render();
+    else go('/');
+    setTimeout(() => root.querySelector('#india-map')?.scrollIntoView({ behavior: 'smooth', block: 'start' }), 80);
+  }
 });
 
 root.addEventListener('submit', (e) => {

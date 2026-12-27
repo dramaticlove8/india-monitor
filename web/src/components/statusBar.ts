@@ -2,6 +2,7 @@ import type { Lang } from '../data/types';
 import { esc, formatTime } from '../lib/html';
 import { t } from '../lib/i18n';
 import { activeWarnings, isStale, loadWeather } from './weatherLayer';
+import { bigQuakes, loadQuakes, quakeStatus } from './quakeLayer';
 
 // Thin bar under the top bar, World Monitor style: what is live right now,
 // plus the "Test version" note (always visible while news is SAMPLE).
@@ -12,6 +13,7 @@ export function statusBar(lang: Lang, sample: boolean): string {
     <div class="statusbar">
       <div class="statusbar__in">
         <span class="stat" data-stat="warn" hidden></span>
+        <span class="stat stat--quake" data-stat="eq" hidden></span>
         <span class="stat stat--muted" data-stat="wx" hidden></span>
         ${
           sample
@@ -51,4 +53,24 @@ export function fillStatusBar(root: HTMLElement, lang: Lang): void {
     .catch(() => {
       /* the bar simply stays without live numbers */
     });
+
+  // Earthquakes (quakeLayer.ts): one line only for a real M5+ quake inside India in the last 24 hours.
+  const eqEl = root.querySelector<HTMLElement>('[data-stat="eq"]');
+  if (eqEl) {
+    loadQuakes()
+      .then((d) => {
+        if (!eqEl.isConnected) return;
+        const big = bigQuakes(d);
+        if (!big.length) return;
+        eqEl.innerHTML = `<button type="button" class="stat__btn" data-action="show-quakes">
+            <span class="stat__eq" aria-hidden="true">⚠</span>
+            ${quakeStatus(big, lang)}
+            <span class="stat__go">${esc(t('statusSeeMap', lang))} →</span>
+          </button>`;
+        eqEl.hidden = false;
+      })
+      .catch(() => {
+        /* no earthquakes file: no quake line */
+      });
+  }
 }
