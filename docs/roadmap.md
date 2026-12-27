@@ -24,7 +24,7 @@ Follows the build plan in the project draft. Tick items as they are done.
   - [x] Step 1: colours. Charcoal "control room" theme (palette B): charcoal page, green accent, amber story dots; map recoloured to match; official warning colours unchanged
   - [x] Step 2: layout. Map full width on top (tall on desktop), slim panels below with small capital headings (Top 10 as rows split by lines, Market at the side), live status bar under the top bar (official warning count with "See on map", weather update time, Test version note), tagline beside the logo on wide screens, one-line alert row that opens on tap
   - [x] Warnings panel: every active official weather warning as a row (colour, hazard as issued, districts, until when; tap for full text, issuer, official link; first 6 then "Show all"; drops out when it expires). Right of the news on desktop, straight after the map on phones. Market panel has its own SAMPLE badge.
-  - [ ] Step 3: compact news rows (check with the news session first: it works on the story card)
+  - [x] Step 3: compact news rows. Headline, summary cut to two lines (tap to read all), one meta line (state, topic, language, source, "3 h ago" with the full time on hover, outlets) and a small round WhatsApp button
   - [ ] Later: bottom tab bar on phones, light/dark switch, Hindi spacing check
 - [ ] Show the page to 10 people and write down what they say
 

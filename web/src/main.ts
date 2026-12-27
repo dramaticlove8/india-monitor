@@ -65,6 +65,12 @@ root.addEventListener('click', (e) => {
     render();
     return;
   }
+  // News summary: cut to two lines; tap to read all.
+  const summary = target.closest<HTMLElement>('[data-action="toggle-summary"]');
+  if (summary) {
+    summary.classList.toggle('is-open');
+    return;
+  }
   // Status bar "See on map": switch the Weather layer on and bring the map into view.
   if (target.closest('[data-action="show-warnings"]')) {
     layerOn.weather = true;
