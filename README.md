@@ -4,7 +4,7 @@ What is happening across India, on one screen: news by state, disaster alerts an
 
 > **Promise:** understand India today in two minutes.
 
-**Current stage:** public test version. **News is real** (BBC News, BBC News Hindi, RBI press releases, every 30 minutes), weather, official weather warnings and air quality (CPCB) are real; the market section is still **sample data** and says so.
+**Current stage:** public test version. **News is real** (BBC News, BBC News Hindi, RBI press releases, every 30 minutes), weather, official weather warnings, air quality (CPCB) and satellite fire detections (NASA FIRMS) are real; the market section is still **sample data** and says so.
 
 ## Folder layout
 
@@ -14,7 +14,8 @@ india monitor/
 ├── .gitignore
 ├── pipeline/              ← jobs that fetch official data into web/public/data/ (see pipeline/README.md)
 │   ├── weather-warnings.mjs ← official weather warnings from SACHET (NDMA)
-│   └── air-quality.mjs    ← air quality (AQI) at CPCB stations, from data.gov.in
+│   ├── air-quality.mjs    ← air quality (AQI) at CPCB stations, from data.gov.in
+│   └── fires.mjs          ← satellite fire detections over India, from NASA FIRMS
 ├── docs/
 │   ├── India Monitor project draft.docx   ← the original plan
 │   ├── India Monitor project draft (text).txt
@@ -42,6 +43,7 @@ india monitor/
     │       ├── outages.json   ← internet shutdowns and outages (see "Internet layer" below)
     │       ├── oil-gas.json   ← oil and gas fields for the map (made by `npm run oilgas` from GEM; see "Oil & gas layer")
     │       ├── earthquakes.json ← recent quakes for the Earthquakes layer (written by `pipeline/earthquakes.mjs` from USGS)
+    │       ├── fires.json     ← satellite fire detections, last 48 hours (written by `pipeline/fires.mjs` from NASA FIRMS)
     │       └── market.json
     └── src/
         ├── main.ts        ← starts the app
@@ -55,7 +57,8 @@ india monitor/
         │   ├── internetLayer.ts ← the Internet layer: shaded states, icons, card, national notice
         │   ├── oilGasLayer.ts ← the Oil & gas layer: markers, card, key
         │   ├── airLayer.ts  ← the Air quality layer: station dots, key, card (CSS in styles/air.css)
-        │   └── quakeLayer.ts ← the Earthquakes layer: circles, card, key, status-bar line
+        │   ├── quakeLayer.ts ← the Earthquakes layer: circles, card, key, status-bar line
+        │   └── firesLayer.ts ← the Forest and farm fires layer: district circles, dots, card, key (CSS in styles/fires.css)
         ├── pages/         ← whole screens (home, state, search, info pages)
         └── styles/        ← CSS
 ```
@@ -66,6 +69,7 @@ The `pipeline/` folder next to `web/` holds the small programs that fetch offici
 
 Code: https://github.com/dramaticlove8/india-monitor, licensed **AGPL-3.0**. The licence covers our own code only. Data from others keeps its own licence and credit: map data (udit-001/india-maps-data), Natural Earth, GeoNames (CC BY 4.0), MET Norway (CC BY 4.0), Global Energy Monitor (CC BY 4.0, oil and gas fields), SACHET/NDMA alerts, the LGD district list, OpenStreetMap (ports; `web/public/data/ports.json` is published under the ODbL, the same licence as its OSM source), SFLC.in's Internet Shutdowns Tracker (CC BY-NC-SA 4.0, so `outages.json` is CC BY-NC-SA 4.0 too) and Cloudflare Radar (CC BY-NC 4.0).
 Earthquake data comes from the U.S. Geological Survey (public domain; credited on the map as USGS asks).
+Fire data comes from NASA FIRMS (NASA's open data policy; credited "NASA FIRMS" with the LANCE acknowledgement, as NASA asks).
 
 ## Run it on your computer
 
@@ -177,6 +181,16 @@ Switch on **Earthquakes** in the map's Layers panel (group "Weather and environm
 - "Inside India" is decided by our own India outline (`india-states.topo.json`), never by the USGS place text, which may name another country for areas on India's official map. The card shows both, labelled.
 - **Status bar:** a real quake of magnitude 5 or more inside India in the last 24 hours also shows as one line under the top bar ("M5.0 earthquake · Himachal Pradesh · 3 h ago · See on map →"). SAMPLE data never shows there.
 - Data: `web/public/data/earthquakes.json`, written by `pipeline/earthquakes.mjs` from the USGS `2.5_week.geojson` feed (public domain). First live run: 28 Dec 2026, 6 quakes kept. India's National Center for Seismology is only linked: its terms disagree with each other and it has no feed (`docs/earthquake-sources.md`).
+
+## Forest and farm fires layer
+
+Switch on **Forest and farm fires** in the map's Layers panel (group "Weather and environment"). It shows places where satellites saw fire heat in the **last 48 hours**.
+
+- **At India zoom:** one orange circle per district. A bigger circle means more detections, and big circles show the number. **From 2.8× zoom:** one dot per detection, yellow = weak (under 5 MW), orange = medium (5–20 MW), red = strong (over 20 MW). Faded dots have low confidence.
+- **Tap** a circle for the district's count, strongest fire and latest detection. Tap a dot for the time in IST (and day or night), the satellite, confidence, fire strength (FRP), the position, how many other detections are at the same spot, a link to NASA's FIRMS fire map, and the credit.
+- **A note under the map and in every card says what these are:** satellite heat detections, **not confirmed forest fires**. Many are farm burning; some are factories, steel plants or gas flares (Angul, Jajpur, Bharuch and Kutch show many). Clouds hide fires. NASA advises against using them for local decisions.
+- Fast on cheap phones: all dots together are 6 SVG paths, and a tap finds the nearest dot by distance.
+- Data: `web/public/data/fires.json`, written by `pipeline/fires.mjs` from NASA FIRMS (VIIRS on NOAA-20 and NOAA-21, MODIS on Aqua) on every scheduled run. Needs the free `FIRMS_MAP_KEY` secret. Terms and credit: `docs/fire-sources.md`. First live run: 28 Dec 2026, 1,939 detections in 289 districts.
 
 ## Rules we follow (from the draft)
 

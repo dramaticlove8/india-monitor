@@ -91,6 +91,11 @@ Follows the build plan in the project draft. Tick items as they are done.
   - [x] Map layer: circles by magnitude, shaded by age, tap card (IST time, depth, USGS link), key and source line, English and Hindi
   - [x] Status-bar line for M5+ quakes inside India in the last 24 hours
   - [ ] Later: ask NCS for permission to use India's own list (the user decides); tsunami information from INCOIS (check its terms first)
+- [x] Forest and farm fires layer (NASA FIRMS; terms in `docs/fire-sources.md`)
+  - [x] Terms read: NASA full and open sharing, credit "NASA FIRMS" + LANCE acknowledgement, "as is", not for local decisions
+  - [x] `pipeline/fires.mjs` → `fires.json` on every run: VIIRS NOAA-20/21 + MODIS Aqua, last 48 h, inside India by our own district map, key only from the `FIRMS_MAP_KEY` secret. First live run 28 Dec 2026: 1,939 detections, 289 districts, 91 KB
+  - [x] Map: district circles at India zoom, dots by strength from 2.8× (6 SVG paths, tap = nearest dot), tap card, key, note "not confirmed forest fires", source line; English and Hindi
+  - [ ] Later: grey out known steady industrial heat spots (FIRMS "static thermal anomalies"), 7-day view, Forest Survey of India alerts (check its terms first)
 - [ ] Hindi names for districts (district names show in English for now)
 - [ ] More towns and famous places in `web/public/data/places.json`
 - [ ] More detailed borders for close zoom (the current source file is coarse)

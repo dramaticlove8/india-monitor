@@ -11,6 +11,8 @@
 #     DATA_GOV_IN_KEY secret. Terms: docs/air-quality-sources.md
 #   - Earthquakes (USGS, public domain): on every run, so every 30 minutes.
 #     Source and its terms: docs/earthquake-sources.md
+#   - Forest and farm fires (NASA FIRMS satellite detections): on every run (3 requests;
+#     FIRMS allows 5000 per 10 minutes). Needs the FIRMS_MAP_KEY secret. Terms: docs/fire-sources.md
 # After each run the site is rebuilt and sent to Cloudflare Pages, once the two
 # Cloudflare secrets exist (see docs/hosting.md). Until then the data is still
 # refreshed and kept on the `data` branch.
@@ -108,6 +110,15 @@ jobs:
             echo "Restored air-quality.json from the data branch"
           fi
 
+      # Fires: start from the last saved file, so a failed update keeps the last detections
+      # (the site marks fire data older than 6 hours as old).
+      - name: Start from the latest fire data
+        run: |
+          if git show FETCH_HEAD:fires.json > /tmp/fires.json 2>/dev/null; then
+            cp /tmp/fires.json web/public/data/fires.json
+            echo "Restored fires.json from the data branch"
+          fi
+
       - name: Official weather warnings (SACHET)
         if: steps.what.outputs.job == 'warnings' || steps.what.outputs.job == 'both'
         continue-on-error: true # a SACHET outage must not stop the weather update or the site
@@ -139,6 +150,12 @@ jobs:
         continue-on-error: true # a USGS outage keeps the last earthquakes.json
         run: node pipeline/earthquakes.mjs
 
+      - name: Forest and farm fires (NASA FIRMS)
+        continue-on-error: true # a FIRMS outage keeps the last fires.json
+        env:
+          FIRMS_MAP_KEY: ${{ secrets.FIRMS_MAP_KEY }}
+        run: node pipeline/fires.mjs
+
       - name: Save the data on the data branch
         run: |
           tmp=$(mktemp -d)
@@ -146,6 +163,7 @@ jobs:
           cp web/public/data/outages.json "$tmp/" # internet layer
           cp web/public/data/air-quality.json "$tmp/" 2>/dev/null || true # air quality
           cp web/public/data/earthquakes.json "$tmp/"
+          cp web/public/data/fires.json "$tmp/" # fires layer
           cd "$tmp"
           git init -q -b data
           git config user.name "github-actions[bot]"
@@ -154,6 +172,7 @@ jobs:
           git add outages.json # internet layer
           if [ -f air-quality.json ]; then git add air-quality.json; fi # air quality
           git add earthquakes.json
+          git add fires.json # fires layer
           git commit -q -m "Data update $(date -u +%Y-%m-%dT%H:%MZ)"
           git push -q --force "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git" data
 

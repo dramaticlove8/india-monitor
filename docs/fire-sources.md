@@ -1,0 +1,55 @@
+# Fire sources
+
+Which sources the "Forest and farm fires" map layer uses, and why. Every source's terms were read on its own website (rule 6). We never get around a block.
+
+Last checked: 28 December 2026.
+
+## Used: NASA FIRMS (Fire Information for Resource Management System)
+
+Satellite heat detections ("hotspots") from VIIRS (375 m pixels, on NOAA-20 and NOAA-21) and MODIS (1 km pixels, on Aqua).
+
+### Terms
+
+| Point | What NASA says | Where |
+|---|---|---|
+| Use | "NASA promotes full and open sharing of data" and encourages publishing FIRMS imagery. No sign-up or permission is needed to show it. | FIRMS FAQ, "Are there any restrictions on using data or imagery from FIRMS?": https://www.earthdata.nasa.gov/data/tools/firms/faq |
+| Credit | Cite it as **"NASA FIRMS"**, and consider a direct link to FIRMS. For scientific papers: "We acknowledge the use of imagery from the NASA LANCE FIRMS (https://earthdata.nasa.gov/firms), part of the NASA Earth Science Data and Information System (ESDIS)." | Same FAQ answer |
+| NASA data policy | NASA commits to "full and open sharing" of Earth science data with all users, including the general public and private industry, with non-discriminatory access. | https://www.earthdata.nasa.gov/engage/open-data-services-software-policies/data-information-guidance |
+| Passing data on | LANCE (the near-real-time system FIRMS belongs to) asks anyone who gives its data to others to use its acknowledgement: "We acknowledge the use of data and/or imagery from NASA's Land, Atmosphere Near real-time Capability for Earth observations (LANCE) (https://earthdata.nasa.gov/lance), part of NASA's Earth Science Data and Information System (ESDIS)." | https://www.earthdata.nasa.gov/data/projects/lance |
+| Disclaimer | Data are "as is"; users carry all responsibility. Because of the pixel size, NASA advises against using them for tactical decisions or for conditions at a local scale. The data imply no opinion on any country's borders. | https://www.earthdata.nasa.gov/data/projects/lance/disclaimer |
+| Logos | NASA's logo and insignia may not be used. We use none. | https://www.nasa.gov/nasa-brand-center/images-and-media/ |
+| Key | The API needs a free MAP_KEY, requested with an email address and sent by email. | https://firms.modaps.eosdis.nasa.gov/api/map_key/ |
+| Limit | 5000 transactions per 10 minutes. Longer date ranges count as more than one. | Same page |
+| Automated use | The API exists for programs. Nothing we read forbids a scheduled job. | https://firms.modaps.eosdis.nasa.gov/api/ |
+
+**Credit line on the site:** "Fire data: NASA FIRMS (LANCE, part of NASA ESDIS)", linked to https://firms.modaps.eosdis.nasa.gov/map/. The Sources page carries the full LANCE acknowledgement, and `fires.json` carries it in its `credit` field.
+
+**Note under the layer:** these are satellite heat detections. They can be farm burning, industry or gas flares, not only forest fires. Times are approximate, and a dot is the centre of a 375 m–1 km square. NASA advises against using them for local decisions.
+
+### How the data works (FIRMS FAQ)
+
+- **What a dot means:** the centre of a satellite pixel (about 375 m for VIIRS, 1 km for MODIS) that holds at least one fire *or other heat source*. It is not the fire's exact spot or size.
+- **Not all are vegetation fires:** "sometimes a hotspot/fire is a volcanic eruption or the flare from a gas well". The near-real-time data do not say which kind. FIRMS also keeps a separate mask of steady heat sources ("Static Thermal Anomalies": petrochemical and cement plants, gas flares). In India most winter dots are crop-stubble burning.
+- **False alarms:** shiny factory roofs and hot smoke plumes can cause wrong detections. Clouds hide fires, so "no dot" does not mean "no fire".
+- **Confidence:** VIIRS gives low / nominal / high. MODIS gives 0–100 %. NASA warns the meaning varies by region and there is no single best cut-off.
+- **FRP (fire radiative power, in megawatts):** a rough measure of how strongly a fire burns. Values from different sensors are not directly comparable.
+- **Times** are in UTC. We show them in IST (UTC + 5:30).
+- **How fresh:** near-real-time (NRT) data arrive within about 3 hours of a satellite pass, on a best-effort basis. Each satellite passes about twice a day. NRT data are later replaced by science-quality data, about 2–5 months later.
+- **Satellites now:** MODIS on Aqua, and VIIRS on NOAA-20 and NOAA-21. Terra stopped observing on 1 December 2026 (an alert on Earthdata), and the S-NPP NRT stream ends on 2 November 2026 (FIRMS download page).
+
+### API we use
+
+`https://firms.modaps.eosdis.nasa.gov/api/area/csv/[MAP_KEY]/[SOURCE]/[west,south,east,north]/[DAY_RANGE]` (API version 4.3.2)
+
+- Sources: `VIIRS_NOAA20_NRT`, `VIIRS_NOAA21_NRT`, `MODIS_NRT`.
+- DAY_RANGE 1 to 5 days. We ask for 2 days.
+- The "by country" request is marked "currently not available", so we ask for India's bounding box and keep only the points inside India's boundary ourselves.
+- One run = 3 requests, far under the limit.
+
+## How we read these pages
+
+earthdata.nasa.gov refuses automated readers ("403 Forbidden"). With the user's OK we read the FAQ, the LANCE page, its disclaimer and the data policy in the built-in browser, slowly. The column list (https://www.earthdata.nasa.gov/data/tools/firms/active-fire-data-attributes-modis-viirs) answered "429 Too Many Requests" every time, so we stopped. The CSV's own column names and the FAQ answers above are enough for what we show.
+
+## Optional: Forest Survey of India (FSI) fire alerts
+
+Not checked yet. FSI's forest fire alerts are themselves built on the same satellite detections. Its reuse terms would need to be read on fsi.nic.in.

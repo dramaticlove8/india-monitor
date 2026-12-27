@@ -165,6 +165,27 @@ const PAGES: Record<string, Info> = {
           },
         ],
       },
+      // ---- Forest and farm fires layer (NASA FIRMS)
+      {
+        heading: { en: 'Forest and farm fires', hi: 'जंगल और खेतों की आग' },
+        items: [
+          {
+            name: 'NASA FIRMS (Fire Information for Resource Management System)',
+            url: 'https://firms.modaps.eosdis.nasa.gov/map/',
+            terms: 'https://www.earthdata.nasa.gov/data/tools/firms/faq',
+            what: {
+              en: 'Satellite fire detections over India from the last 48 hours (VIIRS on NOAA-20/21, MODIS on Aqua). NASA’s open data policy.',
+              hi: 'पिछले 48 घंटों में भारत में सैटेलाइट से दिखी आग (NOAA-20/21 पर VIIRS, Aqua पर MODIS)। NASA की खुली डेटा नीति।',
+            },
+          },
+        ],
+        paragraphs: [
+          {
+            en: 'These are heat detections, not confirmed forest fires. We acknowledge the use of data and/or imagery from NASA’s Land, Atmosphere Near real-time Capability for Earth observations (LANCE) (https://earthdata.nasa.gov/lance), part of NASA’s Earth Science Data and Information System (ESDIS).',
+            hi: 'ये गर्मी के निशान हैं, पक्की जंगल की आग नहीं। NASA के अनुरोध पर आभार (अंग्रेज़ी में): We acknowledge the use of data and/or imagery from NASA’s Land, Atmosphere Near real-time Capability for Earth observations (LANCE) (https://earthdata.nasa.gov/lance), part of NASA’s Earth Science Data and Information System (ESDIS).',
+          },
+        ],
+      },
       {
         heading: { en: 'Map', hi: 'नक्शा' },
         items: [
@@ -252,6 +273,12 @@ const PAGES: Record<string, Info> = {
             name: 'Earthquake sources: terms and credit',
             url: `${REPO}/blob/main/docs/earthquake-sources.md`,
             what: { en: 'Why USGS is used and India’s NCS is only linked.', hi: 'USGS क्यों इस्तेमाल होता है और भारत के NCS का सिर्फ़ लिंक क्यों है (अंग्रेज़ी में)।' },
+          },
+          // fires layer
+          {
+            name: 'Fire sources: terms and credit',
+            url: `${REPO}/blob/main/docs/fire-sources.md`,
+            what: { en: 'NASA FIRMS terms, the credit NASA asks for, and what a fire dot means.', hi: 'NASA FIRMS की शर्तें, NASA जो श्रेय मांगता है, और आग के बिंदु का मतलब (अंग्रेज़ी में)।' },
           },
         ],
       },

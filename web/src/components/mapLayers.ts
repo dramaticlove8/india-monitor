@@ -65,6 +65,10 @@ export const MAP_LAYERS: MapLayer[] = [
   { id: 'earthquakes', group: 'environment', ready: true, colour: '#f43f5e',
     name: { en: 'Earthquakes', hi: 'भूकंप' },
     about: { en: 'Last 7 days in and around India (USGS)', hi: 'भारत और आसपास, पिछले 7 दिन (USGS)' } },
+  // fires layer (firesLayer.ts)
+  { id: 'fires', group: 'environment', ready: true, colour: '#f97316',
+    name: { en: 'Forest and farm fires', hi: 'जंगल और खेतों की आग' },
+    about: { en: 'Satellite heat detections, last 48 hours (NASA)', hi: 'सैटेलाइट से दिखी आग, पिछले 48 घंटे (NASA)' } },
 
   { id: 'elections', group: 'society', ready: false, colour: '#f472b6',
     name: { en: 'Elections', hi: 'चुनाव' },
