@@ -123,6 +123,24 @@ const PAGES: Record<string, Info> = {
             what: { en: 'Towns and areas inside districts (CC BY 4.0).', hi: 'ज़िलों के अंदर के कस्बे और इलाके (CC BY 4.0)।' },
           },
           {
+            name: 'OpenStreetMap',
+            url: 'https://www.openstreetmap.org/copyright',
+            terms: 'https://opendatacommons.org/licenses/odbl/1-0/',
+            what: {
+              en: 'Positions of seaports and harbours for the Ports layer (© OpenStreetMap contributors, ODbL). Our ports file is shared under the same licence.',
+              hi: 'बंदरगाह परत के लिए बंदरगाहों की जगहें (© OpenStreetMap contributors, ODbL)। हमारी बंदरगाह फ़ाइल भी इसी लाइसेंस के तहत है।',
+            },
+          },
+          {
+            name: 'Ministry of Ports, Shipping and Waterways',
+            url: 'https://shipmin.gov.in/en/division/ports-wing',
+            terms: 'https://shipmin.gov.in/en/footer/copyrightpolicy',
+            what: {
+              en: 'Official names of India’s 12 operational major ports.',
+              hi: 'भारत के 12 चालू महापत्तनों के आधिकारिक नाम।',
+            },
+          },
+          {
             name: 'Local Government Directory (LGD)',
             url: 'https://lgdirectory.gov.in/',
             what: { en: 'Official list of districts, used to place warnings on the right districts.', hi: 'ज़िलों की आधिकारिक सूची, चेतावनियों को सही ज़िलों पर दिखाने के लिए।' },

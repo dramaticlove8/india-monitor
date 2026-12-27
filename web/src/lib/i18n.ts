@@ -176,6 +176,26 @@ const STRINGS = {
   wxArea: { en: 'Area', hi: 'क्षेत्र' },
   wxWarnNoColour: { en: 'Official warning (see severity in card)', hi: 'आधिकारिक चेतावनी (गंभीरता कार्ड में)' },
 
+  // ---- Ports layer (portsLayer.ts)
+  portsName: { en: 'Ports', hi: 'बंदरगाह' },
+  portsLegend: { en: 'Ports:', hi: 'बंदरगाह:' },
+  portMajor: { en: 'Major port', hi: 'महापत्तन (मेजर पोर्ट)' },
+  portMinor: { en: 'Other seaport', hi: 'अन्य बंदरगाह' },
+  portOther: { en: 'Harbour or fishing harbour', hi: 'हार्बर या मछली पकड़ने का बंदरगाह' },
+  portsZoomHint: { en: 'Zoom in to see more ports and their names; tap a port for details.', hi: 'और बंदरगाह व उनके नाम देखने के लिए ज़ूम करें; पूरी जानकारी के लिए बंदरगाह पर टैप करें।' },
+  portAuthority: { en: 'Run by', hi: 'संचालन' },
+  portOperator: { en: 'Operator (OpenStreetMap)', hi: 'संचालक (OpenStreetMap)' },
+  portState: { en: 'State', hi: 'राज्य' },
+  portLocode: { en: 'UN port code', hi: 'UN पोर्ट कोड' },
+  portOsmName: { en: 'Name on OpenStreetMap', hi: 'OpenStreetMap पर नाम' },
+  portVia: { en: 'Marker placed at a named terminal inside this port (the map data has no point for the port as a whole).', hi: 'निशान इस बंदरगाह के अंदर के एक टर्मिनल पर है (नक्शे के डेटा में पूरे बंदरगाह का अलग बिंदु नहीं है)।' },
+  portMajorNote: { en: 'One of India’s 12 operational major ports (Ministry of Ports, Shipping and Waterways).', hi: 'भारत के 12 चालू महापत्तनों में से एक (पत्तन, पोत परिवहन और जलमार्ग मंत्रालय)।' },
+  portEnglishName: { en: '', hi: 'नाम केवल अंग्रेज़ी में उपलब्ध।' },
+  portOnOsm: { en: 'See on OpenStreetMap', hi: 'OpenStreetMap पर देखें' },
+  portMinistry: { en: 'Ministry: major ports', hi: 'मंत्रालय: महापत्तन' },
+  portsFixed: { en: 'Fixed locations, not live ship traffic.', hi: 'स्थायी जगहें, जहाज़ों की लाइव आवाजाही नहीं।' },
+  portsLoadError: { en: 'Could not load the ports. Please try again.', hi: 'बंदरगाह लोड नहीं हो सके। कृपया फिर कोशिश करें।' },
+
   loadError: { en: 'Could not load the news. Please try again.', hi: 'ख़बरें लोड नहीं हो सकीं। कृपया फिर कोशिश करें।' },
 } satisfies Record<string, Bilingual>;
 

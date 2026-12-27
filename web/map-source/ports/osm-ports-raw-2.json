@@ -1,0 +1,7306 @@
+{
+  "version": 0.6,
+  "generator": "Overpass API via overpass-rust v.0.3.6",
+  "osm3s": {
+    "timestamp_osm_base": "2026-12-27T19:24:21Z",
+    "timestamp_areas_base": "2026-12-27T17:04:06Z",
+    "copyright": "The data included in this document is from www.openstreetmap.org. The data is made available under ODbL."
+  },
+  "elements": [
+
+{
+  "type": "node",
+  "id": 1686954543,
+  "lat": 20.3157330,
+  "lon": 86.6094269,
+  "tags": {
+    "name": "Paradip",
+    "place": "village",
+    "postal_code": "754142"
+  }
+},
+{
+  "type": "node",
+  "id": 2114824166,
+  "lat": 20.2797383,
+  "lon": 86.6122727,
+  "tags": {
+    "name": "Paradeep",
+    "operator": "ECoR",
+    "public_transport": "station",
+    "railway": "station",
+    "ref": "PRDP",
+    "wikidata": "Q24949649"
+  }
+},
+{
+  "type": "node",
+  "id": 2282994869,
+  "lat": 20.2674290,
+  "lon": 86.6597351,
+  "tags": {
+    "alt_name": "Paradip",
+    "name": "Paradip",
+    "name:hi": "पारादीप",
+    "name:ml": "പാരാദീപ്",
+    "name:or": "ପାରାଦୀପ",
+    "name:ta": "பாராதீப்",
+    "name:te": "పారాదీప్",
+    "place": "town",
+    "postal_code": "754142"
+  }
+},
+{
+  "type": "node",
+  "id": 3618958519,
+  "lat": 17.5998332,
+  "lon": 78.4902208,
+  "tags": {
+    "highway": "motorway_junction",
+    "name": "Kandlakoya",
+    "ref": "6"
+  }
+},
+{
+  "type": "node",
+  "id": 3813640290,
+  "lat": 17.5991149,
+  "lon": 78.4924138,
+  "tags": {
+    "highway": "motorway_junction",
+    "name": "Kandlakoya",
+    "ref": "6"
+  }
+},
+{
+  "type": "node",
+  "id": 3826068872,
+  "lat": 20.2679663,
+  "lon": 86.6609867,
+  "tags": {
+    "addr:city": "Paradwip",
+    "addr:housenumber": "Unit-1, Vijaya Market",
+    "addr:postcode": "754142",
+    "addr:street": "Badapadipa",
+    "name": "Paradip Online Computer Services",
+    "phone": "+91 06722 221123",
+    "shop": "computer",
+    "website": "https://www.paradiponline.com/"
+  }
+},
+{
+  "type": "node",
+  "id": 4001726457,
+  "lat": 23.0855340,
+  "lon": 70.1086750,
+  "tags": {
+    "internet_access": "wlan",
+    "name": "Radisson Hotel Kandla",
+    "tourism": "hotel",
+    "wikidata": "Q111402476"
+  }
+},
+{
+  "type": "node",
+  "id": 4192241171,
+  "lat": 14.9079367,
+  "lon": 77.5204448,
+  "tags": {
+    "name": "Kandlapalle",
+    "name:te": "కండ్లపల్లి",
+    "place": "village",
+    "wikidata": "Q12417567"
+  }
+},
+{
+  "type": "node",
+  "id": 4241039103,
+  "lat": 23.0771438,
+  "lon": 70.1331233,
+  "tags": {
+    "name": "Kandla port trust township",
+    "place": "locality"
+  }
+},
+{
+  "type": "node",
+  "id": 4245865189,
+  "lat": 17.5916202,
+  "lon": 78.4928378,
+  "tags": {
+    "bus": "yes",
+    "highway": "bus_stop",
+    "name": "kandlakoya",
+    "public_transport": "platform"
+  }
+},
+{
+  "type": "node",
+  "id": 4696613607,
+  "lat": 20.2969452,
+  "lon": 86.6170085,
+  "tags": {
+    "amenity": "nightclub",
+    "name": "IOCL Paradip Refinery Township, Officer's Club"
+  }
+},
+{
+  "type": "node",
+  "id": 4698512693,
+  "lat": 20.2655716,
+  "lon": 86.6586795,
+  "tags": {
+    "amenity": "cinema",
+    "name": "Paradip Cinema Hall"
+  }
+},
+{
+  "type": "node",
+  "id": 4698512695,
+  "lat": 20.2681497,
+  "lon": 86.6568175,
+  "tags": {
+    "name": "Paradip Administrative Building",
+    "office": "government"
+  }
+},
+{
+  "type": "node",
+  "id": 4698592569,
+  "lat": 20.2712252,
+  "lon": 86.6521110,
+  "tags": {
+    "name": "Paradip College Hostel",
+    "tourism": "hostel"
+  }
+},
+{
+  "type": "node",
+  "id": 4698692060,
+  "lat": 20.2695173,
+  "lon": 86.6559173,
+  "tags": {
+    "name": "Paradip Marine Museum",
+    "tourism": "museum"
+  }
+},
+{
+  "type": "node",
+  "id": 4699068142,
+  "lat": 20.2576012,
+  "lon": 86.6547976,
+  "tags": {
+    "amenity": "college",
+    "name": "Paradip Port Trust College"
+  }
+},
+{
+  "type": "node",
+  "id": 5375828824,
+  "lat": 16.3404432,
+  "lon": 80.0210237,
+  "tags": {
+    "name": "Kandlagunta",
+    "place": "village",
+    "postal_code": "522603",
+    "source": "https://www.data.gov.in/resource/all-india-pincode-directory-till-last-month"
+  }
+},
+{
+  "type": "node",
+  "id": 5411450241,
+  "lat": 14.4717694,
+  "lon": 77.8561269,
+  "tags": {
+    "name": "Kodekandla",
+    "place": "village"
+  }
+},
+{
+  "type": "node",
+  "id": 5413740898,
+  "lat": 14.9712550,
+  "lon": 77.7213993,
+  "tags": {
+    "name": "Kandlaguduru",
+    "name:te": "కండ్లగూడూరు",
+    "place": "village",
+    "wikidata": "Q12417568"
+  }
+},
+{
+  "type": "node",
+  "id": 5444546504,
+  "lat": 14.7437676,
+  "lon": 78.2726231,
+  "tags": {
+    "name": "Kodikandlapalle",
+    "place": "village",
+    "postal_code": "516444",
+    "source": "https://www.data.gov.in/resource/all-india-pincode-directory-till-last-month"
+  }
+},
+{
+  "type": "node",
+  "id": 5448475057,
+  "lat": 15.4278857,
+  "lon": 79.8360106,
+  "tags": {
+    "name": "Chinakandla Gunta",
+    "name:te": "చినకండ్ల గుంట",
+    "place": "village",
+    "postal_code": "523270",
+    "source": "https://www.data.gov.in/resource/all-india-pincode-directory-till-last-month",
+    "wikidata": "Q12996915"
+  }
+},
+{
+  "type": "node",
+  "id": 5448475067,
+  "lat": 15.4043231,
+  "lon": 79.8024330,
+  "tags": {
+    "name": "Pedakandlagunta",
+    "name:te": "పెదకండ్ల గుంట",
+    "place": "village",
+    "postal_code": "523270",
+    "source": "https://www.data.gov.in/resource/all-india-pincode-directory-till-last-month",
+    "wikidata": "Q13002585"
+  }
+},
+{
+  "type": "node",
+  "id": 5458482113,
+  "lat": 15.6912292,
+  "lon": 80.1187041,
+  "tags": {
+    "name": "Kandlagunta",
+    "name:te": "కంద్లగుంట",
+    "place": "village",
+    "postal_code": "523183",
+    "source": "https://www.data.gov.in/resource/all-india-pincode-directory-till-last-month",
+    "wikidata": "Q12992554"
+  }
+},
+{
+  "type": "node",
+  "id": 5474843006,
+  "lat": 15.6827344,
+  "lon": 77.5647612,
+  "tags": {
+    "alt_name": "Enakandla",
+    "name": "Yannakandla",
+    "place": "village"
+  }
+},
+{
+  "type": "node",
+  "id": 5475497654,
+  "lat": 15.3595628,
+  "lon": 78.2084455,
+  "tags": {
+    "name": "Yanakandla",
+    "name:te": "ఎనకండ్ల",
+    "place": "village",
+    "wikidata": "Q12416671"
+  }
+},
+{
+  "type": "node",
+  "id": 5477391930,
+  "lat": 14.0421730,
+  "lon": 78.0067594,
+  "tags": {
+    "name": "Mukkandlavarikottapalle",
+    "place": "village"
+  }
+},
+{
+  "type": "node",
+  "id": 5485910023,
+  "lat": 13.6655381,
+  "lon": 78.4169454,
+  "tags": {
+    "name": "Kandlamadugu",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 5495023416,
+  "lat": 13.3248754,
+  "lon": 78.4526196,
+  "tags": {
+    "name": "Chokkandlapalle",
+    "name:te": "చొక్కండ్లపల్లె",
+    "place": "village",
+    "wikidata": "Q12997469"
+  }
+},
+{
+  "type": "node",
+  "id": 5515818008,
+  "lat": 17.3940800,
+  "lon": 78.8999225,
+  "tags": {
+    "name": "Kandlakunta Thanda",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 5601540115,
+  "lat": 18.1501752,
+  "lon": 78.9885076,
+  "tags": {
+    "name": "Sikandlapur",
+    "place": "village",
+    "postal_code": "502267",
+    "source": "https://www.data.gov.in/resource/all-india-pincode-directory-till-last-month"
+  }
+},
+{
+  "type": "node",
+  "id": 5606586529,
+  "lat": 17.2911216,
+  "lon": 78.0220362,
+  "tags": {
+    "name": "Kandlapalle",
+    "place": "village"
+  }
+},
+{
+  "type": "node",
+  "id": 5610015030,
+  "lat": 15.1409083,
+  "lon": 78.5219441,
+  "tags": {
+    "name": "Padakandla",
+    "name:te": "పడకండ్ల",
+    "place": "village",
+    "wikidata": "Q12436794"
+  }
+},
+{
+  "type": "node",
+  "id": 5636862427,
+  "lat": 16.3878061,
+  "lon": 79.2931106,
+  "tags": {
+    "name": "Kandlagunta",
+    "name:te": "కండ్లకుంట",
+    "place": "village",
+    "postal_code": "522613",
+    "source": "https://www.data.gov.in/resource/all-india-pincode-directory-till-last-month",
+    "wikidata": "Q15691510"
+  }
+},
+{
+  "type": "node",
+  "id": 6049667358,
+  "lat": 13.4206122,
+  "lon": 78.7392353,
+  "tags": {
+    "name": "Chakkandlapalle",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 6543762461,
+  "lat": 17.5290904,
+  "lon": 79.5114490,
+  "tags": {
+    "addr:block": "Palakurthy",
+    "addr:district": "Warangal",
+    "addr:full": "7-150, Kodakandla, Near Police station Road",
+    "addr:postcode": "506222",
+    "addr:state": "Telangana",
+    "addr:street": "S.C.colony",
+    "addr:subdistrict": "Devaruppula",
+    "amenity": "hospital",
+    "name": "Primary Health Centre, Kodakandla",
+    "source": "OpenGovernmentData"
+  }
+},
+{
+  "type": "node",
+  "id": 6555406806,
+  "lat": 17.5329410,
+  "lon": 79.5055984,
+  "tags": {
+    "addr:district": "Jangoan",
+    "addr:place": "Kodakandla",
+    "addr:state": "Telangana",
+    "addr:street": "S.C.colony",
+    "addr:subdistrict": "Kodakandla",
+    "amenity": "clinic",
+    "healthcare": "clinic",
+    "name": "PHC Kodakandla",
+    "operational_status": "operational",
+    "operator:type": "government",
+    "source": "OpenDataTelangana"
+  }
+},
+{
+  "type": "node",
+  "id": 6982092112,
+  "lat": 22.3049120,
+  "lon": 70.7987013,
+  "tags": {
+    "addr:district": "Rajkot",
+    "addr:full": "Civil Hospital Campus, Jamnagar Road",
+    "addr:postcode": "360001",
+    "addr:state": "Gujarat",
+    "amenity": "hospital",
+    "email": "deanrajkot@yahoo.co.in",
+    "healthcare": "hospital",
+    "healthcare:speciality": "multi speciality",
+    "name": "Pandit Deendayal Upadhyay Medical College Hospital(P.D.U Medical College)",
+    "operator:type": "government",
+    "source": "OpenGovernmentData",
+    "website": "https://www.pdumcrajkot.org/"
+  }
+},
+{
+  "type": "node",
+  "id": 6985663820,
+  "lat": 20.2555881,
+  "lon": 86.6559365,
+  "tags": {
+    "man_made": "lighthouse",
+    "name": "Paradip",
+    "seamark:landmark:category": "tower",
+    "seamark:landmark:colour": "black;white",
+    "seamark:landmark:colour_pattern": "horizontal",
+    "seamark:landmark:construction": "concreted",
+    "seamark:landmark:function": "light_support",
+    "seamark:light:character": "Fl",
+    "seamark:light:colour": "white",
+    "seamark:light:group": "3",
+    "seamark:light:height": "40",
+    "seamark:light:period": "30",
+    "seamark:light:range": "28",
+    "seamark:light:reference": "F 1004.4",
+    "seamark:name": "Paradip",
+    "seamark:radar_transponder:category": "racon",
+    "seamark:radar_transponder:group": "K",
+    "seamark:radio_station:category": "ais",
+    "seamark:radio_station:mmsi": "004194444",
+    "seamark:type": "landmark",
+    "source": "US NGA Pub. 112. 2026"
+  }
+},
+{
+  "type": "node",
+  "id": 7042801280,
+  "lat": 23.6697912,
+  "lon": 74.0242723,
+  "tags": {
+    "addr:district": "Dungarpur",
+    "addr:full": "Berawala, Sagwara",
+    "addr:postcode": "314025",
+    "addr:state": "Rajasthan",
+    "amenity": "hospital",
+    "name": "Deendayal Upadhyaya Government Hospital",
+    "operator:type": "government",
+    "source": "OpenGovernmentData"
+  }
+},
+{
+  "type": "node",
+  "id": 7101079334,
+  "lat": 26.2588218,
+  "lon": 78.2141241,
+  "tags": {
+    "addr:block": "Morar",
+    "addr:district": "Gwalior",
+    "addr:postcode": "474020",
+    "addr:state": "Madhya Pradesh",
+    "addr:subdistrict": "Gird",
+    "description": "Dispensaries",
+    "health_facility:type": "dispensary",
+    "locality": "Deendayal Nagar Gwalior",
+    "name": "CD Deendayal",
+    "source": "OpenGovernmentData"
+  }
+},
+{
+  "type": "node",
+  "id": 7133391512,
+  "lat": 17.5325139,
+  "lon": 79.5039153,
+  "tags": {
+    "name": "Kodakandla",
+    "name:te": "కొడకండ్ల",
+    "place": "village",
+    "wikidata": "Q11053503"
+  }
+},
+{
+  "type": "node",
+  "id": 7351228827,
+  "lat": 27.8234213,
+  "lon": 74.8151994,
+  "tags": {
+    "name": "Kandlau",
+    "name:hi": "कन्दलाऊ",
+    "place": "village"
+  }
+},
+{
+  "type": "node",
+  "id": 7690809367,
+  "lat": 24.6738040,
+  "lon": 76.8494460,
+  "tags": {
+    "addr:district": "Baran",
+    "addr:full": "Chhabra",
+    "addr:postcode": "325220",
+    "addr:state": "Rajasthan",
+    "amenity": "clinic",
+    "name": "Deendayal Clinic",
+    "source": "Local Knowledge"
+  }
+},
+{
+  "type": "node",
+  "id": 7803337077,
+  "lat": 15.7381857,
+  "lon": 79.2702827,
+  "tags": {
+    "addr:district": "Prakasam",
+    "addr:full": "Markapur",
+    "addr:postcode": "523316",
+    "addr:state": "Andhra Pradesh",
+    "amenity": "hospital",
+    "name": "Sri Kandla Obul Reddy Multispeciality Hospital",
+    "source": "Local Knowledge"
+  }
+},
+{
+  "type": "node",
+  "id": 7880782301,
+  "lat": 30.5998538,
+  "lon": 78.3055687,
+  "tags": {
+    "name": "Kandla",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 7911127805,
+  "lat": 32.6912634,
+  "lon": 76.0696792,
+  "tags": {
+    "addr:postcode": "176319",
+    "name": "Kandla",
+    "place": "village",
+    "postal_code": "176319"
+  }
+},
+{
+  "type": "node",
+  "id": 10172986710,
+  "lat": 18.5249802,
+  "lon": 73.8411721,
+  "tags": {
+    "addr:city": "Pune",
+    "amenity": "hospital",
+    "healthcare": "hospital",
+    "healthcare:speciality": "general;ophthalmology",
+    "name": "DEENDAYAL MEMORIAL HOSPITAL",
+    "operator": "GOVT",
+    "operator:type": "government"
+  }
+},
+{
+  "type": "node",
+  "id": 10302212015,
+  "lat": 29.5071676,
+  "lon": 75.4567846,
+  "tags": {
+    "access": "yes",
+    "description": "Built on the area of old Court of Fatehabad, which has now migrated",
+    "leisure": "park",
+    "name": "Pandit Deendayal Upadhyay Park",
+    "opening_hours": "24/7",
+    "operator": "Government",
+    "smoking": "no",
+    "source": "local knowledge"
+  }
+},
+{
+  "type": "node",
+  "id": 10994511514,
+  "lat": 17.8652234,
+  "lon": 78.7603735,
+  "tags": {
+    "addr:district": "Siddipet",
+    "addr:place": "Near Gandhi Statue",
+    "addr:state": "Telangana",
+    "addr:street": "Near GP",
+    "addr:subdistrict": "Gajwel",
+    "amenity": "health_post",
+    "healthcare": "yes",
+    "name": "SubCentre, Kodakandla",
+    "operational_status": "operational",
+    "operator:type": "government",
+    "source": "OpenDataTelangana"
+  }
+},
+{
+  "type": "node",
+  "id": 11649190726,
+  "lat": 14.7381907,
+  "lon": 79.5307203,
+  "tags": {
+    "name": "Padakandla",
+    "name:te": "పడకండ్ల",
+    "place": "village",
+    "wikidata": "Q15706209"
+  }
+},
+{
+  "type": "node",
+  "id": 11935496527,
+  "lat": 17.5317002,
+  "lon": 79.5135284,
+  "tags": {
+    "addr:district": "Jangoan",
+    "addr:place": "Kodakandla",
+    "addr:state": "Telangana",
+    "addr:street": "Chirstian Colony",
+    "addr:subdistrict": "Kodakandla",
+    "amenity": "doctors",
+    "healthcare": "doctor",
+    "name": "Government Ayurveda Dispensary, Kodakandla (NRHM)",
+    "operational_status": "operational",
+    "operator:type": "government",
+    "source": "OpenDataTelangana"
+  }
+},
+{
+  "type": "node",
+  "id": 11954764773,
+  "lat": 17.4698888,
+  "lon": 78.5432049,
+  "tags": {
+    "addr:district": "Medchal - Malkajigiri",
+    "addr:state": "Telangana",
+    "addr:subdistrict": "Alwal",
+    "amenity": "childcare",
+    "name": "Deendayalnagar",
+    "source": "OpenDataTelangana"
+  }
+},
+{
+  "type": "node",
+  "id": 11961201874,
+  "lat": 17.2926134,
+  "lon": 78.0231911,
+  "tags": {
+    "addr:district": "Vikarabad",
+    "addr:state": "Telangana",
+    "addr:subdistrict": "Vikarabad",
+    "amenity": "childcare",
+    "name": "Kandlapally -II",
+    "source": "OpenDataTelangana"
+  }
+},
+{
+  "type": "node",
+  "id": 11961390786,
+  "lat": 17.3472167,
+  "lon": 81.2697704,
+  "tags": {
+    "addr:district": "Bhadradri-Kothagudem",
+    "addr:state": "Telangana",
+    "addr:subdistrict": "Aswaraopet (T)",
+    "amenity": "childcare",
+    "name": "Kandlam",
+    "source": "OpenDataTelangana"
+  }
+},
+{
+  "type": "node",
+  "id": 11963159149,
+  "lat": 17.8628982,
+  "lon": 78.7637007,
+  "tags": {
+    "addr:district": "Siddipet",
+    "addr:state": "Telangana",
+    "addr:subdistrict": "Gajwel",
+    "amenity": "childcare",
+    "name": "Kodakandla-II",
+    "source": "OpenDataTelangana"
+  }
+},
+{
+  "type": "node",
+  "id": 11963905793,
+  "lat": 17.5310012,
+  "lon": 79.5117199,
+  "tags": {
+    "addr:district": "Jangaon",
+    "addr:state": "Telangana",
+    "addr:subdistrict": "Kodakandla",
+    "amenity": "childcare",
+    "name": "Kodakandla-V",
+    "source": "OpenDataTelangana"
+  }
+},
+{
+  "type": "node",
+  "id": 11966458756,
+  "lat": 17.5342201,
+  "lon": 79.5009830,
+  "tags": {
+    "addr:district": "Jangaon",
+    "addr:state": "Telangana",
+    "addr:subdistrict": "Kodakandla",
+    "amenity": "childcare",
+    "name": "Kodakandla-VII",
+    "source": "OpenDataTelangana"
+  }
+},
+{
+  "type": "node",
+  "id": 11978369368,
+  "lat": 17.5290995,
+  "lon": 79.5076915,
+  "tags": {
+    "addr:district": "Jangaon",
+    "addr:state": "Telangana",
+    "addr:subdistrict": "Kodakandla",
+    "amenity": "childcare",
+    "name": "Kodakandla-IV",
+    "source": "OpenDataTelangana"
+  }
+},
+{
+  "type": "node",
+  "id": 11980142023,
+  "lat": 17.8644063,
+  "lon": 78.7576898,
+  "tags": {
+    "addr:district": "Siddipet",
+    "addr:state": "Telangana",
+    "addr:subdistrict": "Gajwel",
+    "amenity": "childcare",
+    "name": "Kodakandla-III",
+    "source": "OpenDataTelangana"
+  }
+},
+{
+  "type": "node",
+  "id": 11993481040,
+  "lat": 16.4163268,
+  "lon": 78.8854908,
+  "tags": {
+    "addr:district": "Nagarkurnool",
+    "addr:state": "Telangana",
+    "addr:subdistrict": "Achampeta (R)",
+    "amenity": "childcare",
+    "name": "Kandlakunta (Mini)",
+    "source": "OpenDataTelangana"
+  }
+},
+{
+  "type": "node",
+  "id": 13144507250,
+  "lat": 18.9713049,
+  "lon": 80.4505096,
+  "tags": {
+    "name": "Kandlapardi",
+    "place": "hamlet",
+    "population": "118",
+    "source:population": "PMGSY"
+  }
+},
+{
+  "type": "node",
+  "id": 13144507251,
+  "lat": 18.7748866,
+  "lon": 80.2932064,
+  "tags": {
+    "name": "Kandla",
+    "place": "hamlet",
+    "population": "80",
+    "source:population": "PMGSY"
+  }
+},
+{
+  "type": "node",
+  "id": 13391675262,
+  "lat": 26.5463624,
+  "lon": 92.1936684,
+  "tags": {
+    "amenity": "university",
+    "education": "university",
+    "name": "pandit deendayal upadhyaya adarsha mahavidyalaya"
+  }
+},
+{
+  "type": "node",
+  "id": 13391675263,
+  "lat": 26.5460923,
+  "lon": 92.1926639,
+  "tags": {
+    "addr:district": "DARRANG",
+    "addr:postcode": "784116",
+    "education": "yes",
+    "name": "pandit deendayal upadhyaya adarsha mahavidyalaya"
+  }
+},
+{
+  "type": "node",
+  "id": 13391675264,
+  "lat": 26.5453647,
+  "lon": 92.1942599,
+  "tags": {
+    "amenity": "university",
+    "education": "university",
+    "name": "pandit deendayal upadhyaya adarsha mahavidyalaya"
+  }
+},
+{
+  "type": "node",
+  "id": 13391675265,
+  "lat": 26.5465333,
+  "lon": 92.1945865,
+  "tags": {
+    "amenity": "university",
+    "education": "university",
+    "name": "pandit deendayal upadhyaya adarsha mahavidyalaya"
+  }
+},
+{
+  "type": "node",
+  "id": 13391675266,
+  "lat": 26.5467483,
+  "lon": 92.1950548,
+  "tags": {
+    "amenity": "university",
+    "education": "university",
+    "name": "pandit deendayal upadhyaya adarsha mahavidyalaya"
+  }
+},
+{
+  "type": "node",
+  "id": 13539980668,
+  "lat": 13.6715328,
+  "lon": 78.4300889,
+  "tags": {
+    "name": "Kandlamadugu Cross",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 13694458429,
+  "lat": 15.5309412,
+  "lon": 73.8276422,
+  "tags": {
+    "check_date": "2026-03-31",
+    "name": "Deendayal Multi Purpose Coop Society",
+    "shop": "money_lender"
+  }
+},
+{
+  "type": "node",
+  "id": 14241375441,
+  "lat": 15.3608700,
+  "lon": 78.2107612,
+  "tags": {
+    "bus": "yes",
+    "highway": "bus_stop",
+    "name": "Yanakandla",
+    "public_transport": "platform"
+  }
+},
+{
+  "type": "node",
+  "id": 14359434135,
+  "lat": 13.6713801,
+  "lon": 78.4292242,
+  "tags": {
+    "bus": "yes",
+    "highway": "bus_stop",
+    "name": "Kandlamadugu Cross-Mpl",
+    "public_transport": "platform"
+  }
+},
+{
+  "type": "node",
+  "id": 14464641743,
+  "lat": 19.1779435,
+  "lon": 77.3084951,
+  "tags": {
+    "addr:city": "Nanded",
+    "addr:district": "Nanded",
+    "addr:postcode": "431605",
+    "name": "Deendayal Boys Hostel",
+    "tourism": "hostel"
+  }
+},
+{
+  "type": "way",
+  "id": 22828395,
+  "center": {
+    "lat": 20.3127346,
+    "lon": 86.4059818
+  },
+  "tags": {
+    "highway": "trunk",
+    "lanes": "2",
+    "name": "Cuttack - Paradip Road",
+    "ref": "SH12",
+    "source": "Bing"
+  }
+},
+{
+  "type": "way",
+  "id": 22828399,
+  "center": {
+    "lat": 20.3809585,
+    "lon": 86.1191850
+  },
+  "tags": {
+    "highway": "trunk",
+    "lanes": "2",
+    "name": "Kataka - Paradip Road",
+    "old_name": "Cuttack - Paradip Road",
+    "ref": "SH12",
+    "source": "Bing"
+  }
+},
+{
+  "type": "way",
+  "id": 22828511,
+  "center": {
+    "lat": 20.3198146,
+    "lon": 86.5766024
+  },
+  "tags": {
+    "highway": "trunk",
+    "lanes": "2",
+    "name": "Cuttack - Paradip Road",
+    "ref": "SH12",
+    "source": "Bing"
+  }
+},
+{
+  "type": "way",
+  "id": 22838399,
+  "center": {
+    "lat": 13.6669551,
+    "lon": 78.2455482
+  },
+  "tags": {
+    "highway": "primary",
+    "name": "Mulakalacheruvu - Kandlamadugu Road",
+    "network": "IN:SH:AP",
+    "ref": "SH411"
+  }
+},
+{
+  "type": "way",
+  "id": 22838440,
+  "center": {
+    "lat": 13.6639623,
+    "lon": 78.3465772
+  },
+  "tags": {
+    "highway": "primary",
+    "name": "Mulakalacheruvu - Kandlamadugu Road",
+    "name:te": "ములకలచెరువు - కండ్లమడుగు రోడ్",
+    "network": "IN:SH:AP",
+    "ref": "SH411"
+  }
+},
+{
+  "type": "way",
+  "id": 44948291,
+  "center": {
+    "lat": 20.4213520,
+    "lon": 85.9910245
+  },
+  "tags": {
+    "highway": "trunk",
+    "lanes": "2",
+    "name": "Cuttack - Paradip Road",
+    "ref": "NH55",
+    "ref:old": "SH12",
+    "source": "Yahoo hires"
+  }
+},
+{
+  "type": "way",
+  "id": 44948293,
+  "center": {
+    "lat": 20.4279929,
+    "lon": 85.9765210
+  },
+  "tags": {
+    "bridge": "yes",
+    "highway": "trunk",
+    "lanes": "2",
+    "layer": "1",
+    "name": "Cuttack - Paradip Road",
+    "ref": "NH55",
+    "ref:old": "SH12",
+    "source": "Yahoo hires"
+  }
+},
+{
+  "type": "way",
+  "id": 44948317,
+  "center": {
+    "lat": 20.4547376,
+    "lon": 85.9091649
+  },
+  "tags": {
+    "highway": "trunk",
+    "lanes": "2",
+    "name": "Cuttack - Paradip Road",
+    "ref": "NH55",
+    "ref:old": "SH12",
+    "source": "Yahoo hires"
+  }
+},
+{
+  "type": "way",
+  "id": 53837775,
+  "center": {
+    "lat": 18.6545976,
+    "lon": 73.7677089
+  },
+  "tags": {
+    "highway": "residential",
+    "name": "Pandit Deendayal Upadhyay Marg",
+    "name:etymology:wikidata": "Q3631426",
+    "name:mr": "पंडित दीनदयाळ उपाध्याय मार्ग"
+  }
+},
+{
+  "type": "way",
+  "id": 84730784,
+  "center": {
+    "lat": 20.2685478,
+    "lon": 86.6513796
+  },
+  "tags": {
+    "AND_a_c": "10000820",
+    "name": "Paradeep",
+    "name:or": "ପାରାଦୀପ",
+    "place": "town"
+  }
+},
+{
+  "type": "way",
+  "id": 84730799,
+  "center": {
+    "lat": 20.5212572,
+    "lon": 86.3714298
+  },
+  "tags": {
+    "highway": "trunk",
+    "kerb": "no",
+    "lane_markings": "yes",
+    "lit": "no",
+    "motorroad": "yes",
+    "name": "Paradip Port Expressway",
+    "oneway": "yes",
+    "ref": "NH53",
+    "ref:old": "NH5A",
+    "shoulder": "yes",
+    "sidewalk": "no",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 84730819,
+  "center": {
+    "lat": 20.2761020,
+    "lon": 86.6726079
+  },
+  "tags": {
+    "landuse": "industrial",
+    "name": "Paradip Port"
+  }
+},
+{
+  "type": "way",
+  "id": 90612072,
+  "center": {
+    "lat": 20.4404193,
+    "lon": 85.9463234
+  },
+  "tags": {
+    "highway": "trunk",
+    "lanes": "2",
+    "name": "Cuttack - Paradip Road",
+    "ref": "NH55",
+    "ref:old": "SH12",
+    "source": "Yahoo hires"
+  }
+},
+{
+  "type": "way",
+  "id": 91561459,
+  "center": {
+    "lat": 23.1125777,
+    "lon": 70.1007273
+  },
+  "tags": {
+    "aerodrome:type": "public",
+    "aeroway": "aerodrome",
+    "description": "Kandla Airport",
+    "ele": "29",
+    "iata": "IXY",
+    "icao": "VAKE",
+    "internet_access": "no",
+    "name": "Kandla Airport",
+    "name:en": "Kandla Airport",
+    "name_1": "Gandhidham Airport",
+    "name_2": "Kandla",
+    "operator": "Airports Authority of India",
+    "source": "wikipedia",
+    "wikidata": "Q1595074",
+    "wikipedia": "en:Kandla Airport"
+  }
+},
+{
+  "type": "way",
+  "id": 140745490,
+  "center": {
+    "lat": 23.0242325,
+    "lon": 70.1311321
+  },
+  "tags": {
+    "barrier": "wall",
+    "landuse": "industrial",
+    "name": "Kandla Special Economic Zone"
+  }
+},
+{
+  "type": "way",
+  "id": 140745492,
+  "center": {
+    "lat": 23.0342514,
+    "lon": 70.1247653
+  },
+  "tags": {
+    "barrier": "wall",
+    "landuse": "industrial",
+    "name": "Kandla Special Economic Zone"
+  }
+},
+{
+  "type": "way",
+  "id": 140745516,
+  "center": {
+    "lat": 23.0352861,
+    "lon": 70.1487454
+  },
+  "tags": {
+    "highway": "trunk",
+    "lanes": "2",
+    "motorroad": "no",
+    "name": "Port Road Eastbound Kandla",
+    "oneway": "yes",
+    "ref": "NH141",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 140745522,
+  "center": {
+    "lat": 23.0286777,
+    "lon": 70.1770894
+  },
+  "tags": {
+    "highway": "trunk",
+    "lanes": "2",
+    "motorroad": "no",
+    "name": "Port Road Eastbound Kandla",
+    "oneway": "yes",
+    "ref": "NH141",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 140745531,
+  "center": {
+    "lat": 23.0507802,
+    "lon": 70.1422561
+  },
+  "tags": {
+    "highway": "trunk",
+    "lanes": "3",
+    "motorroad": "no",
+    "name": "Port Road Southbound Kandla",
+    "oneway": "yes",
+    "ref": "NH141",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 140745538,
+  "center": {
+    "lat": 23.0331841,
+    "lon": 70.1585860
+  },
+  "tags": {
+    "bridge": "yes",
+    "highway": "trunk",
+    "lanes": "2",
+    "layer": "1",
+    "motorroad": "no",
+    "name": "Port Road Eastbound Kandla",
+    "oneway": "yes",
+    "ref": "NH141",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 140771724,
+  "center": {
+    "lat": 23.0701342,
+    "lon": 70.1450483
+  },
+  "tags": {
+    "bridge": "yes",
+    "highway": "trunk",
+    "lanes": "2",
+    "layer": "1",
+    "motorroad": "no",
+    "name": "Port Road Southbound Kandla",
+    "oneway": "yes",
+    "ref": "NH141",
+    "ref:old": "NH8A;SH6",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 141107951,
+  "center": {
+    "lat": 23.0864339,
+    "lon": 70.1541680
+  },
+  "tags": {
+    "highway": "tertiary",
+    "name": "Kandla Port Bypass Road",
+    "oneway": "yes",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 141107953,
+  "center": {
+    "lat": 23.0914288,
+    "lon": 70.1494914
+  },
+  "tags": {
+    "highway": "tertiary",
+    "name": "Kandla Port Bypass Road",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 141107957,
+  "center": {
+    "lat": 23.0864339,
+    "lon": 70.1542217
+  },
+  "tags": {
+    "highway": "tertiary",
+    "name": "Kandla Port Bypass Road",
+    "oneway": "yes",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 145122066,
+  "center": {
+    "lat": 23.0168605,
+    "lon": 70.2096516
+  },
+  "tags": {
+    "landuse": "residential",
+    "name": "Kandla port trust township"
+  }
+},
+{
+  "type": "way",
+  "id": 166334648,
+  "center": {
+    "lat": 20.2487024,
+    "lon": 86.5995376
+  },
+  "tags": {
+    "industrial": "refinery",
+    "landuse": "industrial",
+    "name": "IOCL Paradip Refinery Tankfarm"
+  }
+},
+{
+  "type": "way",
+  "id": 166334650,
+  "center": {
+    "lat": 20.2640419,
+    "lon": 86.6228933
+  },
+  "tags": {
+    "landuse": "industrial",
+    "name": "Paradeep Phosphates Limited Township"
+  }
+},
+{
+  "type": "way",
+  "id": 166334708,
+  "center": {
+    "lat": 20.2743138,
+    "lon": 86.6570972
+  },
+  "tags": {
+    "leisure": "golf_course",
+    "name": "Paradeep Golf Course"
+  }
+},
+{
+  "type": "way",
+  "id": 191165961,
+  "center": {
+    "lat": 18.6604873,
+    "lon": 73.8348889
+  },
+  "tags": {
+    "highway": "tertiary",
+    "lanes": "2",
+    "name": "Pandit Deendayal Upadhay Marg",
+    "name:etymology:wikidata": "Q3631426",
+    "oneway": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 213256435,
+  "center": {
+    "lat": 19.4073834,
+    "lon": 72.8331426
+  },
+  "tags": {
+    "highway": "residential",
+    "name": "Deendayal Upadhyaya Road",
+    "name:etymology:wikidata": "Q3631426"
+  }
+},
+{
+  "type": "way",
+  "id": 219096180,
+  "center": {
+    "lat": 20.4948021,
+    "lon": 86.4072247
+  },
+  "tags": {
+    "highway": "trunk",
+    "kerb": "no",
+    "lane_markings": "yes",
+    "lit": "no",
+    "motorroad": "yes",
+    "name": "Paradip Port Expressway",
+    "oneway": "yes",
+    "ref": "NH53",
+    "ref:old": "NH5A",
+    "shoulder": "yes",
+    "sidewalk": "no",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 219096181,
+  "center": {
+    "lat": 20.4720794,
+    "lon": 86.4358321
+  },
+  "tags": {
+    "highway": "trunk",
+    "kerb": "no",
+    "lane_markings": "yes",
+    "lit": "no",
+    "motorroad": "yes",
+    "name": "Paradip Port Expressway",
+    "oneway": "yes",
+    "ref": "NH53",
+    "ref:old": "NH5A",
+    "shoulder": "yes",
+    "sidewalk": "no",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 219096182,
+  "center": {
+    "lat": 20.6197350,
+    "lon": 86.2193219
+  },
+  "tags": {
+    "highway": "trunk",
+    "kerb": "no",
+    "lane_markings": "yes",
+    "lit": "no",
+    "motorroad": "yes",
+    "name": "Paradip Port Expressway",
+    "oneway": "yes",
+    "ref": "NH53",
+    "ref:old": "NH5A",
+    "shoulder": "yes",
+    "sidewalk": "no",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 219096183,
+  "center": {
+    "lat": 20.4251070,
+    "lon": 86.4934785
+  },
+  "tags": {
+    "highway": "trunk",
+    "kerb": "no",
+    "lane_markings": "yes",
+    "lit": "no",
+    "motorroad": "yes",
+    "name": "Paradip Port Expressway",
+    "oneway": "yes",
+    "ref": "NH53",
+    "ref:old": "NH5A",
+    "shoulder": "yes",
+    "sidewalk": "no",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 219096184,
+  "center": {
+    "lat": 20.6289566,
+    "lon": 86.2064503
+  },
+  "tags": {
+    "highway": "trunk",
+    "kerb": "no",
+    "lane_markings": "yes",
+    "lit": "no",
+    "motorroad": "yes",
+    "name": "Paradip Port Expressway",
+    "oneway": "yes",
+    "ref": "NH53",
+    "ref:old": "NH5A",
+    "shoulder": "yes",
+    "sidewalk": "no",
+    "source": "landsat",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 219096185,
+  "center": {
+    "lat": 20.3288216,
+    "lon": 86.5745678
+  },
+  "tags": {
+    "highway": "trunk",
+    "kerb": "no",
+    "lane_markings": "yes",
+    "lit": "no",
+    "motorroad": "yes",
+    "name": "Paradip Port Expressway",
+    "oneway": "yes",
+    "ref": "NH53",
+    "ref:old": "NH5A",
+    "shoulder": "yes",
+    "sidewalk": "no",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 219096186,
+  "center": {
+    "lat": 20.5424644,
+    "lon": 86.3408906
+  },
+  "tags": {
+    "bridge": "yes",
+    "highway": "trunk",
+    "kerb": "no",
+    "lane_markings": "yes",
+    "layer": "1",
+    "lit": "no",
+    "motorroad": "yes",
+    "name": "Paradip Port Expressway",
+    "oneway": "yes",
+    "ref": "NH53",
+    "ref:old": "NH5A",
+    "shoulder": "yes",
+    "sidewalk": "no",
+    "source": "landsat",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 219096188,
+  "center": {
+    "lat": 20.5025697,
+    "lon": 86.3972788
+  },
+  "tags": {
+    "bridge": "yes",
+    "highway": "trunk",
+    "kerb": "no",
+    "lane_markings": "yes",
+    "layer": "1",
+    "lit": "no",
+    "motorroad": "yes",
+    "name": "Paradip Port Expressway",
+    "oneway": "yes",
+    "ref": "NH53",
+    "ref:old": "NH5A",
+    "shoulder": "yes",
+    "sidewalk": "no",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 219096189,
+  "center": {
+    "lat": 20.4202678,
+    "lon": 86.4981052
+  },
+  "tags": {
+    "bridge": "yes",
+    "highway": "trunk",
+    "kerb": "no",
+    "lane_markings": "yes",
+    "layer": "1",
+    "lit": "no",
+    "motorroad": "yes",
+    "name": "Paradip Port Expressway",
+    "oneway": "yes",
+    "ref": "NH53",
+    "ref:old": "NH5A",
+    "shoulder": "yes",
+    "sidewalk": "no",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 219096190,
+  "center": {
+    "lat": 20.5419142,
+    "lon": 86.3417104
+  },
+  "tags": {
+    "highway": "trunk",
+    "kerb": "no",
+    "lane_markings": "yes",
+    "lit": "no",
+    "motorroad": "yes",
+    "name": "Paradip Port Expressway",
+    "oneway": "yes",
+    "ref": "NH53",
+    "ref:old": "NH5A",
+    "shoulder": "yes",
+    "sidewalk": "no",
+    "source": "landsat",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 219096191,
+  "center": {
+    "lat": 20.5488948,
+    "lon": 86.3310509
+  },
+  "tags": {
+    "bridge": "yes",
+    "highway": "trunk",
+    "kerb": "no",
+    "lane_markings": "yes",
+    "layer": "1",
+    "lit": "no",
+    "motorroad": "yes",
+    "name": "Paradip Port Expressway",
+    "oneway": "yes",
+    "ref": "NH53",
+    "ref:old": "NH5A",
+    "shoulder": "yes",
+    "sidewalk": "no",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 219096192,
+  "center": {
+    "lat": 20.3310135,
+    "lon": 86.5737574
+  },
+  "tags": {
+    "highway": "trunk",
+    "kerb": "no",
+    "lane_markings": "yes",
+    "lit": "no",
+    "motorroad": "yes",
+    "name": "Paradip Port Expressway",
+    "oneway": "yes",
+    "ref": "NH53",
+    "ref:old": "NH5A",
+    "shoulder": "yes",
+    "sidewalk": "no",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 219096193,
+  "center": {
+    "lat": 20.5156747,
+    "lon": 86.3793049
+  },
+  "tags": {
+    "bridge": "yes",
+    "highway": "trunk",
+    "layer": "1",
+    "motorroad": "yes",
+    "name": "Paradip Port Expressway",
+    "ref": "NH53",
+    "ref:old": "NH5A"
+  }
+},
+{
+  "type": "way",
+  "id": 219096195,
+  "center": {
+    "lat": 20.4873908,
+    "lon": 86.4166743
+  },
+  "tags": {
+    "bridge": "yes",
+    "highway": "trunk",
+    "kerb": "no",
+    "lane_markings": "yes",
+    "layer": "1",
+    "lit": "no",
+    "motorroad": "yes",
+    "name": "Paradip Port Expressway",
+    "oneway": "yes",
+    "ref": "NH53",
+    "ref:old": "NH5A",
+    "shoulder": "yes",
+    "sidewalk": "no",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 219096197,
+  "center": {
+    "lat": 20.4565965,
+    "lon": 86.4552046
+  },
+  "tags": {
+    "bridge": "yes",
+    "highway": "trunk",
+    "kerb": "no",
+    "lane_markings": "yes",
+    "layer": "1",
+    "lit": "no",
+    "motorroad": "yes",
+    "name": "Paradip Port Expressway",
+    "oneway": "yes",
+    "ref": "NH53",
+    "ref:old": "NH5A",
+    "shoulder": "yes",
+    "sidewalk": "no",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 219096198,
+  "center": {
+    "lat": 20.5132189,
+    "lon": 86.3826722
+  },
+  "tags": {
+    "bridge": "yes",
+    "highway": "trunk",
+    "kerb": "no",
+    "lane_markings": "yes",
+    "layer": "1",
+    "lit": "no",
+    "motorroad": "yes",
+    "name": "Paradip Port Expressway",
+    "oneway": "yes",
+    "ref": "NH53",
+    "ref:old": "NH5A",
+    "shoulder": "yes",
+    "sidewalk": "no",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 219096199,
+  "center": {
+    "lat": 20.3467340,
+    "lon": 86.5678645
+  },
+  "tags": {
+    "bridge": "yes",
+    "highway": "trunk",
+    "kerb": "no",
+    "lane_markings": "yes",
+    "layer": "1",
+    "lit": "no",
+    "motorroad": "yes",
+    "name": "Paradip Port Expressway",
+    "oneway": "yes",
+    "ref": "NH53",
+    "ref:old": "NH5A",
+    "shoulder": "yes",
+    "sidewalk": "no",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 219096201,
+  "center": {
+    "lat": 20.6156745,
+    "lon": 86.2285686
+  },
+  "tags": {
+    "bridge": "yes",
+    "highway": "trunk",
+    "kerb": "no",
+    "lane_markings": "yes",
+    "layer": "1",
+    "lit": "no",
+    "motorroad": "yes",
+    "name": "Paradip Port Expressway",
+    "oneway": "yes",
+    "ref": "NH53",
+    "ref:old": "NH5A",
+    "shoulder": "yes",
+    "sidewalk": "no",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 219096202,
+  "center": {
+    "lat": 20.6339649,
+    "lon": 86.1995902
+  },
+  "tags": {
+    "bridge": "yes",
+    "highway": "trunk",
+    "kerb": "no",
+    "lane_markings": "yes",
+    "layer": "1",
+    "lit": "no",
+    "motorroad": "yes",
+    "name": "Paradip Port Expressway",
+    "oneway": "yes",
+    "ref": "NH53",
+    "ref:old": "NH5A",
+    "shoulder": "yes",
+    "sidewalk": "no",
+    "source": "landsat",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 219096204,
+  "center": {
+    "lat": 20.3270003,
+    "lon": 86.5752483
+  },
+  "tags": {
+    "bridge": "yes",
+    "highway": "trunk",
+    "kerb": "no",
+    "lane_markings": "yes",
+    "layer": "1",
+    "lit": "no",
+    "motorroad": "yes",
+    "name": "Paradip Port Expressway",
+    "oneway": "yes",
+    "ref": "NH53",
+    "ref:old": "NH5A",
+    "shoulder": "yes",
+    "sidewalk": "no",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 219096205,
+  "center": {
+    "lat": 20.4078526,
+    "lon": 86.4915695
+  },
+  "tags": {
+    "bridge": "yes",
+    "highway": "trunk",
+    "kerb": "no",
+    "lane_markings": "yes",
+    "layer": "1",
+    "lit": "no",
+    "motorroad": "yes",
+    "name": "Paradip Port Expressway",
+    "oneway": "yes",
+    "ref": "NH53",
+    "ref:old": "NH5A",
+    "shoulder": "yes",
+    "sidewalk": "no",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 219096207,
+  "center": {
+    "lat": 20.4390200,
+    "lon": 86.4771610
+  },
+  "tags": {
+    "bridge": "yes",
+    "highway": "trunk",
+    "kerb": "no",
+    "lane_markings": "yes",
+    "layer": "1",
+    "lit": "no",
+    "motorroad": "yes",
+    "name": "Paradip Port Expressway",
+    "oneway": "yes",
+    "ref": "NH53",
+    "ref:old": "NH5A",
+    "shoulder": "yes",
+    "sidewalk": "no",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 219096208,
+  "center": {
+    "lat": 20.6849719,
+    "lon": 86.1551952
+  },
+  "tags": {
+    "highway": "trunk",
+    "kerb": "no",
+    "lane_markings": "yes",
+    "lit": "no",
+    "motorroad": "yes",
+    "name": "Paradip Port Expressway",
+    "oneway": "yes",
+    "ref": "NH53",
+    "ref:old": "NH5A",
+    "shoulder": "yes",
+    "sidewalk": "no",
+    "source": "landsat",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 219096211,
+  "center": {
+    "lat": 20.5692669,
+    "lon": 86.3045025
+  },
+  "tags": {
+    "highway": "trunk",
+    "kerb": "no",
+    "lane_markings": "yes",
+    "lit": "no",
+    "motorroad": "yes",
+    "name": "Paradip Port Expressway",
+    "oneway": "yes",
+    "ref": "NH53",
+    "ref:old": "NH5A",
+    "shoulder": "yes",
+    "sidewalk": "no",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 219096213,
+  "center": {
+    "lat": 20.3415806,
+    "lon": 86.5698058
+  },
+  "tags": {
+    "highway": "trunk",
+    "kerb": "no",
+    "lane_markings": "yes",
+    "lit": "no",
+    "motorroad": "yes",
+    "name": "Paradip Port Expressway",
+    "oneway": "yes",
+    "ref": "NH53",
+    "ref:old": "NH5A",
+    "shoulder": "yes",
+    "sidewalk": "no",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 219096215,
+  "center": {
+    "lat": 20.6713240,
+    "lon": 86.1690872
+  },
+  "tags": {
+    "bridge": "yes",
+    "highway": "trunk",
+    "kerb": "no",
+    "lane_markings": "yes",
+    "layer": "1",
+    "lit": "no",
+    "motorroad": "yes",
+    "name": "Paradip Port Expressway",
+    "oneway": "yes",
+    "ref": "NH53",
+    "ref:old": "NH5A",
+    "shoulder": "yes",
+    "sidewalk": "no",
+    "source": "landsat",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 219096216,
+  "center": {
+    "lat": 20.2855295,
+    "lon": 86.6505558
+  },
+  "tags": {
+    "bridge": "yes",
+    "highway": "trunk",
+    "kerb": "no",
+    "lane_markings": "yes",
+    "layer": "1",
+    "lit": "no",
+    "motorroad": "yes",
+    "name": "Paradip Port Expressway",
+    "oneway": "yes",
+    "ref": "NH53",
+    "ref:old": "NH5A",
+    "shoulder": "yes",
+    "sidewalk": "no",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 219096217,
+  "center": {
+    "lat": 20.5144556,
+    "lon": 86.3809752
+  },
+  "tags": {
+    "highway": "trunk",
+    "kerb": "no",
+    "lane_markings": "yes",
+    "lit": "no",
+    "motorroad": "yes",
+    "name": "Paradip Port Expressway",
+    "oneway": "yes",
+    "ref": "NH53",
+    "ref:old": "NH5A",
+    "shoulder": "yes",
+    "sidewalk": "no",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 219096218,
+  "center": {
+    "lat": 20.6095422,
+    "lon": 86.2487621
+  },
+  "tags": {
+    "highway": "trunk",
+    "kerb": "no",
+    "lane_markings": "yes",
+    "lit": "no",
+    "motorroad": "yes",
+    "name": "Paradip Port Expressway",
+    "oneway": "yes",
+    "ref": "NH53",
+    "ref:old": "NH5A",
+    "shoulder": "yes",
+    "sidewalk": "no",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 219096219,
+  "center": {
+    "lat": 20.6991794,
+    "lon": 86.1366198
+  },
+  "tags": {
+    "highway": "trunk",
+    "motorroad": "yes",
+    "name": "Paradip Port Expressway",
+    "oneway": "yes",
+    "ref": "NH53",
+    "ref:old": "NH5A",
+    "source": "landsat"
+  }
+},
+{
+  "type": "way",
+  "id": 219096220,
+  "center": {
+    "lat": 20.5456430,
+    "lon": 86.3360331
+  },
+  "tags": {
+    "highway": "trunk",
+    "kerb": "no",
+    "lane_markings": "yes",
+    "lit": "no",
+    "motorroad": "yes",
+    "name": "Paradip Port Expressway",
+    "oneway": "yes",
+    "ref": "NH53",
+    "ref:old": "NH5A",
+    "shoulder": "yes",
+    "sidewalk": "no",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 219096221,
+  "center": {
+    "lat": 20.5389567,
+    "lon": 86.3460313
+  },
+  "tags": {
+    "highway": "trunk",
+    "kerb": "no",
+    "lane_markings": "yes",
+    "lit": "no",
+    "motorroad": "yes",
+    "name": "Paradip Port Expressway",
+    "oneway": "yes",
+    "ref": "NH53",
+    "ref:old": "NH5A",
+    "shoulder": "yes",
+    "sidewalk": "no",
+    "source": "landsat",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 219096222,
+  "center": {
+    "lat": 20.4183957,
+    "lon": 86.4980766
+  },
+  "tags": {
+    "highway": "trunk",
+    "kerb": "no",
+    "lane_markings": "yes",
+    "lit": "no",
+    "motorroad": "yes",
+    "name": "Paradip Port Expressway",
+    "oneway": "yes",
+    "ref": "NH53",
+    "ref:old": "NH5A",
+    "shoulder": "yes",
+    "sidewalk": "no",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 219096223,
+  "center": {
+    "lat": 20.3765700,
+    "lon": 86.5248366
+  },
+  "tags": {
+    "highway": "trunk",
+    "kerb": "no",
+    "lane_markings": "yes",
+    "lit": "no",
+    "motorroad": "yes",
+    "name": "Paradip Port Expressway",
+    "oneway": "yes",
+    "ref": "NH53",
+    "ref:old": "NH5A",
+    "shoulder": "yes",
+    "sidewalk": "no",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 219096224,
+  "center": {
+    "lat": 20.5269099,
+    "lon": 86.3634626
+  },
+  "tags": {
+    "bridge": "yes",
+    "highway": "trunk",
+    "kerb": "no",
+    "lane_markings": "yes",
+    "layer": "1",
+    "lit": "no",
+    "motorroad": "yes",
+    "name": "Paradip Port Expressway",
+    "oneway": "yes",
+    "ref": "NH53",
+    "ref:old": "NH5A",
+    "shoulder": "yes",
+    "sidewalk": "no",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 219096225,
+  "center": {
+    "lat": 20.4495542,
+    "lon": 86.4640579
+  },
+  "tags": {
+    "highway": "trunk",
+    "kerb": "no",
+    "lane_markings": "yes",
+    "lit": "no",
+    "motorroad": "yes",
+    "name": "Paradip Port Expressway",
+    "oneway": "yes",
+    "ref": "NH53",
+    "ref:old": "NH5A",
+    "shoulder": "yes",
+    "sidewalk": "no",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 219096226,
+  "center": {
+    "lat": 20.5080550,
+    "lon": 86.3897576
+  },
+  "tags": {
+    "highway": "trunk",
+    "kerb": "no",
+    "lane_markings": "yes",
+    "lit": "no",
+    "motorroad": "yes",
+    "name": "Paradip Port Expressway",
+    "oneway": "yes",
+    "ref": "NH53",
+    "ref:old": "NH5A",
+    "shoulder": "yes",
+    "sidewalk": "no",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 219096227,
+  "center": {
+    "lat": 20.3163146,
+    "lon": 86.6062015
+  },
+  "tags": {
+    "highway": "trunk",
+    "kerb": "no",
+    "lane_markings": "yes",
+    "lit": "no",
+    "motorroad": "yes",
+    "name": "Paradip Port Expressway",
+    "oneway": "yes",
+    "ref": "NH53",
+    "ref:old": "NH5A",
+    "shoulder": "yes",
+    "sidewalk": "no",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 219096228,
+  "center": {
+    "lat": 20.6365579,
+    "lon": 86.1964929
+  },
+  "tags": {
+    "highway": "trunk",
+    "kerb": "no",
+    "lane_markings": "yes",
+    "lit": "no",
+    "motorroad": "yes",
+    "name": "Paradip Port Expressway",
+    "oneway": "yes",
+    "ref": "NH53",
+    "ref:old": "NH5A",
+    "shoulder": "yes",
+    "sidewalk": "no",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 219096229,
+  "center": {
+    "lat": 20.4134765,
+    "lon": 86.4954484
+  },
+  "tags": {
+    "highway": "trunk",
+    "kerb": "no",
+    "lane_markings": "yes",
+    "lit": "no",
+    "motorroad": "yes",
+    "name": "Paradip Port Expressway",
+    "oneway": "yes",
+    "ref": "NH53",
+    "ref:old": "NH5A",
+    "shoulder": "yes",
+    "sidewalk": "no",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 219099809,
+  "center": {
+    "lat": 20.5081905,
+    "lon": 86.3899736
+  },
+  "tags": {
+    "highway": "trunk",
+    "kerb": "no",
+    "lane_markings": "yes",
+    "lit": "no",
+    "motorroad": "yes",
+    "name": "Paradip Port Expressway",
+    "oneway": "yes",
+    "ref": "NH53",
+    "ref:old": "NH5A",
+    "shoulder": "yes",
+    "sidewalk": "no",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 219099810,
+  "center": {
+    "lat": 20.3152371,
+    "lon": 86.6083722
+  },
+  "tags": {
+    "highway": "trunk",
+    "kerb": "no",
+    "lane_markings": "yes",
+    "lit": "no",
+    "motorroad": "yes",
+    "name": "Paradip Port Expressway",
+    "oneway": "yes",
+    "ref": "NH53",
+    "ref:old": "NH5A",
+    "shoulder": "yes",
+    "sidewalk": "no",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 219099814,
+  "center": {
+    "lat": 20.5214235,
+    "lon": 86.3714889
+  },
+  "tags": {
+    "highway": "trunk",
+    "kerb": "no",
+    "lane_markings": "yes",
+    "lit": "no",
+    "motorroad": "yes",
+    "name": "Paradip Port Expressway",
+    "oneway": "yes",
+    "ref": "NH53",
+    "ref:old": "NH5A",
+    "shoulder": "yes",
+    "sidewalk": "no",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 219099817,
+  "center": {
+    "lat": 20.2846277,
+    "lon": 86.6512652
+  },
+  "tags": {
+    "highway": "trunk",
+    "kerb": "no",
+    "lane_markings": "yes",
+    "lit": "no",
+    "motorroad": "yes",
+    "name": "Paradip Port Expressway",
+    "oneway": "yes",
+    "ref": "NH53",
+    "ref:old": "NH5A",
+    "shoulder": "yes",
+    "sidewalk": "no",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 219099820,
+  "center": {
+    "lat": 20.4344402,
+    "lon": 86.4831109
+  },
+  "tags": {
+    "highway": "trunk",
+    "kerb": "no",
+    "lane_markings": "yes",
+    "lit": "no",
+    "motorroad": "yes",
+    "name": "Paradip Port Expressway",
+    "oneway": "yes",
+    "ref": "NH53",
+    "ref:old": "NH5A",
+    "shoulder": "yes",
+    "sidewalk": "no",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 219099823,
+  "center": {
+    "lat": 20.2757113,
+    "lon": 86.6585205
+  },
+  "tags": {
+    "highway": "trunk",
+    "kerb": "no",
+    "lane_markings": "yes",
+    "lit": "no",
+    "motorroad": "yes",
+    "name": "Paradip Port Expressway",
+    "oneway": "yes",
+    "ref": "NH53",
+    "ref:old": "NH5A",
+    "shoulder": "yes",
+    "sidewalk": "no",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 219099827,
+  "center": {
+    "lat": 20.6564200,
+    "lon": 86.1799494
+  },
+  "tags": {
+    "highway": "trunk",
+    "kerb": "no",
+    "lane_markings": "yes",
+    "lit": "no",
+    "motorroad": "yes",
+    "name": "Paradip Port Expressway",
+    "oneway": "yes",
+    "ref": "NH53",
+    "ref:old": "NH5A",
+    "shoulder": "yes",
+    "sidewalk": "no",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 219099830,
+  "center": {
+    "lat": 20.6200846,
+    "lon": 86.2191931
+  },
+  "tags": {
+    "highway": "trunk",
+    "kerb": "no",
+    "lane_markings": "yes",
+    "lit": "no",
+    "motorroad": "yes",
+    "name": "Paradip Port Expressway",
+    "oneway": "yes",
+    "ref": "NH53",
+    "ref:old": "NH5A",
+    "shoulder": "yes",
+    "sidewalk": "no",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 219099833,
+  "center": {
+    "lat": 20.5349091,
+    "lon": 86.3522083
+  },
+  "tags": {
+    "highway": "trunk",
+    "kerb": "no",
+    "lane_markings": "yes",
+    "lit": "no",
+    "motorroad": "yes",
+    "name": "Paradip Port Expressway",
+    "oneway": "yes",
+    "ref": "NH53",
+    "ref:old": "NH5A",
+    "shoulder": "yes",
+    "sidewalk": "no",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 219099836,
+  "center": {
+    "lat": 20.4949169,
+    "lon": 86.4074047
+  },
+  "tags": {
+    "highway": "trunk",
+    "kerb": "no",
+    "lane_markings": "yes",
+    "lit": "no",
+    "motorroad": "yes",
+    "name": "Paradip Port Expressway",
+    "oneway": "yes",
+    "ref": "NH53",
+    "ref:old": "NH5A",
+    "shoulder": "yes",
+    "sidewalk": "no",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 219099839,
+  "center": {
+    "lat": 20.6288612,
+    "lon": 86.2069879
+  },
+  "tags": {
+    "highway": "trunk",
+    "kerb": "no",
+    "lane_markings": "yes",
+    "lit": "no",
+    "motorroad": "yes",
+    "name": "Paradip Port Expressway",
+    "oneway": "yes",
+    "ref": "NH53",
+    "ref:old": "NH5A",
+    "shoulder": "yes",
+    "sidewalk": "no",
+    "source": "landsat",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 219099841,
+  "center": {
+    "lat": 20.4478548,
+    "lon": 86.4664233
+  },
+  "tags": {
+    "highway": "trunk",
+    "kerb": "no",
+    "lane_markings": "yes",
+    "lit": "no",
+    "motorroad": "yes",
+    "name": "Paradip Port Expressway",
+    "oneway": "yes",
+    "ref": "NH53",
+    "ref:old": "NH5A",
+    "shoulder": "yes",
+    "sidewalk": "no",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 219099842,
+  "center": {
+    "lat": 20.4148825,
+    "lon": 86.4959073
+  },
+  "tags": {
+    "highway": "trunk",
+    "kerb": "no",
+    "lane_markings": "yes",
+    "lit": "no",
+    "motorroad": "yes",
+    "name": "Paradip Port Expressway",
+    "oneway": "yes",
+    "ref": "NH53",
+    "ref:old": "NH5A",
+    "shoulder": "yes",
+    "sidewalk": "no",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 219099843,
+  "center": {
+    "lat": 20.6158698,
+    "lon": 86.2288917
+  },
+  "tags": {
+    "bridge": "yes",
+    "highway": "trunk",
+    "kerb": "no",
+    "lane_markings": "yes",
+    "layer": "1",
+    "lit": "no",
+    "motorroad": "yes",
+    "name": "Paradip Port Expressway",
+    "oneway": "yes",
+    "ref": "NH53",
+    "ref:old": "NH5A",
+    "shoulder": "yes",
+    "sidewalk": "no",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 219099844,
+  "center": {
+    "lat": 20.5026908,
+    "lon": 86.3975640
+  },
+  "tags": {
+    "bridge": "yes",
+    "highway": "trunk",
+    "kerb": "no",
+    "lane_markings": "yes",
+    "layer": "1",
+    "lit": "no",
+    "motorroad": "yes",
+    "name": "Paradip Port Expressway",
+    "oneway": "yes",
+    "ref": "NH53",
+    "ref:old": "NH5A",
+    "shoulder": "yes",
+    "sidewalk": "no",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 219099845,
+  "center": {
+    "lat": 20.3469269,
+    "lon": 86.5680974
+  },
+  "tags": {
+    "bridge": "yes",
+    "highway": "trunk",
+    "kerb": "no",
+    "lane_markings": "yes",
+    "layer": "1",
+    "lit": "no",
+    "motorroad": "yes",
+    "name": "Paradip Port Expressway",
+    "oneway": "yes",
+    "ref": "NH53",
+    "ref:old": "NH5A",
+    "shoulder": "yes",
+    "sidewalk": "no",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 219099846,
+  "center": {
+    "lat": 20.4567096,
+    "lon": 86.4554059
+  },
+  "tags": {
+    "bridge": "yes",
+    "highway": "trunk",
+    "kerb": "no",
+    "lane_markings": "yes",
+    "layer": "1",
+    "lit": "no",
+    "motorroad": "yes",
+    "name": "Paradip Port Expressway",
+    "oneway": "yes",
+    "ref": "NH53",
+    "ref:old": "NH5A",
+    "shoulder": "yes",
+    "sidewalk": "no",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 219099847,
+  "center": {
+    "lat": 20.5898588,
+    "lon": 86.2780261
+  },
+  "tags": {
+    "bridge": "yes",
+    "highway": "trunk",
+    "kerb": "no",
+    "lane_markings": "yes",
+    "layer": "1",
+    "lit": "no",
+    "motorroad": "yes",
+    "name": "Paradip Port Expressway",
+    "oneway": "yes",
+    "ref": "NH53",
+    "ref:old": "NH5A",
+    "shoulder": "yes",
+    "sidewalk": "no",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 219099848,
+  "center": {
+    "lat": 20.5427070,
+    "lon": 86.3408600
+  },
+  "tags": {
+    "bridge": "yes",
+    "highway": "trunk",
+    "kerb": "no",
+    "lane_markings": "yes",
+    "layer": "1",
+    "lit": "no",
+    "motorroad": "yes",
+    "name": "Paradip Port Expressway",
+    "oneway": "yes",
+    "ref": "NH53",
+    "ref:old": "NH5A",
+    "shoulder": "yes",
+    "sidewalk": "no",
+    "source": "landsat",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 219099849,
+  "center": {
+    "lat": 20.3344193,
+    "lon": 86.5724910
+  },
+  "tags": {
+    "bridge": "yes",
+    "highway": "trunk",
+    "kerb": "no",
+    "lane_markings": "yes",
+    "layer": "1",
+    "lit": "no",
+    "motorroad": "yes",
+    "name": "Paradip Port Expressway",
+    "oneway": "yes",
+    "ref": "NH53",
+    "ref:old": "NH5A",
+    "shoulder": "yes",
+    "sidewalk": "no",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 219099850,
+  "center": {
+    "lat": 20.6227062,
+    "lon": 86.2146969
+  },
+  "tags": {
+    "highway": "trunk",
+    "kerb": "no",
+    "lane_markings": "yes",
+    "lit": "no",
+    "motorroad": "yes",
+    "name": "Paradip Port Expressway",
+    "oneway": "yes",
+    "ref": "NH53",
+    "ref:old": "NH5A",
+    "shoulder": "yes",
+    "sidewalk": "no",
+    "source": "landsat",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 219099851,
+  "center": {
+    "lat": 20.4296905,
+    "lon": 86.4887079
+  },
+  "tags": {
+    "bridge": "yes",
+    "highway": "trunk",
+    "kerb": "no",
+    "lane_markings": "yes",
+    "layer": "1",
+    "lit": "no",
+    "motorroad": "yes",
+    "name": "Paradip Port Expressway",
+    "oneway": "yes",
+    "ref": "NH53",
+    "ref:old": "NH5A",
+    "shoulder": "yes",
+    "sidewalk": "no",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 219099852,
+  "center": {
+    "lat": 20.4203546,
+    "lon": 86.4983747
+  },
+  "tags": {
+    "bridge": "yes",
+    "highway": "trunk",
+    "kerb": "no",
+    "lane_markings": "yes",
+    "layer": "1",
+    "lit": "no",
+    "motorroad": "yes",
+    "name": "Paradip Port Expressway",
+    "oneway": "yes",
+    "ref": "NH53",
+    "ref:old": "NH5A",
+    "shoulder": "yes",
+    "sidewalk": "no",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 219099853,
+  "center": {
+    "lat": 20.5134061,
+    "lon": 86.3827707
+  },
+  "tags": {
+    "bridge": "yes",
+    "highway": "trunk",
+    "kerb": "no",
+    "lane_markings": "yes",
+    "layer": "1",
+    "lit": "no",
+    "motorroad": "yes",
+    "name": "Paradip Port Expressway",
+    "oneway": "yes",
+    "ref": "NH53",
+    "ref:old": "NH5A",
+    "shoulder": "yes",
+    "sidewalk": "no",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 219099854,
+  "center": {
+    "lat": 20.5899420,
+    "lon": 86.2783033
+  },
+  "tags": {
+    "bridge": "yes",
+    "highway": "trunk",
+    "kerb": "no",
+    "lane_markings": "yes",
+    "layer": "1",
+    "lit": "no",
+    "motorroad": "yes",
+    "name": "Paradip Port Expressway",
+    "oneway": "yes",
+    "ref": "NH53",
+    "ref:old": "NH5A",
+    "shoulder": "yes",
+    "sidewalk": "no",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 219099855,
+  "center": {
+    "lat": 20.5157222,
+    "lon": 86.3794591
+  },
+  "tags": {
+    "bridge": "yes",
+    "highway": "trunk",
+    "kerb": "no",
+    "lane_markings": "yes",
+    "layer": "1",
+    "lit": "no",
+    "motorroad": "yes",
+    "name": "Paradip Port Expressway",
+    "oneway": "yes",
+    "ref": "NH53",
+    "ref:old": "NH5A",
+    "shoulder": "yes",
+    "sidewalk": "no",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 219099856,
+  "center": {
+    "lat": 20.4390890,
+    "lon": 86.4773131
+  },
+  "tags": {
+    "bridge": "yes",
+    "highway": "trunk",
+    "kerb": "no",
+    "lane_markings": "yes",
+    "layer": "1",
+    "lit": "no",
+    "motorroad": "yes",
+    "name": "Paradip Port Expressway",
+    "oneway": "yes",
+    "ref": "NH53",
+    "ref:old": "NH5A",
+    "shoulder": "yes",
+    "sidewalk": "no",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 219099857,
+  "center": {
+    "lat": 20.4874721,
+    "lon": 86.4167620
+  },
+  "tags": {
+    "bridge": "yes",
+    "highway": "trunk",
+    "kerb": "no",
+    "lane_markings": "yes",
+    "layer": "1",
+    "lit": "no",
+    "motorroad": "yes",
+    "name": "Paradip Port Expressway",
+    "oneway": "yes",
+    "ref": "NH53",
+    "ref:old": "NH5A",
+    "shoulder": "yes",
+    "sidewalk": "no",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 219099858,
+  "center": {
+    "lat": 20.5272077,
+    "lon": 86.3634042
+  },
+  "tags": {
+    "bridge": "yes",
+    "highway": "trunk",
+    "kerb": "no",
+    "lane_markings": "yes",
+    "layer": "1",
+    "lit": "no",
+    "motorroad": "yes",
+    "name": "Paradip Port Expressway",
+    "oneway": "yes",
+    "ref": "NH53",
+    "ref:old": "NH5A",
+    "shoulder": "yes",
+    "sidewalk": "no",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 219099859,
+  "center": {
+    "lat": 20.6235484,
+    "lon": 86.2137389
+  },
+  "tags": {
+    "bridge": "yes",
+    "highway": "trunk",
+    "kerb": "no",
+    "lane_markings": "yes",
+    "layer": "1",
+    "lit": "no",
+    "motorroad": "yes",
+    "name": "Paradip Port Expressway",
+    "oneway": "yes",
+    "ref": "NH53",
+    "ref:old": "NH5A",
+    "shoulder": "yes",
+    "sidewalk": "no",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 219099860,
+  "center": {
+    "lat": 20.2855485,
+    "lon": 86.6506336
+  },
+  "tags": {
+    "bridge": "yes",
+    "highway": "trunk",
+    "kerb": "no",
+    "lane_markings": "yes",
+    "layer": "1",
+    "lit": "no",
+    "motorroad": "yes",
+    "name": "Paradip Port Expressway",
+    "oneway": "yes",
+    "ref": "NH53",
+    "ref:old": "NH5A",
+    "shoulder": "yes",
+    "sidewalk": "no",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 219099861,
+  "center": {
+    "lat": 20.3270648,
+    "lon": 86.5755283
+  },
+  "tags": {
+    "bridge": "yes",
+    "highway": "trunk",
+    "kerb": "no",
+    "lane_markings": "yes",
+    "layer": "1",
+    "lit": "no",
+    "motorroad": "yes",
+    "name": "Paradip Port Expressway",
+    "oneway": "yes",
+    "ref": "NH53",
+    "ref:old": "NH5A",
+    "shoulder": "yes",
+    "sidewalk": "no",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 219099862,
+  "center": {
+    "lat": 20.6975831,
+    "lon": 86.1416255
+  },
+  "tags": {
+    "bridge": "yes",
+    "highway": "trunk",
+    "kerb": "no",
+    "lane_markings": "yes",
+    "layer": "1",
+    "lit": "no",
+    "motorroad": "yes",
+    "name": "Paradip Port Expressway",
+    "oneway": "yes",
+    "ref": "NH53",
+    "ref:old": "NH5A",
+    "shoulder": "yes",
+    "sidewalk": "no",
+    "source": "landsat",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 219099863,
+  "center": {
+    "lat": 20.5490586,
+    "lon": 86.3311718
+  },
+  "tags": {
+    "bridge": "yes",
+    "highway": "trunk",
+    "kerb": "no",
+    "lane_markings": "yes",
+    "layer": "1",
+    "lit": "no",
+    "motorroad": "yes",
+    "name": "Paradip Port Expressway",
+    "oneway": "yes",
+    "ref": "NH53",
+    "ref:old": "NH5A",
+    "shoulder": "yes",
+    "sidewalk": "no",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 219099864,
+  "center": {
+    "lat": 20.6977061,
+    "lon": 86.1415969
+  },
+  "tags": {
+    "bridge": "yes",
+    "highway": "trunk",
+    "kerb": "no",
+    "lane_markings": "yes",
+    "layer": "1",
+    "lit": "no",
+    "motorroad": "yes",
+    "name": "Paradip Port Expressway",
+    "oneway": "yes",
+    "ref": "NH53",
+    "ref:old": "NH5A",
+    "shoulder": "yes",
+    "sidewalk": "no",
+    "source": "landsat",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 219099865,
+  "center": {
+    "lat": 20.6341518,
+    "lon": 86.1998104
+  },
+  "tags": {
+    "bridge": "yes",
+    "highway": "trunk",
+    "kerb": "no",
+    "lane_markings": "yes",
+    "layer": "1",
+    "lit": "no",
+    "motorroad": "yes",
+    "name": "Paradip Port Expressway",
+    "oneway": "yes",
+    "ref": "NH53",
+    "ref:old": "NH5A",
+    "shoulder": "yes",
+    "sidewalk": "no",
+    "source": "landsat",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 219099866,
+  "center": {
+    "lat": 20.6234845,
+    "lon": 86.2142277
+  },
+  "tags": {
+    "bridge": "yes",
+    "highway": "trunk",
+    "kerb": "no",
+    "lane_markings": "yes",
+    "layer": "1",
+    "lit": "no",
+    "motorroad": "yes",
+    "name": "Paradip Port Expressway",
+    "oneway": "yes",
+    "ref": "NH53",
+    "ref:old": "NH5A",
+    "shoulder": "yes",
+    "sidewalk": "no",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 219099867,
+  "center": {
+    "lat": 20.6390630,
+    "lon": 86.1935208
+  },
+  "tags": {
+    "bridge": "yes",
+    "highway": "trunk",
+    "kerb": "no",
+    "lane_markings": "yes",
+    "layer": "1",
+    "lit": "no",
+    "motorroad": "yes",
+    "name": "Paradip Port Expressway",
+    "oneway": "yes",
+    "ref": "NH53",
+    "ref:old": "NH5A",
+    "shoulder": "yes",
+    "sidewalk": "no",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 219099868,
+  "center": {
+    "lat": 20.4298062,
+    "lon": 86.4888963
+  },
+  "tags": {
+    "bridge": "yes",
+    "highway": "trunk",
+    "kerb": "no",
+    "lane_markings": "yes",
+    "layer": "1",
+    "lit": "no",
+    "motorroad": "yes",
+    "name": "Paradip Port Expressway",
+    "oneway": "yes",
+    "ref": "NH53",
+    "ref:old": "NH5A",
+    "shoulder": "yes",
+    "sidewalk": "no",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 219099869,
+  "center": {
+    "lat": 20.6392534,
+    "lon": 86.1937161
+  },
+  "tags": {
+    "bridge": "yes",
+    "highway": "trunk",
+    "kerb": "no",
+    "lane_markings": "yes",
+    "layer": "1",
+    "lit": "no",
+    "motorroad": "yes",
+    "name": "Paradip Port Expressway",
+    "oneway": "yes",
+    "ref": "NH53",
+    "ref:old": "NH5A",
+    "shoulder": "yes",
+    "sidewalk": "no",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 219099870,
+  "center": {
+    "lat": 20.4721562,
+    "lon": 86.4359932
+  },
+  "tags": {
+    "highway": "trunk",
+    "kerb": "no",
+    "lane_markings": "yes",
+    "lit": "no",
+    "motorroad": "yes",
+    "name": "Paradip Port Expressway",
+    "oneway": "yes",
+    "ref": "NH53",
+    "ref:old": "NH5A",
+    "shoulder": "yes",
+    "sidewalk": "no",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 219099871,
+  "center": {
+    "lat": 20.5693774,
+    "lon": 86.3047071
+  },
+  "tags": {
+    "highway": "trunk",
+    "kerb": "no",
+    "lane_markings": "yes",
+    "lit": "no",
+    "motorroad": "yes",
+    "name": "Paradip Port Expressway",
+    "oneway": "yes",
+    "ref": "NH53",
+    "ref:old": "NH5A",
+    "shoulder": "yes",
+    "sidewalk": "no",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 219099872,
+  "center": {
+    "lat": 20.6851049,
+    "lon": 86.1552871
+  },
+  "tags": {
+    "highway": "trunk",
+    "kerb": "no",
+    "lane_markings": "yes",
+    "lit": "no",
+    "motorroad": "yes",
+    "name": "Paradip Port Expressway",
+    "oneway": "yes",
+    "ref": "NH53",
+    "ref:old": "NH5A",
+    "shoulder": "yes",
+    "sidewalk": "no",
+    "source": "landsat",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 219099873,
+  "center": {
+    "lat": 20.6980809,
+    "lon": 86.1399225
+  },
+  "tags": {
+    "highway": "trunk",
+    "kerb": "no",
+    "lane_markings": "yes",
+    "lit": "no",
+    "motorroad": "yes",
+    "name": "Paradip Port Expressway",
+    "oneway": "yes",
+    "ref": "NH53",
+    "ref:old": "NH5A",
+    "shoulder": "yes",
+    "sidewalk": "no",
+    "source": "landsat",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 219099874,
+  "center": {
+    "lat": 20.2827628,
+    "lon": 86.6542175
+  },
+  "tags": {
+    "highway": "trunk",
+    "kerb": "no",
+    "lane_markings": "yes",
+    "lit": "no",
+    "motorroad": "yes",
+    "name": "Paradip Port Expressway",
+    "oneway": "yes",
+    "ref": "NH53",
+    "ref:old": "NH5A",
+    "shoulder": "yes",
+    "sidewalk": "no",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 219099875,
+  "center": {
+    "lat": 20.6714824,
+    "lon": 86.1693471
+  },
+  "tags": {
+    "bridge": "yes",
+    "highway": "trunk",
+    "kerb": "no",
+    "lane_markings": "yes",
+    "layer": "1",
+    "lit": "no",
+    "motorroad": "yes",
+    "name": "Paradip Port Expressway",
+    "oneway": "yes",
+    "ref": "NH53",
+    "ref:old": "NH5A",
+    "shoulder": "yes",
+    "sidewalk": "no",
+    "source": "landsat",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 219099876,
+  "center": {
+    "lat": 20.6096537,
+    "lon": 86.2489777
+  },
+  "tags": {
+    "highway": "trunk",
+    "kerb": "no",
+    "lane_markings": "yes",
+    "lit": "no",
+    "motorroad": "yes",
+    "name": "Paradip Port Expressway",
+    "oneway": "yes",
+    "ref": "NH53",
+    "ref:old": "NH5A",
+    "shoulder": "yes",
+    "sidewalk": "no",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 219099877,
+  "center": {
+    "lat": 20.6367563,
+    "lon": 86.1966934
+  },
+  "tags": {
+    "highway": "trunk",
+    "kerb": "no",
+    "lane_markings": "yes",
+    "lit": "no",
+    "motorroad": "yes",
+    "name": "Paradip Port Expressway",
+    "oneway": "yes",
+    "ref": "NH53",
+    "ref:old": "NH5A",
+    "shoulder": "yes",
+    "sidewalk": "no",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 219099878,
+  "center": {
+    "lat": 20.5145831,
+    "lon": 86.3810772
+  },
+  "tags": {
+    "highway": "trunk",
+    "kerb": "no",
+    "lane_markings": "yes",
+    "lit": "no",
+    "motorroad": "yes",
+    "name": "Paradip Port Expressway",
+    "oneway": "yes",
+    "ref": "NH53",
+    "ref:old": "NH5A",
+    "shoulder": "yes",
+    "sidewalk": "no",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 219099879,
+  "center": {
+    "lat": 20.6981340,
+    "lon": 86.1401553
+  },
+  "tags": {
+    "highway": "trunk",
+    "kerb": "no",
+    "lane_markings": "yes",
+    "lit": "no",
+    "motorroad": "yes",
+    "name": "Paradip Port Expressway",
+    "oneway": "yes",
+    "ref": "NH53",
+    "ref:old": "NH5A",
+    "shoulder": "yes",
+    "sidewalk": "no",
+    "source": "landsat",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 219099880,
+  "center": {
+    "lat": 20.6404099,
+    "lon": 86.1919546
+  },
+  "tags": {
+    "highway": "trunk",
+    "kerb": "no",
+    "lane_markings": "yes",
+    "lit": "no",
+    "motorroad": "yes",
+    "name": "Paradip Port Expressway",
+    "oneway": "yes",
+    "ref": "NH53",
+    "ref:old": "NH5A",
+    "shoulder": "yes",
+    "sidewalk": "no",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 219099881,
+  "center": {
+    "lat": 20.4077028,
+    "lon": 86.4918454
+  },
+  "tags": {
+    "bridge": "yes",
+    "highway": "trunk",
+    "kerb": "no",
+    "lane_markings": "yes",
+    "layer": "1",
+    "lit": "no",
+    "motorroad": "yes",
+    "name": "Paradip Port Expressway",
+    "oneway": "yes",
+    "ref": "NH53",
+    "ref:old": "NH5A",
+    "shoulder": "yes",
+    "sidewalk": "no",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 219099882,
+  "center": {
+    "lat": 20.3344772,
+    "lon": 86.5727965
+  },
+  "tags": {
+    "bridge": "yes",
+    "highway": "trunk",
+    "kerb": "no",
+    "lane_markings": "yes",
+    "layer": "1",
+    "lit": "no",
+    "motorroad": "yes",
+    "name": "Paradip Port Expressway",
+    "oneway": "yes",
+    "ref": "NH53",
+    "ref:old": "NH5A",
+    "shoulder": "yes",
+    "sidewalk": "no",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 219099883,
+  "center": {
+    "lat": 20.3295808,
+    "lon": 86.5745924
+  },
+  "tags": {
+    "highway": "trunk",
+    "kerb": "no",
+    "lane_markings": "yes",
+    "lit": "no",
+    "motorroad": "yes",
+    "name": "Paradip Port Expressway",
+    "oneway": "yes",
+    "ref": "NH53",
+    "ref:old": "NH5A",
+    "shoulder": "yes",
+    "sidewalk": "no",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 219099884,
+  "center": {
+    "lat": 20.4343896,
+    "lon": 86.4828943
+  },
+  "tags": {
+    "highway": "trunk",
+    "kerb": "no",
+    "lane_markings": "yes",
+    "lit": "no",
+    "motorroad": "yes",
+    "name": "Paradip Port Expressway",
+    "oneway": "yes",
+    "ref": "NH53",
+    "ref:old": "NH5A",
+    "shoulder": "yes",
+    "sidewalk": "no",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 219099885,
+  "center": {
+    "lat": 20.5317225,
+    "lon": 86.3565218
+  },
+  "tags": {
+    "highway": "trunk",
+    "kerb": "no",
+    "lane_markings": "yes",
+    "lit": "no",
+    "motorroad": "yes",
+    "name": "Paradip Port Expressway",
+    "oneway": "yes",
+    "ref": "NH53",
+    "ref:old": "NH5A",
+    "shoulder": "yes",
+    "sidewalk": "no",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 219099886,
+  "center": {
+    "lat": 20.2760054,
+    "lon": 86.6581820
+  },
+  "tags": {
+    "highway": "trunk",
+    "kerb": "no",
+    "lane_markings": "yes",
+    "lit": "no",
+    "motorroad": "yes",
+    "name": "Paradip Port Expressway",
+    "oneway": "yes",
+    "ref": "NH53",
+    "ref:old": "NH5A",
+    "shoulder": "yes",
+    "sidewalk": "no",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 219099887,
+  "center": {
+    "lat": 20.3416983,
+    "lon": 86.5700873
+  },
+  "tags": {
+    "highway": "trunk",
+    "kerb": "no",
+    "lane_markings": "yes",
+    "lit": "no",
+    "motorroad": "yes",
+    "name": "Paradip Port Expressway",
+    "oneway": "yes",
+    "ref": "NH53",
+    "ref:old": "NH5A",
+    "shoulder": "yes",
+    "sidewalk": "no",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 219099888,
+  "center": {
+    "lat": 20.5458991,
+    "lon": 86.3360137
+  },
+  "tags": {
+    "highway": "trunk",
+    "kerb": "no",
+    "lane_markings": "yes",
+    "lit": "no",
+    "motorroad": "yes",
+    "name": "Paradip Port Expressway",
+    "oneway": "yes",
+    "ref": "NH53",
+    "ref:old": "NH5A",
+    "shoulder": "yes",
+    "sidewalk": "no",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 219099889,
+  "center": {
+    "lat": 20.3765847,
+    "lon": 86.5250032
+  },
+  "tags": {
+    "highway": "trunk",
+    "kerb": "no",
+    "lane_markings": "yes",
+    "lit": "no",
+    "motorroad": "yes",
+    "name": "Paradip Port Expressway",
+    "oneway": "yes",
+    "ref": "NH53",
+    "ref:old": "NH5A",
+    "shoulder": "yes",
+    "sidewalk": "no",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 219099890,
+  "center": {
+    "lat": 20.2845703,
+    "lon": 86.6512011
+  },
+  "tags": {
+    "highway": "trunk",
+    "kerb": "no",
+    "lane_markings": "yes",
+    "lit": "no",
+    "motorroad": "yes",
+    "name": "Paradip Port Expressway",
+    "oneway": "yes",
+    "ref": "NH53",
+    "ref:old": "NH5A",
+    "shoulder": "yes",
+    "sidewalk": "no",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 219099891,
+  "center": {
+    "lat": 20.4252577,
+    "lon": 86.4936897
+  },
+  "tags": {
+    "highway": "trunk",
+    "kerb": "no",
+    "lane_markings": "yes",
+    "lit": "no",
+    "motorroad": "yes",
+    "name": "Paradip Port Expressway",
+    "oneway": "yes",
+    "ref": "NH53",
+    "ref:old": "NH5A",
+    "shoulder": "yes",
+    "sidewalk": "no",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 230771214,
+  "center": {
+    "lat": 20.3129553,
+    "lon": 86.6474800
+  },
+  "tags": {
+    "name": "Essar Paradeep",
+    "power": "substation",
+    "substation": "industrial",
+    "voltage": "220000"
+  }
+},
+{
+  "type": "way",
+  "id": 231262553,
+  "center": {
+    "lat": 20.3063419,
+    "lon": 86.6059767
+  },
+  "tags": {
+    "name": "Paradeep",
+    "power": "substation",
+    "substation": "transmission",
+    "voltage": "220000"
+  }
+},
+{
+  "type": "way",
+  "id": 231262558,
+  "center": {
+    "lat": 20.4114483,
+    "lon": 86.4902111
+  },
+  "tags": {
+    "cables": "6",
+    "name": "132 kV Kendrapara - Paradip Line",
+    "power": "line",
+    "voltage": "132000"
+  }
+},
+{
+  "type": "way",
+  "id": 231262559,
+  "center": {
+    "lat": 20.6237955,
+    "lon": 86.3050827
+  },
+  "tags": {
+    "cables": "6",
+    "name": "220kV Duburi (New) - Paradip Line",
+    "power": "line",
+    "voltage": "220000"
+  }
+},
+{
+  "type": "way",
+  "id": 236051438,
+  "center": {
+    "lat": 20.4568594,
+    "lon": 85.9018341
+  },
+  "tags": {
+    "highway": "trunk",
+    "lanes": "1",
+    "name": "Cuttack - Paradip Road",
+    "oneway": "yes",
+    "ref": "NH55",
+    "source": "Bing"
+  }
+},
+{
+  "type": "way",
+  "id": 236051439,
+  "center": {
+    "lat": 20.4566940,
+    "lon": 85.9018906
+  },
+  "tags": {
+    "highway": "trunk",
+    "lanes": "1",
+    "name": "Cuttack - Paradip Road",
+    "oneway": "yes",
+    "ref": "NH55",
+    "source": "Bing"
+  }
+},
+{
+  "type": "way",
+  "id": 236170459,
+  "center": {
+    "lat": 18.6604745,
+    "lon": 73.8349928
+  },
+  "tags": {
+    "highway": "tertiary",
+    "lanes": "2",
+    "name": "Pandit Deendayal Upadhay Marg",
+    "name:etymology:wikidata": "Q3631426",
+    "oneway": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 238842686,
+  "center": {
+    "lat": 18.5249981,
+    "lon": 73.8410861
+  },
+  "tags": {
+    "addr:district": "Pune",
+    "addr:full": "926, Fergusson College Road, Tukaram Paduka Chowk, Shivaji Nagaar",
+    "addr:postcode": "411004",
+    "addr:state": "Maharashtra",
+    "amenity": "hospital",
+    "building": "yes",
+    "healthcare": "hospital",
+    "name": "Deendayal Memorial Hospital",
+    "name:etymology:wikidata": "Q3631426",
+    "name:mr": "दीनदयाळ मेमोरियल हॉस्पिटल",
+    "source": "OpenGovernmentData"
+  }
+},
+{
+  "type": "way",
+  "id": 240645040,
+  "center": {
+    "lat": 20.6562311,
+    "lon": 86.1797224
+  },
+  "tags": {
+    "highway": "trunk",
+    "kerb": "no",
+    "lane_markings": "yes",
+    "lit": "no",
+    "motorroad": "yes",
+    "name": "Paradip Port Expressway",
+    "oneway": "yes",
+    "ref": "NH53",
+    "ref:old": "NH5A",
+    "shoulder": "yes",
+    "sidewalk": "no",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 240645041,
+  "center": {
+    "lat": 20.6421125,
+    "lon": 86.1903991
+  },
+  "tags": {
+    "bridge": "yes",
+    "highway": "trunk",
+    "kerb": "no",
+    "lane_markings": "yes",
+    "layer": "1",
+    "lit": "no",
+    "motorroad": "yes",
+    "name": "Paradip Port Expressway",
+    "oneway": "yes",
+    "ref": "NH53",
+    "ref:old": "NH5A",
+    "shoulder": "yes",
+    "sidewalk": "no",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 240645042,
+  "center": {
+    "lat": 20.6419057,
+    "lon": 86.1902195
+  },
+  "tags": {
+    "bridge": "yes",
+    "highway": "trunk",
+    "kerb": "no",
+    "lane_markings": "yes",
+    "layer": "1",
+    "lit": "no",
+    "motorroad": "yes",
+    "name": "Paradip Port Expressway",
+    "oneway": "yes",
+    "ref": "NH53",
+    "ref:old": "NH5A",
+    "shoulder": "yes",
+    "sidewalk": "no",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 240645043,
+  "center": {
+    "lat": 20.6406269,
+    "lon": 86.1921211
+  },
+  "tags": {
+    "highway": "trunk",
+    "kerb": "no",
+    "lane_markings": "yes",
+    "lit": "no",
+    "motorroad": "yes",
+    "name": "Paradip Port Expressway",
+    "oneway": "yes",
+    "ref": "NH53",
+    "ref:old": "NH5A",
+    "shoulder": "yes",
+    "sidewalk": "no",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 259175829,
+  "center": {
+    "lat": 21.1079994,
+    "lon": 79.0468906
+  },
+  "tags": {
+    "leisure": "park",
+    "name": "Aaji Ajoba Park - Deendayal Nagar Garden"
+  }
+},
+{
+  "type": "way",
+  "id": 262841332,
+  "center": {
+    "lat": 21.1094302,
+    "lon": 79.0474313
+  },
+  "tags": {
+    "leisure": "park",
+    "name": "Deendayal Nagar Park",
+    "playground": "play area"
+  }
+},
+{
+  "type": "way",
+  "id": 295426008,
+  "center": {
+    "lat": 26.2094768,
+    "lon": 78.1663836
+  },
+  "tags": {
+    "addr:city": "Gwalior",
+    "addr:street": "Maharani LaxhmiBai Marg",
+    "building": "yes",
+    "name": "Deendayal City Mall",
+    "shop": "mall"
+  }
+},
+{
+  "type": "way",
+  "id": 332911620,
+  "center": {
+    "lat": 20.3608536,
+    "lon": 86.5620972
+  },
+  "tags": {
+    "electrified": "contact_line",
+    "frequency": "50",
+    "gauge": "1676",
+    "name": "Haridaspur - Chandikhol - Kendrapara - Paradeep new line (u/c)",
+    "passenger_lines": "1",
+    "railway": "rail",
+    "usage": "main",
+    "voltage": "25000"
+  }
+},
+{
+  "type": "way",
+  "id": 332911621,
+  "center": {
+    "lat": 20.5535145,
+    "lon": 86.3383702
+  },
+  "tags": {
+    "electrified": "contact_line",
+    "frequency": "50",
+    "gauge": "1676",
+    "name": "Haridaspur - Chandikhol - Kendrapara - Paradeep new line (u/c)",
+    "passenger_lines": "1",
+    "railway": "rail",
+    "usage": "main",
+    "voltage": "25000"
+  }
+},
+{
+  "type": "way",
+  "id": 354710534,
+  "center": {
+    "lat": 28.6514564,
+    "lon": 77.4128496
+  },
+  "tags": {
+    "building": "yes",
+    "name": "Deendayal Upadhya Charitable Hospital",
+    "wheelchair": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 361583948,
+  "center": {
+    "lat": 23.1563699,
+    "lon": 72.6650932
+  },
+  "tags": {
+    "amenity": "university",
+    "fax": "+91 79 23275030",
+    "name": "Pandit Deendayal Energy University",
+    "name:etymology:wikidata": "Q3631426",
+    "old_name": "Pandit Deendayal Petroleum University",
+    "operator": "GERMI and GSFC",
+    "phone": "+91 79 23275060",
+    "short_name": "PDEU",
+    "website": "https://www.pdpu.ac.in/"
+  }
+},
+{
+  "type": "way",
+  "id": 392886105,
+  "center": {
+    "lat": 20.4109659,
+    "lon": 86.0105023
+  },
+  "tags": {
+    "highway": "trunk",
+    "lanes": "2",
+    "name": "Cuttack - Paradip Road",
+    "ref": "NH55",
+    "ref:old": "SH12",
+    "source": "Bing"
+  }
+},
+{
+  "type": "way",
+  "id": 474746030,
+  "center": {
+    "lat": 20.2692396,
+    "lon": 86.6619038
+  },
+  "tags": {
+    "highway": "trunk",
+    "kerb": "no",
+    "lane_markings": "yes",
+    "lit": "no",
+    "motorroad": "yes",
+    "name": "Paradip Port Expressway",
+    "oneway": "yes",
+    "ref": "NH53",
+    "ref:old": "NH5A",
+    "shoulder": "yes",
+    "sidewalk": "no",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 474746688,
+  "center": {
+    "lat": 20.2686870,
+    "lon": 86.6623047
+  },
+  "tags": {
+    "highway": "trunk",
+    "name": "Paradip Port Expressway",
+    "oneway": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 474746689,
+  "center": {
+    "lat": 20.2684117,
+    "lon": 86.6623683
+  },
+  "tags": {
+    "highway": "secondary",
+    "name": "Paradip Port Expressway",
+    "oneway": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 474749178,
+  "center": {
+    "lat": 20.2684299,
+    "lon": 86.6624111
+  },
+  "tags": {
+    "highway": "secondary",
+    "name": "Paradip Port Expressway",
+    "oneway": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 474749180,
+  "center": {
+    "lat": 20.2686518,
+    "lon": 86.6622208
+  },
+  "tags": {
+    "highway": "trunk",
+    "name": "Paradip Port Expressway",
+    "oneway": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 475742977,
+  "center": {
+    "lat": 20.2970599,
+    "lon": 86.6165429
+  },
+  "tags": {
+    "landuse": "residential",
+    "name": "IOCL Paradip Refinery Township"
+  }
+},
+{
+  "type": "way",
+  "id": 476221610,
+  "center": {
+    "lat": 20.2673826,
+    "lon": 86.6623345
+  },
+  "tags": {
+    "amenity": "bus_station",
+    "bus": "yes",
+    "name": "Paradip Port Trust Bus Stand",
+    "public_transport": "station"
+  }
+},
+{
+  "type": "way",
+  "id": 476222432,
+  "center": {
+    "lat": 20.2680111,
+    "lon": 86.6621322
+  },
+  "tags": {
+    "amenity": "police",
+    "building": "yes",
+    "name": "Paradip Police Station"
+  }
+},
+{
+  "type": "way",
+  "id": 479005939,
+  "center": {
+    "lat": 20.3106290,
+    "lon": 86.6275280
+  },
+  "tags": {
+    "highway": "trunk",
+    "lanes": "2",
+    "name": "Cuttack - Paradip Road",
+    "oneway": "yes",
+    "ref": "SH12",
+    "source": "Bing"
+  }
+},
+{
+  "type": "way",
+  "id": 479007001,
+  "center": {
+    "lat": 20.3106398,
+    "lon": 86.6274720
+  },
+  "tags": {
+    "highway": "trunk",
+    "name": "Cuttack - Paradip Road",
+    "oneway": "yes",
+    "ref": "SH12"
+  }
+},
+{
+  "type": "way",
+  "id": 479007002,
+  "center": {
+    "lat": 20.3106642,
+    "lon": 86.6273345
+  },
+  "tags": {
+    "highway": "primary_link",
+    "name": "Cuttack - Paradip Road",
+    "oneway": "yes",
+    "ref": "SH12"
+  }
+},
+{
+  "type": "way",
+  "id": 479007003,
+  "center": {
+    "lat": 20.3105423,
+    "lon": 86.6278044
+  },
+  "tags": {
+    "highway": "primary_link",
+    "name": "Cuttack - Paradip Road",
+    "oneway": "yes",
+    "ref": "SH12"
+  }
+},
+{
+  "type": "way",
+  "id": 500482078,
+  "center": {
+    "lat": 16.3426715,
+    "lon": 80.0216185
+  },
+  "tags": {
+    "highway": "tertiary",
+    "maxspeed": "30",
+    "name": "Kandlagunta Main road"
+  }
+},
+{
+  "type": "way",
+  "id": 500482591,
+  "center": {
+    "lat": 16.3796473,
+    "lon": 80.0433005
+  },
+  "tags": {
+    "highway": "secondary",
+    "maxspeed": "50",
+    "name": "Kandlagunta-Chagallu road",
+    "ref": "MDR0193"
+  }
+},
+{
+  "type": "way",
+  "id": 531371927,
+  "center": {
+    "lat": 24.5669631,
+    "lon": 73.6844247
+  },
+  "tags": {
+    "leisure": "park",
+    "name": "Pandit Deendayal Upadhyay Park",
+    "name:etymology:wikidata": "Q3631426"
+  }
+},
+{
+  "type": "way",
+  "id": 566728216,
+  "center": {
+    "lat": 20.2840248,
+    "lon": 86.6518802
+  },
+  "tags": {
+    "bridge": "yes",
+    "highway": "trunk",
+    "kerb": "no",
+    "lane_markings": "yes",
+    "layer": "1",
+    "lit": "no",
+    "motorroad": "yes",
+    "name": "Paradip Port Expressway",
+    "oneway": "yes",
+    "ref": "NH53",
+    "ref:old": "NH5A",
+    "shoulder": "yes",
+    "sidewalk": "no",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 566728217,
+  "center": {
+    "lat": 20.2833532,
+    "lon": 86.6533339
+  },
+  "tags": {
+    "highway": "trunk",
+    "kerb": "no",
+    "lane_markings": "yes",
+    "lit": "no",
+    "motorroad": "yes",
+    "name": "Paradip Port Expressway",
+    "oneway": "yes",
+    "ref": "NH53",
+    "ref:old": "NH5A",
+    "shoulder": "yes",
+    "sidewalk": "no",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 566728218,
+  "center": {
+    "lat": 20.2839405,
+    "lon": 86.6518337
+  },
+  "tags": {
+    "bridge": "yes",
+    "highway": "trunk",
+    "kerb": "no",
+    "lane_markings": "yes",
+    "layer": "1",
+    "lit": "no",
+    "motorroad": "yes",
+    "name": "Paradip Port Expressway",
+    "oneway": "yes",
+    "ref": "NH53",
+    "ref:old": "NH5A",
+    "shoulder": "yes",
+    "sidewalk": "no",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 566728219,
+  "center": {
+    "lat": 20.2834517,
+    "lon": 86.6529350
+  },
+  "tags": {
+    "highway": "trunk",
+    "kerb": "no",
+    "lane_markings": "yes",
+    "lit": "no",
+    "motorroad": "yes",
+    "name": "Paradip Port Expressway",
+    "oneway": "yes",
+    "ref": "NH53",
+    "ref:old": "NH5A",
+    "shoulder": "yes",
+    "sidewalk": "no",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 594314237,
+  "center": {
+    "lat": 20.2543511,
+    "lon": 86.6657613
+  },
+  "tags": {
+    "name": "Paradip Beach",
+    "natural": "beach"
+  }
+},
+{
+  "type": "way",
+  "id": 597679512,
+  "center": {
+    "lat": 13.6704423,
+    "lon": 78.2350239
+  },
+  "tags": {
+    "highway": "primary",
+    "name": "Mulakalacheruvu - Kandlamadugu Road",
+    "network": "IN:SH:AP",
+    "ref": "SH411"
+  }
+},
+{
+  "type": "way",
+  "id": 597761322,
+  "center": {
+    "lat": 13.7393097,
+    "lon": 78.2146590
+  },
+  "tags": {
+    "highway": "primary",
+    "name": "Mulakalacheruvu - Kandlamadugu Road",
+    "network": "IN:SH:AP",
+    "ref": "SH411"
+  }
+},
+{
+  "type": "way",
+  "id": 597772428,
+  "center": {
+    "lat": 13.8019471,
+    "lon": 78.2623284
+  },
+  "tags": {
+    "highway": "primary",
+    "name": "Mulakalacheruvu - Kandlamadugu Road",
+    "network": "IN:SH:AP",
+    "ref": "SH411"
+  }
+},
+{
+  "type": "way",
+  "id": 639174184,
+  "center": {
+    "lat": 13.6574942,
+    "lon": 78.2633181
+  },
+  "tags": {
+    "highway": "primary",
+    "name": "Mulakalacheruvu - Kandlamadugu Road",
+    "network": "IN:SH:AP",
+    "ref": "SH411"
+  }
+},
+{
+  "type": "way",
+  "id": 639174188,
+  "center": {
+    "lat": 13.6929401,
+    "lon": 78.2210124
+  },
+  "tags": {
+    "highway": "primary",
+    "name": "Mulakalacheruvu - Kandlamadugu Road",
+    "network": "IN:SH:AP",
+    "ref": "SH411"
+  }
+},
+{
+  "type": "way",
+  "id": 663323845,
+  "center": {
+    "lat": 23.0268984,
+    "lon": 70.2130993
+  },
+  "tags": {
+    "barrier": "fence",
+    "frequency": "50",
+    "name": "Kandla",
+    "power": "substation",
+    "voltage": "66000"
+  }
+},
+{
+  "type": "way",
+  "id": 667743384,
+  "center": {
+    "lat": 13.7691851,
+    "lon": 78.2243565
+  },
+  "tags": {
+    "highway": "primary",
+    "name": "Mulakalacheruvu - Kandlamadugu Road",
+    "network": "IN:SH:AP",
+    "ref": "SH411"
+  }
+},
+{
+  "type": "way",
+  "id": 667743385,
+  "center": {
+    "lat": 13.7646818,
+    "lon": 78.2215380
+  },
+  "tags": {
+    "bridge": "yes",
+    "highway": "primary",
+    "layer": "1",
+    "name": "Mulakalacheruvu - Kandlamadugu Road",
+    "network": "IN:SH:AP",
+    "ref": "SH411"
+  }
+},
+{
+  "type": "way",
+  "id": 672813649,
+  "center": {
+    "lat": 20.3360090,
+    "lon": 86.5800172
+  },
+  "tags": {
+    "bridge": "yes",
+    "electrified": "contact_line",
+    "frequency": "50",
+    "gauge": "1676",
+    "layer": "1",
+    "name": "Haridaspur - Chandikhol - Kendrapara - Paradeep new line (u/c)",
+    "passenger_lines": "1",
+    "railway": "rail",
+    "usage": "main",
+    "voltage": "25000"
+  }
+},
+{
+  "type": "way",
+  "id": 672813650,
+  "center": {
+    "lat": 20.2873882,
+    "lon": 86.5956518
+  },
+  "tags": {
+    "electrified": "contact_line",
+    "frequency": "50",
+    "gauge": "1676",
+    "name": "Haridaspur - Chandikhol - Kendrapara - Paradeep new line (u/c)",
+    "passenger_lines": "1",
+    "railway": "rail",
+    "usage": "main",
+    "voltage": "25000"
+  }
+},
+{
+  "type": "way",
+  "id": 672813651,
+  "center": {
+    "lat": 20.4069457,
+    "lon": 86.4942397
+  },
+  "tags": {
+    "bridge": "yes",
+    "electrified": "contact_line",
+    "frequency": "50",
+    "gauge": "1676",
+    "layer": "1",
+    "name": "Haridaspur - Chandikhol - Kendrapara - Paradeep new line (u/c)",
+    "passenger_lines": "1",
+    "railway": "rail",
+    "usage": "main",
+    "voltage": "25000"
+  }
+},
+{
+  "type": "way",
+  "id": 672813652,
+  "center": {
+    "lat": 20.4263697,
+    "lon": 86.5038609
+  },
+  "tags": {
+    "electrified": "contact_line",
+    "frequency": "50",
+    "gauge": "1676",
+    "name": "Haridaspur - Chandikhol - Kendrapara - Paradeep new line (u/c)",
+    "passenger_lines": "1",
+    "railway": "rail",
+    "usage": "main",
+    "voltage": "25000"
+  }
+},
+{
+  "type": "way",
+  "id": 724761934,
+  "center": {
+    "lat": 20.7209367,
+    "lon": 86.1250659
+  },
+  "tags": {
+    "electrified": "contact_line",
+    "frequency": "50",
+    "gauge": "1676",
+    "name": "Haridaspur - Chandikhol - Kendrapara - Paradeep new line (u/c)",
+    "passenger_lines": "1",
+    "railway": "rail",
+    "usage": "main",
+    "voltage": "25000"
+  }
+},
+{
+  "type": "way",
+  "id": 727462688,
+  "center": {
+    "lat": 23.0667339,
+    "lon": 70.1449209
+  },
+  "tags": {
+    "bridge": "yes",
+    "highway": "trunk",
+    "lanes": "2",
+    "layer": "1",
+    "motorroad": "no",
+    "name": "Port Road Southbound Kandla",
+    "oneway": "yes",
+    "ref": "NH141",
+    "ref:old": "NH8A;SH6",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 732963399,
+  "center": {
+    "lat": 16.3357358,
+    "lon": 80.0201993
+  },
+  "tags": {
+    "bridge": "yes",
+    "highway": "secondary",
+    "layer": "1",
+    "maxspeed": "30",
+    "name": "Kandlagunta Main road",
+    "ref": "MDR0221"
+  }
+},
+{
+  "type": "way",
+  "id": 735131511,
+  "center": {
+    "lat": 17.5975866,
+    "lon": 78.4927999
+  },
+  "tags": {
+    "bridge": "yes",
+    "highway": "trunk",
+    "int_ref": "AH43",
+    "layer": "1",
+    "maxspeed": "60",
+    "motorroad": "no",
+    "name": "Medchal Kandlakoya Highway Flyover",
+    "oneway": "yes",
+    "ref": "NH44",
+    "ref:old": "NH7",
+    "sidewalk": "no",
+    "source": "Yahoo hires"
+  }
+},
+{
+  "type": "way",
+  "id": 735131512,
+  "center": {
+    "lat": 17.5969848,
+    "lon": 78.4926520
+  },
+  "tags": {
+    "bridge": "yes",
+    "highway": "trunk",
+    "int_ref": "AH43",
+    "layer": "1",
+    "maxspeed": "60",
+    "motorroad": "no",
+    "name": "Medchal Kandlakoya Highway Flyover",
+    "oneway": "yes",
+    "ref": "NH44",
+    "ref:old": "NH7",
+    "sidewalk": "no",
+    "source": "Yahoo hires"
+  }
+},
+{
+  "type": "way",
+  "id": 756285503,
+  "center": {
+    "lat": 25.3834388,
+    "lon": 82.9743662
+  },
+  "tags": {
+    "landuse": "commercial",
+    "name": "DeenDayal Hastkala Sankul"
+  }
+},
+{
+  "type": "way",
+  "id": 760592484,
+  "center": {
+    "lat": 22.9202883,
+    "lon": 70.1049000
+  },
+  "tags": {
+    "name": "Kandla Port Railway",
+    "railway": "rail",
+    "service": "spur",
+    "usage": "freight"
+  }
+},
+{
+  "type": "way",
+  "id": 760592487,
+  "center": {
+    "lat": 22.9197390,
+    "lon": 70.1049415
+  },
+  "tags": {
+    "name": "Kandla Port Railway",
+    "railway": "rail",
+    "service": "spur",
+    "usage": "freight"
+  }
+},
+{
+  "type": "way",
+  "id": 760592729,
+  "center": {
+    "lat": 22.9295259,
+    "lon": 70.1015780
+  },
+  "tags": {
+    "name": "Kandla Port Railway",
+    "railway": "rail",
+    "service": "spur",
+    "usage": "freight"
+  }
+},
+{
+  "type": "way",
+  "id": 770728728,
+  "center": {
+    "lat": 22.9853998,
+    "lon": 70.2234860
+  },
+  "tags": {
+    "industrial": "port",
+    "landuse": "industrial",
+    "name": "Kandla International Container Terminal"
+  }
+},
+{
+  "type": "way",
+  "id": 785119185,
+  "center": {
+    "lat": 19.4053462,
+    "lon": 72.8346254
+  },
+  "tags": {
+    "highway": "residential",
+    "name": "Deendayal Upadhyaya Road",
+    "name:etymology:wikidata": "Q3631426"
+  }
+},
+{
+  "type": "way",
+  "id": 794860401,
+  "center": {
+    "lat": 13.6718726,
+    "lon": 78.2307163
+  },
+  "tags": {
+    "bridge": "yes",
+    "highway": "primary",
+    "layer": "1",
+    "name": "Mulakalacheruvu - Kandlamadugu Road",
+    "network": "IN:SH:AP",
+    "ref": "SH411"
+  }
+},
+{
+  "type": "way",
+  "id": 794860402,
+  "center": {
+    "lat": 13.6719785,
+    "lon": 78.2306126
+  },
+  "tags": {
+    "highway": "primary",
+    "name": "Mulakalacheruvu - Kandlamadugu Road",
+    "network": "IN:SH:AP",
+    "ref": "SH411"
+  }
+},
+{
+  "type": "way",
+  "id": 806672789,
+  "center": {
+    "lat": 13.7138838,
+    "lon": 78.2112461
+  },
+  "tags": {
+    "bridge": "yes",
+    "highway": "primary",
+    "layer": "1",
+    "name": "Mulakalacheruvu - Kandlamadugu Road",
+    "network": "IN:SH:AP",
+    "ref": "SH411"
+  }
+},
+{
+  "type": "way",
+  "id": 806672790,
+  "center": {
+    "lat": 13.7139610,
+    "lon": 78.2094618
+  },
+  "tags": {
+    "highway": "primary",
+    "name": "Mulakalacheruvu - Kandlamadugu Road",
+    "network": "IN:SH:AP",
+    "ref": "SH411"
+  }
+},
+{
+  "type": "way",
+  "id": 818256294,
+  "center": {
+    "lat": 13.6646068,
+    "lon": 78.2520690
+  },
+  "tags": {
+    "bridge": "yes",
+    "highway": "primary",
+    "layer": "1",
+    "name": "Mulakalacheruvu - Kandlamadugu Road",
+    "network": "IN:SH:AP",
+    "ref": "SH411"
+  }
+},
+{
+  "type": "way",
+  "id": 818256295,
+  "center": {
+    "lat": 13.6608886,
+    "lon": 78.2577908
+  },
+  "tags": {
+    "highway": "primary",
+    "name": "Mulakalacheruvu - Kandlamadugu Road",
+    "network": "IN:SH:AP",
+    "ref": "SH411"
+  }
+},
+{
+  "type": "way",
+  "id": 822196285,
+  "center": {
+    "lat": 13.7880276,
+    "lon": 78.2437410
+  },
+  "tags": {
+    "highway": "primary",
+    "name": "Mulakalacheruvu - Kandlamadugu Road",
+    "network": "IN:SH:AP",
+    "ref": "SH411"
+  }
+},
+{
+  "type": "way",
+  "id": 822196286,
+  "center": {
+    "lat": 13.7736490,
+    "lon": 78.2272301
+  },
+  "tags": {
+    "bridge": "yes",
+    "highway": "primary",
+    "layer": "1",
+    "name": "Mulakalacheruvu - Kandlamadugu Road",
+    "network": "IN:SH:AP",
+    "ref": "SH411"
+  }
+},
+{
+  "type": "way",
+  "id": 835420539,
+  "center": {
+    "lat": 20.6541732,
+    "lon": 86.1972677
+  },
+  "tags": {
+    "electrified": "contact_line",
+    "frequency": "50",
+    "gauge": "1676",
+    "name": "Haridaspur - Chandikhol - Kendrapara - Paradeep new line (u/c)",
+    "passenger_lines": "1",
+    "railway": "rail",
+    "usage": "main",
+    "voltage": "25000"
+  }
+},
+{
+  "type": "way",
+  "id": 835420540,
+  "center": {
+    "lat": 20.6766415,
+    "lon": 86.1818308
+  },
+  "tags": {
+    "bridge": "yes",
+    "electrified": "contact_line",
+    "frequency": "50",
+    "gauge": "1676",
+    "layer": "1",
+    "name": "Haridaspur - Chandikhol - Kendrapara - Paradeep new line (u/c)",
+    "passenger_lines": "1",
+    "railway": "rail",
+    "usage": "main",
+    "voltage": "25000"
+  }
+},
+{
+  "type": "way",
+  "id": 835420541,
+  "center": {
+    "lat": 20.6270836,
+    "lon": 86.2178277
+  },
+  "tags": {
+    "bridge": "yes",
+    "electrified": "contact_line",
+    "frequency": "50",
+    "gauge": "1676",
+    "layer": "1",
+    "name": "Haridaspur - Chandikhol - Kendrapara - Paradeep new line (u/c)",
+    "passenger_lines": "1",
+    "railway": "rail",
+    "usage": "main",
+    "voltage": "25000"
+  }
+},
+{
+  "type": "way",
+  "id": 835420542,
+  "center": {
+    "lat": 20.3205786,
+    "lon": 86.5889035
+  },
+  "tags": {
+    "electrified": "contact_line",
+    "frequency": "50",
+    "gauge": "1676",
+    "name": "Haridaspur - Chandikhol - Kendrapara - Paradeep new line (u/c)",
+    "passenger_lines": "1",
+    "railway": "rail",
+    "usage": "main",
+    "voltage": "25000"
+  }
+},
+{
+  "type": "way",
+  "id": 835420543,
+  "center": {
+    "lat": 20.3133989,
+    "lon": 86.5938118
+  },
+  "tags": {
+    "bridge": "yes",
+    "electrified": "contact_line",
+    "frequency": "50",
+    "gauge": "1676",
+    "layer": "1",
+    "name": "Haridaspur - Chandikhol - Kendrapara - Paradeep new line (u/c)",
+    "passenger_lines": "1",
+    "railway": "rail",
+    "usage": "main",
+    "voltage": "25000"
+  }
+},
+{
+  "type": "way",
+  "id": 835420575,
+  "center": {
+    "lat": 20.4891691,
+    "lon": 86.4215469
+  },
+  "tags": {
+    "bridge": "yes",
+    "electrified": "contact_line",
+    "frequency": "50",
+    "gauge": "1676",
+    "layer": "1",
+    "name": "Haridaspur - Chandikhol - Kendrapara - Paradeep new line (u/c)",
+    "passenger_lines": "1",
+    "railway": "rail",
+    "usage": "main",
+    "voltage": "25000"
+  }
+},
+{
+  "type": "way",
+  "id": 839643940,
+  "center": {
+    "lat": 28.4545707,
+    "lon": 77.4961980
+  },
+  "tags": {
+    "amenity": "community_centre",
+    "building": "yes",
+    "check_date": "2026-09-02",
+    "name": "Pt. Deendayal Upadhyaya Institute of Archaeology",
+    "office": "educational_institution"
+  }
+},
+{
+  "type": "way",
+  "id": 841140315,
+  "center": {
+    "lat": 20.6179015,
+    "lon": 86.2322671
+  },
+  "tags": {
+    "bridge": "yes",
+    "electrified": "contact_line",
+    "frequency": "50",
+    "gauge": "1676",
+    "layer": "1",
+    "name": "Haridaspur - Chandikhol - Kendrapara - Paradeep new line (u/c)",
+    "passenger_lines": "1",
+    "railway": "rail",
+    "usage": "main",
+    "voltage": "25000"
+  }
+},
+{
+  "type": "way",
+  "id": 841140316,
+  "center": {
+    "lat": 20.6202152,
+    "lon": 86.2274716
+  },
+  "tags": {
+    "electrified": "contact_line",
+    "frequency": "50",
+    "gauge": "1676",
+    "name": "Haridaspur - Chandikhol - Kendrapara - Paradeep new line (u/c)",
+    "passenger_lines": "1",
+    "railway": "rail",
+    "usage": "main",
+    "voltage": "25000"
+  }
+},
+{
+  "type": "way",
+  "id": 846511161,
+  "center": {
+    "lat": 20.5910299,
+    "lon": 86.2892186
+  },
+  "tags": {
+    "bridge": "yes",
+    "electrified": "contact_line",
+    "frequency": "50",
+    "gauge": "1676",
+    "layer": "1",
+    "name": "Haridaspur - Chandikhol - Kendrapara - Paradeep new line (u/c)",
+    "passenger_lines": "1",
+    "railway": "rail",
+    "usage": "main",
+    "voltage": "25000"
+  }
+},
+{
+  "type": "way",
+  "id": 846511162,
+  "center": {
+    "lat": 20.6156138,
+    "lon": 86.2549233
+  },
+  "tags": {
+    "electrified": "contact_line",
+    "frequency": "50",
+    "gauge": "1676",
+    "name": "Haridaspur - Chandikhol - Kendrapara - Paradeep new line (u/c)",
+    "passenger_lines": "1",
+    "railway": "rail",
+    "usage": "main",
+    "voltage": "25000"
+  }
+},
+{
+  "type": "way",
+  "id": 865308992,
+  "center": {
+    "lat": 20.2697190,
+    "lon": 85.7854275
+  },
+  "tags": {
+    "highway": "tertiary",
+    "name": "Paradeep housing colony road"
+  }
+},
+{
+  "type": "way",
+  "id": 872465054,
+  "center": {
+    "lat": 26.9051118,
+    "lon": 75.8353475
+  },
+  "tags": {
+    "leisure": "park",
+    "name": "Pandit Deendayal Upadhya Circle",
+    "name:etymology:wikidata": "Q3631426"
+  }
+},
+{
+  "type": "way",
+  "id": 889484571,
+  "center": {
+    "lat": 23.0396123,
+    "lon": 70.1393841
+  },
+  "tags": {
+    "bridge": "yes",
+    "highway": "trunk",
+    "lanes": "3",
+    "layer": "1",
+    "motorroad": "no",
+    "name": "Port Road Southbound Kandla",
+    "oneway": "yes",
+    "ref": "NH141",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 889484572,
+  "center": {
+    "lat": 23.0380325,
+    "lon": 70.1391174
+  },
+  "tags": {
+    "bridge": "yes",
+    "highway": "trunk",
+    "lanes": "2",
+    "layer": "1",
+    "motorroad": "no",
+    "name": "Port Road Eastbound Kandla",
+    "oneway": "yes",
+    "ref": "NH141",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 896583701,
+  "center": {
+    "lat": 23.0750353,
+    "lon": 70.1452517
+  },
+  "tags": {
+    "highway": "trunk",
+    "lanes": "2",
+    "motorroad": "no",
+    "name": "Port Road Southbound Kandla",
+    "oneway": "yes",
+    "ref": "NH141",
+    "ref:old": "NH8A;SH6",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 896583703,
+  "center": {
+    "lat": 23.0629698,
+    "lon": 70.1447805
+  },
+  "tags": {
+    "bridge": "yes",
+    "highway": "trunk",
+    "lanes": "3",
+    "layer": "1",
+    "motorroad": "no",
+    "name": "Port Road Southbound Kandla",
+    "oneway": "yes",
+    "ref": "NH141",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 896583706,
+  "center": {
+    "lat": 23.0806677,
+    "lon": 70.1454631
+  },
+  "tags": {
+    "bridge": "yes",
+    "highway": "trunk",
+    "lanes": "2",
+    "layer": "1",
+    "motorroad": "no",
+    "name": "Port Road Southbound Kandla",
+    "oneway": "yes",
+    "ref": "NH141",
+    "ref:old": "NH8A;SH6",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 942341606,
+  "center": {
+    "lat": 21.1046965,
+    "lon": 81.7531111
+  },
+  "tags": {
+    "amenity": "university",
+    "name": "Pt. Deendayal Upadhyay Memorial Health Sciences and Ayush University of Chhattisgarh",
+    "name:etymology:wikidata": "Q3631426",
+    "wikidata": "Q16773301"
+  }
+},
+{
+  "type": "way",
+  "id": 980985595,
+  "center": {
+    "lat": 20.7037137,
+    "lon": 86.1491198
+  },
+  "tags": {
+    "electrified": "contact_line",
+    "frequency": "50",
+    "gauge": "1676",
+    "name": "Haridaspur - Chandikhol - Kendrapara - Paradeep new line (u/c)",
+    "passenger_lines": "1",
+    "railway": "rail",
+    "usage": "main",
+    "voltage": "25000"
+  }
+},
+{
+  "type": "way",
+  "id": 980985596,
+  "center": {
+    "lat": 20.7115917,
+    "lon": 86.1354867
+  },
+  "tags": {
+    "bridge": "yes",
+    "electrified": "contact_line",
+    "frequency": "50",
+    "gauge": "1676",
+    "name": "Haridaspur - Chandikhol - Kendrapara - Paradeep new line (u/c)",
+    "passenger_lines": "1",
+    "railway": "rail",
+    "usage": "main",
+    "voltage": "25000"
+  }
+},
+{
+  "type": "way",
+  "id": 987546060,
+  "center": {
+    "lat": 20.3304757,
+    "lon": 86.5825722
+  },
+  "tags": {
+    "electrified": "contact_line",
+    "frequency": "50",
+    "gauge": "1676",
+    "name": "Haridaspur - Chandikhol - Kendrapara - Paradeep new line (u/c)",
+    "passenger_lines": "1",
+    "railway": "rail",
+    "usage": "main",
+    "voltage": "25000"
+  }
+},
+{
+  "type": "way",
+  "id": 987546061,
+  "center": {
+    "lat": 20.3279796,
+    "lon": 86.5837230
+  },
+  "tags": {
+    "bridge": "yes",
+    "electrified": "contact_line",
+    "frequency": "50",
+    "gauge": "1676",
+    "name": "Haridaspur - Chandikhol - Kendrapara - Paradeep new line (u/c)",
+    "passenger_lines": "1",
+    "railway": "rail",
+    "usage": "main",
+    "voltage": "25000"
+  }
+},
+{
+  "type": "way",
+  "id": 1108634540,
+  "center": {
+    "lat": 20.2566195,
+    "lon": 86.5923758
+  },
+  "tags": {
+    "landuse": "industrial",
+    "name": "Paradip Refinery Captive Power Plant",
+    "plant:output:electricity": "366 MW",
+    "power": "plant",
+    "source": "https://www.nsenergybusiness.com/projects/iocl-paradip-refinery/"
+  }
+},
+{
+  "type": "way",
+  "id": 1123569822,
+  "center": {
+    "lat": 19.4035115,
+    "lon": 72.8359585
+  },
+  "tags": {
+    "highway": "residential",
+    "name": "Deendayal Upadhyaya Road",
+    "name:etymology:wikidata": "Q3631426",
+    "oneway": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 1123569823,
+  "center": {
+    "lat": 19.4035388,
+    "lon": 72.8359811
+  },
+  "tags": {
+    "highway": "residential",
+    "name": "Deendayal Upadhyaya Road",
+    "name:etymology:wikidata": "Q3631426",
+    "oneway": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 1132970510,
+  "center": {
+    "lat": 20.4458358,
+    "lon": 86.4718474
+  },
+  "tags": {
+    "bridge": "yes",
+    "electrified": "contact_line",
+    "frequency": "50",
+    "gauge": "1676",
+    "layer": "1",
+    "name": "Haridaspur - Chandikhol - Kendrapara - Paradeep new line (u/c)",
+    "passenger_lines": "1",
+    "railway": "rail",
+    "usage": "main",
+    "voltage": "25000"
+  }
+},
+{
+  "type": "way",
+  "id": 1132970511,
+  "center": {
+    "lat": 20.4659057,
+    "lon": 86.4488877
+  },
+  "tags": {
+    "electrified": "contact_line",
+    "frequency": "50",
+    "gauge": "1676",
+    "name": "Haridaspur - Chandikhol - Kendrapara - Paradeep new line (u/c)",
+    "passenger_lines": "1",
+    "railway": "rail",
+    "usage": "main",
+    "voltage": "25000"
+  }
+},
+{
+  "type": "way",
+  "id": 1132970515,
+  "center": {
+    "lat": 20.4199155,
+    "lon": 86.5008421
+  },
+  "tags": {
+    "bridge": "yes",
+    "electrified": "contact_line",
+    "frequency": "50",
+    "gauge": "1676",
+    "layer": "1",
+    "name": "Haridaspur - Chandikhol - Kendrapara - Paradeep new line (u/c)",
+    "passenger_lines": "1",
+    "railway": "rail",
+    "usage": "main",
+    "voltage": "25000"
+  }
+},
+{
+  "type": "way",
+  "id": 1132970516,
+  "center": {
+    "lat": 20.4143548,
+    "lon": 86.4982208
+  },
+  "tags": {
+    "electrified": "contact_line",
+    "frequency": "50",
+    "gauge": "1676",
+    "name": "Haridaspur - Chandikhol - Kendrapara - Paradeep new line (u/c)",
+    "passenger_lines": "1",
+    "railway": "rail",
+    "usage": "main",
+    "voltage": "25000"
+  }
+},
+{
+  "type": "way",
+  "id": 1159334201,
+  "center": {
+    "lat": 18.6556759,
+    "lon": 73.8341002
+  },
+  "tags": {
+    "highway": "secondary",
+    "lanes": "2",
+    "name": "Pandit Deendayal Upadhay Marg",
+    "name:etymology:wikidata": "Q3631426",
+    "oneway": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 1159334204,
+  "center": {
+    "lat": 18.6557078,
+    "lon": 73.8340276
+  },
+  "tags": {
+    "highway": "secondary",
+    "lanes": "2",
+    "name": "Pandit Deendayal Upadhay Marg",
+    "name:etymology:wikidata": "Q3631426",
+    "oneway": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 1161826588,
+  "center": {
+    "lat": 22.9313162,
+    "lon": 70.1003968
+  },
+  "tags": {
+    "barrier": "fence",
+    "frequency": "50",
+    "name": "Adani Kandla Bulk Terminal",
+    "power": "substation",
+    "voltage": "66000"
+  }
+},
+{
+  "type": "way",
+  "id": 1189345259,
+  "center": {
+    "lat": 16.3889025,
+    "lon": 80.0648747
+  },
+  "tags": {
+    "highway": "tertiary",
+    "maxspeed": "50",
+    "name": "Kandlagunta-Chagallu road"
+  }
+},
+{
+  "type": "way",
+  "id": 1189364103,
+  "center": {
+    "lat": 16.3628466,
+    "lon": 80.0260854
+  },
+  "tags": {
+    "highway": "tertiary",
+    "maxspeed": "50",
+    "name": "Kandlagunta-Chagallu road"
+  }
+},
+{
+  "type": "way",
+  "id": 1192351006,
+  "center": {
+    "lat": 28.9859213,
+    "lon": 79.4025018
+  },
+  "tags": {
+    "leisure": "park",
+    "name": "Pandit Deendayal Upadhyaya Park",
+    "name:etymology:wikidata": "Q3631426"
+  }
+},
+{
+  "type": "way",
+  "id": 1201236217,
+  "center": {
+    "lat": 20.2750993,
+    "lon": 86.6410470
+  },
+  "tags": {
+    "landuse": "industrial",
+    "name": "Paradeep Phosphates Limited"
+  }
+},
+{
+  "type": "way",
+  "id": 1211543882,
+  "center": {
+    "lat": 20.2948197,
+    "lon": 86.6460886
+  },
+  "tags": {
+    "highway": "trunk",
+    "kerb": "no",
+    "lane_markings": "yes",
+    "lit": "no",
+    "motorroad": "yes",
+    "name": "Paradip Port Expressway",
+    "oneway": "yes",
+    "ref": "NH53",
+    "ref:old": "NH5A",
+    "shoulder": "yes",
+    "sidewalk": "no",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 1220416714,
+  "center": {
+    "lat": 16.3373556,
+    "lon": 80.0207178
+  },
+  "tags": {
+    "highway": "secondary",
+    "maxspeed": "30",
+    "name": "Kandlagunta Main road",
+    "ref": "MDR0221"
+  }
+},
+{
+  "type": "way",
+  "id": 1229720411,
+  "center": {
+    "lat": 20.2596680,
+    "lon": 86.5875215
+  },
+  "tags": {
+    "addr:city": "Paradeep",
+    "addr:district": "Jagatsinghpur",
+    "amenity": "hospital",
+    "emergency": "yes",
+    "healthcare": "hospital",
+    "name": "Paradeep IOCL Refinery Hospital",
+    "operator": "IOCL",
+    "operator:type": "government"
+  }
+},
+{
+  "type": "way",
+  "id": 1233783379,
+  "center": {
+    "lat": 17.6087264,
+    "lon": 78.5034896
+  },
+  "tags": {
+    "landuse": "forest",
+    "name": "Kandlakoya Reserved Forest"
+  }
+},
+{
+  "type": "way",
+  "id": 1233783922,
+  "center": {
+    "lat": 17.6046726,
+    "lon": 78.4920508
+  },
+  "tags": {
+    "leisure": "park",
+    "name": "Kandlakoya Oxygen Park"
+  }
+},
+{
+  "type": "way",
+  "id": 1242006551,
+  "center": {
+    "lat": 22.7535535,
+    "lon": 78.3509132
+  },
+  "tags": {
+    "addr:district": "Narmadapuram",
+    "addr:postcode": "461775",
+    "alt_name": "Pipariya Park",
+    "dog": "yes",
+    "leisure": "park",
+    "name": "Pandit Deendayal Upadhaya Udyaan, Pipariya",
+    "name:etymology:wikidata": "Q3631426",
+    "opening_hours": "16:00-18:00",
+    "operator": "Municipality of pipariya",
+    "operator:type": "government_facility-public",
+    "smoking": "no"
+  }
+},
+{
+  "type": "way",
+  "id": 1245174565,
+  "center": {
+    "lat": 20.2959143,
+    "lon": 86.6440078
+  },
+  "tags": {
+    "highway": "trunk",
+    "kerb": "no",
+    "lane_markings": "yes",
+    "lit": "no",
+    "motorroad": "yes",
+    "name": "Paradip Port Expressway",
+    "oneway": "yes",
+    "ref": "NH53",
+    "ref:old": "NH5A",
+    "shoulder": "yes",
+    "sidewalk": "no",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 1255599466,
+  "center": {
+    "lat": 20.4409441,
+    "lon": 86.4748172
+  },
+  "tags": {
+    "highway": "trunk",
+    "kerb": "no",
+    "lane_markings": "yes",
+    "lit": "no",
+    "motorroad": "yes",
+    "name": "Paradip Port Expressway",
+    "oneway": "yes",
+    "ref": "NH53",
+    "ref:old": "NH5A",
+    "shoulder": "yes",
+    "sidewalk": "no",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 1263816194,
+  "center": {
+    "lat": 23.0263222,
+    "lon": 70.2248882
+  },
+  "tags": {
+    "name": "Kandla Creek",
+    "waterway": "tidal_channel"
+  }
+},
+{
+  "type": "way",
+  "id": 1267048430,
+  "center": {
+    "lat": 20.4957760,
+    "lon": 86.4125749
+  },
+  "tags": {
+    "electrified": "contact_line",
+    "frequency": "50",
+    "gauge": "1676",
+    "name": "Haridaspur - Chandikhol - Kendrapara - Paradeep new line (u/c)",
+    "passenger_lines": "1",
+    "railway": "rail",
+    "usage": "main",
+    "voltage": "25000"
+  }
+},
+{
+  "type": "way",
+  "id": 1267048431,
+  "center": {
+    "lat": 20.5160160,
+    "lon": 86.3875453
+  },
+  "tags": {
+    "bridge": "yes",
+    "electrified": "contact_line",
+    "frequency": "50",
+    "gauge": "1676",
+    "layer": "1",
+    "name": "Haridaspur - Chandikhol - Kendrapara - Paradeep new line (u/c)",
+    "passenger_lines": "1",
+    "railway": "rail",
+    "usage": "main",
+    "voltage": "25000"
+  }
+},
+{
+  "type": "way",
+  "id": 1267048432,
+  "center": {
+    "lat": 20.5064039,
+    "lon": 86.3981406
+  },
+  "tags": {
+    "electrified": "contact_line",
+    "frequency": "50",
+    "gauge": "1676",
+    "name": "Haridaspur - Chandikhol - Kendrapara - Paradeep new line (u/c)",
+    "passenger_lines": "1",
+    "railway": "rail",
+    "usage": "main",
+    "voltage": "25000"
+  }
+},
+{
+  "type": "way",
+  "id": 1267048433,
+  "center": {
+    "lat": 20.5029330,
+    "lon": 86.4028564
+  },
+  "tags": {
+    "bridge": "yes",
+    "electrified": "contact_line",
+    "frequency": "50",
+    "gauge": "1676",
+    "layer": "1",
+    "name": "Haridaspur - Chandikhol - Kendrapara - Paradeep new line (u/c)",
+    "passenger_lines": "1",
+    "railway": "rail",
+    "usage": "main",
+    "voltage": "25000"
+  }
+},
+{
+  "type": "way",
+  "id": 1269031869,
+  "center": {
+    "lat": 20.3046130,
+    "lon": 86.5932512
+  },
+  "tags": {
+    "electrified": "contact_line",
+    "frequency": "50",
+    "gauge": "1676",
+    "name": "Haridaspur - Chandikhol - Kendrapara - Paradeep new line (u/c)",
+    "passenger_lines": "1",
+    "railway": "rail",
+    "usage": "main",
+    "voltage": "25000"
+  }
+},
+{
+  "type": "way",
+  "id": 1269031870,
+  "center": {
+    "lat": 20.2960962,
+    "lon": 86.5927072
+  },
+  "tags": {
+    "bridge": "yes",
+    "electrified": "contact_line",
+    "frequency": "50",
+    "gauge": "1676",
+    "layer": "1",
+    "name": "Haridaspur - Chandikhol - Kendrapara - Paradeep new line (u/c)",
+    "passenger_lines": "1",
+    "railway": "rail",
+    "usage": "main",
+    "voltage": "25000"
+  }
+},
+{
+  "type": "way",
+  "id": 1293565134,
+  "center": {
+    "lat": 28.6462321,
+    "lon": 77.2046175
+  },
+  "tags": {
+    "name": "Deendayal Research Institute",
+    "office": "research",
+    "wheelchair": "designated"
+  }
+},
+{
+  "type": "way",
+  "id": 1298635083,
+  "center": {
+    "lat": 17.5920955,
+    "lon": 78.4923600
+  },
+  "tags": {
+    "building": "commercial",
+    "building:levels": "4",
+    "name": "Milestone Kandlakoya"
+  }
+},
+{
+  "type": "way",
+  "id": 1313239064,
+  "center": {
+    "lat": 17.5956367,
+    "lon": 78.4926557
+  },
+  "tags": {
+    "highway": "trunk",
+    "int_ref": "AH43",
+    "maxspeed": "60",
+    "motorroad": "no",
+    "name": "Medchal Kandlakoya Highway Flyover",
+    "oneway": "yes",
+    "ref": "NH44",
+    "ref:old": "NH7",
+    "sidewalk": "no",
+    "source": "Yahoo hires"
+  }
+},
+{
+  "type": "way",
+  "id": 1313239065,
+  "center": {
+    "lat": 17.5966260,
+    "lon": 78.4928314
+  },
+  "tags": {
+    "foot": "yes",
+    "highway": "trunk",
+    "int_ref": "AH43",
+    "maxspeed": "60",
+    "motorroad": "no",
+    "name": "Medchal Kandlakoya Highway Flyover",
+    "oneway": "yes",
+    "ref": "NH44",
+    "ref:old": "NH7",
+    "sidewalk": "no",
+    "source": "Yahoo hires"
+  }
+},
+{
+  "type": "way",
+  "id": 1313239066,
+  "center": {
+    "lat": 17.5983522,
+    "lon": 78.4925998
+  },
+  "tags": {
+    "highway": "trunk",
+    "int_ref": "AH43",
+    "maxspeed": "60",
+    "motorroad": "no",
+    "name": "Medchal Kandlakoya Highway Flyover",
+    "oneway": "yes",
+    "ref": "NH44",
+    "ref:old": "NH7",
+    "sidewalk": "no",
+    "source": "Yahoo hires"
+  }
+},
+{
+  "type": "way",
+  "id": 1313239067,
+  "center": {
+    "lat": 17.5986388,
+    "lon": 78.4927382
+  },
+  "tags": {
+    "highway": "trunk",
+    "int_ref": "AH43",
+    "maxspeed": "60",
+    "motorroad": "no",
+    "name": "Medchal Kandlakoya Highway Flyover",
+    "oneway": "yes",
+    "ref": "NH44",
+    "ref:old": "NH7",
+    "sidewalk": "no",
+    "source": "Yahoo hires"
+  }
+},
+{
+  "type": "way",
+  "id": 1313239068,
+  "center": {
+    "lat": 17.5992013,
+    "lon": 78.4926564
+  },
+  "tags": {
+    "highway": "trunk",
+    "int_ref": "AH43",
+    "maxspeed": "60",
+    "motorroad": "no",
+    "name": "Medchal Kandlakoya Highway Flyover",
+    "oneway": "yes",
+    "ref": "NH44",
+    "ref:old": "NH7",
+    "sidewalk": "no",
+    "source": "Yahoo hires"
+  }
+},
+{
+  "type": "way",
+  "id": 1356611431,
+  "center": {
+    "lat": 15.5168108,
+    "lon": 73.8373343
+  },
+  "tags": {
+    "landuse": "commercial",
+    "name": "Pandit Deendayal Upadhyay Bhavan",
+    "office": "government"
+  }
+},
+{
+  "type": "way",
+  "id": 1360619837,
+  "center": {
+    "lat": 27.9043632,
+    "lon": 78.1003286
+  },
+  "tags": {
+    "amenity": "hospital",
+    "healthcare": "hospital",
+    "name": "Deendayal Hospital"
+  }
+},
+{
+  "type": "way",
+  "id": 1360662507,
+  "center": {
+    "lat": 30.4117614,
+    "lon": 79.3150923
+  },
+  "tags": {
+    "leisure": "park",
+    "name": "DEENDAYAL PARK"
+  }
+},
+{
+  "type": "way",
+  "id": 1387283899,
+  "center": {
+    "lat": 20.3388387,
+    "lon": 86.2544319
+  },
+  "tags": {
+    "highway": "trunk",
+    "lanes": "2",
+    "name": "Cuttack - Paradip Road",
+    "ref": "SH12",
+    "source": "Bing"
+  }
+},
+{
+  "type": "way",
+  "id": 1410443097,
+  "center": {
+    "lat": 17.7020413,
+    "lon": 83.2913803
+  },
+  "tags": {
+    "highway": "secondary",
+    "lanes": "2",
+    "name": "Visakhapatnam Port Authority Road",
+    "oneway": "-1",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 1410443098,
+  "center": {
+    "lat": 17.7019636,
+    "lon": 83.2912458
+  },
+  "tags": {
+    "highway": "secondary",
+    "lanes": "2",
+    "name": "Visakhapatnam Port Authority Road",
+    "oneway": "-1",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 1410443107,
+  "center": {
+    "lat": 17.6911702,
+    "lon": 83.2889730
+  },
+  "tags": {
+    "highway": "secondary",
+    "lanes": "2",
+    "name": "Visakhapatnam Port Authority Road",
+    "oneway": "-1",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 1410443108,
+  "center": {
+    "lat": 17.6914891,
+    "lon": 83.2891393
+  },
+  "tags": {
+    "bridge": "yes",
+    "highway": "secondary",
+    "lanes": "2",
+    "layer": "1",
+    "name": "Visakhapatnam Port Authority Road",
+    "oneway": "-1",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 1410443110,
+  "center": {
+    "lat": 17.6915881,
+    "lon": 83.2889948
+  },
+  "tags": {
+    "bridge": "yes",
+    "highway": "secondary",
+    "lanes": "2",
+    "layer": "1",
+    "name": "Visakhapatnam Port Authority Road",
+    "oneway": "-1",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 1410443111,
+  "center": {
+    "lat": 17.6912679,
+    "lon": 83.2889172
+  },
+  "tags": {
+    "highway": "secondary",
+    "lanes": "2",
+    "name": "Visakhapatnam Port Authority Road",
+    "oneway": "-1",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 1410443116,
+  "center": {
+    "lat": 17.7151869,
+    "lon": 83.2911893
+  },
+  "tags": {
+    "highway": "secondary",
+    "lanes": "2",
+    "name": "Visakhapatnam Port Authority Road",
+    "oneway": "-1",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 1410443117,
+  "center": {
+    "lat": 17.7151310,
+    "lon": 83.2911265
+  },
+  "tags": {
+    "highway": "secondary",
+    "lanes": "2",
+    "name": "Visakhapatnam Port Authority Road",
+    "oneway": "-1",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 1410443121,
+  "center": {
+    "lat": 17.7133971,
+    "lon": 83.2924028
+  },
+  "tags": {
+    "bridge": "yes",
+    "highway": "secondary",
+    "lanes": "2",
+    "layer": "1",
+    "name": "Visakhapatnam Port Authority Road",
+    "oneway": "-1",
+    "surface": "paving_stones"
+  }
+},
+{
+  "type": "way",
+  "id": 1410443122,
+  "center": {
+    "lat": 17.7127491,
+    "lon": 83.2926494
+  },
+  "tags": {
+    "highway": "secondary",
+    "lanes": "2",
+    "name": "Visakhapatnam Port Authority Road",
+    "oneway": "-1",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 1410443123,
+  "center": {
+    "lat": 17.7126399,
+    "lon": 83.2928140
+  },
+  "tags": {
+    "highway": "secondary",
+    "lanes": "2",
+    "name": "Visakhapatnam Port Authority Road",
+    "oneway": "-1",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 1410443124,
+  "center": {
+    "lat": 17.7133326,
+    "lon": 83.2925721
+  },
+  "tags": {
+    "bridge": "yes",
+    "highway": "secondary",
+    "lanes": "2",
+    "layer": "1",
+    "name": "Visakhapatnam Port Authority Road",
+    "oneway": "-1",
+    "surface": "paving_stones"
+  }
+},
+{
+  "type": "way",
+  "id": 1414482604,
+  "center": {
+    "lat": 15.4282142,
+    "lon": 79.8350906
+  },
+  "tags": {
+    "building": "yes",
+    "government": "administrative",
+    "name": "Grama Sachivalayam, Chinakandlagunta",
+    "office": "government"
+  }
+},
+{
+  "type": "way",
+  "id": 1454071826,
+  "center": {
+    "lat": 20.5128649,
+    "lon": 86.3905429
+  },
+  "tags": {
+    "electrified": "contact_line",
+    "frequency": "50",
+    "gauge": "1676",
+    "name": "Haridaspur - Chandikhol - Kendrapara - Paradeep new line (u/c)",
+    "passenger_lines": "1",
+    "railway": "rail",
+    "usage": "main",
+    "voltage": "25000"
+  }
+},
+{
+  "type": "way",
+  "id": 1454071827,
+  "center": {
+    "lat": 20.5097936,
+    "lon": 86.3935351
+  },
+  "tags": {
+    "bridge": "yes",
+    "electrified": "contact_line",
+    "frequency": "50",
+    "gauge": "1676",
+    "layer": "1",
+    "name": "Haridaspur - Chandikhol - Kendrapara - Paradeep new line (u/c)",
+    "passenger_lines": "1",
+    "railway": "rail",
+    "usage": "main",
+    "voltage": "25000"
+  }
+},
+{
+  "type": "way",
+  "id": 1454072097,
+  "center": {
+    "lat": 20.5026254,
+    "lon": 86.4032742
+  },
+  "tags": {
+    "electrified": "contact_line",
+    "frequency": "50",
+    "gauge": "1676",
+    "name": "Haridaspur - Chandikhol - Kendrapara - Paradeep new line (u/c)",
+    "passenger_lines": "1",
+    "railway": "rail",
+    "usage": "main",
+    "voltage": "25000"
+  }
+},
+{
+  "type": "way",
+  "id": 1454072098,
+  "center": {
+    "lat": 20.5023886,
+    "lon": 86.4035959
+  },
+  "tags": {
+    "bridge": "yes",
+    "electrified": "contact_line",
+    "frequency": "50",
+    "gauge": "1676",
+    "layer": "1",
+    "name": "Haridaspur - Chandikhol - Kendrapara - Paradeep new line (u/c)",
+    "passenger_lines": "1",
+    "railway": "rail",
+    "usage": "main",
+    "voltage": "25000"
+  }
+},
+{
+  "type": "way",
+  "id": 1454073234,
+  "center": {
+    "lat": 20.4423208,
+    "lon": 86.4817522
+  },
+  "tags": {
+    "electrified": "contact_line",
+    "frequency": "50",
+    "gauge": "1676",
+    "name": "Haridaspur - Chandikhol - Kendrapara - Paradeep new line (u/c)",
+    "passenger_lines": "1",
+    "railway": "rail",
+    "usage": "main",
+    "voltage": "25000"
+  }
+},
+{
+  "type": "way",
+  "id": 1454073235,
+  "center": {
+    "lat": 20.4388956,
+    "lon": 86.4916322
+  },
+  "tags": {
+    "bridge": "yes",
+    "electrified": "contact_line",
+    "frequency": "50",
+    "gauge": "1676",
+    "layer": "1",
+    "name": "Haridaspur - Chandikhol - Kendrapara - Paradeep new line (u/c)",
+    "passenger_lines": "1",
+    "railway": "rail",
+    "usage": "main",
+    "voltage": "25000"
+  }
+},
+{
+  "type": "way",
+  "id": 1454073335,
+  "center": {
+    "lat": 20.4373005,
+    "lon": 86.4981291
+  },
+  "tags": {
+    "electrified": "contact_line",
+    "frequency": "50",
+    "gauge": "1676",
+    "name": "Haridaspur - Chandikhol - Kendrapara - Paradeep new line (u/c)",
+    "passenger_lines": "1",
+    "railway": "rail",
+    "usage": "main",
+    "voltage": "25000"
+  }
+},
+{
+  "type": "way",
+  "id": 1454073336,
+  "center": {
+    "lat": 20.4356757,
+    "lon": 86.5046114
+  },
+  "tags": {
+    "bridge": "yes",
+    "electrified": "contact_line",
+    "frequency": "50",
+    "gauge": "1676",
+    "layer": "1",
+    "name": "Haridaspur - Chandikhol - Kendrapara - Paradeep new line (u/c)",
+    "passenger_lines": "1",
+    "railway": "rail",
+    "usage": "main",
+    "voltage": "25000"
+  }
+},
+{
+  "type": "way",
+  "id": 1454074108,
+  "center": {
+    "lat": 20.4341009,
+    "lon": 86.5056254
+  },
+  "tags": {
+    "electrified": "contact_line",
+    "frequency": "50",
+    "gauge": "1676",
+    "name": "Haridaspur - Chandikhol - Kendrapara - Paradeep new line (u/c)",
+    "passenger_lines": "1",
+    "railway": "rail",
+    "usage": "main",
+    "voltage": "25000"
+  }
+},
+{
+  "type": "way",
+  "id": 1454074109,
+  "center": {
+    "lat": 20.4325139,
+    "lon": 86.5066063
+  },
+  "tags": {
+    "bridge": "yes",
+    "electrified": "contact_line",
+    "frequency": "50",
+    "gauge": "1676",
+    "layer": "1",
+    "name": "Haridaspur - Chandikhol - Kendrapara - Paradeep new line (u/c)",
+    "passenger_lines": "1",
+    "railway": "rail",
+    "usage": "main",
+    "voltage": "25000"
+  }
+},
+{
+  "type": "way",
+  "id": 1454074221,
+  "center": {
+    "lat": 20.4040110,
+    "lon": 86.4923534
+  },
+  "tags": {
+    "electrified": "contact_line",
+    "frequency": "50",
+    "gauge": "1676",
+    "name": "Haridaspur - Chandikhol - Kendrapara - Paradeep new line (u/c)",
+    "passenger_lines": "1",
+    "railway": "rail",
+    "usage": "main",
+    "voltage": "25000"
+  }
+},
+{
+  "type": "way",
+  "id": 1454074222,
+  "center": {
+    "lat": 20.4032403,
+    "lon": 86.4918566
+  },
+  "tags": {
+    "bridge": "yes",
+    "electrified": "contact_line",
+    "frequency": "50",
+    "gauge": "1676",
+    "layer": "1",
+    "name": "Haridaspur - Chandikhol - Kendrapara - Paradeep new line (u/c)",
+    "passenger_lines": "1",
+    "railway": "rail",
+    "usage": "main",
+    "voltage": "25000"
+  }
+},
+{
+  "type": "way",
+  "id": 1454074316,
+  "center": {
+    "lat": 20.4005909,
+    "lon": 86.4902600
+  },
+  "tags": {
+    "electrified": "contact_line",
+    "frequency": "50",
+    "gauge": "1676",
+    "name": "Haridaspur - Chandikhol - Kendrapara - Paradeep new line (u/c)",
+    "passenger_lines": "1",
+    "railway": "rail",
+    "usage": "main",
+    "voltage": "25000"
+  }
+},
+{
+  "type": "way",
+  "id": 1454074317,
+  "center": {
+    "lat": 20.3979362,
+    "lon": 86.4886780
+  },
+  "tags": {
+    "bridge": "yes",
+    "electrified": "contact_line",
+    "frequency": "50",
+    "gauge": "1676",
+    "layer": "1",
+    "name": "Haridaspur - Chandikhol - Kendrapara - Paradeep new line (u/c)",
+    "passenger_lines": "1",
+    "railway": "rail",
+    "usage": "main",
+    "voltage": "25000"
+  }
+},
+{
+  "type": "way",
+  "id": 1454074337,
+  "center": {
+    "lat": 20.3898233,
+    "lon": 86.4977303
+  },
+  "tags": {
+    "electrified": "contact_line",
+    "frequency": "50",
+    "gauge": "1676",
+    "name": "Haridaspur - Chandikhol - Kendrapara - Paradeep new line (u/c)",
+    "passenger_lines": "1",
+    "railway": "rail",
+    "usage": "main",
+    "voltage": "25000"
+  }
+},
+{
+  "type": "way",
+  "id": 1454074338,
+  "center": {
+    "lat": 20.3817624,
+    "lon": 86.5072714
+  },
+  "tags": {
+    "bridge": "yes",
+    "electrified": "contact_line",
+    "frequency": "50",
+    "gauge": "1676",
+    "layer": "1",
+    "name": "Haridaspur - Chandikhol - Kendrapara - Paradeep new line (u/c)",
+    "passenger_lines": "1",
+    "railway": "rail",
+    "usage": "main",
+    "voltage": "25000"
+  }
+},
+{
+  "type": "way",
+  "id": 1454074419,
+  "center": {
+    "lat": 20.3833265,
+    "lon": 86.5220295
+  },
+  "tags": {
+    "electrified": "contact_line",
+    "frequency": "50",
+    "gauge": "1676",
+    "name": "Haridaspur - Chandikhol - Kendrapara - Paradeep new line (u/c)",
+    "passenger_lines": "1",
+    "railway": "rail",
+    "usage": "main",
+    "voltage": "25000"
+  }
+},
+{
+  "type": "way",
+  "id": 1454074420,
+  "center": {
+    "lat": 20.3815167,
+    "lon": 86.5367935
+  },
+  "tags": {
+    "bridge": "yes",
+    "electrified": "contact_line",
+    "frequency": "50",
+    "gauge": "1676",
+    "layer": "1",
+    "name": "Haridaspur - Chandikhol - Kendrapara - Paradeep new line (u/c)",
+    "passenger_lines": "1",
+    "railway": "rail",
+    "usage": "main",
+    "voltage": "25000"
+  }
+},
+{
+  "type": "way",
+  "id": 1454074535,
+  "center": {
+    "lat": 20.3761917,
+    "lon": 86.5444777
+  },
+  "tags": {
+    "electrified": "contact_line",
+    "frequency": "50",
+    "gauge": "1676",
+    "name": "Haridaspur - Chandikhol - Kendrapara - Paradeep new line (u/c)",
+    "passenger_lines": "1",
+    "railway": "rail",
+    "usage": "main",
+    "voltage": "25000"
+  }
+},
+{
+  "type": "way",
+  "id": 1454074536,
+  "center": {
+    "lat": 20.3708587,
+    "lon": 86.5521428
+  },
+  "tags": {
+    "bridge": "yes",
+    "electrified": "contact_line",
+    "frequency": "50",
+    "gauge": "1676",
+    "layer": "1",
+    "name": "Haridaspur - Chandikhol - Kendrapara - Paradeep new line (u/c)",
+    "passenger_lines": "1",
+    "railway": "rail",
+    "usage": "main",
+    "voltage": "25000"
+  }
+},
+{
+  "type": "way",
+  "id": 1454075124,
+  "center": {
+    "lat": 20.3455832,
+    "lon": 86.5751023
+  },
+  "tags": {
+    "electrified": "contact_line",
+    "frequency": "50",
+    "gauge": "1676",
+    "name": "Haridaspur - Chandikhol - Kendrapara - Paradeep new line (u/c)",
+    "passenger_lines": "1",
+    "railway": "rail",
+    "usage": "main",
+    "voltage": "25000"
+  }
+},
+{
+  "type": "way",
+  "id": 1454075125,
+  "center": {
+    "lat": 20.3507035,
+    "lon": 86.5721528
+  },
+  "tags": {
+    "bridge": "yes",
+    "electrified": "contact_line",
+    "frequency": "50",
+    "gauge": "1676",
+    "layer": "1",
+    "name": "Haridaspur - Chandikhol - Kendrapara - Paradeep new line (u/c)",
+    "passenger_lines": "1",
+    "railway": "rail",
+    "usage": "main",
+    "voltage": "25000"
+  }
+},
+{
+  "type": "way",
+  "id": 1454075126,
+  "center": {
+    "lat": 20.3400071,
+    "lon": 86.5781930
+  },
+  "tags": {
+    "electrified": "contact_line",
+    "frequency": "50",
+    "gauge": "1676",
+    "name": "Haridaspur - Chandikhol - Kendrapara - Paradeep new line (u/c)",
+    "passenger_lines": "1",
+    "railway": "rail",
+    "usage": "main",
+    "voltage": "25000"
+  }
+},
+{
+  "type": "way",
+  "id": 1454075127,
+  "center": {
+    "lat": 20.3405332,
+    "lon": 86.5779539
+  },
+  "tags": {
+    "bridge": "yes",
+    "electrified": "contact_line",
+    "frequency": "50",
+    "gauge": "1676",
+    "layer": "1",
+    "name": "Haridaspur - Chandikhol - Kendrapara - Paradeep new line (u/c)",
+    "passenger_lines": "1",
+    "railway": "rail",
+    "usage": "main",
+    "voltage": "25000"
+  }
+},
+{
+  "type": "way",
+  "id": 1454075128,
+  "center": {
+    "lat": 20.3406132,
+    "lon": 86.5779176
+  },
+  "tags": {
+    "electrified": "contact_line",
+    "frequency": "50",
+    "gauge": "1676",
+    "name": "Haridaspur - Chandikhol - Kendrapara - Paradeep new line (u/c)",
+    "passenger_lines": "1",
+    "railway": "rail",
+    "usage": "main",
+    "voltage": "25000"
+  }
+},
+{
+  "type": "way",
+  "id": 1454075129,
+  "center": {
+    "lat": 20.3404629,
+    "lon": 86.5779859
+  },
+  "tags": {
+    "electrified": "contact_line",
+    "frequency": "50",
+    "gauge": "1676",
+    "name": "Haridaspur - Chandikhol - Kendrapara - Paradeep new line (u/c)",
+    "passenger_lines": "1",
+    "railway": "rail",
+    "usage": "main",
+    "voltage": "25000"
+  }
+},
+{
+  "type": "way",
+  "id": 1454075479,
+  "center": {
+    "lat": 20.6243026,
+    "lon": 86.2209463
+  },
+  "tags": {
+    "electrified": "contact_line",
+    "frequency": "50",
+    "gauge": "1676",
+    "name": "Haridaspur - Chandikhol - Kendrapara - Paradeep new line (u/c)",
+    "passenger_lines": "1",
+    "railway": "rail",
+    "usage": "main",
+    "voltage": "25000"
+  }
+},
+{
+  "type": "way",
+  "id": 1454075480,
+  "center": {
+    "lat": 20.6224349,
+    "lon": 86.2230257
+  },
+  "tags": {
+    "bridge": "yes",
+    "electrified": "contact_line",
+    "frequency": "50",
+    "gauge": "1676",
+    "layer": "1",
+    "name": "Haridaspur - Chandikhol - Kendrapara - Paradeep new line (u/c)",
+    "passenger_lines": "1",
+    "railway": "rail",
+    "usage": "main",
+    "voltage": "25000"
+  }
+},
+{
+  "type": "way",
+  "id": 1454075553,
+  "center": {
+    "lat": 20.6295699,
+    "lon": 86.2150773
+  },
+  "tags": {
+    "electrified": "contact_line",
+    "frequency": "50",
+    "gauge": "1676",
+    "name": "Haridaspur - Chandikhol - Kendrapara - Paradeep new line (u/c)",
+    "passenger_lines": "1",
+    "railway": "rail",
+    "usage": "main",
+    "voltage": "25000"
+  }
+},
+{
+  "type": "way",
+  "id": 1454075554,
+  "center": {
+    "lat": 20.6311633,
+    "lon": 86.2133471
+  },
+  "tags": {
+    "bridge": "yes",
+    "electrified": "contact_line",
+    "frequency": "50",
+    "gauge": "1676",
+    "layer": "1",
+    "name": "Haridaspur - Chandikhol - Kendrapara - Paradeep new line (u/c)",
+    "passenger_lines": "1",
+    "railway": "rail",
+    "usage": "main",
+    "voltage": "25000"
+  }
+},
+{
+  "type": "way",
+  "id": 1454075555,
+  "center": {
+    "lat": 20.6319012,
+    "lon": 86.2125293
+  },
+  "tags": {
+    "electrified": "contact_line",
+    "frequency": "50",
+    "gauge": "1676",
+    "name": "Haridaspur - Chandikhol - Kendrapara - Paradeep new line (u/c)",
+    "passenger_lines": "1",
+    "railway": "rail",
+    "usage": "main",
+    "voltage": "25000"
+  }
+},
+{
+  "type": "way",
+  "id": 1454075556,
+  "center": {
+    "lat": 20.6326085,
+    "lon": 86.2117435
+  },
+  "tags": {
+    "bridge": "yes",
+    "electrified": "contact_line",
+    "frequency": "50",
+    "gauge": "1676",
+    "layer": "1",
+    "name": "Haridaspur - Chandikhol - Kendrapara - Paradeep new line (u/c)",
+    "passenger_lines": "1",
+    "railway": "rail",
+    "usage": "main",
+    "voltage": "25000"
+  }
+},
+{
+  "type": "way",
+  "id": 1454075665,
+  "center": {
+    "lat": 20.6014023,
+    "lon": 86.2850205
+  },
+  "tags": {
+    "electrified": "contact_line",
+    "frequency": "50",
+    "gauge": "1676",
+    "name": "Haridaspur - Chandikhol - Kendrapara - Paradeep new line (u/c)",
+    "passenger_lines": "1",
+    "railway": "rail",
+    "usage": "main",
+    "voltage": "25000"
+  }
+},
+{
+  "type": "way",
+  "id": 1454075666,
+  "center": {
+    "lat": 20.6168346,
+    "lon": 86.2772250
+  },
+  "tags": {
+    "bridge": "yes",
+    "electrified": "contact_line",
+    "frequency": "50",
+    "gauge": "1676",
+    "layer": "1",
+    "name": "Haridaspur - Chandikhol - Kendrapara - Paradeep new line (u/c)",
+    "passenger_lines": "1",
+    "railway": "rail",
+    "usage": "main",
+    "voltage": "25000"
+  }
+},
+{
+  "type": "way",
+  "id": 1454075675,
+  "center": {
+    "lat": 20.6142739,
+    "lon": 86.2790402
+  },
+  "tags": {
+    "electrified": "contact_line",
+    "frequency": "50",
+    "gauge": "1676",
+    "name": "Haridaspur - Chandikhol - Kendrapara - Paradeep new line (u/c)",
+    "passenger_lines": "1",
+    "railway": "rail",
+    "usage": "main",
+    "voltage": "25000"
+  }
+},
+{
+  "type": "way",
+  "id": 1454075676,
+  "center": {
+    "lat": 20.6116935,
+    "lon": 86.2808280
+  },
+  "tags": {
+    "bridge": "yes",
+    "electrified": "contact_line",
+    "frequency": "50",
+    "gauge": "1676",
+    "layer": "1",
+    "name": "Haridaspur - Chandikhol - Kendrapara - Paradeep new line (u/c)",
+    "passenger_lines": "1",
+    "railway": "rail",
+    "usage": "main",
+    "voltage": "25000"
+  }
+},
+{
+  "type": "way",
+  "id": 1454075802,
+  "center": {
+    "lat": 20.6867308,
+    "lon": 86.1716562
+  },
+  "tags": {
+    "electrified": "contact_line",
+    "frequency": "50",
+    "gauge": "1676",
+    "name": "Haridaspur - Chandikhol - Kendrapara - Paradeep new line (u/c)",
+    "passenger_lines": "1",
+    "railway": "rail",
+    "usage": "main",
+    "voltage": "25000"
+  }
+},
+{
+  "type": "way",
+  "id": 1454075803,
+  "center": {
+    "lat": 20.6959197,
+    "lon": 86.1624537
+  },
+  "tags": {
+    "bridge": "yes",
+    "electrified": "contact_line",
+    "frequency": "50",
+    "gauge": "1676",
+    "layer": "1",
+    "name": "Haridaspur - Chandikhol - Kendrapara - Paradeep new line (u/c)",
+    "passenger_lines": "1",
+    "railway": "rail",
+    "usage": "main",
+    "voltage": "25000"
+  }
+},
+{
+  "type": "way",
+  "id": 1459475677,
+  "center": {
+    "lat": 23.0071210,
+    "lon": 70.2175060
+  },
+  "tags": {
+    "highway": "trunk",
+    "lanes": "2",
+    "motorroad": "no",
+    "name": "Port Road Eastbound Kandla",
+    "oneway": "yes",
+    "ref": "NH141",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 1477347792,
+  "center": {
+    "lat": 20.6165261,
+    "lon": 86.2260862
+  },
+  "tags": {
+    "highway": "trunk",
+    "kerb": "no",
+    "lane_markings": "yes",
+    "lit": "no",
+    "motorroad": "yes",
+    "name": "Paradip Port Expressway",
+    "oneway": "yes",
+    "ref": "NH53",
+    "ref:old": "NH5A",
+    "shoulder": "yes",
+    "sidewalk": "no",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 1477347793,
+  "center": {
+    "lat": 20.6170545,
+    "lon": 86.2238034
+  },
+  "tags": {
+    "bridge": "yes",
+    "highway": "trunk",
+    "kerb": "no",
+    "lane_markings": "yes",
+    "layer": "1",
+    "lit": "no",
+    "motorroad": "yes",
+    "name": "Paradip Port Expressway",
+    "oneway": "yes",
+    "ref": "NH53",
+    "ref:old": "NH5A",
+    "shoulder": "yes",
+    "sidewalk": "no",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 1477347794,
+  "center": {
+    "lat": 20.6163587,
+    "lon": 86.2259337
+  },
+  "tags": {
+    "highway": "trunk",
+    "kerb": "no",
+    "lane_markings": "yes",
+    "lit": "no",
+    "motorroad": "yes",
+    "name": "Paradip Port Expressway",
+    "oneway": "yes",
+    "ref": "NH53",
+    "ref:old": "NH5A",
+    "shoulder": "yes",
+    "sidewalk": "no",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 1477347795,
+  "center": {
+    "lat": 20.6169238,
+    "lon": 86.2238186
+  },
+  "tags": {
+    "bridge": "yes",
+    "highway": "trunk",
+    "kerb": "no",
+    "lane_markings": "yes",
+    "layer": "1",
+    "lit": "no",
+    "motorroad": "yes",
+    "name": "Paradip Port Expressway",
+    "oneway": "yes",
+    "ref": "NH53",
+    "ref:old": "NH5A",
+    "shoulder": "yes",
+    "sidewalk": "no",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 1477347796,
+  "center": {
+    "lat": 20.5969061,
+    "lon": 86.2730495
+  },
+  "tags": {
+    "highway": "trunk",
+    "kerb": "no",
+    "lane_markings": "yes",
+    "lit": "no",
+    "motorroad": "yes",
+    "name": "Paradip Port Expressway",
+    "oneway": "yes",
+    "ref": "NH53",
+    "ref:old": "NH5A",
+    "shoulder": "yes",
+    "sidewalk": "no",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 1477347797,
+  "center": {
+    "lat": 20.6035106,
+    "lon": 86.2683846
+  },
+  "tags": {
+    "bridge": "yes",
+    "highway": "trunk",
+    "kerb": "no",
+    "lane_markings": "yes",
+    "layer": "1",
+    "lit": "no",
+    "motorroad": "yes",
+    "name": "Paradip Port Expressway",
+    "oneway": "yes",
+    "ref": "NH53",
+    "ref:old": "NH5A",
+    "shoulder": "yes",
+    "sidewalk": "no",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 1477347798,
+  "center": {
+    "lat": 20.5969800,
+    "lon": 86.2732401
+  },
+  "tags": {
+    "highway": "trunk",
+    "kerb": "no",
+    "lane_markings": "yes",
+    "lit": "no",
+    "motorroad": "yes",
+    "name": "Paradip Port Expressway",
+    "oneway": "yes",
+    "ref": "NH53",
+    "ref:old": "NH5A",
+    "shoulder": "yes",
+    "sidewalk": "no",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 1477347799,
+  "center": {
+    "lat": 20.6035627,
+    "lon": 86.2684886
+  },
+  "tags": {
+    "bridge": "yes",
+    "highway": "trunk",
+    "kerb": "no",
+    "lane_markings": "yes",
+    "layer": "1",
+    "lit": "no",
+    "motorroad": "yes",
+    "name": "Paradip Port Expressway",
+    "oneway": "yes",
+    "ref": "NH53",
+    "ref:old": "NH5A",
+    "shoulder": "yes",
+    "sidewalk": "no",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 1477347800,
+  "center": {
+    "lat": 20.6035303,
+    "lon": 86.2685124
+  },
+  "tags": {
+    "bridge": "yes",
+    "highway": "trunk",
+    "kerb": "no",
+    "lane_markings": "yes",
+    "layer": "1",
+    "lit": "no",
+    "motorroad": "yes",
+    "name": "Paradip Port Expressway",
+    "oneway": "yes",
+    "ref": "NH53",
+    "ref:old": "NH5A",
+    "shoulder": "yes",
+    "sidewalk": "no",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 1491748769,
+  "center": {
+    "lat": 20.3227009,
+    "lon": 86.2860735
+  },
+  "tags": {
+    "bridge": "yes",
+    "highway": "trunk",
+    "lanes": "2",
+    "layer": "1",
+    "name": "Cuttack - Paradip Road",
+    "ref": "SH12",
+    "source": "Bing"
+  }
+},
+{
+  "type": "way",
+  "id": 1491748770,
+  "center": {
+    "lat": 20.3226587,
+    "lon": 86.2861377
+  },
+  "tags": {
+    "bridge": "yes",
+    "highway": "trunk",
+    "lanes": "2",
+    "layer": "1",
+    "name": "Cuttack - Paradip Road",
+    "ref": "SH12",
+    "source": "Bing"
+  }
+},
+{
+  "type": "way",
+  "id": 1511556724,
+  "center": {
+    "lat": 20.4876100,
+    "lon": 86.4236605
+  },
+  "tags": {
+    "electrified": "contact_line",
+    "frequency": "50",
+    "gauge": "1676",
+    "name": "Haridaspur - Chandikhol - Kendrapara - Paradeep new line (u/c)",
+    "passenger_lines": "1",
+    "railway": "rail",
+    "usage": "main",
+    "voltage": "25000"
+  }
+},
+{
+  "type": "way",
+  "id": 1511556725,
+  "center": {
+    "lat": 20.4859826,
+    "lon": 86.4258676
+  },
+  "tags": {
+    "bridge": "yes",
+    "electrified": "contact_line",
+    "frequency": "50",
+    "gauge": "1676",
+    "layer": "1",
+    "name": "Haridaspur - Chandikhol - Kendrapara - Paradeep new line (u/c)",
+    "passenger_lines": "1",
+    "railway": "rail",
+    "usage": "main",
+    "voltage": "25000"
+  }
+},
+{
+  "type": "way",
+  "id": 1585730955,
+  "center": {
+    "lat": 23.0153355,
+    "lon": 70.2067998
+  },
+  "tags": {
+    "highway": "trunk",
+    "lanes": "2",
+    "motorroad": "no",
+    "name": "Port Road Eastbound Kandla",
+    "oneway": "yes",
+    "ref": "NH141",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 1585730956,
+  "center": {
+    "lat": 23.0238342,
+    "lon": 70.1957120
+  },
+  "tags": {
+    "bridge": "yes",
+    "highway": "trunk",
+    "lanes": "2",
+    "layer": "1",
+    "motorroad": "no",
+    "name": "Port Road Eastbound Kandla",
+    "oneway": "yes",
+    "ref": "NH141",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "relation",
+  "id": 9815830,
+  "center": {
+    "lat": 17.5436498,
+    "lon": 79.4623756
+  },
+  "tags": {
+    "admin_level": "6",
+    "boundary": "administrative",
+    "name": "Kodakandla mandal",
+    "ref:LGD:subdistrict": "4702",
+    "type": "boundary",
+    "wikidata": "Q65317353",
+    "wikipedia": "te:కొడకండ్ల మండలం (జనగామ జిల్లా)"
+  }
+},
+{
+  "type": "relation",
+  "id": 10106301,
+  "center": {
+    "lat": 20.2866402,
+    "lon": 86.6692173
+  },
+  "tags": {
+    "admin_level": "6",
+    "boundary": "administrative",
+    "name": "Paradip",
+    "ref:LGD:subdistrict": "2934",
+    "type": "boundary",
+    "wikidata": "Q123279557"
+  }
+},
+{
+  "type": "relation",
+  "id": 10106302,
+  "center": {
+    "lat": 20.3068649,
+    "lon": 86.6109323
+  },
+  "tags": {
+    "admin_level": "6",
+    "boundary": "administrative",
+    "name": "Paradeep Lock",
+    "ref:LGD:subdistrict": "2935",
+    "type": "boundary",
+    "wikidata": "Q123279895"
+  }
+},
+{
+  "type": "relation",
+  "id": 11234617,
+  "center": {
+    "lat": 20.5044350,
+    "lon": 86.3571521
+  },
+  "tags": {
+    "name": "Haridaspur - Chandikhol - Kendrapara - Paradeep new line (u/c)",
+    "route": "railway",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 11346008,
+  "center": {
+    "lat": 17.7239146,
+    "lon": 83.1957576
+  },
+  "tags": {
+    "name": "Visakhapatnam Port railway trackage",
+    "route": "railway",
+    "type": "route"
+  }
+}
+
+  ]
+}

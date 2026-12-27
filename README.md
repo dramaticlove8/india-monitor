@@ -37,6 +37,7 @@ india monitor/
     │       ├── stories.json
     │       ├── alerts.json
     │       ├── weather.json   ← weather badges for the map (SAMPLE now; see "Weather layer" below)
+    │       ├── ports.json     ← seaports for the Ports layer (made by `npm run ports` from OpenStreetMap; ODbL; don't edit)
     │       └── market.json
     └── src/
         ├── main.ts        ← starts the app
@@ -45,14 +46,15 @@ india monitor/
         ├── data/          ← data types, list of states, data loader
         ├── components/    ← pieces of the page (top bar, map, story card…)
         │   ├── mapLayers.ts ← the list of map layers in the Layers panel (add new layers here)
-        │   └── weatherLayer.ts ← the Weather layer: badges, icons, detail card
+        │   ├── weatherLayer.ts ← the Weather layer: badges, icons, detail card
+        │   └── portsLayer.ts ← the Ports layer: anchor markers, card, key
         ├── pages/         ← whole screens (home, state, search, info pages)
         └── styles/        ← CSS
 ```
 
 The `pipeline/` folder next to `web/` holds the small programs that fetch official data and write the JSON files in `web/public/data/`. `weather-warnings.mjs` copies official weather warnings from SACHET, `weather-forecast.mjs` gets city and district weather from MET Norway, and `news.mjs` gets real news from BBC News, BBC News Hindi and RBI (sources and their terms: `docs/news-sources.md`). **They run on a free schedule on GitHub** (`.github/workflows/update-data.yml`): warnings and news every 30 minutes, weather every 3 hours. The latest `weather.json` and `stories.json` are kept on the repo's `data` branch, and each run rebuilds the site and sends it to **https://india-monitor.pages.dev** (Cloudflare Pages; public test version, not listed by search engines; see `docs/hosting.md`). SAMPLE alerts are never shown (`alerts.json` with `sample: true` is ignored), so no made-up "Official warning" can appear.
 
-Code: https://github.com/dramaticlove8/india-monitor, licensed **AGPL-3.0**. The licence covers our own code only. Data from others keeps its own licence and credit: map data (udit-001/india-maps-data), Natural Earth, GeoNames (CC BY 4.0), MET Norway (CC BY 4.0), SACHET/NDMA alerts and the LGD district list.
+Code: https://github.com/dramaticlove8/india-monitor, licensed **AGPL-3.0**. The licence covers our own code only. Data from others keeps its own licence and credit: map data (udit-001/india-maps-data), Natural Earth, GeoNames (CC BY 4.0), MET Norway (CC BY 4.0), SACHET/NDMA alerts, the LGD district list, and OpenStreetMap (ports; `web/public/data/ports.json` is published under the ODbL, the same licence as its OSM source).
 
 ## Run it on your computer
 
@@ -115,6 +117,16 @@ Switch on **Weather** in the map's Layers panel. A badge with a sky icon and the
 - **Main areas inside districts** (about 2,900 towns and big localities, up to 6 per district) appear from 4× zoom. They come from GeoNames (CC BY 4.0, credited under the map): see `web/map-source/geonames/SOURCE.md`. The file is fetched only when someone first zooms in that far.
 - **Weather for every district:** with Weather on, each district gets a badge from 2.8× zoom, and tapping anywhere inside a district opens its card (temperature, high/low, chance of rain, humidity, wind speed and direction). Cities show wind too. These numbers are **real**, from MET Norway (credited, CC BY 4.0), written by `pipeline/weather-forecast.mjs --contact https://github.com/dramaticlove8/india-monitor` (the public repo is the contact MET Norway requires). First live run: 27 Dec 2026, 9:43 pm IST, 768 requests, 0 failed, about 8 minutes. Until the job is scheduled (every 3 hours), the numbers are a snapshot and show "old data" after 7 hours. Rain is shown as the amount expected in the next 6 hours, because MET Norway gives no chance-of-rain % for India.
 - The weather keys under the map show only while Weather is on.
+
+## Ports layer
+
+Switch on **Ports** in the map's Layers panel (group "Transport and infrastructure"). Anchor markers show India's seaports as **fixed places, not live ships**:
+
+- **Major ports** (bigger anchor, from 1× zoom): the 12 operational Major Port Authorities, with their official names from the Ministry of Ports, Shipping and Waterways.
+- **Other seaports** (smaller anchor, from 1.8×), and **harbours and fishing harbours** (small dot, from 3×).
+- Names appear as you zoom in, only where they don't cover another label. Tap a port for its kind, state, who runs it (official authority for major ports; operator as tagged on OpenStreetMap for others), the UN port code if known, and links to OpenStreetMap and the Ministry page.
+- Data: `web/public/data/ports.json` (58 ports), made once by `npm run ports` (`web/scripts/prepare-ports.mjs`) from two saved OpenStreetMap downloads in `web/map-source/ports/` (see `SOURCE.md` there). Which OSM features count as ports is a hand list in that script. Positions and the few Hindi names (OSM `name:hi`) come from OSM; nothing is filled in from memory. Sources and their terms: `docs/ports-sources.md`.
+- Deendayal (Kandla) and Visakhapatnam have no named OSM point for the whole port, so their markers sit at a named terminal inside the port, and the card says so.
 
 ## Rules we follow (from the draft)
 

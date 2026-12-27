@@ -1,0 +1,1989 @@
+{
+  "version": 0.6,
+  "generator": "Overpass API via overpass-rust v.0.3.6",
+  "osm3s": {
+    "timestamp_osm_base": "2026-12-27T19:15:09Z",
+    "timestamp_areas_base": "2026-12-27T17:04:06Z",
+    "copyright": "The data included in this document is from www.openstreetmap.org. The data is made available under ODbL."
+  },
+  "elements": [
+
+{
+  "type": "node",
+  "id": 293675089,
+  "lat": 11.6728900,
+  "lon": 92.7342900,
+  "tags": {
+    "leisure": "marina",
+    "name": "Phoenix Bay Jetty",
+    "seamark:harbour:category": "marina",
+    "seamark:type": "harbour"
+  }
+},
+{
+  "type": "node",
+  "id": 293675097,
+  "lat": 11.6785100,
+  "lon": 92.7148500,
+  "tags": {
+    "leisure": "marina",
+    "name": "NSRY Jetty",
+    "seamark:harbour:category": "marina",
+    "seamark:type": "harbour"
+  }
+},
+{
+  "type": "node",
+  "id": 982135833,
+  "lat": 9.9858285,
+  "lon": 76.2682000,
+  "tags": {
+    "leisure": "marina",
+    "name": "Kochi International Marina",
+    "seamark:harbour:category": "marina",
+    "seamark:type": "harbour",
+    "wikidata": "Q6424865",
+    "wikimedia_commons": "Category:Kochi International Marina",
+    "wikipedia": "en:Kochi Marina"
+  }
+},
+{
+  "type": "node",
+  "id": 1682992669,
+  "lat": 8.4412223,
+  "lon": 76.9542324,
+  "tags": {
+    "leisure": "marina",
+    "name": "Boat Club",
+    "name:en": "Boat Club",
+    "name:ml": "ബോട്ട് ക്ലബ്",
+    "seamark:harbour:category": "marina",
+    "seamark:type": "harbour",
+    "wheelchair": "no"
+  }
+},
+{
+  "type": "node",
+  "id": 1769189560,
+  "lat": 9.2275892,
+  "lon": 78.7858616,
+  "tags": {
+    "leisure": "marina",
+    "seamark:harbour:category": "marina",
+    "seamark:type": "harbour"
+  }
+},
+{
+  "type": "node",
+  "id": 2465077064,
+  "lat": 9.9550453,
+  "lon": 76.2884974,
+  "tags": {
+    "harbour": "yes",
+    "name": "Cochin Shipyard",
+    "name:ar": "حوض بناء السفن في كوشين",
+    "name:hi": "कोचीन शिपयार्ड",
+    "name:ml": "കൊച്ചി കപ്പൽ നിർമ്മാണശാല",
+    "seamark:harbour:category": "service_repair",
+    "seamark:type": "harbour",
+    "wikidata": "Q5139314",
+    "wikimedia_commons": "Category:Cochin Shipyard",
+    "wikipedia": "en:Cochin Shipyard"
+  }
+},
+{
+  "type": "node",
+  "id": 2714007381,
+  "lat": 11.1624334,
+  "lon": 75.8080521,
+  "tags": {
+    "leisure": "marina",
+    "name": "Chaliyam Baypore Port Jamgar service",
+    "seamark:harbour:category": "marina",
+    "seamark:type": "harbour"
+  }
+},
+{
+  "type": "node",
+  "id": 2919854702,
+  "lat": 9.4643807,
+  "lon": 76.3615599,
+  "tags": {
+    "leisure": "marina",
+    "seamark:harbour:category": "marina",
+    "seamark:type": "harbour"
+  }
+},
+{
+  "type": "node",
+  "id": 3362882366,
+  "lat": 12.9276694,
+  "lon": 74.8129689,
+  "tags": {
+    "harbour": "yes",
+    "name": "Mangalore Port",
+    "seamark:type": "harbour"
+  }
+},
+{
+  "type": "node",
+  "id": 3732668135,
+  "lat": 14.2495841,
+  "lon": 80.1480211,
+  "tags": {
+    "email": "secretarytoceo@krishnapatnamport.com",
+    "harbour": "yes",
+    "maxdraft": "18.5",
+    "name": "Krishnapatnam Port",
+    "operator": "Krishnapatnam Port Company Limited",
+    "phone": "+91 861 2377 999 / +91 970 4123 987",
+    "port_of_entry": "yes",
+    "ref": "KPCL",
+    "seamark:harbour:category": "container",
+    "seamark:type": "harbour",
+    "website": "http://www.krishnapatnamport.com/",
+    "wikipedia": "en:Krishnapatnam Port"
+  }
+},
+{
+  "type": "node",
+  "id": 3732737166,
+  "lat": 13.1016588,
+  "lon": 80.3021924,
+  "tags": {
+    "name": "Chennai Port Trust",
+    "seamark:type": "harbour"
+  }
+},
+{
+  "type": "node",
+  "id": 3732737171,
+  "lat": 13.1285933,
+  "lon": 80.3007277,
+  "tags": {
+    "seamark:harbour:category": "fishing",
+    "seamark:type": "harbour"
+  }
+},
+{
+  "type": "node",
+  "id": 3732746853,
+  "lat": 16.9225777,
+  "lon": 82.3086703,
+  "tags": {
+    "name": "Kakinada Port",
+    "seamark:type": "harbour"
+  }
+},
+{
+  "type": "node",
+  "id": 3732746903,
+  "lat": 8.8781388,
+  "lon": 76.5761481,
+  "tags": {
+    "harbour": "yes",
+    "name": "Kollam",
+    "name:ja": "コッラム",
+    "name:ml": "കൊല്ലം",
+    "port_of_entry": "no",
+    "seamark:type": "harbour"
+  }
+},
+{
+  "type": "node",
+  "id": 3732783126,
+  "lat": 8.1218355,
+  "lon": 77.3265694,
+  "tags": {
+    "harbour": "yes",
+    "seamark:type": "harbour"
+  }
+},
+{
+  "type": "node",
+  "id": 3732826231,
+  "lat": 9.3184174,
+  "lon": 76.3782229,
+  "tags": {
+    "harbour": "yes",
+    "seamark:harbour:category": "fishing",
+    "seamark:type": "harbour"
+  }
+},
+{
+  "type": "node",
+  "id": 4254271526,
+  "lat": 15.4186855,
+  "lon": 73.7969485,
+  "tags": {
+    "harbour": "yes",
+    "name": "Mormugão",
+    "port_of_entry": "no",
+    "seamark:type": "harbour"
+  }
+},
+{
+  "type": "node",
+  "id": 5315518550,
+  "lat": 8.7490262,
+  "lon": 78.2263899,
+  "tags": {
+    "harbour": "yes",
+    "name": "V.O.Chidambaranar Port (Port of Tuticorin)",
+    "operator": "V.O.Chidambaraner Port Trust.",
+    "port_of_entry": "yes",
+    "seamark:harbour:category": "bulk;container;cargo;passenger;tanker",
+    "seamark:type": "harbour",
+    "website": "http://www.vocport.gov.in/;http://ports.com/india/port-of-tuticorin/"
+  }
+},
+{
+  "type": "node",
+  "id": 5907778311,
+  "lat": 10.4309401,
+  "lon": 76.0779445,
+  "tags": {
+    "leisure": "marina",
+    "name": "Harbour",
+    "seamark:harbour:category": "marina",
+    "seamark:type": "harbour"
+  }
+},
+{
+  "type": "node",
+  "id": 6069152522,
+  "lat": 11.7389294,
+  "lon": 79.7854862,
+  "tags": {
+    "leisure": "marina",
+    "seamark:harbour:category": "marina",
+    "seamark:type": "harbour"
+  }
+},
+{
+  "type": "node",
+  "id": 7515589905,
+  "lat": 11.3457943,
+  "lon": 75.7352765,
+  "tags": {
+    "leisure": "marina",
+    "seamark:harbour:category": "marina",
+    "seamark:type": "harbour"
+  }
+},
+{
+  "type": "node",
+  "id": 7589349622,
+  "lat": 8.9003092,
+  "lon": 76.5929344,
+  "tags": {
+    "seamark:type": "harbour",
+    "waterway": "access_point"
+  }
+},
+{
+  "type": "node",
+  "id": 8571449556,
+  "lat": 19.1472506,
+  "lon": 72.8026465,
+  "tags": {
+    "leisure": "marina",
+    "seamark:harbour:category": "marina",
+    "seamark:type": "harbour"
+  }
+},
+{
+  "type": "node",
+  "id": 9387287463,
+  "lat": 29.1309693,
+  "lon": 79.2625702,
+  "tags": {
+    "leisure": "marina",
+    "seamark:harbour:category": "marina",
+    "seamark:type": "harbour"
+  }
+},
+{
+  "type": "node",
+  "id": 9707467624,
+  "lat": 25.2526054,
+  "lon": 87.7016039,
+  "tags": {
+    "harbour": "yes",
+    "name": "IWAI Sahibganj IWT Terminal",
+    "seamark:harbour:category": "bulk;cargo;container",
+    "seamark:type": "harbour"
+  }
+},
+{
+  "type": "node",
+  "id": 10994982184,
+  "lat": 11.2644459,
+  "lon": 75.7639463,
+  "tags": {
+    "leisure": "marina",
+    "name": "Vellayil Fishing Harbour",
+    "seamark:harbour:category": "fishing",
+    "seamark:type": "harbour"
+  }
+},
+{
+  "type": "node",
+  "id": 11697858360,
+  "lat": 18.3257467,
+  "lon": 78.3374142,
+  "tags": {
+    "leisure": "marina",
+    "seamark:harbour:category": "marina_no_facilities",
+    "seamark:type": "harbour"
+  }
+},
+{
+  "type": "node",
+  "id": 12311268347,
+  "lat": 19.3003703,
+  "lon": 73.2211228,
+  "tags": {
+    "fee": "yes",
+    "leisure": "marina",
+    "seamark:harbour:category": "marina",
+    "seamark:type": "harbour"
+  }
+},
+{
+  "type": "node",
+  "id": 12380989072,
+  "lat": 24.3653200,
+  "lon": 93.1035364,
+  "tags": {
+    "leisure": "marina",
+    "name": "Zawlliensuo Kai",
+    "seamark:harbour:category": "marina",
+    "seamark:type": "harbour"
+  }
+},
+{
+  "type": "node",
+  "id": 13063914740,
+  "lat": 24.3440027,
+  "lon": 93.0403923,
+  "tags": {
+    "leisure": "marina",
+    "name": "Patpuihmun Ghat",
+    "seamark:harbour:category": "marina",
+    "seamark:type": "harbour"
+  }
+},
+{
+  "type": "node",
+  "id": 13415956756,
+  "lat": 30.2219855,
+  "lon": 75.7021263,
+  "tags": {
+    "leisure": "marina",
+    "name": "Lake",
+    "seamark:harbour:category": "marina",
+    "seamark:type": "harbour"
+  }
+},
+{
+  "type": "node",
+  "id": 13522423681,
+  "lat": 26.1856067,
+  "lon": 91.7392575,
+  "tags": {
+    "leisure": "marina",
+    "name": "Gateways of Guwahati",
+    "seamark:harbour:category": "marina_no_facilities",
+    "seamark:type": "harbour"
+  }
+},
+{
+  "type": "node",
+  "id": 14183380300,
+  "lat": 24.8507268,
+  "lon": 93.2042440,
+  "tags": {
+    "leisure": "marina",
+    "seamark:harbour:category": "marina",
+    "seamark:type": "harbour"
+  }
+},
+{
+  "type": "way",
+  "id": 49499133,
+  "center": {
+    "lat": 18.9447587,
+    "lon": 72.9470922
+  },
+  "tags": {
+    "alt_name": "Nhava Sheva",
+    "industrial": "port",
+    "landuse": "industrial",
+    "name": "Jawaharlal Nehru Port",
+    "name:etymology:wikidata": "Q1047",
+    "short_name": "JNPT",
+    "website": "https://jnport.gov.in/",
+    "wikidata": "Q1984452",
+    "wikimedia_commons": "Category:Jawaharlal Nehru Port",
+    "wikipedia": "en:Jawaharlal Nehru Port"
+  }
+},
+{
+  "type": "way",
+  "id": 59264619,
+  "center": {
+    "lat": 9.9824192,
+    "lon": 76.2523080
+  },
+  "tags": {
+    "alt_name": "ICT Vallarpadam",
+    "alt_name:en": "ICT Vallarpadam",
+    "industrial": "port",
+    "landuse": "industrial",
+    "name": "International Container Transhipment Terminal",
+    "name:en": "International Container Transhipment Terminal",
+    "name:ml": "വല്ലാർപാടം അന്താരാഷ്ട്ര കണ്ടെയ്‌നർ ട്രാൻസ്ഷിപ്‌മെന്റ് ടെർമിനൽ",
+    "wikidata": "Q12060758",
+    "wikimedia_commons": "Category:International Container Transshipment Terminal, Kochi",
+    "wikipedia": "en:International Container Transshipment Terminal, Kochi"
+  }
+},
+{
+  "type": "way",
+  "id": 68876751,
+  "center": {
+    "lat": 17.4320701,
+    "lon": 78.3889934
+  },
+  "tags": {
+    "leisure": "marina",
+    "seamark:harbour:category": "marina",
+    "seamark:type": "harbour"
+  }
+},
+{
+  "type": "way",
+  "id": 97246721,
+  "center": {
+    "lat": 9.9652737,
+    "lon": 76.2696847
+  },
+  "tags": {
+    "alt_name": "Cochin Port",
+    "industrial": "port",
+    "landuse": "industrial",
+    "name": "Kochi Port",
+    "name:ml": "കൊച്ചി തുറമുഖം",
+    "wikidata": "Q5139316",
+    "wikimedia_commons": "Category:Cochin Port",
+    "wikipedia": "en:Cochin Port"
+  }
+},
+{
+  "type": "way",
+  "id": 124351625,
+  "center": {
+    "lat": 15.4068689,
+    "lon": 73.8018253
+  },
+  "tags": {
+    "industrial": "port",
+    "landuse": "industrial",
+    "name": "Mormugão Port",
+    "port:type": "deep_water",
+    "wikidata": "Q60296757"
+  }
+},
+{
+  "type": "way",
+  "id": 128551164,
+  "center": {
+    "lat": 22.5586729,
+    "lon": 88.3205208
+  },
+  "tags": {
+    "industrial": "port",
+    "landuse": "industrial",
+    "ref:LOCODE": "INCCU"
+  }
+},
+{
+  "type": "way",
+  "id": 136146085,
+  "center": {
+    "lat": 14.2619306,
+    "lon": 80.1089894
+  },
+  "tags": {
+    "cargo:dry_bulk": "yes",
+    "cargo:general": "yes",
+    "industrial": "port",
+    "landuse": "industrial",
+    "name": "Krishnapatnam Port",
+    "port": "cargo",
+    "port:type": "seaport",
+    "website": "https://www.krishnapatnamport.com/",
+    "wikidata": "Q6437585",
+    "wikipedia": "en:Krishnapatnam Port",
+    "wikipedia:ta": "கிருஷ்ணப்பட்டினம் துறைமுகம்",
+    "wikipedia:te": "కృష్ణపట్నం ఓడరేవు"
+  }
+},
+{
+  "type": "way",
+  "id": 141131394,
+  "center": {
+    "lat": 23.0015093,
+    "lon": 70.2182157
+  },
+  "tags": {
+    "barrier": "gate",
+    "industrial": "port",
+    "landuse": "industrial"
+  }
+},
+{
+  "type": "way",
+  "id": 148465218,
+  "center": {
+    "lat": 26.4553090,
+    "lon": 80.3062365
+  },
+  "tags": {
+    "industrial": "port",
+    "landuse": "industrial",
+    "name": "ICD CONCOR Kanpur",
+    "port": "cargo",
+    "port:type": "dryport",
+    "website": "http://www.concorindia.com/"
+  }
+},
+{
+  "type": "way",
+  "id": 156026274,
+  "center": {
+    "lat": 12.8598053,
+    "lon": 74.8325653
+  },
+  "tags": {
+    "harbour": "yes",
+    "industrial": "port",
+    "landuse": "industrial",
+    "name": "Mangalore Fishing Port",
+    "port:category": "fishing",
+    "seamark:harbour:category": "fishing",
+    "seamark:type": "harbour"
+  }
+},
+{
+  "type": "way",
+  "id": 169319261,
+  "center": {
+    "lat": 10.7847747,
+    "lon": 75.9190893
+  },
+  "tags": {
+    "industrial": "port",
+    "landuse": "industrial"
+  }
+},
+{
+  "type": "way",
+  "id": 169799364,
+  "center": {
+    "lat": 11.1667212,
+    "lon": 75.8074807
+  },
+  "tags": {
+    "industrial": "port",
+    "landuse": "industrial",
+    "name": "Beypore Port"
+  }
+},
+{
+  "type": "way",
+  "id": 173008361,
+  "center": {
+    "lat": 13.3475775,
+    "lon": 74.6994488
+  },
+  "tags": {
+    "harbour": "yes",
+    "industrial": "port",
+    "landuse": "industrial",
+    "name": "Malpe Port",
+    "name:kn": "ಮಲ್ಪೆ ಬಂದರು",
+    "port:category": "fishing",
+    "seamark:harbour:category": "fishing",
+    "seamark:type": "harbour"
+  }
+},
+{
+  "type": "way",
+  "id": 206817484,
+  "center": {
+    "lat": 18.9444697,
+    "lon": 72.8431782
+  },
+  "tags": {
+    "industrial": "port",
+    "landuse": "industrial",
+    "name": "Mumbai Port Trust",
+    "short_name": "MbPT",
+    "wikidata": "Q15260223",
+    "wikipedia": "en:Mumbai Port"
+  }
+},
+{
+  "type": "way",
+  "id": 261074436,
+  "center": {
+    "lat": 26.1703013,
+    "lon": 91.6778402
+  },
+  "tags": {
+    "industrial": "port",
+    "landuse": "industrial",
+    "name": "Pandu Port",
+    "wikidata": "Q41748314",
+    "wikipedia": "en:Pandu Port"
+  }
+},
+{
+  "type": "way",
+  "id": 261252509,
+  "center": {
+    "lat": 22.9567000,
+    "lon": 70.4521311
+  },
+  "tags": {
+    "industrial": "port",
+    "landuse": "industrial"
+  }
+},
+{
+  "type": "way",
+  "id": 340326508,
+  "center": {
+    "lat": 22.0376141,
+    "lon": 88.0889785
+  },
+  "tags": {
+    "industrial": "port",
+    "landuse": "industrial",
+    "name": "Haldia Dock Complex"
+  }
+},
+{
+  "type": "way",
+  "id": 361301736,
+  "center": {
+    "lat": 22.9191876,
+    "lon": 70.1042631
+  },
+  "tags": {
+    "industrial": "port",
+    "landuse": "industrial",
+    "name": "Tuna-Tekra Container Terminal"
+  }
+},
+{
+  "type": "way",
+  "id": 369454724,
+  "center": {
+    "lat": 13.2664637,
+    "lon": 80.3448570
+  },
+  "tags": {
+    "name": "Kamarajar Port Limited",
+    "seamark:type": "harbour"
+  }
+},
+{
+  "type": "way",
+  "id": 369458013,
+  "center": {
+    "lat": 13.2132500,
+    "lon": 80.3455972
+  },
+  "tags": {
+    "name": "Ennore Minor Port",
+    "seamark:type": "harbour"
+  }
+},
+{
+  "type": "way",
+  "id": 369458014,
+  "center": {
+    "lat": 13.3201625,
+    "lon": 80.3685680
+  },
+  "tags": {
+    "name": "Kattupalli Port",
+    "seamark:type": "harbour"
+  }
+},
+{
+  "type": "way",
+  "id": 369460023,
+  "center": {
+    "lat": 13.3049899,
+    "lon": 80.3532144
+  },
+  "tags": {
+    "fixme": "wrong",
+    "name": "L&T Kattupalli shipyard",
+    "seamark:harbour:category": "shipyard",
+    "seamark:type": "harbour"
+  }
+},
+{
+  "type": "way",
+  "id": 401389956,
+  "center": {
+    "lat": 8.6360447,
+    "lon": 76.7857946
+  },
+  "tags": {
+    "industrial": "port",
+    "landuse": "industrial",
+    "name": "Perumathura Fishing Harbour"
+  }
+},
+{
+  "type": "way",
+  "id": 402615370,
+  "center": {
+    "lat": 9.5582108,
+    "lon": 76.5063818
+  },
+  "tags": {
+    "industrial": "port",
+    "landuse": "industrial",
+    "name": "Kottayam Port And Container Terminal (KPACT)",
+    "name:ml": "നാട്ടകം തുറമുഖം",
+    "port:type": "inland_port",
+    "website": "https://www.kottayamport.com",
+    "wikidata": "Q6434319",
+    "wikipedia": "en:Kottayam Port"
+  }
+},
+{
+  "type": "way",
+  "id": 439978794,
+  "center": {
+    "lat": 14.2761719,
+    "lon": 74.4406363
+  },
+  "tags": {
+    "harbour": "yes",
+    "industrial": "port",
+    "landuse": "industrial",
+    "port": "fishing",
+    "seamark:harbour:category": "fishing",
+    "seamark:type": "harbour"
+  }
+},
+{
+  "type": "way",
+  "id": 452433118,
+  "center": {
+    "lat": 14.7079172,
+    "lon": 74.2573915
+  },
+  "tags": {
+    "industrial": "port",
+    "landuse": "industrial",
+    "name": "Belekeri Port",
+    "name:kn": "ಬೇಲೇಕೇರಿ",
+    "port": "fishing"
+  }
+},
+{
+  "type": "way",
+  "id": 475691319,
+  "center": {
+    "lat": 10.1826562,
+    "lon": 76.1706305
+  },
+  "tags": {
+    "industrial": "port",
+    "landuse": "industrial",
+    "name": "Muanmbam Harbour"
+  }
+},
+{
+  "type": "way",
+  "id": 481828184,
+  "center": {
+    "lat": 14.2743600,
+    "lon": 74.4317426
+  },
+  "tags": {
+    "harbour": "yes",
+    "industrial": "port",
+    "landuse": "industrial",
+    "port": "fishing",
+    "seamark:harbour:category": "fishing",
+    "seamark:type": "harbour"
+  }
+},
+{
+  "type": "way",
+  "id": 554919771,
+  "center": {
+    "lat": 13.2761354,
+    "lon": 80.3427192
+  },
+  "tags": {
+    "industrial": "port",
+    "landuse": "industrial"
+  }
+},
+{
+  "type": "way",
+  "id": 577750403,
+  "center": {
+    "lat": 8.7496553,
+    "lon": 78.2119323
+  },
+  "tags": {
+    "industrial": "port",
+    "landuse": "industrial"
+  }
+},
+{
+  "type": "way",
+  "id": 594300559,
+  "center": {
+    "lat": 20.2893471,
+    "lon": 86.7054495
+  },
+  "tags": {
+    "leisure": "marina",
+    "name": "Fishing Port",
+    "seamark:harbour:category": "marina",
+    "seamark:type": "harbour"
+  }
+},
+{
+  "type": "way",
+  "id": 658557382,
+  "center": {
+    "lat": 18.7087931,
+    "lon": 73.0284512
+  },
+  "tags": {
+    "industrial": "port",
+    "landuse": "industrial",
+    "name": "Dharamtar Port"
+  }
+},
+{
+  "type": "way",
+  "id": 665530482,
+  "center": {
+    "lat": 13.2719878,
+    "lon": 80.3358407
+  },
+  "tags": {
+    "industrial": "port",
+    "landuse": "industrial",
+    "name": "Container Terminal-1 Stage-II"
+  }
+},
+{
+  "type": "way",
+  "id": 668058867,
+  "center": {
+    "lat": 11.9092183,
+    "lon": 79.8235267
+  },
+  "tags": {
+    "industrial": "port",
+    "landuse": "industrial",
+    "name": "Puducherry Fishing Harbour"
+  }
+},
+{
+  "type": "way",
+  "id": 668058868,
+  "center": {
+    "lat": 11.9179520,
+    "lon": 79.8256021
+  },
+  "tags": {
+    "industrial": "port",
+    "landuse": "industrial",
+    "name": "Puducherry Port",
+    "name:fr": "Port de Pondichéry"
+  }
+},
+{
+  "type": "way",
+  "id": 684512907,
+  "center": {
+    "lat": 19.2992640,
+    "lon": 84.9551063
+  },
+  "tags": {
+    "industrial": "port",
+    "landuse": "industrial",
+    "name": "Gopalpur Port",
+    "wikidata": "Q25587695"
+  }
+},
+{
+  "type": "way",
+  "id": 722679078,
+  "center": {
+    "lat": 9.9658422,
+    "lon": 76.2620768
+  },
+  "tags": {
+    "amenity": "ferry_terminal",
+    "industrial": "port",
+    "name": "Cochin International Cruise Terminal",
+    "name:ml": "കൊച്ചി അന്താരാഷ്ട്ര ക്രൂസ് ടെർമിനൽ"
+  }
+},
+{
+  "type": "way",
+  "id": 722702820,
+  "center": {
+    "lat": 9.9386681,
+    "lon": 76.2623462
+  },
+  "tags": {
+    "industrial": "port",
+    "landuse": "industrial",
+    "name": "Thoppumpady Fishing Harbour"
+  }
+},
+{
+  "type": "way",
+  "id": 753842125,
+  "center": {
+    "lat": 18.9381659,
+    "lon": 72.8406475
+  },
+  "tags": {
+    "industrial": "port",
+    "landuse": "industrial",
+    "name": "Berth- 1"
+  }
+},
+{
+  "type": "way",
+  "id": 770728728,
+  "center": {
+    "lat": 22.9853998,
+    "lon": 70.2234860
+  },
+  "tags": {
+    "industrial": "port",
+    "landuse": "industrial",
+    "name": "Kandla International Container Terminal"
+  }
+},
+{
+  "type": "way",
+  "id": 799063948,
+  "center": {
+    "lat": 8.6330607,
+    "lon": 76.7889771
+  },
+  "tags": {
+    "industrial": "port",
+    "landuse": "industrial",
+    "name": "Muthalpozhy Fishing Harbour"
+  }
+},
+{
+  "type": "way",
+  "id": 807649765,
+  "center": {
+    "lat": 14.2561191,
+    "lon": 80.1147670
+  },
+  "tags": {
+    "cargo": "container",
+    "industrial": "port",
+    "landuse": "industrial",
+    "name": "NCT - Navayuga Container Terminal",
+    "port": "cargo",
+    "port:type": "seaport",
+    "website": "https://nct.in/"
+  }
+},
+{
+  "type": "way",
+  "id": 884625905,
+  "center": {
+    "lat": 10.9097858,
+    "lon": 79.8481092
+  },
+  "tags": {
+    "intermittent": "no",
+    "leisure": "marina",
+    "name": "Karaikal Fishing Harbour",
+    "seamark:harbour:category": "marina",
+    "seamark:type": "harbour"
+  }
+},
+{
+  "type": "way",
+  "id": 899066149,
+  "center": {
+    "lat": 16.1456634,
+    "lon": 81.1826873
+  },
+  "tags": {
+    "industrial": "port",
+    "landuse": "industrial",
+    "name": "Fishing Harbour"
+  }
+},
+{
+  "type": "way",
+  "id": 902549545,
+  "center": {
+    "lat": 18.8506754,
+    "lon": 72.9677970
+  },
+  "tags": {
+    "industrial": "port",
+    "landuse": "industrial",
+    "name": "Karanja Port"
+  }
+},
+{
+  "type": "way",
+  "id": 924999673,
+  "center": {
+    "lat": 12.2111499,
+    "lon": 75.1292532
+  },
+  "tags": {
+    "industrial": "port",
+    "landuse": "harbour"
+  }
+},
+{
+  "type": "way",
+  "id": 940992151,
+  "center": {
+    "lat": 13.3125669,
+    "lon": 80.3450939
+  },
+  "tags": {
+    "industrial": "port",
+    "landuse": "industrial",
+    "name": "Kattupalli Container Terminal"
+  }
+},
+{
+  "type": "way",
+  "id": 983123670,
+  "center": {
+    "lat": 12.9311524,
+    "lon": 74.8131073
+  },
+  "tags": {
+    "industrial": "port",
+    "landuse": "industrial",
+    "name": "Mechanised coal berth operated by UPCL",
+    "source": "survey;local knowledge;gps"
+  }
+},
+{
+  "type": "way",
+  "id": 991390194,
+  "center": {
+    "lat": 16.9995012,
+    "lon": 73.2803857
+  },
+  "tags": {
+    "industrial": "port",
+    "landuse": "industrial"
+  }
+},
+{
+  "type": "way",
+  "id": 1019637859,
+  "center": {
+    "lat": 17.2837752,
+    "lon": 73.2336769
+  },
+  "tags": {
+    "industrial": "port",
+    "landuse": "industrial"
+  }
+},
+{
+  "type": "way",
+  "id": 1020873233,
+  "center": {
+    "lat": 15.2720397,
+    "lon": 74.0983280
+  },
+  "tags": {
+    "industrial": "port",
+    "landuse": "industrial",
+    "name": "Sesa Sanvordem Jetty"
+  }
+},
+{
+  "type": "way",
+  "id": 1043662051,
+  "center": {
+    "lat": 18.2825937,
+    "lon": 72.9870325
+  },
+  "tags": {
+    "construction": "industrial",
+    "industrial": "port",
+    "landuse": "construction",
+    "name": "Agardanda"
+  }
+},
+{
+  "type": "way",
+  "id": 1070118075,
+  "center": {
+    "lat": 8.2399270,
+    "lon": 77.1687251
+  },
+  "tags": {
+    "industrial": "port",
+    "landuse": "industrial"
+  }
+},
+{
+  "type": "way",
+  "id": 1081579622,
+  "center": {
+    "lat": 8.2516182,
+    "lon": 77.1621175
+  },
+  "tags": {
+    "industrial": "port",
+    "landuse": "industrial"
+  }
+},
+{
+  "type": "way",
+  "id": 1081579623,
+  "center": {
+    "lat": 8.2505311,
+    "lon": 77.1623656
+  },
+  "tags": {
+    "industrial": "port",
+    "landuse": "industrial"
+  }
+},
+{
+  "type": "way",
+  "id": 1081579630,
+  "center": {
+    "lat": 8.2428611,
+    "lon": 77.1656248
+  },
+  "tags": {
+    "industrial": "port",
+    "landuse": "industrial",
+    "name": "Erayumanthurai Fishing Harbour"
+  }
+},
+{
+  "type": "way",
+  "id": 1126744103,
+  "center": {
+    "lat": 8.3703798,
+    "lon": 77.0000286
+  },
+  "tags": {
+    "industrial": "port",
+    "landuse": "industrial",
+    "name": "Vizhinjam International Seaport",
+    "name:ml": "വിഴിഞ്ഞം അന്താരാഷ്ട്ര തുറമുഖം",
+    "official_name": "Vizhinjam International Deepwater Multipurpose Seaport",
+    "operator": "Vizhinjam International Seaport Ltd",
+    "port": "cargo",
+    "short_name": "Vizhinjam Port",
+    "website": "https://www.vizhinjamport.in/",
+    "wikidata": "Q7938012",
+    "wikipedia": "en:Vizhinjam International Seaport"
+  }
+},
+{
+  "type": "way",
+  "id": 1155270347,
+  "center": {
+    "lat": 15.5052075,
+    "lon": 73.8339308
+  },
+  "tags": {
+    "industrial": "port",
+    "landuse": "industrial",
+    "name": "Malim Jetty",
+    "port": "fishing"
+  }
+},
+{
+  "type": "way",
+  "id": 1164626902,
+  "center": {
+    "lat": 18.2751428,
+    "lon": 72.9694198
+  },
+  "tags": {
+    "industrial": "port",
+    "landuse": "industrial",
+    "name": "Dighi Port",
+    "operator": "Adani Ports",
+    "operator:type": "private",
+    "wikidata": "Q114633218",
+    "wikipedia": "en:Dighi Port"
+  }
+},
+{
+  "type": "way",
+  "id": 1166324944,
+  "center": {
+    "lat": 15.4158976,
+    "lon": 73.7918052
+  },
+  "tags": {
+    "industrial": "port",
+    "landuse": "industrial"
+  }
+},
+{
+  "type": "way",
+  "id": 1174705135,
+  "center": {
+    "lat": 17.3541667,
+    "lon": 82.7725000
+  },
+  "tags": {
+    "cargo": "aluminium",
+    "industrial": "port",
+    "landuse": "industrial",
+    "name": "Nakkapalli Port"
+  }
+},
+{
+  "type": "way",
+  "id": 1175380692,
+  "center": {
+    "lat": 8.6309151,
+    "lon": 76.7870485
+  },
+  "tags": {
+    "industrial": "port",
+    "landuse": "industrial",
+    "name": "Muthalapozhi Port"
+  }
+},
+{
+  "type": "way",
+  "id": 1201702920,
+  "center": {
+    "lat": 18.5625644,
+    "lon": 84.3495627
+  },
+  "tags": {
+    "industrial": "port",
+    "landuse": "industrial",
+    "name": "Bhavanapadu Fishing Harbour"
+  }
+},
+{
+  "type": "way",
+  "id": 1263682858,
+  "center": {
+    "lat": 22.7647888,
+    "lon": 69.7047806
+  },
+  "tags": {
+    "industrial": "port",
+    "landuse": "industrial"
+  }
+},
+{
+  "type": "way",
+  "id": 1263687519,
+  "center": {
+    "lat": 22.7246876,
+    "lon": 70.2788061
+  },
+  "tags": {
+    "industrial": "port",
+    "landuse": "industrial",
+    "name": "Jodiya Harbour"
+  }
+},
+{
+  "type": "way",
+  "id": 1264420665,
+  "center": {
+    "lat": 23.2384325,
+    "lon": 68.6075031
+  },
+  "tags": {
+    "industrial": "port",
+    "landuse": "industrial",
+    "name": "Jakhau Port",
+    "wikidata": "Q7231164"
+  }
+},
+{
+  "type": "way",
+  "id": 1264420667,
+  "center": {
+    "lat": 23.2223481,
+    "lon": 68.6170770
+  },
+  "tags": {
+    "industrial": "port",
+    "landuse": "industrial"
+  }
+},
+{
+  "type": "way",
+  "id": 1303771352,
+  "center": {
+    "lat": 8.4633631,
+    "lon": 78.1008965
+  },
+  "tags": {
+    "leisure": "marina",
+    "name": "Aalanthalai Harbour",
+    "name:hi": "आलनथलाई हार्बर",
+    "seamark:harbour:category": "marina",
+    "seamark:type": "harbour"
+  }
+},
+{
+  "type": "way",
+  "id": 1304241686,
+  "center": {
+    "lat": 9.5058292,
+    "lon": 78.9143701
+  },
+  "tags": {
+    "leisure": "marina",
+    "name": "Muthuregunathapuram Harbour",
+    "seamark:harbour:category": "marina",
+    "seamark:type": "harbour"
+  }
+},
+{
+  "type": "way",
+  "id": 1304811739,
+  "center": {
+    "lat": 10.5198834,
+    "lon": 79.8631015
+  },
+  "tags": {
+    "leisure": "marina",
+    "name": "Vellapanam Harbour",
+    "seamark:harbour:category": "marina",
+    "seamark:type": "harbour"
+  }
+},
+{
+  "type": "way",
+  "id": 1304815070,
+  "center": {
+    "lat": 10.7599203,
+    "lon": 79.8514538
+  },
+  "tags": {
+    "leisure": "marina",
+    "name": "Nagapattinam Harbour",
+    "seamark:harbour:category": "marina",
+    "seamark:type": "harbour"
+  }
+},
+{
+  "type": "way",
+  "id": 1304815859,
+  "center": {
+    "lat": 10.7777308,
+    "lon": 79.8522251
+  },
+  "tags": {
+    "leisure": "marina",
+    "name": "Nambiyar Nagar Harbour",
+    "seamark:harbour:category": "marina",
+    "seamark:type": "harbour"
+  }
+},
+{
+  "type": "way",
+  "id": 1304817961,
+  "center": {
+    "lat": 10.8271576,
+    "lon": 79.8528451
+  },
+  "tags": {
+    "leisure": "marina",
+    "name": "Vettar Rivermouth",
+    "seamark:harbour:category": "marina",
+    "seamark:type": "harbour"
+  }
+},
+{
+  "type": "way",
+  "id": 1304891879,
+  "center": {
+    "lat": 11.0345135,
+    "lon": 79.8572224
+  },
+  "tags": {
+    "leisure": "marina",
+    "name": "Tharangambadi Harbour",
+    "seamark:harbour:category": "marina",
+    "seamark:type": "harbour"
+  }
+},
+{
+  "type": "way",
+  "id": 1304899637,
+  "center": {
+    "lat": 11.1524094,
+    "lon": 79.8591833
+  },
+  "tags": {
+    "leisure": "marina",
+    "name": "Poompuhar Harbour",
+    "seamark:harbour:category": "marina",
+    "seamark:type": "harbour"
+  }
+},
+{
+  "type": "way",
+  "id": 1304900421,
+  "center": {
+    "lat": 11.2438986,
+    "lon": 79.8456791
+  },
+  "tags": {
+    "leisure": "marina",
+    "name": "Tirumullaivasal Harbour",
+    "seamark:harbour:category": "marina",
+    "seamark:type": "harbour"
+  }
+},
+{
+  "type": "way",
+  "id": 1305023045,
+  "center": {
+    "lat": 11.7141380,
+    "lon": 79.7802209
+  },
+  "tags": {
+    "leisure": "marina",
+    "name": "Cuddalore Old Town Harbour",
+    "seamark:harbour:category": "marina",
+    "seamark:type": "harbour"
+  }
+},
+{
+  "type": "way",
+  "id": 1305029981,
+  "center": {
+    "lat": 11.9056692,
+    "lon": 79.8306626
+  },
+  "tags": {
+    "leisure": "marina",
+    "name": "Veerampattinam Harbour",
+    "seamark:harbour:category": "marina",
+    "seamark:type": "harbour"
+  }
+},
+{
+  "type": "way",
+  "id": 1392107255,
+  "center": {
+    "lat": 14.7463584,
+    "lon": 74.2283749
+  },
+  "tags": {
+    "industrial": "port",
+    "landuse": "industrial",
+    "name": "Amadalli Port"
+  }
+},
+{
+  "type": "way",
+  "id": 1419118286,
+  "center": {
+    "lat": 16.2126877,
+    "lon": 81.2141406
+  },
+  "tags": {
+    "fixme": "Verify construction status after satellite imagery after 2025. Map updated as per source: http://kalyanitownship.com/wp-content/uploads/2023/11/railcumroad.pdf",
+    "industrial": "port",
+    "landuse": "industrial",
+    "name": "Machilipatnam Port",
+    "status": "Under Construction"
+  }
+},
+{
+  "type": "way",
+  "id": 1419118287,
+  "center": {
+    "lat": 16.2194199,
+    "lon": 81.2320020
+  },
+  "tags": {
+    "area": "yes",
+    "building:material": "concrete block",
+    "man_made": "breakwater",
+    "material": "stone",
+    "seamark:type": "harbour"
+  }
+},
+{
+  "type": "way",
+  "id": 1419118288,
+  "center": {
+    "lat": 16.2315214,
+    "lon": 81.2349932
+  },
+  "tags": {
+    "area": "yes",
+    "man_made": "breakwater",
+    "material": "stone",
+    "seamark:type": "harbour"
+  }
+},
+{
+  "type": "way",
+  "id": 1425882109,
+  "center": {
+    "lat": 16.0868658,
+    "lon": 73.4632927
+  },
+  "tags": {
+    "industrial": "port",
+    "landuse": "industrial"
+  }
+},
+{
+  "type": "way",
+  "id": 1426055410,
+  "center": {
+    "lat": 11.0629066,
+    "lon": 75.8425302
+  },
+  "tags": {
+    "area": "yes",
+    "man_made": "breakwater",
+    "material": "rock",
+    "seamark:type": "harbour"
+  }
+},
+{
+  "type": "way",
+  "id": 1426438139,
+  "center": {
+    "lat": 15.8561663,
+    "lon": 73.6223500
+  },
+  "tags": {
+    "industrial": "port",
+    "landuse": "industrial"
+  }
+},
+{
+  "type": "way",
+  "id": 1451552796,
+  "center": {
+    "lat": 8.9161379,
+    "lon": 76.5656200
+  },
+  "tags": {
+    "leisure": "marina",
+    "name": "Kavanad Boat Yard",
+    "seamark:harbour:category": "marina",
+    "seamark:type": "harbour"
+  }
+},
+{
+  "type": "way",
+  "id": 1465003664,
+  "center": {
+    "lat": 15.4004676,
+    "lon": 73.8093523
+  },
+  "tags": {
+    "industrial": "port",
+    "landuse": "industrial",
+    "name": "Fishing Jetty"
+  }
+},
+{
+  "type": "way",
+  "id": 1467285270,
+  "center": {
+    "lat": 34.1189459,
+    "lon": 74.8284120
+  },
+  "tags": {
+    "leisure": "marina",
+    "seamark:harbour:category": "marina",
+    "seamark:type": "harbour"
+  }
+},
+{
+  "type": "way",
+  "id": 1472415855,
+  "center": {
+    "lat": 19.0160355,
+    "lon": 72.8170260
+  },
+  "tags": {
+    "industrial": "port",
+    "landuse": "industrial",
+    "name": "Cleveland Bunder"
+  }
+},
+{
+  "type": "way",
+  "id": 1484469979,
+  "center": {
+    "lat": 18.7021815,
+    "lon": 72.8583522
+  },
+  "tags": {
+    "industrial": "port",
+    "landuse": "industrial"
+  }
+},
+{
+  "type": "way",
+  "id": 1547643665,
+  "center": {
+    "lat": 9.3286353,
+    "lon": 76.6877061
+  },
+  "tags": {
+    "leisure": "marina",
+    "name": "Kadavu",
+    "seamark:harbour:category": "marina",
+    "seamark:type": "harbour"
+  }
+},
+{
+  "type": "relation",
+  "id": 2882852,
+  "center": {
+    "lat": 13.0959635,
+    "lon": 80.2979601
+  },
+  "tags": {
+    "industrial": "port",
+    "landuse": "industrial",
+    "name": "Chennai Port",
+    "name:ml": "ചെന്നൈ തുറമുഖം",
+    "name:ta": "சென்னை துறைமுகம்",
+    "type": "multipolygon",
+    "website": "https://www.chennaiport.gov.in/",
+    "wikidata": "Q3524002"
+  }
+},
+{
+  "type": "relation",
+  "id": 2889839,
+  "center": {
+    "lat": 13.1283237,
+    "lon": 80.3003969
+  },
+  "tags": {
+    "industrial": "port",
+    "landuse": "industrial",
+    "name": "Kasimedu Fishing Harbour",
+    "type": "multipolygon"
+  }
+},
+{
+  "type": "relation",
+  "id": 5908934,
+  "center": {
+    "lat": 14.5245431,
+    "lon": 74.3550627
+  },
+  "tags": {
+    "industrial": "port",
+    "landuse": "industrial",
+    "name": "Tadadi Port",
+    "name:kn": "ತದಡಿ",
+    "type": "multipolygon"
+  }
+},
+{
+  "type": "relation",
+  "id": 9087557,
+  "center": {
+    "lat": 22.7521953,
+    "lon": 69.6913125
+  },
+  "tags": {
+    "industrial": "port",
+    "landuse": "industrial",
+    "name": "Mundra Port",
+    "type": "multipolygon",
+    "wikidata": "Q20650238"
+  }
+},
+{
+  "type": "relation",
+  "id": 11278577,
+  "center": {
+    "lat": 8.8004400,
+    "lon": 78.1607945
+  },
+  "tags": {
+    "industrial": "port",
+    "landuse": "industrial",
+    "name:ta": "துறைமுகம்",
+    "type": "multipolygon"
+  }
+},
+{
+  "type": "relation",
+  "id": 11278578,
+  "center": {
+    "lat": 8.7946391,
+    "lon": 78.1602869
+  },
+  "tags": {
+    "industrial": "port",
+    "landuse": "industrial",
+    "name": "Thoothukudi Fishing Harbour",
+    "type": "multipolygon"
+  }
+},
+{
+  "type": "relation",
+  "id": 12361369,
+  "center": {
+    "lat": 20.9023105,
+    "lon": 70.3751769
+  },
+  "tags": {
+    "industrial": "port",
+    "landuse": "industrial",
+    "name": "Veraval Port",
+    "type": "multipolygon"
+  }
+},
+{
+  "type": "relation",
+  "id": 13654908,
+  "center": {
+    "lat": 17.3011408,
+    "lon": 73.2057909
+  },
+  "tags": {
+    "industrial": "port",
+    "landuse": "industrial",
+    "name": "Jaigarh Port",
+    "type": "multipolygon"
+  }
+},
+{
+  "type": "relation",
+  "id": 14279766,
+  "center": {
+    "lat": 16.9701367,
+    "lon": 82.2766440
+  },
+  "tags": {
+    "industrial": "port",
+    "landuse": "industrial",
+    "name": "Kakinada Port",
+    "type": "multipolygon"
+  }
+},
+{
+  "type": "relation",
+  "id": 14718755,
+  "center": {
+    "lat": 17.6366232,
+    "lon": 83.2225921
+  },
+  "tags": {
+    "industrial": "port",
+    "landuse": "industrial",
+    "name": "Gangavaram port",
+    "type": "multipolygon",
+    "wikidata": "Q5521085",
+    "wikipedia": "en:Gangavaram Port"
+  }
+},
+{
+  "type": "relation",
+  "id": 14721813,
+  "center": {
+    "lat": 17.7019455,
+    "lon": 83.2816471
+  },
+  "tags": {
+    "industrial": "port",
+    "landuse": "industrial",
+    "type": "multipolygon"
+  }
+},
+{
+  "type": "relation",
+  "id": 14724955,
+  "center": {
+    "lat": 17.6917557,
+    "lon": 83.2899626
+  },
+  "tags": {
+    "industrial": "port",
+    "landuse": "industrial",
+    "type": "multipolygon"
+  }
+},
+{
+  "type": "relation",
+  "id": 14724956,
+  "center": {
+    "lat": 17.6933748,
+    "lon": 83.3011421
+  },
+  "tags": {
+    "industrial": "port",
+    "landuse": "industrial",
+    "name": "Visakha Container Terminal",
+    "type": "multipolygon"
+  }
+},
+{
+  "type": "relation",
+  "id": 15661798,
+  "center": {
+    "lat": 15.7472416,
+    "lon": 73.6556657
+  },
+  "tags": {
+    "industrial": "port",
+    "landuse": "industrial",
+    "name": "Redi Port",
+    "type": "multipolygon",
+    "wikidata": "Q19895816"
+  }
+},
+{
+  "type": "relation",
+  "id": 15791329,
+  "center": {
+    "lat": 22.7433034,
+    "lon": 69.7094590
+  },
+  "tags": {
+    "industrial": "port",
+    "landuse": "industrial",
+    "man_made": "container_terminal",
+    "name": "Mundra International Container Terminal",
+    "port": "container",
+    "short_name": "MICT",
+    "type": "multipolygon",
+    "website": "http://dpworldmundra.com"
+  }
+},
+{
+  "type": "relation",
+  "id": 15791332,
+  "center": {
+    "lat": 22.7406025,
+    "lon": 69.6990201
+  },
+  "tags": {
+    "cargo": "container",
+    "industrial": "port",
+    "landuse": "industrial",
+    "name": "Container Terminal 3",
+    "port": "cargo",
+    "type": "multipolygon",
+    "website": "https://www.adaniports.com"
+  }
+},
+{
+  "type": "relation",
+  "id": 15791333,
+  "center": {
+    "lat": 22.7406224,
+    "lon": 69.6886171
+  },
+  "tags": {
+    "industrial": "port",
+    "landuse": "industrial",
+    "man_made": "container_terminal",
+    "name": "Container Terminal 4",
+    "port": "container",
+    "type": "multipolygon"
+  }
+},
+{
+  "type": "relation",
+  "id": 18250434,
+  "center": {
+    "lat": 8.0974582,
+    "lon": 77.5628626
+  },
+  "tags": {
+    "industrial": "port",
+    "landuse": "industrial",
+    "name": "Chinna Muttom Harbour",
+    "type": "multipolygon"
+  }
+},
+{
+  "type": "relation",
+  "id": 18821078,
+  "center": {
+    "lat": 12.9298195,
+    "lon": 74.8167638
+  },
+  "tags": {
+    "industrial": "port",
+    "landuse": "industrial",
+    "name": "New Mangalore Port",
+    "name:kn": "ಹೊಸ ಮಂಗಳೂರು ಬಂದರು",
+    "name:ml": "പുതിയ മംഗലാപുരം തുറമുഖം",
+    "type": "multipolygon",
+    "wikidata": "Q23585035",
+    "wikimedia_commons": "Category:New Mangalore Port",
+    "wikipedia": "en:New Mangalore Port"
+  }
+},
+{
+  "type": "relation",
+  "id": 21297329,
+  "center": {
+    "lat": 11.6396071,
+    "lon": 79.7727910
+  },
+  "tags": {
+    "cargo": "liquid_bulk",
+    "industrial": "port",
+    "landuse": "industrial",
+    "name": "Cuddalore Marine Terminal",
+    "port": "cargo",
+    "type": "multipolygon"
+  }
+}
+
+  ]
+}

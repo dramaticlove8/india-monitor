@@ -674,6 +674,22 @@ a { color: inherit; }
 .wxw-d--orange { fill: rgb(249 115 22 / 30%); stroke: #f97316; }
 .wxw-d--red { fill: rgb(239 68 68 / 38%); stroke: #ef4444; stroke-width: 2; }
 .wxw-d:hover, .wxw-d:focus-visible, .wxw-d.is-active { stroke: #ffffff; stroke-width: 2.4; }
+
+/* ---- Ports layer (portsLayer.ts). The map is dark in both themes, so these colours are fixed. */
+.pt { cursor: pointer; outline: none; }
+.pt__ring { fill: rgb(10 10 10 / 88%); stroke: #2dd4bf; stroke-width: 1.4; }
+.pt--major .pt__ring { stroke-width: 2; }
+.pt--other .pt__ring { fill: #2dd4bf; stroke: #0a0a0a; stroke-width: 1; }
+.pt__anchor, .pt__eye { fill: none; stroke: #5eead4; stroke-width: 1.5; stroke-linecap: round; }
+.pt__name { font-size: 10px; font-weight: 600; fill: #99f6e4; paint-order: stroke; stroke: #0a0a0a; stroke-width: 3px; stroke-linejoin: round; }
+.pt--major .pt__name { font-weight: 700; }
+.pt:hover .pt__ring, .pt:focus-visible .pt__ring, .pt.is-active .pt__ring { fill: #262626; stroke: #ffffff; }
+.pop__pthead { display: flex; align-items: center; gap: 0.4rem; }
+.pop__pthead svg { width: 20px; height: 20px; flex: none; }
+.pop__ptrows { list-style: none; margin: 0.4rem 0; padding: 0; display: grid; gap: 0.3rem; font-size: 0.82rem; }
+.pop__ptrows li { display: grid; grid-template-columns: minmax(6.5rem, auto) 1fr; gap: 0.75rem; }
+.pop__ptrows span { color: var(--m-muted); }
+.pop__ptrows b { color: var(--m-text); font-weight: 600; }
 .livemap__wxwarn { flex-basis: 100%; display: flex; flex-wrap: wrap; align-items: center; gap: 0.3rem 1rem; }
 .livemap__wxwarn[hidden] { display: none; }
 .wxw-list { display: grid; gap: 0.55rem; max-height: 46vh; overflow-y: auto; }

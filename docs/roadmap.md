@@ -63,6 +63,11 @@ Follows the build plan in the project draft. Tick items as they are done.
   - [ ] Confirm from an official IMD/NDMA source how CAP severity words match IMD colours (until then show the word as issued)
   - [ ] Parent districts for the 52 districts created after 2011 (from an official source), or a newer district map
   - [ ] Later: rain by district, fog, cyclone track, monsoon line, forecast slider
+- [ ] Ports layer
+  - [x] Sources checked (`docs/ports-sources.md`): Ministry of Ports (official major port names, free reuse with credit), OpenStreetMap (positions, ODbL). NGA World Port Index site was down, not used.
+  - [x] `ports.json`: 12 major ports, 25 other seaports, 21 harbours, from two saved OSM downloads (`npm run ports`)
+  - [x] Map layer: anchor markers (bigger for major ports), names as you zoom in without overlaps, tap card, key and source line, English and Hindi
+  - [ ] Later: Hindi names for more ports (official source), the 2 major ports not yet operational, NGA World Port Index when its site can be read
 - [ ] Hindi names for districts (district names show in English for now)
 - [ ] More towns and famous places in `web/public/data/places.json`
 - [ ] More detailed borders for close zoom (the current source file is coarse)

@@ -16,6 +16,7 @@ import {
   warnSourceLine, warnTip,
   wxLegend, wxPop, wxSourceLine, wxTip,
 } from './weatherLayer';
+import { PORT_R, PORT_SHOW_AT, loadPorts, portPop, portSvg, portTip, portsLegend, portsSourceLine, type Port, type PortsData } from './portsLayer';
 
 // Interactive dark map of India, in the spirit of World Monitor.
 //  - clear state borders and a bold national outline
@@ -131,6 +132,10 @@ export function liveMapShell(data: AppData, lang: Lang): string {
         <div class="livemap__wxwarn" hidden></div>
         ${wxLegend(lang)}
         <p class="livemap__wxsrc"></p>
+      </div>
+      <div class="livemap__wx livemap__ports" hidden>
+        ${portsLegend(lang)}
+        <p class="livemap__wxsrc livemap__portsrc"></p>
       </div>
       <p class="livemap__hint">${esc(t('mapHintFull', lang))}</p>
       <p class="livemap__src">${esc(t('mapSource', lang))} ${esc(t('mapSourceNeighbours', lang))}</p>
@@ -482,6 +487,39 @@ export async function mountLiveMap(
       });
   }
 
+  // ---- ports (portsLayer.ts): ports.json is fetched the first time the layer is switched on
+  type PortMark = { p: Port; el: SVGGElement; name: SVGTextElement; x: number; y: number; w: number; side?: Side };
+  let portMarks: PortMark[] = [];
+  let ports: PortsData | null = null;
+  let portsRequested = false;
+  function ensurePorts() {
+    if (!layerOn.ports || portsRequested) return;
+    portsRequested = true;
+    loadPorts()
+      .then((d) => {
+        if (!section.isConnected) return;
+        ports = d;
+        const layerG = svgEl.querySelector<SVGGElement>('.layer-ports')!;
+        layerG.innerHTML = d.ports.map((p, i) => portSvg(p, i, lang)).join('');
+        const els = layerG.querySelectorAll<SVGGElement>('.pt');
+        const order = { major: 0, minor: 1, other: 2 };
+        portMarks = d.ports
+          .map((p, i) => {
+            const [x, y] = project(p.lon, p.lat);
+            const name = els[i].querySelector<SVGTextElement>('.pt__name')!;
+            return { p, el: els[i], name, x, y, w: textWidth(name.textContent ?? '', 'town') };
+          })
+          .sort((a, b) => order[a.p.kind] - order[b.p.kind]); // major ports get room first
+        section.querySelector('.livemap__portsrc')!.innerHTML = portsSourceLine(d, lang);
+        scheduleUpdate();
+      })
+      .catch((err) => {
+        console.error(err);
+        portsRequested = false;
+        section.querySelector('.livemap__portsrc')!.textContent = t('portsLoadError', lang);
+      });
+  }
+
   // ---- official warnings: districts shaded by the highest active level.
   // Redrawn when a warning expires, so an ended warning disappears even if the page stays open.
   let warnByDistrict = new Map<number, WeatherWarning[]>();
@@ -723,6 +761,31 @@ export async function mountLiveMap(
       }
     }
 
+    // Port markers: like story dots, other labels keep their text off them.
+    // A smaller port waits for more zoom when it would cover a bigger one.
+    const portBoxes = new BoxGrid();
+    const shownPorts: PortMark[] = [];
+    for (const m of portMarks) {
+      let show = layerOn.ports && k >= PORT_SHOW_AT[m.p.kind].mark;
+      if (show) {
+        const [sx, sy] = toScreen(m.x, m.y);
+        const r = PORT_R[m.p.kind] + 1;
+        const inner = m.p.kind === 'major' ? r * 0.5 : r; // major ports may touch each other a little
+        show = sx > -r && sx < viewW + r && sy > -r && sy < viewH + r && !portBoxes.hits(sx - inner, sy - inner, sx + inner, sy + inner);
+        if (show) {
+          portBoxes.add(sx - r, sy - r, sx + r, sy + r);
+          dotBoxes.add(sx - r, sy - r, sx + r, sy + r);
+        }
+      }
+      if (show) {
+        m.el.setAttribute('transform', `translate(${m.x},${m.y}) ${scale}`);
+        m.el.removeAttribute('display');
+        shownPorts.push(m);
+      } else {
+        m.el.setAttribute('display', 'none');
+      }
+    }
+
     for (const l of labels) {
       if (!l.el) continue;
       let show = k >= l.minK;
@@ -752,6 +815,41 @@ export async function mountLiveMap(
         l.el.removeAttribute('display');
       } else {
         l.el.setAttribute('display', 'none');
+      }
+    }
+
+    // Port names last: they appear with zoom and only where no other label, dot or marker is.
+    for (const m of shownPorts) {
+      const R = PORT_R[m.p.kind] + 1;
+      const h = FONT.town.px + 4;
+      const nameBox = (sx: number, sy: number, sd: Side): [number, number, number, number] => {
+        switch (sd) {
+          case 'r': return [sx + R, sy - h / 2, sx + R + 3 + m.w, sy + h / 2];
+          case 'l': return [sx - R - 3 - m.w, sy - h / 2, sx - R, sy + h / 2];
+          case 't': return [sx - m.w / 2 - 2, sy - R - h, sx + m.w / 2 + 2, sy - R];
+          case 'b': return [sx - m.w / 2 - 2, sy + R, sx + m.w / 2 + 2, sy + R + h];
+        }
+      };
+      let side: Side | undefined;
+      if (k >= PORT_SHOW_AT[m.p.kind].name) {
+        const [sx, sy] = toScreen(m.x, m.y);
+        side = SIDES.find((sd) => free(nameBox(sx, sy, sd)));
+        if (side) taken.add(...nameBox(sx, sy, side));
+      }
+      if (side) {
+        if (m.side !== side) {
+          m.side = side;
+          const pos: Record<Side, [number, number, string]> = {
+            r: [R + 2, 0, 'start'], l: [-R - 2, 0, 'end'], t: [0, -R - h / 2, 'middle'], b: [0, R + h / 2, 'middle'],
+          };
+          const [x, y, anchor] = pos[side];
+          m.name.setAttribute('x', String(x));
+          m.name.setAttribute('y', String(y));
+          m.name.setAttribute('text-anchor', anchor);
+        }
+        m.name.removeAttribute('display');
+      } else {
+        m.name.setAttribute('display', 'none');
       }
     }
 
@@ -797,8 +895,10 @@ export async function mountLiveMap(
 
   // ---- Layers panel
   ensureWeather();
+  ensurePorts();
   bindLayersControl(section, () => {
     ensureWeather();
+    ensurePorts();
     applyLayers(section);
     scheduleUpdate();
   });
@@ -815,8 +915,12 @@ export async function mountLiveMap(
     const country = target.closest('.nb')?.getAttribute('data-country');
     const wxIndex = target.closest('.wx')?.getAttribute('data-wx');
     const warned = districtWarnings(target);
+    const ptIndex = target.closest('.pt')?.getAttribute('data-pt');
     let html = '';
-    if (wxIndex != null && weather) {
+    if (ptIndex != null && ports) {
+      const p = ports.ports[Number(ptIndex)];
+      if (p) html = portTip(p, lang);
+    } else if (wxIndex != null && weather) {
       const c = wxItems[Number(wxIndex)];
       if (c) html = wxTip(c, lang);
     } else if (warned && !dotId) {
@@ -856,6 +960,19 @@ export async function mountLiveMap(
   }
 
   function activate(target: Element, at?: { x: number; y: number }) {
+    const ptEl = target.closest('.pt');
+    if (ptEl && ports) {
+      const p = ports.ports[Number(ptEl.getAttribute('data-pt'))];
+      if (p) {
+        hideTip();
+        clearActive();
+        pop.innerHTML = portPop(p, ports, lang);
+        pop.hidden = false;
+        pop.querySelector<HTMLButtonElement>('.pop__close')!.focus();
+        ptEl.classList.add('is-active');
+      }
+      return;
+    }
     const wxEl = target.closest('.wx');
     if (wxEl && weather) {
       const c = wxItems[Number(wxEl.getAttribute('data-wx'))];
@@ -925,7 +1042,7 @@ export async function mountLiveMap(
     el?.classList.add('is-active');
   }
   function clearActive() {
-    svgEl.querySelectorAll('.dot.is-active, .wx.is-active, .wxw-d.is-active').forEach((d) => d.classList.remove('is-active'));
+    svgEl.querySelectorAll('.dot.is-active, .wx.is-active, .wxw-d.is-active, .pt.is-active').forEach((d) => d.classList.remove('is-active'));
   }
 
   pop.addEventListener('click', (e) => {
@@ -995,7 +1112,8 @@ function applyLayers(section: HTMLElement) {
     if (CORE_LAYERS.has(l.id)) continue;
     svg.querySelector(`.layer-${l.id}`)?.setAttribute('display', layerOn[l.id] ? 'inline' : 'none');
   }
-  section.querySelector<HTMLElement>('.livemap__wx')!.hidden = !layerOn.weather;
+  section.querySelector<HTMLElement>('.livemap__wx:not(.livemap__ports)')!.hidden = !layerOn.weather;
+  section.querySelector<HTMLElement>('.livemap__ports')!.hidden = !layerOn.ports;
   // Each map key shows only while its own layer is on.
   section.querySelectorAll<HTMLElement>('.livemap__legend [data-layer]').forEach((li) => {
     li.hidden = !layerOn[li.dataset.layer!];
