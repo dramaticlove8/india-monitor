@@ -42,13 +42,13 @@ export const LAYER_GROUPS: Record<LayerGroup, Bilingual> = {
 
 export const MAP_LAYERS: MapLayer[] = [
   // ---- ready now
-  { id: 'news', group: 'core', ready: true, defaultOn: true, colour: '#ffb347',
+  { id: 'news', group: 'core', ready: true, defaultOn: true, colour: '#f59e0b',
     name: { en: 'News', hi: 'ख़बरें' },
     about: { en: 'Where today’s stories happened', hi: 'आज की ख़बरें कहां की हैं' } },
   { id: 'alerts', group: 'core', ready: true, defaultOn: true, colour: '#ff4d4d',
     name: { en: 'Official alerts', hi: 'आधिकारिक चेतावनियां' },
     about: { en: 'States under an active warning', hi: 'जिन राज्यों में चेतावनी जारी है' } },
-  { id: 'density', group: 'core', ready: true, defaultOn: true, colour: '#2bb3a1',
+  { id: 'density', group: 'core', ready: true, defaultOn: true, colour: '#22c55e',
     name: { en: 'Story count', hi: 'ख़बरों की संख्या' },
     about: { en: 'States shaded by number of stories', hi: 'ख़बरों की संख्या के हिसाब से रंग' } },
 

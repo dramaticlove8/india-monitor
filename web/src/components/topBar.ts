@@ -7,7 +7,7 @@ export function topBar(lang: Lang, sample: boolean, query = ''): string {
     ${sample ? `<div class="sample-banner" role="note">${esc(t('sampleBanner', lang))}</div>` : ''}
     <header class="topbar">
       <a class="logo" href="#/" aria-label="${esc(t('appName', lang))}">
-        <svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#14213d"/><circle cx="32" cy="32" r="16" fill="none" stroke="#f4a261" stroke-width="5"/><circle cx="32" cy="32" r="5" fill="#2a9d8f"/></svg>
+        <svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#141414"/><circle cx="32" cy="32" r="16" fill="none" stroke="#f59e0b" stroke-width="5"/><circle cx="32" cy="32" r="5" fill="#22c55e"/></svg>
         <span>${esc(t('appName', lang))}</span>
       </a>
       <form class="search" role="search" data-action="search">

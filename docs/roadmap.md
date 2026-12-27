@@ -20,6 +20,11 @@ Follows the build plan in the project draft. Tick items as they are done.
   - [x] Footer: sources, corrections, privacy, contact
 - [x] State pages
 - [x] News card: headline, two-line summary, state, topic, source, time, WhatsApp share
+- [ ] Cleaner look, World Monitor style (ideas only, own code)
+  - [x] Step 1: colours. Charcoal "control room" theme (palette B): charcoal page, green accent, amber story dots; map recoloured to match; official warning colours unchanged
+  - [ ] Step 2: layout. Map as the hero, slim panels with small capital headings, live status bar, one-line alert box
+  - [ ] Step 3: compact news rows (check with the news session first: it works on the story card)
+  - [ ] Later: bottom tab bar on phones, light/dark switch, Hindi spacing check
 - [ ] Show the page to 10 people and write down what they say
 
 ## Weeks 4–5: real data

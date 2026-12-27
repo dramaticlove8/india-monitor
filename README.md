@@ -80,6 +80,20 @@ If the map source file in `web/map-source/` changes, remake the small map file w
 npm run map
 ```
 
+## Look (colours)
+
+Dark "control room" theme, chosen by the owner on 27 Dec 2026 (palette B, charcoal). All colours live at the top of `web/src/styles/main.css` (page) and in `.livemap` (map).
+
+| Use | Colour |
+| --- | --- |
+| Page background / panels / lines | `#0a0a0a` / `#141414` / `#262626` |
+| Text / muted text | `#e5e5e5` / `#8b8b8b` |
+| Main accent (brand, links, rank, live dot) | green `#22c55e` |
+| Second accent (story dots, highlights) | amber `#f59e0b` |
+| Small panel headings | system monospace, capitals |
+
+Weather-warning colours (yellow, orange, red, and lavender for "colour not given") are official meanings and never change with the theme.
+
 ## Weather layer
 
 Switch on **Weather** in the map's Layers panel. A badge with a sky icon and the temperature appears above each capital, and above big cities when you zoom in. Tap a badge for the high and low, chance of rain, humidity, source and update time. The badge edge shows cold (blue, below 10°), warm (orange, 28°+) and hot (red, 35°+).
