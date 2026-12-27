@@ -1,0 +1,169 @@
+// Shapes of the JSON files in public/data/.
+// The future pipeline must write files in exactly these shapes.
+
+export type Lang = 'en' | 'hi';
+
+/** Text in both languages. */
+export interface Bilingual {
+  en: string;
+  hi: string;
+}
+
+/** A state or union territory code (see states.ts), or "national". */
+export type StateCode = string;
+
+export type Topic =
+  | 'weather'
+  | 'economy'
+  | 'education'
+  | 'transport'
+  | 'technology'
+  | 'sports'
+  | 'energy'
+  | 'agriculture'
+  | 'environment'
+  | 'health'
+  | 'culture'
+  | 'politics';
+
+export interface Story {
+  id: string;
+  /** 1 = most important today. */
+  rank: number;
+  state: StateCode;
+  topic: Topic;
+  headline: Bilingual;
+  summary: Bilingual;
+  source: { name: string; url: string };
+  /** How many outlets reported this event (grouped into one card). */
+  outlets: number;
+  /** False until a second source confirms the story. */
+  confirmed: boolean;
+  updatedAt: string;
+  /** Where it happened, for the dot on the map. Optional. */
+  place?: { name: Bilingual; lat: number; lon: number };
+}
+
+export interface Alert {
+  id: string;
+  severity: 'watch' | 'warning' | 'severe';
+  states: StateCode[];
+  issuedBy: string;
+  /** Shown exactly as issued. Never rewritten. */
+  text: Bilingual;
+  issuedAt: string;
+  expiresAt: string;
+}
+
+export interface MarketEvent {
+  date: string;
+  title: Bilingual;
+}
+
+export interface MarketData {
+  sample: boolean;
+  generatedAt: string;
+  why: Bilingual[];
+  events: MarketEvent[];
+}
+
+export interface AppData {
+  sample: boolean;
+  generatedAt: string;
+  stories: Story[];
+  alerts: Alert[];
+  market: MarketData;
+}
+
+/** Sky condition for a weather badge. */
+export type WeatherCondition = 'clear' | 'partly' | 'cloudy' | 'haze' | 'fog' | 'rain' | 'thunder' | 'snow';
+
+export interface CityWeather {
+  name: Bilingual;
+  lat: number;
+  lon: number;
+  /** 0 = national capital, 1 = state/UT capital, 2 = big city (shown when zoomed in), 3 = district (zoomed in further). */
+  tier: 0 | 1 | 2 | 3;
+  /** Line under the name in the card, e.g. "District · Uttar Pradesh". */
+  place?: string;
+  /** Temperature now, °C. */
+  tempC: number;
+  minC: number;
+  maxC: number;
+  condition: WeatherCondition;
+  /** Rain expected in the next 6 hours, mm (MET Norway gives an amount, not a chance, for India). */
+  rainMm: number;
+  /** Relative humidity, 0–100. */
+  humidity: number;
+  /** Wind speed, km/h. */
+  windKph?: number;
+  /** Where the wind comes from: N, NE, E, SE, S, SW, W, NW. */
+  windDir?: string;
+}
+
+/** One district's weather: [state code, district name as in india-districts.json, tempC, minC, maxC, condition, rainMm (next 6 h), humidity, windKph, windDir]. */
+export type DistrictWeatherRow = [st: string, district: string, tempC: number, minC: number, maxC: number, condition: WeatherCondition, rainMm: number, humidity: number, windKph: number, windDir: string];
+
+/** public/data/weather.json */
+export interface WeatherData {
+  sample: boolean;
+  generatedAt: string;
+  /** Where the numbers come from. Always shown with the data. */
+  source: { name: string; url: string };
+  /** Required credit line, shown in the card and under the map (e.g. "Data from MET Norway, CC BY 4.0"). */
+  credit?: string;
+  /** Set when high/low are worked out by us from the hourly forecast (a "derived product" in MET Norway's terms). */
+  highLowNote?: string;
+  cities: CityWeather[];
+  /** Official district warnings. Optional: older files may not have them. */
+  warnings?: WeatherWarning[];
+  /** The warnings can come from a different place than the city numbers. */
+  warningsSample?: boolean;
+  warningsSource?: { name: string; url: string };
+  warningsUpdatedAt?: string;
+  /** Weather for every map district (same source and time as the cities). */
+  districts?: DistrictWeatherRow[];
+}
+
+/** IMD colour code: yellow = be aware, orange = be prepared, red = take action. */
+export type WarningLevel = 'yellow' | 'orange' | 'red';
+
+/** Text as issued. Either language may be missing: we never translate it ourselves. */
+export interface IssuedText {
+  en?: string;
+  hi?: string;
+}
+
+/** An official weather warning for some districts. Shown exactly as issued, never rewritten. */
+export interface WeatherWarning {
+  id: string;
+  /**
+   * IMD colour, only when the issuer gives it (or for SAMPLE data).
+   * Real SACHET alerts give a severity word instead, and the official matching
+   * of words to colours is not confirmed yet, so they have no level.
+   */
+  level?: WarningLevel;
+  /** Severity word exactly as issued (CAP: Extreme, Severe, Moderate, Minor). */
+  severity?: string;
+  /** Name of the hazard as issued. */
+  event: IssuedText;
+  /** Main warning line (CAP headline) as issued. */
+  text: IssuedText;
+  /** Extra details and safety advice as issued, if any. */
+  description?: IssuedText;
+  instruction?: IssuedText;
+  /** Who issued it, for example "IMD Chandigarh, via Haryana SDMA". */
+  issuedBy: string;
+  /** Link to the official warning. */
+  url: string;
+  issuedAt: string;
+  validFrom: string;
+  /** After this time the warning is never shown. */
+  expiresAt: string;
+  /** Area as the issuer described it, for example "4 districts of Haryana". */
+  areaDesc?: string;
+  /** [state code, district name] as in india-districts.json. */
+  districts: [state: string, district: string][];
+  /** Names of named districts that our map cannot shade yet (created after 2011). */
+  unmappedDistricts?: string[];
+}

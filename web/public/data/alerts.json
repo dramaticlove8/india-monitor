@@ -1,0 +1,18 @@
+{
+  "sample": true,
+  "generatedAt": "2026-12-27T18:30:00+05:30",
+  "alerts": [
+    {
+      "id": "a01",
+      "severity": "warning",
+      "states": ["DL", "HR", "PB", "UP"],
+      "issuedBy": "Sample issuer (not a real warning)",
+      "text": {
+        "en": "SAMPLE ALERT: Cold wave conditions likely tonight. Avoid going out late at night. Keep elderly people and children warm.",
+        "hi": "नमूना चेतावनी: आज रात शीत लहर की संभावना। देर रात बाहर जाने से बचें। बुज़ुर्गों और बच्चों को गर्म रखें।"
+      },
+      "issuedAt": "2026-12-27T14:00:00+05:30",
+      "expiresAt": "2027-12-31T23:59:00+05:30"
+    }
+  ]
+}

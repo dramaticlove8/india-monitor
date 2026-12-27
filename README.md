@@ -1,0 +1,105 @@
+# India Monitor
+
+What is happening across India, on one screen: news by state, disaster alerts and market news, in simple Hindi and English.
+
+> **Promise:** understand India today in two minutes.
+
+**Current stage:** sample page (build plan, week 3). All data is **example data, not live news**.
+
+## Folder layout
+
+```
+india monitor/
+├── README.md              ← you are here
+├── .gitignore
+├── pipeline/              ← jobs that fetch official data into web/public/data/ (see pipeline/README.md)
+│   └── weather-warnings.mjs ← official weather warnings from SACHET (NDMA)
+├── docs/
+│   ├── India Monitor project draft.docx   ← the original plan
+│   ├── India Monitor project draft (text).txt
+│   └── roadmap.md                         ← what is done, what is next
+└── web/                   ← the website (Vite + TypeScript, no framework)
+    ├── index.html
+    ├── package.json
+    ├── map-source/        ← full India map file + SOURCE.md (where it came from)
+    │   └── lgd/           ← official LGD district list + table from LGD codes to our map (npm run lgd)
+    ├── scripts/
+    │   ├── prepare-map.mjs ← makes the small map file the site loads (npm run map)
+    │   └── prepare-lgd.mjs ← matches official LGD district codes to our map districts (npm run lgd)
+    ├── public/
+    │   ├── favicon.svg
+    │   └── data/          ← JSON the page reads (sample now, real feeds later)
+    │       ├── india-states.topo.json  ← state outlines for the map
+    │       ├── india-districts.json    ← district borders + names (loaded when zoomed in)
+    │       ├── neighbours.topo.json    ← neighbouring countries (Natural Earth, drawn under India)
+    │       ├── places.json             ← capitals, cities, towns, famous places, neighbour cities (edit to add more)
+    │       ├── areas.json              ← main areas inside each district (made by `npm run areas` from GeoNames; don't edit)
+    │       ├── stories.json
+    │       ├── alerts.json
+    │       ├── weather.json   ← weather badges for the map (SAMPLE now; see "Weather layer" below)
+    │       └── market.json
+    └── src/
+        ├── main.ts        ← starts the app
+        ├── app/           ← router and shared app state (language, data)
+        ├── lib/           ← small helpers (translations, HTML escaping, dates)
+        ├── data/          ← data types, list of states, data loader
+        ├── components/    ← pieces of the page (top bar, map, story card…)
+        │   ├── mapLayers.ts ← the list of map layers in the Layers panel (add new layers here)
+        │   └── weatherLayer.ts ← the Weather layer: badges, icons, detail card
+        ├── pages/         ← whole screens (home, state, search, info pages)
+        └── styles/        ← CSS
+```
+
+The `pipeline/` folder next to `web/` holds the small programs that fetch official data and write the JSON files in `web/public/data/`. `weather-warnings.mjs` copies official weather warnings from SACHET, and `weather-forecast.mjs` gets city and district weather from MET Norway. **They run on a free schedule on GitHub** (`.github/workflows/update-data.yml`): warnings every 30 minutes, weather every 3 hours. The latest `weather.json` is kept on the repo's `data` branch, and each run rebuilds the site and sends it to a private Cloudflare Pages site once the Cloudflare secrets are added (steps in `docs/hosting.md`).
+
+Code: https://github.com/dramaticlove8/india-monitor, licensed **AGPL-3.0**. The licence covers our own code only. Data from others keeps its own licence and credit: map data (udit-001/india-maps-data), Natural Earth, GeoNames (CC BY 4.0), MET Norway (CC BY 4.0), SACHET/NDMA alerts and the LGD district list.
+
+## Run it on your computer
+
+You need [Node.js](https://nodejs.org) 20 or newer.
+
+```powershell
+cd web
+npm install
+npm run dev
+```
+
+Then open the address it prints (usually http://localhost:5173).
+
+To make the files for hosting:
+
+```powershell
+npm run build
+```
+
+The finished site is written to `web/dist/`.
+
+If the map source file in `web/map-source/` changes, remake the small map file with:
+
+```powershell
+npm run map
+```
+
+## Weather layer
+
+Switch on **Weather** in the map's Layers panel. A badge with a sky icon and the temperature appears above each capital, and above big cities when you zoom in. Tap a badge for the high and low, chance of rain, humidity, source and update time. The badge edge shows cold (blue, below 10°), warm (orange, 28°+) and hot (red, 35°+).
+
+**Official warnings:** districts under an active weather warning are shaded by IMD's colour code: yellow (be aware), orange (be prepared), red (take action). If a district has several warnings, the highest colour wins. Tap a shaded district to see every warning for it, with the text exactly as issued, the issuer, valid from and until, and a link to the official warning. Warnings past their end time are never shown, and they disappear within a minute even if the page stays open. If a warning was issued only in English, the Hindi page shows the English text with a note.
+
+- Data: `web/public/data/weather.json` (`cities` for badges, `warnings` for district warnings). It is fetched only when someone switches the layer on. **Right now every value and every warning is SAMPLE, made up by hand for testing.** Districts are named `[state code, district name]` as spelled in `india-districts.json`.
+- Later, the scheduled job will rewrite the same file about once an hour, so visitors never call a weather service. If the data is more than 3 hours old, it is marked "old data".
+- Planned sources (to confirm terms first): IMD city API (official, needs IP whitelisting), MET Norway (free, commercial use allowed, CC BY 4.0, must credit). Open-Meteo is free for non-commercial use only. Official warnings will come from IMD / SACHET and be shown exactly as issued.
+- What a real SACHET alert contains (checked 27 Dec 2026): CAP 1.2 XML with the sender (state SDMA) and original issuer (for example IMD Chandigarh), the exact headline, description and instructions (often in English **and** Hindi), effective and expiry times, a severity word (Extreme / Severe / Moderate / Minor), and districts as **LGD codes**. `npm run lgd` turns LGD codes into our map districts (738 of 790 match; see `web/map-source/lgd/SOURCE.md`). The official matching from severity words to IMD colours is not confirmed yet, so real warnings are shaded in one neutral (lavender) colour and the card shows the severity word as issued.
+- `node pipeline/weather-warnings.mjs` fetches real warnings into `weather.json` (see `pipeline/README.md`). First live run on 27 Dec 2026, 8:49 pm IST: 100 alerts read, 14 current weather warnings kept (Punjab, Haryana, Chandigarh, Uttar Pradesh, Uttarakhand). The weather warnings in `weather.json` are now **real** (not SAMPLE), but they are a snapshot: they disappear as they expire, and new ones appear only when the job runs again. City temperatures are still SAMPLE.
+- **The base map is always on, never a Layers switch:** neighbouring countries, states, capitals and big cities, sea, bay and ocean names (Arabian Sea, Bay of Bengal, Indian Ocean, Laccadive Sea, Andaman Sea; gulfs and Palk Strait at 2× zoom) and India's island groups (Lakshadweep, with a dot for each main island, plus Andaman and Nicobar) show at every zoom. Districts and towns appear at 2×, famous places at 4×. The Layers panel holds only information layers (news, alerts, density, weather and the "Soon" ones).
+- **Main areas inside districts** (about 2,900 towns and big localities, up to 6 per district) appear from 4× zoom. They come from GeoNames (CC BY 4.0, credited under the map): see `web/map-source/geonames/SOURCE.md`. The file is fetched only when someone first zooms in that far.
+- **Weather for every district:** with Weather on, each district gets a badge from 2.8× zoom, and tapping anywhere inside a district opens its card (temperature, high/low, chance of rain, humidity, wind speed and direction). Cities show wind too. These numbers are **real**, from MET Norway (credited, CC BY 4.0), written by `pipeline/weather-forecast.mjs --contact https://github.com/dramaticlove8/india-monitor` (the public repo is the contact MET Norway requires). First live run: 27 Dec 2026, 9:43 pm IST, 768 requests, 0 failed, about 8 minutes. Until the job is scheduled (every 3 hours), the numbers are a snapshot and show "old data" after 7 hours. Rain is shown as the amount expected in the next 6 hours, because MET Norway gives no chance-of-rain % for India.
+- The weather keys under the map show only while Weather is on.
+
+## Rules we follow (from the draft)
+
+- Every story links to its source and shows when it was updated.
+- Never copy articles or photos; write our own short summary.
+- Disaster alerts are shown exactly as issued, and removed when they expire.
+- Market section explains news only: no prices, no buy or sell tips.
+- India Monitor uses its own code. World Monitor (AGPL) is only a source of ideas.

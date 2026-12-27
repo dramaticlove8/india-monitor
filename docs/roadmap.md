@@ -1,0 +1,80 @@
+# Roadmap
+
+Follows the build plan in the project draft. Tick items as they are done.
+
+## Week 3: sample page ← we are here
+
+- [x] Project folder and docs
+- [x] Home screen with example data marked "not live"
+  - [x] Top bar: logo, search, Hindi / English switch
+  - [x] Red alert strip (only when an alert is active)
+  - [x] India map: states shaded by number of stories, tap opens state page
+  - [x] Interactive dark map (World Monitor style): zoom and pan, story dots with a story card, pulsing outlines on states under a warning, layer switches. The simple tile map is kept as a fallback if the map file fails to load.
+  - [x] Neighbouring countries drawn under India (India's official outline always on top), with country names; their capitals and big cities appear when zoomed in.
+  - [x] Layers button and panel (World Monitor style), grouped list of layers. Weather, air quality, floods, earthquakes, elections, government, health, business, prices, farming, roads, rail and power are listed as "Soon". To add one, see `web/src/components/mapLayers.ts`.
+  - [x] Main areas inside districts from 4× zoom (GeoNames, CC BY 4.0, `npm run areas`)
+  - [x] Base map always on (not in Layers): sea, bay and ocean names, island group names, Lakshadweep island dots
+  - [x] Map details: clear state borders and national outline; capitals and big cities at normal size; district borders, district names and towns when zoomed in (2×+); famous and historic places at 4×+. Labels never overlap.
+  - [x] Top 10 today: one card per story
+  - [x] Market today: three lines plus upcoming events
+  - [x] Footer: sources, corrections, privacy, contact
+- [x] State pages
+- [x] News card: headline, two-line summary, state, topic, source, time, WhatsApp share
+- [ ] Show the page to 10 people and write down what they say
+
+## Weeks 4–5: real data
+
+- [ ] `pipeline/` folder: fetch RSS feeds, PIB releases, SACHET alerts every 15 minutes
+- [ ] Remove duplicates and group reports of the same event
+- [ ] Tag each story with a state and a topic
+- [ ] AI summary in Hindi and English, always with a source link
+- [ ] Human check for sensitive stories
+- [ ] Remove alerts when their official time ends
+
+## Later map layers (from the draft)
+
+- [ ] Fill in the "Soon" layers one by one, each with its own data file
+- [ ] Weather layer
+  - [x] Step 1: city badges (sky icon + temperature) at capitals, big cities when zoomed in; tap for details with source and time; cold/warm/hot badge edge. SAMPLE data in `weather.json`.
+  - [ ] Real city data from a credited source (IMD city API after IP whitelisting, or MET Norway), written by the scheduled job
+  - [x] Step 2: official district warnings on the map (yellow/orange/red shading, tap for exact text, issuer, validity, official link; expired ones never shown). SAMPLE warnings in `weather.json`.
+  - [x] Checked the real SACHET feed and 3 CAP alert files; official LGD district list matched to our map (738 of 790, `npm run lgd`)
+  - [x] Warnings job `pipeline/weather-warnings.mjs`: reads SACHET, fetches each CAP file (cached), keeps weather ones, drops old/cancelled/expired, turns LGD codes into our districts, writes `weather.json`. Tested offline on 3 real alerts.
+  - [x] Card shows severity word as issued, area, details, safety advice, issuer ("IMD Chandigarh, via Haryana SDMA"); real warnings without a colour are shaded lavender
+  - [x] Map keys show only while their own layer is on
+  - [x] First live run (27 Dec 2026, 8:49 pm IST): 14 real weather warnings in `weather.json`. The filter now needs a weather word (SACHET files stampede alerts under "Met"), and same-warning copies from IMD and a state agency are merged.
+  - [x] Weather for every district (badges from 2.8× zoom, tap a district for temp, wind, rain chance, humidity): SAMPLE numbers
+  - [x] Weather job for MET Norway built (`pipeline/weather-forecast.mjs`): cities + 726 districts, cached, credited
+  - [x] Public GitHub repo created (github.com/dramaticlove8/india-monitor, AGPL-3.0) and first live MET Norway run (27 Dec 2026, 9:43 pm IST): city and district weather is real, SAMPLE removed
+  - [x] Free schedule on GitHub Actions: warnings every 30 min, weather every 3 h, data kept on the `data` branch
+  - [ ] Cloudflare account + 2 GitHub secrets + Access login wall (user's steps, `docs/hosting.md`), then the site redeploys after each run
+  - [ ] Confirm from an official IMD/NDMA source how CAP severity words match IMD colours (until then show the word as issued)
+  - [ ] Parent districts for the 52 districts created after 2011 (from an official source), or a newer district map
+  - [ ] Later: rain by district, fog, cyclone track, monsoon line, forecast slider
+- [ ] Hindi names for districts (district names show in English for now)
+- [ ] More towns and famous places in `web/public/data/places.json`
+- [ ] More detailed borders for close zoom (the current source file is coarse)
+
+## Week 6: market section
+
+- [ ] Market news feeds and company announcements
+- [ ] Event calendar
+
+## Week 7: checks
+
+- [ ] Test on cheap phones and slow networks
+- [ ] Review every source's terms of use
+- [ ] Write privacy and corrections pages
+
+## Week 8: launch
+
+- [ ] Share with channel readers first
+
+## Open decisions
+
+- [ ] Final name and domain
+- [ ] First language (sample page does both, with a switch)
+- [ ] First audience
+- [ ] Who checks sensitive stories each day
+- [ ] All of India or three states first (sample page shows all)
+- [ ] Map boundaries: the map file (see `web/map-source/SOURCE.md`) follows India's official outline, but its licence is not stated. Before launch, confirm the licence and check it against Survey of India's official map, or switch to an officially sourced file.

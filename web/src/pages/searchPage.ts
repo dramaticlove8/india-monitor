@@ -1,0 +1,26 @@
+import type { AppData, Lang, Story } from '../data/types';
+import { getState } from '../data/states';
+import { storyList } from '../components/storyCard';
+import { esc } from '../lib/html';
+import { topicName, t } from '../lib/i18n';
+
+/** Matches in either language, plus state and topic names. */
+function matches(story: Story, q: string): boolean {
+  const state = getState(story.state);
+  const haystack = [
+    story.headline.en, story.headline.hi,
+    story.summary.en, story.summary.hi,
+    story.source.name,
+    state?.name.en, state?.name.hi,
+    topicName(story.topic, 'en'), topicName(story.topic, 'hi'),
+  ].join(' ').toLowerCase();
+  return q.toLowerCase().split(/\s+/).filter(Boolean).every((word) => haystack.includes(word));
+}
+
+export function searchPage(data: AppData, query: string, lang: Lang): string {
+  const results = query.trim() ? data.stories.filter((s) => matches(s, query)) : [];
+  return `
+    <a class="back" href="#/">${esc(t('back', lang))}</a>
+    <h1 class="page-head">${esc(t('searchTitle', lang))} “${esc(query)}”</h1>
+    ${results.length ? storyList(results, lang, { sample: data.sample }) : `<p class="empty">${esc(t('searchNone', lang))}</p>`}`;
+}

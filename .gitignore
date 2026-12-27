@@ -1,0 +1,17 @@
+node_modules/
+dist/
+.env
+.env.*
+*.log
+.DS_Store
+Thumbs.db
+~$*.docx
+
+# weather-warnings job: downloaded CAP alert files
+pipeline/.cache/
+
+# app-local settings for Claude Code (personal, not for the repo)
+.claude/settings.local.json
+
+# private planning documents (kept on this computer, not in the public repo)
+docs/India Monitor project draft*

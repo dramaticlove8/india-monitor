@@ -1,0 +1,990 @@
+import { geoContains, geoMercator, geoPath, type GeoPermissibleObjects } from 'd3-geo';
+import { select } from 'd3-selection';
+import { zoom, zoomIdentity, type D3ZoomEvent, type ZoomBehavior, type ZoomTransform } from 'd3-zoom';
+import { feature, mesh } from 'topojson-client';
+import type { Topology, GeometryCollection } from 'topojson-specification';
+import type { Feature, FeatureCollection, Geometry, MultiLineString } from 'geojson';
+import type { AppData, CityWeather, Lang, Story, WeatherData, WeatherWarning } from '../data/types';
+import { activeAlerts } from '../data/load';
+import { getState } from '../data/states';
+import { esc, formatTime, safeUrl } from '../lib/html';
+import { pick, t, topicName } from '../lib/i18n';
+import { countByState } from './indiaMap';
+import { MAP_LAYERS, bindLayersControl, layerOn, layersControl } from './mapLayers';
+import {
+  BADGE, activeWarnings, badgeSvg, badgeWidth, isStale, levelRank, loadWeather, topLevel, warnLegend, warnPop,
+  warnSourceLine, warnTip,
+  wxLegend, wxPop, wxSourceLine, wxTip,
+} from './weatherLayer';
+
+// Interactive dark map of India, in the spirit of World Monitor.
+//  - clear state borders and a bold national outline
+//  - zoom 1×:  capitals, major cities, state names
+//  - zoom 2×+: district borders, smaller cities and towns, then district names
+//  - zoom 4×+: famous and historic places
+// Labels never overlap: the most important ones win, the rest wait for more zoom.
+// Drawn with d3 from our own outline files, with no map tiles from outside.
+
+type StateProps = { code: string };
+type StatesTopo = Topology<{ states: GeometryCollection<StateProps> }>;
+type DistrictsFile = {
+  labels: [name: string, state: string, lon: number, lat: number][];
+  topo: Topology<{ districts: GeometryCollection<{ st: string }> }>;
+};
+type AreasFile = {
+  /** [English, Hindi ('' if none), lat, lon, state code, district] */
+  areas: [en: string, hi: string, lat: number, lon: number, st: string, district: string][];
+};
+type PlacesFile = {
+  cities: [en: string, hi: string, lat: number, lon: number, tier: 0 | 1 | 2 | 3][];
+  landmarks: [en: string, hi: string, lat: number, lon: number, kind: 'h' | 'r' | 'n' | 'm'][];
+  neighbourCountries: [code: string, en: string, hi: string, lat: number, lon: number][];
+  neighbourCities: [en: string, hi: string, lat: number, lon: number, capital: 0 | 1][];
+};
+type NeighboursTopo = Topology<{ countries: GeometryCollection<{ code: string }> }>;
+
+const W = 1000;
+const H = 1100;
+const MAX_ZOOM = 10;
+
+/** Zoom level at which each kind of label may appear. */
+const SHOW_AT = {
+  capital: 1,
+  city: 1,
+  state: 1,
+  districtLines: 1.8,
+  town: 2.2,
+  district: 2.8,
+  landmark: 4,
+  area: 4,
+  country: 1,
+  neighbourCapital: 1.8,
+  neighbourCity: 2.5,
+  weatherCapital: 1,
+  weatherCity: 1.8,
+  weatherDistrict: 2.8,
+};
+
+// ---------- data loading (each file is fetched once) ----------
+
+const cache = new Map<string, Promise<unknown>>();
+function getJson<T>(file: string): Promise<T> {
+  let p = cache.get(file) as Promise<T> | undefined;
+  if (!p) {
+    p = fetch(`./data/${file}`).then((r) => {
+      if (!r.ok) throw new Error(`${file}: ${r.status}`);
+      return r.json() as Promise<T>;
+    });
+    p.catch(() => cache.delete(file)); // allow a retry next time
+    cache.set(file, p);
+  }
+  return p;
+}
+
+function level(count: number, max: number): number {
+  if (count === 0 || max === 0) return 0;
+  return Math.max(1, Math.ceil((count / max) * 4));
+}
+
+/** Layers drawn by this file's own code. Every other layer gets an empty group to draw into. */
+const CORE_LAYERS = new Set(['news', 'alerts', 'density']);
+
+// ---------- the empty frame, drawn with the page ----------
+
+export function liveMapShell(data: AppData, lang: Lang): string {
+  return `
+    <section class="livemap" id="india-map" aria-labelledby="map-title">
+      <header class="livemap__head">
+        <h2 id="map-title"><span class="live-dot" aria-hidden="true"></span>${esc(t('mapTitle', lang))}</h2>
+        <span class="livemap__time">
+          ${data.sample ? '<span class="badge-sample">SAMPLE</span>' : ''}
+          ${esc(t('updated', lang))} ${esc(formatTime(data.generatedAt, lang))}
+        </span>
+      </header>
+      <div class="livemap__layers">${layersControl(lang)}</div>
+      <div class="livemap__stage">
+        <svg class="livemap__svg" viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMid meet" role="img"
+             aria-label="${esc(t('mapTitle', lang))}">
+          <text x="${W / 2}" y="${H / 2}" text-anchor="middle" class="livemap__loading">${esc(t('mapLoading', lang))}</text>
+        </svg>
+        <div class="livemap__zoom">
+          <button type="button" data-zoom="in" aria-label="${esc(t('zoomIn', lang))}">+</button>
+          <button type="button" data-zoom="out" aria-label="${esc(t('zoomOut', lang))}">−</button>
+          <button type="button" data-zoom="reset" aria-label="${esc(t('zoomReset', lang))}">⤢</button>
+        </div>
+        <div class="livemap__level" aria-live="polite"></div>
+        <div class="livemap__tip" hidden></div>
+        <div class="livemap__pop" hidden></div>
+      </div>
+      <ul class="livemap__legend">
+        <li><svg viewBox="-8 -8 16 16" aria-hidden="true"><path class="mk-cap0" d="${STAR}"/></svg>${esc(t('legendNational', lang))}</li>
+        <li><svg viewBox="-8 -8 16 16" aria-hidden="true"><circle class="mk-cap1" r="4.5"/><circle class="mk-cap1-in" r="1.8"/></svg>${esc(t('legendCapital', lang))}</li>
+        <li><svg viewBox="-8 -8 16 16" aria-hidden="true"><circle class="mk-city" r="3.5"/></svg>${esc(t('legendCity', lang))}</li>
+        <li><svg viewBox="-8 -8 16 16" aria-hidden="true"><rect class="mk-lm mk-lm--h" x="-3.5" y="-3.5" width="7" height="7" transform="rotate(45)"/></svg>${esc(t('legendHistoric', lang))}</li>
+        <li><svg viewBox="-8 -8 16 16" aria-hidden="true"><rect class="mk-lm mk-lm--r" x="-3.5" y="-3.5" width="7" height="7" transform="rotate(45)"/></svg>${esc(t('legendReligious', lang))}</li>
+        <li><svg viewBox="-8 -8 16 16" aria-hidden="true"><rect class="mk-lm mk-lm--n" x="-3.5" y="-3.5" width="7" height="7" transform="rotate(45)"/></svg>${esc(t('legendNature', lang))}</li>
+        <li><svg viewBox="-8 -8 16 16" aria-hidden="true"><path class="lg-state" d="M-7 0H7"/></svg>${esc(t('legendStateBorder', lang))}</li>
+        <li><svg viewBox="-8 -8 16 16" aria-hidden="true"><path class="lg-district" d="M-7 0H7"/></svg>${esc(t('legendDistrictBorder', lang))}</li>
+        <li><svg viewBox="-8 -8 16 16" aria-hidden="true"><rect class="lg-neighbour" x="-7" y="-5" width="14" height="10" rx="2"/></svg>${esc(t('legendNeighbour', lang))}</li>
+      </ul>
+      <div class="livemap__wx" hidden>
+        <div class="livemap__wxwarn" hidden></div>
+        ${wxLegend(lang)}
+        <p class="livemap__wxsrc"></p>
+      </div>
+      <p class="livemap__hint">${esc(t('mapHintFull', lang))}</p>
+      <p class="livemap__src">${esc(t('mapSource', lang))} ${esc(t('mapSourceNeighbours', lang))}</p>
+    </section>`;
+}
+
+/** Seas, bays, ocean and island groups: [English, Hindi, lat, lon, kind, zoom it appears at]. */
+const WATER: [string, string, number, number, 'sea' | 'island', number][] = [
+  ['Arabian Sea', 'अरब सागर', 14.8, 70.6, 'sea', 1],
+  ['Bay of Bengal', 'बंगाल की खाड़ी', 15.0, 88.0, 'sea', 1],
+  ['Indian Ocean', 'हिंद महासागर', 6.7, 85.5, 'sea', 1],
+  ['Laccadive Sea', 'लक्षद्वीप सागर', 8.0, 75.0, 'sea', 1],
+  ['Andaman Sea', 'अंडमान सागर', 9.9, 94.4, 'sea', 1],
+  ['Gulf of Mannar', 'मन्नार की खाड़ी', 8.6, 78.9, 'sea', 2],
+  ['Palk Strait', 'पाक जलडमरूमध्य', 10.1, 79.9, 'sea', 2],
+  ['Gulf of Kutch', 'कच्छ की खाड़ी', 22.65, 69.5, 'sea', 2],
+  ['Gulf of Khambhat', 'खंभात की खाड़ी', 21.4, 72.5, 'sea', 2],
+  ['Lakshadweep', 'लक्षद्वीप', 12.3, 71.5, 'island', 1],
+  ['Andaman Islands', 'अंडमान द्वीप समूह', 13.4, 94.2, 'island', 1],
+  ['Nicobar Islands', 'निकोबार द्वीप समूह', 7.6, 95.0, 'island', 1],
+];
+
+/**
+ * Lakshadweep's islands are far smaller than a pixel at full view, and the map
+ * source draws them as one speck. These are the main islands (approximate
+ * centres), drawn as dots that stay the same size on screen at every zoom.
+ */
+const LAKSHADWEEP_ISLANDS: [lat: number, lon: number][] = [
+  [10.567, 72.637], // Kavaratti
+  [10.85, 72.19], // Agatti
+  [10.94, 72.29], // Bangaram
+  [11.12, 72.73], // Amini
+  [11.22, 72.78], // Kadmat
+  [11.48, 73.0], // Kiltan
+  [11.69, 72.71], // Chetlat
+  [11.6, 72.18], // Bitra
+  [10.81, 73.68], // Andrott
+  [10.08, 73.65], // Kalpeni
+  [8.28, 73.05], // Minicoy
+];
+
+const STAR = 'M0-7L1.9-2.3 7-2.2 3-0.9 4.3 4.8 0 2.1-4.3 4.8-3-0.9-7-2.2-1.9-2.3Z';
+
+// ---------- labels ----------
+
+type LabelKind = 'cap0' | 'cap1' | 'city' | 'town' | 'area' | 'state' | 'district' | 'lm' | 'country' | 'ncap' | 'ncity' | 'sea' | 'island';
+
+interface Label {
+  x: number;
+  y: number;
+  text: string;
+  kind: LabelKind;
+  /** Lower number = more important, placed first. */
+  priority: number;
+  minK: number;
+  lmKind?: string;
+  el?: SVGGElement;
+  /** Text width in screen pixels (measured once). */
+  w?: number;
+  /** Which side of the marker the text sits on now. */
+  side?: Side;
+}
+
+type Side = 'r' | 'l' | 't' | 'b';
+const SIDES: Side[] = ['r', 'l', 't', 'b'];
+
+/** Screen box of a label's text and marker for a given side. */
+function labelBox(sx: number, sy: number, w: number, h: number, side: Side): [number, number, number, number] {
+  switch (side) {
+    case 'r': return [sx - 5, sy - h / 2, sx + 9 + w, sy + h / 2];
+    case 'l': return [sx - 9 - w, sy - h / 2, sx + 5, sy + h / 2];
+    case 't': return [sx - w / 2 - 2, sy - 7 - h, sx + w / 2 + 2, sy + 5];
+    case 'b': return [sx - w / 2 - 2, sy - 5, sx + w / 2 + 2, sy + 7 + h];
+  }
+}
+
+/** Just the text part of a label's box (no marker), used to keep text off story dots. */
+function textBox(sx: number, sy: number, w: number, h: number, side: Side): [number, number, number, number] {
+  switch (side) {
+    case 'r': return [sx + 7, sy - h / 2, sx + 9 + w, sy + h / 2];
+    case 'l': return [sx - 9 - w, sy - h / 2, sx - 7, sy + h / 2];
+    case 't': return [sx - w / 2 - 2, sy - 7 - h, sx + w / 2 + 2, sy - 7];
+    case 'b': return [sx - w / 2 - 2, sy + 7, sx + w / 2 + 2, sy + 7 + h];
+  }
+}
+
+function setSide(l: Label, side: Side) {
+  if (l.side === side) return;
+  l.side = side;
+  const text = l.el!.querySelector('text')!;
+  const attrs: Record<Side, [string, string, string]> = {
+    r: ['7', '0', 'start'],
+    l: ['-7', '0', 'end'],
+    t: ['0', '-11', 'middle'],
+    b: ['0', '12', 'middle'],
+  };
+  const [x, y, anchor] = attrs[side];
+  text.setAttribute('x', x);
+  text.setAttribute('y', y);
+  text.setAttribute('text-anchor', anchor);
+}
+
+const FONT: Record<LabelKind, { px: number; weight: number; style?: string }> = {
+  cap0: { px: 13, weight: 800 },
+  cap1: { px: 12, weight: 700 },
+  city: { px: 11, weight: 600 },
+  town: { px: 10, weight: 500 },
+  area: { px: 9.5, weight: 500 },
+  state: { px: 10, weight: 700 },
+  district: { px: 9.5, weight: 500, style: 'italic' },
+  lm: { px: 10, weight: 600 },
+  country: { px: 12, weight: 700 },
+  ncap: { px: 11, weight: 600 },
+  ncity: { px: 10, weight: 500 },
+  sea: { px: 11, weight: 600, style: 'italic' },
+  island: { px: 10, weight: 600, style: 'italic' },
+};
+const FAMILY = "system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'Noto Sans Devanagari', 'Nirmala UI', sans-serif";
+
+let measureCtx: CanvasRenderingContext2D | null = null;
+function textWidth(text: string, kind: LabelKind): number {
+  measureCtx ??= document.createElement('canvas').getContext('2d');
+  const f = FONT[kind];
+  if (!measureCtx) return text.length * f.px * 0.6;
+  measureCtx.font = `${f.style ?? ''} ${f.weight} ${f.px}px ${FAMILY}`;
+  const upper = kind === 'state' || kind === 'country';
+  const w = measureCtx.measureText(upper ? text.toUpperCase() : text).width;
+  return kind === 'state' || kind === 'country' || kind === 'sea' ? w * 1.15 : w; // letter spacing
+}
+
+function markerSvg(l: Label): string {
+  switch (l.kind) {
+    case 'cap0': return `<path class="mk-cap0" d="${STAR}"/>`;
+    case 'cap1': return '<circle class="mk-cap1" r="4.5"/><circle class="mk-cap1-in" r="1.8"/>';
+    case 'city': return '<circle class="mk-city" r="3.5"/>';
+    case 'town': return '<circle class="mk-town" r="2.5"/>';
+    case 'area': return '<circle class="mk-area" r="1.8"/>';
+    case 'ncap': return '<rect class="mk-ncap" x="-3.5" y="-3.5" width="7" height="7"/>';
+    case 'ncity': return '<circle class="mk-ncity" r="2.5"/>';
+    case 'lm': return `<rect class="mk-lm mk-lm--${l.lmKind}" x="-3.5" y="-3.5" width="7" height="7" transform="rotate(45)"/>`;
+    default: return '';
+  }
+}
+
+/** Area names sit centred on their point, with no marker. */
+function isCentred(kind: LabelKind): boolean {
+  return kind === 'state' || kind === 'district' || kind === 'country' || kind === 'sea' || kind === 'island';
+}
+
+function labelSvg(l: Label): string {
+  const centred = isCentred(l.kind);
+  return `<g class="pl pl--${l.kind}" display="none">${markerSvg(l)}<text ${centred ? 'text-anchor="middle"' : 'x="7"'} dy="0.35em">${esc(l.text)}</text></g>`;
+}
+
+// ---------- drawing ----------
+
+export async function mountLiveMap(
+  section: HTMLElement,
+  data: AppData,
+  lang: Lang,
+  onState: (code: string) => void,
+  onFail: () => void,
+): Promise<void> {
+  let topo: StatesTopo;
+  // Neighbours are optional: the map works without them.
+  const neighboursFile = getJson<NeighboursTopo>('neighbours.topo.json').catch((err) => {
+    console.error(err);
+    return null;
+  });
+  try {
+    topo = await getJson<StatesTopo>('india-states.topo.json');
+  } catch (err) {
+    console.error(err);
+    onFail();
+    return;
+  }
+  if (!section.isConnected) return; // page changed while loading
+
+  const fc = feature(topo, topo.objects.states) as FeatureCollection<Geometry, StateProps>;
+  const svgEl = section.querySelector<SVGSVGElement>('.livemap__svg')!;
+  const tip = section.querySelector<HTMLElement>('.livemap__tip')!;
+  const pop = section.querySelector<HTMLElement>('.livemap__pop')!;
+  const levelEl = section.querySelector<HTMLElement>('.livemap__level')!;
+
+  const projection = geoMercator().fitExtent([[24, 24], [W - 24, H - 24]], fc as GeoPermissibleObjects);
+  const path = geoPath(projection);
+  const project = (lon: number, lat: number) => projection([lon, lat]) ?? [0, 0];
+
+  const counts = countByState(data.stories);
+  const max = Math.max(0, ...counts.values());
+  const alerts = activeAlerts(data.alerts);
+  const alertStates = new Set(alerts.flatMap((a) => a.states));
+  const features = fc.features as Feature<Geometry, StateProps>[];
+
+  // States (fill only; borders are drawn once, on top, from the shared mesh)
+  const statePaths = features
+    .map((f) => {
+      const code = f.properties.code;
+      const s = getState(code);
+      const n = counts.get(code) ?? 0;
+      const name = s ? pick(s.name, lang) : code;
+      const island = code === 'AN' || code === 'LD' ? ' st--island' : '';
+      return `<path class="st l${level(n, max)}${island}" d="${path(f) ?? ''}" data-code="${esc(code)}"
+                tabindex="0" role="link" aria-label="${esc(name)}: ${n} ${esc(t(n === 1 ? 'storyCountOne' : 'storiesCount', lang))}"></path>`;
+    })
+    .join('');
+
+  const inner = mesh(topo, topo.objects.states, (a, b) => a !== b) as MultiLineString;
+  const outer = mesh(topo, topo.objects.states, (a, b) => a === b) as MultiLineString;
+
+  const alertPaths = features
+    .filter((f) => alertStates.has(f.properties.code))
+    .map((f) => `<path class="al" d="${path(f) ?? ''}"></path>`)
+    .join('');
+
+  // Story dots: at the story's place, or the state centre if it has none
+  const centres = new Map<string, [number, number]>();
+  for (const f of features) centres.set(f.properties.code, path.centroid(f));
+  const dotItems = data.stories
+    .filter((s) => s.place || centres.has(s.state))
+    .map((s) => ({ s, xy: s.place ? project(s.place.lon, s.place.lat) : centres.get(s.state)! }));
+  const dots = dotItems
+    .map(({ s, xy: [x, y] }) =>
+      `<g class="dot${s.rank <= 3 ? ' dot--top' : ''}" data-id="${esc(s.id)}" transform="translate(${x},${y})"
+          tabindex="0" role="button" aria-label="${esc(pick(s.headline, lang))}">
+         <circle class="dot__ring" r="13"></circle><circle class="dot__core" r="6"></circle>
+       </g>`)
+    .join('');
+
+  svgEl.innerHTML = `
+    <defs>
+      <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
+        <feGaussianBlur stdDeviation="2" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+      </filter>
+      <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+        <path d="M40 0H0V40" fill="none" class="gridline"/>
+      </pattern>
+    </defs>
+    <rect width="${W}" height="${H}" fill="url(#grid)"></rect>
+    <g class="zoomable">
+      <g class="neighbours"></g>
+      <g class="states">${statePaths}</g>
+      <g class="districts"></g>
+      <path class="border-state" d="${path(inner) ?? ''}"></path>
+      <path class="border-india" d="${path(outer) ?? ''}"></path>
+      <path class="isle-dots" d="${LAKSHADWEEP_ISLANDS.map(([lat, lon]) => {
+        const [x, y] = project(lon, lat);
+        return `M${x.toFixed(1)} ${y.toFixed(1)}h0`;
+      }).join('')}"></path>
+      <g class="alerts">${alertPaths}</g>
+      ${MAP_LAYERS.filter((l) => !CORE_LAYERS.has(l.id)).map((l) => `<g class="layer layer-${esc(l.id)}"></g>`).join('')}
+      <g class="places"></g>
+      <g class="dots">${dots}</g>
+    </g>`;
+
+  // Neighbouring countries, drawn underneath India. India's states are drawn
+  // on top of them, so India's official outline always wins where they overlap.
+  neighboursFile.then((nt) => {
+    if (!nt || !section.isConnected) return;
+    const countries = feature(nt, nt.objects.countries) as FeatureCollection<Geometry, { code: string }>;
+    svgEl.querySelector('.neighbours')!.innerHTML = countries.features
+      .map((f) => `<path class="nb" d="${path(f) ?? ''}" data-country="${esc(f.properties.code)}"></path>`)
+      .join('');
+  });
+
+  const g = svgEl.querySelector<SVGGElement>('.zoomable')!;
+  const placesG = svgEl.querySelector<SVGGElement>('.places')!;
+  const dotEls = [...svgEl.querySelectorAll<SVGGElement>('.dot')].map((el, i) => ({ el, xy: dotItems[i].xy }));
+
+  // ---- weather badges: weather.json is fetched the first time the layer is switched on
+  type Badge = { c: CityWeather; el: SVGGElement; x: number; y: number; w: number; minK: number };
+  let badges: Badge[] = [];
+  let weather: WeatherData | null = null;
+  /** Every badge's weather: the cities, then one per district. A badge's data-wx is its index here. */
+  let wxItems: CityWeather[] = [];
+  /** District shapes and their weather, for tapping a district when zoomed in. */
+  let wxDistricts: { f: Feature<Geometry>; c: CityWeather }[] = [];
+  let weatherRequested = false;
+
+  /** District weather rows → badge items at each district's label point. */
+  function districtWeather(d: WeatherData, dist: DistrictsFile): { items: CityWeather[]; shapes: { f: Feature<Geometry>; c: CityWeather }[] } {
+    if (!d.districts?.length) return { items: [], shapes: [] };
+    const features = (feature(dist.topo, dist.topo.objects.districts) as FeatureCollection<Geometry, { st: string }>).features;
+    const index = new Map(dist.labels.map(([name, st], i) => [`${st}|${name}`, i]));
+    const items: CityWeather[] = [];
+    const shapes: { f: Feature<Geometry>; c: CityWeather }[] = [];
+    for (const [st, name, tempC, minC, maxC, condition, rainMm, humidity, windKph, windDir] of d.districts) {
+      const i = index.get(`${st}|${name}`);
+      if (i === undefined) continue;
+      const [, , lon, lat] = dist.labels[i];
+      const state = getState(st);
+      const c: CityWeather = {
+        name: { en: name, hi: name }, lat, lon, tier: 3, tempC, minC, maxC, condition, rainMm, humidity, windKph, windDir,
+        place: `${t('wxDistrictOf', lang)} · ${state ? pick(state.name, lang) : st}`,
+      };
+      items.push(c);
+      shapes.push({ f: features[i], c });
+    }
+    return { items, shapes };
+  }
+
+  function ensureWeather() {
+    if (!layerOn.weather || weatherRequested) return;
+    weatherRequested = true;
+    loadWeather()
+      .then(async (d) => {
+        const dist = d.districts?.length ? await getJson<DistrictsFile>('india-districts.json') : null;
+        return { d, dist };
+      })
+      .then(({ d, dist }) => {
+        if (!section.isConnected) return;
+        weather = d;
+        const stale = isStale(d);
+        const fromDistricts = dist ? districtWeather(d, dist) : { items: [], shapes: [] };
+        wxItems = [...d.cities, ...fromDistricts.items];
+        wxDistricts = fromDistricts.shapes;
+        const items = wxItems.map((c, i) => ({ c, i, w: badgeWidth(c), xy: project(c.lon, c.lat) }));
+        const layerG = svgEl.querySelector<SVGGElement>('.layer-weather')!;
+        // Warned districts first (underneath), badges on top.
+        layerG.innerHTML = `<g class="wxw"></g><g class="wxb">${items.map(({ c, i, w }) => badgeSvg(c, i, w, stale, lang)).join('')}</g>`;
+        const els = layerG.querySelectorAll<SVGGElement>('.wx');
+        badges = items
+          .map(({ c, w, xy: [x, y] }, n) => ({
+            c, el: els[n], x, y, w,
+            minK: c.tier <= 1 ? SHOW_AT.weatherCapital : c.tier === 2 ? SHOW_AT.weatherCity : SHOW_AT.weatherDistrict,
+          }))
+          .sort((a, b) => a.c.tier - b.c.tier); // capitals get room first
+        section.querySelector('.livemap__wxsrc')!.innerHTML = wxSourceLine(d, lang);
+        drawWarnings();
+        scheduleUpdate();
+      })
+      .catch((err) => {
+        console.error(err);
+        weatherRequested = false;
+        section.querySelector('.livemap__wxsrc')!.textContent = t('wxLoadError', lang);
+      });
+  }
+
+  // ---- official warnings: districts shaded by the highest active level.
+  // Redrawn when a warning expires, so an ended warning disappears even if the page stays open.
+  let warnByDistrict = new Map<number, WeatherWarning[]>();
+  let districtLabels: DistrictsFile['labels'] = [];
+  let shownWarnIds: string | null = null;
+  function drawWarnings() {
+    if (!weather) return;
+    const active = activeWarnings(weather);
+    const ids = active.map((w) => w.id).join(',');
+    if (ids === shownWarnIds) return;
+    shownWarnIds = ids;
+    const warnG = svgEl.querySelector<SVGGElement>('.wxw')!;
+    const legendEl = section.querySelector<HTMLElement>('.livemap__wxwarn')!;
+    if (active.length === 0) {
+      warnG.innerHTML = '';
+      warnByDistrict = new Map();
+      legendEl.hidden = true;
+      return;
+    }
+    getJson<DistrictsFile>('india-districts.json')
+      .then((d) => {
+        if (!section.isConnected) return;
+        const districts = feature(d.topo, d.topo.objects.districts) as FeatureCollection<Geometry, { st: string }>;
+        const index = new Map(d.labels.map(([name, st], i) => [`${st}|${name.toLowerCase()}`, i]));
+        const byDistrict = new Map<number, WeatherWarning[]>();
+        for (const w of active) {
+          for (const [st, name] of w.districts) {
+            const i = index.get(`${st}|${name.toLowerCase()}`);
+            if (i === undefined) {
+              console.warn(`Warning ${w.id}: district not on the map: ${st} ${name}`);
+              continue;
+            }
+            byDistrict.set(i, [...(byDistrict.get(i) ?? []), w]);
+          }
+        }
+        warnG.innerHTML = [...byDistrict]
+          .map(([i, ws]) => ({ i, ws, level: topLevel(ws) }))
+          .sort((a, b) => levelRank(a.level) - levelRank(b.level)) // red drawn last, on top
+          .map(({ i, ws, level }) =>
+            `<path class="wxw-d wxw-d--${level}" d="${path(districts.features[i]) ?? ''}" data-d="${i}" tabindex="0" role="button"
+                   aria-label="${esc(d.labels[i][0])}: ${esc(ws.map((w) => (lang === 'hi' ? w.event.hi ?? w.event.en : w.event.en ?? w.event.hi) ?? '').join(', '))}"></path>`)
+          .join('');
+        warnByDistrict = byDistrict;
+        districtLabels = d.labels;
+        legendEl.innerHTML = `${warnLegend(active, lang)}<p class="livemap__wxwsrc">${warnSourceLine(weather!, lang)}</p>`;
+        legendEl.hidden = false;
+      })
+      .catch((err) => {
+        console.error(err);
+        shownWarnIds = null; // try again next time
+      });
+  }
+  const expiryTimer = window.setInterval(() => {
+    if (!section.isConnected) return window.clearInterval(expiryTimer);
+    drawWarnings();
+  }, 60_000);
+
+  function districtWarnings(target: Element): { name: string; stateName: string; ws: WeatherWarning[] } | null {
+    const i = target.closest('.wxw-d')?.getAttribute('data-d');
+    if (i == null) return null;
+    const ws = warnByDistrict.get(Number(i));
+    const label = districtLabels[Number(i)];
+    if (!ws || !label) return null;
+    const st = getState(label[1]);
+    return { name: label[0], stateName: st ? pick(st.name, lang) : '', ws };
+  }
+
+  // ---- labels: states now, cities and landmarks when places.json arrives,
+  //      districts when the visitor first zooms in
+  const labels: Label[] = [];
+  let transform: ZoomTransform = zoomIdentity;
+  let frame = 0;
+
+  function addLabels(list: Label[]) {
+    placesG.insertAdjacentHTML('beforeend', list.map(labelSvg).join(''));
+    const els = placesG.querySelectorAll<SVGGElement>('.pl');
+    const start = els.length - list.length;
+    list.forEach((l, i) => {
+      l.el = els[start + i];
+      l.w = textWidth(l.text, l.kind);
+    });
+    labels.push(...list);
+    labels.sort((a, b) => a.priority - b.priority);
+    scheduleUpdate();
+  }
+
+  // State names, for the larger states and UTs
+  addLabels(
+    features
+      .map((f) => getState(f.properties.code))
+      .filter((s) => s && (s.kind === 'state' || ['JK', 'LA'].includes(s.code)))
+      .map((s) => {
+        const [x, y] = centres.get(s!.code)!;
+        return { x, y, text: pick(s!.name, lang), kind: 'state' as const, priority: 3, minK: SHOW_AT.state };
+      }),
+  );
+
+  // Seas, bays and the ocean, and India's island groups: always part of the base map.
+  addLabels(
+    WATER.map(([en, hi, lat, lon, kind, minK]) => {
+      const [x, y] = project(lon, lat);
+      // The big seas and island names are basic map facts: they get room before city names.
+      return { x, y, text: lang === 'hi' ? hi : en, kind, priority: minK <= 1 ? 0.5 : 2, minK };
+    }),
+  );
+
+  const neighbourNames = new Map<string, string>();
+  getJson<PlacesFile>('places.json')
+    .then((p) => {
+      if (!section.isConnected) return;
+      for (const [code, en, hi] of p.neighbourCountries) neighbourNames.set(code, lang === 'hi' ? hi : en);
+      const tierKind: LabelKind[] = ['cap0', 'cap1', 'city', 'town'];
+      const tierPriority = [0, 1, 4, 6];
+      const tierMinK = [SHOW_AT.capital, SHOW_AT.capital, SHOW_AT.city, SHOW_AT.town];
+      addLabels([
+        ...p.cities.map(([en, hi, lat, lon, tier]) => {
+          const [x, y] = project(lon, lat);
+          return { x, y, text: lang === 'hi' ? hi : en, kind: tierKind[tier], priority: tierPriority[tier], minK: tierMinK[tier] };
+        }),
+        ...p.landmarks.map(([en, hi, lat, lon, kind]) => {
+          const [x, y] = project(lon, lat);
+          return { x, y, text: lang === 'hi' ? hi : en, kind: 'lm' as const, lmKind: kind, priority: 5, minK: SHOW_AT.landmark };
+        }),
+        ...p.neighbourCountries.map(([, en, hi, lat, lon]) => {
+          const [x, y] = project(lon, lat);
+          return { x, y, text: lang === 'hi' ? hi : en, kind: 'country' as const, priority: 3.5, minK: SHOW_AT.country };
+        }),
+        ...p.neighbourCities.map(([en, hi, lat, lon, capital]) => {
+          const [x, y] = project(lon, lat);
+          return capital
+            ? { x, y, text: lang === 'hi' ? hi : en, kind: 'ncap' as const, priority: 4.5, minK: SHOW_AT.neighbourCapital }
+            : { x, y, text: lang === 'hi' ? hi : en, kind: 'ncity' as const, priority: 6.5, minK: SHOW_AT.neighbourCity };
+        }),
+      ]);
+    })
+    .catch((err) => console.error(err));
+
+  let districtsRequested = false;
+  function loadDistricts() {
+    if (districtsRequested) return;
+    districtsRequested = true;
+    getJson<DistrictsFile>('india-districts.json')
+      .then((d) => {
+        if (!section.isConnected) return;
+        // Only borders between districts of the same state: state borders are drawn already.
+        const lines = mesh(d.topo, d.topo.objects.districts, (a, b) => a !== b && (a.properties as { st?: string })?.st === (b.properties as { st?: string })?.st);
+        svgEl.querySelector('.districts')!.innerHTML = `<path class="border-district" d="${path(lines as MultiLineString) ?? ''}"></path>`;
+        addLabels(
+          d.labels.map(([name, , lon, lat]) => {
+            const [x, y] = project(lon, lat);
+            return { x, y, text: name, kind: 'district' as const, priority: 7, minK: SHOW_AT.district };
+          }),
+        );
+      })
+      .catch((err) => {
+        console.error(err);
+        districtsRequested = false;
+      });
+  }
+
+  // ---- main areas inside districts (GeoNames), fetched the first time the visitor zooms in far
+  let areasRequested = false;
+  function loadAreas() {
+    if (areasRequested) return;
+    areasRequested = true;
+    getJson<AreasFile>('areas.json')
+      .then((a) => {
+        if (!section.isConnected) return;
+        addLabels(
+          a.areas.map(([en, hi, lat, lon]) => {
+            const [x, y] = project(lon, lat);
+            return { x, y, text: lang === 'hi' && hi ? hi : en, kind: 'area' as const, priority: 8, minK: SHOW_AT.area };
+          }),
+        );
+      })
+      .catch((err) => {
+        console.error(err);
+        areasRequested = false;
+      });
+  }
+
+  // ---- placing labels without overlaps
+
+  function scheduleUpdate() {
+    if (!frame) frame = requestAnimationFrame(update);
+  }
+
+  function update() {
+    frame = 0;
+    const ctm = svgEl.getScreenCTM();
+    if (!ctm || ctm.a === 0) return;
+    const px = ctm.a; // screen pixels per map unit at zoom 1
+    const s = 1 / px; // map units per screen pixel: keeps markers and text a fixed screen size
+    const k = transform.k;
+    const rect = svgEl.getBoundingClientRect();
+    const viewW = rect.width;
+    const viewH = rect.height;
+    const offX = ctm.e - rect.left; // includes letterboxing from preserveAspectRatio="meet"
+    const offY = ctm.f - rect.top;
+    const toScreen = (x: number, y: number): [number, number] => [
+      (transform.x + k * x) * px + offX,
+      (transform.y + k * y) * px + offY,
+    ];
+    const scale = `scale(${s / k})`;
+
+    // Story dots reserve their space first, so labels never cover a dot.
+    // Point labels try the right, left, top and bottom of their marker.
+    // A capital may sit over a story dot if there is no other room,
+    // but no label ever overlaps another label.
+    const taken = new BoxGrid(); // labels
+    const dotBoxes = new BoxGrid(); // story dots
+    const free = (b: [number, number, number, number]) => !taken.hits(...b) && !dotBoxes.hits(...b);
+    for (const d of dotEls) {
+      d.el.setAttribute('transform', `translate(${d.xy[0]},${d.xy[1]}) ${scale}`);
+      if (layerOn.news) {
+        const [sx, sy] = toScreen(d.xy[0], d.xy[1]);
+        dotBoxes.add(sx - 7, sy - 7, sx + 7, sy + 7);
+      }
+    }
+
+    // Weather badges sit just above their city, and come before labels,
+    // so a city's name moves beside or below its badge instead of under it.
+    for (const b of badges) {
+      let show = layerOn.weather && k >= b.minK;
+      if (show) {
+        const [sx, sy] = toScreen(b.x, b.y);
+        const box: [number, number, number, number] = [sx - b.w / 2 - 1, sy + BADGE.top - 1, sx + b.w / 2 + 1, sy + BADGE.bottom];
+        // Like capital names, a capital's badge may sit over a story dot if there is no other room
+        // (dots are drawn on top, so they stay clickable).
+        const inView = box[2] > 0 && box[0] < viewW && box[3] > 0 && box[1] < viewH;
+        show = inView && (free(box) || (b.c.tier <= 1 && !taken.hits(...box)));
+        if (show) taken.add(...box);
+      }
+      if (show) {
+        b.el.setAttribute('transform', `translate(${b.x},${b.y}) ${scale}`);
+        b.el.removeAttribute('display');
+      } else {
+        b.el.setAttribute('display', 'none');
+      }
+    }
+
+    for (const l of labels) {
+      if (!l.el) continue;
+      let show = k >= l.minK;
+      if (show) {
+        const [sx, sy] = toScreen(l.x, l.y);
+        const h = FONT[l.kind].px + 4;
+        const w = l.w ?? 40;
+        if (sx < -w || sx > viewW + w || sy < -h || sy > viewH + h) {
+          show = false;
+        } else if (isCentred(l.kind)) {
+          const box: [number, number, number, number] = [sx - w / 2 - 2, sy - h / 2, sx + w / 2 + 2, sy + h / 2];
+          show = free(box);
+          if (show) taken.add(...box);
+        } else {
+          const capital = l.kind === 'cap0' || l.kind === 'cap1';
+          let side = SIDES.find((sd) => !taken.hits(...labelBox(sx, sy, w, h, sd)) && !dotBoxes.hits(...textBox(sx, sy, w, h, sd)));
+          if (!side && capital) side = SIDES.find((sd) => !taken.hits(...labelBox(sx, sy, w, h, sd)));
+          show = side !== undefined;
+          if (side) {
+            setSide(l, side);
+            taken.add(...labelBox(sx, sy, w, h, side));
+          }
+        }
+      }
+      if (show) {
+        l.el.setAttribute('transform', `translate(${l.x},${l.y}) ${scale}`);
+        l.el.removeAttribute('display');
+      } else {
+        l.el.setAttribute('display', 'none');
+      }
+    }
+
+    svgEl.classList.toggle('show-districts', k >= SHOW_AT.districtLines);
+    levelEl.textContent = zoomLevelText(k, lang);
+  }
+
+  // ---- zoom and pan
+  const svg = select(svgEl);
+  const zb: ZoomBehavior<SVGSVGElement, unknown> = zoom<SVGSVGElement, unknown>()
+    .scaleExtent([1, MAX_ZOOM])
+    .translateExtent([[0, 0], [W, H]])
+    // Page scroll stays normal: wheel zooms only with Ctrl/⌘, and one finger
+    // pans the map only once it is zoomed in. Pinch always zooms.
+    .filter((e: Event) => {
+      if (e.type === 'wheel') return (e as WheelEvent).ctrlKey || (e as WheelEvent).metaKey;
+      if (e.type === 'touchstart') return (e as TouchEvent).touches.length > 1 || transform.k > 1;
+      return !(e as MouseEvent).button;
+    })
+    .on('zoom', (e: D3ZoomEvent<SVGSVGElement, unknown>) => {
+      transform = e.transform;
+      g.setAttribute('transform', transform.toString());
+      svgEl.style.touchAction = transform.k > 1 ? 'none' : 'pan-x pan-y';
+      if (transform.k >= SHOW_AT.districtLines - 0.3) loadDistricts();
+      if (transform.k >= SHOW_AT.area - 0.8) loadAreas();
+      hideTip();
+      scheduleUpdate();
+    });
+
+  svg.call(zb);
+  svgEl.style.touchAction = 'pan-x pan-y';
+  new ResizeObserver(scheduleUpdate).observe(svgEl);
+  applyLayers(section);
+  scheduleUpdate();
+
+  section.querySelector('.livemap__zoom')!.addEventListener('click', (e) => {
+    const b = (e.target as HTMLElement).closest<HTMLButtonElement>('[data-zoom]');
+    if (!b) return;
+    if (b.dataset.zoom === 'in') zb.scaleBy(svg, 1.6);
+    else if (b.dataset.zoom === 'out') zb.scaleBy(svg, 1 / 1.6);
+    else zb.transform(svg, zoomIdentity);
+  });
+
+  // ---- Layers panel
+  ensureWeather();
+  bindLayersControl(section, () => {
+    ensureWeather();
+    applyLayers(section);
+    scheduleUpdate();
+  });
+
+  // ---- hover tooltip (mouse only)
+  function hideTip() {
+    tip.hidden = true;
+  }
+  svgEl.addEventListener('pointermove', (e) => {
+    if (e.pointerType !== 'mouse') return;
+    const target = e.target as Element;
+    const code = target.closest('.st')?.getAttribute('data-code');
+    const dotId = target.closest('.dot')?.getAttribute('data-id');
+    const country = target.closest('.nb')?.getAttribute('data-country');
+    const wxIndex = target.closest('.wx')?.getAttribute('data-wx');
+    const warned = districtWarnings(target);
+    let html = '';
+    if (wxIndex != null && weather) {
+      const c = wxItems[Number(wxIndex)];
+      if (c) html = wxTip(c, lang);
+    } else if (warned && !dotId) {
+      html = warnTip(warned.name, warned.ws, lang);
+    } else if (dotId) {
+      const s = data.stories.find((x) => x.id === dotId);
+      if (s) html = `<strong>${esc(pick(s.headline, lang))}</strong><span>${esc(placeName(s, lang))}</span>`;
+    } else if (code) {
+      const s = getState(code);
+      const n = counts.get(code) ?? 0;
+      html = `<strong>${esc(s ? pick(s.name, lang) : code)}</strong><span>${n} ${esc(t(n === 1 ? 'storyCountOne' : 'storiesCount', lang))}${alertStates.has(code) ? ` · ⚠ ${esc(t('alertTitle', lang))}` : ''}</span>`;
+    }
+    if (!html && country) {
+      const name = neighbourNames.get(country);
+      if (name) html = `<strong>${esc(name)}</strong><span>${esc(t('legendNeighbour', lang))}</span>`;
+    }
+    if (!html) return hideTip();
+    const box = section.querySelector('.livemap__stage')!.getBoundingClientRect();
+    tip.innerHTML = html;
+    tip.hidden = false;
+    const x = Math.min(e.clientX - box.left + 14, box.width - tip.offsetWidth - 8);
+    tip.style.transform = `translate(${Math.max(8, x)}px, ${e.clientY - box.top + 14}px)`;
+  });
+  svgEl.addEventListener('pointerleave', hideTip);
+
+  // ---- clicks: dot opens the story card, state opens its page
+  /** With Weather on and zoomed in to districts, tapping inside a district opens its weather. */
+  function districtAt(clientX: number, clientY: number): CityWeather | null {
+    if (!layerOn.weather || !wxDistricts.length || transform.k < SHOW_AT.weatherDistrict) return null;
+    const ctm = svgEl.getScreenCTM();
+    if (!ctm) return null;
+    const pt = new DOMPoint(clientX, clientY).matrixTransform(ctm.inverse());
+    const [mx, my] = transform.invert([pt.x, pt.y]);
+    const lonLat = projection.invert?.([mx, my]);
+    if (!lonLat) return null;
+    return wxDistricts.find((x) => geoContains(x.f, lonLat))?.c ?? null;
+  }
+
+  function activate(target: Element, at?: { x: number; y: number }) {
+    const wxEl = target.closest('.wx');
+    if (wxEl && weather) {
+      const c = wxItems[Number(wxEl.getAttribute('data-wx'))];
+      if (c) showWxPop(c, wxEl);
+      return;
+    }
+    const dot = target.closest('.dot');
+    if (dot) {
+      const s = data.stories.find((x) => x.id === dot.getAttribute('data-id'));
+      if (s) showPop(s);
+      return;
+    }
+    const warned = districtWarnings(target);
+    if (warned && weather) {
+      hideTip();
+      clearActive();
+      pop.innerHTML = warnPop(warned.name, warned.stateName, warned.ws, weather, lang);
+      pop.hidden = false;
+      pop.querySelector<HTMLButtonElement>('.pop__close')!.focus();
+      target.closest('.wxw-d')!.classList.add('is-active');
+      return;
+    }
+    const code = target.closest('.st')?.getAttribute('data-code');
+    const inDistrict = at && code ? districtAt(at.x, at.y) : null;
+    if (inDistrict && weather) {
+      showWxPop(inDistrict, null);
+      return;
+    }
+    if (code) onState(code);
+  }
+  svgEl.addEventListener('click', (e) => activate(e.target as Element, { x: e.clientX, y: e.clientY }));
+  svgEl.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter' || e.key === ' ') {
+      e.preventDefault();
+      activate(e.target as Element);
+    }
+  });
+
+  function showPop(s: Story) {
+    hideTip();
+    const st = getState(s.state);
+    pop.innerHTML = `
+      <button type="button" class="pop__close" aria-label="${esc(t('close', lang))}">×</button>
+      <div class="pop__chips">
+        <span>${esc(placeName(s, lang))}</span><span>${esc(topicName(s.topic, lang))}</span>
+        ${data.sample ? '<span class="badge-sample">SAMPLE</span>' : ''}
+      </div>
+      <h3>${esc(pick(s.headline, lang))}</h3>
+      <p>${esc(pick(s.summary, lang))}</p>
+      ${s.confirmed ? '' : `<p class="pop__warn">${esc(t('unconfirmed', lang))}</p>`}
+      <div class="pop__meta">
+        <a href="${esc(safeUrl(s.source.url))}" target="_blank" rel="noopener noreferrer">${esc(s.source.name)} ↗</a>
+        <span>${esc(formatTime(s.updatedAt, lang))}</span>
+      </div>
+      ${st ? `<a class="pop__state" href="#/state/${esc(s.state)}">${esc(t('openState', lang))}: ${esc(pick(st.name, lang))} →</a>` : ''}`;
+    pop.hidden = false;
+    pop.querySelector<HTMLButtonElement>('.pop__close')!.focus();
+    clearActive();
+    svgEl.querySelector(`.dot[data-id="${CSS.escape(s.id)}"]`)?.classList.add('is-active');
+  }
+  function showWxPop(c: CityWeather, el: Element | null) {
+    hideTip();
+    clearActive();
+    pop.innerHTML = wxPop(c, weather!, lang);
+    pop.hidden = false;
+    pop.querySelector<HTMLButtonElement>('.pop__close')!.focus();
+    el?.classList.add('is-active');
+  }
+  function clearActive() {
+    svgEl.querySelectorAll('.dot.is-active, .wx.is-active, .wxw-d.is-active').forEach((d) => d.classList.remove('is-active'));
+  }
+
+  pop.addEventListener('click', (e) => {
+    if ((e.target as HTMLElement).closest('.pop__close')) closePop();
+  });
+  section.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') closePop();
+  });
+  function closePop() {
+    pop.hidden = true;
+    clearActive();
+  }
+}
+
+/** Short note in the map corner saying what this zoom level shows. */
+function zoomLevelText(k: number, lang: Lang): string {
+  if (k >= SHOW_AT.landmark) return t('levelLandmarks', lang);
+  if (k >= SHOW_AT.town) return t('levelTowns', lang);
+  return t('levelCities', lang);
+}
+
+/** Simple spatial grid of rectangles, to test label overlaps quickly. */
+class BoxGrid {
+  private cells = new Map<string, number[][]>();
+  private static SIZE = 64;
+
+  private keys(x0: number, y0: number, x1: number, y1: number): string[] {
+    const n = BoxGrid.SIZE;
+    const out: string[] = [];
+    for (let i = Math.floor(x0 / n); i <= Math.floor(x1 / n); i++) {
+      for (let j = Math.floor(y0 / n); j <= Math.floor(y1 / n); j++) out.push(`${i},${j}`);
+    }
+    return out;
+  }
+
+  add(x0: number, y0: number, x1: number, y1: number): void {
+    for (const key of this.keys(x0, y0, x1, y1)) {
+      const list = this.cells.get(key);
+      if (list) list.push([x0, y0, x1, y1]);
+      else this.cells.set(key, [[x0, y0, x1, y1]]);
+    }
+  }
+
+  hits(x0: number, y0: number, x1: number, y1: number): boolean {
+    for (const key of this.keys(x0, y0, x1, y1)) {
+      for (const b of this.cells.get(key) ?? []) {
+        if (x0 < b[2] && x1 > b[0] && y0 < b[3] && y1 > b[1]) return true;
+      }
+    }
+    return false;
+  }
+}
+
+function placeName(s: Story, lang: Lang): string {
+  if (s.place) return pick(s.place.name, lang);
+  const st = getState(s.state);
+  return st ? pick(st.name, lang) : t('national', lang);
+}
+
+function applyLayers(section: HTMLElement) {
+  const svg = section.querySelector('.livemap__svg')!;
+  svg.classList.toggle('hide-news', !layerOn.news);
+  svg.classList.toggle('hide-alerts', !layerOn.alerts);
+  svg.classList.toggle('hide-density', !layerOn.density);
+  // Every other layer draws into its own group, shown only while switched on.
+  for (const l of MAP_LAYERS) {
+    if (CORE_LAYERS.has(l.id)) continue;
+    svg.querySelector(`.layer-${l.id}`)?.setAttribute('display', layerOn[l.id] ? 'inline' : 'none');
+  }
+  section.querySelector<HTMLElement>('.livemap__wx')!.hidden = !layerOn.weather;
+  // Each map key shows only while its own layer is on.
+  section.querySelectorAll<HTMLElement>('.livemap__legend [data-layer]').forEach((li) => {
+    li.hidden = !layerOn[li.dataset.layer!];
+  });
+}

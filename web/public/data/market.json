@@ -1,0 +1,15 @@
+{
+  "sample": true,
+  "generatedAt": "2026-12-27T18:30:00+05:30",
+  "why": [
+    { "en": "Sensex and Nifty ended slightly higher, led by IT companies.", "hi": "सेंसेक्स और निफ़्टी आईटी कंपनियों के दम पर हल्की बढ़त के साथ बंद हुए।" },
+    { "en": "Global markets were positive after new US inflation data.", "hi": "अमेरिका में महंगाई के नए आंकड़ों के बाद वैश्विक बाज़ार सकारात्मक रहे।" },
+    { "en": "Banking shares stayed flat ahead of the RBI policy meeting.", "hi": "आरबीआई की नीति बैठक से पहले बैंकिंग शेयर स्थिर रहे।" }
+  ],
+  "events": [
+    { "date": "2027-01-12", "title": { "en": "Quarterly results season begins", "hi": "तिमाही नतीजों का दौर शुरू" } },
+    { "date": "2027-02-01", "title": { "en": "Union Budget", "hi": "केंद्रीय बजट" } },
+    { "date": "2027-02-05", "title": { "en": "RBI policy decision", "hi": "आरबीआई की नीति का फ़ैसला" } },
+    { "date": "2027-02-26", "title": { "en": "GDP data for October–December", "hi": "अक्टूबर–दिसंबर के जीडीपी आंकड़े" } }
+  ]
+}

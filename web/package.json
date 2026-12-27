@@ -1,0 +1,33 @@
+{
+  "name": "india-monitor-web",
+  "private": true,
+  "version": "0.1.0",
+  "description": "India Monitor website: news by state, alerts and market news in Hindi and English",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "map": "node scripts/prepare-map.mjs",
+    "lgd": "node scripts/prepare-lgd.mjs",
+    "areas": "node scripts/prepare-areas.mjs"
+  },
+  "devDependencies": {
+    "@types/d3-geo": "^3.1.1",
+    "@types/d3-selection": "^3.0.14",
+    "@types/d3-zoom": "^3.0.9",
+    "@types/topojson-client": "^3.1.5",
+    "@types/topojson-specification": "^1.0.5",
+    "topojson-server": "^3.0.1",
+    "topojson-simplify": "^3.0.3",
+    "typescript": "^5.6.0",
+    "vite": "^6.0.0",
+    "world-atlas": "^2.0.2"
+  },
+  "dependencies": {
+    "d3-geo": "^3.1.2",
+    "d3-selection": "^3.0.1",
+    "d3-zoom": "^3.0.1",
+    "topojson-client": "^3.1.0"
+  }
+}

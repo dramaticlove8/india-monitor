@@ -1,0 +1,190 @@
+import type { Bilingual, Lang } from '../data/types';
+import { esc } from '../lib/html';
+import { pick, t } from '../lib/i18n';
+
+// The list of map layers shown in the Layers panel.
+//
+// HOW TO ADD A NEW LAYER LATER (for example, weather):
+//   1. Find its entry below and set `ready: true`.
+//   2. In liveMap.ts, draw it inside the `<g class="layer-weather">` group that
+//      the map creates for every layer, and hide/show it in applyLayers().
+//      The group already exists and turns on and off with the panel switch.
+//   3. Put its data in public/data/ (for example weather.json).
+// Layers that are not ready show a "Soon" badge and cannot be switched on.
+//
+// The base map is NOT a layer and is always shown: neighbouring countries,
+// states, capitals and big cities, sea names and islands at every zoom;
+// districts, towns and famous places as you zoom in. (Project rule.)
+
+export type LayerGroup = 'core' | 'environment' | 'society' | 'economy' | 'infrastructure';
+
+export interface MapLayer {
+  id: string;
+  group: LayerGroup;
+  name: Bilingual;
+  /** One short line under the name. */
+  about: Bilingual;
+  /** Colour of the small swatch next to the name. */
+  colour: string;
+  /** false = shown as "Soon" and cannot be switched on yet. */
+  ready: boolean;
+  /** Switched on when the page first loads. */
+  defaultOn?: boolean;
+}
+
+export const LAYER_GROUPS: Record<LayerGroup, Bilingual> = {
+  core: { en: 'News and alerts', hi: 'ख़बरें और चेतावनियां' },
+  environment: { en: 'Weather and environment', hi: 'मौसम और पर्यावरण' },
+  society: { en: 'Politics and society', hi: 'राजनीति और समाज' },
+  economy: { en: 'Economy', hi: 'अर्थव्यवस्था' },
+  infrastructure: { en: 'Transport and infrastructure', hi: 'परिवहन और बुनियादी ढांचा' },
+};
+
+export const MAP_LAYERS: MapLayer[] = [
+  // ---- ready now
+  { id: 'news', group: 'core', ready: true, defaultOn: true, colour: '#ffb347',
+    name: { en: 'News', hi: 'ख़बरें' },
+    about: { en: 'Where today’s stories happened', hi: 'आज की ख़बरें कहां की हैं' } },
+  { id: 'alerts', group: 'core', ready: true, defaultOn: true, colour: '#ff4d4d',
+    name: { en: 'Official alerts', hi: 'आधिकारिक चेतावनियां' },
+    about: { en: 'States under an active warning', hi: 'जिन राज्यों में चेतावनी जारी है' } },
+  { id: 'density', group: 'core', ready: true, defaultOn: true, colour: '#2bb3a1',
+    name: { en: 'Story count', hi: 'ख़बरों की संख्या' },
+    about: { en: 'States shaded by number of stories', hi: 'ख़बरों की संख्या के हिसाब से रंग' } },
+
+  // ---- weather and later layers (weather is ready; the rest are "Soon")
+  { id: 'weather', group: 'environment', ready: true, colour: '#60a5fa',
+    name: { en: 'Weather', hi: 'मौसम' },
+    about: { en: 'Temperature and sky in big cities', hi: 'बड़े शहरों में तापमान और आसमान' } },
+  { id: 'air', group: 'environment', ready: false, colour: '#a78bfa',
+    name: { en: 'Air quality', hi: 'हवा की गुणवत्ता' },
+    about: { en: 'AQI in major cities', hi: 'बड़े शहरों में AQI' } },
+  { id: 'floods', group: 'environment', ready: false, colour: '#38bdf8',
+    name: { en: 'Floods and cyclones', hi: 'बाढ़ और चक्रवात' },
+    about: { en: 'Areas affected right now', hi: 'अभी प्रभावित इलाके' } },
+  { id: 'earthquakes', group: 'environment', ready: false, colour: '#f97316',
+    name: { en: 'Earthquakes', hi: 'भूकंप' },
+    about: { en: 'Recent earthquakes and their strength', hi: 'हाल के भूकंप और उनकी तीव्रता' } },
+
+  { id: 'elections', group: 'society', ready: false, colour: '#f472b6',
+    name: { en: 'Elections', hi: 'चुनाव' },
+    about: { en: 'Upcoming polls and results by state', hi: 'राज्यवार आगामी चुनाव और नतीजे' } },
+  { id: 'government', group: 'society', ready: false, colour: '#c084fc',
+    name: { en: 'Government updates', hi: 'सरकारी सूचनाएं' },
+    about: { en: 'Official notices by state', hi: 'राज्यवार आधिकारिक सूचनाएं' } },
+  { id: 'health', group: 'society', ready: false, colour: '#4ade80',
+    name: { en: 'Health', hi: 'स्वास्थ्य' },
+    about: { en: 'Health alerts and campaigns', hi: 'स्वास्थ्य चेतावनियां और अभियान' } },
+
+  { id: 'business', group: 'economy', ready: false, colour: '#facc15',
+    name: { en: 'Business news', hi: 'कारोबार की ख़बरें' },
+    about: { en: 'Company and industry news by place', hi: 'जगह के हिसाब से कंपनी और उद्योग की ख़बरें' } },
+  { id: 'prices', group: 'economy', ready: false, colour: '#fb923c',
+    name: { en: 'Fuel and food prices', hi: 'ईंधन और खाने के दाम' },
+    about: { en: 'Petrol, diesel and vegetable prices', hi: 'पेट्रोल, डीज़ल और सब्ज़ियों के दाम' } },
+  { id: 'farming', group: 'economy', ready: false, colour: '#84cc16',
+    name: { en: 'Farming and crops', hi: 'खेती और फ़सलें' },
+    about: { en: 'Sowing, harvest and mandi news', hi: 'बुआई, कटाई और मंडी की ख़बरें' } },
+
+  { id: 'roads', group: 'infrastructure', ready: false, colour: '#94a3b8',
+    name: { en: 'Roads and highways', hi: 'सड़कें और राजमार्ग' },
+    about: { en: 'Closures and traffic problems', hi: 'बंद रास्ते और यातायात की दिक़्क़तें' } },
+  { id: 'rail', group: 'infrastructure', ready: false, colour: '#e2e8f0',
+    name: { en: 'Railways and flights', hi: 'रेल और उड़ानें' },
+    about: { en: 'Delays and cancellations', hi: 'देरी और रद्द सेवाएं' } },
+  { id: 'power', group: 'infrastructure', ready: false, colour: '#fde047',
+    name: { en: 'Power and internet', hi: 'बिजली और इंटरनेट' },
+    about: { en: 'Power cuts and network outages', hi: 'बिजली कटौती और नेटवर्क बंद' } },
+];
+
+/** Which layers are switched on. Kept while the visitor moves between pages. */
+export const layerOn: Record<string, boolean> = Object.fromEntries(
+  MAP_LAYERS.map((l) => [l.id, l.ready && !!l.defaultOn]),
+);
+
+export function activeLayerCount(): number {
+  return MAP_LAYERS.filter((l) => l.ready && layerOn[l.id]).length;
+}
+
+/** The Layers button and its panel (hidden until opened). */
+export function layersControl(lang: Lang): string {
+  const groups = (Object.keys(LAYER_GROUPS) as LayerGroup[])
+    .map((g) => {
+      const items = MAP_LAYERS.filter((l) => l.group === g)
+        .map(
+          (l) => `
+          <li>
+            <button type="button" class="lyr" data-layer="${esc(l.id)}" role="switch"
+                    aria-checked="${l.ready && layerOn[l.id]}" ${l.ready ? '' : 'aria-disabled="true"'}>
+              <i class="lyr__sw" style="--c:${esc(l.colour)}" aria-hidden="true"></i>
+              <span class="lyr__text">
+                <span class="lyr__name">${esc(pick(l.name, lang))}</span>
+                <span class="lyr__about">${esc(pick(l.about, lang))}</span>
+              </span>
+              ${l.ready ? '<span class="lyr__toggle" aria-hidden="true"></span>' : `<span class="lyr__soon">${esc(t('layerSoon', lang))}</span>`}
+            </button>
+          </li>`,
+        )
+        .join('');
+      return `<li class="lyr-group"><h3>${esc(pick(LAYER_GROUPS[g], lang))}</h3><ul>${items}</ul></li>`;
+    })
+    .join('');
+
+  return `
+    <div class="layers">
+      <button type="button" class="layers__btn" aria-expanded="false" aria-controls="layers-panel">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2 1 8l11 6 11-6-11-6Zm0 14.2L3.3 11.5 1 12.8l11 6 11-6-2.3-1.3L12 16.2Zm0 4.6-8.7-4.7L1 17.4l11 6 11-6-2.3-1.3L12 20.8Z"/></svg>
+        ${esc(t('layersButton', lang))}
+        <span class="layers__count">${activeLayerCount()}</span>
+      </button>
+      <div class="layers__panel" id="layers-panel" hidden>
+        <div class="layers__head">
+          <strong>${esc(t('layersTitle', lang))}</strong>
+          <button type="button" class="layers__close" aria-label="${esc(t('close', lang))}">×</button>
+        </div>
+        <ul class="lyr-groups">${groups}</ul>
+        <p class="layers__note">${esc(t('layersNote', lang))}</p>
+      </div>
+    </div>`;
+}
+
+/** Opens/closes the panel and flips switches. onChange runs after a switch flips. */
+export function bindLayersControl(root: HTMLElement, onChange: () => void): void {
+  const btn = root.querySelector<HTMLButtonElement>('.layers__btn')!;
+  const panel = root.querySelector<HTMLElement>('.layers__panel')!;
+  const count = root.querySelector<HTMLElement>('.layers__count')!;
+
+  const open = (yes: boolean) => {
+    panel.hidden = !yes;
+    btn.setAttribute('aria-expanded', String(yes));
+  };
+
+  btn.addEventListener('click', () => open(panel.hidden));
+  root.querySelector('.layers__close')!.addEventListener('click', () => {
+    open(false);
+    btn.focus();
+  });
+  root.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && !panel.hidden) {
+      e.stopPropagation();
+      open(false);
+      btn.focus();
+    }
+  });
+  // Close when clicking anywhere else. Removed once this map leaves the page.
+  const onDocClick = (e: MouseEvent) => {
+    if (!root.isConnected) return document.removeEventListener('click', onDocClick);
+    if (!panel.hidden && !root.querySelector('.layers')!.contains(e.target as Node)) open(false);
+  };
+  document.addEventListener('click', onDocClick);
+
+  panel.addEventListener('click', (e) => {
+    const b = (e.target as HTMLElement).closest<HTMLButtonElement>('.lyr');
+    if (!b || b.getAttribute('aria-disabled') === 'true') return;
+    const id = b.dataset.layer!;
+    layerOn[id] = !layerOn[id];
+    b.setAttribute('aria-checked', String(layerOn[id]));
+    count.textContent = String(activeLayerCount());
+    onChange();
+  });
+}

@@ -1,0 +1,2240 @@
+{
+ "_note": "Weather for city badges and every map district, from MET Norway (pipeline/weather-forecast.mjs); do not edit by hand. cities: tempC now, minC/maxC = next 24 h low/high (worked out by us), condition (clear | partly | cloudy | haze | fog | rain | thunder | snow), rainMm = rain expected in the next 6 hours, humidity %, windKph, windDir (where the wind comes from). districts: [state, district, tempC, minC, maxC, condition, rainMm, humidity, windKph, windDir]. warnings: official weather warnings copied exactly as issued (pipeline/weather-warnings.mjs); warningsSample says whether they are SAMPLE.",
+ "sample": false,
+ "generatedAt": "2026-12-27T21:43:19+05:30",
+ "source": {
+  "name": "MET Norway",
+  "url": "https://api.met.no/"
+ },
+ "cities": [
+  {
+   "name": {
+    "en": "New Delhi",
+    "hi": "नई दिल्ली"
+   },
+   "lat": 28.6139,
+   "lon": 77.209,
+   "tier": 0,
+   "tempC": 17,
+   "minC": 15,
+   "maxC": 20,
+   "condition": "rain",
+   "rainMm": 6.1,
+   "humidity": 97,
+   "windKph": 6,
+   "windDir": "NW"
+  },
+  {
+   "name": {
+    "en": "Amaravati",
+    "hi": "अमरावती"
+   },
+   "lat": 16.515,
+   "lon": 80.516,
+   "tier": 1,
+   "tempC": 24,
+   "minC": 21,
+   "maxC": 31,
+   "condition": "partly",
+   "rainMm": 0,
+   "humidity": 69,
+   "windKph": 13,
+   "windDir": "SE"
+  },
+  {
+   "name": {
+    "en": "Itanagar",
+    "hi": "ईटानगर"
+   },
+   "lat": 27.0844,
+   "lon": 93.6053,
+   "tier": 1,
+   "tempC": 17,
+   "minC": 16,
+   "maxC": 24,
+   "condition": "partly",
+   "rainMm": 0,
+   "humidity": 80,
+   "windKph": 3,
+   "windDir": "NW"
+  },
+  {
+   "name": {
+    "en": "Dispur",
+    "hi": "दिसपुर"
+   },
+   "lat": 26.1433,
+   "lon": 91.7898,
+   "tier": 1,
+   "tempC": 18,
+   "minC": 16,
+   "maxC": 25,
+   "condition": "partly",
+   "rainMm": 0,
+   "humidity": 93,
+   "windKph": 7,
+   "windDir": "S"
+  },
+  {
+   "name": {
+    "en": "Patna",
+    "hi": "पटना"
+   },
+   "lat": 25.5941,
+   "lon": 85.1376,
+   "tier": 1,
+   "tempC": 18,
+   "minC": 17,
+   "maxC": 22,
+   "condition": "rain",
+   "rainMm": 0.4,
+   "humidity": 92,
+   "windKph": 4,
+   "windDir": "NE"
+  },
+  {
+   "name": {
+    "en": "Raipur",
+    "hi": "रायपुर"
+   },
+   "lat": 21.2514,
+   "lon": 81.6296,
+   "tier": 1,
+   "tempC": 21,
+   "minC": 18,
+   "maxC": 27,
+   "condition": "partly",
+   "rainMm": 0,
+   "humidity": 81,
+   "windKph": 8,
+   "windDir": "E"
+  },
+  {
+   "name": {
+    "en": "Panaji",
+    "hi": "पणजी"
+   },
+   "lat": 15.4909,
+   "lon": 73.8278,
+   "tier": 1,
+   "tempC": 27,
+   "minC": 24,
+   "maxC": 33,
+   "condition": "clear",
+   "rainMm": 0,
+   "humidity": 64,
+   "windKph": 33,
+   "windDir": "N"
+  },
+  {
+   "name": {
+    "en": "Gandhinagar",
+    "hi": "गांधीनगर"
+   },
+   "lat": 23.2156,
+   "lon": 72.6369,
+   "tier": 1,
+   "tempC": 16,
+   "minC": 11,
+   "maxC": 25,
+   "condition": "clear",
+   "rainMm": 0,
+   "humidity": 47,
+   "windKph": 9,
+   "windDir": "NW"
+  },
+  {
+   "name": {
+    "en": "Chandigarh",
+    "hi": "चंडीगढ़"
+   },
+   "lat": 30.7333,
+   "lon": 76.7794,
+   "tier": 1,
+   "tempC": 15,
+   "minC": 12,
+   "maxC": 18,
+   "condition": "rain",
+   "rainMm": 8.9,
+   "humidity": 97,
+   "windKph": 10,
+   "windDir": "SE"
+  },
+  {
+   "name": {
+    "en": "Shimla",
+    "hi": "शिमला"
+   },
+   "lat": 31.1048,
+   "lon": 77.1734,
+   "tier": 1,
+   "tempC": 4,
+   "minC": 2,
+   "maxC": 10,
+   "condition": "rain",
+   "rainMm": 14.1,
+   "humidity": 93,
+   "windKph": 15,
+   "windDir": "SE"
+  },
+  {
+   "name": {
+    "en": "Ranchi",
+    "hi": "रांची"
+   },
+   "lat": 23.3441,
+   "lon": 85.3096,
+   "tier": 1,
+   "tempC": 18,
+   "minC": 16,
+   "maxC": 23,
+   "condition": "partly",
+   "rainMm": 0,
+   "humidity": 79,
+   "windKph": 4,
+   "windDir": "SW"
+  },
+  {
+   "name": {
+    "en": "Bengaluru",
+    "hi": "बेंगलुरु"
+   },
+   "lat": 12.9716,
+   "lon": 77.5946,
+   "tier": 1,
+   "tempC": 22,
+   "minC": 17,
+   "maxC": 27,
+   "condition": "clear",
+   "rainMm": 0,
+   "humidity": 62,
+   "windKph": 10,
+   "windDir": "E"
+  },
+  {
+   "name": {
+    "en": "Thiruvananthapuram",
+    "hi": "तिरुवनंतपुरम"
+   },
+   "lat": 8.5241,
+   "lon": 76.9366,
+   "tier": 1,
+   "tempC": 28,
+   "minC": 25,
+   "maxC": 31,
+   "condition": "clear",
+   "rainMm": 0,
+   "humidity": 77,
+   "windKph": 12,
+   "windDir": "NW"
+  },
+  {
+   "name": {
+    "en": "Bhopal",
+    "hi": "भोपाल"
+   },
+   "lat": 23.2599,
+   "lon": 77.4126,
+   "tier": 1,
+   "tempC": 20,
+   "minC": 16,
+   "maxC": 25,
+   "condition": "partly",
+   "rainMm": 0,
+   "humidity": 77,
+   "windKph": 6,
+   "windDir": "N"
+  },
+  {
+   "name": {
+    "en": "Mumbai",
+    "hi": "मुंबई"
+   },
+   "lat": 19.076,
+   "lon": 72.8777,
+   "tier": 1,
+   "tempC": 23,
+   "minC": 20,
+   "maxC": 30,
+   "condition": "clear",
+   "rainMm": 0,
+   "humidity": 43,
+   "windKph": 21,
+   "windDir": "N"
+  },
+  {
+   "name": {
+    "en": "Imphal",
+    "hi": "इंफाल"
+   },
+   "lat": 24.817,
+   "lon": 93.9368,
+   "tier": 1,
+   "tempC": 14,
+   "minC": 10,
+   "maxC": 20,
+   "condition": "partly",
+   "rainMm": 0,
+   "humidity": 79,
+   "windKph": 3,
+   "windDir": "N"
+  },
+  {
+   "name": {
+    "en": "Shillong",
+    "hi": "शिलांग"
+   },
+   "lat": 25.5788,
+   "lon": 91.8933,
+   "tier": 1,
+   "tempC": 11,
+   "minC": 10,
+   "maxC": 19,
+   "condition": "partly",
+   "rainMm": 0,
+   "humidity": 96,
+   "windKph": 4,
+   "windDir": "SW"
+  },
+  {
+   "name": {
+    "en": "Aizawl",
+    "hi": "आइज़ोल"
+   },
+   "lat": 23.7271,
+   "lon": 92.7176,
+   "tier": 1,
+   "tempC": 13,
+   "minC": 7,
+   "maxC": 21,
+   "condition": "partly",
+   "rainMm": 0,
+   "humidity": 90,
+   "windKph": 3,
+   "windDir": "S"
+  },
+  {
+   "name": {
+    "en": "Kohima",
+    "hi": "कोहिमा"
+   },
+   "lat": 25.6751,
+   "lon": 94.1086,
+   "tier": 1,
+   "tempC": 11,
+   "minC": 9,
+   "maxC": 18,
+   "condition": "partly",
+   "rainMm": 0,
+   "humidity": 74,
+   "windKph": 4,
+   "windDir": "SW"
+  },
+  {
+   "name": {
+    "en": "Bhubaneswar",
+    "hi": "भुवनेश्वर"
+   },
+   "lat": 20.2961,
+   "lon": 85.8245,
+   "tier": 1,
+   "tempC": 21,
+   "minC": 18,
+   "maxC": 28,
+   "condition": "partly",
+   "rainMm": 0,
+   "humidity": 91,
+   "windKph": 3,
+   "windDir": "S"
+  },
+  {
+   "name": {
+    "en": "Jaipur",
+    "hi": "जयपुर"
+   },
+   "lat": 26.9124,
+   "lon": 75.7873,
+   "tier": 1,
+   "tempC": 18,
+   "minC": 13,
+   "maxC": 21,
+   "condition": "clear",
+   "rainMm": 0,
+   "humidity": 88,
+   "windKph": 10,
+   "windDir": "NW"
+  },
+  {
+   "name": {
+    "en": "Gangtok",
+    "hi": "गंगटोक"
+   },
+   "lat": 27.3389,
+   "lon": 88.6065,
+   "tier": 1,
+   "tempC": 10,
+   "minC": 9,
+   "maxC": 17,
+   "condition": "cloudy",
+   "rainMm": 0,
+   "humidity": 77,
+   "windKph": 2,
+   "windDir": "NW"
+  },
+  {
+   "name": {
+    "en": "Chennai",
+    "hi": "चेन्नई"
+   },
+   "lat": 13.0827,
+   "lon": 80.2707,
+   "tier": 1,
+   "tempC": 26,
+   "minC": 24,
+   "maxC": 31,
+   "condition": "clear",
+   "rainMm": 0,
+   "humidity": 78,
+   "windKph": 15,
+   "windDir": "E"
+  },
+  {
+   "name": {
+    "en": "Hyderabad",
+    "hi": "हैदराबाद"
+   },
+   "lat": 17.385,
+   "lon": 78.4867,
+   "tier": 1,
+   "tempC": 22,
+   "minC": 18,
+   "maxC": 28,
+   "condition": "partly",
+   "rainMm": 0,
+   "humidity": 60,
+   "windKph": 7,
+   "windDir": "NE"
+  },
+  {
+   "name": {
+    "en": "Agartala",
+    "hi": "अगरतला"
+   },
+   "lat": 23.8315,
+   "lon": 91.2868,
+   "tier": 1,
+   "tempC": 18,
+   "minC": 16,
+   "maxC": 26,
+   "condition": "partly",
+   "rainMm": 0,
+   "humidity": 88,
+   "windKph": 6,
+   "windDir": "N"
+  },
+  {
+   "name": {
+    "en": "Lucknow",
+    "hi": "लखनऊ"
+   },
+   "lat": 26.8467,
+   "lon": 80.9462,
+   "tier": 1,
+   "tempC": 18,
+   "minC": 16,
+   "maxC": 23,
+   "condition": "partly",
+   "rainMm": 0,
+   "humidity": 94,
+   "windKph": 5,
+   "windDir": "N"
+  },
+  {
+   "name": {
+    "en": "Dehradun",
+    "hi": "देहरादून"
+   },
+   "lat": 30.3165,
+   "lon": 78.0322,
+   "tier": 1,
+   "tempC": 15,
+   "minC": 12,
+   "maxC": 18,
+   "condition": "cloudy",
+   "rainMm": 2.8,
+   "humidity": 69,
+   "windKph": 8,
+   "windDir": "NW"
+  },
+  {
+   "name": {
+    "en": "Kolkata",
+    "hi": "कोलकाता"
+   },
+   "lat": 22.5726,
+   "lon": 88.3639,
+   "tier": 1,
+   "tempC": 21,
+   "minC": 17,
+   "maxC": 26,
+   "condition": "partly",
+   "rainMm": 0,
+   "humidity": 86,
+   "windKph": 4,
+   "windDir": "NE"
+  },
+  {
+   "name": {
+    "en": "Srinagar",
+    "hi": "श्रीनगर"
+   },
+   "lat": 34.0837,
+   "lon": 74.7973,
+   "tier": 1,
+   "tempC": -1,
+   "minC": -6,
+   "maxC": 3,
+   "condition": "partly",
+   "rainMm": 0.3,
+   "humidity": 92,
+   "windKph": 5,
+   "windDir": "NE"
+  },
+  {
+   "name": {
+    "en": "Leh",
+    "hi": "लेह"
+   },
+   "lat": 34.1526,
+   "lon": 77.5771,
+   "tier": 1,
+   "tempC": -9,
+   "minC": -14,
+   "maxC": -1,
+   "condition": "snow",
+   "rainMm": 1.1,
+   "humidity": 54,
+   "windKph": 10,
+   "windDir": "NE"
+  },
+  {
+   "name": {
+    "en": "Sri Vijaya Puram",
+    "hi": "श्री विजयपुरम"
+   },
+   "lat": 11.6234,
+   "lon": 92.7265,
+   "tier": 1,
+   "tempC": 28,
+   "minC": 27,
+   "maxC": 30,
+   "condition": "partly",
+   "rainMm": 0,
+   "humidity": 71,
+   "windKph": 30,
+   "windDir": "E"
+  },
+  {
+   "name": {
+    "en": "Kavaratti",
+    "hi": "कवरत्ती"
+   },
+   "lat": 10.5669,
+   "lon": 72.642,
+   "tier": 1,
+   "tempC": 30,
+   "minC": 29,
+   "maxC": 30,
+   "condition": "partly",
+   "rainMm": 0,
+   "humidity": 72,
+   "windKph": 15,
+   "windDir": "NE"
+  },
+  {
+   "name": {
+    "en": "Puducherry",
+    "hi": "पुदुच्चेरी"
+   },
+   "lat": 11.9416,
+   "lon": 79.8083,
+   "tier": 1,
+   "tempC": 26,
+   "minC": 23,
+   "maxC": 29,
+   "condition": "clear",
+   "rainMm": 0.2,
+   "humidity": 77,
+   "windKph": 18,
+   "windDir": "NE"
+  },
+  {
+   "name": {
+    "en": "Daman",
+    "hi": "दमन"
+   },
+   "lat": 20.3974,
+   "lon": 72.8328,
+   "tier": 1,
+   "tempC": 23,
+   "minC": 19,
+   "maxC": 26,
+   "condition": "clear",
+   "rainMm": 0,
+   "humidity": 55,
+   "windKph": 23,
+   "windDir": "NE"
+  },
+  {
+   "name": {
+    "en": "Pune",
+    "hi": "पुणे"
+   },
+   "lat": 18.5204,
+   "lon": 73.8567,
+   "tier": 2,
+   "tempC": 22,
+   "minC": 18,
+   "maxC": 30,
+   "condition": "partly",
+   "rainMm": 0,
+   "humidity": 60,
+   "windKph": 4,
+   "windDir": "W"
+  },
+  {
+   "name": {
+    "en": "Ahmedabad",
+    "hi": "अहमदाबाद"
+   },
+   "lat": 23.0225,
+   "lon": 72.5714,
+   "tier": 2,
+   "tempC": 18,
+   "minC": 13,
+   "maxC": 25,
+   "condition": "clear",
+   "rainMm": 0,
+   "humidity": 38,
+   "windKph": 9,
+   "windDir": "NW"
+  },
+  {
+   "name": {
+    "en": "Nagpur",
+    "hi": "नागपुर"
+   },
+   "lat": 21.1458,
+   "lon": 79.0882,
+   "tier": 2,
+   "tempC": 23,
+   "minC": 18,
+   "maxC": 29,
+   "condition": "cloudy",
+   "rainMm": 0,
+   "humidity": 71,
+   "windKph": 1,
+   "windDir": "S"
+  },
+  {
+   "name": {
+    "en": "Kochi",
+    "hi": "कोच्चि"
+   },
+   "lat": 9.9312,
+   "lon": 76.2673,
+   "tier": 2,
+   "tempC": 29,
+   "minC": 26,
+   "maxC": 32,
+   "condition": "clear",
+   "rainMm": 0,
+   "humidity": 79,
+   "windKph": 9,
+   "windDir": "NW"
+  },
+  {
+   "name": {
+    "en": "Guwahati",
+    "hi": "गुवाहाटी"
+   },
+   "lat": 26.1445,
+   "lon": 91.7362,
+   "tier": 2,
+   "tempC": 18,
+   "minC": 17,
+   "maxC": 25,
+   "condition": "partly",
+   "rainMm": 0,
+   "humidity": 89,
+   "windKph": 7,
+   "windDir": "S"
+  },
+  {
+   "name": {
+    "en": "Varanasi",
+    "hi": "वाराणसी"
+   },
+   "lat": 25.3176,
+   "lon": 82.9739,
+   "tier": 2,
+   "tempC": 19,
+   "minC": 17,
+   "maxC": 25,
+   "condition": "cloudy",
+   "rainMm": 0,
+   "humidity": 93,
+   "windKph": 5,
+   "windDir": "E"
+  },
+  {
+   "name": {
+    "en": "Jammu",
+    "hi": "जम्मू"
+   },
+   "lat": 32.7266,
+   "lon": 74.857,
+   "tier": 2,
+   "tempC": 9,
+   "minC": 7,
+   "maxC": 15,
+   "condition": "partly",
+   "rainMm": 0,
+   "humidity": 98,
+   "windKph": 4,
+   "windDir": "NE"
+  },
+  {
+   "name": {
+    "en": "Amritsar",
+    "hi": "अमृतसर"
+   },
+   "lat": 31.634,
+   "lon": 74.8723,
+   "tier": 2,
+   "tempC": 11,
+   "minC": 5,
+   "maxC": 16,
+   "condition": "clear",
+   "rainMm": 0,
+   "humidity": 92,
+   "windKph": 5,
+   "windDir": "W"
+  },
+  {
+   "name": {
+    "en": "Jodhpur",
+    "hi": "जोधपुर"
+   },
+   "lat": 26.2389,
+   "lon": 73.0243,
+   "tier": 2,
+   "tempC": 16,
+   "minC": 10,
+   "maxC": 21,
+   "condition": "clear",
+   "rainMm": 0,
+   "humidity": 32,
+   "windKph": 13,
+   "windDir": "N"
+  },
+  {
+   "name": {
+    "en": "Visakhapatnam",
+    "hi": "विशाखापत्तनम"
+   },
+   "lat": 17.6868,
+   "lon": 83.2185,
+   "tier": 2,
+   "tempC": 23,
+   "minC": 20,
+   "maxC": 29,
+   "condition": "partly",
+   "rainMm": 0,
+   "humidity": 76,
+   "windKph": 12,
+   "windDir": "NE"
+  },
+  {
+   "name": {
+    "en": "Madurai",
+    "hi": "मदुरै"
+   },
+   "lat": 9.9252,
+   "lon": 78.1198,
+   "tier": 2,
+   "tempC": 26,
+   "minC": 22,
+   "maxC": 31,
+   "condition": "clear",
+   "rainMm": 0,
+   "humidity": 76,
+   "windKph": 17,
+   "windDir": "E"
+  },
+  {
+   "name": {
+    "en": "Jaisalmer",
+    "hi": "जैसलमेर"
+   },
+   "lat": 26.9157,
+   "lon": 70.9083,
+   "tier": 2,
+   "tempC": 11,
+   "minC": 7,
+   "maxC": 19,
+   "condition": "clear",
+   "rainMm": 0,
+   "humidity": 26,
+   "windKph": 8,
+   "windDir": "W"
+  },
+  {
+   "name": {
+    "en": "Kanpur",
+    "hi": "कानपुर"
+   },
+   "lat": 26.4499,
+   "lon": 80.3319,
+   "tier": 2,
+   "tempC": 19,
+   "minC": 16,
+   "maxC": 24,
+   "condition": "cloudy",
+   "rainMm": 0,
+   "humidity": 91,
+   "windKph": 9,
+   "windDir": "E"
+  },
+  {
+   "name": {
+    "en": "Indore",
+    "hi": "इंदौर"
+   },
+   "lat": 22.7196,
+   "lon": 75.8577,
+   "tier": 2,
+   "tempC": 21,
+   "minC": 16,
+   "maxC": 26,
+   "condition": "partly",
+   "rainMm": 0,
+   "humidity": 68,
+   "windKph": 5,
+   "windDir": "NW"
+  }
+ ],
+ "warnings": [
+  {
+   "id": "IN-1798363275063024_24",
+   "severity": "Severe",
+   "event": {
+    "en": "Thunderstorm, Lightning, and Hailstorm"
+   },
+   "text": {
+    "en": "Thunderstorm, Lightning, and Hailstorm is possible to occur  at a few places over Chandigarh, Ambala, Kaithal, Kurukshetra, Panchkula in next 24 hours."
+   },
+   "instruction": {
+    "en": "Please follow SDMA guidelines."
+   },
+   "issuedBy": "IMD Chandigarh, via Haryana SDMA",
+   "url": "https://sachet.ndma.gov.in/cap_public_website/FetchXMLFile?identifier=1798363275063024",
+   "issuedAt": "2026-12-27T15:05:31+05:30",
+   "validFrom": "2026-12-27T14:00:00+05:30",
+   "expiresAt": "2026-12-28T14:00:00+05:30",
+   "areaDesc": "4 districts of Haryana",
+   "districts": [
+    [
+     "HR",
+     "Panchkula"
+    ],
+    [
+     "HR",
+     "Ambala"
+    ],
+    [
+     "HR",
+     "Kurukshetra"
+    ],
+    [
+     "HR",
+     "Kaithal"
+    ]
+   ]
+  },
+  {
+   "id": "IN-1798363275928024_24",
+   "severity": "Severe",
+   "event": {
+    "en": "Dense Fog"
+   },
+   "text": {
+    "en": "Dense Fog is possible to occur at a few places over Charkhi Dadri, Jind, Mahendragarh, Rewari, Rohtak in next 24 hours."
+   },
+   "instruction": {
+    "en": "Please follow SDMA guidelines."
+   },
+   "issuedBy": "IMD Chandigarh, via Haryana SDMA",
+   "url": "https://sachet.ndma.gov.in/cap_public_website/FetchXMLFile?identifier=1798363275928024",
+   "issuedAt": "2026-12-27T15:04:32+05:30",
+   "validFrom": "2026-12-27T18:00:00+05:30",
+   "expiresAt": "2026-12-28T10:00:00+05:30",
+   "areaDesc": "5 districts of Haryana",
+   "districts": [
+    [
+     "HR",
+     "Mahendragarh"
+    ],
+    [
+     "HR",
+     "Charkhi Dadri"
+    ],
+    [
+     "HR",
+     "Rewari"
+    ],
+    [
+     "HR",
+     "Jind"
+    ],
+    [
+     "HR",
+     "Rohtak"
+    ]
+   ]
+  },
+  {
+   "id": "IN-1798363275279024_24",
+   "severity": "Extreme",
+   "event": {
+    "en": "Very Dense Fog"
+   },
+   "text": {
+    "en": "Very Dense Fog is possible to occur at a few places over Bhiwani, Fatehabad, Hisar, Sirsa in next 24 hours."
+   },
+   "instruction": {
+    "en": "Please follow SDMA guidelines."
+   },
+   "issuedBy": "IMD Chandigarh, via Haryana SDMA",
+   "url": "https://sachet.ndma.gov.in/cap_public_website/FetchXMLFile?identifier=1798363275279024",
+   "issuedAt": "2026-12-27T15:03:26+05:30",
+   "validFrom": "2026-12-27T18:00:00+05:30",
+   "expiresAt": "2026-12-28T10:00:00+05:30",
+   "areaDesc": "4 districts of Haryana",
+   "districts": [
+    [
+     "HR",
+     "Sirsa"
+    ],
+    [
+     "HR",
+     "Hisar"
+    ],
+    [
+     "HR",
+     "Bhiwani"
+    ],
+    [
+     "HR",
+     "Fatehabad"
+    ]
+   ]
+  },
+  {
+   "id": "IN-1798363273942036_36",
+   "severity": "Severe",
+   "event": {
+    "en": "Thunderstorm, Lightning, Hailstorm, and Heavy Rain"
+   },
+   "text": {
+    "en": "Thunderstorm, Lightning, Hailstorm, and Heavy Rain is possible to occur  at a few places over Gurdaspur, Hoshiarpur, Pathankot, Rupnagar in next 24 hours. If any Emergency Call 112 Punjab SDMA."
+   },
+   "instruction": {
+    "en": "Please follow SDMA guidelines."
+   },
+   "issuedBy": "IMD Chandigarh, via Punjab SDMA",
+   "url": "https://sachet.ndma.gov.in/cap_public_website/FetchXMLFile?identifier=1798363273942036",
+   "issuedAt": "2026-12-27T14:59:45+05:30",
+   "validFrom": "2026-12-27T14:00:00+05:30",
+   "expiresAt": "2026-12-28T14:00:00+05:30",
+   "areaDesc": "4 districts of Punjab",
+   "districts": [
+    [
+     "PB",
+     "Gurdaspur"
+    ],
+    [
+     "PB",
+     "Hoshiarpur"
+    ],
+    [
+     "PB",
+     "Pathankot"
+    ],
+    [
+     "PB",
+     "Rupnagar"
+    ]
+   ]
+  },
+  {
+   "id": "IN-1798363273228036_36",
+   "severity": "Severe",
+   "event": {
+    "en": "Dense Fog"
+   },
+   "text": {
+    "en": "Dense Fog is possible to occur at a few places over Amritsar, Barnala, Ferozepur, Ludhiana, Malerkotla, Moga, Sangrur, Tarn Taran, Charkhi Dadri, Jind, Mahendragarh, Rewari, Rohtak in next 24 hours. If any Emergency Call 112 Pujanb SDMA."
+   },
+   "instruction": {
+    "en": "Please follow SDMA guidelines."
+   },
+   "issuedBy": "IMD Chandigarh, via Punjab SDMA",
+   "url": "https://sachet.ndma.gov.in/cap_public_website/FetchXMLFile?identifier=1798363273228036",
+   "issuedAt": "2026-12-27T14:58:06+05:30",
+   "validFrom": "2026-12-27T18:00:00+05:30",
+   "expiresAt": "2026-12-28T10:00:00+05:30",
+   "areaDesc": "8 districts of Punjab",
+   "districts": [
+    [
+     "PB",
+     "Sangrur"
+    ],
+    [
+     "PB",
+     "Moga"
+    ],
+    [
+     "PB",
+     "Tarn Taran"
+    ],
+    [
+     "PB",
+     "Barnala"
+    ],
+    [
+     "PB",
+     "Ludhiana"
+    ],
+    [
+     "PB",
+     "Ferozepur"
+    ],
+    [
+     "PB",
+     "Amritsar"
+    ]
+   ],
+   "unmappedDistricts": [
+    "Malerkotla"
+   ]
+  },
+  {
+   "id": "IN-1798363272637036_36",
+   "severity": "Severe",
+   "event": {
+    "en": "Thunderstorm, Lightning, and Hailstorm"
+   },
+   "text": {
+    "en": "Thunderstorm, Lightning, and Hailstorm is possible to occur  at a few places over Fatehgarh Sahib, Jalandhar, Kapurthala, Patiala, S.A.S Nagar, Shahid Bhagat Singh Nagar in next 24 hours. If any Emergency Call 112 Punjab SDMA."
+   },
+   "instruction": {
+    "en": "Please follow SDMA guidelines."
+   },
+   "issuedBy": "IMD Chandigarh, via Punjab SDMA",
+   "url": "https://sachet.ndma.gov.in/cap_public_website/FetchXMLFile?identifier=1798363272637036",
+   "issuedAt": "2026-12-27T14:56:29+05:30",
+   "validFrom": "2026-12-27T14:00:00+05:30",
+   "expiresAt": "2026-12-28T14:00:00+05:30",
+   "areaDesc": "6 districts of Punjab",
+   "districts": [
+    [
+     "PB",
+     "Kapurthala"
+    ],
+    [
+     "PB",
+     "Jalandhar"
+    ],
+    [
+     "PB",
+     "Fatehgarh Sahib"
+    ],
+    [
+     "PB",
+     "Shahid Bhagat Singh Nagar"
+    ],
+    [
+     "PB",
+     "Patiala"
+    ],
+    [
+     "PB",
+     "S.A.S. Nagar"
+    ]
+   ]
+  },
+  {
+   "id": "IN-1798363272192036_36",
+   "severity": "Extreme",
+   "event": {
+    "en": "Very Dense Fog"
+   },
+   "text": {
+    "en": "Very Dense Fog is possible to occur at a few places over Bathinda, Faridkot, Fazilka, Mansa, Sri Muktsar Sahib in next 24 hours. If any Emergency Call 112 Punjab SDMA."
+   },
+   "instruction": {
+    "en": "Please follow SDMA guidelines."
+   },
+   "issuedBy": "IMD Chandigarh, via Punjab SDMA",
+   "url": "https://sachet.ndma.gov.in/cap_public_website/FetchXMLFile?identifier=1798363272192036",
+   "issuedAt": "2026-12-27T14:54:20+05:30",
+   "validFrom": "2026-12-27T18:00:00+05:30",
+   "expiresAt": "2026-12-28T10:00:00+05:30",
+   "areaDesc": "5 districts of Punjab",
+   "districts": [
+    [
+     "PB",
+     "Faridkot"
+    ],
+    [
+     "PB",
+     "Fazilka"
+    ],
+    [
+     "PB",
+     "Bathinda"
+    ],
+    [
+     "PB",
+     "Mansa"
+    ],
+    [
+     "PB",
+     "Sri Muktsar Sahib"
+    ]
+   ]
+  },
+  {
+   "id": "IN-1798363276939039_53",
+   "severity": "Severe",
+   "event": {
+    "en": "Thunderstorm, Lightning, and Hailstorm"
+   },
+   "text": {
+    "en": "Thunderstorm, Lightning, and Hailstorm is possible to occur  at a few places over Chandigarh, Fatehgarh Sahib, Jalandhar, Kapurthala, Patiala, S.A.S Nagar, Shahid Bhagat Singh Nagar, Ambala, Kaithal, Kurukshetra, Panchkula in next 24 hours."
+   },
+   "instruction": {
+    "en": "Please follow SDMA guidelines."
+   },
+   "issuedBy": "IMD Chandigarh",
+   "url": "https://sachet.ndma.gov.in/cap_public_website/FetchXMLFile?identifier=1798363276939039",
+   "issuedAt": "2026-12-27T14:50:36+05:30",
+   "validFrom": "2026-12-27T14:00:00+05:30",
+   "expiresAt": "2026-12-28T14:00:00+05:30",
+   "areaDesc": "Chandigarh",
+   "districts": [
+    [
+     "CH",
+     "Chandigarh"
+    ]
+   ]
+  },
+  {
+   "id": "IN-1798361269493013_13",
+   "severity": "Severe",
+   "event": {
+    "en": "Hailstorm"
+   },
+   "text": {
+    "en": "Hailstorm is possible to occur at a few places over Baghpat, Bijnor, Meerut, Moradabad, Muzaffarnagar, Saharanpur, Shamli in next 24 hours.",
+    "hi": "अगले 24 घंटों में बागपत, बिजनौर, मेरठ, मुरादाबाद, मुजफ्फरनगर, सहारनपुर और शामली के कुछ इलाकों में ओलावृष्टि हो सकती है।"
+   },
+   "instruction": {
+    "en": "Please follow SDMA guidelines."
+   },
+   "issuedBy": "IMD Lucknow, via Uttar Pradesh SDMA",
+   "url": "https://sachet.ndma.gov.in/cap_public_website/FetchXMLFile?identifier=1798361269493013",
+   "issuedAt": "2026-12-27T14:24:56+05:30",
+   "validFrom": "2026-12-27T14:14:00+05:30",
+   "expiresAt": "2026-12-28T14:14:00+05:30",
+   "areaDesc": "7 districts of Uttar Pradesh",
+   "districts": [
+    [
+     "UP",
+     "Muzaffarnagar"
+    ],
+    [
+     "UP",
+     "Bijnor"
+    ],
+    [
+     "UP",
+     "Meerut"
+    ],
+    [
+     "UP",
+     "Moradabad"
+    ],
+    [
+     "UP",
+     "Shamli"
+    ],
+    [
+     "UP",
+     "Baghpat"
+    ],
+    [
+     "UP",
+     "Saharanpur"
+    ]
+   ]
+  },
+  {
+   "id": "IN-1798361041791013_13",
+   "severity": "Extreme",
+   "event": {
+    "en": "Very Dense Fog"
+   },
+   "text": {
+    "hi": "अगले 24 घंटों में अमरोहा, बरेली, बिजनौर, बुलन्दशहर, गौतमबुद्ध नगर, मुरादाबाद, पीलीभीत, रामपुर, शाहजहाँपुर में कई स्थानों पर बहुत घना कोहरा छा सकता है।यदि आवश्यक हो तभी घर से बाहर निकले।",
+    "en": "Very Dense Fog is possible to occur at a few places over Amroha, Bareilly, Bijnor, Bulandshahr, Gautambuddha Nagar, Moradabad, Pilibhit, Rampur, Shahjahanpur in next 24 hours."
+   },
+   "instruction": {
+    "en": "Please follow SDMA guidelines."
+   },
+   "issuedBy": "IMD Lucknow, via Uttar Pradesh SDMA",
+   "url": "https://sachet.ndma.gov.in/cap_public_website/FetchXMLFile?identifier=1798361041791013",
+   "issuedAt": "2026-12-27T14:21:15+05:30",
+   "validFrom": "2026-12-27T14:09:00+05:30",
+   "expiresAt": "2026-12-28T14:09:00+05:30",
+   "areaDesc": "9 districts of Uttar Pradesh",
+   "districts": [
+    [
+     "UP",
+     "Gautam Buddha Nagar"
+    ],
+    [
+     "UP",
+     "Bulandshahr"
+    ],
+    [
+     "UP",
+     "Rampur"
+    ],
+    [
+     "UP",
+     "Pilibhit"
+    ],
+    [
+     "UP",
+     "Bijnor"
+    ],
+    [
+     "UP",
+     "Shahjahanpur"
+    ],
+    [
+     "UP",
+     "Moradabad"
+    ],
+    [
+     "UP",
+     "Amroha"
+    ],
+    [
+     "UP",
+     "Bareilly"
+    ]
+   ]
+  },
+  {
+   "id": "IN-1798360742231013_13",
+   "severity": "Severe",
+   "event": {
+    "en": "Dense Fog"
+   },
+   "text": {
+    "en": "Dense Fog is possible to occur at few places over Ambedkar Nagar, Azamgarh, Baghpat, Ballia, Deoria, Ghaziabad, Gorakhpur, Hapur, Kushinagar, Mau, Meerut, Muzaffarnagar, Saharanpur, Shamli in next 24 hours.",
+    "hi": "अगले 24 घंटों में आपके जनपद में कुछ स्थानों पर घना से बहुत घना कोहरा छा सकता है। यदि आवश्यक हो तभी घर से बाहर निकले, वाहन धीमी गति से चलाए।"
+   },
+   "instruction": {
+    "en": "Please follow SDMA guidelines."
+   },
+   "issuedBy": "IMD Lucknow, via Uttar Pradesh SDMA",
+   "url": "https://sachet.ndma.gov.in/cap_public_website/FetchXMLFile?identifier=1798360742231013",
+   "issuedAt": "2026-12-27T14:12:44+05:30",
+   "validFrom": "2026-12-27T13:52:00+05:30",
+   "expiresAt": "2026-12-28T13:52:00+05:30",
+   "areaDesc": "14 districts of Uttar Pradesh",
+   "districts": [
+    [
+     "UP",
+     "Deoria"
+    ],
+    [
+     "UP",
+     "Mau"
+    ],
+    [
+     "UP",
+     "Kushinagar"
+    ],
+    [
+     "UP",
+     "Muzaffarnagar"
+    ],
+    [
+     "UP",
+     "Hapur"
+    ],
+    [
+     "UP",
+     "Meerut"
+    ],
+    [
+     "UP",
+     "Gorakhpur"
+    ],
+    [
+     "UP",
+     "Shamli"
+    ],
+    [
+     "UP",
+     "Azamgarh"
+    ],
+    [
+     "UP",
+     "Baghpat"
+    ],
+    [
+     "UP",
+     "Ambedkar Nagar"
+    ],
+    [
+     "UP",
+     "Ghaziabad"
+    ],
+    [
+     "UP",
+     "Saharanpur"
+    ],
+    [
+     "UP",
+     "Ballia"
+    ]
+   ]
+  },
+  {
+   "id": "IN-1798347785502009_9",
+   "severity": "Moderate",
+   "event": {
+    "en": "Cold day conditions"
+   },
+   "text": {
+    "en": "(2026/12/27 10:17) Watch: Cold day conditions is likely to occur at isolated places over Almora, Bageshwar, Chamoli, Champawat, Dehradun, Haridwar, Nainital, Pauri Garhwal, Pithoragarh, Rudraprayag, Tehri Garhwal, Udham Singh Nagar, Uttarkashi districts in next 24 hours.",
+    "hi": "(2026/12/27 10:17)वाच:अगले 24 घंटो के दौरान आपके जनपद  में  कहीं कहीं शीत दिवस  की स्थिति रहने की संभावना है |"
+   },
+   "instruction": {
+    "en": "Please follow SDMA guidelines."
+   },
+   "issuedBy": "IMD Dehradun, via Uttarakhand SDMA",
+   "url": "https://sachet.ndma.gov.in/cap_public_website/FetchXMLFile?identifier=1798347785502009",
+   "issuedAt": "2026-12-27T10:37:42+05:30",
+   "validFrom": "2026-12-27T10:17:00+05:30",
+   "expiresAt": "2026-12-28T10:17:00+05:30",
+   "areaDesc": "13 districts of Uttarakhand",
+   "districts": [
+    [
+     "UK",
+     "Dehradun"
+    ],
+    [
+     "UK",
+     "Almora"
+    ],
+    [
+     "UK",
+     "Nainital"
+    ],
+    [
+     "UK",
+     "Rudraprayag"
+    ],
+    [
+     "UK",
+     "Uttarkashi"
+    ],
+    [
+     "UK",
+     "Pauri Garhwal"
+    ],
+    [
+     "UK",
+     "Champawat"
+    ],
+    [
+     "UK",
+     "Pithoragarh"
+    ],
+    [
+     "UK",
+     "Bageshwar"
+    ],
+    [
+     "UK",
+     "Chamoli"
+    ],
+    [
+     "UK",
+     "Tehri Garhwal"
+    ],
+    [
+     "UK",
+     "Udham Singh Nagar"
+    ],
+    [
+     "UK",
+     "Haridwar"
+    ]
+   ]
+  },
+  {
+   "id": "IN-1798347784044009_9",
+   "severity": "Moderate",
+   "event": {
+    "en": "Thunderstorm with Lightning"
+   },
+   "text": {
+    "hi": "(2026/12/27 10:17)वाच:अगले 24 घंटो के दौरान आपके जनपद  में  कहीं कहीं गर्जन के साथ आकाशीय बिजली चमकने एवं झोकेंदार हवाएं (30-40 kmph ) चलने की संभावना है |",
+    "en": "(2026/12/27 10:17) Watch: Thunderstorm accompanied with lightning and gusty wind (30-40 kmph) likely to occur at isolated places over Almora, Champawat, Haridwar, Nainital, Pauri Garhwal, Tehri Garhwal, Udham Singh Nagar districts in next 24 hours."
+   },
+   "instruction": {
+    "en": "Please follow SDMA guidelines."
+   },
+   "issuedBy": "IMD Dehradun, via Uttarakhand SDMA",
+   "url": "https://sachet.ndma.gov.in/cap_public_website/FetchXMLFile?identifier=1798347784044009",
+   "issuedAt": "2026-12-27T10:36:28+05:30",
+   "validFrom": "2026-12-27T10:17:00+05:30",
+   "expiresAt": "2026-12-28T10:17:00+05:30",
+   "areaDesc": "7 districts of Uttarakhand",
+   "districts": [
+    [
+     "UK",
+     "Almora"
+    ],
+    [
+     "UK",
+     "Nainital"
+    ],
+    [
+     "UK",
+     "Pauri Garhwal"
+    ],
+    [
+     "UK",
+     "Champawat"
+    ],
+    [
+     "UK",
+     "Tehri Garhwal"
+    ],
+    [
+     "UK",
+     "Udham Singh Nagar"
+    ],
+    [
+     "UK",
+     "Haridwar"
+    ]
+   ]
+  },
+  {
+   "id": "IN-1798347783676009_9",
+   "severity": "Severe",
+   "event": {
+    "en": "Heavy Rain"
+   },
+   "text": {
+    "en": "(2026/12/27 10:17) Alert: Heavy Rain/snow (at altitude 2700m and above) and Thunderstorm accompanied with lightning/hail/gusty wind (40-50 kmph) is likely to occur at isolated places over Bageshwar, Chamoli, Dehradun, Pithoragarh, Rudraprayag, Tehri and Uttarkashi districts in next 24 hours.",
+    "hi": "(2026/12/27 10:17)अलर्ट:अगले 24 घंटो के दौरान आपके जनपद में कहीं कहीं भारी वर्षा/बर्फ़बारी(2700mव अधिक ऊँचाई क्षेत्रों में)आकाशीय बिजली/ओलावृष्टि/ झोकेंदार हवाएं (40-50 kmph)चलने की संभावना |"
+   },
+   "instruction": {
+    "en": "Please follow SDMA guidelines."
+   },
+   "issuedBy": "IMD Dehradun, via Uttarakhand SDMA",
+   "url": "https://sachet.ndma.gov.in/cap_public_website/FetchXMLFile?identifier=1798347783676009",
+   "issuedAt": "2026-12-27T10:34:55+05:30",
+   "validFrom": "2026-12-27T10:17:00+05:30",
+   "expiresAt": "2026-12-28T10:17:00+05:30",
+   "areaDesc": "7 districts of Uttarakhand",
+   "districts": [
+    [
+     "UK",
+     "Dehradun"
+    ],
+    [
+     "UK",
+     "Rudraprayag"
+    ],
+    [
+     "UK",
+     "Uttarkashi"
+    ],
+    [
+     "UK",
+     "Pithoragarh"
+    ],
+    [
+     "UK",
+     "Bageshwar"
+    ],
+    [
+     "UK",
+     "Chamoli"
+    ],
+    [
+     "UK",
+     "Tehri Garhwal"
+    ]
+   ]
+  }
+ ],
+ "warningsSample": false,
+ "warningsSource": {
+  "name": "SACHET, National Disaster Management Authority (official CAP alerts)",
+  "url": "https://sachet.ndma.gov.in/"
+ },
+ "warningsUpdatedAt": "2026-12-27T20:49:09+05:30",
+ "credit": "Data from MET Norway (CC BY 4.0)",
+ "highLowNote": "High and low: worked out by India Monitor from MET Norway's hourly forecast for the next 24 hours (not the responsibility of MET Norway).",
+ "districts": [
+  ["MZ","Aizawl",15,11,23,"partly",0,82,2,"E"],
+  ["MZ","Champhai",13,9,21,"partly",0,71,3,"NE"],
+  ["MZ","Kolasib",18,15,25,"partly",0,88,2,"SE"],
+  ["MZ","Lawngtlai",15,11,24,"partly",0,83,3,"NE"],
+  ["MZ","Lunglei",17,13,24,"partly",0,83,5,"E"],
+  ["MZ","Mamit",17,13,22,"partly",0,80,2,"SE"],
+  ["MZ","Saiha",16,13,25,"partly",0,76,3,"E"],
+  ["MZ","Serchhip",15,11,25,"partly",0,88,2,"NE"],
+  ["MZ","Khawzawl",14,10,23,"partly",0,76,2,"E"],
+  ["MZ","Hnahthial",16,12,24,"partly",0,83,1,"NE"],
+  ["TN","Thiruvallur",24,22,29,"partly",0,89,10,"E"],
+  ["TN","Chennai",26,25,31,"clear",0,78,15,"NE"],
+  ["TN","Krishnagiri",20,17,26,"clear",0,77,8,"E"],
+  ["TN","Tiruvannamalai",24,22,29,"clear",0,76,12,"E"],
+  ["TN","Dharmapuri",22,19,28,"clear",0,70,10,"E"],
+  ["TN","Salem",23,19,30,"clear",0,72,11,"E"],
+  ["TN","Erode",24,19,30,"clear",0,67,7,"NE"],
+  ["TN","Nilgiris",14,12,21,"partly",0,80,9,"SE"],
+  ["TN","Namakkal",25,21,30,"clear",0,71,12,"NE"],
+  ["TN","Perambalur",24,23,29,"clear",0,79,13,"NE"],
+  ["TN","Coimbatore",25,21,31,"clear",0,65,14,"E"],
+  ["TN","Tiruchirappalli",25,23,30,"clear",0,77,17,"E"],
+  ["TN","Ariyalur",24,22,30,"clear",0,81,13,"NE"],
+  ["TN","Tiruppur",25,21,30,"clear",0,63,13,"E"],
+  ["TN","Thanjavur",24,23,30,"clear",0,83,13,"NE"],
+  ["TN","Karur",26,21,31,"clear",0,66,20,"E"],
+  ["TN","Thiruvarur",24,24,30,"clear",0,81,12,"NE"],
+  ["TN","Dindigul",24,21,29,"clear",0,72,9,"SE"],
+  ["TN","Madurai",26,22,31,"clear",0,75,17,"E"],
+  ["TN","Theni",26,21,31,"partly",0,69,9,"NE"],
+  ["TN","Virudhunagar",27,23,32,"clear",0,74,17,"E"],
+  ["TN","Thoothukkudi",26,23,31,"clear",0,79,16,"NE"],
+  ["TN","Kanyakumari",26,22,33,"clear",0,78,18,"E"],
+  ["TN","Viluppuram",24,23,30,"partly",0,81,9,"NE"],
+  ["TN","Cuddalore",24,23,30,"clear",0,82,12,"NE"],
+  ["TN","Pudukkottai",25,23,30,"clear",0,80,14,"NE"],
+  ["TN","Sivaganga",26,23,31,"partly",0,78,18,"NE"],
+  ["TN","Ramanathapuram",26,24,31,"clear",0,79,18,"NE"],
+  ["TN","Nagapattinam",24,24,29,"partly",0,83,11,"NE"],
+  ["TN","Kallakurichi",24,22,29,"clear",0,77,12,"NE"],
+  ["TN","Tenkasi",26,23,30,"rain",0.1,80,12,"E"],
+  ["TN","Tirunelveli",26,23,29,"partly",0.5,84,12,"NW"],
+  ["TN","Vellore",22,20,27,"clear",0,73,12,"E"],
+  ["TN","Ranipet",24,21,29,"clear",0,86,11,"E"],
+  ["TN","Tirupathur",19,16,25,"partly",0,76,7,"E"],
+  ["TN","Kancheepuram",24,22,30,"partly",0,80,12,"NE"],
+  ["TN","Chengalpattu",24,23,30,"clear",0,88,13,"NE"],
+  ["MP","Burhanpur",24,18,30,"partly",0,55,9,"E"],
+  ["MH","Gondia",21,18,28,"cloudy",0,80,6,"E"],
+  ["MH","Bhandara",21,18,28,"partly",0.2,80,2,"NE"],
+  ["MH","Jalgaon",23,18,29,"partly",0,68,10,"NW"],
+  ["CG","Mahasamund",20,17,26,"partly",0,77,8,"E"],
+  ["MH","Wardha",21,17,28,"cloudy",0,72,6,"NE"],
+  ["MH","Buldhana",23,18,30,"clear",0,44,11,"SE"],
+  ["GJ","Valsad",21,17,29,"clear",0,37,10,"NE"],
+  ["MH","Akola",24,19,30,"partly",0,54,13,"E"],
+  ["OD","Bhadrak",20,17,28,"partly",0,97,5,"SE"],
+  ["OD","Dhenkanal",20,17,27,"partly",0,85,7,"E"],
+  ["OD","Jajpur",20,17,27,"partly",0,92,4,"SE"],
+  ["OD","Subarnapur",21,18,27,"partly",0,79,10,"E"],
+  ["OD","Nuapada",20,17,25,"partly",0,77,4,"NW"],
+  ["OD","Balangir",21,17,27,"partly",0,76,10,"NE"],
+  ["MH","Nashik",20,17,27,"clear",0,52,9,"NE"],
+  ["OD","Boudh",18,16,26,"partly",0,83,10,"SE"],
+  ["MH","Gadchiroli",21,19,29,"cloudy",0,86,5,"NW"],
+  ["MH","Washim",23,19,29,"cloudy",0,53,13,"SE"],
+  ["OD","Cuttack",20,18,27,"partly",0,92,7,"SE"],
+  ["MH","Chandrapur",22,18,30,"cloudy",1.3,77,5,"E"],
+  ["MH","Yavatmal",23,18,30,"cloudy",0,69,11,"NE"],
+  ["OD","Kandhamal",17,14,26,"partly",0,83,9,"SE"],
+  ["MH","Jalna",24,19,30,"partly",0,45,11,"E"],
+  ["OD","Nayagarh",20,16,27,"partly",0,87,4,"E"],
+  ["CG","Uttar Bastar Kanker",21,17,28,"partly",0,72,8,"N"],
+  ["OD","Khordha",21,18,29,"partly",0,89,4,"SE"],
+  ["OD","Kalahandi",19,16,29,"partly",0,85,6,"E"],
+  ["OD","Jagatsinghpur",19,18,28,"partly",0,96,5,"NE"],
+  ["OD","Puri",20,18,28,"partly",0,95,4,"N"],
+  ["MH","Ahmednagar",23,18,29,"clear",0,65,10,"NW"],
+  ["OD","Nabarangapur",20,16,27,"partly",0,68,12,"NE"],
+  ["MH","Hingoli",23,18,29,"partly",0,60,11,"SE"],
+  ["OD","Rayagada",19,15,26,"partly",0,84,5,"E"],
+  ["MH","Nanded",23,19,30,"partly",0,68,12,"E"],
+  ["CG","Narayanpur",20,16,25,"partly",0,76,6,"NE"],
+  ["MH","Parbhani",24,19,31,"cloudy",0,46,10,"SE"],
+  ["MH","Pune",23,18,31,"clear",0,58,9,"W"],
+  ["MH","Beed",23,20,30,"clear",0,55,9,"SE"],
+  ["MH","Mumbai",23,20,30,"clear",0,43,21,"N"],
+  ["OD","Koraput",16,13,27,"partly",0,90,8,"S"],
+  ["AP","Srikakulam",20,18,28,"partly",0,91,5,"N"],
+  ["AP","Vizianagaram",21,17,27,"partly",0,87,7,"SE"],
+  ["MH","Latur",23,19,29,"partly",0,52,10,"E"],
+  ["MH","Osmanabad",23,19,30,"cloudy",0,49,10,"SE"],
+  ["OD","Malkangiri",22,19,30,"partly",0,76,4,"SW"],
+  ["MH","Solapur",26,20,31,"clear",0,46,12,"E"],
+  ["AP","Visakhapatnam",21,17,28,"partly",0,84,4,"N"],
+  ["KA","Bidar",23,20,30,"cloudy",0,58,13,"SE"],
+  ["MH","Satara",23,18,30,"clear",0,57,9,"N"],
+  ["MH","Ratnagiri",24,20,33,"clear",0,52,14,"N"],
+  ["KA","Kalaburagi",24,20,30,"partly",0,52,8,"E"],
+  ["MH","Sangli",24,19,30,"clear",0,51,15,"E"],
+  ["MH","Kolhapur",24,20,32,"clear",0,59,6,"W"],
+  ["AP","Krishna",24,20,31,"partly",0,69,12,"E"],
+  ["KA","Belagavi",25,20,31,"clear",0,50,13,"E"],
+  ["KA","Yadgir",24,21,31,"partly",0,56,6,"NE"],
+  ["KA","Bagalkote",25,20,31,"partly",0,49,12,"E"],
+  ["MH","Sindhudurg",25,21,33,"clear",0,63,13,"N"],
+  ["AP","Guntur",24,20,30,"partly",0,75,11,"SE"],
+  ["AP","East Godavari",22,19,30,"clear",0,88,8,"E"],
+  ["KA","Raichur",24,21,31,"partly",0,52,7,"NE"],
+  ["AP","Prakasam",24,21,30,"partly",0,83,15,"SE"],
+  ["AP","Kurnool",26,20,31,"partly",0,60,14,"SE"],
+  ["KA","Koppal",23,20,30,"partly",0,54,11,"E"],
+  ["KA","Gadag",24,20,30,"partly",0,48,11,"E"],
+  ["GA","North Goa",26,22,35,"clear",0,64,13,"NW"],
+  ["KA","Ballari",23,19,29,"partly",0,54,10,"E"],
+  ["KA","Dharwad",24,20,31,"partly",0,43,13,"E"],
+  ["KA","Uttara Kannada",27,22,35,"clear",0,57,10,"E"],
+  ["GA","South Goa",27,21,34,"clear",0,68,10,"N"],
+  ["KA","Haveri",24,20,31,"partly",0,44,13,"E"],
+  ["AP","Anantapur",25,20,30,"clear",0,55,14,"E"],
+  ["AP","S.P.S. Nellore",23,21,30,"partly",0,80,10,"E"],
+  ["KA","Chitradurga",23,18,30,"partly",0,53,12,"E"],
+  ["KA","Davanagere",24,20,32,"partly",0,49,12,"NE"],
+  ["KA","Shivamogga",24,20,32,"partly",0,52,13,"NE"],
+  ["KA","Udupi",27,23,35,"partly",0,82,5,"NW"],
+  ["KA","Chikkamagaluru",22,18,30,"clear",0,60,11,"E"],
+  ["KA","Chikkaballapura",20,16,27,"partly",0,69,10,"E"],
+  ["KA","Hassan",23,17,29,"partly",0,55,14,"NE"],
+  ["KA","Kolar",19,17,26,"clear",0,79,12,"E"],
+  ["KA","Bengaluru Rural",20,17,27,"clear",0,70,10,"E"],
+  ["KA","Dakshina Kannada",28,24,35,"partly",0,79,5,"S"],
+  ["KA","Bengaluru Urban",22,17,27,"clear",0,62,10,"E"],
+  ["KL","Kasaragod",26,23,33,"partly",0,88,5,"SE"],
+  ["KA","Kodagu",21,16,28,"cloudy",0,68,11,"NE"],
+  ["KA","Chamarajanagara",21,17,30,"partly",0,75,9,"E"],
+  ["KL","Wayanad",23,17,30,"clear",0,67,9,"E"],
+  ["KL","Kozhikode",26,22,33,"partly",0,88,6,"NE"],
+  ["KL","Malappuram",29,25,35,"partly",0,71,6,"W"],
+  ["KL","Palakkad",27,23,33,"clear",0,59,17,"E"],
+  ["KL","Thrissur",29,24,35,"partly",0,52,18,"E"],
+  ["KL","Idukki",21,17,27,"clear",0,73,14,"E"],
+  ["KL","Ernakulam",28,22,35,"clear",0,79,6,"NW"],
+  ["KL","Alappuzha",27,23,34,"partly",0,84,3,"SE"],
+  ["KL","Kottayam",27,24,33,"partly",0,87,3,"NE"],
+  ["KL","Pathanamthitta",25,22,32,"clear",0,73,8,"NE"],
+  ["KL","Kollam",28,24,32,"clear",0,69,19,"E"],
+  ["KL","Thiruvananthapuram",27,24,36,"clear",0,80,9,"NW"],
+  ["AP","West Godavari",23,20,30,"partly",0,78,12,"E"],
+  ["CG","Dakshin Bastar Dantewada",21,18,28,"partly",0,73,3,"SE"],
+  ["CG","Bastar",20,16,28,"partly",0,64,14,"E"],
+  ["CG","Kondagaon",20,16,27,"partly",0,65,10,"NE"],
+  ["CG","Gariaband",20,15,26,"partly",0,74,12,"E"],
+  ["CG","Raipur",21,18,27,"partly",0,74,8,"E"],
+  ["CG","Durg",21,18,27,"partly",0,82,6,"NE"],
+  ["MH","Thane",22,18,31,"clear",0,42,11,"NW"],
+  ["TS","Adilabad",21,18,28,"partly",0.5,81,8,"SE"],
+  ["TS","Hyderabad",22,18,28,"partly",0,60,7,"NE"],
+  ["TS","Jagtial",22,20,30,"partly",0.2,72,5,"SE"],
+  ["TS","Jangaon",23,18,27,"partly",0,66,6,"N"],
+  ["TS","Mulugu",24,20,30,"partly",0,65,5,"S"],
+  ["TS","Jogulamba Gadwal",26,21,31,"partly",0,54,13,"N"],
+  ["TS","Kamareddy",21,19,28,"partly",0,74,11,"E"],
+  ["TS","Karimnagar",23,19,29,"cloudy",0,75,4,"NW"],
+  ["TS","Khammam",25,21,30,"cloudy",0,65,13,"SE"],
+  ["TS","Komaram Bheem",21,19,29,"partly",0.6,82,3,"NW"],
+  ["TS","Mahabubabad",24,19,29,"cloudy",0,65,6,"E"],
+  ["TS","Mahabubnagar",22,18,29,"partly",0,64,11,"NE"],
+  ["TS","Mancherial",22,20,29,"cloudy",0,75,5,"NW"],
+  ["TS","Medak",21,18,28,"partly",0,73,6,"E"],
+  ["TS","Medchal Malkajgiri",21,18,27,"partly",0,67,8,"NE"],
+  ["TS","Nagarkurnool",25,19,30,"cloudy",0,58,14,"NE"],
+  ["TS","Nalgonda",25,20,29,"cloudy",0,64,9,"E"],
+  ["TS","Nirmal",23,19,29,"cloudy",1.8,68,10,"E"],
+  ["TS","Nizamabad",23,19,30,"cloudy",0.7,64,10,"SE"],
+  ["TS","Peddapalli",24,20,28,"cloudy",0,70,5,"NW"],
+  ["TS","Rajanna Sircilla",22,20,29,"cloudy",0,76,3,"S"],
+  ["TS","Ranga Reddy",20,18,27,"partly",0,65,10,"NE"],
+  ["TS","Sangareddy",21,19,28,"partly",0,69,9,"E"],
+  ["TS","Siddipet",20,17,27,"cloudy",0,77,3,"W"],
+  ["TS","Suryapet",25,20,29,"cloudy",0,59,8,"E"],
+  ["TS","Vikarabad",23,19,30,"partly",0,54,12,"E"],
+  ["TS","Wanaparthy",24,20,29,"partly",0,60,14,"NE"],
+  ["TS","Warangal Rural",23,19,28,"partly",0,75,5,"NE"],
+  ["TS","Warangal Urban",23,19,28,"partly",0,75,5,"NW"],
+  ["TS","Yadadri Bhuvanagiri",22,19,28,"partly",0,61,6,"N"],
+  ["WB","South 24 Parganas",20,17,27,"partly",0,84,4,"SE"],
+  ["GJ","Amreli",16,11,24,"clear",0,46,10,"N"],
+  ["OD","Angul",19,16,26,"partly",0,80,6,"S"],
+  ["GJ","Dang",18,15,28,"clear",0,52,4,"NE"],
+  ["CG","Dhamtari",20,17,26,"partly",0,81,8,"E"],
+  ["OD","Kendrapara",20,18,27,"partly",0,98,5,"E"],
+  ["DH","Dadra and Nagar Haveli",21,18,28,"clear",0,41,10,"NE"],
+  ["MH","Palghar",21,19,30,"clear",0,51,13,"N"],
+  ["OD","Ganjam",20,17,27,"partly",0,88,3,"SE"],
+  ["OD","Gajapati",16,14,25,"partly",0,98,5,"E"],
+  ["AP","Y.S.R. Kadapa",25,21,32,"clear",0,71,18,"E"],
+  ["KA","Tumakuru",22,17,30,"partly",0,55,10,"E"],
+  ["AP","Chittoor",21,18,27,"clear",0,75,14,"E"],
+  ["KA","Ramanagara",22,18,29,"clear",0,68,12,"E"],
+  ["KA","Mandya",22,17,29,"partly",0,62,9,"E"],
+  ["KA","Mysuru",24,18,30,"partly",0,59,14,"E"],
+  ["KL","Kannur",27,23,34,"partly",0,88,5,"E"],
+  ["PY","Puducherry",26,23,29,"clear",0.2,77,18,"NE"],
+  ["CG","Balod",20,18,27,"partly",0,84,5,"NE"],
+  ["TS","Bhadradri Kothagudem",23,20,29,"partly",0,75,6,"S"],
+  ["GJ","Vadodara",18,13,26,"clear",0,51,10,"NW"],
+  ["WB","Paschim Medinipur",20,16,27,"partly",0,84,3,"E"],
+  ["MP","Seoni",19,16,27,"cloudy",0,74,5,"SW"],
+  ["MP","Alirajpur",19,15,27,"clear",0,53,8,"NW"],
+  ["MP","Chhindwara",18,15,26,"cloudy",0,77,6,"S"],
+  ["MP","Harda",21,17,27,"partly",0,73,9,"E"],
+  ["MP","Khargone",22,17,29,"clear",0,66,6,"W"],
+  ["WB","Purba Medinipur",20,17,27,"partly",0,91,2,"S"],
+  ["OD","Mayurbhanj",17,15,24,"partly",0,78,6,"S"],
+  ["GJ","Bharuch",17,13,25,"clear",0,56,8,"N"],
+  ["OD","Sundargarh",20,17,26,"partly",0,71,8,"SE"],
+  ["CG","Kabeerdham",19,18,26,"partly",0,78,5,"NW"],
+  ["MP","Khandwa",22,18,29,"clear",0,71,11,"NE"],
+  ["GJ","Porbandar",16,13,24,"clear",0,46,15,"N"],
+  ["MP","Balaghat",19,17,26,"cloudy",0,81,4,"NE"],
+  ["GJ","Narmada",18,15,27,"clear",0,43,10,"N"],
+  ["MP","Barwani",21,17,27,"partly",0,48,9,"NW"],
+  ["CG","Janjgir Champa",20,18,26,"partly",0,76,9,"SE"],
+  ["MH","Nandurbar",21,17,28,"partly",0,49,5,"N"],
+  ["OD","Kendujhar",19,17,25,"partly",0,65,6,"S"],
+  ["OD","Balasore",20,16,28,"partly",0,94,5,"SW"],
+  ["OD","Jharsuguda",19,17,27,"partly",0,90,7,"SE"],
+  ["CG","Bametara",20,18,26,"cloudy",0,82,5,"N"],
+  ["CG","Rajnandgaon",20,18,27,"cloudy",0,83,7,"NE"],
+  ["MH","Amravati",22,17,28,"partly",0,58,10,"E"],
+  ["GJ","Surat",19,15,26,"clear",0,46,9,"N"],
+  ["MH","Dhule",22,18,28,"partly",0,43,10,"NW"],
+  ["GJ","Tapi",20,17,28,"clear",0,52,8,"NW"],
+  ["OD","Bargarh",21,17,26,"partly",0,75,8,"NE"],
+  ["MH","Nagpur",23,18,29,"cloudy",0,73,2,"S"],
+  ["CG","Baloda Bazar",20,17,25,"partly",0,74,10,"SE"],
+  ["CG","Mungeli",20,18,26,"partly",0,78,4,"N"],
+  ["GJ","Botad",17,12,24,"clear",0,44,10,"N"],
+  ["GJ","Chhota Udaipur",19,15,27,"clear",0,47,6,"N"],
+  ["GJ","Gir Somnath",18,15,26,"clear",0,43,15,"N"],
+  ["WB","Jhargram",19,16,27,"partly",0,88,5,"E"],
+  ["GJ","Rajkot",16,11,23,"clear",0,42,11,"N"],
+  ["GJ","Bhavnagar",17,13,24,"clear",0,43,12,"N"],
+  ["MP","Betul",19,16,26,"cloudy",0,62,11,"SE"],
+  ["GJ","Junagadh",18,12,24,"clear",0,39,12,"N"],
+  ["OD","Deogarh",20,17,25,"partly",0,72,3,"NE"],
+  ["GJ","Jamnagar",15,11,23,"clear",0,56,7,"NW"],
+  ["GJ","Devbhumi Dwarka",16,14,23,"clear",0,63,9,"NW"],
+  ["MH","Aurangabad",23,18,27,"cloudy",0,55,9,"NE"],
+  ["KA","Vijayapura",24,20,31,"partly",0,44,13,"E"],
+  ["CG","Bijapur",22,19,27,"partly",0,74,6,"NW"],
+  ["MH","Raigad",23,19,32,"clear",0,46,10,"N"],
+  ["CG","Raigarh",19,17,25,"partly",0,79,6,"E"],
+  ["CG","Bilaspur",19,17,26,"partly",0,78,5,"N"],
+  ["PY","Karaikal",26,25,29,"partly",0,76,19,"NE"],
+  ["PY","Mahe",28,25,32,"partly",0,84,8,"N"],
+  ["PY","Yanam",23,21,28,"partly",0,85,13,"E"],
+  ["OD","Sambalpur",19,18,26,"partly",0,76,9,"E"],
+  ["GJ","Navsari",20,16,28,"clear",0,41,8,"N"],
+  ["LD","Lakshadweep",30,29,30,"clear",0.4,72,13,"NE"],
+  ["DH","Daman",23,19,26,"clear",0,55,23,"NE"],
+  ["DH","Diu",21,17,27,"clear",0,54,22,"N"],
+  ["TS","Jayashankar Bhupalapally",24,20,29,"partly",0,68,5,"NW"],
+  ["TS","Narayanpet",24,21,30,"partly",0,58,13,"NE"],
+  ["CG","Sukma",21,18,27,"partly",0,79,5,"NW"],
+  ["AR","Upper Subansiri",3,1,13,"partly",0,87,3,"SW"],
+  ["AR","Anjaw",4,4,13,"partly",0,58,4,"N"],
+  ["AS","Tinsukia",18,14,25,"partly",0,70,3,"S"],
+  ["AS","Dhemaji",16,15,25,"partly",0,77,3,"NW"],
+  ["AR","Changlang",10,9,20,"partly",0,84,9,"SE"],
+  ["AS","Dibrugarh",16,14,25,"partly",0,88,3,"E"],
+  ["AR","Tawang",-1,-3,7,"cloudy",0,71,4,"N"],
+  ["AR","Papum Pare",8,6,15,"partly",0,85,4,"W"],
+  ["AS","Lakhimpur",17,15,24,"partly",0,78,2,"N"],
+  ["AR","Tirap",18,17,23,"partly",0,76,4,"SE"],
+  ["AS","Sivasagar",17,15,25,"partly",0,82,2,"NE"],
+  ["AS","Jorhat",17,14,25,"partly",0,86,3,"SE"],
+  ["NL","Mon",12,11,20,"partly",0,87,4,"SE"],
+  ["AS","Sonitpur",18,15,25,"partly",0,83,5,"NE"],
+  ["AS","Golaghat",18,16,25,"partly",0,79,2,"SW"],
+  ["NL","Longleng",12,9,21,"partly",0,91,4,"SE"],
+  ["NL","Mokokchung",16,12,23,"partly",0,84,4,"S"],
+  ["AS","Udalguri",18,14,25,"partly",0,77,4,"NW"],
+  ["AS","Chirang",19,17,24,"partly",0,70,2,"NW"],
+  ["AS","Baksa",19,16,25,"partly",0,66,4,"NE"],
+  ["AS","Nagaon",19,16,26,"partly",0,79,4,"NW"],
+  ["AS","Kokrajhar",19,16,24,"partly",0,79,4,"N"],
+  ["AS","Darrang",19,16,25,"partly",0,73,4,"N"],
+  ["NL","Tuensang",5,2,15,"fog",0,100,4,"N"],
+  ["AS","Barpeta",19,15,25,"partly",0,82,2,"S"],
+  ["AS","Nalbari",19,16,25,"partly",0,81,3,"E"],
+  ["AS","Morigaon",19,17,25,"partly",0,83,3,"SW"],
+  ["AS","Kamrup",19,17,25,"partly",0,85,4,"SW"],
+  ["AS","Bongaigaon",19,16,24,"partly",0,80,3,"W"],
+  ["AS","Dhubri",19,16,24,"partly",0,84,3,"N"],
+  ["AS","Kamrup Metropolitan",16,16,25,"partly",0,93,7,"S"],
+  ["NL","Kiphire",14,11,24,"partly",0,73,2,"NW"],
+  ["AS","Goalpara",18,16,25,"partly",0,92,5,"SW"],
+  ["ML","Ribhoi",16,14,22,"partly",0,89,7,"S"],
+  ["AS","Dima Hasao",16,14,24,"partly",0,87,5,"SW"],
+  ["MN","Kamjong",11,8,21,"fog",0,99,9,"NW"],
+  ["ML","West Khasi Hills",11,9,20,"fog",0,100,5,"SE"],
+  ["NL","Peren",6,4,16,"partly",0,87,5,"SE"],
+  ["MN","Senapati",12,9,23,"partly",0,83,3,"N"],
+  ["ML","East Jaintia Hills",14,11,21,"partly",0,88,5,"E"],
+  ["ML","East Khasi Hills",11,8,18,"fog",0,98,3,"N"],
+  ["MN","Tamenglong",13,11,21,"partly",0,76,2,"NE"],
+  ["ML","South Garo Hills",18,15,24,"partly",0,92,4,"N"],
+  ["AS","Cachar",19,17,26,"partly",0,82,4,"SE"],
+  ["MN","Imphal West",14,10,20,"partly",0,79,3,"N"],
+  ["AS","Karimganj",19,16,26,"partly",0,87,5,"NE"],
+  ["AS","Hailakandi",19,15,26,"partly",0,84,3,"SE"],
+  ["MN","Kakching",12,10,21,"partly",0,93,5,"S"],
+  ["MN","Bishnupur",14,10,21,"partly",0,84,4,"SW"],
+  ["MN","Chandel",12,8,20,"fog",0,100,5,"S"],
+  ["MN","Churachandpur",14,11,23,"partly",0,86,2,"NW"],
+  ["TR","North Tripura",18,16,26,"partly",0,86,2,"SE"],
+  ["TR","Dhalai",18,15,25,"partly",0,92,7,"NW"],
+  ["TR","Sipahijala",18,16,26,"partly",0,87,6,"N"],
+  ["TR","Gomati",18,15,25,"partly",0,89,7,"N"],
+  ["NL","Wokha",15,12,23,"partly",0,92,4,"SE"],
+  ["NL","Zunheboto",10,9,17,"partly",0,88,3,"SE"],
+  ["NL","Phek",16,15,25,"partly",0,93,3,"NW"],
+  ["ML","West Garo Hills",17,16,23,"partly",0,88,5,"E"],
+  ["ML","East Garo Hills",18,16,23,"partly",0,84,4,"SW"],
+  ["NL","Kohima",11,9,20,"partly",0,85,5,"SE"],
+  ["NL","Dimapur",19,17,24,"partly",0,73,3,"E"],
+  ["AR","East Siang",15,14,24,"partly",0,71,5,"NW"],
+  ["AR","Lohit",15,13,24,"partly",0,76,4,"NE"],
+  ["AR","Kurung Kumey",5,4,16,"partly",0,76,4,"W"],
+  ["AR","Lower Subansiri",9,8,18,"partly",0,75,4,"E"],
+  ["AR","East Kameng",12,9,21,"cloudy",0,71,5,"NW"],
+  ["AR","West Kameng",7,7,19,"cloudy",0,92,7,"W"],
+  ["ML","West Jaintia Hills",11,9,21,"partly",0,97,5,"SW"],
+  ["ML","South West Khasi Hills",12,11,19,"partly",0,89,4,"NE"],
+  ["ML","North Garo Hills",18,15,24,"partly",0,90,5,"S"],
+  ["ML","South West Garo Hills",19,17,25,"partly",0,85,4,"E"],
+  ["TR","Khowai",18,16,25,"partly",0,91,6,"NW"],
+  ["TR","West Tripura",19,16,26,"partly",0,86,6,"N"],
+  ["TR","South Tripura",19,16,24,"partly",0,89,7,"N"],
+  ["TR","Unokoti",18,15,26,"partly",0,91,4,"NE"],
+  ["AS","Charaideo",17,15,25,"partly",0,83,4,"SE"],
+  ["AS","Majuli",17,15,25,"partly",0,84,4,"E"],
+  ["AS","Biswanath",17,14,25,"partly",0,84,3,"N"],
+  ["AS","Hojai",19,15,25,"partly",0,76,4,"SE"],
+  ["AS","South Salmara Mankachar",18,17,25,"partly",0,84,5,"SE"],
+  ["AS","Karbi Anglong",18,16,23,"partly",0,76,4,"SW"],
+  ["AS","West Karbi Anglong",15,13,22,"partly",0,95,7,"SW"],
+  ["AR","Kra Daadi",10,8,20,"partly",0,83,2,"S"],
+  ["AR","Namsai",14,14,25,"partly",0,89,8,"S"],
+  ["AR","Longding",10,10,20,"partly",0,91,6,"SE"],
+  ["MN","Imphal East",13,10,20,"partly",0,94,5,"NE"],
+  ["MN","Jiribam",19,16,25,"partly",0,74,3,"SE"],
+  ["MN","Kangpokpi",9,7,17,"partly",0,83,5,"N"],
+  ["MN","Thoubal",13,11,21,"partly",0,97,4,"E"],
+  ["MN","Tengnoupal",15,12,21,"partly",0,88,4,"W"],
+  ["MN","Ukhrul",13,11,22,"partly",0,77,4,"S"],
+  ["MN","Noney",13,11,23,"partly",0,83,3,"SE"],
+  ["MN","Pherzawl",17,12,22,"partly",0,83,3,"S"],
+  ["AR","Upper Siang",9,8,20,"partly",0,79,2,"SE"],
+  ["AR","Lower Siang",15,14,21,"partly",0,65,3,"NW"],
+  ["AR","Upper Dibang Valley",-3,-6,10,"partly",0,71,7,"N"],
+  ["AR","Lower Dibang Valley",8,5,18,"partly",0,86,7,"NE"],
+  ["AR","Siang",10,10,19,"partly",0,74,5,"NE"],
+  ["AR","Shi Yomi",1,1,15,"fog",0,94,4,"N"],
+  ["AR","Pakke Kessang",16,14,21,"partly",0,82,3,"NE"],
+  ["AR","West Siang",13,11,21,"partly",0,58,4,"W"],
+  ["AR","Lepa Rada",13,11,21,"partly",0,76,3,"W"],
+  ["AR","Kamle",7,6,16,"partly",0,78,3,"S"],
+  ["AN","North and Middle Andaman",27,26,30,"cloudy",0,76,27,"E"],
+  ["AN","South Andaman",28,27,30,"partly",0,73,30,"E"],
+  ["AN","Nicobars",27,25,29,"rain",5.2,88,32,"E"],
+  ["UP","Amroha",16,15,21,"partly",0,90,8,"E"],
+  ["RJ","Churu",13,8,19,"clear",0,58,10,"N"],
+  ["UP","Hapur",18,15,21,"cloudy",0.1,83,13,"E"],
+  ["DL","Delhi",17,15,20,"rain",8.3,98,6,"NW"],
+  ["HR","Jhajjar",17,13,20,"rain",11.9,94,10,"SW"],
+  ["UP","Bareilly",16,14,22,"rain",2.4,94,4,"NE"],
+  ["UP","Pilibhit",16,13,21,"partly",0.5,96,5,"E"],
+  ["UP","Bulandshahr",18,15,21,"partly",0.1,91,14,"E"],
+  ["UP","Gautam Buddha Nagar",18,16,21,"partly",0.8,89,13,"E"],
+  ["UP","Lakhimpur Kheri",16,13,22,"partly",0,95,1,"N"],
+  ["RJ","Jhunjhunu",15,10,18,"clear",0,70,13,"NW"],
+  ["HR","Gurugram",16,14,20,"rain",9.6,94,8,"W"],
+  ["HR","Faridabad",18,15,20,"partly",6.1,93,5,"N"],
+  ["HR","Mahendragarh",17,11,19,"rain",0.2,98,10,"NW"],
+  ["HR","Rewari",17,13,19,"rain",1,90,15,"S"],
+  ["UP","Budaun",17,15,21,"rain",0.7,87,6,"SE"],
+  ["RJ","Jaisalmer",11,6,19,"clear",0,28,8,"NW"],
+  ["UP","Bahraich",16,13,22,"partly",0,94,6,"N"],
+  ["HR","Nuh",18,15,20,"rain",6,95,8,"NW"],
+  ["UP","Shahjahanpur",17,14,22,"partly",0.2,95,8,"E"],
+  ["RJ","Sikar",14,10,18,"clear",0,70,12,"NW"],
+  ["HR","Palwal",18,15,20,"rain",5.1,93,8,"E"],
+  ["RJ","Alwar",17,14,19,"fog",0.3,98,9,"W"],
+  ["SK","North Sikkim",-1,-2,4,"cloudy",0,60,4,"N"],
+  ["UP","Aligarh",18,16,21,"partly",0.3,94,13,"E"],
+  ["UP","Kasganj",17,16,21,"partly",1.8,92,9,"E"],
+  ["UP","Mathura",19,16,20,"rain",1.6,94,9,"SE"],
+  ["RJ","Jaipur",17,13,20,"clear",0,78,13,"NW"],
+  ["UP","Shrawasti",16,14,22,"cloudy",0.4,94,4,"W"],
+  ["RJ","Jodhpur",12,7,20,"clear",0,39,12,"N"],
+  ["UP","Sitapur",17,14,22,"partly",1.2,93,6,"N"],
+  ["RJ","Bharatpur",19,16,20,"rain",3.4,93,8,"SE"],
+  ["UP","Hathras",19,16,21,"partly",3.2,94,14,"E"],
+  ["RJ","Nagaur",13,9,20,"clear",0,43,12,"N"],
+  ["UP","Etah",18,16,22,"partly",0.8,93,10,"E"],
+  ["UP","Hardoi",17,15,22,"partly",1.2,94,8,"NE"],
+  ["UP","Farrukhabad",18,15,22,"partly",1,94,10,"E"],
+  ["SK","West Sikkim",11,9,15,"cloudy",0,49,4,"N"],
+  ["SK","South Sikkim",11,11,17,"cloudy",0,81,2,"NW"],
+  ["SK","East Sikkim",10,9,14,"cloudy",0,47,3,"N"],
+  ["UP","Firozabad",19,16,21,"partly",0.9,94,14,"E"],
+  ["BR","West Champaran",16,14,24,"partly",0,92,7,"N"],
+  ["UP","Siddharthnagar",16,13,23,"partly",0,94,4,"NE"],
+  ["UP","Mainpuri",18,16,22,"partly",0.6,94,10,"E"],
+  ["UP","Maharajganj",16,13,23,"partly",0,96,6,"N"],
+  ["UP","Agra",19,16,19,"partly",0.2,94,12,"SE"],
+  ["UP","Gonda",17,14,24,"partly",0.2,94,5,"NE"],
+  ["UP","Barabanki",18,15,23,"cloudy",0,92,5,"NE"],
+  ["WB","Darjeeling",17,15,19,"cloudy",0.2,65,3,"N"],
+  ["RJ","Dausa",18,14,19,"rain",0.6,92,5,"SW"],
+  ["UP","Kushinagar",16,15,23,"partly",0,92,7,"N"],
+  ["UP","Kannauj",18,16,23,"partly",0,93,10,"E"],
+  ["UP","Lucknow",19,16,23,"cloudy",0,93,4,"N"],
+  ["WB","Jalpaiguri",19,17,23,"cloudy",0.3,75,6,"N"],
+  ["UP","Basti",17,15,23,"partly",0,98,4,"E"],
+  ["UP","Gorakhpur",16,14,23,"partly",0,91,4,"N"],
+  ["UP","Sant Kabir Nagar",17,14,24,"partly",0,96,4,"N"],
+  ["RJ","Karauli",19,16,19,"partly",0.2,95,17,"SE"],
+  ["BR","East Champaran",17,15,23,"partly",0,93,6,"NE"],
+  ["UP","Unnao",18,16,24,"cloudy",0,94,6,"E"],
+  ["UP","Etawah",19,16,23,"partly",0.9,94,9,"E"],
+  ["RJ","Dholpur",19,16,20,"rain",0.5,93,13,"SE"],
+  ["UP","Kanpur Nagar",20,17,25,"cloudy",0,90,10,"E"],
+  ["UP","Auraiya",19,16,24,"partly",0,92,10,"E"],
+  ["MP","Morena",19,16,22,"cloudy",0.6,93,13,"SE"],
+  ["RJ","Barmer",13,7,21,"clear",0,27,13,"NW"],
+  ["UP","Ayodhya",17,15,23,"partly",0,96,5,"NE"],
+  ["UP","Kanpur Dehat",19,16,24,"partly",0,91,10,"E"],
+  ["MP","Bhind",19,17,23,"cloudy",0.3,93,10,"E"],
+  ["RJ","Sawai Madhopur",19,16,20,"partly",0,85,15,"SE"],
+  ["UP","Deoria",17,15,23,"partly",0,93,4,"N"],
+  ["BR","Sitamarhi",18,15,22,"cloudy",0,85,6,"NE"],
+  ["RJ","Tonk",17,14,21,"partly",0,90,7,"NW"],
+  ["BR","Sheohar",18,16,22,"cloudy",0.3,88,5,"NE"],
+  ["UP","Sultanpur",18,16,25,"partly",0,95,4,"E"],
+  ["RJ","Pali",14,8,22,"clear",0,39,7,"N"],
+  ["BR","Gopalganj",17,15,23,"partly",0,88,6,"N"],
+  ["UP","Ambedkar Nagar",17,15,24,"partly",0,97,4,"NE"],
+  ["UP","Rae Bareli",19,17,25,"partly",0.1,94,6,"E"],
+  ["UP","Jalaun",19,17,24,"partly",0,92,7,"E"],
+  ["UP","Azamgarh",17,15,24,"cloudy",0,96,4,"NE"],
+  ["MP","Gwalior",19,17,23,"partly",0.6,94,10,"E"],
+  ["MP","Sheopur",19,16,22,"rain",1.8,94,9,"S"],
+  ["UP","Mau",18,16,24,"cloudy",0,94,3,"NE"],
+  ["UP","Fatehpur",19,17,25,"partly",0,94,7,"E"],
+  ["UP","Ballia",18,16,23,"partly",0,95,6,"SE"],
+  ["UP","Jaunpur",18,16,25,"cloudy",0,94,5,"E"],
+  ["RJ","Bhilwara",16,11,22,"clear",0,42,14,"NW"],
+  ["BR","Samastipur",18,16,22,"partly",0,94,2,"NE"],
+  ["RJ","Jalore",14,9,22,"clear",0,41,9,"N"],
+  ["RJ","Bundi",19,14,21,"partly",0,86,6,"E"],
+  ["BR","Katihar",19,16,24,"partly",0,87,5,"NW"],
+  ["UP","Jhansi",19,17,24,"partly",0,95,8,"E"],
+  ["MP","Shivpuri",19,16,23,"partly",0.1,94,9,"SE"],
+  ["RJ","Kota",19,14,22,"clear",0,88,12,"SE"],
+  ["UP","Banda",19,17,25,"partly",0,95,7,"E"],
+  ["UP","Ghazipur",18,17,24,"cloudy",0.2,92,5,"SE"],
+  ["UP","Kaushambi",19,17,25,"cloudy",0,96,6,"NE"],
+  ["BR","Khagaria",18,17,23,"cloudy",0,90,4,"N"],
+  ["BR","Bhojpur",19,16,23,"cloudy",0,88,5,"E"],
+  ["UP","Prayagraj",19,17,26,"cloudy",0,95,7,"E"],
+  ["BR","Buxar",19,17,23,"cloudy",0,93,5,"SE"],
+  ["WB","Dakshin Dinajpur",19,16,25,"partly",0,83,4,"N"],
+  ["WB","Malda",18,16,25,"partly",0,89,4,"N"],
+  ["MP","Tikamgarh",19,17,25,"partly",0,95,6,"NE"],
+  ["UP","Varanasi",19,17,25,"cloudy",0,94,6,"E"],
+  ["BR","Darbhanga",18,17,23,"cloudy",0.2,85,5,"NE"],
+  ["BR","Saharsa",19,17,23,"cloudy",0.6,82,3,"N"],
+  ["RJ","Sirohi",14,8,20,"clear",0,40,5,"SE"],
+  ["UP","Chitrakoot",19,17,25,"cloudy",0,92,5,"E"],
+  ["UP","Chandauli",19,17,26,"cloudy",0.2,94,5,"N"],
+  ["UP","Bhadohi",19,17,25,"cloudy",0,95,5,"E"],
+  ["RJ","Baran",19,17,24,"rain",1.6,97,6,"S"],
+  ["JH","Sahibganj",18,15,25,"partly",0,88,2,"NW"],
+  ["BR","Kaimur",19,17,25,"partly",0.4,92,6,"E"],
+  ["BR","Rohtas",19,17,24,"cloudy",0.3,91,6,"E"],
+  ["RJ","Udaipur",15,12,24,"clear",0,40,12,"NW"],
+  ["JH","Godda",18,16,26,"partly",0,87,3,"SE"],
+  ["UP","Mirzapur",19,17,25,"partly",0,95,8,"E"],
+  ["UP","Lalitpur",19,16,24,"partly",0,90,8,"NE"],
+  ["BR","Jamui",18,16,26,"partly",0,90,4,"S"],
+  ["MP","Neemuch",17,12,22,"clear",0,65,6,"W"],
+  ["BR","Banka",18,16,26,"partly",0,90,3,"S"],
+  ["MP","Rewa",19,17,25,"partly",0,92,6,"E"],
+  ["MP","Satna",19,17,26,"cloudy",0,84,4,"SE"],
+  ["MP","Guna",20,16,26,"rain",0.3,81,8,"SE"],
+  ["BR","Nawada",18,17,25,"partly",0,91,4,"SE"],
+  ["BR","Gaya",19,17,25,"partly",0,88,5,"E"],
+  ["MP","Ashoknagar",19,16,25,"partly",0,89,6,"NE"],
+  ["RJ","Jhalawar",19,16,24,"clear",0,93,7,"E"],
+  ["WB","Murshidabad",19,15,27,"partly",0,84,3,"SE"],
+  ["UP","Sonbhadra",19,17,27,"partly",0,82,8,"E"],
+  ["JH","Pakur",19,17,27,"partly",0,84,4,"NW"],
+  ["MP","Mandsaur",18,13,23,"partly",0,73,6,"W"],
+  ["BR","Munger",19,17,24,"partly",0,79,3,"SE"],
+  ["JH","Giridih",18,16,26,"partly",0,86,4,"NE"],
+  ["JH","Dumka",19,16,27,"partly",0,84,6,"NE"],
+  ["MP","Singrauli",19,17,27,"partly",0,82,1,"SE"],
+  ["WB","Birbhum",19,16,27,"partly",0,88,5,"NE"],
+  ["JH","Deoghar",18,15,26,"partly",0,87,4,"N"],
+  ["JH","Palamu",19,17,26,"partly",0,85,10,"E"],
+  ["MP","Sidhi",19,18,26,"partly",0,82,6,"E"],
+  ["JH","Chatra",17,15,27,"partly",0,90,7,"SE"],
+  ["JH","Garhwa",19,17,26,"cloudy",0.2,80,8,"SE"],
+  ["MP","Sagar",20,17,26,"partly",0,68,5,"E"],
+  ["GJ","Patan",15,11,23,"clear",0,46,9,"N"],
+  ["MP","Damoh",20,16,27,"partly",0,78,5,"E"],
+  ["MP","Shajapur",20,16,25,"partly",0,75,9,"SE"],
+  ["MP","Vidisha",20,16,25,"partly",0,79,4,"NW"],
+  ["GJ","Mehsana",15,10,24,"clear",0,49,10,"NW"],
+  ["MP","Rajgarh",21,16,26,"partly",0,73,6,"S"],
+  ["MP","Shahdol",19,18,27,"cloudy",0,80,5,"NE"],
+  ["WB","Nadia",18,15,26,"partly",0,92,5,"NE"],
+  ["JH","Jamtara",18,15,27,"partly",0,85,6,"N"],
+  ["RJ","Dungarpur",17,14,26,"clear",0,40,11,"W"],
+  ["MP","Katni",20,18,28,"cloudy",0,70,7,"SE"],
+  ["JH","Dhanbad",20,16,26,"partly",0,77,4,"N"],
+  ["RJ","Banswara",17,14,26,"clear",0,49,6,"SW"],
+  ["MP","Umaria",20,17,27,"cloudy",0,72,6,"NE"],
+  ["JH","Latehar",18,15,27,"partly",0,85,3,"S"],
+  ["MP","Ratlam",17,14,24,"clear",0,62,8,"NW"],
+  ["JH","Bokaro",20,16,25,"partly",0,79,5,"SW"],
+  ["JH","Ramgarh",18,15,25,"partly",0,80,3,"SW"],
+  ["MP","Bhopal",20,16,25,"partly",0,81,5,"NW"],
+  ["WB","Purba Bardhaman",19,16,28,"partly",0,90,5,"SE"],
+  ["CG","Koriya",17,15,24,"partly",0,72,6,"E"],
+  ["MP","Ujjain",19,15,26,"partly",0.1,84,3,"NE"],
+  ["GJ","Gandhinagar",15,12,24,"clear",0,52,9,"NW"],
+  ["GJ","Ahmedabad",16,11,25,"clear",0,42,9,"N"],
+  ["MP","Raisen",19,16,26,"partly",0,75,5,"NE"],
+  ["WB","Purulia",18,16,26,"partly",0,85,6,"S"],
+  ["MP","Sehore",20,16,26,"clear",0,73,8,"N"],
+  ["JH","Ranchi",17,15,23,"partly",0,81,4,"W"],
+  ["WB","Bankura",19,16,27,"partly",0,88,2,"S"],
+  ["JH","Lohardaga",18,15,24,"partly",0,75,3,"N"],
+  ["GJ","Panchmahal",17,12,26,"clear",0,47,10,"NW"],
+  ["MP","Jabalpur",20,17,27,"partly",0,77,6,"E"],
+  ["JH","Gumla",19,15,24,"partly",0,75,3,"W"],
+  ["GJ","Dahod",17,14,26,"clear",0,44,8,"NW"],
+  ["MP","Dewas",19,17,26,"partly",0,84,5,"N"],
+  ["MP","Anuppur",19,16,27,"partly",0,78,5,"SW"],
+  ["MP","Jhabua",18,15,27,"clear",0,51,6,"NW"],
+  ["WB","North 24 Parganas",19,16,26,"partly",0,91,6,"NE"],
+  ["MP","Dindori",17,15,26,"partly",0,85,4,"E"],
+  ["WB","Hooghly",19,16,27,"partly",0,91,6,"NE"],
+  ["JH","Khunti",18,16,24,"partly",0,80,5,"SE"],
+  ["MP","Narsinghpur",20,17,26,"cloudy",0,78,9,"E"],
+  ["MP","Dhar",19,16,26,"clear",0,64,10,"N"],
+  ["CG","Jashpur",19,16,25,"partly",0,73,4,"NE"],
+  ["MP","Indore",20,16,27,"partly",0,74,5,"NW"],
+  ["JH","Saraikela-Kharsawan",19,16,25,"partly",0,76,2,"S"],
+  ["MP","Mandla",20,17,27,"cloudy",0,79,4,"SE"],
+  ["JH","East Singhbhum",19,15,26,"partly",0,82,5,"S"],
+  ["MP","Hoshangabad",21,17,27,"partly",0,65,9,"E"],
+  ["CG","Korba",19,18,26,"partly",0,90,4,"N"],
+  ["JH","West Singhbhum",18,15,26,"partly",0,85,7,"SE"],
+  ["WB","Howrah",20,17,27,"partly",0,90,5,"E"],
+  ["JH","Simdega",19,16,25,"partly",0,79,4,"NE"],
+  ["WB","Kolkata",21,18,26,"partly",0,85,4,"E"],
+  ["JH","Koderma",17,16,26,"partly",0,88,5,"S"],
+  ["JH","Hazaribagh",17,16,25,"partly",0,86,5,"S"],
+  ["BR","Vaishali",18,16,22,"partly",0.5,93,3,"NW"],
+  ["BR","Begusarai",19,17,22,"rain",0.6,91,3,"E"],
+  ["BR","Bhagalpur",18,16,24,"partly",0,90,3,"NW"],
+  ["BR","Lakhisarai",18,16,24,"cloudy",0,91,3,"SE"],
+  ["BR","Sheikhpura",18,16,24,"cloudy",0,93,3,"S"],
+  ["BR","Arwal",18,16,24,"cloudy",0,91,6,"E"],
+  ["BR","Jehanabad",18,17,24,"partly",0,91,4,"SE"],
+  ["BR","Nalanda",18,16,24,"cloudy",0,93,4,"SE"],
+  ["BR","Patna",18,16,23,"partly",1.2,92,3,"NE"],
+  ["BR","Saran",18,16,23,"partly",0,91,6,"SE"],
+  ["BR","Siwan",19,16,23,"partly",0,87,3,"NE"],
+  ["BR","Muzaffarpur",18,16,23,"rain",0.7,92,3,"SE"],
+  ["BR","Madhepura",19,17,23,"cloudy",0,85,1,"W"],
+  ["BR","Araria",19,17,23,"cloudy",0.5,84,3,"W"],
+  ["BR","Supaul",18,17,22,"cloudy",0.6,82,4,"NW"],
+  ["BR","Madhubani",18,16,21,"rain",0.7,89,6,"N"],
+  ["BR","Purnia",19,16,23,"partly",0,86,3,"NW"],
+  ["CG","Surajpur",19,16,26,"cloudy",0,79,9,"E"],
+  ["CG","Surguja",19,16,24,"cloudy",0,70,7,"SE"],
+  ["GJ","Aravalli",16,11,25,"clear",0,49,12,"NW"],
+  ["GJ","Mahisagar",16,12,26,"clear",0,51,10,"NW"],
+  ["UP","Amethi",18,16,25,"partly",0,94,5,"E"],
+  ["UP","Ghaziabad",18,15,20,"partly",2,90,9,"NE"],
+  ["MP","Agar Malwa",19,16,24,"partly",0,93,5,"N"],
+  ["UP","Sambhal",17,14,21,"rain",0.3,93,10,"E"],
+  ["HR","Charkhi Dadri",17,12,19,"rain",0.4,95,9,"NW"],
+  ["WB","Alipurduar",19,18,24,"partly",0,77,2,"N"],
+  ["WB","Paschim Bardhaman",20,16,27,"partly",0,81,4,"S"],
+  ["WB","Kalimpong",12,12,15,"cloudy",0.2,67,5,"N"],
+  ["RJ","Ajmer",15,11,21,"clear",0,50,11,"NW"],
+  ["WB","Cooch Behar",19,17,25,"partly",0,75,3,"NW"],
+  ["WB","Uttar Dinajpur",19,17,24,"partly",0,79,2,"NW"],
+  ["MP","Datia",20,17,23,"partly",0.3,93,10,"E"],
+  ["RJ","Rajsamand",15,10,22,"clear",0,40,13,"NW"],
+  ["UP","Mahoba",19,17,25,"partly",0,94,10,"E"],
+  ["MP","Chhatarpur",20,17,26,"partly",0,92,8,"E"],
+  ["RJ","Chittorgarh",16,12,23,"clear",0,60,8,"W"],
+  ["MP","Panna",19,16,26,"partly",0,80,7,"E"],
+  ["GJ","Sabarkantha",14,12,25,"clear",0,52,8,"NW"],
+  ["GJ","Kutch",15,10,22,"clear",0,36,8,"N"],
+  ["GJ","Surendranagar",16,11,23,"clear",0,40,10,"N"],
+  ["GJ","Kheda",17,12,25,"clear",0,42,13,"NW"],
+  ["GJ","Anand",18,12,25,"clear",0,41,12,"N"],
+  ["BR","Kishanganj",19,17,24,"cloudy",0,77,5,"N"],
+  ["GJ","Morbi",16,11,23,"clear",0,39,8,"N"],
+  ["LA","Leh",-13,-19,-12,"partly",0,43,17,"S"],
+  ["LA","Kargil",-16,-21,-16,"snow",2.4,75,16,"S"],
+  ["JK","Kupwara",-3,-12,5,"partly",0,69,12,"NW"],
+  ["JK","Bandipora",-12,-20,-12,"snow",1.1,87,7,"SW"],
+  ["JK","Baramulla",0,-10,4,"partly",0,74,8,"W"],
+  ["JK","Ganderbal",-11,-19,-11,"snow",1.4,96,8,"W"],
+  ["JK","Anantnag",0,-2,1,"snow",4.6,95,7,"E"],
+  ["JK","Kishtwar",-3,-6,-3,"snow",13.5,92,12,"S"],
+  ["JK","Srinagar",-6,-11,-2,"snow",1,90,4,"NE"],
+  ["JK","Budgam",0,-9,1,"fog",0.3,82,7,"SW"],
+  ["JK","Pulwama",-3,-8,-2,"snow",1.3,96,15,"NW"],
+  ["JK","Punch",2,-1,8,"partly",0.1,83,6,"NW"],
+  ["JK","Shopiyan",2,-9,4,"snow",1.5,82,10,"N"],
+  ["JK","Kulgam",-4,-18,-3,"snow",0.6,93,16,"SW"],
+  ["JK","Rajouri",5,2,11,"clear",0,71,9,"E"],
+  ["JK","Ramban",5,-3,7,"rain",0.5,89,12,"SE"],
+  ["JK","Reasi",8,-1,12,"rain",1.1,79,8,"S"],
+  ["JK","Doda",-1,-3,4,"snow",29.4,90,6,"N"],
+  ["HP","Lahaul and Spiti",-9,-13,-9,"snow",7.8,71,18,"S"],
+  ["HP","Chamba",-4,-6,-3,"snow",17.6,89,7,"SE"],
+  ["JK","Jammu",10,8,15,"partly",0,93,4,"E"],
+  ["JK","Kathua",11,7,14,"rain",16,93,8,"NE"],
+  ["PB","Gurdaspur",11,8,16,"clear",0,97,5,"NW"],
+  ["HP","Kangra",11,9,13,"rain",21.7,89,12,"E"],
+  ["HP","Kullu",-11,-14,-8,"snow",10.2,74,7,"E"],
+  ["PB","Hoshiarpur",14,10,16,"rain",10.9,95,4,"NE"],
+  ["PB","Amritsar",10,5,16,"clear",0,95,5,"NW"],
+  ["HP","Mandi",9,6,11,"rain",5.6,93,9,"E"],
+  ["HP","Kinnaur",-4,-8,0,"snow",12.1,78,6,"W"],
+  ["HP","Una",13,11,16,"rain",10.1,97,5,"E"],
+  ["HP","Shimla",5,2,7,"rain",7.1,91,10,"SE"],
+  ["PB","Jalandhar",12,8,16,"cloudy",0,96,5,"NW"],
+  ["PB","Tarn Taran",9,6,16,"clear",0,91,6,"NW"],
+  ["PB","Rupnagar",14,12,17,"rain",13.2,96,7,"NW"],
+  ["UK","Uttarkashi",-13,-18,-10,"snow",7.7,86,8,"NW"],
+  ["HP","Solan",11,9,14,"rain",2.7,97,11,"E"],
+  ["PB","Shahid Bhagat Singh Nagar",14,11,16,"rain",20,89,6,"NE"],
+  ["PB","Fazilka",10,7,18,"clear",0,77,9,"NW"],
+  ["PB","Moga",11,7,17,"clear",0,93,7,"N"],
+  ["PB","Ludhiana",14,10,16,"partly",0,95,6,"N"],
+  ["UK","Chamoli",-2,-8,2,"snow",11.9,76,4,"NE"],
+  ["UK","Dehradun",12,7,14,"rain",5.4,76,2,"N"],
+  ["HP","Sirmaur",10,6,12,"rain",7,71,16,"SE"],
+  ["PB","S.A.S. Nagar",15,12,17,"rain",13.5,97,10,"SE"],
+  ["PB","Faridkot",10,6,17,"clear",0,84,7,"NW"],
+  ["PB","Fatehgarh Sahib",14,11,17,"rain",23.6,94,10,"N"],
+  ["UK","Tehri Garhwal",7,5,10,"rain",4.6,68,4,"SW"],
+  ["CH","Chandigarh",15,12,18,"rain",8.9,97,10,"SE"],
+  ["PB","Sri Muktsar Sahib",10,7,17,"clear",0,76,9,"NW"],
+  ["UK","Rudraprayag",10,3,12,"rain",0.3,58,8,"NW"],
+  ["UK","Pithoragarh",-1,-12,1,"snow",1,86,6,"NE"],
+  ["PB","Sangrur",15,10,17,"rain",0.5,93,10,"N"],
+  ["PB","Barnala",13,8,17,"partly",0,91,8,"N"],
+  ["PB","Bathinda",12,7,18,"clear",0,84,10,"NW"],
+  ["PB","Patiala",15,11,17,"rain",0.9,94,13,"N"],
+  ["HR","Yamunanagar",15,13,20,"rain",12.8,97,10,"NW"],
+  ["UP","Saharanpur",17,14,20,"partly",13.5,82,11,"SE"],
+  ["RJ","Ganganagar",10,6,18,"clear",0,62,9,"NE"],
+  ["PB","Mansa",13,9,18,"partly",0,85,11,"N"],
+  ["HR","Kurukshetra",15,13,19,"rain",11,97,10,"NE"],
+  ["UK","Bageshwar",5,2,8,"rain",4.1,92,9,"NE"],
+  ["UK","Haridwar",17,13,20,"rain",2.7,73,15,"SE"],
+  ["UK","Pauri Garhwal",10,8,18,"partly",0.4,88,11,"E"],
+  ["HR","Kaithal",16,12,18,"rain",1.3,96,13,"N"],
+  ["HR","Sirsa",12,7,18,"clear",0,76,12,"N"],
+  ["RJ","Hanumangarh",12,7,18,"clear",0,74,11,"N"],
+  ["HR","Karnal",17,13,19,"rain",11,96,5,"NE"],
+  ["UK","Almora",8,6,13,"partly",0,86,12,"NE"],
+  ["HR","Jind",17,12,19,"rain",1.6,95,14,"NW"],
+  ["HR","Fatehabad",15,10,18,"cloudy",0,77,12,"N"],
+  ["UP","Bijnor",16,14,22,"cloudy",2,83,6,"S"],
+  ["UP","Muzaffarnagar",17,14,20,"rain",1.6,81,13,"SE"],
+  ["HR","Hisar",16,11,19,"cloudy",0,75,14,"N"],
+  ["UK","Nainital",10,9,16,"partly",0.4,85,15,"N"],
+  ["HR","Panipat",16,13,20,"rain",12.3,95,6,"SW"],
+  ["UK","Champawat",9,8,14,"partly",1.3,82,19,"N"],
+  ["UK","Udham Singh Nagar",15,13,22,"partly",1.1,93,10,"N"],
+  ["HR","Sonipat",16,13,20,"rain",20.8,94,6,"W"],
+  ["UP","Baghpat",17,15,20,"partly",0.7,96,6,"W"],
+  ["UP","Meerut",17,15,21,"rain",3.1,87,12,"E"],
+  ["UP","Moradabad",16,14,21,"partly",1,92,6,"SE"],
+  ["RJ","Bikaner",12,6,20,"clear",0,35,9,"N"],
+  ["UP","Rampur",16,14,21,"partly",1,93,4,"SW"],
+  ["HR","Bhiwani",16,11,19,"partly",0,77,16,"NW"],
+  ["HR","Rohtak",17,13,20,"rain",1.3,94,8,"SE"],
+  ["UP","Shamli",16,14,21,"rain",2.8,96,7,"W"],
+  ["PB","Ferozepur",10,6,17,"clear",0,82,7,"NW"],
+  ["PB","Pathankot",12,9,17,"rain",9.5,94,12,"E"],
+  ["JK","Udhampur",7,0,10,"rain",1.8,97,6,"W"],
+  ["JK","Samba",11,7,16,"clear",0,93,4,"E"],
+  ["PB","Kapurthala",11,8,16,"clear",0,94,6,"NW"],
+  ["HR","Panchkula",15,13,18,"rain",3.9,98,15,"E"],
+  ["HR","Ambala",15,13,19,"rain",9.3,97,11,"E"],
+  ["BR","Aurangabad",19,17,24,"cloudy",2.2,88,6,"E"],
+  ["CG","Balrampur",19,17,25,"cloudy",0,71,10,"SE"],
+  ["UP","Balrampur",16,14,24,"cloudy",0.7,93,4,"E"],
+  ["UP","Hamirpur",19,17,25,"partly",0,93,10,"E"],
+  ["HP","Hamirpur",13,10,16,"rain",8.1,99,6,"NE"],
+  ["RJ","Pratapgarh",18,14,24,"clear",0,52,6,"SW"],
+  ["UP","Pratapgarh",18,16,25,"cloudy",0,95,5,"E"],
+  ["HP","Bilaspur",13,10,16,"rain",5.5,99,5,"W"],
+  ["MP","Niwari",20,17,23,"rain",0.1,96,7,"E"],
+  ["JK","Muzaffarabad",-7,-10,4,"clear",0,61,5,"N"],
+  ["JK","Mirpur",7,5,12,"clear",0,81,7,"NE"],
+  ["LD","Lakshadweep",30,29,30,"clear",0.4,72,13,"NE"],
+  ["CH","Chandigarh",15,12,18,"rain",8.9,97,10,"SE"],
+  ["GJ","Banaskantha",15,12,23,"clear",0,44,12,"N"],
+  ["GJ","Vav-Tharad",15,10,22,"clear",0,44,8,"NE"]
+ ]
+}
