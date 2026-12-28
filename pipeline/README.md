@@ -252,3 +252,18 @@ node pipeline/power.mjs
 Runs on every workflow run but does real work once a day. Grid-India's daily PSP report is not used: its website policy needs written consent first.
 
 Test on saved pages (`home.html` and `<slug>.html`, for example `uttar-pradesh.html`): `node pipeline/power.mjs --offline C:\path\to\pages --out C:\path\to\copy.json`
+
+## methane.mjs
+
+Methane plumes over India seen by satellites, from **UNEP's International Methane Emissions Observatory (IMEO)**, Methane Alert and Response System (MARS), on the Eye on Methane data platform → `web/public/data/methane.json`. Source and terms: [docs/methane-sources.md](../docs/methane-sources.md).
+
+```powershell
+node pipeline/methane.mjs
+```
+
+- **What it reads:** IMEO's public "Sources and plumes (CSV)" zip (about 12 MB; no key, no sign-up), from the link on https://methanedata.unep.org/download-dataset. The zip is unpacked with Node's own zlib.
+- **Only when changed:** the request carries the time of the copy we used last (`sourceFileTime` in `methane.json`); an unchanged file gets a 304 answer and the job stops without touching anything. Scheduled every 3 hours.
+- **What it keeps:** sources in India and the plumes tied to them. Only sharp satellites tie a plume to a source (EMIT, EnMAP, PRISMA, Landsat, Sentinel-2); coarse Sentinel-5P/TROPOMI plumes are left out. Each source gets its state and district from our own map (point-in-polygon); offshore ones get the nearest district and the distance in km.
+- **Writes:** per source: id, position, state, district, sector, source type, how often seen, status, notified/feedback, number of plumes, the biggest rate, and every plume (time UTC, satellite, kg/h, uncertainty, wind, notified), newest first; plus the source, the licence and what we changed.
+- **Licence:** CC BY-NC-SA 4.0: no commercial use; credit UNEP IMEO with a link to the platform and say what was changed; `methane.json` is under the same licence.
+- **Test offline** with a saved zip: `node pipeline/methane.mjs --zip C:\path\to\plumes_csv.zip --file-time 2026-12-28T02:58:26Z --out C:\path\to\test.json`

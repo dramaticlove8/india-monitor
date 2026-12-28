@@ -18,7 +18,8 @@ india monitor/
 │   ├── port-alerts.mjs    ← sea and coast alerts (SACHET) that cover a port
 │   ├── port-sea.mjs       ← sea forecast at each port, from Open-Meteo Marine
 │   ├── port-visits.mjs    ← recent ship visits at each port, from Global Fishing Watch
-│   └── fires.mjs          ← satellite fire detections over India, from NASA FIRMS
+│   ├── fires.mjs          ← satellite fire detections over India, from NASA FIRMS
+│   └── methane.mjs        ← methane plumes seen by satellites, from UNEP IMEO (Eye on Methane)
 ├── docs/
 │   ├── India Monitor project draft.docx   ← the original plan
 │   ├── India Monitor project draft (text).txt
@@ -53,6 +54,7 @@ india monitor/
     │       ├── earthquakes.json ← recent quakes for the Earthquakes layer (written by `pipeline/earthquakes.mjs` from USGS)
     │       ├── fires.json     ← satellite fire detections, last 48 hours (written by `pipeline/fires.mjs` from NASA FIRMS)
     │       ├── rail.json      ← railway lines, big stations and airports (made by `npm run rail` from OpenStreetMap + OurAirports; see "Railways and flights layer")
+    │       ├── methane.json   ← methane sources and their plumes (written by `pipeline/methane.mjs` from UNEP IMEO; CC BY-NC-SA 4.0)
     │       └── market.json
     └── src/
         ├── main.ts        ← starts the app
@@ -73,7 +75,8 @@ india monitor/
         │   ├── airLayer.ts  ← the Air quality layer: station dots, key, card (CSS in styles/air.css)
         │   ├── quakeLayer.ts ← the Earthquakes layer: circles, card, key, status-bar line
         │   ├── firesLayer.ts ← the Forest and farm fires layer: district circles, dots, card, key (CSS in styles/fires.css)
-        │   └── railLayer.ts ← the Railways and flights layer: lines, stations, airports, card, key (CSS in styles/rail.css)
+        │   ├── railLayer.ts ← the Railways and flights layer: lines, stations, airports, card, key (CSS in styles/rail.css)
+        │   └── methaneLayer.ts ← the Methane plumes layer: wisp signs, card, key (CSS in styles/methane.css)
         ├── pages/         ← whole screens (home, state, search, info pages)
         └── styles/        ← CSS
 ```
@@ -310,6 +313,16 @@ Switch on **Fuel and food prices** in the map's Layers panel (group "Economy"). 
 - **Tap a tag** for petrol and diesel (with the day the price last changed), and onion, tomato and potato at the city's main **wholesale mandi** in ₹ a kg (modal price, min–max range, mandi name and date).
 - Petrol and diesel are the prices at **Indian Oil (IOCL) outlets**, from PPAC's daily metro table. Vegetables are **wholesale mandi prices, not shop prices**, from Agmarknet on data.gov.in (given per quintal, shown per kg). Both cards and the key say so, with the credits.
 - Data: `web/public/data/prices.json`, written by `pipeline/prices.mjs` (PPAC's PDF is read by our own `pipeline/pdf-text.mjs`). The job skips its run when both sources were read less than 6 hours ago, downloads PPAC's PDF only when it changes, and makes 4–5 small filtered data.gov.in requests (needs the `DATA_GOV_IN_KEY` secret). Terms and credit: `docs/price-sources.md`. DoCA's retail prices are not used (they need emailed permission). First live run: 28 Dec 2026.
+
+## Methane plumes layer
+
+Switch on **Methane plumes** in the map's Layers panel (group "Weather and environment"). It shows the places in India where satellites saw a **big methane plume**, as found by UNEP's Methane Alert and Response System (MARS).
+
+- **Sign:** a soft pink wisp that leans **the way the wind blew** at the latest plume, with a small core whose shape tells the sector: **circle = waste and landfills, diamond = oil and gas, square = coal mining, triangle = steel**. A bigger wisp means a bigger plume was seen there (under 1,500 / 1,500–5,000 / over 5,000 kg/h). **Pale** = no plume in the last year, or IMEO says it has possibly stopped. Sector switches in the key hide or show each sector. Signs give way to names and every other marker, so more appear as you zoom in.
+- **Tap or hover** a sign for the source type (landfill, flare, well head…), district and state (offshore platforms: km from the nearest district), the latest plume's date, estimated rate (± uncertainty) and satellite, how many plumes were seen there and since when, the biggest one, how often IMEO sees it, its status, whether UNEP reported it to the government or company and got a reply, the 8 newest plumes, and the credit.
+- **A note in every card:** a rate is an estimate from one moment, not the usual amount; the cause is not confirmed.
+- Only plumes from the sharp satellites (NASA EMIT, DLR EnMAP, ASI PRISMA, Landsat, Sentinel-2), which IMEO ties to a source; the coarse Sentinel-5P plumes have only approximate positions and are left out (owner's choice).
+- Data: `web/public/data/methane.json` (about 46 KB, fetched only when the layer is switched on): 66 sources (30 waste, 32 oil and gas, 3 steel, 1 coal) with 409 plumes from 2022 to 2026 (file of 28 Dec 2026). Written by `pipeline/methane.mjs` from IMEO's public "Sources and plumes (CSV)" file, every 3 hours, downloading only when the file has changed. Licence **CC BY-NC-SA 4.0** (no commercial use), so `methane.json` is under the same licence. Credit: UNEP IMEO, Eye on Methane, with a link. Sources checked: `docs/methane-sources.md` (Global Energy Monitor's methane tracker and Carbon Mapper were also checked).
 
 ## Rules we follow (from the draft)
 

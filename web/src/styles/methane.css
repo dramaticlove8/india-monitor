@@ -1,0 +1,49 @@
+/* Methane plumes layer (components/methaneLayer.ts).
+   The map box is dark in both themes (rule 9), so these colours are fixed.
+   Pale pink is the layer's colour (mapLayers.ts). The sign is a soft pink wisp that leans
+   the way the wind blew, fading towards its tip, with a small core whose shape tells the
+   sector: circle = waste, diamond = oil and gas, square = coal, triangle = steel. */
+.livemap { --mth: #f9a8d4; --mth-core: #fce7f3; }
+
+.mth { cursor: pointer; outline: none; }
+.mth__wisp { fill: var(--mth); fill-opacity: 0.55; stroke: var(--mth); stroke-opacity: 0.9; stroke-width: 1; stroke-dasharray: 2 1.6; vector-effect: non-scaling-stroke; }
+.mth__core { fill: var(--mth-core); stroke: #500724; stroke-width: 1.1; vector-effect: non-scaling-stroke; }
+.mth--oilgas .mth__core { fill: var(--mth); }
+.mth--coal .mth__core, .mth--steel .mth__core { fill: #f5d0e6; }
+/* No plume in the last year, or possibly stopped */
+.mth--pale .mth__wisp { fill-opacity: 0.14; stroke-opacity: 0.4; }
+.mth--pale .mth__core { fill-opacity: 0.45; stroke-opacity: 0.5; }
+.mth:hover .mth__wisp, .mth:focus-visible .mth__wisp, .mth.is-active .mth__wisp { fill-opacity: 0.7; stroke: #ffffff; stroke-dasharray: none; stroke-opacity: 1; }
+.mth:hover .mth__core, .mth:focus-visible .mth__core, .mth.is-active .mth__core { fill: #ffffff; fill-opacity: 1; }
+
+/* Key, note and source under the map (inside the always-dark map box) */
+.livemap__mth {
+  margin: 0; padding: 0.5rem 1rem 0; display: flex; flex-wrap: wrap; align-items: center; gap: 0.3rem 1rem;
+  font-size: 0.74rem; color: var(--m-muted);
+}
+.livemap__mth[hidden] { display: none; }
+.livemap__mth ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0.3rem 0.8rem; }
+.livemap__mth ul + ul { flex-basis: 100%; }
+.livemap__mthkey li { display: inline-flex; align-items: center; gap: 0.3rem; }
+.livemap__mthkey svg { width: 26px; height: 16px; flex: none; overflow: visible; }
+.livemap__mthhead { font-weight: 700; }
+.livemap__mthnote { flex-basis: 100%; margin: 0; font-size: 0.78rem; color: #b5b5b5; }
+.livemap__mthsrc { flex-basis: 100%; margin: 0; }
+.livemap__mth a { color: var(--mth); text-decoration: none; }
+
+/* Sector switches in the key: a switched-off one is hidden on the map */
+.mth-sw {
+  display: inline-flex; align-items: center; gap: 0.35rem; padding: 0.15rem 0.5rem; min-height: 28px;
+  font: inherit; color: var(--m-text); background: transparent; border: 1px solid var(--m-line); border-radius: 999px; cursor: pointer;
+}
+.mth-sw svg { width: 16px; height: 16px; flex: none; overflow: visible; }
+.mth-sw .mth { cursor: inherit; }
+.mth-sw[aria-pressed="false"] { color: var(--m-muted); text-decoration: line-through; opacity: 0.6; }
+.mth-sw:focus-visible { outline: 2px solid var(--mth); outline-offset: 2px; }
+
+/* Card */
+.mth-head { display: flex; align-items: center; gap: 0.4rem; }
+.mth-head svg { width: 30px; height: 20px; flex: none; overflow: visible; }
+.mth-sub { margin: 0.2rem 0 0.15rem; font-size: 0.78rem; color: var(--m-muted); }
+.mth-list { list-style: none; margin: 0 0 0.35rem; padding: 0; display: grid; gap: 0.15rem; font-size: 0.78rem; }
+.mth-list b { color: var(--m-text); font-weight: 600; }

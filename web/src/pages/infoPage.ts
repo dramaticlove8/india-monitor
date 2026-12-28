@@ -266,6 +266,27 @@ const PAGES: Record<string, Info> = {
           },
         ],
       },
+      // ---- Methane plumes layer (UNEP IMEO)
+      {
+        heading: { en: 'Methane plumes', hi: 'मीथेन उत्सर्जन' },
+        items: [
+          {
+            name: 'UNEP International Methane Emissions Observatory (IMEO): Eye on Methane',
+            url: 'https://methanedata.unep.org/',
+            terms: 'https://methanedata.unep.org/terms-of-use',
+            what: {
+              en: 'Places in India where satellites saw big methane plumes, from the Methane Alert and Response System (MARS) “Sources and plumes” data (CC BY-NC-SA 4.0, no commercial use). Changed by us: only India, only plumes tied to a source, our state and district added.',
+              hi: 'भारत में वे जगहें जहां उपग्रहों ने बड़े मीथेन उत्सर्जन देखे, मीथेन चेतावनी प्रणाली (MARS) के “Sources and plumes” डेटा से (CC BY-NC-SA 4.0, व्यावसायिक उपयोग नहीं)। हमने बदला: सिर्फ़ भारत, सिर्फ़ स्रोत से जुड़े उत्सर्जन, हमारा राज्य और ज़िला जोड़ा।',
+            },
+          },
+        ],
+        paragraphs: [
+          {
+            en: 'Each rate is a satellite estimate from one moment, not an average. The boundaries and names on UNEP’s maps do not imply any opinion of the United Nations on the legal status of any area or its borders.',
+            hi: 'हर दर एक पल का उपग्रह अनुमान है, औसत नहीं। UNEP के नक़्शों पर सीमाएं और नाम किसी क्षेत्र की क़ानूनी स्थिति या सीमाओं पर संयुक्त राष्ट्र की कोई राय नहीं दर्शाते।',
+          },
+        ],
+      },
       {
         heading: { en: 'Map', hi: 'नक्शा' },
         items: [
@@ -491,6 +512,12 @@ const PAGES: Record<string, Info> = {
             name: 'Price sources: terms and credit',
             url: `${REPO}/blob/main/docs/price-sources.md`,
             what: { en: 'PPAC and Agmarknet terms, the credit they ask for, and why DoCA’s retail prices are not used.', hi: 'PPAC और Agmarknet की शर्तें, वे जो श्रेय मांगते हैं, और DoCA के खुदरा दाम क्यों इस्तेमाल नहीं होते (अंग्रेज़ी में)।' },
+          },
+          // methane plumes layer
+          {
+            name: 'Methane sources: terms and credit',
+            url: `${REPO}/blob/main/docs/methane-sources.md`,
+            what: { en: 'UNEP IMEO, Global Energy Monitor and Carbon Mapper terms compared, and why IMEO is used.', hi: 'UNEP IMEO, ग्लोबल एनर्जी मॉनिटर और कार्बन मैपर की शर्तों की तुलना, और IMEO क्यों (अंग्रेज़ी में)।' },
           },
           // fires layer
           {

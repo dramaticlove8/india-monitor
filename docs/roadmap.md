@@ -162,6 +162,11 @@ Follows the build plan in the project draft. Tick items as they are done.
   - [x] Tiles with counts on states, "Across India" list under the map, tap card with each headline and its source link, English and Hindi
   - [x] BBC News Business feed tested by the news session (28 Dec 2026): no India stories, not added
   - [x] `business` topic split out of BBC India/Hindi stories (companies, plants, investment, results, closures; user said yes 28 Dec 2026). Few stories: about 1 a day today
+- [x] Methane plumes layer (UNEP IMEO MARS, CC BY-NC-SA 4.0; sources in `docs/methane-sources.md`)
+  - [x] Sources checked: UNEP IMEO Eye on Methane (used), GEM Global Methane Emitters Tracker (23 India plumes, CC BY-NC-SA + Carbon Mapper terms), Carbon Mapper (own revocable terms)
+  - [x] `pipeline/methane.mjs` → `methane.json` every 3 hours, only when IMEO's file changed: 66 India sources, 409 plumes (sharp satellites only)
+  - [x] Map: pink wisps leaning with the wind, core shape by sector, size by biggest plume, pale when old; sector switches, tap card, credit and licence; English and Hindi
+  - [ ] Later: GEM's Carbon Mapper plumes (named facilities) if the owner wants them; coarse Sentinel-5P plumes as a separate switch
 - [ ] Hindi names for districts (district names show in English for now)
 - [ ] More towns and famous places in `web/public/data/places.json`
 - [ ] More detailed borders for close zoom (the current source file is coarse)

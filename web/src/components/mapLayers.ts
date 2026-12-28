@@ -70,10 +70,10 @@ export const MAP_LAYERS: MapLayer[] = [
   { id: 'fires', group: 'environment', ready: true, colour: '#f97316',
     name: { en: 'Forest and farm fires', hi: 'जंगल और खेतों की आग' },
     about: { en: 'Satellite heat detections, last 48 hours (NASA)', hi: 'सैटेलाइट से दिखी आग, पिछले 48 घंटे (NASA)' } },
-  // methane plumes (GEM methane tracker, CC BY-NC; not decided yet)
-  { id: 'methane', group: 'environment', ready: false, colour: '#f9a8d4',
+  // methane plumes layer (methaneLayer.ts; UNEP IMEO MARS, CC BY-NC-SA 4.0)
+  { id: 'methane', group: 'environment', ready: true, colour: '#f9a8d4',
     name: { en: 'Methane plumes', hi: 'मीथेन उत्सर्जन' },
-    about: { en: 'Satellite estimates of big methane leaks', hi: 'उपग्रह से अनुमानित बड़े मीथेन रिसाव' } },
+    about: { en: 'Big methane leaks seen by satellites (UNEP)', hi: 'उपग्रहों से दिखे बड़े मीथेन रिसाव (UNEP)' } },
 
   { id: 'elections', group: 'society', ready: false, colour: '#f472b6',
     name: { en: 'Elections', hi: 'चुनाव' },

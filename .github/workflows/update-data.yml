@@ -24,6 +24,8 @@
 #   - Fuel and food prices (PPAC petrol/diesel PDF; Agmarknet mandi prices on data.gov.in):
 #     at most every 6 hours (the script skips the run otherwise). Needs the DATA_GOV_IN_KEY
 #     secret for the mandi prices. Terms: docs/price-sources.md
+#   - Methane plumes (UNEP IMEO, Eye on Methane): every 3 hours, and the ~12 MB file is downloaded
+#     only when it has changed (If-Modified-Since). Terms: docs/methane-sources.md
 # After each run the site is rebuilt and sent to Cloudflare Pages, once the two
 # Cloudflare secrets exist (see docs/hosting.md). Until then the data is still
 # refreshed and kept on the `data` branch.
@@ -168,6 +170,15 @@ jobs:
             echo "Restored power.json from the data branch"
           fi
 
+      # Methane plumes: start from the last saved file (it also holds the time of IMEO's file,
+      # so the job downloads only a newer one).
+      - name: Start from the latest methane data
+        run: |
+          if git show FETCH_HEAD:methane.json > /tmp/methane.json 2>/dev/null; then
+            cp /tmp/methane.json web/public/data/methane.json
+            echo "Restored methane.json from the data branch"
+          fi
+
       - name: Official weather warnings (SACHET)
         if: steps.what.outputs.job == 'warnings' || steps.what.outputs.job == 'both'
         continue-on-error: true # a SACHET outage must not stop the weather update or the site
@@ -237,6 +248,11 @@ jobs:
         continue-on-error: true # a Vidyut PRAVAH outage keeps the last power.json
         run: node pipeline/power.mjs
 
+      - name: Methane plumes (UNEP IMEO)
+        if: steps.what.outputs.job == 'forecast' || steps.what.outputs.job == 'both'
+        continue-on-error: true # an IMEO outage keeps the last methane.json
+        run: node pipeline/methane.mjs
+
       - name: Save the data on the data branch
         run: |
           tmp=$(mktemp -d)
@@ -250,6 +266,7 @@ jobs:
           cp web/public/data/government.json "$tmp/" 2>/dev/null || true # government updates layer
           cp web/public/data/power.json "$tmp/" 2>/dev/null || true # power cuts layer
           cp web/public/data/prices.json "$tmp/" 2>/dev/null || true # prices layer
+          cp web/public/data/methane.json "$tmp/" # methane plumes layer
           cd "$tmp"
           git init -q -b data
           git config user.name "github-actions[bot]"
@@ -263,6 +280,7 @@ jobs:
           if [ -f government.json ]; then git add government.json; fi # government updates layer
           if [ -f power.json ]; then git add power.json; fi # power cuts layer
           if [ -f prices.json ]; then git add prices.json; fi # prices layer
+          git add methane.json # methane plumes layer
           git commit -q -m "Data update $(date -u +%Y-%m-%dT%H:%MZ)"
           git push -q --force "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git" data
 
