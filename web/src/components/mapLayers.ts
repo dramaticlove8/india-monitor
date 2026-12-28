@@ -120,9 +120,10 @@ export const MAP_LAYERS: MapLayer[] = [
   { id: 'roads', group: 'infrastructure', ready: false, colour: '#94a3b8',
     name: { en: 'Roads and highways', hi: 'सड़कें और राजमार्ग' },
     about: { en: 'Closures and traffic problems', hi: 'बंद रास्ते और यातायात की दिक़्क़तें' } },
-  { id: 'rail', group: 'infrastructure', ready: false, colour: '#e2e8f0',
+  // railways and flights layer (railLayer.ts)
+  { id: 'rail', group: 'infrastructure', ready: true, colour: '#e2e8f0',
     name: { en: 'Railways and flights', hi: 'रेल और उड़ानें' },
-    about: { en: 'Delays and cancellations', hi: 'देरी और रद्द सेवाएं' } },
+    about: { en: 'Railway lines, big stations and airports (fixed map, not live)', hi: 'रेल लाइनें, बड़े स्टेशन और हवाई अड्डे (तय नक़्शा, लाइव नहीं)' } },
   { id: 'ports', group: 'infrastructure', ready: true, colour: '#2dd4bf',
     name: { en: 'Ports', hi: 'बंदरगाह' },
     about: { en: 'Major and other seaports (fixed places, not ships)', hi: 'बड़े और अन्य बंदरगाह (स्थायी जगहें, जहाज़ नहीं)' } },

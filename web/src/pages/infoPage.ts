@@ -348,6 +348,25 @@ const PAGES: Record<string, Info> = {
               hi: 'कोयला खदानें और टर्मिनल परत: भारत के बंदरगाहों पर कोयला टर्मिनल (चालू, निर्माणाधीन और प्रस्तावित), मालिक और क्षमता के साथ, Global Coal Terminals Tracker (दिसंबर 2024) से (CC BY 4.0)।',
             },
           },
+          // railways and flights layer
+          {
+            name: 'OpenStreetMap (railways)',
+            url: 'https://www.openstreetmap.org/',
+            terms: 'https://www.openstreetmap.org/copyright',
+            what: {
+              en: 'Railways and flights layer: main and branch railway lines and big stations (junctions, termini, main city stations) in India (© OpenStreetMap contributors, ODbL). Read once and simplified; our rail file is shared under the same licence. Fixed map: no live trains or delays.',
+              hi: 'रेल और उड़ानें परत: भारत की मुख्य और शाखा रेल लाइनें और बड़े स्टेशन (जंक्शन, टर्मिनस, शहरों के मुख्य स्टेशन) (© OpenStreetMap contributors, ODbL)। एक बार पढ़कर सरल किया गया; हमारी रेल फ़ाइल भी इसी लाइसेंस के तहत है। तय नक़्शा: लाइव ट्रेनें या देरी नहीं।',
+            },
+          },
+          {
+            name: 'OurAirports',
+            url: 'https://ourairports.com/data/',
+            terms: 'https://ourairports.com/about.html',
+            what: {
+              en: 'Railways and flights layer: India’s airports with scheduled flights (name, IATA/ICAO codes, city, height). Public domain. Fixed places: no live flights or delays.',
+              hi: 'रेल और उड़ानें परत: नियमित उड़ानों वाले भारत के हवाई अड्डे (नाम, IATA/ICAO कोड, शहर, ऊंचाई)। सार्वजनिक डोमेन। तय जगहें: लाइव उड़ानें या देरी नहीं।',
+            },
+          },
         ],
       },
       {
@@ -387,6 +406,12 @@ const PAGES: Record<string, Info> = {
             name: 'Fire sources: terms and credit',
             url: `${REPO}/blob/main/docs/fire-sources.md`,
             what: { en: 'NASA FIRMS terms, the credit NASA asks for, and what a fire dot means.', hi: 'NASA FIRMS की शर्तें, NASA जो श्रेय मांगता है, और आग के बिंदु का मतलब (अंग्रेज़ी में)।' },
+          },
+          // railways and flights layer
+          {
+            name: 'Railway and flight sources: terms and credit',
+            url: `${REPO}/blob/main/docs/rail-flight-sources.md`,
+            what: { en: 'Which railway and flight sources we checked, and why there are no live trains or flights.', hi: 'हमने रेल और उड़ानों के कौन-से स्रोत जांचे, और लाइव ट्रेनें या उड़ानें क्यों नहीं हैं (अंग्रेज़ी में)।' },
           },
         ],
       },

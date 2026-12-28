@@ -50,6 +50,7 @@ india monitor/
     │       ├── coal.json      ← coal mines and coal terminals (made by `npm run coal` from GEM; see "Coal mines & terminals layer")
     │       ├── earthquakes.json ← recent quakes for the Earthquakes layer (written by `pipeline/earthquakes.mjs` from USGS)
     │       ├── fires.json     ← satellite fire detections, last 48 hours (written by `pipeline/fires.mjs` from NASA FIRMS)
+    │       ├── rail.json      ← railway lines, big stations and airports (made by `npm run rail` from OpenStreetMap + OurAirports; see "Railways and flights layer")
     │       └── market.json
     └── src/
         ├── main.ts        ← starts the app
@@ -67,7 +68,8 @@ india monitor/
         │   ├── coalLayer.ts     ← the Coal mines & terminals layer: mine and terminal signs, names, card, key (CSS in styles/coal.css)
         │   ├── airLayer.ts  ← the Air quality layer: station dots, key, card (CSS in styles/air.css)
         │   ├── quakeLayer.ts ← the Earthquakes layer: circles, card, key, status-bar line
-        │   └── firesLayer.ts ← the Forest and farm fires layer: district circles, dots, card, key (CSS in styles/fires.css)
+        │   ├── firesLayer.ts ← the Forest and farm fires layer: district circles, dots, card, key (CSS in styles/fires.css)
+        │   └── railLayer.ts ← the Railways and flights layer: lines, stations, airports, card, key (CSS in styles/rail.css)
         ├── pages/         ← whole screens (home, state, search, info pages)
         └── styles/        ← CSS
 ```
@@ -76,7 +78,7 @@ The `pipeline/` folder next to `web/` holds the small programs that fetch offici
 
 `earthquakes.mjs` gets recent earthquakes in and around India from the USGS feed on every run (every 30 minutes); `earthquakes.json` is kept on the `data` branch too. Source and its terms: `docs/earthquake-sources.md`.
 
-Code: https://github.com/dramaticlove8/india-monitor, licensed **AGPL-3.0**. The licence covers our own code only. Data from others keeps its own licence and credit: map data (udit-001/india-maps-data), Natural Earth, GeoNames (CC BY 4.0), MET Norway (CC BY 4.0), Global Energy Monitor (CC BY 4.0, oil and gas fields; gas pipelines and LNG terminals; steel, cement and chemical plants), SACHET/NDMA alerts, the LGD district list, OpenStreetMap (ports; `web/public/data/ports.json` is published under the ODbL, the same licence as its OSM source), SFLC.in's Internet Shutdowns Tracker (CC BY-NC-SA 4.0, so `outages.json` is CC BY-NC-SA 4.0 too) and Cloudflare Radar (CC BY-NC 4.0), Open-Meteo (CC BY 4.0, sea forecast at ports; free plan for non-commercial use only), Global Fishing Watch (CC BY-NC 4.0, ship visits at ports; non-commercial use only), the Ministry of Ports, Shipping and Waterways (port names and yearly cargo) and PIB (Hindi port names).
+Code: https://github.com/dramaticlove8/india-monitor, licensed **AGPL-3.0**. The licence covers our own code only. Data from others keeps its own licence and credit: map data (udit-001/india-maps-data), Natural Earth, GeoNames (CC BY 4.0), MET Norway (CC BY 4.0), Global Energy Monitor (CC BY 4.0, oil and gas fields; gas pipelines and LNG terminals; steel, cement and chemical plants), SACHET/NDMA alerts, the LGD district list, OpenStreetMap (ports and railways; `web/public/data/ports.json` and the railway parts of `rail.json` are published under the ODbL, the same licence as their OSM source), OurAirports (public domain, airports), SFLC.in's Internet Shutdowns Tracker (CC BY-NC-SA 4.0, so `outages.json` is CC BY-NC-SA 4.0 too) and Cloudflare Radar (CC BY-NC 4.0), Open-Meteo (CC BY 4.0, sea forecast at ports; free plan for non-commercial use only), Global Fishing Watch (CC BY-NC 4.0, ship visits at ports; non-commercial use only), the Ministry of Ports, Shipping and Waterways (port names and yearly cargo) and PIB (Hindi port names).
 Earthquake data comes from the U.S. Geological Survey (public domain; credited on the map as USGS asks).
 Fire data comes from NASA FIRMS (NASA's open data policy; credited "NASA FIRMS" with the LANCE acknowledgement, as NASA asks).
 
@@ -173,6 +175,17 @@ Switch on **Oil & gas fields** in the Layers panel (group "Energy and industry";
 - Data: `web/public/data/oil-gas.json`, 27 fields (17 offshore, 10 onshore), from **Global Energy Monitor**, Global Oil and Gas Extraction Tracker, March 2026 release, **CC BY 4.0**, credited under the map and in every card. It is fetched only when someone switches the layer on.
 - Made by `npm run oilgas` (`web/scripts/prepare-oil-gas.mjs`) from GEM's spreadsheet (downloaded by the owner through GEM's form; not in git). It keeps the India rows in `web/map-source/gem/goget-india.csv`. Nothing is made up; 3 fields without coordinates are left out. See `web/map-source/gem/SOURCE.md`.
 - Why not single platforms: OpenStreetMap has almost none mapped around India (2 unnamed ones in Mumbai harbour, checked 28 Dec 2026). ONGC's website does not allow reuse. Full source check: `docs/oil-gas-sources.md`.
+
+## Railways and flights layer
+
+Switch on **Railways and flights** in the Layers panel (group "Transport and infrastructure"). It is a **fixed map, not live**: no live trains, delays or flights, because no source we checked allows showing them without permission (NTES, Flightradar24, ADS-B Exchange and others; see `docs/rail-flight-sources.md`).
+
+- **Railway lines** look like track: a light line with dark ties for main lines, thinner for branch lines, and a hollow double line for the dedicated freight corridors. At full-India view they are drawn plain and thin. Tap a line for its kind, gauge and whether it is electrified (as mapped).
+- **Stations** (squares) appear as you zoom in: filled for termini, central stations and the main station of a big city (from about 1.8×), hollow for junctions (from 3×). Which stations is a fixed rule, not picked by hand: the OSM name says Junction, Central, Terminus or Terminal, or the name is exactly a capital or big city on our map and it has an Indian Railways station code. Tap for the station code, railway zone, state, Hindi name where OSM has one, and a link to OpenStreetMap.
+- **Airports** (plane signs) with scheduled flights: large ones first, medium from 1.6×, small from 2.6×, each with its IATA code where there is room. Tap for the full name, IATA/ICAO codes, city, state, height, Wikipedia and OurAirports links.
+- Markers only go where nothing else is (story dots, ports and other layers' markers win); weather badges keep off them too. Switches in the key hide lines, stations or airports.
+- Data: `web/public/data/rail.json` (about 300 KB, about 100 KB as sent): 17 groups of line, 585 stations, 114 airports. Lines and stations from **OpenStreetMap** (© OpenStreetMap contributors, **ODbL**; read once through the Overpass API on 28 Dec 2026, simplified to about 300 m and cut to India's outline), airports from **OurAirports** (public domain). Credited under the map and in every card. Fetched only when someone switches the layer on.
+- Made by `npm run rail` (`web/scripts/prepare-rail.mjs`) from the raw downloads in `web/map-source/rail/raw/` (about 80 MB, not in git). See `web/map-source/rail/SOURCE.md`.
 
 ## Oil & gas pipelines layer
 

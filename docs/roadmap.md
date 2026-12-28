@@ -111,6 +111,8 @@ Follows the build plan in the project draft. Tick items as they are done.
   - [x] `npm run coal` makes `coal.json`: 489 mines and 39 terminals (working, being built, planned)
   - [x] Map layer: stone hexagons sized by output, terminal squares, "+N" for hidden mines nearby, gives way to every other label and marker, tap cards with owner, output, capacity, accuracy and credit, key switches, English and Hindi
   - [ ] Later: state page panel (the state's mines and output); refresh when GEM publishes new releases
+- [x] Railways and flights layer (28 Dec 2026): sources checked (`docs/rail-flight-sources.md`; no source allows live trains or flights), main/branch lines and freight corridors + big stations from OpenStreetMap (ODbL), airports with scheduled flights from OurAirports (public domain); track-style lines, station squares, plane signs, tap cards, key switches, credit; English and Hindi
+  - [ ] Later: live train running or flights only if a source allows it in writing; airport passenger numbers if data.gov.in / AAI can be read normally
 - [x] Air quality layer (CPCB on data.gov.in, GODL; terms in `docs/air-quality-sources.md`)
   - [x] Licence and terms read (GODL: any lawful use, credit required, no endorsement)
   - [x] Job `pipeline/air-quality.mjs`: all stations, AQI = highest pollutant sub-index (needs 3 pollutants incl. PM2.5 or PM10), readings over 6 h dropped; key only from the `DATA_GOV_IN_KEY` secret. First live run 28 Dec 2026 (00:00 IST readings): 547 stations, 525 shown

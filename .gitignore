@@ -27,3 +27,5 @@ web/map-source/gem/industry/
 web/map-source/gem/power/
 # GEM coal trackers (copied from the owner's gem-data.zip; India rows are kept in web/map-source/gem/gcmt-india.csv and gctt-india.csv)
 web/map-source/gem/coal/
+# Railways and flights: raw OpenStreetMap and OurAirports downloads (about 80 MB; only web/public/data/rail.json is kept)
+web/map-source/rail/raw/
