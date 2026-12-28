@@ -97,9 +97,10 @@ export const MAP_LAYERS: MapLayer[] = [
   { id: 'powerplants', group: 'energy', ready: true, colour: '#22d3ee',
     name: { en: 'Power plants', hi: 'बिजली घर' },
     about: { en: 'Coal, gas, hydro, nuclear, solar, wind and bioenergy plants by capacity, not live output', hi: 'कोयला, गैस, जल, परमाणु, सौर, पवन और जैव ऊर्जा बिजली घर, क्षमता के साथ, लाइव उत्पादन नहीं' } },
-  { id: 'coal', group: 'energy', ready: false, colour: '#a8a29e',
+  // coal mines & terminals layer (coalLayer.ts)
+  { id: 'coal', group: 'energy', ready: true, colour: '#a8a29e',
     name: { en: 'Coal mines & terminals', hi: 'कोयला खदानें और टर्मिनल' },
-    about: { en: 'Coal mines and coal-handling ports', hi: 'कोयला खदानें और कोयला बंदरगाह' } },
+    about: { en: 'Coal mines and coal terminals at ports: fixed places, not live', hi: 'कोयला खदानें और बंदरगाहों के कोयला टर्मिनल: तय जगहें, लाइव नहीं' } },
   // heavy industry layer (industryLayer.ts)
   { id: 'industry', group: 'energy', ready: true, colour: '#d4a373',
     name: { en: 'Heavy industry', hi: 'भारी उद्योग' },

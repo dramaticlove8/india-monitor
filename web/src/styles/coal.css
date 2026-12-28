@@ -1,0 +1,69 @@
+/* Coal mines & terminals layer (components/coalLayer.ts).
+   The map box is dark in both themes (rule 9), so these colours are fixed.
+   Stone grey (#a8a29e) is used by no other layer; mines are hexagons, terminals squares. */
+.livemap { --cl-line: #a8a29e; --cl-light: #e7e5e4; --cl-dark: #1c1917; }
+
+/* Mines: a solid stone hexagon with a dark lump of coal inside. Being built = dark with a dashed outline and a stone lump,
+   planned = dark with a dotted outline and a hollow lump. */
+.cl-m, .cl-t { cursor: pointer; outline: none; }
+/* A slightly bigger invisible circle, so small markers are easy to tap */
+.cl-hit { fill: transparent; }
+.livemap__cl .cl-hit { display: none; }
+.cl-m__hex { fill: #cfcac5; stroke: #0a0a0a; stroke-width: 1.2; stroke-linejoin: round; }
+.cl-m__lump { fill: var(--cl-dark, #1c1917); }
+.cl-m--construction .cl-m__hex, .cl-m--proposed .cl-m__hex { fill: var(--cl-dark, #1c1917); stroke: var(--cl-light, #e7e5e4); stroke-width: 1.3; }
+.cl-m--construction .cl-m__hex { stroke-dasharray: 2.4 1.6; }
+.cl-m--construction .cl-m__lump { fill: var(--cl-line, #a8a29e); }
+.cl-m--proposed .cl-m__hex { stroke-dasharray: 0.9 1.6; stroke-linecap: round; stroke: var(--cl-line, #a8a29e); }
+.cl-m--proposed .cl-m__lump { fill: none; stroke: var(--cl-line, #a8a29e); stroke-width: 0.9; }
+/* How many more mines are hidden close by (zoom in to see them) */
+.cl-cnt { font-size: 9px; font-weight: 700; fill: var(--cl-light, #e7e5e4); paint-order: stroke; stroke: #0a0a0a; stroke-width: 2.5px; stroke-linejoin: round; pointer-events: none; }
+
+/* Terminals: dark rounded square, stone outline, a heap of coal on a quay line. */
+.cl-t__box { fill: var(--cl-dark, #1c1917); stroke: var(--cl-line, #a8a29e); stroke-width: 1.5; }
+.cl-t__heap { fill: var(--cl-light, #e7e5e4); }
+.cl-t__quay { stroke: var(--cl-light, #e7e5e4); stroke-width: 1.1; stroke-linecap: round; fill: none; }
+.cl-t--construction .cl-t__box { stroke-dasharray: 2.4 1.6; }
+.cl-t--proposed .cl-t__box { stroke-dasharray: 0.9 1.6; stroke-linecap: round; }
+.cl-t--proposed .cl-t__heap { fill: none; stroke: var(--cl-light, #e7e5e4); stroke-width: 0.9; }
+/* Moved aside so it does not cover a port marker: a short line to its real place */
+.cl-lead { fill: none; stroke: var(--cl-line, #a8a29e); stroke-width: 1.2; stroke-dasharray: 1.5 1.5; pointer-events: none; }
+
+.cl-m:hover .cl-m__hex, .cl-m:focus-visible .cl-m__hex, .cl-m.is-active .cl-m__hex { fill: #e7e5e4; stroke: #ffffff; stroke-dasharray: none; }
+.cl-t:hover .cl-t__box, .cl-t:focus-visible .cl-t__box, .cl-t.is-active .cl-t__box { fill: #44403c; stroke: #ffffff; stroke-dasharray: none; }
+.cl-name { font-size: 10px; font-weight: 600; fill: var(--cl-light, #e7e5e4); paint-order: stroke; stroke: #0a0a0a; stroke-width: 3px; stroke-linejoin: round; pointer-events: none; }
+.cl-m--proposed .cl-name, .cl-t--proposed .cl-name { fill: #bdb8b4; font-style: italic; }
+
+/* Key, note and source under the map (inside the always-dark map box) */
+.livemap__cl {
+  margin: 0; padding: 0.5rem 1rem 0; display: flex; flex-wrap: wrap; align-items: center; gap: 0.3rem 1rem;
+  font-size: 0.74rem; color: var(--m-muted);
+}
+.livemap__cl[hidden] { display: none; }
+.livemap__cl ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 0.3rem 0.6rem; }
+.livemap__cl ul + ul { flex-basis: 100%; }
+.livemap__cl li { display: inline-flex; align-items: center; gap: 0.35rem; }
+.livemap__cl li svg { width: 16px; height: 16px; flex: none; overflow: visible; }
+.livemap__cl .cl-size svg { width: 40px; }
+.livemap__cl .cl-size small { color: var(--m-muted); }
+.livemap__clhead { font-weight: 700; }
+.livemap__clmore { flex-basis: 100%; margin: 0; color: var(--cl-light, #e7e5e4); }
+.livemap__clmore[hidden] { display: none; }
+.livemap__clnote { flex-basis: 100%; margin: 0; font-size: 0.78rem; color: #b5b5b5; }
+.livemap__clsrc { flex-basis: 100%; margin: 0; }
+.livemap__cl a { color: var(--m-dot); text-decoration: none; }
+
+/* Switches in the key: a switched-off kind or stage is hidden on the map */
+.cl-sw {
+  display: inline-flex; align-items: center; gap: 0.35rem; padding: 0.15rem 0.5rem; min-height: 28px;
+  font: inherit; color: var(--m-text); background: transparent; border: 1px solid var(--m-line); border-radius: 999px; cursor: pointer;
+}
+.cl-sw svg { width: 16px; height: 16px; flex: none; overflow: visible; }
+.cl-sw[aria-pressed="false"] { color: var(--m-muted); text-decoration: line-through; opacity: 0.6; }
+.cl-sw:focus-visible { outline: 2px solid var(--cl-line, #a8a29e); outline-offset: 2px; }
+
+/* Card */
+.cl-st { font-weight: 700; color: var(--cl-light, #e7e5e4); }
+.cl-partshead { margin: 0.2rem 0 0.15rem; font-size: 0.78rem; color: var(--m-muted); }
+.cl-parts { list-style: none; margin: 0 0 0.35rem; padding: 0; display: grid; gap: 0.15rem; font-size: 0.78rem; }
+.cl-parts b { color: var(--m-text); font-weight: 600; }

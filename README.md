@@ -47,6 +47,7 @@ india monitor/
     │       ├── oil-gas.json   ← oil and gas fields for the map (made by `npm run oilgas` from GEM; see "Oil & gas fields layer")
     │       ├── gas-routes.json ← gas, oil and LPG pipelines and LNG terminals (made by `npm run gasroutes` from GEM; see "Oil & gas pipelines layer")
     │       ├── industry.json  ← steel, cement and chemical plants (made by `npm run industry` from GEM; see "Heavy industry layer")
+    │       ├── coal.json      ← coal mines and coal terminals (made by `npm run coal` from GEM; see "Coal mines & terminals layer")
     │       ├── earthquakes.json ← recent quakes for the Earthquakes layer (written by `pipeline/earthquakes.mjs` from USGS)
     │       ├── fires.json     ← satellite fire detections, last 48 hours (written by `pipeline/fires.mjs` from NASA FIRMS)
     │       └── market.json
@@ -63,6 +64,7 @@ india monitor/
         │   ├── oilGasLayer.ts ← the Oil & gas fields layer: markers, card, key
         │   ├── gasRoutesLayer.ts ← the Oil & gas pipelines layer: lines, terminals, card, key, state panel
         │   ├── industryLayer.ts ← the Heavy industry layer: plant signs, names, card, key (CSS in styles/industry.css)
+        │   ├── coalLayer.ts     ← the Coal mines & terminals layer: mine and terminal signs, names, card, key (CSS in styles/coal.css)
         │   ├── airLayer.ts  ← the Air quality layer: station dots, key, card (CSS in styles/air.css)
         │   ├── quakeLayer.ts ← the Earthquakes layer: circles, card, key, status-bar line
         │   └── firesLayer.ts ← the Forest and farm fires layer: district circles, dots, card, key (CSS in styles/fires.css)
@@ -193,6 +195,17 @@ Switch on **Heavy industry** in the Layers panel (group "Energy and industry"). 
 - **Fixed places, not live output.** Capacity is what a plant can make in a year, not what it makes now. The steel tracker only lists plants of 0.5 million tonnes a year or more.
 - Data: `web/public/data/industry.json` (about 290 KB, fetched only when someone switches the layer on): 566 plants (steel 107, cement 330, chemicals 129), from **Global Energy Monitor**: Global Iron and Steel Tracker (December 2026, V1), Global Cement and Concrete Tracker (July 2026, V1) and Global Chemicals Tracker (November 2026, V1), all **CC BY 4.0**, credited under the map and in every card. Working, being-built and planned plants are shown; cancelled, retired and mothballed ones are left out (owner's choice).
 - Made by `npm run industry` (`web/scripts/prepare-industry.mjs`) from the files in GEM's data bundle the owner downloaded on 28 Dec 2026 (not in git). It keeps the India rows in `web/map-source/gem/gist-india-*.csv`, `gcct-india.csv` and `gct-india-*.csv`. Nothing is made up. Full source check: `docs/industry-sources.md`; details: `web/map-source/gem/SOURCE.md`.
+## Coal mines & terminals layer
+
+Switch on **Coal mines & terminals** in the Layers panel (group "Energy and industry"). Coal mines are **stone-grey hexagons**, in three sizes by coal mined a year (under 5, 5–20, over 20 million tonnes); coal terminals at ports are **dark squares with a coal heap**. **Solid = working**, **dashed outline = being built**, **dotted, hollow = planned**. Tap or hover a mine for its owner and parent company, coal mined (with the year), capacity, open-cast or underground, coal type, coalfield, district, opening year, workers, reserves, main buyer (often a power station), whether the location is exact or approximate, a GEM.wiki link and the credit. Tap a terminal for its port, owner, coal only or all cargo, imports, capacity (working, being built, planned), its parts (phases and expansions) and where the coal comes from.
+
+- **It gives way:** coal markers are placed after every other label and marker (only fire circles come later), so they never cover a name, a story dot, a port or another layer's sign. Where mines crowd together (149 in Jharkhand alone), the biggest show first; "+12" by a mine means 12 more close by, and the key says how many are hidden in view. Zoom in to see them all. A terminal whose place is taken by a port marker moves a little to one side, with a short dotted line to its real place (the card says so).
+- **Key switches:** "Mines", "Terminals", "Working", "Being built" and "Planned" hide or show those markers.
+- Names of big mines (10+ million tonnes a year) and terminals appear from 2.2× zoom, the rest from 4×, only where there is room.
+- **Fixed places with the latest yearly figures, not live output.** Only mines and terminals of about 1 million tonnes a year or more are tracked, so small mines are missing. The terminals data is GEM's December 2024 release.
+- Data: `web/public/data/coal.json` (about 240 KB, 33 KB compressed): 489 mines (366 working, 123 planned or being built; 345 exact locations) and 39 terminals (32 working, 3 being built, 4 planned), from **Global Energy Monitor**: Global Coal Mine Tracker, August 2026 release, and Global Coal Terminals Tracker, December 2024 release, both **CC BY 4.0**, credited under the map and in every card. Mothballed, shelved, cancelled and closed mines and cancelled, shelved and retired terminal parts are left out (same rule as the pipelines layer). It is fetched only when someone switches the layer on.
+- Made by `npm run coal` (`web/scripts/prepare-coal.mjs`) from the two GEM spreadsheets (in the GEM bundle the owner downloaded through GEM's form; not in git). It keeps the India rows in `web/map-source/gem/gcmt-india.csv` and `gctt-india.csv`. Nothing is made up. See `web/map-source/gem/SOURCE.md`.
+- The Ministry of Coal and Coal India need permission to reuse their material, so they are not used. Full source check: `docs/coal-sources.md`.
 
 ## Power plants layer
 

@@ -329,6 +329,25 @@ const PAGES: Record<string, Info> = {
               hi: 'बिजली घर परत: भारत के 50 मेगावाट या उससे बड़े बिजली घर (चालू, निर्माणाधीन और प्रस्तावित), GEM के सात ट्रैकरों से: Global Coal Plant Tracker (जुलाई 2026), Global Oil and Gas Plant Tracker (अगस्त 2026), Global Hydropower Tracker (मार्च 2026), Global Nuclear Power Tracker (अगस्त 2026), Global Solar Power Tracker (फ़रवरी 2026), Global Wind Power Tracker (फ़रवरी 2026) और Global Bioenergy Power Tracker (सितंबर 2026), सभी CC BY 4.0। इकाइयों को बिजली घरों में India Monitor ने जोड़ा है। दर्ज क्षमता, लाइव उत्पादन नहीं। सौर ट्रैकर की TransitionZero वाली पंक्तियां (CC BY-NC 4.0) सभी 20 मेगावाट से छोटी हैं, इसलिए कोई नहीं दिखाई गई।',
             },
           },
+          // coal mines & terminals layer
+          {
+            name: 'Global Energy Monitor (coal mines)',
+            url: 'https://globalenergymonitor.org/projects/global-coal-mine-tracker/',
+            terms: 'https://creativecommons.org/licenses/by/4.0/',
+            what: {
+              en: 'Coal mines & terminals layer: India’s coal mines (working, being built and planned), with owner, output and capacity, from the Global Coal Mine Tracker, August 2026 release (CC BY 4.0). Fixed places and yearly figures, not live output.',
+              hi: 'कोयला खदानें और टर्मिनल परत: भारत की कोयला खदानें (चालू, निर्माणाधीन और प्रस्तावित), मालिक, उत्पादन और क्षमता के साथ, Global Coal Mine Tracker (अगस्त 2026) से (CC BY 4.0)। तय जगहें और सालाना आंकड़े, लाइव उत्पादन नहीं।',
+            },
+          },
+          {
+            name: 'Global Energy Monitor (coal terminals)',
+            url: 'https://globalenergymonitor.org/projects/global-coal-terminals-tracker/',
+            terms: 'https://creativecommons.org/licenses/by/4.0/',
+            what: {
+              en: 'Coal mines & terminals layer: coal terminals at India’s ports (working, being built and planned), with owner and capacity, from the Global Coal Terminals Tracker, December 2024 release (CC BY 4.0).',
+              hi: 'कोयला खदानें और टर्मिनल परत: भारत के बंदरगाहों पर कोयला टर्मिनल (चालू, निर्माणाधीन और प्रस्तावित), मालिक और क्षमता के साथ, Global Coal Terminals Tracker (दिसंबर 2024) से (CC BY 4.0)।',
+            },
+          },
         ],
       },
       {

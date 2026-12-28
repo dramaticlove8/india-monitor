@@ -106,6 +106,11 @@ Follows the build plan in the project draft. Tick items as they are done.
   - [x] Map layer: cyan markers, shape per fuel, size by capacity, filled/dashed/dotted by status; gives way to all names and markers; only 1,000 MW+ at all-India view; names on zoom; tap card with capacity, owner, status, accuracy, credit; key with fuel and status switches; English and Hindi
   - [ ] Live check on india-monitor.pages.dev
   - [ ] Later: state page panel (plants in the state, capacity by fuel); refresh when GEM publishes new releases
+- [x] Coal mines & terminals layer (28 Dec 2026)
+  - [x] Sources checked (`docs/coal-sources.md`): GEM's Global Coal Mine Tracker and Global Coal Terminals Tracker (CC BY 4.0) chosen; Ministry of Coal and Coal India need permission; data.gov.in blocked our tools
+  - [x] `npm run coal` makes `coal.json`: 489 mines and 39 terminals (working, being built, planned)
+  - [x] Map layer: stone hexagons sized by output, terminal squares, "+N" for hidden mines nearby, gives way to every other label and marker, tap cards with owner, output, capacity, accuracy and credit, key switches, English and Hindi
+  - [ ] Later: state page panel (the state's mines and output); refresh when GEM publishes new releases
 - [x] Air quality layer (CPCB on data.gov.in, GODL; terms in `docs/air-quality-sources.md`)
   - [x] Licence and terms read (GODL: any lawful use, credit required, no endorsement)
   - [x] Job `pipeline/air-quality.mjs`: all stations, AQI = highest pollutant sub-index (needs 3 pollutants incl. PM2.5 or PM10), readings over 6 h dropped; key only from the `DATA_GOV_IN_KEY` secret. First live run 28 Dec 2026 (00:00 IST readings): 547 stations, 525 shown

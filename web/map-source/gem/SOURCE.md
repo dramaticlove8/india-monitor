@@ -109,3 +109,19 @@ How the script reads GEM's data:
 Limits: the steel tracker includes only plants of 0.5 million tonnes a year or more. Locations are "exact" or "approximate" as GEM marks them (chemicals: 75 of 129 approximate, mostly announced plans). Capacity is what a plant can make, not what it makes.
 
 To refresh: copy the new release's plant-level files into `industry/` and run `npm run industry`. Update the release names in the script's SOURCES and here.
+# Coal mines and coal terminals (Global Energy Monitor)
+
+Used by the **Coal mines & terminals** map layer. Full source check: `docs/coal-sources.md`.
+
+- `coal/`: the two original files. **Not in git**; kept only on the project owner's computer. They were copied on 28 Dec 2026 out of GEM's full data bundle (`goit/gem-data.zip`), which the owner downloaded through GEM's download form for the oil pipelines layer. No new download was made.
+  - `Global Coal Mine Tracker, August 2026.xlsx`: Global Energy Monitor (GEM), Global Coal Mine Tracker (GCMT), August 2026 release: https://globalenergymonitor.org/projects/global-coal-mine-tracker/ . Licence: CC BY 4.0; the file's own README sheet says "Distributed under a Creative Commons Attribution 4.0 International License". Credit (GEM's recommended citation): "Global Energy Monitor, Global Coal Mine Tracker, August 2026 release."
+  - `Global-Coal-Terminals-Tracker-December-2024.xlsx`: GEM, Global Coal Terminals Tracker (GCTT), December 2024 release: https://globalenergymonitor.org/projects/global-coal-terminals-tracker/ . Licence: CC BY 4.0 (the file's About sheet, same words). Credit: "Global Energy Monitor, Global Coal Terminals Tracker, December 2024 release."
+- `gcmt-india.csv`: the 552 India rows of the "Non-closed mines" sheet, some columns left out, values unchanged. Made by `npm run coal`.
+- `gctt-india.csv`: the 61 India rows (terminal parts) of the "Terminals" sheet, some columns left out, values unchanged.
+- `npm run coal` (`scripts/prepare-coal.mjs`) writes `public/data/coal.json`. It reads the xlsx files if they are in `coal/`, otherwise the two CSVs.
+
+What is shown (same rule as the pipelines layer, owner's choice 28 Dec 2026): operating, under construction and proposed. That is 489 mines (366 operating, 123 proposed; GEM's "proposed" includes 18 mines whose status detail is "Construction", shown as "being built") and 39 terminals (32 operating, 3 under construction, 4 proposed; parts grouped by GEM's terminal ID). Left out: 50 mothballed, 10 shelved and 3 cancelled mines (closed mines are on a separate sheet and not read), and cancelled, shelved and retired terminal parts.
+
+Limits: only mines and terminals of about 1 million tonnes a year or more. 345 of the 489 mine positions are "exact", the rest "approximate". Production is GEM's figure for the year it gives (mostly 2024). The terminals release is from December 2024. GEM's values are kept even where they look odd (for example "Kakinada Coal Terminal" is placed at Paradip Port, as in GEM's file).
+
+To refresh: download the new releases from the same pages into `coal/` and run `npm run coal`. Update the release names in the script's SOURCE and here.
