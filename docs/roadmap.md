@@ -178,6 +178,12 @@ Follows the build plan in the project draft. Tick items as they are done.
   - [x] `pipeline/health.mjs` + own PDF reader `pipeline/idsp-pdf.mjs` → `health.json` every 3 hours: newest 3 weekly reports, every field as written, district matched to our map
   - [x] Map: green crosses by district (filled = under surveillance, outlined = under control, faded = earlier week), tap card with IDSP's words and PDF link, key, source line, credit, English and Hindi
   - [ ] Later: health campaigns (needs a source whose terms and access allow it: data.gov.in in the browser with the user's OK, or MoHFW/PIB permission)
+- [x] Floods and cyclones layer (GDACS + SACHET; terms in `docs/flood-sources.md`)
+  - [x] Sources checked: GDACS (CC BY 4.0, credit GDACS) and SACHET flood alerts used; CWC needs permission; IMD/RSMC, ReliefWeb, JTWC terms not readable; NASA EONET has no licence statement
+  - [x] `pipeline/floods.mjs` → `floods.json` on every run: cyclones and floods near India from GDACS, each cyclone's track, cone and wind areas, SACHET flood alerts (reusing the CAP cache)
+  - [x] Map: cyclone sign, path (past solid, forecast dashed), cone, wind areas, flood wave signs, striped flood-alert districts, tap cards, key with "none right now" line, source line; English and Hindi
+  - [x] Avalanche and landslide alerts from SACHET with their own stripes and signs (user's choice, 28 Dec 2026)
+  - [ ] Later: CWC river levels (needs CWC's permission), status-bar line for a cyclone near India
 - [ ] Hindi names for districts (district names show in English for now)
 - [ ] More towns and famous places in `web/public/data/places.json`
 - [ ] More detailed borders for close zoom (the current source file is coarse)

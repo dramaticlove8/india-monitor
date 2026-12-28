@@ -60,9 +60,10 @@ export const MAP_LAYERS: MapLayer[] = [
   { id: 'air', group: 'environment', ready: true, colour: '#ff9900',
     name: { en: 'Air quality', hi: 'हवा की गुणवत्ता' },
     about: { en: 'AQI at CPCB monitoring stations', hi: 'CPCB निगरानी स्टेशनों पर AQI' } },
-  { id: 'floods', group: 'environment', ready: false, colour: '#38bdf8',
+  // floods layer (floodsLayer.ts)
+  { id: 'floods', group: 'environment', ready: true, colour: '#38bdf8',
     name: { en: 'Floods and cyclones', hi: 'बाढ़ और चक्रवात' },
-    about: { en: 'Areas affected right now', hi: 'अभी प्रभावित इलाके' } },
+    about: { en: 'Cyclone paths, floods, and official flood, avalanche and landslide alerts', hi: 'चक्रवात के रास्ते, बाढ़, और आधिकारिक बाढ़, हिमस्खलन व भूस्खलन चेतावनियां' } },
   { id: 'earthquakes', group: 'environment', ready: true, colour: '#f43f5e',
     name: { en: 'Earthquakes', hi: 'भूकंप' },
     about: { en: 'Last 7 days in and around India (USGS)', hi: 'भारत और आसपास, पिछले 7 दिन (USGS)' } },

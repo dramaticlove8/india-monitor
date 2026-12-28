@@ -1,0 +1,36 @@
+{
+ "generatedAt": "2026-12-28T16:10:23Z",
+ "sample": false,
+ "box": [
+  55,
+  0,
+  100,
+  38
+ ],
+ "sources": {
+  "gdacs": {
+   "name": "GDACS, Global Disaster Alert and Coordination System (European Union)",
+   "url": "https://www.gdacs.org/",
+   "licence": "CC BY 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+   "terms": "https://www.gdacs.org/About/termofuse.aspx",
+   "ok": true
+  },
+  "sachet": {
+   "name": "SACHET, National Disaster Management Authority (official CAP alerts)",
+   "url": "https://sachet.ndma.gov.in/",
+   "ok": true
+  }
+ },
+"cyclones": [],
+"floods": [],
+"alerts": [
+ {"kind":"avalanche","id":"IN-1798453250822040_40","severity":"Extreme","event":{"en":"Avalanche"},"text":{"en":"Avalanche with allround danger level is likely to occur above 2750 metres over Kargil in next 24 hours."},"description":{"en":"Extremely unsafe conditions."},"instruction":{"en":"Evacuate from avalanche prone areas."},"issuedBy":"DGRE Chandigarh, via Ladakh SDMA","url":"https://sachet.ndma.gov.in/cap_public_website/FetchXMLFile?identifier=1798453250822040","issuedAt":"2026-12-28T20:18:14+05:30","validFrom":"2026-12-28T17:30:00+05:30","expiresAt":"2026-12-29T17:30:00+05:30","areaDesc":"Kargil district of Ladakh","districts":[["LA","Kargil"]]},
+ {"kind":"avalanche","id":"IN-1798453251208040_40","severity":"Severe","event":{"en":"Avalanche"},"text":{"en":"Avalanche with high danger level is likely to occur above 4200 metres over Leh Ladakh in next 24 hours."},"description":{"en":"Highly unsafe conditions."},"instruction":{"en":"Suspend all movement. Evacuate from all settlements near avalanche path."},"issuedBy":"DGRE Chandigarh, via Ladakh SDMA","url":"https://sachet.ndma.gov.in/cap_public_website/FetchXMLFile?identifier=1798453251208040","issuedAt":"2026-12-28T20:15:08+05:30","validFrom":"2026-12-28T17:30:00+05:30","expiresAt":"2026-12-29T17:30:00+05:30","areaDesc":"Leh Ladakh district of Ladakh","districts":[["LA","Leh"]]},
+ {"kind":"avalanche","id":"IN-1798452744189014_14","severity":"Moderate","event":{"en":"Avalanche"},"text":{"en":"Avalanche with medium danger level is likely to occur above 2800 metres over Chamba, Kinnaur, Kullu, Lahul and Spiti in next 24 hours."},"description":{"en":"Unsafe conditions."},"instruction":{"en":"Restrict movement to only carefully selected safer routes with extreme care. Evacuate from unprotected settlements near the avalanche path."},"issuedBy":"DGRE Chandigarh, via Himachal Pradesh SDMA","url":"https://sachet.ndma.gov.in/cap_public_website/FetchXMLFile?identifier=1798452744189014","issuedAt":"2026-12-28T17:05:15+05:30","validFrom":"2026-12-28T17:30:00+05:30","expiresAt":"2026-12-29T17:30:00+05:30","areaDesc":"4 districts of Himachal Pradesh","districts":[["HP","Lahaul and Spiti"],["HP","Chamba"],["HP","Kullu"],["HP","Kinnaur"]]},
+ {"kind":"avalanche","id":"IN-1798453248508011_11","severity":"Severe","event":{"en":"Avalanche"},"text":{"en":"Avalanche with high danger level is likely to occur above 2200 metres over Anantnag, Baramulla, Doda, Kishtwar, Kulgam, Kupwara, Poonch, Rajouri, Ramban in next 24 hours."},"description":{"en":"Highly unsafe conditions."},"instruction":{"en":"Suspend all movement. Evacuate from all settlements near avalanche path."},"issuedBy":"DGRE Chandigarh, via Jammu and Kashmir SDMA","url":"https://sachet.ndma.gov.in/cap_public_website/FetchXMLFile?identifier=1798453248508011","issuedAt":"2026-12-28T16:01:58+05:30","validFrom":"2026-12-28T17:30:00+05:30","expiresAt":"2026-12-29T17:30:00+05:30","areaDesc":"9 districts of Jammu and Kashmir","districts":[["JK","Punch"],["JK","Kishtwar"],["JK","Baramulla"],["JK","Kupwara"],["JK","Rajouri"],["JK","Doda"],["JK","Anantnag"],["JK","Kulgam"],["JK","Ramban"]]},
+ {"kind":"avalanche","id":"IN-1798453249208011_11","severity":"Moderate","event":{"en":"Avalanche"},"text":{"en":"Avalanche with medium danger level is likely to occur above 2200 metres over Reasi in next 24 hours."},"description":{"en":"Unsafe conditions."},"instruction":{"en":"Restrict movement to only carefully selected safer routes with extreme care. Evacuate from unprotected settlements near the avalanche path."},"issuedBy":"DGRE Chandigarh, via Jammu and Kashmir SDMA","url":"https://sachet.ndma.gov.in/cap_public_website/FetchXMLFile?identifier=1798453249208011","issuedAt":"2026-12-28T16:00:15+05:30","validFrom":"2026-12-28T17:30:00+05:30","expiresAt":"2026-12-29T17:30:00+05:30","areaDesc":"Reasi district of Jammu and Kashmir","districts":[["JK","Reasi"]]},
+ {"kind":"avalanche","id":"IN-1798453249531011_11","severity":"Extreme","event":{"en":"Avalanche"},"text":{"en":"Avalanche with allround danger level is likely to occur above 2200 metres over Bandipora, Ganderbal in next 24 hours."},"description":{"en":"Extremely unsafe conditions."},"instruction":{"en":"Evacuate from avalanche prone areas."},"issuedBy":"DGRE Chandigarh, via Jammu and Kashmir SDMA","url":"https://sachet.ndma.gov.in/cap_public_website/FetchXMLFile?identifier=1798453249531011","issuedAt":"2026-12-28T15:58:10+05:30","validFrom":"2026-12-28T17:30:00+05:30","expiresAt":"2026-12-29T17:30:00+05:30","areaDesc":"Bandipora,Ganderbal districts of Jammu and Kashmir","districts":[["JK","Ganderbal"],["JK","Bandipora"]]},
+ {"kind":"avalanche","id":"IN-1798452841915009_9","severity":"Moderate","event":{"en":"Avalanche"},"text":{"en":"Avalanche with medium danger level is likely to occur above 2900 metres over Bageshwar, Chamoli, Pithoragarh, Rudraprayag, Uttarkashi in next 24 hours."},"description":{"en":"Unsafe conditions."},"instruction":{"en":"Restrict movement to only carefully selected safer routes with extreme care. Evacuate from unprotected settlements near the avalanche path."},"issuedBy":"DGRE Chandigarh, via Uttarakhand SDMA","url":"https://sachet.ndma.gov.in/cap_public_website/FetchXMLFile?identifier=1798452841915009","issuedAt":"2026-12-28T15:46:39+05:30","validFrom":"2026-12-28T17:30:00+05:30","expiresAt":"2026-12-29T17:30:00+05:30","areaDesc":"5 districts of Uttarakhand","districts":[["UK","Rudraprayag"],["UK","Uttarkashi"],["UK","Pithoragarh"],["UK","Bageshwar"],["UK","Chamoli"]]}
+]
+}

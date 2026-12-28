@@ -1,0 +1,109 @@
+/* Floods and cyclones layer (components/floodsLayer.ts).
+   The map box is dark in both themes (rule 9), so these colours are fixed.
+   Sky blue (#38bdf8) for this layer; GDACS's own Green/Orange/Red levels appear only as labelled chips in the cards. */
+.layer-floods { --fl: #38bdf8; --fl-light: #e0f2fe; --fl-mid: #7dd3fc; }
+
+/* Districts under an official SACHET flood alert: diagonal blue stripes (other layers use solid fills) */
+.fl-hatch__bg { fill: rgb(56 189 248 / 10%); }
+.fl-hatch__line { stroke: #38bdf8; stroke-width: 1.6; stroke-opacity: 0.75; }
+.fl-d { fill: url(#fl-hatch); stroke: #38bdf8; stroke-width: 1; vector-effect: non-scaling-stroke; cursor: pointer; outline: none; }
+.livemap__fl .fl-d { fill: rgb(56 189 248 / 18%); stroke-dasharray: 2 1.5; }
+.fl-d:hover, .fl-d:focus-visible, .fl-d.is-active { stroke: #ffffff; stroke-width: 1.8; }
+/* Avalanche: icy white stripes the other way; landslide: earth-brown dots */
+.fl-hatch__bg--av { fill: rgb(226 232 240 / 8%); }
+.fl-hatch__line--av { stroke: #e2e8f0; stroke-width: 1.3; stroke-opacity: 0.7; }
+.fl-hatch__bg--ls { fill: rgb(214 164 107 / 10%); }
+.fl-hatch__dot--ls { fill: #d6a46b; fill-opacity: 0.8; }
+.fl-d--avalanche { fill: url(#fl-hatch-av); stroke: #e2e8f0; }
+.fl-d--landslide { fill: url(#fl-hatch-ls); stroke: #d6a46b; }
+.livemap__fl .fl-d--avalanche { fill: rgb(226 232 240 / 16%); }
+.livemap__fl .fl-d--landslide { fill: rgb(214 164 107 / 22%); }
+
+/* Avalanche and landslide signs */
+.fl-h { cursor: pointer; outline: none; }
+.fl-h__disc { stroke-width: 1.4; }
+.fl-h__disc--avalanche { fill: #1e293b; stroke: #e2e8f0; }
+.fl-h__disc--landslide { fill: #3b2414; stroke: #d6a46b; }
+.fl-h__av { fill: #94a3b8; }
+.fl-h__snow { fill: #ffffff; }
+.fl-h__ls { fill: #d6a46b; }
+.fl-h__rock { fill: #f5e6d3; }
+.fl-h:hover .fl-h__disc, .fl-h:focus-visible .fl-h__disc, .fl-h.is-active .fl-h__disc { stroke: #ffffff; stroke-width: 2; }
+.fl-dot--avalanche { fill: #e2e8f0; }
+.fl-dot--landslide { fill: #d6a46b; }
+
+/* Cyclone wind areas (60/90/120 km/h) and forecast cone: display only, taps go through */
+.fl-areas { pointer-events: none; }
+.fl-w { fill: #38bdf8; stroke: #7dd3fc; stroke-opacity: 0.5; stroke-width: 0.9; vector-effect: non-scaling-stroke; }
+.fl-w--60 { fill-opacity: 0.14; }
+.fl-w--90 { fill-opacity: 0.2; }
+.fl-w--120 { fill-opacity: 0.3; }
+.fl-cone { fill: rgb(125 211 252 / 6%); stroke: #7dd3fc; stroke-width: 1.1; stroke-dasharray: 4 3; vector-effect: non-scaling-stroke; }
+
+/* Track: solid = past, dashed = forecast; thicker when stronger (TD < TS < HU) */
+.fl-tr { fill: none; stroke: #e0f2fe; stroke-width: 2; stroke-linecap: round; vector-effect: non-scaling-stroke; pointer-events: none; }
+.fl-tr--td { stroke-width: 1.5; }
+.fl-tr--hu { stroke-width: 3; }
+.fl-tr--fc { stroke: #7dd3fc; stroke-dasharray: 5 4; }
+.fl-tr--key { stroke-width: 2.4; }
+.fl-hit { fill: none; stroke: transparent; stroke-width: 14; vector-effect: non-scaling-stroke; pointer-events: stroke; cursor: pointer; outline: none; }
+.fl-p { fill: #0a0a0a; stroke: #e0f2fe; stroke-width: 1.3; vector-effect: non-scaling-stroke; cursor: pointer; }
+.fl-p--fc { stroke: #7dd3fc; }
+.fl-p:hover, .fl-p.is-active { fill: #38bdf8; stroke: #ffffff; }
+
+/* Cyclone sign: two sky-blue arms around a dark eye, turning slowly */
+.fl-c { cursor: pointer; outline: none; }
+.fl-c__disc { fill: #0a0a0a; fill-opacity: 0.85; stroke: #38bdf8; stroke-width: 1.4; }
+.fl-c__arms { fill: none; stroke: #e0f2fe; stroke-width: 2.3; stroke-linecap: round; }
+.fl-c__eye { fill: #38bdf8; }
+.fl-c--key .fl-c__disc { stroke-width: 1.2; }
+.fl-c__spin { animation: fl-spin 6s linear infinite; transform-origin: 0 0; }
+.fl-c--key .fl-c__spin { animation: none; }
+.fl-c:hover .fl-c__disc, .fl-c:focus-visible .fl-c__disc, .fl-c.is-active .fl-c__disc { stroke: #ffffff; stroke-width: 2.2; }
+@keyframes fl-spin { to { transform: rotate(-360deg); } }
+@media (prefers-reduced-motion: reduce) { .fl-c__spin { animation: none; } }
+
+/* Flood event sign: two waves on a deep-blue disc */
+.fl-f { cursor: pointer; outline: none; }
+.fl-f__disc { fill: #0c4a6e; stroke: #38bdf8; stroke-width: 1.5; }
+.fl-f__wave { fill: none; stroke: #e0f2fe; stroke-width: 1.4; stroke-linecap: round; }
+.fl-f:hover .fl-f__disc, .fl-f:focus-visible .fl-f__disc, .fl-f.is-active .fl-f__disc { stroke: #ffffff; stroke-width: 2; }
+/* Small dot when a full sign would cover a name or another marker */
+.fl-dot { fill: #38bdf8; stroke: #0a0a0a; stroke-width: 1; }
+
+.fl-n { fill: #bae6fd; font-size: 11px; font-weight: 700; paint-order: stroke; stroke: #0a0a0a; stroke-width: 3px; stroke-linejoin: round; pointer-events: none; letter-spacing: 0.02em; }
+
+/* Key, note and source under the map (inside the always-dark map box) */
+.livemap__fl {
+  margin: 0; padding: 0.5rem 1rem 0; display: flex; flex-wrap: wrap; align-items: center; gap: 0.3rem 1rem;
+  font-size: 0.74rem; color: var(--m-muted);
+}
+.livemap__fl[hidden] { display: none; }
+.livemap__fl ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0.3rem 1rem; }
+.livemap__fl li { display: inline-flex; align-items: center; gap: 0.35rem; }
+.livemap__fl svg { width: 16px; height: 14px; flex: none; overflow: visible; }
+.livemap__flhead { font-weight: 700; }
+.livemap__flnone { flex-basis: 100%; margin: 0; color: #7dd3fc; font-weight: 600; }
+.livemap__flnone[hidden] { display: none; }
+.livemap__flnote { flex-basis: 100%; margin: 0; font-size: 0.78rem; color: #b5b5b5; }
+.livemap__flsrc { flex-basis: 100%; margin: 0; }
+.livemap__flsrc a { color: var(--m-dot); text-decoration: none; }
+.fl-old { color: #f59e0b; }
+
+/* Tap card */
+.pop__flhead { display: flex; align-items: center; gap: 0.45rem; }
+.pop__flhead svg { width: 18px; height: 18px; flex: none; overflow: visible; }
+.pop__flhead .fl-c__spin { animation: none; }
+.fl-lv { display: inline-block; border-radius: 999px; padding: 0.05rem 0.55rem; font-size: 0.75rem; font-weight: 600; border: 1px solid; }
+.fl-lv--Green { color: #86efac; border-color: #22c55e; }
+.fl-lv--Orange { color: #fdba74; border-color: #f97316; }
+.fl-lv--Red { color: #fca5a5; border-color: #ef4444; }
+.fl-given { font-size: 0.8rem; color: #d4d4d4; }
+.fl-given > span:first-child { color: var(--m-muted); }
+.fl-pt { font-size: 0.8rem; color: #bae6fd; }
+.fl-als { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.6rem; max-height: 50vh; overflow: auto; }
+.fl-al { border-left: 3px solid #38bdf8; padding-left: 0.6rem; }
+.fl-al--avalanche { border-left-color: #e2e8f0; }
+.fl-al--landslide { border-left-color: #d6a46b; }
+.fl-al p { margin: 0.15rem 0; font-size: 0.82rem; }
+.fl-al__ins { color: #bae6fd; }

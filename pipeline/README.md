@@ -297,3 +297,18 @@ node pipeline/farming.mjs --key-file .env --force
 3. Per state and crop: median of the mandis' modal prices (last 7 days), range, number of mandis, newest date, latest mandis. A crop whose request failed keeps its last prices.
 
 Test without the internet: `node pipeline/farming.mjs --offline <saved records.json> --out <copy.json>` (save records with `--save <file>` on a real run).
+
+## floods.mjs
+
+Cyclones and floods near India, and official flood alerts → `web/public/data/floods.json`. Sources and their terms: [docs/flood-sources.md](../docs/flood-sources.md).
+
+```
+node pipeline/floods.mjs
+```
+
+1. Reads GDACS's 7-day cyclone and flood lists (EU Joint Research Centre, CC BY 4.0). Keeps events whose point is in the box around India (55–100° E, 0–38° N; floods only in India and its neighbours) that are still going or ended in the last 2 days.
+2. For each cyclone kept, one request to the GDACS geometry service: track (past and forecast, by strength), track points with times, forecast cone, and 60/90/120 km/h wind areas. Shapes are rounded to 0.01° and simplified.
+3. Reads SACHET's all-India alert list and the CAP files in `pipeline/.cache/cap/` (the weather job has normally fetched them already). Keeps flood alerts (flood, flash flood, inundation, dam water release, cloudburst, glacial lake outburst), and avalanche and landslide alerts (field `kind`), that are Actual, for the public, not cancelled and not expired; the newest copy when IMD/CWC and a state agency sent the same alert. Text is kept exactly as issued.
+4. If GDACS fails, the last run's cyclones and floods are kept (and `sources.gdacs.ok` is false); the same for SACHET's alerts. If both fail, the job stops with an error and the old file stays.
+
+Test on saved files: `node pipeline/floods.mjs --offline C:\path\to\dir --out C:\path\to\copy.json --now 2026-11-02T12:00:00Z` (the folder holds `rss_tc.xml`, `rss_fl.xml`, `geom-<eventid>.json` and CAP files in `cap/`).
