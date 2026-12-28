@@ -444,6 +444,7 @@ export async function mountLiveMap(
   // ---- Internet layer (internetLayer.ts): states the source names, plus a national notice under the map
   const net = internetLayer({
     section, group: svgEl.querySelector<SVGGElement>('.layer-internet')!, features, path, lang,
+    onDrawn: () => scheduleUpdate(),
     openPop: (html, el) => {
       hideTip();
       clearActive();

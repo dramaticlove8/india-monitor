@@ -181,6 +181,8 @@ export interface InternetLayerContext {
   lang: Lang;
   /** Opens the map card with this HTML; `el` is marked as the active shape. */
   openPop: (html: string, el: Element | null) => void;
+  /** Called after the layer is drawn, so the map sets the icon size for the current screen and zoom. */
+  onDrawn: () => void;
 }
 
 export interface InternetLayer {
@@ -270,6 +272,7 @@ export function internetLayer(ctx: InternetLayerContext): InternetLayer {
           if (!section.isConnected) return;
           data = d;
           draw(d);
+          ctx.onDrawn(); // icons start at scale 1; the map's next update gives them their screen size
         })
         .catch((err) => {
           console.error(err);
