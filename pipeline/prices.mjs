@@ -1,0 +1,295 @@
+// Fuel and food prices in the four metro cities (Delhi, Mumbai, Kolkata, Chennai).
+//
+//  - Petrol and diesel: PPAC (Petroleum Planning & Analysis Cell, Ministry of Petroleum
+//    and Natural Gas), "Retail Selling Price (RSP) of Petrol and Diesel in Metro Cities".
+//    PPAC's daily PDF gives the price at Indian Oil (IOC/IOCL) outlets ("RSP of
+//    Petrol/Diesel is for IOC"). Terms: ppac.gov.in/terms-conditions (free reproduction
+//    with prominent credit). The PDF is read with our own small reader (pdf-text.mjs).
+//  - Onion, tomato, potato: Agmarknet's "Current Daily Price of Various Commodities from
+//    Various Markets (Mandi)" on data.gov.in (GODL licence, credit required). These are
+//    WHOLESALE mandi prices in rupees per quintal (100 kg), not shop prices.
+// DoCA's Price Monitoring Cell (fcainfoweb.nic.in) is NOT used: it needs emailed permission.
+// Terms and credit: docs/price-sources.md
+//
+//   node pipeline/prices.mjs [--key-file <file>] [--out <file>] [--force]
+//   node pipeline/prices.mjs --offline-pdf <metro.pdf> [--offline-mandi <dir>] [--out <file>]
+//
+// The data.gov.in key comes ONLY from the DATA_GOV_IN_KEY environment variable (a GitHub
+// Actions secret) or from a --key-file holding a line DATA_GOV_IN_KEY=... (keep it out of git).
+//
+// Requests are kept small, as the sites ask:
+//  - The run is skipped when the last file was made less than MIN_HOURS ago (unless --force).
+//  - PPAC: one page read; the PDF (about 3 MB) is downloaded only when its link has changed.
+//  - data.gov.in: one filtered request per city (state + district, at most 200 rows).
+// If one source fails, its last values are kept (with their own dates) and the other is still updated.
+
+import { existsSync, readFileSync, writeFileSync } from 'node:fs';
+import { pdfRows, pdfText } from './pdf-text.mjs';
+
+const ROOT = new URL('..', import.meta.url);
+const MIN_HOURS = 6;
+/** Mandi prices older than this are dropped (a mandi that stopped reporting). */
+const MANDI_MAX_DAYS = 7;
+const PPAC_PAGE = 'https://ppac.gov.in/retail-selling-price-rsp-of-petrol-diesel-and-domestic-lpg/rsp-of-petrol-and-diesel-in-metro-cities-since-16-6-2017';
+const PPAC_HOST = 'https://ppac.gov.in/';
+const RESOURCE = '9ef84268-d588-465a-a308-a864a43d0070';
+const API = `https://api.data.gov.in/resource/${RESOURCE}`;
+const USER_AGENT = 'IndiaMonitor-prices/0.1 (+https://github.com/dramaticlove8/india-monitor)';
+const GAP_MS = 1500;
+
+const args = process.argv.slice(2);
+const opt = (name) => {
+  const i = args.indexOf(name);
+  return i >= 0 ? args[i + 1] : undefined;
+};
+const outFile = opt('--out') ?? new URL('web/public/data/prices.json', ROOT);
+const offlinePdf = opt('--offline-pdf');
+const offlineMandi = opt('--offline-mandi');
+const force = args.includes('--force') || !!offlinePdf;
+const now = Date.now();
+
+/** The four metros, in PPAC's column order. `markets`: the main wholesale mandis, best first. */
+const CITIES = [
+  { id: 'delhi', st: 'DL', name: { en: 'Delhi', hi: 'दिल्ली' }, lat: 28.6139, lon: 77.209, state: 'NCT of Delhi', districts: ['Delhi'], markets: [/azadpur/i, /keshopur/i, /gazipur|shahdara/i] },
+  { id: 'mumbai', st: 'MH', name: { en: 'Mumbai', hi: 'मुंबई' }, lat: 19.076, lon: 72.8777, state: 'Maharashtra', districts: ['Mumbai', 'Thane'], markets: [/vashi|mumbai/i] },
+  { id: 'chennai', st: 'TN', name: { en: 'Chennai', hi: 'चेन्नई' }, lat: 13.0827, lon: 80.2707, state: 'Tamil Nadu', districts: ['Chennai'], markets: [/koyambedu/i, /chennai/i] },
+  { id: 'kolkata', st: 'WB', name: { en: 'Kolkata', hi: 'कोलकाता' }, lat: 22.5726, lon: 88.3639, state: 'West Bengal', districts: ['Kolkata'], markets: [/bara bazar|posta/i, /sealdah|koley/i] },
+];
+/** Commodities, as Agmarknet names them exactly ("Onion Green" is a different one). */
+const FOODS = [
+  ['onion', 'Onion'],
+  ['tomato', 'Tomato'],
+  ['potato', 'Potato'],
+];
+
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+const readJson = (f) => (existsSync(f) ? JSON.parse(readFileSync(f, 'utf8')) : null);
+
+const old = readJson(outFile);
+// Skipped only when BOTH sources were read in the last MIN_HOURS (a failed source is tried again next run).
+const fresh = (at) => !!at && now - Date.parse(at) < MIN_HOURS * 3600e3;
+if (!force && !old?.sample && fresh(old?.fuel?.readAt) && fresh(old?.food?.readAt)) {
+  console.log(`prices.json: both sources read under ${MIN_HOURS} hours ago: nothing to do.`);
+  process.exit(0);
+}
+
+// ---------- fuel (PPAC)
+
+const MONTHS = { jan: 1, feb: 2, mar: 3, apr: 4, may: 5, jun: 6, jul: 7, aug: 8, sep: 9, oct: 10, nov: 11, dec: 12 };
+/** "28-Dec-26" → "2026-12-28". */
+function ppacDate(s) {
+  const m = /^(\d{1,2})-([A-Za-z]{3})-(\d{2})$/.exec(String(s).trim());
+  if (!m || !MONTHS[m[2].toLowerCase()]) return null;
+  return `20${m[3]}-${String(MONTHS[m[2].toLowerCase()]).padStart(2, '0')}-${m[1].padStart(2, '0')}`;
+}
+const price = (s) => {
+  const n = Number(s);
+  return Number.isFinite(n) && n > 30 && n < 300 ? n : null; // rupees per litre; anything else is a misread
+};
+
+/** Reads PPAC's metro table: the newest day, and for each city the day the price last changed. */
+export function readMetroPdf(buf) {
+  const pages = pdfText(buf);
+  if (!pages.length) throw new Error('PPAC PDF: no pages');
+  const rows = pdfRows(pages[0]);
+  const head = rows.find((r) => r.join(' ').includes('Delhi Mumbai Chennai Kolkata Delhi Mumbai Chennai Kolkata'));
+  if (!head) throw new Error('PPAC PDF: city heading not found (has the table changed?)');
+  if (!rows.some((r) => /Petrol/.test(r[0] ?? '') && /Diesel/.test(r[1] ?? ''))) throw new Error('PPAC PDF: petrol/diesel heading not found');
+  const posted = ppacDate(rows.find((r) => /Table Posted/i.test(r[0] ?? ''))?.[1] ?? '');
+  const days = [];
+  for (const r of rows) {
+    if (r.length !== 10) continue;
+    const d1 = ppacDate(r[0]);
+    const d2 = ppacDate(r[5]);
+    if (!d1 || d1 !== d2) continue;
+    const petrol = r.slice(1, 5).map(price);
+    const diesel = r.slice(6, 10).map(price);
+    if ([...petrol, ...diesel].some((v) => v == null)) continue;
+    days.push({ date: d1, petrol, diesel });
+  }
+  if (!days.length) throw new Error('PPAC PDF: no price rows found');
+  days.sort((a, b) => b.date.localeCompare(a.date));
+  const last = days[0];
+  const notes = pages.at(-1).map((x) => x.s).join(' ');
+  const forIoc = /RSP of Petrol\/Diesel is for IOC/i.test(notes);
+  const cities = CITIES.map((c, i) => {
+    // The first older day with another price: the price "changed on" the day after it.
+    const since = (kind) => {
+      const k = days.findIndex((d) => d[kind][i] !== last[kind][i]);
+      return k > 0 ? { since: days[k - 1].date, prev: days[k][kind][i] } : { sinceAtLeast: days.at(-1).date };
+    };
+    return { id: c.id, petrol: last.petrol[i], diesel: last.diesel[i], petrolChange: since('petrol'), dieselChange: since('diesel') };
+  });
+  return { date: last.date, posted, forIoc, cities };
+}
+
+async function get(url, as = 'text') {
+  const r = await fetch(url, { headers: { 'user-agent': USER_AGENT } });
+  if (!r.ok) throw new Error(`${url.replace(/api-key=[^&]+/, 'api-key=***')}: HTTP ${r.status}`);
+  return as === 'buffer' ? Buffer.from(await r.arrayBuffer()) : as === 'json' ? r.json() : r.text();
+}
+
+async function readFuel() {
+  if (offlinePdf) return { ...readMetroPdf(readFileSync(offlinePdf)), pdfUrl: null, readAt: new Date(now).toISOString() };
+  const html = await get(PPAC_PAGE);
+  const m = /href="(https:\/\/ppac\.gov\.in\/uploads\/page-images\/[\w.-]*DailyPriceMSHSD_Metro[\w.-]*\.pdf)"/i.exec(html);
+  if (!m) throw new Error('PPAC: link to the daily metro PDF not found on the page');
+  const pdfUrl = m[1];
+  if (!pdfUrl.startsWith(PPAC_HOST)) throw new Error('PPAC: PDF link is not on ppac.gov.in');
+  if (old?.fuel?.pdfUrl === pdfUrl && old.fuel.cities?.length) {
+    console.log('PPAC: same PDF as last time, not downloaded again');
+    return { ...old.fuel, readAt: new Date(now).toISOString() };
+  }
+  const buf = await get(pdfUrl, 'buffer');
+  console.log(`PPAC: read ${pdfUrl} (${Math.round(buf.length / 1024)} KB)`);
+  return { ...readMetroPdf(buf), pdfUrl, readAt: new Date(now).toISOString() };
+}
+
+// ---------- food (Agmarknet on data.gov.in)
+
+function apiKey() {
+  if (process.env.DATA_GOV_IN_KEY) return process.env.DATA_GOV_IN_KEY.trim();
+  const f = opt('--key-file');
+  if (f && existsSync(f)) {
+    const line = readFileSync(f, 'utf8').split(/\r?\n/).find((l) => l.startsWith('DATA_GOV_IN_KEY='));
+    if (line) return line.slice('DATA_GOV_IN_KEY='.length).trim().replace(/^"|"$/g, '');
+  }
+  return null;
+}
+
+/** "28/12/2026" → "2026-12-28". */
+const mandiDate = (s) => {
+  const m = /^(\d{2})\/(\d{2})\/(\d{4})$/.exec(String(s ?? '').trim());
+  return m ? `${m[3]}-${m[2]}-${m[1]}` : null;
+};
+const rupees = (v) => {
+  const n = Number(v);
+  return Number.isFinite(n) && n > 0 && n < 100000 ? n : null; // per quintal
+};
+
+/** Picks, for one city, each food's record at its main mandi (else another mandi in the city). */
+function pickFoods(city, records) {
+  const out = {};
+  for (const [id, name] of FOODS) {
+    const rows = records
+      .filter((r) => String(r.commodity).trim() === name && city.districts.some((d) => String(r.district).trim().toLowerCase() === d.toLowerCase()))
+      .map((r) => ({ r, date: mandiDate(r.arrival_date), min: rupees(r.min_price), max: rupees(r.max_price), modal: rupees(r.modal_price) }))
+      .filter((x) => x.date && x.modal);
+    if (!rows.length) continue;
+    const rank = (x) => {
+      const i = city.markets.findIndex((re) => re.test(x.r.market));
+      return i < 0 ? city.markets.length : i;
+    };
+    rows.sort((a, b) => b.date.localeCompare(a.date) || rank(a) - rank(b));
+    const best = rows.filter((x) => x.date === rows[0].date).sort((a, b) => rank(a) - rank(b))[0];
+    out[id] = {
+      market: String(best.r.market).trim(),
+      district: String(best.r.district).trim(),
+      variety: String(best.r.variety ?? '').trim() || undefined,
+      grade: String(best.r.grade ?? '').trim() || undefined,
+      date: best.date,
+      min: best.min,
+      max: best.max,
+      modal: best.modal,
+      mainMandi: rank(best) < city.markets.length,
+    };
+  }
+  return out;
+}
+
+async function readFood() {
+  const key = offlineMandi ? null : apiKey();
+  if (!offlineMandi && !key) throw new Error('DATA_GOV_IN_KEY is not set: food prices not read');
+  const cities = [];
+  for (const c of CITIES) {
+    let records = [];
+    for (const district of c.districts) {
+      let d;
+      if (offlineMandi) {
+        const f = `${offlineMandi}/${c.id}-${district}.json`;
+        d = readJson(f) ?? { records: [] };
+      } else {
+        const q = new URLSearchParams({ 'api-key': key, format: 'json', limit: '200' });
+        q.set('filters[state.keyword]', c.state);
+        q.set('filters[district]', district);
+        d = await get(`${API}?${q}`, 'json');
+        await sleep(GAP_MS);
+      }
+      if (!Array.isArray(d.records)) throw new Error(`data.gov.in: no records list for ${c.id} (${d.message ?? 'unknown answer'})`);
+      console.log(`data.gov.in: ${c.id} / ${district}: ${d.records.length} rows`);
+      records = records.concat(d.records);
+      // Mumbai: Thane (Vashi APMC, Navi Mumbai) only when the city itself has no rows.
+      if (records.some((r) => FOODS.some(([, n]) => String(r.commodity).trim() === n))) break;
+    }
+    cities.push({ id: c.id, items: pickFoods(c, records) });
+  }
+  return { cities, readAt: new Date(now).toISOString() };
+}
+
+/** Keeps last run's food item when a mandi did not report today (and it is not too old). */
+function mergeFood(food, prev) {
+  const cutoff = new Date(now - MANDI_MAX_DAYS * 86400e3).toISOString().slice(0, 10);
+  for (const c of food.cities) {
+    const p = prev?.cities?.find((x) => x.id === c.id);
+    for (const [id] of FOODS) {
+      const keep = p?.items?.[id];
+      if (!c.items[id] && keep && keep.date >= cutoff) c.items[id] = keep;
+      if (c.items[id] && c.items[id].date < cutoff) delete c.items[id];
+    }
+  }
+  return food;
+}
+
+// ---------- write
+
+const SOURCES = {
+  fuel: {
+    name: 'Petroleum Planning & Analysis Cell (PPAC), Ministry of Petroleum and Natural Gas, Government of India',
+    short: 'PPAC',
+    dataset: 'Retail Selling Price (RSP) of Petrol and Diesel in Metro Cities',
+    url: PPAC_PAGE,
+    terms: 'https://ppac.gov.in/terms-conditions',
+  },
+  food: {
+    name: 'Agmarknet, Directorate of Marketing & Inspection, Ministry of Agriculture and Farmers Welfare',
+    short: 'Agmarknet',
+    dataset: 'Current Daily Price of Various Commodities from Various Markets (Mandi)',
+    repository: 'Open Government Data Platform India (data.gov.in)',
+    url: 'https://www.data.gov.in/resource/current-daily-price-various-commodities-various-markets-mandi',
+    licence: 'Government Open Data License – India (GODL)',
+    licenceUrl: 'https://www.data.gov.in/Godl',
+  },
+};
+
+let fuel = old?.fuel ?? null;
+let food = old?.food ?? null;
+let failed = 0;
+try {
+  fuel = await readFuel();
+} catch (err) {
+  failed++;
+  console.error(`Fuel prices not updated: ${err.message}`);
+}
+try {
+  food = mergeFood(await readFood(), old?.food);
+} catch (err) {
+  failed++;
+  console.error(`Food prices not updated: ${err.message}`);
+}
+
+if (!fuel && !food) {
+  console.error('No prices at all: prices.json not written.');
+  process.exit(1);
+}
+
+const result = {
+  sample: false,
+  generatedAt: new Date(now).toISOString(),
+  sources: SOURCES,
+  cities: CITIES.map(({ id, st, name, lat, lon }) => ({ id, st, name, lat, lon })),
+  fuel,
+  food,
+};
+writeFileSync(outFile, JSON.stringify(result, null, 1) + '\n');
+console.log(`Wrote ${outFile instanceof URL ? outFile.pathname : outFile}: fuel ${fuel?.date ?? 'none'}, food ${food?.cities.map((c) => `${c.id} ${Object.keys(c.items).length}`).join(', ') ?? 'none'}`);
+if (failed === 2) process.exit(1);

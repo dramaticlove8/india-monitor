@@ -147,6 +147,25 @@ Test without the internet on CSV files already on disk (`VIIRS_NOAA20_NRT.csv`, 
 node pipeline/fires.mjs --offline C:\path\to\csv-folder --out C:\path\to\copy.json --now 2026-12-28T10:00:00Z
 ```
 
+## prices.mjs
+
+Petrol and diesel in the four metros, and onion, tomato and potato at their main mandis → `web/public/data/prices.json`. Sources and terms: [docs/price-sources.md](../docs/price-sources.md).
+
+```powershell
+node pipeline/prices.mjs --key-file C:\path\to\.env
+```
+
+1. Skips the run when both sources were read less than 6 hours ago (`--force` reads anyway).
+2. **PPAC:** reads the metro price page, finds the "Current" daily PDF, and downloads it only when the link has changed. `pdf-text.mjs` (our own small PDF text reader, no libraries) rebuilds page 1's table; the job checks the headings and that each price is between ₹30 and ₹300, takes the newest day and the day each city's price last changed. The PDF's note "RSP of Petrol/Diesel is for IOC" is kept as `forIoc`.
+3. **Agmarknet (data.gov.in):** one filtered request per city (`filters[state.keyword]` + `filters[district]`, `limit=200`; Mumbai falls back to Thane). Needs `DATA_GOV_IN_KEY` (environment, or a `--key-file` line). For each vegetable: the newest day at the main mandi, else another mandi in the district (`mainMandi: false`). Prices stay in ₹ a quintal in the file; the site divides by 100. A missing item keeps last run's value for up to 7 days.
+4. If one source fails, its last values stay and the other is still updated; if both fail and there is no old file, nothing is written.
+
+Test on files already on disk (a saved PPAC PDF, and saved API answers named `<city>-<District>.json`):
+
+```powershell
+node pipeline/prices.mjs --offline-pdf C:\path\to\metro.pdf --offline-mandi C:\path\to\answers --out C:\path\to\copy.json
+```
+
 ## earthquakes.mjs
 
 Recent earthquakes in and around India → `web/public/data/earthquakes.json`. Source and why: [docs/earthquake-sources.md](../docs/earthquake-sources.md).

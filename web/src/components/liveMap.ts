@@ -30,6 +30,7 @@ import { coalShell, createCoalLayer } from './coalLayer'; // coal mines & termin
 import { createRailLayer, railShell } from './railLayer'; // railways and flights layer
 import { createRoadsLayer, roadsShell } from './roadsLayer'; // roads and highways layer
 import { createPowerLayer, powerShell } from './powerCutsLayer'; // power cuts layer
+import { createPricesLayer, pricesShell } from './pricesLayer'; // prices layer
 import { currentQuakes, loadQuakes, quakePop, quakeSvg, quakeTip, quakesLegend, quakesSourceLine, type Quake, type QuakesData } from './quakeLayer';
 
 // Interactive dark map of India, in the spirit of World Monitor.
@@ -169,6 +170,7 @@ export function liveMapShell(data: AppData, lang: Lang): string {
       ${railShell(lang) /* railways and flights layer */}
       ${roadsShell(lang) /* roads and highways layer */}
       ${powerShell(lang) /* power cuts layer */}
+      ${pricesShell(lang) /* prices layer */}
       <div class="livemap__wx livemap__eq" hidden>
         <div class="livemap__eqkey">${quakesLegend(lang)}</div>
         <p class="livemap__wxsrc livemap__eqsrc"></p>
@@ -623,6 +625,9 @@ export async function mountLiveMap(
   // ---- power cuts layer (powerCutsLayer.ts): states shaded by yesterday's shortage, badges where there is room
   const power = createPowerLayer({ section, svgEl, features, path, lang, redraw: () => scheduleUpdate(), openPop: (html, el) => { hideTip(); clearActive(); pop.innerHTML = html; pop.hidden = false; pop.querySelector<HTMLButtonElement>('.pop__close')!.focus(); el?.classList.add('is-active'); } }); // power cuts layer
 
+  // ---- fuel and food prices (pricesLayer.ts): a price tag at each metro city
+  const prices = createPricesLayer({ section, svgEl, project, lang, redraw: () => scheduleUpdate() }); // prices layer
+
   // ---- earthquakes (quakeLayer.ts): earthquakes.json is fetched the first time the layer is switched on.
   // Older quakes are drawn first, so the newest sit on top. Redrawn every minute, so
   // the age shading moves on and quakes older than 7 days drop off while the page stays open.
@@ -1029,8 +1034,17 @@ export async function mountLiveMap(
         if (!capMarks.hits(sx - 5, sy - 5, sx + 5, sy + 5)) capMarks.add(sx - 4, sy - 4, sx + 4, sy + 4);
       }
     }
+    // City price tags (prices layer): only 4, after markers, weather badges and capital names,
+    // before all other names (those take another side). Never over a capital's dot (capMarks);
+    // smaller places come after and keep clear of the tags themselves.
+    let pricesPlaced = false;
+    const placePrices = () => {
+      pricesPlaced = true;
+      prices.place({ toScreen, scale, viewW, viewH, taken, dotBoxes, avoid: [ogBoxes, portBoxes, markBoxes, capMarks] });
+    };
 
     for (const l of labels) {
+      if (!pricesPlaced && l.priority > 1) placePrices(); // prices layer
       if (!l.el) continue;
       let show = k >= l.minK && (!l.layer || !!layerOn[l.layer]);
       let markOnly = false;
@@ -1081,6 +1095,8 @@ export async function mountLiveMap(
         l.el.setAttribute('display', 'none');
       }
     }
+
+    if (!pricesPlaced) placePrices(); // prices layer
 
     // Port names last: they appear with zoom and only where no other label, dot or marker is.
     for (const m of shownPorts) {
@@ -1188,6 +1204,7 @@ export async function mountLiveMap(
   rail.sync(); // railways and flights layer
   roads.sync(); // roads and highways layer
   power.sync(); // power cuts layer
+  prices.sync(); // prices layer
   ensureQuakes();
   bindLayersControl(section, () => {
     ensureWeather();
@@ -1205,6 +1222,7 @@ export async function mountLiveMap(
     rail.sync(); // railways and flights layer
     roads.sync(); // roads and highways layer
     power.sync(); // power cuts layer
+    prices.sync(); // prices layer
     ensureQuakes();
     applyLayers(section);
     scheduleUpdate();
@@ -1234,6 +1252,7 @@ export async function mountLiveMap(
     if (!html) html = rail.tip(target); // railways and flights layer
     if (!html) html = roads.tip(target); // roads and highways layer
     if (!html) html = power.tip(target); // power cuts layer
+    if (!html) html = prices.tip(target); // prices layer
     if (!html) html = fires.tip(target, e.clientX, e.clientY); // fires layer
     if (html) {
       // station dot
@@ -1358,6 +1377,16 @@ export async function mountLiveMap(
     }
     const pw = power.card(target); // power cuts layer
     if (pw) { hideTip(); clearActive(); pop.innerHTML = pw.html; pop.hidden = false; pop.querySelector<HTMLButtonElement>('.pop__close')!.focus(); pw.el?.classList.add('is-active'); return; } // power cuts layer
+    const pr = prices.card(target); // prices layer
+    if (pr) {
+      hideTip();
+      clearActive();
+      pop.innerHTML = pr.html;
+      pop.hidden = false;
+      pop.querySelector<HTMLButtonElement>('.pop__close')!.focus();
+      pr.el.classList.add('is-active');
+      return;
+    }
     const fi = fires.card(target, at); // fires layer
     if (fi) {
       hideTip();

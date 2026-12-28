@@ -111,9 +111,10 @@ export const MAP_LAYERS: MapLayer[] = [
   { id: 'business', group: 'economy', ready: true, colour: '#facc15',
     name: { en: 'Business news', hi: 'कारोबार की ख़बरें' },
     about: { en: 'Company and industry news by place', hi: 'जगह के हिसाब से कंपनी और उद्योग की ख़बरें' } },
-  { id: 'prices', group: 'economy', ready: false, colour: '#fb923c',
+  // fuel and food prices layer (pricesLayer.ts)
+  { id: 'prices', group: 'economy', ready: true, colour: '#fb923c',
     name: { en: 'Fuel and food prices', hi: 'ईंधन और खाने के दाम' },
-    about: { en: 'Petrol, diesel and vegetable prices', hi: 'पेट्रोल, डीज़ल और सब्ज़ियों के दाम' } },
+    about: { en: 'Petrol and diesel in the 4 metros; onion, tomato, potato at mandis', hi: '4 महानगरों में पेट्रोल-डीज़ल; मंडियों में प्याज़, टमाटर, आलू' } },
   { id: 'farming', group: 'economy', ready: false, colour: '#84cc16',
     name: { en: 'Farming and crops', hi: 'खेती और फ़सलें' },
     about: { en: 'Sowing, harvest and mandi news', hi: 'बुआई, कटाई और मंडी की ख़बरें' } },

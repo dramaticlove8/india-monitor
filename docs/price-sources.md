@@ -1,0 +1,64 @@
+# Fuel and food price sources
+
+Which price sources the **Fuel and food prices** map layer uses, and why. Every source's terms were read on its own website (rule 6). A source is used only if its terms allow a free website to show its figures with credit, and only if an automated job may read it. We never get around a block.
+
+Last checked: 28 December 2026.
+
+## Petrol and diesel: PPAC (allowed, with prominent credit)
+
+| | |
+|---|---|
+| **Table** | "Retail Selling Price (RSP) of Petrol and Diesel in Metro Cities Since 16.6.2017": https://ppac.gov.in/retail-selling-price-rsp-of-petrol-diesel-and-domestic-lpg/rsp-of-petrol-and-diesel-in-metro-cities-since-16-6-2017 |
+| **Publisher** | Petroleum Planning & Analysis Cell (PPAC), Ministry of Petroleum and Natural Gas, Government of India |
+| **Terms** | https://ppac.gov.in/terms-conditions |
+| **File** | A daily PDF linked as "Current" on that page, for example `…/uploads/page-images/1798435532_PP_9_a_DailyPriceMSHSD_Metro_28.12.2026.pdf`. About 3.3 MB, 35 pages (the full history since 2017, newest day first). |
+| **What it gives** | Petrol and diesel price in ₹ a litre in Delhi, Mumbai, Chennai and Kolkata, one row per day. |
+
+What the terms say:
+- Material on the site "may be reproduced free of charge", with the source **prominently acknowledged**.
+- Material that belongs to a third party is not covered. The metro price table is PPAC's own.
+
+The PDF's own note (page 35) says: "RSP of Petrol/Diesel is for IOC" and "Daily Price change is applicable from 6.00 AM". So the prices are those at **Indian Oil (IOC/IOCL) outlets**; other companies' pumps can differ a little. The tap card says so.
+
+How we read it:
+- `pipeline/prices.mjs` reads the page, finds the "Current" PDF link, and downloads the PDF **only when that link has changed** since the last run.
+- The PDF has no table data in any other format, so it is read with our own small PDF text reader (`pipeline/pdf-text.mjs`, no outside libraries). The job checks the heading ("Retail Selling Price of Petrol / Diesel", the four cities in order) and that each price is a sensible number, and fails loudly if the table changes.
+- From page 1 it takes the newest day, and for each city the day the price last changed (or "unchanged since at least" the oldest day on page 1).
+
+Our credit (tap card and key): *Source: Petroleum Planning & Analysis Cell (PPAC), Ministry of Petroleum and Natural Gas, Government of India, Retail Selling Price (RSP) of Petrol and Diesel in Metro Cities*, linked to the PDF.
+
+## Onion, tomato and potato: Agmarknet on data.gov.in (allowed, GODL)
+
+| | |
+|---|---|
+| **Dataset** | "Current Daily Price of Various Commodities from Various Markets (Mandi)": https://www.data.gov.in/resource/current-daily-price-various-commodities-various-markets-mandi |
+| **Publisher** | Agmarknet (Directorate of Marketing & Inspection, Ministry of Agriculture and Farmers Welfare), on the Open Government Data Platform India |
+| **Licence** | Government Open Data License – India (GODL): https://www.data.gov.in/Godl |
+| **Updates** | Daily. Each row is one commodity and variety at one mandi on one day: state, district, market, commodity, variety, grade, arrival date, and min / max / modal price in **₹ a quintal** (100 kg). |
+| **API** | `GET https://api.data.gov.in/resource/9ef84268-d588-465a-a308-a864a43d0070?api-key=…&format=json&limit=200&filters[state.keyword]=…&filters[district]=…` |
+| **Key** | Our own key, only in the GitHub Actions secret `DATA_GOV_IN_KEY` (the same one the air quality job uses), never in code. |
+
+What GODL says (same licence as the air quality data, see `docs/air-quality-sources.md`):
+- Free use, adaptation and display for any lawful purpose.
+- **Credit required** with provider, year, data name, repository, date (dd/mm), URL and licence.
+- **No endorsement**: we never suggest that Agmarknet, the Ministry or data.gov.in supports India Monitor. Their logos are not covered and are not used.
+
+Our credit line (tap card and key):
+
+> Agmarknet, Directorate of Marketing & Inspection, Ministry of Agriculture and Farmers Welfare, *year*, Current Daily Price of Various Commodities from Various Markets (Mandi), Open Government Data Platform India (data.gov.in), *dd/mm*, https://www.data.gov.in/resource/current-daily-price-various-commodities-various-markets-mandi. Government Open Data License – India (GODL): https://www.data.gov.in/Godl
+
+How we read it (kept small: the site has blocked heavy use before):
+- One filtered request per city (state + district, at most 200 rows): Delhi; Mumbai (Thane, for Vashi APMC, only if Mumbai has no rows); Chennai; Kolkata. So 4–5 small requests a run.
+- For each vegetable the job takes the newest day at the city's **main mandi** (Delhi: Azadpur; Mumbai: Mumbai / Vashi APMC; Chennai: Koyambedu; Kolkata: Bara Bazar (Posta), Sealdah Koley Market), else another mandi in the same district, marked "not the main mandi".
+- A mandi that did not report today keeps its last price, with its own date, for up to 7 days; older prices are dropped.
+- The site shows ₹ a kg (the quintal price ÷ 100) and says so. The big number is the **modal price** ("most trades"), with the min–max range. These are **wholesale mandi prices, not shop prices**, and the card says so.
+- First live run (28 Dec 2026): Delhi, Mumbai and Kolkata had all three; the Chennai district returned no rows that day.
+
+## How often
+
+The data job runs every 30 minutes, but `pipeline/prices.mjs` skips its run when **both** sources were read less than 6 hours ago. A failed source is tried again next run; the other source's prices stay with their own dates. PPAC changes prices at 6 AM, so four reads a day is plenty.
+
+## Not used
+
+- **DoCA Price Monitoring Cell** (Department of Consumer Affairs, fcainfoweb.nic.in): daily **retail** prices of 22 essential foods in many cities, which would be the best source for shop prices. Its reuse needs permission asked by email, so it is **not used**. We may ask later.
+- Oil companies' own price pages (IOCL, BPCL, HPCL), news sites and price aggregators: their terms were **not checked**, because PPAC already publishes the official metro figures with clear reuse terms. Not used.

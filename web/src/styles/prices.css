@@ -1,0 +1,52 @@
+/* Fuel and food prices layer (components/pricesLayer.ts).
+   A price tag (pointed label with a hole, ₹ disc) in the layer's orange #fb923c on dark.
+   The map stays dark in both themes (rule 9), so these colours do not change with the theme. */
+.pr { cursor: pointer; outline: none; --pr: #fb923c; }
+.pr__tag { fill: #1d140c; stroke: var(--pr); stroke-width: 1.3; }
+.pr__tag--small { fill: var(--pr); stroke: #0a0a0a; stroke-width: 1.2; }
+.pr__hole { fill: #0a0a0a; stroke: var(--pr); stroke-width: 0.8; }
+.pr__disc { fill: var(--pr); }
+.pr__rs { font-size: 9px; font-weight: 900; fill: #0a0a0a; pointer-events: none; }
+.pr__t { font-size: 10.5px; font-weight: 700; fill: #f5f5f5; font-variant-numeric: tabular-nums; pointer-events: none; }
+.pr__k { font-weight: 600; fill: #fdba74; }
+.pr--old .pr__tag { stroke-dasharray: 3 2; fill-opacity: 0.75; }
+.pr--old .pr__tag--small { fill-opacity: 0.5; }
+.pr:hover .pr__tag, .pr:focus-visible .pr__tag, .pr.is-active .pr__tag { stroke: #ffffff; stroke-width: 2; }
+
+/* Key and source under the map (inside the always-dark map box) */
+.livemap__pr {
+  margin: 0; padding: 0.5rem 1rem 0; display: flex; flex-wrap: wrap; align-items: center; gap: 0.3rem 1rem;
+  font-size: 0.74rem; color: var(--m-muted);
+}
+.livemap__pr[hidden] { display: none; }
+.livemap__pr ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0.3rem 1rem; }
+.livemap__pr li { display: inline-flex; align-items: center; gap: 0.35rem; }
+.livemap__pr svg { width: 18px; height: 16px; flex: none; }
+.livemap__pr svg.pr-keyw { width: 32px; }
+.livemap__pr .pr__tag { stroke-width: 1; }
+.livemap__pr .pr__t { fill: var(--pr, #fb923c); font-size: 10px; font-weight: 900; }
+.livemap__pr svg { --pr: #fb923c; }
+.livemap__prhead { font-weight: 700; }
+.livemap__prnote { flex-basis: 100%; margin: 0; font-size: 0.78rem; color: #9a9a9a; }
+.livemap__prsrc { flex-basis: 100%; margin: 0; }
+.livemap__prsrc a { color: var(--m-dot); text-decoration: none; }
+
+/* Tap card: kept compact, and scrolls when the map is short (phones) */
+.livemap__pop:has(.pr-card) { max-height: calc(100% - 20px); overflow-y: auto; overscroll-behavior: contain; }
+.pr-card h3 { margin-bottom: 0; }
+.livemap__pop .pr-card .pop__note { font-size: 0.76rem; color: #a3a3a3; margin-bottom: 0.3rem; }
+.livemap__pop .pr-card .pop__meta { font-size: 0.72rem; }
+.pr-chip { background: #fb923c !important; color: #0a0a0a !important; font-weight: 700; }
+.pr-sub { margin: 0.55rem 0 0.25rem; font-size: 0.74rem; font-weight: 700; letter-spacing: 0.03em; text-transform: uppercase; color: #fdba74; }
+.pr-list { list-style: none; margin: 0 0 0.25rem; padding: 0; display: grid; gap: 0.2rem; font-size: 0.85rem; }
+.pr-list li { display: grid; grid-template-columns: 5.5em auto 1fr; align-items: baseline; gap: 0 0.5rem; }
+.pr-list li > span { color: var(--m-muted, #a3a3a3); }
+.pr-list small { color: #9a9a9a; font-size: 0.75rem; line-height: 1.35; }
+.pr-list--food li { grid-template-columns: 5.5em auto; }
+.pr-list--food li small { grid-column: 2 / -1; }
+.pr-list li.pr-none { grid-template-columns: 5.5em 1fr; }
+.pr-list li.pr-none small { grid-column: auto; }
+.pr-oldrow { opacity: 0.65; }
+.pr-num { font-size: 1rem; font-weight: 800; color: var(--m-text, #e5e5e5); font-variant-numeric: tabular-nums; }
+.pr-when { margin: 0 0 0.2rem; font-size: 0.78rem; color: #9a9a9a; }
+.pr-when--old { color: #fdba74; }

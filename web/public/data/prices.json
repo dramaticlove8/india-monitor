@@ -1,0 +1,240 @@
+{
+ "sample": false,
+ "generatedAt": "2026-12-28T15:42:03.747Z",
+ "sources": {
+  "fuel": {
+   "name": "Petroleum Planning & Analysis Cell (PPAC), Ministry of Petroleum and Natural Gas, Government of India",
+   "short": "PPAC",
+   "dataset": "Retail Selling Price (RSP) of Petrol and Diesel in Metro Cities",
+   "url": "https://ppac.gov.in/retail-selling-price-rsp-of-petrol-diesel-and-domestic-lpg/rsp-of-petrol-and-diesel-in-metro-cities-since-16-6-2017",
+   "terms": "https://ppac.gov.in/terms-conditions"
+  },
+  "food": {
+   "name": "Agmarknet, Directorate of Marketing & Inspection, Ministry of Agriculture and Farmers Welfare",
+   "short": "Agmarknet",
+   "dataset": "Current Daily Price of Various Commodities from Various Markets (Mandi)",
+   "repository": "Open Government Data Platform India (data.gov.in)",
+   "url": "https://www.data.gov.in/resource/current-daily-price-various-commodities-various-markets-mandi",
+   "licence": "Government Open Data License – India (GODL)",
+   "licenceUrl": "https://www.data.gov.in/Godl"
+  }
+ },
+ "cities": [
+  {
+   "id": "delhi",
+   "st": "DL",
+   "name": {
+    "en": "Delhi",
+    "hi": "दिल्ली"
+   },
+   "lat": 28.6139,
+   "lon": 77.209
+  },
+  {
+   "id": "mumbai",
+   "st": "MH",
+   "name": {
+    "en": "Mumbai",
+    "hi": "मुंबई"
+   },
+   "lat": 19.076,
+   "lon": 72.8777
+  },
+  {
+   "id": "chennai",
+   "st": "TN",
+   "name": {
+    "en": "Chennai",
+    "hi": "चेन्नई"
+   },
+   "lat": 13.0827,
+   "lon": 80.2707
+  },
+  {
+   "id": "kolkata",
+   "st": "WB",
+   "name": {
+    "en": "Kolkata",
+    "hi": "कोलकाता"
+   },
+   "lat": 22.5726,
+   "lon": 88.3639
+  }
+ ],
+ "fuel": {
+  "date": "2026-12-28",
+  "posted": "2026-12-28",
+  "forIoc": true,
+  "cities": [
+   {
+    "id": "delhi",
+    "petrol": 102.12,
+    "diesel": 95.2,
+    "petrolChange": {
+     "sinceAtLeast": "2026-08-19"
+    },
+    "dieselChange": {
+     "sinceAtLeast": "2026-08-19"
+    }
+   },
+   {
+    "id": "mumbai",
+    "petrol": 111.21,
+    "diesel": 97.83,
+    "petrolChange": {
+     "sinceAtLeast": "2026-08-19"
+    },
+    "dieselChange": {
+     "sinceAtLeast": "2026-08-19"
+    }
+   },
+   {
+    "id": "chennai",
+    "petrol": 107.77,
+    "diesel": 99.55,
+    "petrolChange": {
+     "sinceAtLeast": "2026-08-19"
+    },
+    "dieselChange": {
+     "sinceAtLeast": "2026-08-19"
+    }
+   },
+   {
+    "id": "kolkata",
+    "petrol": 113.51,
+    "diesel": 99.82,
+    "petrolChange": {
+     "sinceAtLeast": "2026-08-19"
+    },
+    "dieselChange": {
+     "sinceAtLeast": "2026-08-19"
+    }
+   }
+  ],
+  "pdfUrl": null,
+  "readAt": "2026-12-28T15:42:03.747Z"
+ },
+ "food": {
+  "cities": [
+   {
+    "id": "delhi",
+    "items": {
+     "onion": {
+      "market": "APMC Azadpur",
+      "district": "Delhi",
+      "variety": "Onion",
+      "grade": "FAQ",
+      "date": "2026-12-28",
+      "min": 750,
+      "max": 2750,
+      "modal": 1844,
+      "mainMandi": true
+     },
+     "tomato": {
+      "market": "APMC Azadpur",
+      "district": "Delhi",
+      "variety": "Tomato",
+      "grade": "FAQ",
+      "date": "2026-12-28",
+      "min": 400,
+      "max": 3000,
+      "modal": 1750,
+      "mainMandi": true
+     },
+     "potato": {
+      "market": "APMC Azadpur",
+      "district": "Delhi",
+      "variety": "Potato",
+      "grade": "FAQ",
+      "date": "2026-12-28",
+      "min": 100,
+      "max": 1200,
+      "modal": 700,
+      "mainMandi": true
+     }
+    }
+   },
+   {
+    "id": "mumbai",
+    "items": {
+     "onion": {
+      "market": "Mumbai-Onion & Potato Market",
+      "district": "Mumbai",
+      "variety": "Other",
+      "grade": "Local",
+      "date": "2026-12-28",
+      "min": 1200,
+      "max": 2100,
+      "modal": 1650,
+      "mainMandi": true
+     },
+     "tomato": {
+      "market": "APMC Mumbai",
+      "district": "Mumbai",
+      "variety": "Other",
+      "grade": "Local",
+      "date": "2026-12-28",
+      "min": 1600,
+      "max": 2000,
+      "modal": 1800,
+      "mainMandi": true
+     },
+     "potato": {
+      "market": "Mumbai-Onion & Potato Market",
+      "district": "Mumbai",
+      "variety": "Other",
+      "grade": "Local",
+      "date": "2026-12-28",
+      "min": 600,
+      "max": 1500,
+      "modal": 1050,
+      "mainMandi": true
+     }
+    }
+   },
+   {
+    "id": "chennai",
+    "items": {}
+   },
+   {
+    "id": "kolkata",
+    "items": {
+     "onion": {
+      "market": "Bara Bazar (Posta Bazar) APMC",
+      "district": "Kolkata",
+      "variety": "Other",
+      "grade": "FAQ",
+      "date": "2026-12-28",
+      "min": 2150,
+      "max": 2340,
+      "modal": 2250,
+      "mainMandi": true
+     },
+     "tomato": {
+      "market": "Sealdah Koley Market APMC",
+      "district": "Kolkata",
+      "variety": "Other",
+      "grade": "FAQ",
+      "date": "2026-12-28",
+      "min": 2600,
+      "max": 3000,
+      "modal": 2800,
+      "mainMandi": true
+     },
+     "potato": {
+      "market": "Bara Bazar (Posta Bazar) APMC",
+      "district": "Kolkata",
+      "variety": "Jyoti",
+      "grade": "FAQ",
+      "date": "2026-12-28",
+      "min": 1200,
+      "max": 1280,
+      "modal": 1250,
+      "mainMandi": true
+     }
+    }
+   }
+  ],
+  "readAt": "2026-12-28T15:42:03.747Z"
+ }
+}

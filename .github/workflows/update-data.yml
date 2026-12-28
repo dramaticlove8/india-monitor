@@ -21,6 +21,9 @@
 #   - Power cuts (Vidyut PRAVAH, Ministry of Power: yesterday's shortage by state): once a day.
 #     The job stops at once when power.json already has yesterday; a partial read is retried
 #     every 3 hours at most. Terms: docs/power-cut-sources.md
+#   - Fuel and food prices (PPAC petrol/diesel PDF; Agmarknet mandi prices on data.gov.in):
+#     at most every 6 hours (the script skips the run otherwise). Needs the DATA_GOV_IN_KEY
+#     secret for the mandi prices. Terms: docs/price-sources.md
 # After each run the site is rebuilt and sent to Cloudflare Pages, once the two
 # Cloudflare secrets exist (see docs/hosting.md). Until then the data is still
 # refreshed and kept on the `data` branch.
@@ -136,6 +139,15 @@ jobs:
             echo "Restored fires.json from the data branch"
           fi
 
+      # Fuel and food prices: start from the last saved file, so the 6-hour gap is kept
+      # and a failed source keeps its last prices (with their own dates).
+      - name: Start from the latest prices data
+        run: |
+          if git show FETCH_HEAD:prices.json > /tmp/prices.json 2>/dev/null; then
+            cp /tmp/prices.json web/public/data/prices.json
+            echo "Restored prices.json from the data branch"
+          fi
+
       # Ports: start from the last saved files, so a failed update keeps the last alerts and sea forecast
       # (the site hides ended alerts and marks a sea forecast older than 12 hours as old).
       - name: Start from the latest ports data
@@ -193,6 +205,12 @@ jobs:
           FIRMS_MAP_KEY: ${{ secrets.FIRMS_MAP_KEY }}
         run: node pipeline/fires.mjs
 
+      - name: Fuel and food prices (PPAC, Agmarknet on data.gov.in)
+        continue-on-error: true # a PPAC or data.gov.in outage keeps the last prices.json
+        env:
+          DATA_GOV_IN_KEY: ${{ secrets.DATA_GOV_IN_KEY }}
+        run: node pipeline/prices.mjs
+
       - name: Ports, sea and coast alerts (SACHET)
         continue-on-error: true # a SACHET outage keeps the last port-alerts.json
         run: node pipeline/port-alerts.mjs
@@ -231,6 +249,7 @@ jobs:
           cp web/public/data/port-visits.json "$tmp/" 2>/dev/null || true # ports layer
           cp web/public/data/government.json "$tmp/" 2>/dev/null || true # government updates layer
           cp web/public/data/power.json "$tmp/" 2>/dev/null || true # power cuts layer
+          cp web/public/data/prices.json "$tmp/" 2>/dev/null || true # prices layer
           cd "$tmp"
           git init -q -b data
           git config user.name "github-actions[bot]"
@@ -243,6 +262,7 @@ jobs:
           for f in port-alerts.json port-sea.json port-visits.json; do if [ -f $f ]; then git add $f; fi; done # ports layer
           if [ -f government.json ]; then git add government.json; fi # government updates layer
           if [ -f power.json ]; then git add power.json; fi # power cuts layer
+          if [ -f prices.json ]; then git add prices.json; fi # prices layer
           git commit -q -m "Data update $(date -u +%Y-%m-%dT%H:%MZ)"
           git push -q --force "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git" data
 

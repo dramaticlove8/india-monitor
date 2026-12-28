@@ -302,6 +302,15 @@ Switch on **Business news** in the Layers panel (group "Economy"). A small **yel
 - Shown only with real news: with SAMPLE stories the layer shows nothing. With no stories it says so.
 - Code: `web/src/components/businessLayer.ts`, `web/src/styles/business.css`.
 
+## Fuel and food prices layer
+
+Switch on **Fuel and food prices** in the map's Layers panel (group "Economy"). Each of the four metro cities (Delhi, Mumbai, Chennai, Kolkata) gets an orange **price tag** with today's petrol (P) and diesel (D) price in ₹ a litre.
+
+- Tags go only where nothing else is (after capital names, before smaller names). Where there is no room, a **small ₹ tag** shows instead; with many layers on, a tag may wait until you zoom in.
+- **Tap a tag** for petrol and diesel (with the day the price last changed), and onion, tomato and potato at the city's main **wholesale mandi** in ₹ a kg (modal price, min–max range, mandi name and date).
+- Petrol and diesel are the prices at **Indian Oil (IOCL) outlets**, from PPAC's daily metro table. Vegetables are **wholesale mandi prices, not shop prices**, from Agmarknet on data.gov.in (given per quintal, shown per kg). Both cards and the key say so, with the credits.
+- Data: `web/public/data/prices.json`, written by `pipeline/prices.mjs` (PPAC's PDF is read by our own `pipeline/pdf-text.mjs`). The job skips its run when both sources were read less than 6 hours ago, downloads PPAC's PDF only when it changes, and makes 4–5 small filtered data.gov.in requests (needs the `DATA_GOV_IN_KEY` secret). Terms and credit: `docs/price-sources.md`. DoCA's retail prices are not used (they need emailed permission). First live run: 28 Dec 2026.
+
 ## Rules we follow (from the draft)
 
 - Every story links to its source and shows when it was updated.

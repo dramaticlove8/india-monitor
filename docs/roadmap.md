@@ -129,6 +129,12 @@ Follows the build plan in the project draft. Tick items as they are done.
   - [x] `npm run roads` makes `roads.json` (expressways + main NHs, ~135 KB) and `roads-spurs.json` (NH spurs, ~180 KB, loaded on zoom) from a one-off OSM download, snapped to ~1 km and simplified
   - [x] Map layer: slate lines under everything (expressways hollow double line, main NHs solid, spurs thin from 2×), number signs on zoom, key switches, tap card (number, name, length, states, credit), English and Hindi
   - [ ] Later: road closures or works, if an open official source appears; a state page panel (NH length by state from data.gov.in, GODL)
+- [x] Fuel and food prices layer (PPAC; Agmarknet on data.gov.in, GODL; terms in `docs/price-sources.md`)
+  - [x] Sources checked: PPAC metro table (free reproduction with credit; prices at IOCL outlets), Agmarknet daily mandi prices (GODL); DoCA Price Monitoring Cell not used (needs emailed permission)
+  - [x] Job `pipeline/prices.mjs` with our own PDF reader `pipeline/pdf-text.mjs`: 4-metro petrol/diesel + onion, tomato, potato at the main mandis; skips when read under 6 h ago; first live run 28 Dec 2026
+  - [x] Map: orange price tags (P / D in ₹ a litre) at the 4 metros, small ₹ tag where crowded, tap card with vegetables in ₹ a kg, key, credits, English and Hindi
+  - [ ] Chennai mandi: the "Chennai" district returned no rows on 28 Dec 2026; find which district Koyambedu is listed under (one small request, with the owner's OK)
+  - [ ] Later: more cities; DoCA retail prices only with emailed permission
 - [x] Air quality layer (CPCB on data.gov.in, GODL; terms in `docs/air-quality-sources.md`)
   - [x] Licence and terms read (GODL: any lawful use, credit required, no endorsement)
   - [x] Job `pipeline/air-quality.mjs`: all stations, AQI = highest pollutant sub-index (needs 3 pollutants incl. PM2.5 or PM10), readings over 6 h dropped; key only from the `DATA_GOV_IN_KEY` secret. First live run 28 Dec 2026 (00:00 IST readings): 547 stations, 525 shown
