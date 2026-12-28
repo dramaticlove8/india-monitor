@@ -19,18 +19,22 @@
 //    or PM10. Other stations are left out.
 // 3. Leaves out stations whose reading is older than MAX_AGE_HOURS. (The site also marks
 //    a reading older than 3 hours as old, in case this job stops.)
-// 4. Writes web/public/data/air-quality.json with sample: false, the source, the credit
+// 4. Keeps each station's readings of the last HISTORY_HOURS (from the previous file),
+//    so the site can show whether the AQI went up or down. No history is ever invented:
+//    a station's history starts with the first run that saw it.
+// 5. Writes web/public/data/air-quality.json with sample: false, the source, the credit
 //    GODL asks for, and the time. Values are shown exactly as given: the dataset says
 //    live readings may have errors, and the card says so.
 // If the API cannot be read, the old file is kept and the job fails.
 
-import { readFileSync, writeFileSync } from 'node:fs';
+import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 
 const RESOURCE = '3b01bcb8-0b14-4abf-b6f2-c1bfd384ba69';
 const API = `https://api.data.gov.in/resource/${RESOURCE}`;
 const PAGE = 1000;
 const GAP_MS = 1000; // one page a second
 const MAX_AGE_HOURS = 6;
+const HISTORY_HOURS = 12;
 const ROOT = new URL('..', import.meta.url);
 const STATES_TS = new URL('web/src/data/states.ts', ROOT);
 const USER_AGENT = 'IndiaMonitor-airquality/0.1 (+https://github.com/dramaticlove8/india-monitor)';
@@ -164,6 +168,24 @@ for (const { r, values, times } of byStation.values()) {
   });
 }
 stations.sort((a, b) => b.aqi - a.aqi);
+
+// History: [reading time in unix seconds, AQI], oldest first, from the previous file.
+const stationKey = (s) => `${s.stateCode}|${s.city}|${s.station}`;
+const previous = new Map();
+try {
+  if (existsSync(outFile)) {
+    const old = JSON.parse(readFileSync(outFile, 'utf8'));
+    if (old.sample === false) for (const s of old.stations ?? []) previous.set(stationKey(s), s.hist ?? [[Date.parse(s.readingAt) / 1000, s.aqi]]);
+  }
+} catch {
+  // no usable previous file: history starts now
+}
+for (const s of stations) {
+  const t = Date.parse(s.readingAt) / 1000;
+  const since = t - HISTORY_HOURS * 3600;
+  const hist = (previous.get(stationKey(s)) ?? []).filter(([ht]) => ht >= since && ht < t);
+  s.hist = [...hist, [t, s.aqi]];
+}
 
 if (!offline && stations.length === 0) {
   console.error(`No usable stations in ${records.length} records; keeping the old file.`);

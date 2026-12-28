@@ -906,7 +906,7 @@ export async function mountLiveMap(
       }
     }
     // Air quality dots (air quality layer): after badges, before labels.
-    air.place({ toScreen, scale, viewW, viewH, taken, dotBoxes, own: new BoxGrid() });
+    air.place({ toScreen, scale, viewW, viewH, taken, dotBoxes, own: new BoxGrid(), k });
 
     // Oil & gas markers: always shown while the layer is on. Other labels keep clear of them,
     // except capitals (base map first), which may sit over a marker if there is no other room.
@@ -994,6 +994,9 @@ export async function mountLiveMap(
         m.name.setAttribute('display', 'none');
       }
     }
+
+    // Air quality city badges (air quality layer): after all names, only in free room.
+    air.placeCities({ toScreen, scale, viewW, viewH, taken, dotBoxes, k });
 
     svgEl.classList.toggle('show-districts', k >= SHOW_AT.districtLines);
     levelEl.textContent = zoomLevelText(k, lang);
@@ -1249,7 +1252,7 @@ export async function mountLiveMap(
     el?.classList.add('is-active');
   }
   function clearActive() {
-    svgEl.querySelectorAll('.dot.is-active, .wx.is-active, .wxw-d.is-active, .pt.is-active, .net-st.is-active, .og.is-active, .aq.is-active, .eq.is-active, .fi-b.is-active, .fi-sel.is-active').forEach((d) => d.classList.remove('is-active'));
+    svgEl.querySelectorAll('.dot.is-active, .wx.is-active, .wxw-d.is-active, .pt.is-active, .net-st.is-active, .og.is-active, .aq.is-active, .aqp.is-active, .eq.is-active, .fi-b.is-active, .fi-sel.is-active').forEach((d) => d.classList.remove('is-active'));
   }
 
   pop.addEventListener('click', (e) => {

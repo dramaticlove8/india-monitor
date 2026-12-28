@@ -54,5 +54,14 @@ Read on 28 December 2026: https://docs.openaq.org/about/terms , https://docs.ope
 
 | Site | Status |
 |---|---|
-| https://cpcb.nic.in/ (copyright policy) | Could not read: the site's security certificate failed to verify. |
+| https://cpcb.nic.in/ | Now moves to https://cpcb.gov.in/ (CPCB's new domain). |
+| https://cpcb.gov.in/copyright-policy (last updated 01-09-2019, read 28 Dec 2026) | Content is under copyright unless stated otherwise. It may be downloaded or printed without permission; **any other use needs prior approval from CPCB** (apply by email to the address on that page). So we do **not** copy text, tables or bulletins from CPCB's websites. |
+| https://cpcb.gov.in/terms-conditions (08-08-2018) | Information is not a legal statement; CPCB is not liable for any loss from using the site. |
+| https://cpcb.gov.in/aqi-bulletin | CPCB's daily AQI bulletin (city AQI, PDF). Covered by the copyright policy above, and we found no copy of it on data.gov.in under the open licence, so it is **not used** unless CPCB gives permission. |
+| CPCB health statements per AQI category | Only on CPCB's own pages (copyright policy above). Not copied; we also do not write health advice of our own. Can be added if CPCB allows it. |
 | https://airquality.cpcb.gov.in/AQI_India/ | Opens, but the page is built by JavaScript. We found no terms text, and there is no documented feed. |
+
+## What India Monitor works out itself (not CPCB figures)
+
+- **City badge** (full-India view): the plain average of the AQI of a city's stations in the file, with the CPCB category of that average. It is labelled as worked out by India Monitor and "not an official CPCB city AQI" in the card.
+- **Trend** (station card, state page): the change from the newest earlier reading of the same station at least 2.5 hours older, from readings our own job saved in the last 12 hours. Nothing is invented: a station's history starts with the first run that saw it, and no arrow shows until there are two readings far enough apart.

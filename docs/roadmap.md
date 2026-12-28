@@ -85,7 +85,11 @@ Follows the build plan in the project draft. Tick items as they are done.
   - [x] Job `pipeline/air-quality.mjs`: all stations, AQI = highest pollutant sub-index (needs 3 pollutants incl. PM2.5 or PM10), readings over 6 h dropped; key only from the `DATA_GOV_IN_KEY` secret. First live run 28 Dec 2026 (00:00 IST readings): 547 stations, 525 shown
   - [x] Map: one dot per station in CPCB's official colours and categories, worst reading wins where crowded, key, tap card (AQI, category, main pollutant, each sub-index, time, credit, licence), old readings (over 3 h) marked; English and Hindi
   - [x] Runs on every scheduled data job; file kept on the `data` branch
-  - [ ] Later: city or district averages, 24-hour AQI (CPCB's official daily figure), trend
+  - [x] City badges at full-India view (average of a city's stations, worked out by us and labelled so); station dots from zoom 2.2
+  - [x] Trend: the job keeps each station's readings of the last 12 hours; card shows the change since about 3 hours ago
+  - [x] Status bar line "Air: 6 stations Severe · See on map →", only for fresh real Very Poor / Severe stations (never SAMPLE)
+  - [x] State pages: Air quality panel (worst 5, "Show all", reading time, credit), hidden when the state has no stations
+  - [ ] CPCB health statements per category and CPCB's daily bulletin: CPCB's copyright policy needs its prior permission; only with that permission
 - [ ] Earthquakes layer
   - [x] Sources checked (`docs/earthquake-sources.md`): USGS feeds (public domain, credit asked). NCS terms disagree with each other and it has no feed, so it is linked only.
   - [x] `pipeline/earthquakes.mjs` → `earthquakes.json` every 30 minutes: last 7 days, M3+ inside India, M4.5+ around it, inside-India test with our own map

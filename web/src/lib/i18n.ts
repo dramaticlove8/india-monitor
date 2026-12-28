@@ -266,6 +266,27 @@ const STRINGS = {
   aqStations: { en: 'stations', hi: 'स्टेशन' },
   aqLicence: { en: 'Licence', hi: 'लाइसेंस' },
   aqLoadError: { en: 'Air quality could not be loaded.', hi: 'हवा की गुणवत्ता लोड नहीं हो सकी।' },
+  aqCityHint: {
+    en: 'At full-India view each badge is a city’s average AQI (worked out by India Monitor).',
+    hi: 'पूरे भारत के नक्शे पर हर बैज एक शहर का औसत AQI है (इंडिया मॉनिटर ने निकाला)।',
+  },
+  aqStation1: { en: 'station', hi: 'स्टेशन' },
+  aqCityAvg: { en: 'Average of', hi: 'औसत,' },
+  aqOneStation: { en: 'One monitoring station', hi: 'एक निगरानी स्टेशन' },
+  aqMoreStations: { en: 'more stations: zoom in to see them', hi: 'और स्टेशन: देखने के लिए ज़ूम करें' },
+  aqCityAvgNote: {
+    en: 'City figure = average of its stations’ AQI, worked out by India Monitor (not an official CPCB city AQI).',
+    hi: 'शहर का आंकड़ा = उसके स्टेशनों के AQI का औसत, इंडिया मॉनिटर ने निकाला (CPCB का आधिकारिक शहर AQI नहीं)।',
+  },
+  aqZoomForStations: { en: 'Zoom in to see each station.', hi: 'हर स्टेशन देखने के लिए ज़ूम करें।' },
+  aqStatusAir: { en: 'Air:', hi: 'हवा:' },
+  aqShowAll: { en: 'Show all', hi: 'सभी दिखाएं' },
+  aqMoreOnMap: { en: 'more stations on the map', hi: 'और स्टेशन नक्शे पर' },
+  aqWorse: { en: 'worse', hi: 'ख़राब हुआ' },
+  aqBetter: { en: 'better', hi: 'सुधरा' },
+  aqSame: { en: 'no change', hi: 'कोई बदलाव नहीं' },
+  aqSince: { en: 'since', hi: 'तुलना:' },
+  aqWas: { en: 'was', hi: 'तब' },
 
   // ---- Earthquakes layer (quakeLayer.ts)
   eqName: { en: 'Earthquake', hi: 'भूकंप' },

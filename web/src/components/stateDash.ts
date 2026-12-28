@@ -57,6 +57,7 @@ export function stateDashShell(code: string, lang: Lang): string {
         <header class="panel__head"><h2 id="sd-warn">${esc(t('wpTitle', lang))}</h2><span class="wpanel__count" data-sd="count"></span></header>
         <div class="wpanel__body" data-sd="warn"></div>
       </section>
+      <section class="panel sdash__air" data-sd-air hidden aria-labelledby="sd-aq"></section>
     </div>`;
 }
 

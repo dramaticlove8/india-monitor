@@ -37,3 +37,31 @@
   background: var(--aq); color: var(--aq-ink); font-size: 1.2rem; font-weight: 800; font-variant-numeric: tabular-nums;
 }
 .livemap__pop .pop__meta a + a { margin-left: 0.6rem; }
+
+/* City badges at full-India view (average of a city's stations) */
+.aqp { cursor: pointer; outline: none; }
+.aqp__box { fill: var(--aq); stroke: #0a0a0a; stroke-width: 1.2; }
+.aqp__t { font-size: 11px; font-weight: 800; fill: var(--aq-ink); font-variant-numeric: tabular-nums; }
+.aqp.aq--old .aqp__box { fill-opacity: 0.4; stroke: var(--aq); stroke-dasharray: 2 1.5; }
+.aqp.aq--old .aqp__t { fill: #e5e5e5; }
+.aqp:hover .aqp__box, .aqp:focus-visible .aqp__box, .aqp.is-active .aqp__box { stroke: #ffffff; stroke-width: 2; }
+.aq-list { list-style: none; margin: 0.2rem 0 0.4rem; padding: 0; display: grid; gap: 0.25rem; font-size: 0.82rem; }
+.aq-list li { display: flex; align-items: center; gap: 0.45rem; }
+.aq-mini {
+  flex: none; min-width: 2.4em; padding: 0 0.3rem; border-radius: 4px; text-align: center;
+  background: var(--aq); color: var(--aq-ink); font-weight: 800; font-size: 0.78rem; font-variant-numeric: tabular-nums;
+}
+
+/* Trend line in the station card (up = more pollution) */
+.aq-tr b { color: var(--m-text); }
+.aq-tr--up b { color: #ff7a7a; }
+.aq-tr--down b { color: #7ee08f; }
+
+/* State page block and status bar line */
+.sdash__aq .aq-list small { color: var(--muted, #9a9a9a); }
+.aq-list li.aq-old { opacity: 0.6; }
+.stat__btn .aq-mini { font-size: 0.68rem; min-width: 0; }
+.aq-all {
+  margin: 0 0 0.5rem; padding: 0.25rem 0.6rem; border: 1px solid var(--line, #333); border-radius: 6px;
+  background: transparent; color: var(--accent); font: inherit; font-size: 0.8rem; cursor: pointer;
+}

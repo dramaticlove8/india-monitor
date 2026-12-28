@@ -27,6 +27,27 @@ export interface AqStation {
   /** Sub-index of each pollutant that had a value. */
   pollutants: Record<string, number>;
   readingAt: string;
+  /** Earlier readings of the last hours, [unix seconds, AQI], oldest first (the last one is now). */
+  hist?: [number, number][];
+}
+
+/** Change since the newest reading at least 2.5 hours older than this one, if we have it. */
+export function aqTrend(s: AqStation): { from: number; at: string; diff: number } | null {
+  const h = s.hist;
+  if (!h || h.length < 2) return null;
+  const now = h[h.length - 1][0];
+  const old = [...h].reverse().find(([t]) => now - t >= 2.5 * 3600);
+  if (!old) return null;
+  return { from: old[1], at: new Date(old[0] * 1000).toISOString(), diff: s.aqi - old[1] };
+}
+
+function trendHtml(s: AqStation, lang: Lang): string {
+  const tr = aqTrend(s);
+  if (!tr) return '';
+  const word = tr.diff > 0 ? t('aqWorse', lang) : tr.diff < 0 ? t('aqBetter', lang) : t('aqSame', lang);
+  const arrow = tr.diff > 0 ? '↑' : tr.diff < 0 ? '↓' : '→';
+  const cls = tr.diff > 0 ? 'aq-tr--up' : tr.diff < 0 ? 'aq-tr--down' : '';
+  return `<p class="pop__note aq-tr ${cls}"><b>${arrow} ${tr.diff === 0 ? '' : `${Math.abs(tr.diff)} `}${esc(word)}</b> · ${esc(t('aqSince', lang))} ${esc(formatTime(tr.at, lang))} (${esc(t('aqWas', lang))} ${tr.from})</p>`;
 }
 
 export interface AirQualityData {
@@ -55,6 +76,57 @@ const isOld = (s: AqStation, now = Date.now()) => now - new Date(s.readingAt).ge
 
 /** Dot radius in screen pixels. */
 const R = 5;
+/** Below this zoom each city shows one badge (average of its stations); from it on, every station. */
+const CITY_UNTIL = 2.2;
+
+/** CPCB category for an AQI number. */
+export function aqCategory(aqi: number): AqCategory {
+  if (aqi <= 50) return 'good';
+  if (aqi <= 100) return 'satisfactory';
+  if (aqi <= 200) return 'moderate';
+  if (aqi <= 300) return 'poor';
+  if (aqi <= 400) return 'veryPoor';
+  return 'severe';
+}
+
+/** A city's stations, summed up. The average is worked out by India Monitor. */
+export interface AqCity {
+  city: string;
+  stateCode: string | null;
+  lat: number;
+  lon: number;
+  avg: number;
+  category: AqCategory;
+  /** Worst first. */
+  stations: AqStation[];
+  old: boolean;
+}
+
+export function aqCities(d: AirQualityData, now = Date.now()): AqCity[] {
+  const by = new Map<string, AqStation[]>();
+  for (const s of d.stations) {
+    const key = `${s.stateCode ?? ''}|${s.city.toLowerCase()}`;
+    by.set(key, [...(by.get(key) ?? []), s]);
+  }
+  return [...by.values()].map((list) => {
+    const stations = [...list].sort((a, b) => b.aqi - a.aqi);
+    const avg = Math.round(list.reduce((n, s) => n + s.aqi, 0) / list.length);
+    return {
+      city: list[0].city,
+      stateCode: list[0].stateCode,
+      lat: list.reduce((n, s) => n + s.lat, 0) / list.length,
+      lon: list.reduce((n, s) => n + s.lon, 0) / list.length,
+      avg,
+      category: aqCategory(avg),
+      stations,
+      old: list.every((s) => isOld(s, now)),
+    };
+  });
+}
+
+/** Width of a city badge in screen pixels (fits the number). */
+const pillW = (n: number) => 10 + String(n).length * 7;
+const PILL_H = 16;
 
 /** The legend and source line under the map (filled in when the data arrives). */
 export function airShell(lang: Lang): string {
@@ -66,7 +138,7 @@ export function airShell(lang: Lang): string {
       <div class="livemap__aq" hidden>
         <span class="livemap__aqhead">${esc(t('aqLegend', lang))}</span>
         <ul>${sw}</ul>
-        <p class="livemap__aqhint">${esc(t('aqHint', lang))}</p>
+        <p class="livemap__aqhint">${esc(t('aqCityHint', lang))} ${esc(t('aqHint', lang))}</p>
         <p class="livemap__aqsrc"></p>
       </div>`;
 }
@@ -99,7 +171,41 @@ const POLLUTANT_LABEL: Record<string, string> = { 'PM2.5': 'PM2.5', PM10: 'PM10'
 const pol = (p: string) => POLLUTANT_LABEL[p] ?? p;
 
 function tipHtml(s: AqStation, lang: Lang): string {
-  return `<strong>${esc(s.station)} · AQI ${s.aqi}</strong><span>${esc(catName(s.category, lang))} · ${esc(pol(s.mainPollutant))}</span>`;
+  const tr = aqTrend(s);
+  const arrow = !tr ? '' : tr.diff > 0 ? ' ↑' : tr.diff < 0 ? ' ↓' : ' →';
+  return `<strong>${esc(s.station)} · AQI ${s.aqi}${arrow}</strong><span>${esc(catName(s.category, lang))} · ${esc(pol(s.mainPollutant))}</span>`;
+}
+
+function cityTipHtml(c: AqCity, lang: Lang): string {
+  return `<strong>${esc(c.city)} · AQI ${c.avg}</strong><span>${esc(catName(c.category, lang))} · ${c.stations.length} ${esc(t(c.stations.length === 1 ? 'aqStation1' : 'aqStations', lang))}</span>`;
+}
+
+function cityCardHtml(c: AqCity, d: AirQualityData, lang: Lang): string {
+  const st = c.stateCode ? getState(c.stateCode) : undefined;
+  const place = [c.city, st ? pick(st.name, lang) : ''].filter((x, i, a) => x && a.indexOf(x) === i).join(', ');
+  const rows = c.stations
+    .slice(0, 6)
+    .map((s) => `<li><span class="aq-mini aq--${s.category}">${s.aqi}</span> ${esc(s.station)}</li>`)
+    .join('');
+  const more = c.stations.length > 6 ? `<p class="pop__note">+${c.stations.length - 6} ${esc(t('aqMoreStations', lang))}</p>` : '';
+  const newest = c.stations.map((s) => s.readingAt).sort().pop()!;
+  return `
+    <button type="button" class="pop__close" aria-label="${esc(t('close', lang))}">×</button>
+    <div class="pop__chips">
+      <span class="aq-chip aq--${c.category}">${esc(catName(c.category, lang))}</span>
+      ${d.sample ? '<span class="badge-sample">SAMPLE</span>' : ''}
+    </div>
+    <h3 class="pop__aqhead"><span class="pop__aqnum aq--${c.category}">${c.avg}</span> <span>${esc(place)}</span></h3>
+    <p class="pop__place">${c.stations.length === 1 ? esc(t('aqOneStation', lang)) : `${esc(t('aqCityAvg', lang))} ${c.stations.length} ${esc(t('aqStations', lang))}`}</p>
+    <ul class="aq-list">${rows}</ul>
+    ${more}
+    <p class="pop__note">${esc(t('aqReadingAt', lang))}: ${esc(formatTime(newest, lang))}</p>
+    ${c.old ? `<p class="pop__warn">${esc(t('aqOld', lang))}</p>` : ''}
+    <p class="pop__note">${c.stations.length > 1 ? `${esc(t('aqCityAvgNote', lang))} ` : ''}${esc(t('aqZoomForStations', lang))}</p>
+    <div class="pop__meta">
+      <a href="${esc(safeUrl(d.source.url))}" target="_blank" rel="noopener noreferrer">CPCB · data.gov.in ↗</a>
+      <a href="${esc(safeUrl(d.source.licenceUrl))}" target="_blank" rel="noopener noreferrer">GODL ↗</a>
+    </div>`;
 }
 
 function cardHtml(s: AqStation, d: AirQualityData, lang: Lang): string {
@@ -122,12 +228,24 @@ function cardHtml(s: AqStation, d: AirQualityData, lang: Lang): string {
     </ul>
     <p class="pop__note">${esc(t('aqByPollutant', lang))}: ${subs}</p>
     <p class="pop__note">${esc(t('aqReadingAt', lang))}: ${esc(formatTime(s.readingAt, lang))}</p>
+    ${trendHtml(s, lang)}
     ${isOld(s) ? `<p class="pop__warn">${esc(t('aqOld', lang))}</p>` : ''}
     <p class="pop__note">${esc(t('aqMethod', lang))} ${esc(t('aqLiveNote', lang))}</p>
     <div class="pop__meta">
       <a href="${esc(safeUrl(d.source.url))}" target="_blank" rel="noopener noreferrer">CPCB · data.gov.in ↗</a>
       <a href="${esc(safeUrl(d.source.licenceUrl))}" target="_blank" rel="noopener noreferrer">GODL ↗</a>
     </div>`;
+}
+
+/** Plain list of rectangles (few dozen city badges, so no grid needed). */
+class Grid {
+  private boxes: number[][] = [];
+  hits(x0: number, y0: number, x1: number, y1: number): boolean {
+    return this.boxes.some((b) => x0 < b[2] && x1 > b[0] && y0 < b[3] && y1 > b[1]);
+  }
+  add(x0: number, y0: number, x1: number, y1: number): void {
+    this.boxes.push([x0, y0, x1, y1]);
+  }
 }
 
 /** Rectangles already taken on screen (liveMap's label grid). */
@@ -149,16 +267,14 @@ export function createAirLayer(o: {
   let requested = false;
   /** Worst reading first, so it wins the room where stations crowd together. */
   let dots: { s: AqStation; el: SVGGElement; x: number; y: number }[] = [];
+  /** City badges, most stations first (big cities get room first). */
+  let pills: { c: AqCity; el: SVGGElement; x: number; y: number; w: number }[] = [];
 
   /** Fetch the data the first time the layer is switched on. */
   function ensure() {
     if (!layerOn.air || requested) return;
     requested = true;
-    fetch('./data/air-quality.json')
-      .then((r) => {
-        if (!r.ok) throw new Error(`air-quality.json: ${r.status}`);
-        return r.json() as Promise<AirQualityData>;
-      })
+    loadAir()
       .then((d) => {
         if (!section.isConnected) return;
         data = d;
@@ -175,6 +291,24 @@ export function createAirLayer(o: {
                   aria-label="${esc(`${s.station}: AQI ${s.aqi}, ${catName(s.category, lang)}`)}"><circle class="aq__c" r="${R}"/></g>`,
           )
           .join('');
+        const cities = aqCities(d, now).sort((a, b) => b.stations.length - a.stations.length || b.avg - a.avg);
+        g.insertAdjacentHTML(
+          'beforeend',
+          cities
+            .map((c, i) => {
+              const w = pillW(c.avg);
+              return `<g class="aqp aq--${c.category}${c.old ? ' aq--old' : ''}" data-aqp="${i}" display="none" tabindex="0" role="button"
+                  aria-label="${esc(`${c.city}: AQI ${c.avg}, ${catName(c.category, lang)}`)}">
+                  <rect class="aqp__box" x="${-w / 2}" y="${-PILL_H / 2}" width="${w}" height="${PILL_H}" rx="8"/>
+                  <text class="aqp__t" text-anchor="middle" dy="0.36em">${c.avg}</text></g>`;
+            })
+            .join(''),
+        );
+        const pillEls = g.querySelectorAll<SVGGElement>('.aqp');
+        pills = cities.map((c, i) => {
+          const [x, y] = project(c.lon, c.lat);
+          return { c, el: pillEls[i], x, y, w: pillW(c.avg) };
+        });
         const els = g.querySelectorAll<SVGGElement>('.aq');
         dots = list.map((s, i) => {
           const [x, y] = project(s.lon, s.lat);
@@ -209,9 +343,11 @@ export function createAirLayer(o: {
     taken: Boxes;
     dotBoxes: Boxes;
     own: Boxes;
+    k: number;
   }) {
+    const cityView = p.k < CITY_UNTIL;
     for (const d of dots) {
-      let show = !!layerOn.air;
+      let show = !!layerOn.air && !cityView;
       if (show) {
         const [sx, sy] = p.toScreen(d.x, d.y);
         const box: [number, number, number, number] = [sx - R - 1, sy - R - 1, sx + R + 1, sy + R + 1];
@@ -230,6 +366,57 @@ export function createAirLayer(o: {
     }
   }
 
+  /**
+   * Full-India view: one badge per city. Called AFTER the map has placed its names, so a
+   * badge only goes where it covers no name, badge or story dot (names always win).
+   */
+  function placeCities(p: {
+    toScreen: (x: number, y: number) => [number, number];
+    scale: string;
+    viewW: number;
+    viewH: number;
+    taken: Boxes;
+    dotBoxes: Boxes;
+    k: number;
+  }) {
+    const cityView = p.k < CITY_UNTIL;
+    const own = new Grid();
+    for (const b of pills) {
+      let at: [number, number] | null = null;
+      if (layerOn.air && cityView) {
+        const [sx, sy] = p.toScreen(b.x, b.y);
+        const h = PILL_H / 2 + 1;
+        const hw = b.w / 2 + 1;
+        // On the city first; else just above, below, right or left of it (its name may be there).
+        for (const [dx, dy] of [[0, 0], [0, -(h * 2 + 2)], [0, h * 2 + 2], [hw * 2 + 4, 0], [-(hw * 2 + 4), 0]] as [number, number][]) {
+          const cx = sx + dx;
+          const cy = sy + dy;
+          const box: [number, number, number, number] = [cx - hw, cy - h, cx + hw, cy + h];
+          if (box[2] > 0 && box[0] < p.viewW && box[3] > 0 && box[1] < p.viewH
+            && !own.hits(...box) && !p.taken.hits(...box) && !p.dotBoxes.hits(...box)) {
+            own.add(...box);
+            p.taken.add(...box);
+            at = [dx, dy];
+            break;
+          }
+        }
+      }
+      if (at) {
+        b.el.setAttribute('transform', `translate(${b.x},${b.y}) ${p.scale} translate(${at[0]},${at[1]})`);
+        b.el.removeAttribute('display');
+      } else {
+        b.el.setAttribute('display', 'none');
+      }
+    }
+  }
+
+  function cityOf(target: Element): { c: AqCity; el: Element } | null {
+    const el = target.closest('.aqp');
+    if (!el || !data) return null;
+    const b = pills[Number(el.getAttribute('data-aqp'))];
+    return b ? { c: b.c, el } : null;
+  }
+
   function stationOf(target: Element): { s: AqStation; el: Element } | null {
     const el = target.closest('.aq');
     if (!el || !data) return null;
@@ -241,15 +428,123 @@ export function createAirLayer(o: {
     ensure,
     sync,
     place,
+    placeCities,
     /** Hover text for a station dot, or '' if the pointer is not on one. */
     tip(target: Element): string {
+      const city = cityOf(target);
+      if (city) return cityTipHtml(city.c, lang);
       const hit = stationOf(target);
       return hit ? tipHtml(hit.s, lang) : '';
     },
     /** The tap card for a station dot, or null. */
     card(target: Element): { html: string; el: Element } | null {
+      const city = cityOf(target);
+      if (city && data) return { html: cityCardHtml(city.c, data, lang), el: city.el };
       const hit = stationOf(target);
       return hit && data ? { html: cardHtml(hit.s, data, lang), el: hit.el } : null;
     },
   };
+}
+
+// ---- Air quality outside the map: status bar line and state pages ----
+
+let airFile: Promise<AirQualityData> | null = null;
+
+/** The air quality file, fetched once and shared (map, status bar, state pages). */
+export function loadAir(): Promise<AirQualityData> {
+  airFile ??= fetch('./data/air-quality.json').then((r) => {
+    if (!r.ok) throw new Error(`air-quality.json: ${r.status}`);
+    return r.json() as Promise<AirQualityData>;
+  });
+  airFile.catch(() => (airFile = null)); // allow a retry next time
+  return airFile;
+}
+
+/** Fresh real readings only: nothing SAMPLE or old is ever counted as "now". */
+function freshStations(d: AirQualityData, now = Date.now()): AqStation[] {
+  return d.sample ? [] : d.stations.filter((s) => !isOld(s, now));
+}
+
+/**
+ * Status bar: one line when fresh real readings show Severe or Very Poor stations,
+ * e.g. "Air: 6 stations Severe · See on map →". Empty string when there is nothing to say.
+ */
+export function aqStatusHtml(d: AirQualityData, lang: Lang): string {
+  const fresh = freshStations(d);
+  const severe = fresh.filter((s) => s.category === 'severe').length;
+  const veryPoor = fresh.filter((s) => s.category === 'veryPoor').length;
+  if (!severe && !veryPoor) return '';
+  const [n, cat] = severe ? [severe, 'severe' as const] : [veryPoor, 'veryPoor' as const];
+  return `<button type="button" class="stat__btn" data-action="show-air">
+      <span class="aq-mini aq--${cat}" aria-hidden="true">AQI</span>
+      ${esc(t('aqStatusAir', lang))} <b>${n}</b> ${esc(t(n === 1 ? 'aqStation1' : 'aqStations', lang))} ${esc(catName(cat, lang))}
+      <span class="stat__go">${esc(t('statusSeeMap', lang))} →</span>
+    </button>`;
+}
+
+/** State page panel body: this state's stations, worst first (5, then "Show all"). Empty if none. */
+export function aqStatePanelHtml(d: AirQualityData, code: string, lang: Lang): string {
+  const mine = d.stations.filter((s) => s.stateCode === code).sort((a, b) => b.aqi - a.aqi);
+  if (!mine.length) return '';
+  const now = Date.now();
+  const rows = mine
+    .map((s, i) => {
+      const tr = aqTrend(s);
+      const arrow = !tr ? '' : tr.diff > 0 ? ' ↑' : tr.diff < 0 ? ' ↓' : '';
+      return `<li class="${isOld(s, now) ? 'aq-old' : ''}"${i >= 5 ? ' data-aq-more hidden' : ''}><span class="aq-mini aq--${s.category}">${s.aqi}</span>
+        <span>${esc(s.station)}<small> · ${esc(catName(s.category, lang))}${arrow}</small></span></li>`;
+    })
+    .join('');
+  const newest = mine.map((s) => s.readingAt).sort().pop()!;
+  const allOld = mine.every((s) => isOld(s, now));
+  return `
+    <header class="panel__head"><h2 id="sd-aq">${esc(t('aqLayerName', lang))}</h2>
+      <span class="wpanel__count">${mine.length} ${esc(t(mine.length === 1 ? 'aqStation1' : 'aqStations', lang))}</span></header>
+    <div class="panel__body">
+      ${d.sample ? '<span class="badge-sample">SAMPLE</span>' : ''}
+      <ul class="aq-list">${rows}</ul>
+      ${mine.length > 5 ? `<button type="button" class="aq-all" data-action="aq-all">${esc(t('aqShowAll', lang))} (${mine.length})</button>` : ''}
+      <p class="sdash__note">${esc(t('aqReadingAt', lang))}: ${esc(formatTime(newest, lang))}${allOld ? ` · ${esc(t('aqOld', lang))}` : ''}</p>
+      <p class="sdash__src">${esc(aqCredit(d))}, <a href="${esc(safeUrl(d.source.url))}" target="_blank" rel="noopener noreferrer">data.gov.in ↗</a>. ${esc(d.source.licence)}: <a href="${esc(safeUrl(d.source.licenceUrl))}" target="_blank" rel="noopener noreferrer">GODL ↗</a></p>
+      <button type="button" class="wpanel__map" data-action="show-air">${esc(t('statusSeeMap', lang))} →</button>
+    </div>`;
+}
+
+/** Fills the air panel on a state page (`[data-sd-air]`). Safe to call after every render. */
+export function fillAirStateDash(root: HTMLElement, lang: Lang): void {
+  const panel = root.querySelector<HTMLElement>('[data-sd-air]');
+  const code = root.querySelector<HTMLElement>('[data-state-dash]')?.dataset.stateDash;
+  if (!panel || !code) return;
+  loadAir()
+    .then((d) => {
+      if (!panel.isConnected) return;
+      const html = aqStatePanelHtml(d, code, lang);
+      if (!html) return;
+      panel.innerHTML = html;
+      panel.hidden = false;
+      panel.querySelector('[data-action="aq-all"]')?.addEventListener('click', (e) => {
+        panel.querySelectorAll<HTMLElement>('[data-aq-more]').forEach((li) => (li.hidden = false));
+        (e.currentTarget as HTMLElement).remove();
+      });
+    })
+    .catch(() => {
+      /* no air file: the panel stays hidden */
+    });
+}
+
+/** Fills the status bar's air line (`[data-stat="aq"]`). Shown only for fresh real Very Poor / Severe stations. */
+export function fillAirStatus(root: HTMLElement, lang: Lang): void {
+  const el = root.querySelector<HTMLElement>('[data-stat="aq"]');
+  if (!el) return;
+  loadAir()
+    .then((d) => {
+      if (!el.isConnected) return;
+      const html = aqStatusHtml(d, lang);
+      if (!html) return;
+      el.innerHTML = html;
+      el.hidden = false;
+    })
+    .catch(() => {
+      /* no air file: no air line */
+    });
 }

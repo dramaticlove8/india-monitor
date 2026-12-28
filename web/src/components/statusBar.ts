@@ -3,6 +3,7 @@ import { esc, formatTime } from '../lib/html';
 import { t } from '../lib/i18n';
 import { activeWarnings, isStale, loadWeather } from './weatherLayer';
 import { bigQuakes, loadQuakes, quakeStatus } from './quakeLayer';
+import { fillAirStatus } from './airLayer';
 
 // Thin bar under the top bar, World Monitor style: what is live right now,
 // plus the "Test version" note (always visible while news is SAMPLE).
@@ -14,6 +15,7 @@ export function statusBar(lang: Lang, sample: boolean): string {
       <div class="statusbar__in">
         <span class="stat" data-stat="warn" hidden></span>
         <span class="stat stat--quake" data-stat="eq" hidden></span>
+        <span class="stat stat--air" data-stat="aq" hidden></span>
         <span class="stat stat--muted" data-stat="wx" hidden></span>
         ${
           sample
@@ -73,4 +75,7 @@ export function fillStatusBar(root: HTMLElement, lang: Lang): void {
         /* no earthquakes file: no quake line */
       });
   }
+
+  // Air quality (airLayer.ts): one line only when fresh real readings show Very Poor or Severe stations.
+  fillAirStatus(root, lang);
 }

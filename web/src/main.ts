@@ -8,6 +8,7 @@ import { layerOn } from './components/mapLayers';
 import { fillStatusBar } from './components/statusBar';
 import { fillWarningsPanel } from './components/warningsPanel';
 import { fillStateDash } from './components/stateDash';
+import { fillAirStateDash } from './components/airLayer';
 import { topBar } from './components/topBar';
 import { loadData } from './data/load';
 import { esc } from './lib/html';
@@ -50,6 +51,7 @@ function render(): void {
   fillStatusBar(root, lang);
   fillWarningsPanel(root, lang);
   fillStateDash(root, lang);
+  fillAirStateDash(root, lang); // air quality panel on state pages
 
   const mapEl = root.querySelector<HTMLElement>('#india-map');
   if (mapEl) {
@@ -94,6 +96,13 @@ root.addEventListener('click', (e) => {
   }
   if (target.closest('[data-action="show-quakes"]')) {
     layerOn.earthquakes = true;
+    if (parseRoute().name === 'home') render();
+    else go('/');
+    setTimeout(() => root.querySelector('#india-map')?.scrollIntoView({ behavior: 'smooth', block: 'start' }), 80);
+  }
+  // Air quality (airLayer.ts): status bar line and state page panel.
+  if (target.closest('[data-action="show-air"]')) {
+    layerOn.air = true;
     if (parseRoute().name === 'home') render();
     else go('/');
     setTimeout(() => root.querySelector('#india-map')?.scrollIntoView({ behavior: 'smooth', block: 'start' }), 80);

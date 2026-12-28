@@ -430,12 +430,13 @@ a { color: inherit; }
 /* State page block: capital weather, districts map, the state's warnings */
 .sdash { display: grid; gap: 1rem; margin: 0 0 1.25rem; }
 @media (min-width: 900px) {
-  .sdash { grid-template-columns: 1fr 1fr; grid-template-areas: "map wx" "map warn"; align-items: start; }
+  .sdash { grid-template-columns: 1fr 1fr; grid-template-areas: "map wx" "map warn" "map air"; align-items: start; }
   .sdash__map { grid-area: map; }
   .sdash__wx { grid-area: wx; }
   .sdash__warn { grid-area: warn; }
+  .sdash__air { grid-area: air; } /* air quality panel */
 }
-@media (max-width: 899px) { .sdash--calm .sdash__warn { order: 3; } }
+@media (max-width: 899px) { .sdash--calm .sdash__warn { order: 3; } .sdash__air { order: 4; } }
 .sdwx { display: flex; align-items: center; gap: 0.75rem; margin-bottom: 0.75rem; }
 .sdwx__icon { width: 40px; height: 40px; flex: none; }
 .sdwx__city { margin: 0; font-weight: 700; }
