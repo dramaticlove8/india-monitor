@@ -14,7 +14,8 @@
     "ports": "node scripts/prepare-ports.mjs",
     "oilgas": "node scripts/prepare-oil-gas.mjs",
     "gasroutes": "node scripts/prepare-gas-routes.mjs",
-    "industry": "node scripts/prepare-industry.mjs"
+    "industry": "node scripts/prepare-industry.mjs",
+    "powerplants": "node scripts/prepare-power-plants.mjs"
   },
   "devDependencies": {
     "@types/d3-geo": "^3.1.1",

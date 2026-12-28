@@ -93,9 +93,10 @@ export const MAP_LAYERS: MapLayer[] = [
   { id: 'gasroutes', group: 'energy', ready: true, colour: '#a78bfa',
     name: { en: 'Oil & gas pipelines', hi: 'तेल और गैस पाइपलाइन' },
     about: { en: 'Gas, crude oil and LPG pipeline routes and LNG terminals, not live flow', hi: 'गैस, कच्चे तेल और LPG पाइपलाइन के रास्ते और LNG टर्मिनल, लाइव बहाव नहीं' } },
-  { id: 'powerplants', group: 'energy', ready: false, colour: '#22d3ee',
+  // power plants layer (powerPlantsLayer.ts)
+  { id: 'powerplants', group: 'energy', ready: true, colour: '#22d3ee',
     name: { en: 'Power plants', hi: 'बिजली घर' },
-    about: { en: 'Coal, gas, solar, wind, hydro, nuclear and bioenergy plants', hi: 'कोयला, गैस, सौर, पवन, जल, परमाणु और जैव ऊर्जा बिजली घर' } },
+    about: { en: 'Coal, gas, hydro, nuclear, solar, wind and bioenergy plants by capacity, not live output', hi: 'कोयला, गैस, जल, परमाणु, सौर, पवन और जैव ऊर्जा बिजली घर, क्षमता के साथ, लाइव उत्पादन नहीं' } },
   { id: 'coal', group: 'energy', ready: false, colour: '#a8a29e',
     name: { en: 'Coal mines & terminals', hi: 'कोयला खदानें और टर्मिनल' },
     about: { en: 'Coal mines and coal-handling ports', hi: 'कोयला खदानें और कोयला बंदरगाह' } },
