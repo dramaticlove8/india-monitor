@@ -1,0 +1,4800 @@
+{
+  "version": 0.6,
+  "generator": "Overpass API via overpass-rust v.0.3.6",
+  "osm3s": {
+    "timestamp_osm_base": "2026-12-28T12:05:21Z",
+    "timestamp_areas_base": "2026-12-28T10:31:02Z",
+    "copyright": "The data included in this document is from www.openstreetmap.org. The data is made available under ODbL."
+  },
+  "elements": [
+
+{
+  "type": "node",
+  "id": 309907456,
+  "lat": 8.3828903,
+  "lon": 76.9796488,
+  "tags": {
+    "addr:city": "Trivandrum",
+    "addr:postcode": "695521",
+    "addr:street": "Vizhinjam",
+    "designation": "Government of india, Maritime Department",
+    "height": "57",
+    "man_made": "lighthouse",
+    "name": "Kovalam Lighthouse",
+    "operator": "Directorate General of Lighthouses and Lightships",
+    "phone": "+91-471-2480337",
+    "seamark:landmark:category": "tower",
+    "seamark:landmark:colour": "red;white",
+    "seamark:landmark:colour_pattern": "horizontal",
+    "seamark:landmark:construction": "masonry",
+    "seamark:landmark:function": "light_support",
+    "seamark:light:character": "Fl",
+    "seamark:light:colour": "white",
+    "seamark:light:height": "57",
+    "seamark:light:period": "15",
+    "seamark:light:range": "31",
+    "seamark:light:reference": "F 0718",
+    "seamark:light:sequence": "0.5+(14.5)",
+    "seamark:name": "Vilinjam",
+    "seamark:radar_transponder:category": "racon",
+    "seamark:radar_transponder:group": "O",
+    "seamark:radio_station:category": "ais",
+    "seamark:radio_station:mmsi": "004192247",
+    "seamark:type": "landmark",
+    "source": "US NGA Pub. 112. 2026",
+    "wikidata": "Q18395643",
+    "wikimedia_commons": "File:Light_house_beach_kovalam_-_panoramio.jpg",
+    "wikipedia": "en:Vizhinjam Lighthouse"
+  }
+},
+{
+  "type": "node",
+  "id": 316636664,
+  "lat": 6.7555228,
+  "lon": 93.8278020,
+  "tags": {
+    "height": "35",
+    "man_made": "lighthouse",
+    "name": "Indira Point Lighthouse",
+    "name:ta": "இந்திரா முனை கலங்கரை விளக்கம்",
+    "old_name": "Parsons Point;Pygmalion Point",
+    "seamark:landmark:category": "tower",
+    "seamark:landmark:colour": "red;white",
+    "seamark:landmark:colour_pattern": "diagonal",
+    "seamark:landmark:conspicuity": "conspicuous",
+    "seamark:landmark:construction": "metal",
+    "seamark:landmark:function": "light_support",
+    "seamark:light:character": "Fl",
+    "seamark:light:colour": "white",
+    "seamark:light:group": "2",
+    "seamark:light:height": "35",
+    "seamark:light:period": "20",
+    "seamark:light:range": "10",
+    "seamark:light:reference": "F 1224",
+    "seamark:name": "Indira Point",
+    "seamark:radar_transponder:category": "racon",
+    "seamark:radar_transponder:group": "G",
+    "seamark:radar_transponder:range": "10",
+    "seamark:radar_transponder:sector_end": "103",
+    "seamark:radar_transponder:sector_start": "244",
+    "seamark:radar_transponder:wavelength": "0.03-X;0.10-S",
+    "seamark:type": "landmark",
+    "source": "US NGA Pub. 112. 2026",
+    "start_date": "1972-04-30",
+    "wikidata": "Q2341925",
+    "wikipedia": "en:Indira Point"
+  }
+},
+{
+  "type": "node",
+  "id": 1293788611,
+  "lat": 12.2237391,
+  "lon": 93.0204318,
+  "tags": {
+    "man_made": "lighthouse",
+    "seamark:landmark:category": "tower",
+    "seamark:landmark:colour": "red;white",
+    "seamark:landmark:colour_pattern": "horizontal",
+    "seamark:landmark:construction": "framework;metal",
+    "seamark:landmark:function": "light_support",
+    "seamark:light:character": "Fl",
+    "seamark:light:colour": "white",
+    "seamark:light:height": "25",
+    "seamark:light:period": "15",
+    "seamark:light:range": "8",
+    "seamark:light:reference": "F 1202.64",
+    "seamark:light:sequence": "0.5+(14.5)",
+    "seamark:name": "South Button Island",
+    "seamark:type": "landmark",
+    "source": "US NGA Pub. 112. 2026"
+  }
+},
+{
+  "type": "node",
+  "id": 1293788620,
+  "lat": 12.2782151,
+  "lon": 93.0293267,
+  "tags": {
+    "man_made": "lighthouse",
+    "seamark:landmark:category": "tower",
+    "seamark:landmark:colour": "black;white",
+    "seamark:landmark:colour_pattern": "horizontal",
+    "seamark:landmark:construction": "framework",
+    "seamark:landmark:function": "light_support",
+    "seamark:light:character": "Fl",
+    "seamark:light:colour": "white",
+    "seamark:light:group": "2",
+    "seamark:light:height": "37",
+    "seamark:light:period": "20",
+    "seamark:light:range": "8",
+    "seamark:light:reference": "F 1202.62",
+    "seamark:light:sequence": "0.5+(1)+0.5+(18)",
+    "seamark:name": "Middle Button Island",
+    "seamark:type": "landmark",
+    "source": "US NGA Pub. 112. 2009-11-12."
+  }
+},
+{
+  "type": "node",
+  "id": 1293788621,
+  "lat": 12.3169288,
+  "lon": 93.0680693,
+  "tags": {
+    "man_made": "lighthouse",
+    "seamark:landmark:category": "tower",
+    "seamark:landmark:colour": "black;white",
+    "seamark:landmark:colour_pattern": "horizontal",
+    "seamark:landmark:construction": "framework",
+    "seamark:landmark:function": "light_support",
+    "seamark:light:character": "Fl",
+    "seamark:light:colour": "white",
+    "seamark:light:height": "57",
+    "seamark:light:period": "10",
+    "seamark:light:range": "8",
+    "seamark:light:reference": "F 1202.6",
+    "seamark:light:sequence": "0.5+(9.5)",
+    "seamark:name": "North Button Island",
+    "seamark:type": "landmark",
+    "source": "US NGA Pub. 112. 2009-11-12."
+  }
+},
+{
+  "type": "node",
+  "id": 1293790323,
+  "lat": 9.9984080,
+  "lon": 76.2215060,
+  "tags": {
+    "addr:city": "Ernakulam",
+    "addr:postcode": "682508",
+    "addr:street": "Puthuvypu, Ochanthuruth",
+    "alt_name": "Vypin Lighthouse",
+    "ele": "49",
+    "height": "46",
+    "man_made": "lighthouse",
+    "name": "Puthuvype Light House",
+    "name:en": "Puthuvype Lighthouse",
+    "operator": "Directorate General of Lighthouses And Lightships",
+    "phone": "+91-484-2502443",
+    "seamark:landmark:category": "radar_scanner;tower",
+    "seamark:landmark:colour": "red;white",
+    "seamark:landmark:colour_pattern": "horizontal",
+    "seamark:landmark:construction": "concreted",
+    "seamark:landmark:function": "light_support",
+    "seamark:light:character": "Fl",
+    "seamark:light:colour": "white",
+    "seamark:light:group": "4",
+    "seamark:light:height": "49",
+    "seamark:light:period": "20",
+    "seamark:light:range": "27",
+    "seamark:light:reference": "F 0698",
+    "seamark:light:sequence": "0.4+(2.9)+0.4+(2.9)+0.4+(2.9)+0.4+(9.7)",
+    "seamark:name": "Cochin",
+    "seamark:radar_transponder:category": "racon",
+    "seamark:radar_transponder:group": "K",
+    "seamark:radio_station:category": "ais",
+    "seamark:radio_station:mmsi": "004192244",
+    "seamark:type": "landmark",
+    "source": "US NGA Pub. 112. 2026",
+    "website": "https://www.dgll.nic.in/DGLL-light-house-location/kochi/vypin-lighthouse",
+    "wikidata": "Q13114877",
+    "wikimedia_commons": "Category:Vypin lighthouse",
+    "wikipedia": "en:Vypin Lighthouse"
+  }
+},
+{
+  "type": "node",
+  "id": 1293790369,
+  "lat": 10.1801018,
+  "lon": 76.1635831,
+  "tags": {
+    "seamark:light:character": "Fl",
+    "seamark:light:colour": "white",
+    "seamark:light:group": "3",
+    "seamark:light:height": "30",
+    "seamark:light:period": "20",
+    "seamark:light:range": "24",
+    "seamark:light:reference": "F 0694.5",
+    "seamark:name": "Periyar River",
+    "seamark:type": "light_major",
+    "source": "US NGA Pub. 112. 2009-11-12."
+  }
+},
+{
+  "type": "node",
+  "id": 1293790533,
+  "lat": 14.5145555,
+  "lon": 74.3408992,
+  "tags": {
+    "man_made": "lighthouse",
+    "name": "Tadadi lighthouse",
+    "name:kn": "ತಡದಿ ಕಡಲಬೆಳಕು",
+    "seamark:light:character": "Fl",
+    "seamark:light:colour": "white",
+    "seamark:light:group": "3",
+    "seamark:light:height": "38",
+    "seamark:light:period": "20",
+    "seamark:light:range": "18",
+    "seamark:light:reference": "F 0638",
+    "seamark:name": "Tadri",
+    "seamark:type": "light_major",
+    "source": "US NGA Pub. 112. 2009-11-12."
+  }
+},
+{
+  "type": "node",
+  "id": 1293790801,
+  "lat": 22.4768260,
+  "lon": 69.0694302,
+  "tags": {
+    "man_made": "lighthouse",
+    "seamark:light:character": "Fl",
+    "seamark:light:colour": "white",
+    "seamark:light:group": "3",
+    "seamark:light:height": "26",
+    "seamark:light:period": "25",
+    "seamark:light:range": "25",
+    "seamark:light:reference": "F 0388",
+    "seamark:light:sequence": "0.3+(4.7)+0.3+(4.7)+0.3+(14.7)",
+    "seamark:name": "Humani Point",
+    "seamark:type": "light_major",
+    "source": "US NGA Pub. 112. 2009-11-12."
+  }
+},
+{
+  "type": "node",
+  "id": 1346126598,
+  "lat": 30.9297448,
+  "lon": 74.6220759,
+  "tags": {
+    "man_made": "lighthouse",
+    "name": "Bijli Ghar"
+  }
+},
+{
+  "type": "node",
+  "id": 1472251139,
+  "lat": 17.7205950,
+  "lon": 83.3379611,
+  "tags": {
+    "man_made": "lighthouse",
+    "name": "Old Light House"
+  }
+},
+{
+  "type": "node",
+  "id": 1669880989,
+  "lat": 11.5042577,
+  "lon": 79.7704816,
+  "tags": {
+    "alt_name": "Parangipettai Lighthouse",
+    "man_made": "lighthouse",
+    "name": "Portonovo Lighthouse",
+    "name:en": "Portonovo Lighthouse",
+    "seamark:landmark:category": "tower",
+    "seamark:landmark:colour": "red;white",
+    "seamark:landmark:colour_pattern": "horizontal",
+    "seamark:landmark:construction": "concreted",
+    "seamark:landmark:function": "light_support",
+    "seamark:light:character": "Fl",
+    "seamark:light:colour": "white",
+    "seamark:light:height": "36",
+    "seamark:light:period": "15",
+    "seamark:light:range": "26",
+    "seamark:light:reference": "F 0919",
+    "seamark:light:sequence": "0.4+(14.6)",
+    "seamark:name": "Porto Novo",
+    "seamark:radar_transponder:category": "racon",
+    "seamark:radar_transponder:group": "B",
+    "seamark:radio_station:category": "ais_base",
+    "seamark:radio_station:mmsi": "004194422",
+    "seamark:type": "landmark",
+    "source": "US NGA Pub 112. 2026",
+    "wikidata": "Q126085369"
+  }
+},
+{
+  "type": "node",
+  "id": 2640067740,
+  "lat": 23.6740467,
+  "lon": 68.5274210,
+  "tags": {
+    "man_made": "lighthouse",
+    "name": "Koteshwar Lighthouse"
+  }
+},
+{
+  "type": "node",
+  "id": 3026805733,
+  "lat": 22.9546689,
+  "lon": 69.0020284,
+  "tags": {
+    "height": "60",
+    "man_made": "lighthouse",
+    "name": "Chhachhi Lighthouse",
+    "operator": "Directorate General of Lighthouses And Lightships"
+  }
+},
+{
+  "type": "node",
+  "id": 3026898533,
+  "lat": 22.7679114,
+  "lon": 69.6725662,
+  "tags": {
+    "alt_name": "Mundra Lighthouse",
+    "man_made": "lighthouse",
+    "name": "Navinal VTS Lighthouse"
+  }
+},
+{
+  "type": "node",
+  "id": 3026927833,
+  "lat": 22.9088462,
+  "lon": 69.9137943,
+  "tags": {
+    "height": "60",
+    "man_made": "lighthouse",
+    "name": "Bhadreshwar Lighthouse",
+    "source:name": "survey"
+  }
+},
+{
+  "type": "node",
+  "id": 3026988834,
+  "lat": 23.2399262,
+  "lon": 68.6067279,
+  "tags": {
+    "man_made": "lighthouse",
+    "name": "Jakhau Lighthouse"
+  }
+},
+{
+  "type": "node",
+  "id": 3026992833,
+  "lat": 23.2393900,
+  "lon": 68.6069566,
+  "tags": {
+    "man_made": "lighthouse"
+  }
+},
+{
+  "type": "node",
+  "id": 3299342053,
+  "lat": 22.8289345,
+  "lon": 69.3478247,
+  "tags": {
+    "man_made": "lighthouse"
+  }
+},
+{
+  "type": "node",
+  "id": 3732737171,
+  "lat": 13.1285933,
+  "lon": 80.3007277,
+  "tags": {
+    "seamark:harbour:category": "fishing",
+    "seamark:type": "harbour"
+  }
+},
+{
+  "type": "node",
+  "id": 3732826231,
+  "lat": 9.3184174,
+  "lon": 76.3782229,
+  "tags": {
+    "harbour": "yes",
+    "seamark:harbour:category": "fishing",
+    "seamark:type": "harbour"
+  }
+},
+{
+  "type": "node",
+  "id": 3903606160,
+  "lat": 22.3308614,
+  "lon": 68.9489268,
+  "tags": {
+    "man_made": "lighthouse"
+  }
+},
+{
+  "type": "node",
+  "id": 3983551458,
+  "lat": 8.4351693,
+  "lon": 76.9494256,
+  "tags": {
+    "harbour": "fishing",
+    "harbour:category": "fishing",
+    "leisure": "fishing",
+    "name": "Poonthura Fishing Harbour",
+    "name:en": "Poonthura Fishing Harbour",
+    "name:ml": "പൂന്തുറ ഫിഷിംഗ് ഹാർബർ"
+  }
+},
+{
+  "type": "node",
+  "id": 3997522208,
+  "lat": 18.0664637,
+  "lon": 83.6375476,
+  "tags": {
+    "man_made": "lighthouse",
+    "name": "Santapalle Lighthouse",
+    "seamark:landmark:category": "tower",
+    "seamark:landmark:colour": "black;white",
+    "seamark:landmark:colour_pattern": "horizontal",
+    "seamark:landmark:construction": "masonry",
+    "seamark:landmark:function": "light_support",
+    "seamark:light:character": "Fl",
+    "seamark:light:colour": "white",
+    "seamark:light:group": "2",
+    "seamark:light:height": "42",
+    "seamark:light:period": "10",
+    "seamark:light:range": "23",
+    "seamark:light:reference": "F 0980",
+    "seamark:light:sequence": "0.2+(2.3).0.2+(7.3)",
+    "seamark:name": "Santapilli",
+    "seamark:type": "landmark",
+    "source": "US NGA Pub. 112. 2026"
+  }
+},
+{
+  "type": "node",
+  "id": 4115260192,
+  "lat": 16.9842927,
+  "lon": 82.2851256,
+  "tags": {
+    "amenity": "hunting_stand",
+    "name": "Fishing Harbour",
+    "name:te": "ఫిషింగ్ హార్బర్"
+  }
+},
+{
+  "type": "node",
+  "id": 4570924490,
+  "lat": 10.9769662,
+  "lon": 75.8680196,
+  "tags": {
+    "addr:street": "Tanur Beach",
+    "name": "Tanur Fishing Harbor",
+    "name:en": "Tanur Fishing Harbor",
+    "shop": "seafood"
+  }
+},
+{
+  "type": "node",
+  "id": 4888444964,
+  "lat": 30.9225703,
+  "lon": 74.6295553,
+  "tags": {
+    "man_made": "lighthouse",
+    "name": "Bijli Ghar(Main)"
+  }
+},
+{
+  "type": "node",
+  "id": 5182434765,
+  "lat": 11.7866062,
+  "lon": 93.0805417,
+  "tags": {
+    "man_made": "lighthouse",
+    "seamark:landmark:category": "tower",
+    "seamark:landmark:colour": "red;white",
+    "seamark:landmark:colour_pattern": "horizontal",
+    "seamark:landmark:construction": "metal",
+    "seamark:landmark:function": "light_support",
+    "seamark:light:character": "Fl",
+    "seamark:light:colour": "white",
+    "seamark:light:height": "56",
+    "seamark:light:period": "7",
+    "seamark:light:range": "20",
+    "seamark:light:reference": "F 1203",
+    "seamark:light:sequence": "1+(6)",
+    "seamark:name": "Sir Hugh Rose Island",
+    "seamark:type": "landmark",
+    "source:seamark": "US NGA Pub. 112 2026"
+  }
+},
+{
+  "type": "node",
+  "id": 5542343730,
+  "lat": 22.4472499,
+  "lon": 69.8327856,
+  "tags": {
+    "man_made": "lighthouse"
+  }
+},
+{
+  "type": "node",
+  "id": 5645327250,
+  "lat": 9.6237279,
+  "lon": 76.2959086,
+  "tags": {
+    "leisure": "fishing",
+    "name": "Chethi Fishing Harbour"
+  }
+},
+{
+  "type": "node",
+  "id": 6810007326,
+  "lat": 7.2889373,
+  "lon": 93.8465691,
+  "tags": {
+    "man_made": "lighthouse",
+    "name": "Kabra Island Lighthouse",
+    "seamark:type": "light_major"
+  }
+},
+{
+  "type": "node",
+  "id": 6985275370,
+  "lat": 22.0185941,
+  "lon": 88.1326689,
+  "tags": {
+    "seamark:light:character": "Fl",
+    "seamark:light:colour": "white",
+    "seamark:light:height": "18",
+    "seamark:light:period": "1.5",
+    "seamark:type": "light_major"
+  }
+},
+{
+  "type": "node",
+  "id": 6985275371,
+  "lat": 22.0218229,
+  "lon": 88.1392859,
+  "tags": {
+    "seamark:light:character": "Fl",
+    "seamark:light:colour": "white",
+    "seamark:light:height": "14",
+    "seamark:light:period": "10",
+    "seamark:type": "light_major"
+  }
+},
+{
+  "type": "node",
+  "id": 6985275372,
+  "lat": 22.0029117,
+  "lon": 88.0464989,
+  "tags": {
+    "seamark:light:character": "Fl",
+    "seamark:light:colour": "white",
+    "seamark:light:period": "10",
+    "seamark:type": "light_major"
+  }
+},
+{
+  "type": "node",
+  "id": 6985275373,
+  "lat": 21.9738250,
+  "lon": 88.0235553,
+  "tags": {
+    "name": "Inner Column",
+    "seamark:light:character": "Fl",
+    "seamark:light:colour": "white",
+    "seamark:light:height": "18",
+    "seamark:light:period": "15",
+    "seamark:light:range": "6",
+    "seamark:type": "light_major"
+  }
+},
+{
+  "type": "node",
+  "id": 6985275374,
+  "lat": 21.9812558,
+  "lon": 88.0340494,
+  "tags": {
+    "name": "Sandia Column",
+    "seamark:light:character": "Fl",
+    "seamark:light:colour": "white",
+    "seamark:light:height": "17",
+    "seamark:light:period": "10",
+    "seamark:light:range": "6",
+    "seamark:type": "light_major"
+  }
+},
+{
+  "type": "node",
+  "id": 6985275375,
+  "lat": 21.7912359,
+  "lon": 87.8630298,
+  "tags": {
+    "man_made": "lighthouse",
+    "name": "Dariapur",
+    "seamark:landmark:category": "tower",
+    "seamark:landmark:colour": "black;white",
+    "seamark:landmark:colour_pattern": "horizontal",
+    "seamark:landmark:conspicuity": "conspicuous",
+    "seamark:landmark:construction": "concreted",
+    "seamark:landmark:function": "light_support",
+    "seamark:light:character": "Fl",
+    "seamark:light:colour": "white",
+    "seamark:light:group": "2",
+    "seamark:light:height": "30",
+    "seamark:light:period": "20",
+    "seamark:light:range": "19",
+    "seamark:light:reference": "F 1029",
+    "seamark:light:sequence": "1.4+(1.9),1.4+(15.3)",
+    "seamark:name": "Dariapur",
+    "seamark:radar_transponder:category": "racon",
+    "seamark:radar_transponder:group": "G",
+    "seamark:type": "landmark"
+  }
+},
+{
+  "type": "node",
+  "id": 6985275376,
+  "lat": 21.6583406,
+  "lon": 88.0465184,
+  "tags": {
+    "man_made": "lighthouse",
+    "name": "Sagar Island",
+    "seamark:landmark:category": "tower",
+    "seamark:landmark:colour": "red;white",
+    "seamark:landmark:colour_pattern": "horizontal",
+    "seamark:landmark:function": "light_support",
+    "seamark:light:character": "Fl",
+    "seamark:light:colour": "white",
+    "seamark:light:height": "26",
+    "seamark:light:period": "3",
+    "seamark:light:range": "17",
+    "seamark:light:reference": "F 1028",
+    "seamark:light:sequence": "0.3+(2.7)",
+    "seamark:name": "Sagar Island",
+    "seamark:radio_station:category": "ais",
+    "seamark:radio_station:mmsi": "004194446",
+    "seamark:type": "landmark"
+  }
+},
+{
+  "type": "node",
+  "id": 6985663820,
+  "lat": 20.2555881,
+  "lon": 86.6559365,
+  "tags": {
+    "man_made": "lighthouse",
+    "name": "Paradip",
+    "seamark:landmark:category": "tower",
+    "seamark:landmark:colour": "black;white",
+    "seamark:landmark:colour_pattern": "horizontal",
+    "seamark:landmark:construction": "concreted",
+    "seamark:landmark:function": "light_support",
+    "seamark:light:character": "Fl",
+    "seamark:light:colour": "white",
+    "seamark:light:group": "3",
+    "seamark:light:height": "40",
+    "seamark:light:period": "30",
+    "seamark:light:range": "28",
+    "seamark:light:reference": "F 1004.4",
+    "seamark:name": "Paradip",
+    "seamark:radar_transponder:category": "racon",
+    "seamark:radar_transponder:group": "K",
+    "seamark:radio_station:category": "ais",
+    "seamark:radio_station:mmsi": "004194444",
+    "seamark:type": "landmark",
+    "source": "US NGA Pub. 112. 2026"
+  }
+},
+{
+  "type": "node",
+  "id": 6985689537,
+  "lat": 20.2636628,
+  "lon": 86.6798396,
+  "tags": {
+    "seamark:light:character": "Fl",
+    "seamark:light:colour": "green",
+    "seamark:light:height": "8",
+    "seamark:light:period": "5",
+    "seamark:light:range": "7",
+    "seamark:type": "light_major"
+  }
+},
+{
+  "type": "node",
+  "id": 6985689538,
+  "lat": 20.2591273,
+  "lon": 86.6793984,
+  "tags": {
+    "seamark:light:character": "Fl",
+    "seamark:light:colour": "red",
+    "seamark:light:height": "10",
+    "seamark:light:period": "5",
+    "seamark:light:range": "7",
+    "seamark:type": "light_major"
+  }
+},
+{
+  "type": "node",
+  "id": 6985711385,
+  "lat": 19.4660713,
+  "lon": 85.1687220,
+  "tags": {
+    "height": "133",
+    "man_made": "lighthouse",
+    "name": "Pryagi Light house",
+    "operator": "Ministry of Ports, Shipping and Waterways",
+    "seamark:light:character": "Fl",
+    "seamark:light:colour": "white",
+    "seamark:light:group": "2",
+    "seamark:light:height": "40",
+    "seamark:light:period": "10",
+    "seamark:light:range": "19",
+    "seamark:type": "landmark"
+  }
+},
+{
+  "type": "node",
+  "id": 6989662207,
+  "lat": 17.6976141,
+  "lon": 83.3057454,
+  "tags": {
+    "seamark:light:1:character": "F",
+    "seamark:light:1:colour": "red",
+    "seamark:light:1:height": "29",
+    "seamark:light:1:range": "7",
+    "seamark:light:1:sector_end": "250.7",
+    "seamark:light:1:sector_start": "248.7",
+    "seamark:light:2:character": "F",
+    "seamark:light:2:colour": "white",
+    "seamark:light:2:height": "29",
+    "seamark:light:2:range": "7",
+    "seamark:light:2:sector_end": "252.7",
+    "seamark:light:2:sector_start": "250.7",
+    "seamark:light:3:character": "Al.Fl",
+    "seamark:light:3:colour": "white;green",
+    "seamark:light:3:height": "29",
+    "seamark:light:3:range": "7",
+    "seamark:light:3:sector_end": "259.7",
+    "seamark:light:3:sector_start": "252.7",
+    "seamark:light:4:character": "F",
+    "seamark:light:4:colour": "green",
+    "seamark:light:4:height": "29",
+    "seamark:light:4:range": "7",
+    "seamark:light:4:sector_end": "267.7",
+    "seamark:light:4:sector_start": "259.7",
+    "seamark:light:5:character": "F",
+    "seamark:light:5:colour": "green",
+    "seamark:light:5:height": "29",
+    "seamark:light:5:range": "7",
+    "seamark:light:5:sector_end": "271.7",
+    "seamark:light:5:sector_start": "267.7",
+    "seamark:light:6:character": "F",
+    "seamark:light:6:colour": "red",
+    "seamark:light:6:height": "29",
+    "seamark:light:6:range": "7",
+    "seamark:light:6:sector_end": "273.7",
+    "seamark:light:6:sector_start": "271.7",
+    "seamark:type": "light_major"
+  }
+},
+{
+  "type": "node",
+  "id": 6989662208,
+  "lat": 17.6972998,
+  "lon": 83.3078697,
+  "tags": {
+    "seamark:light:character": "Fl",
+    "seamark:light:colour": "red",
+    "seamark:light:group": "2",
+    "seamark:light:height": "9",
+    "seamark:light:period": "10",
+    "seamark:light:range": "3",
+    "seamark:type": "light_major"
+  }
+},
+{
+  "type": "node",
+  "id": 6989662209,
+  "lat": 17.6954904,
+  "lon": 83.3034791,
+  "tags": {
+    "fixme": "bearing of the leading line is correct, the position of the lights is approximate",
+    "seamark:light:character": "Fl",
+    "seamark:light:colour": "red",
+    "seamark:light:height": "17",
+    "seamark:light:period": "1.5",
+    "seamark:type": "light_major"
+  }
+},
+{
+  "type": "node",
+  "id": 6989814819,
+  "lat": 16.9901053,
+  "lon": 82.3259130,
+  "tags": {
+    "seamark:light:character": "Fl",
+    "seamark:light:colour": "white",
+    "seamark:light:height": "7",
+    "seamark:light:period": "15",
+    "seamark:type": "light_major"
+  }
+},
+{
+  "type": "node",
+  "id": 7083947986,
+  "lat": 13.1119772,
+  "lon": 80.3025269,
+  "tags": {
+    "harbour": "yes",
+    "name": "Kasimedu Fishing Harbour"
+  }
+},
+{
+  "type": "node",
+  "id": 7321046232,
+  "lat": 9.5608584,
+  "lon": 76.7985279,
+  "tags": {
+    "name": "Kanjirappally Fancy Lights..,",
+    "seamark:type": "light_major",
+    "shop": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 7332327266,
+  "lat": 9.8579535,
+  "lon": 76.5938795,
+  "tags": {
+    "name": "Enlighto",
+    "seamark:type": "light_major",
+    "shop": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 7368642448,
+  "lat": 24.1130132,
+  "lon": 82.6603425,
+  "tags": {
+    "man_made": "lighthouse",
+    "seamark:type": "light_major"
+  }
+},
+{
+  "type": "node",
+  "id": 7448381146,
+  "lat": 11.8566548,
+  "lon": 75.3755146,
+  "tags": {
+    "name": "Ayikkara Fishing Harbour",
+    "waterway": "boatyard"
+  }
+},
+{
+  "type": "node",
+  "id": 7499282065,
+  "lat": 8.9980630,
+  "lon": 76.6643023,
+  "tags": {
+    "leisure": "fishing",
+    "name": "Onambalam Fish Landing Centre"
+  }
+},
+{
+  "type": "node",
+  "id": 8073270481,
+  "lat": 19.7961456,
+  "lon": 85.8263152,
+  "tags": {
+    "man_made": "lighthouse"
+  }
+},
+{
+  "type": "node",
+  "id": 8900466617,
+  "lat": 10.5275373,
+  "lon": 76.0309392,
+  "tags": {
+    "club": "fishing",
+    "name": "Munakkakadav Fish landing centre",
+    "survey:date": "2021-07-07"
+  }
+},
+{
+  "type": "node",
+  "id": 9533906649,
+  "lat": 10.2079746,
+  "lon": 76.1567448,
+  "tags": {
+    "addr:city": "Thrissur",
+    "addr:postcode": "680666",
+    "addr:street": "AzhiKode-Kodungalloor",
+    "ele": "34",
+    "height": "30",
+    "man_made": "lighthouse",
+    "name": "Azhikode Lighthouse",
+    "operator": "Directorate General of Lighthouses and Lightships",
+    "phone": "+91-480-2819612",
+    "start_date": "1982"
+  }
+},
+{
+  "type": "node",
+  "id": 9534192498,
+  "lat": 9.5300077,
+  "lon": 76.5019695,
+  "tags": {
+    "addr:city": "Kottayam",
+    "addr:street": "Pallom",
+    "man_made": "lighthouse",
+    "name": "Munroe Lighthouse",
+    "operator": "Directorate General of Lighthouses and Lightships",
+    "tourism": "attraction"
+  }
+},
+{
+  "type": "node",
+  "id": 10943914845,
+  "lat": 22.4885206,
+  "lon": 69.0871597,
+  "tags": {
+    "man_made": "lighthouse"
+  }
+},
+{
+  "type": "node",
+  "id": 10961058883,
+  "lat": 26.2153023,
+  "lon": 78.1877200,
+  "tags": {
+    "man_made": "lighthouse",
+    "name": "light house thatipur zone"
+  }
+},
+{
+  "type": "node",
+  "id": 10994982184,
+  "lat": 11.2644459,
+  "lon": 75.7639463,
+  "tags": {
+    "leisure": "marina",
+    "name": "Vellayil Fishing Harbour",
+    "seamark:harbour:category": "fishing",
+    "seamark:type": "harbour"
+  }
+},
+{
+  "type": "node",
+  "id": 11169188326,
+  "lat": 18.8862318,
+  "lon": 74.1165848,
+  "tags": {
+    "man_made": "lighthouse"
+  }
+},
+{
+  "type": "node",
+  "id": 11597953347,
+  "lat": 16.2313738,
+  "lon": 80.0450669,
+  "tags": {
+    "man_made": "lighthouse",
+    "name": "xyz"
+  }
+},
+{
+  "type": "node",
+  "id": 11738705451,
+  "lat": 22.9685189,
+  "lon": 70.1037651,
+  "tags": {
+    "name": "Tuna Fishing Harbour",
+    "place": "locality"
+  }
+},
+{
+  "type": "node",
+  "id": 12077150672,
+  "lat": 9.0771667,
+  "lon": 78.3652008,
+  "tags": {
+    "man_made": "lighthouse"
+  }
+},
+{
+  "type": "node",
+  "id": 12345907145,
+  "lat": 16.4227723,
+  "lon": 81.0304896,
+  "tags": {
+    "man_made": "lighthouse"
+  }
+},
+{
+  "type": "node",
+  "id": 12479876826,
+  "lat": 15.5001485,
+  "lon": 73.8859776,
+  "tags": {
+    "man_made": "lighthouse"
+  }
+},
+{
+  "type": "node",
+  "id": 13334104479,
+  "lat": 8.9123449,
+  "lon": 76.5425773,
+  "tags": {
+    "historic": "ruins",
+    "man_made": "lighthouse",
+    "name": "Marutthadi Valavilthoppu Old Lighthouse"
+  }
+},
+{
+  "type": "node",
+  "id": 13619847201,
+  "lat": 23.2779303,
+  "lon": 77.3809721,
+  "tags": {
+    "man_made": "lighthouse"
+  }
+},
+{
+  "type": "node",
+  "id": 13979711001,
+  "lat": 15.5194350,
+  "lon": 76.0054546,
+  "tags": {
+    "man_made": "lighthouse",
+    "name": "maruthi b valmiki"
+  }
+},
+{
+  "type": "node",
+  "id": 13979851301,
+  "lat": 15.5179645,
+  "lon": 76.0545193,
+  "tags": {
+    "man_made": "lighthouse",
+    "name": "Yankanna k bukanatti"
+  }
+},
+{
+  "type": "node",
+  "id": 13982423601,
+  "lat": 15.5195072,
+  "lon": 76.0055054,
+  "tags": {
+    "man_made": "lighthouse",
+    "name": "Maruthi b valmiki"
+  }
+},
+{
+  "type": "node",
+  "id": 13987660601,
+  "lat": 15.5199141,
+  "lon": 76.0042463,
+  "tags": {
+    "man_made": "lighthouse",
+    "name": "Kalakappa y badiger channappanahalli"
+  }
+},
+{
+  "type": "node",
+  "id": 14016653701,
+  "lat": 15.5200785,
+  "lon": 76.0043793,
+  "tags": {
+    "man_made": "lighthouse",
+    "name": "Hanumappa katralli"
+  }
+},
+{
+  "type": "node",
+  "id": 14019146504,
+  "lat": 15.4828194,
+  "lon": 76.1053711,
+  "tags": {
+    "man_made": "lighthouse",
+    "name": "Devindrappa ningappa talavar"
+  }
+},
+{
+  "type": "node",
+  "id": 14020500309,
+  "lat": 11.6816683,
+  "lon": 92.7664974,
+  "tags": {
+    "man_made": "lighthouse"
+  }
+},
+{
+  "type": "node",
+  "id": 14045103601,
+  "lat": 15.5201976,
+  "lon": 76.0048995,
+  "tags": {
+    "man_made": "lighthouse",
+    "name": "Sarvesh halkeri"
+  }
+},
+{
+  "type": "node",
+  "id": 14053594803,
+  "lat": 15.5201388,
+  "lon": 76.0041605,
+  "tags": {
+    "man_made": "lighthouse",
+    "name": "Pakkeerappa huded"
+  }
+},
+{
+  "type": "node",
+  "id": 14102634211,
+  "lat": 8.8823500,
+  "lon": 76.5752636,
+  "tags": {
+    "name": "Fishing Harbour Main entrance",
+    "office": "security"
+  }
+},
+{
+  "type": "node",
+  "id": 14109301616,
+  "lat": 7.0157657,
+  "lon": 93.9337009,
+  "tags": {
+    "man_made": "lighthouse",
+    "seamark:landmark:category": "tower",
+    "seamark:landmark:colour": "white",
+    "seamark:landmark:construction": "framework",
+    "seamark:landmark:function": "light_support",
+    "seamark:light:character": "Fl",
+    "seamark:light:colour": "white",
+    "seamark:light:group": "2",
+    "seamark:light:height": "42",
+    "seamark:light:period": "10",
+    "seamark:light:range": "10",
+    "seamark:light:reference": "F 1224.9",
+    "seamark:light:sequence": "1+(1),1+(7)",
+    "seamark:name": "Campbell Bay",
+    "seamark:type": "landmark",
+    "source:seamark": "US NGA Pub. 112 2026"
+  }
+},
+{
+  "type": "node",
+  "id": 14109345444,
+  "lat": 7.4081796,
+  "lon": 93.6906633,
+  "tags": {
+    "man_made": "lighthouse",
+    "seamark:landmark:category": "tower",
+    "seamark:landmark:colour": "white",
+    "seamark:landmark:construction": "framework",
+    "seamark:landmark:function": "light_support",
+    "seamark:light:character": "Fl",
+    "seamark:light:colour": "white",
+    "seamark:light:height": "53",
+    "seamark:light:period": "15",
+    "seamark:light:range": "8",
+    "seamark:light:reference": "F 1223.6",
+    "seamark:light:sequence": "0.5+(14.5)",
+    "seamark:name": "Pulo Milo",
+    "seamark:type": "landmark",
+    "source:seamark": "US NGA Pub. 112 2026"
+  }
+},
+{
+  "type": "node",
+  "id": 14109411183,
+  "lat": 8.4691031,
+  "lon": 93.6259872,
+  "tags": {
+    "man_made": "lighthouse",
+    "seamark:landmark:category": "tower",
+    "seamark:landmark:colour": "black;white",
+    "seamark:landmark:colour_pattern": "horizontal",
+    "seamark:landmark:conspicuity": "not_conspicuous",
+    "seamark:landmark:construction": "framework",
+    "seamark:landmark:function": "light_support",
+    "seamark:light:character": "Fl",
+    "seamark:light:colour": "white",
+    "seamark:light:height": "114",
+    "seamark:light:period": "10",
+    "seamark:light:range": "25",
+    "seamark:light:reference": "F 1222.8",
+    "seamark:light:sequence": "0.5+(9.5)",
+    "seamark:name": "Tillanchang Island",
+    "seamark:type": "landmark",
+    "source:seamark": "US NGA Pub. 112 2026"
+  }
+},
+{
+  "type": "node",
+  "id": 14109453639,
+  "lat": 8.2237761,
+  "lon": 93.2385991,
+  "tags": {
+    "man_made": "lighthouse",
+    "seamark:landmark:category": "tower",
+    "seamark:landmark:colour": "red;white",
+    "seamark:landmark:colour_pattern": "horizontal",
+    "seamark:landmark:conspicuity": "conspicuous",
+    "seamark:landmark:construction": "framework",
+    "seamark:landmark:function": "light_support",
+    "seamark:light:character": "Fl",
+    "seamark:light:colour": "white",
+    "seamark:light:group": "2",
+    "seamark:light:height": "43",
+    "seamark:light:period": "20",
+    "seamark:light:range": "16",
+    "seamark:light:reference": "F 1222.55",
+    "seamark:light:sequence": "1+(2),1+(16)",
+    "seamark:name": "Bompoka Island",
+    "seamark:type": "landmark",
+    "source:seamark": "US NGA Pub. 112 2026"
+  }
+},
+{
+  "type": "node",
+  "id": 14109471376,
+  "lat": 10.9869215,
+  "lon": 92.6691788,
+  "tags": {
+    "man_made": "lighthouse",
+    "seamark:landmark:category": "tower",
+    "seamark:landmark:colour": "white",
+    "seamark:landmark:construction": "framework;metal",
+    "seamark:landmark:function": "light_support",
+    "seamark:light:character": "Fl",
+    "seamark:light:colour": "white",
+    "seamark:light:group": "2",
+    "seamark:light:height": "14",
+    "seamark:light:period": "20",
+    "seamark:light:range": "10",
+    "seamark:light:reference": "F 1212.5",
+    "seamark:light:sequence": "0.5+(4.5),0.5+(14.5)",
+    "seamark:name": "North Brother Island",
+    "seamark:type": "landmark",
+    "source:seamark": "US NGA Pub. 112 2026"
+  }
+},
+{
+  "type": "node",
+  "id": 14109702410,
+  "lat": 12.1471431,
+  "lon": 92.9564555,
+  "tags": {
+    "man_made": "lighthouse",
+    "seamark:landmark:category": "tower",
+    "seamark:landmark:colour": "red;white",
+    "seamark:landmark:colour_pattern": "horizontal",
+    "seamark:landmark:construction": "framework",
+    "seamark:landmark:function": "light_support",
+    "seamark:light:character": "Fl",
+    "seamark:light:colour": "white",
+    "seamark:light:group": "2",
+    "seamark:light:height": "15",
+    "seamark:light:period": "20",
+    "seamark:light:range": "10",
+    "seamark:light:reference": "F 1202.68",
+    "seamark:light:sequence": "0.5+(1),0.5+(18)",
+    "seamark:name": "Wilson Island",
+    "seamark:type": "landmark",
+    "source:seamark": "US NGA Pub. 112 2026"
+  }
+},
+{
+  "type": "node",
+  "id": 14109755607,
+  "lat": 12.1962581,
+  "lon": 92.9328708,
+  "tags": {
+    "man_made": "lighthouse",
+    "seamark:landmark:category": "tower",
+    "seamark:landmark:colour": "white",
+    "seamark:landmark:construction": "framework",
+    "seamark:landmark:function": "light_support",
+    "seamark:light:character": "Fl",
+    "seamark:light:colour": "white",
+    "seamark:light:group": "3",
+    "seamark:light:height": "27",
+    "seamark:light:period": "20",
+    "seamark:light:range": "8",
+    "seamark:light:reference": "F 1202.66",
+    "seamark:light:sequence": "0.5+(1),0.5+(1),0.5+(16.5)",
+    "seamark:name": "Strait Island",
+    "seamark:type": "landmark",
+    "source:seamark": "US NGA Pub. 112 2026"
+  }
+},
+{
+  "type": "node",
+  "id": 14109796883,
+  "lat": 12.8892495,
+  "lon": 92.6689445,
+  "tags": {
+    "man_made": "lighthouse",
+    "seamark:landmark:category": "tower",
+    "seamark:landmark:colour": "white",
+    "seamark:landmark:construction": "masonry",
+    "seamark:landmark:function": "light_support",
+    "seamark:light:character": "Fl",
+    "seamark:light:colour": "white",
+    "seamark:light:group": "2",
+    "seamark:light:height": "52",
+    "seamark:light:period": "20",
+    "seamark:light:range": "10",
+    "seamark:light:reference": "F 1202.3",
+    "seamark:light:sequence": "0.5+(1),0.5+(18)",
+    "seamark:name": "Interview Island",
+    "seamark:type": "landmark",
+    "source": "US NGA Pub. 112. 2026"
+  }
+},
+{
+  "type": "node",
+  "id": 14109920596,
+  "lat": 13.4612329,
+  "lon": 94.2630748,
+  "tags": {
+    "man_made": "lighthouse",
+    "seamark:landmark:category": "tower",
+    "seamark:landmark:colour": "white",
+    "seamark:landmark:construction": "framework;metal",
+    "seamark:landmark:function": "light_support",
+    "seamark:light:1:character": "Fl",
+    "seamark:light:1:colour": "white",
+    "seamark:light:1:group": "3",
+    "seamark:light:1:height": "61",
+    "seamark:light:1:period": "20",
+    "seamark:light:1:range": "8",
+    "seamark:light:1:sector_end": "194",
+    "seamark:light:1:sector_start": "054",
+    "seamark:light:1:sequence": "0.5+(1),0.5+(1),0.5+(16.5)",
+    "seamark:light:reference": "F 1201.1",
+    "seamark:name": "Narcondam Island",
+    "seamark:type": "landmark",
+    "source": "US NGA Pub. 112. 2026"
+  }
+},
+{
+  "type": "node",
+  "id": 14182690801,
+  "lat": 11.5974358,
+  "lon": 72.1887669,
+  "tags": {
+    "man_made": "lighthouse",
+    "seamark:landmark:category": "tower",
+    "seamark:landmark:colour": "red;white",
+    "seamark:landmark:colour_pattern": "horizontal",
+    "seamark:landmark:construction": "framework;metal",
+    "seamark:landmark:function": "light_support",
+    "seamark:light:character": "Fl",
+    "seamark:light:colour": "white",
+    "seamark:light:group": "2",
+    "seamark:light:height": "33",
+    "seamark:light:period": "10",
+    "seamark:light:range": "11",
+    "seamark:light:reference": "F 0750",
+    "seamark:name": "Bitra",
+    "seamark:type": "landmark",
+    "source": "US NGA Pub 112. 2026",
+    "start_date": "1984-05-07",
+    "website": "https://www.dgll.nic.in/DGLL-light-house-location/about-kochi/bitra-lighthouse",
+    "wikidata": "Q141458971"
+  }
+},
+{
+  "type": "node",
+  "id": 14183693863,
+  "lat": 10.9433446,
+  "lon": 72.3156327,
+  "tags": {
+    "alt_name": "Tinnakara Lighthouse;Tinakkara Lighthouse",
+    "man_made": "lighthouse",
+    "name": "Thinnakara Lighthouse",
+    "name:en": "Thinnakara Lighthouse",
+    "seamark:landmark:category": "tower",
+    "seamark:landmark:colour": "white",
+    "seamark:landmark:construction": "masonry",
+    "seamark:landmark:function": "light_support",
+    "seamark:light:character": "Fl",
+    "seamark:light:colour": "white",
+    "seamark:light:height": "24",
+    "seamark:light:period": "5",
+    "seamark:light:range": "11",
+    "seamark:light:reference": "F 0754.6",
+    "seamark:name": "Thinnakara Islet",
+    "seamark:type": "landmark",
+    "source": "US NGA Pub 112. 2026",
+    "start_date": "1993-12-23",
+    "website": "https://www.dgll.nic.in/DGLL-light-house-location/kochi/thinnakara-lighthouse",
+    "wikidata": "Q141467492"
+  }
+},
+{
+  "type": "node",
+  "id": 14211910785,
+  "lat": 14.7103435,
+  "lon": 74.2393774,
+  "tags": {
+    "man_made": "lighthouse",
+    "name": "Belekeri Lighthouse",
+    "name:en": "Belekeri Lighthouse",
+    "seamark:information": "Shown Sep. 16 to May 15",
+    "seamark:landmark:category": "tower",
+    "seamark:landmark:colour": "black;white",
+    "seamark:landmark:colour_pattern": "horizontal",
+    "seamark:landmark:construction": "concreted",
+    "seamark:landmark:function": "light_support",
+    "seamark:light:character": "Fl",
+    "seamark:light:colour": "white",
+    "seamark:light:group": "3",
+    "seamark:light:height": "66",
+    "seamark:light:period": "10",
+    "seamark:light:range": "9",
+    "seamark:light:reference": "F 0637",
+    "seamark:light:sequence": "0.3+(1.7),0.3+(1.7),0.3+(5.7)",
+    "seamark:name": "Kukra Island",
+    "seamark:type": "landmark",
+    "source": "US NGA Pub 112. 2026",
+    "wikidata": "Q141548642"
+  }
+},
+{
+  "type": "node",
+  "id": 14298713089,
+  "lat": 17.1964661,
+  "lon": 73.2413904,
+  "tags": {
+    "man_made": "lighthouse",
+    "name": "Warori Bluff Lighthouse",
+    "seamark:information": "Shown Sep. 1 to May 31",
+    "seamark:landmark:category": "tower",
+    "seamark:landmark:construction": "framework",
+    "seamark:landmark:function": "light_support",
+    "seamark:light:character": "Fl",
+    "seamark:light:colour": "white",
+    "seamark:light:height": "50",
+    "seamark:light:period": "10",
+    "seamark:light:range": "8",
+    "seamark:light:reference": "F 0579",
+    "seamark:name": "Warori Bluff",
+    "seamark:type": "landmark",
+    "source": "US NGA Pub 112. 2026"
+  }
+},
+{
+  "type": "way",
+  "id": 22831594,
+  "center": {
+    "lat": 15.8947981,
+    "lon": 80.6467913
+  },
+  "tags": {
+    "highway": "secondary",
+    "name": "Nizampatnam Fishing Harbour Road"
+  }
+},
+{
+  "type": "way",
+  "id": 140339749,
+  "center": {
+    "lat": 11.9166023,
+    "lon": 79.8308495
+  },
+  "tags": {
+    "building": "yes",
+    "height": "46",
+    "man_made": "lighthouse",
+    "name": "புதுச்சேரி கலங்கரை விளக்கம்",
+    "name:en": "Pondicherry Lighthouse",
+    "start_date": "1979",
+    "tourism": "attraction",
+    "wikidata": "Q108678539"
+  }
+},
+{
+  "type": "way",
+  "id": 156026274,
+  "center": {
+    "lat": 12.8598053,
+    "lon": 74.8325653
+  },
+  "tags": {
+    "harbour": "yes",
+    "industrial": "port",
+    "landuse": "industrial",
+    "name": "Mangalore Fishing Port",
+    "port:category": "fishing",
+    "seamark:harbour:category": "fishing",
+    "seamark:type": "harbour"
+  }
+},
+{
+  "type": "way",
+  "id": 156468581,
+  "center": {
+    "lat": 15.4921234,
+    "lon": 73.7740001
+  },
+  "tags": {
+    "building": "yes",
+    "disused:man_made": "lighthouse",
+    "height": "7",
+    "man_made": "lighthouse",
+    "name": "Old Lighthouse Tower"
+  }
+},
+{
+  "type": "way",
+  "id": 156468582,
+  "center": {
+    "lat": 15.4919968,
+    "lon": 73.7725580
+  },
+  "tags": {
+    "addr:city": "Candolim",
+    "addr:postcode": "403515",
+    "addr:street": "Aguada Fort Area",
+    "building": "yes",
+    "man_made": "lighthouse",
+    "name": "Aguada Lighthouse",
+    "name:en": "Aguada Lighthouse",
+    "opening_hours": "10:00-17:30"
+  }
+},
+{
+  "type": "way",
+  "id": 164349554,
+  "center": {
+    "lat": 10.5120821,
+    "lon": 92.5043647
+  },
+  "tags": {
+    "building": "yes",
+    "man_made": "lighthouse"
+  }
+},
+{
+  "type": "way",
+  "id": 173008361,
+  "center": {
+    "lat": 13.3475775,
+    "lon": 74.6994488
+  },
+  "tags": {
+    "harbour": "yes",
+    "industrial": "port",
+    "landuse": "industrial",
+    "name": "Malpe Port",
+    "name:kn": "ಮಲ್ಪೆ ಬಂದರು",
+    "port:category": "fishing",
+    "seamark:harbour:category": "fishing",
+    "seamark:type": "harbour"
+  }
+},
+{
+  "type": "way",
+  "id": 180686233,
+  "center": {
+    "lat": 7.9295728,
+    "lon": 93.5769307
+  },
+  "tags": {
+    "building": "yes",
+    "man_made": "lighthouse"
+  }
+},
+{
+  "type": "way",
+  "id": 207061329,
+  "center": {
+    "lat": 11.7047375,
+    "lon": 92.7547359
+  },
+  "tags": {
+    "building": "yes",
+    "man_made": "lighthouse",
+    "seamark:light:character": "Fl",
+    "seamark:light:colour": "white",
+    "seamark:light:group": "2",
+    "seamark:light:height": "72",
+    "seamark:light:period": "12",
+    "seamark:light:range": "20",
+    "seamark:light:reference": "F 1205",
+    "seamark:light:sequence": "0.3+(2.7)+0.3+(8.7)",
+    "seamark:name": "North Point",
+    "seamark:radar_transponder:category": "racon",
+    "seamark:radar_transponder:group": "K",
+    "seamark:type": "light_major",
+    "source": "US NGA Pub. 112. 2009-11-12."
+  }
+},
+{
+  "type": "way",
+  "id": 211436935,
+  "center": {
+    "lat": 13.0397469,
+    "lon": 80.2794581
+  },
+  "tags": {
+    "alt_name": "Chennai Marina Lighthouse",
+    "building:part": "yes",
+    "height": "45.72",
+    "man_made": "lighthouse",
+    "name": "சென்னை மெரினா கலங்கரை விளக்கம்",
+    "name:en": "Chennai Lighthouse",
+    "old_name": "Madras Lighthouse",
+    "wikidata": "Q6546309",
+    "wikimedia_commons": "Category:Chennai Lighthouse",
+    "wikipedia": "en:Chennai Lighthouse (1977)"
+  }
+},
+{
+  "type": "way",
+  "id": 231830431,
+  "center": {
+    "lat": 8.8824329,
+    "lon": 76.5734991
+  },
+  "tags": {
+    "highway": "residential",
+    "lane_markings": "no",
+    "name": "Fishing Harbour Road",
+    "surface": "asphalt",
+    "width": "6m"
+  }
+},
+{
+  "type": "way",
+  "id": 248429467,
+  "center": {
+    "lat": 11.3275225,
+    "lon": 92.7210396
+  },
+  "tags": {
+    "building": "yes",
+    "seamark:light:character": "Fl",
+    "seamark:light:colour": "white",
+    "seamark:light:height": "153",
+    "seamark:light:period": "10",
+    "seamark:light:range": "20",
+    "seamark:light:reference": "F 1212",
+    "seamark:name": "North Cinque Island",
+    "seamark:type": "light_major",
+    "source": "US NGA Pub. 112. 2009-11-12."
+  }
+},
+{
+  "type": "way",
+  "id": 294711779,
+  "center": {
+    "lat": 12.0071621,
+    "lon": 75.2019329
+  },
+  "tags": {
+    "alt_name": "Kotte Kunnu Lighthouse;Mount Dilly Lighthouse",
+    "building": "lighthouse",
+    "height": "18",
+    "historic": "yes",
+    "man_made": "lighthouse",
+    "name": "Mount Dilli Lighthouse",
+    "name:en": "Mount Dilli Lighthouse",
+    "name:ml": "ഏഴിമല ദീപസ്തംഭം",
+    "operator": "Directorate General of Lighthouses and Lightships",
+    "phone": "+91-4985-230232",
+    "website": "https://www.dgll.nic.in/DGLL-light-house-location/about-kochi/mount-dilli-lighthouse",
+    "wikidata": "Q141522554"
+  }
+},
+{
+  "type": "way",
+  "id": 361413186,
+  "center": {
+    "lat": 8.8819380,
+    "lon": 76.5747198
+  },
+  "tags": {
+    "landuse": "harbour",
+    "name": "Vaddy Fishing Harbour",
+    "type": "dock"
+  }
+},
+{
+  "type": "way",
+  "id": 374737520,
+  "center": {
+    "lat": 21.6228249,
+    "lon": 69.6198219
+  },
+  "tags": {
+    "building": "yes",
+    "man_made": "lighthouse"
+  }
+},
+{
+  "type": "way",
+  "id": 389894101,
+  "center": {
+    "lat": 8.9379560,
+    "lon": 76.5388137
+  },
+  "tags": {
+    "highway": "service",
+    "name": "Fishing Harbour Road"
+  }
+},
+{
+  "type": "way",
+  "id": 389894102,
+  "center": {
+    "lat": 8.9381848,
+    "lon": 76.5391568
+  },
+  "tags": {
+    "highway": "service",
+    "name": "Fishing Harbour Road"
+  }
+},
+{
+  "type": "way",
+  "id": 389894103,
+  "center": {
+    "lat": 8.9384046,
+    "lon": 76.5392901
+  },
+  "tags": {
+    "highway": "service",
+    "name": "Fishing Harbour Road"
+  }
+},
+{
+  "type": "way",
+  "id": 401389956,
+  "center": {
+    "lat": 8.6360447,
+    "lon": 76.7857946
+  },
+  "tags": {
+    "industrial": "port",
+    "landuse": "industrial",
+    "name": "Perumathura Fishing Harbour"
+  }
+},
+{
+  "type": "way",
+  "id": 409749824,
+  "center": {
+    "lat": 9.9394794,
+    "lon": 76.2607473
+  },
+  "tags": {
+    "building": "yes",
+    "name": "Administrative Office Cochin Fisheries Harbour",
+    "office": "government"
+  }
+},
+{
+  "type": "way",
+  "id": 426111698,
+  "center": {
+    "lat": 15.3526292,
+    "lon": 73.7627475
+  },
+  "tags": {
+    "alt_name": "Grandi Island Light",
+    "building": "yes",
+    "height": "16",
+    "man_made": "lighthouse",
+    "name": "St. George Island Lighthouse",
+    "name:en": "St. George Island Lighthouse",
+    "start_date": "1977-12-29",
+    "wikidata": "Q141641527"
+  }
+},
+{
+  "type": "way",
+  "id": 426257286,
+  "center": {
+    "lat": 17.2990793,
+    "lon": 73.1904894
+  },
+  "tags": {
+    "alt_name": "Jaigad Lighthouse",
+    "attraction": "historic",
+    "building": "yes",
+    "description": "A light house overlooking a sea on a cliff. There is a great view from the top of this light house. Tourists are allowed between 16:00-17:00 hrs.",
+    "height": "21",
+    "man_made": "lighthouse",
+    "name": "Jaigarh Lighthouse",
+    "name:en": "Jaigarh Lighthouse",
+    "operator": "DGLL",
+    "tourism": "viewpoint",
+    "website": "https://www.dgll.nic.in/DGLL-light-house-location/about-mumbai/jaigarh-lighthouse",
+    "wikidata": "Q141898732"
+  }
+},
+{
+  "type": "way",
+  "id": 439978794,
+  "center": {
+    "lat": 14.2761719,
+    "lon": 74.4406363
+  },
+  "tags": {
+    "harbour": "yes",
+    "industrial": "port",
+    "landuse": "industrial",
+    "port": "fishing",
+    "seamark:harbour:category": "fishing",
+    "seamark:type": "harbour"
+  }
+},
+{
+  "type": "way",
+  "id": 481828184,
+  "center": {
+    "lat": 14.2743600,
+    "lon": 74.4317426
+  },
+  "tags": {
+    "harbour": "yes",
+    "industrial": "port",
+    "landuse": "industrial",
+    "port": "fishing",
+    "seamark:harbour:category": "fishing",
+    "seamark:type": "harbour"
+  }
+},
+{
+  "type": "way",
+  "id": 484321290,
+  "center": {
+    "lat": 11.6980969,
+    "lon": 75.5278009
+  },
+  "tags": {
+    "highway": "service",
+    "name": "Fishing Harbour Lane"
+  }
+},
+{
+  "type": "way",
+  "id": 484321294,
+  "center": {
+    "lat": 11.6958719,
+    "lon": 75.5320793
+  },
+  "tags": {
+    "highway": "service",
+    "name": "Fishing Harbour Lane"
+  }
+},
+{
+  "type": "way",
+  "id": 517920600,
+  "center": {
+    "lat": 22.5561433,
+    "lon": 88.3057642
+  },
+  "tags": {
+    "building": "yes",
+    "man_made": "lighthouse"
+  }
+},
+{
+  "type": "way",
+  "id": 527432740,
+  "center": {
+    "lat": 16.1463776,
+    "lon": 81.1759130
+  },
+  "tags": {
+    "highway": "secondary",
+    "name": "Fishing Harbour Road",
+    "ref": "MDR048"
+  }
+},
+{
+  "type": "way",
+  "id": 536617391,
+  "center": {
+    "lat": 9.9806545,
+    "lon": 79.2034345
+  },
+  "tags": {
+    "area": "yes",
+    "man_made": "pier",
+    "name": "Kottaippattinam Fishing Port",
+    "source": "bing"
+  }
+},
+{
+  "type": "way",
+  "id": 567427969,
+  "center": {
+    "lat": 17.2959010,
+    "lon": 82.6183525
+  },
+  "tags": {
+    "alt_name": "Penta Kota Lighthouse",
+    "building": "yes",
+    "man_made": "lighthouse",
+    "name": "Pentakota Lighthouse",
+    "name:en": "Pentakota Lighthouse",
+    "start_date": "1957",
+    "wikidata": "Q51523977"
+  }
+},
+{
+  "type": "way",
+  "id": 594300559,
+  "center": {
+    "lat": 20.2893471,
+    "lon": 86.7054495
+  },
+  "tags": {
+    "leisure": "marina",
+    "name": "Fishing Port",
+    "seamark:harbour:category": "marina",
+    "seamark:type": "harbour"
+  }
+},
+{
+  "type": "way",
+  "id": 632826791,
+  "center": {
+    "lat": 9.4242193,
+    "lon": 76.3367648
+  },
+  "tags": {
+    "highway": "tertiary",
+    "name": "Punappara Fish Landing Centre"
+  }
+},
+{
+  "type": "way",
+  "id": 645402164,
+  "center": {
+    "lat": 10.9102377,
+    "lon": 79.8440535
+  },
+  "tags": {
+    "highway": "unclassified",
+    "maxspeed": "30",
+    "name": "Fishing Harbour Road",
+    "oneway": "no",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 661712434,
+  "center": {
+    "lat": 10.4309439,
+    "lon": 76.0779425
+  },
+  "tags": {
+    "building": "yes",
+    "name": "Fish Landing Centre"
+  }
+},
+{
+  "type": "way",
+  "id": 663938610,
+  "center": {
+    "lat": 9.2811450,
+    "lon": 79.3160846
+  },
+  "tags": {
+    "addr:city": "Rameswaram",
+    "addr:postcode": "623526",
+    "amenity": "ferry_terminal",
+    "ferry": "yes",
+    "floating": "no",
+    "man_made": "pier",
+    "name": "Rameswaram Fishing Harbour and Boat Jetty",
+    "name:ta": "இராமேஸ்வரம் மீன்பிடி துறைமுகம் மற்றும் படகு இறங்கு துறை",
+    "public_transport": "station",
+    "surface": "concrete",
+    "width": "6"
+  }
+},
+{
+  "type": "way",
+  "id": 668058867,
+  "center": {
+    "lat": 11.9092183,
+    "lon": 79.8235267
+  },
+  "tags": {
+    "industrial": "port",
+    "landuse": "industrial",
+    "name": "Puducherry Fishing Harbour"
+  }
+},
+{
+  "type": "way",
+  "id": 669319760,
+  "center": {
+    "lat": 16.1477801,
+    "lon": 81.1672430
+  },
+  "tags": {
+    "highway": "secondary",
+    "motorroad": "no",
+    "name": "Fishing Harbour Road",
+    "ref": "MDR048"
+  }
+},
+{
+  "type": "way",
+  "id": 722702820,
+  "center": {
+    "lat": 9.9386681,
+    "lon": 76.2623462
+  },
+  "tags": {
+    "industrial": "port",
+    "landuse": "industrial",
+    "name": "Thoppumpady Fishing Harbour"
+  }
+},
+{
+  "type": "way",
+  "id": 799063948,
+  "center": {
+    "lat": 8.6330607,
+    "lon": 76.7889771
+  },
+  "tags": {
+    "industrial": "port",
+    "landuse": "industrial",
+    "name": "Muthalpozhy Fishing Harbour"
+  }
+},
+{
+  "type": "way",
+  "id": 799220744,
+  "center": {
+    "lat": 10.8154329,
+    "lon": 73.7015555
+  },
+  "tags": {
+    "building": "yes",
+    "height": "40.8",
+    "man_made": "lighthouse",
+    "name": "Androth East Lighthouse",
+    "name:en": "Androth East Lighthouse",
+    "operator": "Directorate General of Lighthouses And Lightships",
+    "start_date": "1967-05-01",
+    "website": "https://www.dgll.nic.in/DGLL-light-house-location/about-kochi/androth-east-lighthouse",
+    "wikidata": "Q141488551"
+  }
+},
+{
+  "type": "way",
+  "id": 802009633,
+  "center": {
+    "lat": 9.1177440,
+    "lon": 76.4766946
+  },
+  "tags": {
+    "landuse": "harbour",
+    "name": "Old Fishing Harbour",
+    "name:en": "Old Fishing Harbour"
+  }
+},
+{
+  "type": "way",
+  "id": 802009634,
+  "center": {
+    "lat": 9.1178838,
+    "lon": 76.4767043
+  },
+  "tags": {
+    "landuse": "harbour",
+    "name": "Old Fishing Harbour",
+    "name:en": "Old Fishing Harbour"
+  }
+},
+{
+  "type": "way",
+  "id": 802021312,
+  "center": {
+    "lat": 12.3362018,
+    "lon": 75.0652409
+  },
+  "tags": {
+    "leisure": "fishing",
+    "name": "Ajanur Fishing Harbour"
+  }
+},
+{
+  "type": "way",
+  "id": 804376215,
+  "center": {
+    "lat": 11.2584415,
+    "lon": 75.7691703
+  },
+  "tags": {
+    "addr:city": "Kozhikode",
+    "alt_name": "Kozhikkode lighthouse;Kozhikode Lighthouse",
+    "building": "yes",
+    "height": "15",
+    "man_made": "lighthouse",
+    "name": "Calicut Lighthouse",
+    "name:en": "Calicut Lighthouse",
+    "note": "This lighthouse is no longer listed under DGLL as at September 2026.",
+    "start_date": "1907",
+    "wikidata": "Q18126954"
+  }
+},
+{
+  "type": "way",
+  "id": 813446281,
+  "center": {
+    "lat": 9.2556073,
+    "lon": 92.7751701
+  },
+  "tags": {
+    "man_made": "lighthouse"
+  }
+},
+{
+  "type": "way",
+  "id": 841683098,
+  "center": {
+    "lat": 11.7021512,
+    "lon": 75.5300943
+  },
+  "tags": {
+    "building": "yes",
+    "man_made": "lighthouse",
+    "name": "Mahé Lighthouse",
+    "name:en": "Mahé Lighthouse",
+    "name:fr": "Phare de Mahé",
+    "name:ur": "ماہے مینارہ",
+    "start_date": "1893",
+    "website": "https://www.dgll.nic.in/DGLL-light-house-location/about-kochi/mahe-lighthouse",
+    "wikidata": "Q18127675"
+  }
+},
+{
+  "type": "way",
+  "id": 843908853,
+  "center": {
+    "lat": 16.1453039,
+    "lon": 81.1813645
+  },
+  "tags": {
+    "highway": "secondary",
+    "name": "Fishing Harbour Road",
+    "ref": "MDR048"
+  }
+},
+{
+  "type": "way",
+  "id": 846557480,
+  "center": {
+    "lat": 22.2383086,
+    "lon": 68.9585135
+  },
+  "tags": {
+    "building": "yes",
+    "man_made": "lighthouse",
+    "name": "Light House Dwarka"
+  }
+},
+{
+  "type": "way",
+  "id": 884625905,
+  "center": {
+    "lat": 10.9097858,
+    "lon": 79.8481092
+  },
+  "tags": {
+    "intermittent": "no",
+    "leisure": "marina",
+    "name": "Karaikal Fishing Harbour",
+    "seamark:harbour:category": "marina",
+    "seamark:type": "harbour"
+  }
+},
+{
+  "type": "way",
+  "id": 884634470,
+  "center": {
+    "lat": 10.9086330,
+    "lon": 79.8445938
+  },
+  "tags": {
+    "highway": "unclassified",
+    "maxspeed": "30",
+    "name": "Fishing Harbour Road",
+    "oneway": "no",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 899066149,
+  "center": {
+    "lat": 16.1456634,
+    "lon": 81.1826873
+  },
+  "tags": {
+    "industrial": "port",
+    "landuse": "industrial",
+    "name": "Fishing Harbour"
+  }
+},
+{
+  "type": "way",
+  "id": 906440898,
+  "center": {
+    "lat": 19.0748090,
+    "lon": 72.8105845
+  },
+  "tags": {
+    "alt_name": "Uarashi Reef Lighthouse",
+    "building": "yes",
+    "height": "15",
+    "man_made": "lighthouse",
+    "name": "Danda Light House",
+    "name:en": "Danda Light House",
+    "operator": "Maharashtra Maritime Board",
+    "source": "Yahoo"
+  }
+},
+{
+  "type": "way",
+  "id": 927269460,
+  "center": {
+    "lat": 8.9846979,
+    "lon": 76.5245206
+  },
+  "tags": {
+    "addr:city": "Kollam",
+    "addr:municipality": "Karunagappally",
+    "addr:postcode": "691583",
+    "addr:street": "Chavara",
+    "building": "yes",
+    "district": "Каневской район",
+    "height": "15.24",
+    "man_made": "lighthouse",
+    "name": "Kovilthottam Lighthouse",
+    "name:en": "Kovilthottam Lighthouse",
+    "operator": "Directorate General of Lighthouses And Lightships",
+    "phone": "+91-476-2680150",
+    "website": "https://www.dgll.nic.in/DGLL-light-house-location/about-kochi/kovilthottam-lighthouse",
+    "wikidata": "Q18126946"
+  }
+},
+{
+  "type": "way",
+  "id": 932435071,
+  "center": {
+    "lat": 19.1339671,
+    "lon": 72.7814590
+  },
+  "tags": {
+    "building": "yes",
+    "man_made": "lighthouse"
+  }
+},
+{
+  "type": "way",
+  "id": 954926462,
+  "center": {
+    "lat": 10.4141148,
+    "lon": 76.1073766
+  },
+  "tags": {
+    "building": "yes",
+    "man_made": "lighthouse",
+    "name": "Modern Light House"
+  }
+},
+{
+  "type": "way",
+  "id": 963327287,
+  "center": {
+    "lat": 26.4919771,
+    "lon": 76.7447707
+  },
+  "tags": {
+    "addr:city": "Gangapur",
+    "addr:postcode": "322201",
+    "building": "farm",
+    "man_made": "lighthouse",
+    "name": "Power House"
+  }
+},
+{
+  "type": "way",
+  "id": 975135568,
+  "center": {
+    "lat": 9.1774781,
+    "lon": 79.4187750
+  },
+  "tags": {
+    "building": "yes",
+    "man_made": "lighthouse",
+    "name": "Danushkodi Lighthouse",
+    "name:ta": "தனுஷ்கோடி கலங்கரை விளக்கம்"
+  }
+},
+{
+  "type": "way",
+  "id": 1027345730,
+  "center": {
+    "lat": 9.3175841,
+    "lon": 79.3306663
+  },
+  "tags": {
+    "alt_name": "Rameshwaram Lighthouse",
+    "building": "yes",
+    "height": "15",
+    "man_made": "lighthouse",
+    "name": "Rameswaram Lighthouse",
+    "wikidata": "Q141266595"
+  }
+},
+{
+  "type": "way",
+  "id": 1033110197,
+  "center": {
+    "lat": 10.2782969,
+    "lon": 79.8257340
+  },
+  "tags": {
+    "building": "yes",
+    "height": "48",
+    "man_made": "lighthouse",
+    "name": "Kodikkarai Lighthouse",
+    "name:en": "Kodikkarai Lighthouse",
+    "name:hi": "कोडिकरै दीपस् तंभ",
+    "website": "https://www.dgll.nic.in/DGLL-light-house-location/about-chennai/kodikkarai-lighthouse"
+  }
+},
+{
+  "type": "way",
+  "id": 1053237653,
+  "center": {
+    "lat": 9.1401598,
+    "lon": 76.4621009
+  },
+  "tags": {
+    "building": "yes",
+    "man_made": "lighthouse",
+    "name": "Pentagon Lighthouse",
+    "tourism": "attraction",
+    "wikimedia_commons": "File:Valiyazheekkal Lighthouse.jpg"
+  }
+},
+{
+  "type": "way",
+  "id": 1057982138,
+  "center": {
+    "lat": 11.8604759,
+    "lon": 75.3559256
+  },
+  "tags": {
+    "addr:city": "Kannur",
+    "addr:postcode": "670013",
+    "addr:street": "Bernachery",
+    "alt_name": "Cannanore lighthouse",
+    "building": "yes",
+    "ele": "35",
+    "height": "23",
+    "man_made": "lighthouse",
+    "name": "Kannur Lighthouse",
+    "name:en": "Kannur Lighthouse",
+    "operator": "Directorate General of Lighthouses and Lightships",
+    "wikidata": "Q1424870"
+  }
+},
+{
+  "type": "way",
+  "id": 1081579630,
+  "center": {
+    "lat": 8.2428611,
+    "lon": 77.1656248
+  },
+  "tags": {
+    "industrial": "port",
+    "landuse": "industrial",
+    "name": "Erayumanthurai Fishing Harbour"
+  }
+},
+{
+  "type": "way",
+  "id": 1087491429,
+  "center": {
+    "lat": 17.8907957,
+    "lon": 83.4557924
+  },
+  "tags": {
+    "building": "yes",
+    "man_made": "lighthouse",
+    "name": "Bhimunipatnam",
+    "wikidata": "Q57538249"
+  }
+},
+{
+  "type": "way",
+  "id": 1108276260,
+  "center": {
+    "lat": 16.3887509,
+    "lon": 73.3719915
+  },
+  "tags": {
+    "alt_name": "Devgarh Lighthouse;Devghad Lighthouse",
+    "building": "yes",
+    "man_made": "lighthouse",
+    "name": "Devgad Lighthouse",
+    "name:en": "Devgad Lighthouse",
+    "operator": "DGLL",
+    "website": "https://www.dgll.nic.in/DGLL-light-house-location/about-goa/devgad-lighthouse",
+    "wikidata": "Q141679076"
+  }
+},
+{
+  "type": "way",
+  "id": 1188619718,
+  "center": {
+    "lat": 13.0868340,
+    "lon": 80.2888758
+  },
+  "tags": {
+    "disused": "yes",
+    "man_made": "lighthouse",
+    "name": "Old Lighthouse"
+  }
+},
+{
+  "type": "way",
+  "id": 1201702920,
+  "center": {
+    "lat": 18.5625644,
+    "lon": 84.3495627
+  },
+  "tags": {
+    "industrial": "port",
+    "landuse": "industrial",
+    "name": "Bhavanapadu Fishing Harbour"
+  }
+},
+{
+  "type": "way",
+  "id": 1214063910,
+  "center": {
+    "lat": 8.8806340,
+    "lon": 76.5659873
+  },
+  "tags": {
+    "alt_name": "Thangasseri Lighthouse;Tangasseri Lighthouse;Tangasseri Point Lighthouse;Thangassery Lighthouse",
+    "building": "yes",
+    "height": "41",
+    "man_made": "lighthouse",
+    "name": "Thangasseri Point Lighthouse",
+    "name:en": "Thangasseri Point Lighthouse",
+    "name:ml": "തങ്കശ്ശേരി ലൈറ്റ് ഹൗസ്",
+    "opening_hours": "Tu-Su 10:00-13:00,14:00-18:00",
+    "source": "survey",
+    "start_date": "1902-03-01",
+    "website": "https://www.dgll.nic.in/DGLL-light-house-location/about-kochi/thangasseripoint-lighthouse",
+    "wikidata": "Q18387881",
+    "wikimedia_commons": "Category:Tangasseri Lighthouse",
+    "wikipedia": "en:Tangasseri Lighthouse",
+    "working": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 1270376059,
+  "center": {
+    "lat": 11.7319857,
+    "lon": 75.5069678
+  },
+  "tags": {
+    "landuse": "harbour",
+    "name": "Thalai Fishing Harbor"
+  }
+},
+{
+  "type": "way",
+  "id": 1272045464,
+  "center": {
+    "lat": 10.9776605,
+    "lon": 75.8664119
+  },
+  "tags": {
+    "landuse": "harbour",
+    "name": "Tanur Fishing Harbour"
+  }
+},
+{
+  "type": "way",
+  "id": 1283853850,
+  "center": {
+    "lat": 23.0810084,
+    "lon": 72.5036462
+  },
+  "tags": {
+    "building": "yes",
+    "man_made": "lighthouse"
+  }
+},
+{
+  "type": "way",
+  "id": 1283854902,
+  "center": {
+    "lat": 23.0627268,
+    "lon": 72.5180114
+  },
+  "tags": {
+    "building": "water_tower",
+    "building:colour": "beige",
+    "building:levels": "6",
+    "building:material": "plaster",
+    "man_made": "lighthouse",
+    "roof:material": "concrete",
+    "roof:shape": "flat"
+  }
+},
+{
+  "type": "way",
+  "id": 1313536629,
+  "center": {
+    "lat": 13.0047644,
+    "lon": 74.7897091
+  },
+  "tags": {
+    "alt_name": "Suratkal Lighthouse",
+    "building": "yes",
+    "height": "30.3",
+    "man_made": "lighthouse",
+    "name": "Surathkal Lighthouse",
+    "name:kn": "ಸುರತ್ಕಲ್",
+    "operator": "Directorate General of Lighthouses and Lightships (DGLL India)",
+    "start_date": "1972-05-15",
+    "website": "https://www.dgll.nic.in/DGLL-light-house-location/goa/surathkal-lighthouse-and-dgps-station",
+    "wikidata": "Q141530170",
+    "wikimedia_commons": "File:Surathkal Light House Beach and Boats Karnataka India.jpg"
+  }
+},
+{
+  "type": "way",
+  "id": 1324258764,
+  "center": {
+    "lat": 16.4819794,
+    "lon": 82.0970633
+  },
+  "tags": {
+    "building": "yes",
+    "man_made": "lighthouse"
+  }
+},
+{
+  "type": "way",
+  "id": 1368065124,
+  "center": {
+    "lat": 19.7897758,
+    "lon": 85.8063534
+  },
+  "tags": {
+    "building": "yes",
+    "height": "25",
+    "man_made": "lighthouse",
+    "name": "Puri Lighthouse"
+  }
+},
+{
+  "type": "way",
+  "id": 1392924590,
+  "center": {
+    "lat": 18.9142553,
+    "lon": 72.8358717
+  },
+  "tags": {
+    "alt_name": "Dolphin Rock Light;Dolphin Lighthouse",
+    "building": "yes",
+    "disused": "yes",
+    "height": "13",
+    "man_made": "lighthouse",
+    "name": "Dolphin Rock Lighthouse",
+    "operator": "Mumbai Port Authority",
+    "wikidata": "Q5289636",
+    "wikipedia": "en:Dolphin Lighthouse"
+  }
+},
+{
+  "type": "way",
+  "id": 1395430771,
+  "center": {
+    "lat": 13.1660355,
+    "lon": 80.3087575
+  },
+  "tags": {
+    "highway": "service",
+    "name": "Tiruvottiyur Tuna Fishing Harbour Access Road"
+  }
+},
+{
+  "type": "way",
+  "id": 1471888071,
+  "center": {
+    "lat": 15.7847087,
+    "lon": 80.9977316
+  },
+  "tags": {
+    "building": "yes",
+    "height": "36.9",
+    "man_made": "lighthouse",
+    "name": "Nagayalanka Lighthouse",
+    "name:en": "Nagayalanka Lighthouse",
+    "wikidata": "Q57517069"
+  }
+},
+{
+  "type": "way",
+  "id": 1473539820,
+  "center": {
+    "lat": 15.8837106,
+    "lon": 80.6383619
+  },
+  "tags": {
+    "building": "yes",
+    "height": "31",
+    "man_made": "lighthouse",
+    "name": "Nizampatnam Lighthouse",
+    "name:en": "Nizampatnam Lighthouse",
+    "wikidata": "Q57517673"
+  }
+},
+{
+  "type": "way",
+  "id": 1535058299,
+  "center": {
+    "lat": 17.5657107,
+    "lon": 73.1412921
+  },
+  "tags": {
+    "alt_name": "Tolkeshwar Lighthouse;Talkeshwar Point Lighthouse;Talkeshwar Lighthouse",
+    "building": "yes",
+    "height": "13.5",
+    "man_made": "lighthouse",
+    "name": "Tolkeshwar Point Lighthouse",
+    "name:en": "Tolkeshwar Point Lighthouse",
+    "name:mr": "तालकेश्वर पॉइंट दीपस्तंभ",
+    "opening_hours": "Mo-Su 15:00-17:00",
+    "operator": "DGLL Mumbai",
+    "start_date": "1960-02-15",
+    "website": "https://www.dgll.nic.in/DGLL-light-house-location/about-mumbai/tolkeshwar-point-lighthouse",
+    "wikidata": "Q141912586"
+  }
+},
+{
+  "type": "way",
+  "id": 1551301640,
+  "center": {
+    "lat": 13.6308516,
+    "lon": 93.0473645
+  },
+  "tags": {
+    "building": "yes",
+    "man_made": "lighthouse"
+  }
+},
+{
+  "type": "way",
+  "id": 1551303965,
+  "center": {
+    "lat": 13.3000784,
+    "lon": 93.0746965
+  },
+  "tags": {
+    "building": "yes",
+    "man_made": "lighthouse"
+  }
+},
+{
+  "type": "way",
+  "id": 1551593895,
+  "center": {
+    "lat": 20.3313629,
+    "lon": 86.7393453
+  },
+  "tags": {
+    "building": "yes",
+    "construction_date": "1837",
+    "man_made": "lighthouse",
+    "name": "False Point Lighthouse",
+    "name:en": "False Point Lighthouse",
+    "start_date": "1838"
+  }
+},
+{
+  "type": "way",
+  "id": 1551677658,
+  "center": {
+    "lat": 19.8678497,
+    "lon": 86.1080857
+  },
+  "tags": {
+    "building": "yes",
+    "man_made": "lighthouse",
+    "name": "Chandrabhaga Lighthouse",
+    "name:en": "Chandrabhaga Lighthouse"
+  }
+},
+{
+  "type": "way",
+  "id": 1551694189,
+  "center": {
+    "lat": 19.2560191,
+    "lon": 84.9066837
+  },
+  "tags": {
+    "height": "133",
+    "man_made": "lighthouse",
+    "name": "Gopalpur Light House",
+    "operator": "Ministry of Ports, Shipping and Waterways"
+  }
+},
+{
+  "type": "way",
+  "id": 1551695714,
+  "center": {
+    "lat": 18.8806183,
+    "lon": 84.5942445
+  },
+  "tags": {
+    "building": "yes",
+    "man_made": "lighthouse",
+    "name": "Baruva Lighthouse",
+    "name:en": "Baruva Lighthouse",
+    "wikidata": "Q57518137"
+  }
+},
+{
+  "type": "way",
+  "id": 1551700876,
+  "center": {
+    "lat": 18.3404849,
+    "lon": 84.1217770
+  },
+  "tags": {
+    "building": "yes",
+    "man_made": "lighthouse",
+    "name": "Kalingapatnam Lighthouse",
+    "name:en": "Kalingapatnam Lighthouse",
+    "wikidata": "Q30039442"
+  }
+},
+{
+  "type": "way",
+  "id": 1551778083,
+  "center": {
+    "lat": 17.6764526,
+    "lon": 83.2926884
+  },
+  "tags": {
+    "building": "yes",
+    "building:levels": "4",
+    "man_made": "lighthouse",
+    "name": "Dolphin's Nose Lighthouse",
+    "wikidata": "Q57499110"
+  }
+},
+{
+  "type": "way",
+  "id": 1551814515,
+  "center": {
+    "lat": 17.4878231,
+    "lon": 83.0029118
+  },
+  "tags": {
+    "building": "yes",
+    "man_made": "lighthouse",
+    "name": "Pudimadaka Lighthouse",
+    "name:en": "Pudimadaka Lighthouse",
+    "old_start_date": "1971",
+    "start_date": "1991",
+    "wikidata": "Q57496306"
+  }
+},
+{
+  "type": "way",
+  "id": 1551962916,
+  "center": {
+    "lat": 17.0145141,
+    "lon": 82.2826999
+  },
+  "tags": {
+    "building": "yes",
+    "height": "45",
+    "man_made": "lighthouse",
+    "name": "Vakalapudi Lighthouse",
+    "note": "This is the (new) lighthouse replacing the old one in 2005. Wiki refers mainly the old one.",
+    "roof:shape": "dome",
+    "start_date": "2005",
+    "wikidata": "Q57500037"
+  }
+},
+{
+  "type": "way",
+  "id": 1551969374,
+  "center": {
+    "lat": 16.5868669,
+    "lon": 82.2783213
+  },
+  "tags": {
+    "alt_name": "Kotha Palem Lighthouse;Karavaka Lighthouse",
+    "man_made": "lighthouse",
+    "name": "Sacramento Lighthouse",
+    "wikidata": "Q57518421"
+  }
+},
+{
+  "type": "way",
+  "id": 1551999807,
+  "center": {
+    "lat": 16.3170108,
+    "lon": 81.7254403
+  },
+  "tags": {
+    "building": "yes",
+    "man_made": "lighthouse",
+    "name": "Narasapur Lighthouse",
+    "name:en": "Narasapur Lighthouse"
+  }
+},
+{
+  "type": "way",
+  "id": 1552026779,
+  "center": {
+    "lat": 16.2482600,
+    "lon": 81.2338614
+  },
+  "tags": {
+    "building": "yes",
+    "height": "50",
+    "man_made": "lighthouse",
+    "name": "Machilipatnam Lighthouse",
+    "name:en": "Machilipatnam Lighthouse",
+    "wikidata": "Q57516765"
+  }
+},
+{
+  "type": "way",
+  "id": 1552107743,
+  "center": {
+    "lat": 15.7955961,
+    "lon": 80.4101131
+  },
+  "tags": {
+    "building": "yes",
+    "height": "29.9",
+    "man_made": "lighthouse",
+    "name": "Vedarevu Lighthouse",
+    "name:en": "Vedarevu Lighthouse",
+    "wikidata": "Q57517810"
+  }
+},
+{
+  "type": "way",
+  "id": 1552124968,
+  "center": {
+    "lat": 15.0496234,
+    "lon": 80.0479120
+  },
+  "tags": {
+    "building": "yes",
+    "height": "36.88",
+    "man_made": "lighthouse",
+    "name": "Ramayapatnam Lighthouse",
+    "name:en": "Ramayapatnam Lighthouse",
+    "wikidata": "Q57517972"
+  }
+},
+{
+  "type": "way",
+  "id": 1552225690,
+  "center": {
+    "lat": 14.7469614,
+    "lon": 80.1094432
+  },
+  "tags": {
+    "building": "yes",
+    "height": "29.9",
+    "man_made": "lighthouse",
+    "name": "Iskapalli Lighthouse",
+    "name:en": "Iskapalli Lighthouse",
+    "wikidata": "Q57537322"
+  }
+},
+{
+  "type": "way",
+  "id": 1552467551,
+  "center": {
+    "lat": 14.2857191,
+    "lon": 80.1380194
+  },
+  "tags": {
+    "building": "yes",
+    "height": "29.9",
+    "man_made": "lighthouse",
+    "name": "Krishnapatnam Lighthouse",
+    "source": "https://www.dgll.nic.in/DGLL-light-house-location/about-vishakhapatnam/krishnapatnam-lighthouse",
+    "start_date": "2012-11-19",
+    "wikidata": "Q57537759"
+  }
+},
+{
+  "type": "way",
+  "id": 1552518379,
+  "center": {
+    "lat": 13.8950533,
+    "lon": 80.2052638
+  },
+  "tags": {
+    "alt_name": "Armagaon Lighthouse;Armagoan Lighthouse;Vadapalem Light House",
+    "building": "yes",
+    "height": "30",
+    "man_made": "lighthouse",
+    "name": "Armagon Lighthouse",
+    "wikidata": "Q141181217"
+  }
+},
+{
+  "type": "way",
+  "id": 1552580367,
+  "center": {
+    "lat": 13.4212683,
+    "lon": 80.3261229
+  },
+  "tags": {
+    "building": "yes",
+    "height": "50",
+    "man_made": "lighthouse",
+    "name": "Pulicat Lighthouse"
+  }
+},
+{
+  "type": "way",
+  "id": 1552901513,
+  "center": {
+    "lat": 12.6153566,
+    "lon": 80.1918175
+  },
+  "tags": {
+    "building": "yes",
+    "height": "25.9",
+    "man_made": "lighthouse",
+    "name": "Mahabalipuram Lighthouse",
+    "wikidata": "Q18127656",
+    "wikimedia_commons": "Category:Mahabalipuram lighthouse",
+    "wikipedia": "en:Mahabalipuram Lighthouse"
+  }
+},
+{
+  "type": "way",
+  "id": 1553042311,
+  "center": {
+    "lat": 12.2754707,
+    "lon": 80.0109491
+  },
+  "tags": {
+    "alt_name": "Alam Parai Fort Lighthouse",
+    "height": "29.9",
+    "man_made": "lighthouse",
+    "name": "Kadappakkam Lighthouse",
+    "name:en": "Kadappakkam Lighthouse",
+    "name:ta": "கடப்பாக்கம் கலங்கரை விளக்கம்",
+    "operator": "ministry of shipping, government of India",
+    "wikidata": "Q141194251"
+  }
+},
+{
+  "type": "way",
+  "id": 1553571422,
+  "center": {
+    "lat": 11.7066274,
+    "lon": 79.7760225
+  },
+  "tags": {
+    "building": "yes",
+    "height": "19",
+    "man_made": "lighthouse",
+    "name": "Cuddalore Lighthouse",
+    "start_date": "1991-02-27",
+    "website": "https://www.dgll.nic.in/DGLL-light-house-location/about-chennai/cuddalore-lighthouse"
+  }
+},
+{
+  "type": "way",
+  "id": 1553690528,
+  "center": {
+    "lat": 11.1414779,
+    "lon": 79.8567058
+  },
+  "tags": {
+    "building": "yes",
+    "height": "30",
+    "man_made": "lighthouse",
+    "name": "Poompuhar Lighthouse",
+    "name:en": "Poompuhar Lighthouse",
+    "name:hi": "पूम् पुहार दीपस् तंभ",
+    "website": "https://www.dgll.nic.in/DGLL-light-house-location/about-chennai/poompuhar-lighthouse",
+    "wikidata": "Q33130325",
+    "wikimedia_commons": "File:Poompuhar-Lighthouse-from-the-beach.jpg"
+  }
+},
+{
+  "type": "way",
+  "id": 1553699624,
+  "center": {
+    "lat": 10.9140636,
+    "lon": 79.8505509
+  },
+  "tags": {
+    "alt_name": "Karikal Lighthouse",
+    "building": "yes",
+    "height": "15.09",
+    "man_made": "lighthouse",
+    "name": "Karaikal Lighthouse",
+    "name:en": "Karaikal Lighthouse",
+    "name:hi": "कारैकाल दीपस् तंभ",
+    "start_date": "1992-09-12",
+    "wikidata": "Q141223861"
+  }
+},
+{
+  "type": "way",
+  "id": 1553924479,
+  "center": {
+    "lat": 10.7659444,
+    "lon": 79.8501263
+  },
+  "tags": {
+    "building": "yes",
+    "man_made": "lighthouse",
+    "name": "नागपट्ट िनम दीपस् तंभ",
+    "name:en": "Nagapattinam Lighthouse",
+    "wikidata": "Q141239964"
+  }
+},
+{
+  "type": "way",
+  "id": 1554240140,
+  "center": {
+    "lat": 10.2937996,
+    "lon": 79.8689068
+  },
+  "tags": {
+    "building": "yes",
+    "man_made": "lighthouse",
+    "name": "Point Calimere Lighthouse",
+    "name:en": "Point Calimere Lighthouse",
+    "name:hi": "प् वाइंट कैललमेर दीपस् तंभ",
+    "website": "https://www.dgll.nic.in/DGLL-light-house-location/about-chennai/point-calimere-lighthouse",
+    "wikidata": "Q141247833"
+  }
+},
+{
+  "type": "way",
+  "id": 1554544624,
+  "center": {
+    "lat": 10.2676963,
+    "lon": 79.3037573
+  },
+  "tags": {
+    "building": "yes",
+    "man_made": "lighthouse",
+    "name": "Mallipattinam Lighthouse",
+    "name:en": "Mallipattinam Lighthouse",
+    "name:hi": "मल् लिपट्ट ीनम दीपस् तंभ",
+    "website": "https://www.dgll.nic.in/DGLL-light-house-location/about-chennai/mallipattinam-lighthouse",
+    "wikidata": "Q141256321"
+  }
+},
+{
+  "type": "way",
+  "id": 1554712905,
+  "center": {
+    "lat": 10.0108214,
+    "lon": 79.2290522
+  },
+  "tags": {
+    "building": "yes",
+    "height": "45",
+    "man_made": "lighthouse",
+    "name": "Ammapattinam Lighthouse",
+    "name:en": "Ammapattinam Lighthouse",
+    "name:hi": "अम्मापट्टिनम लाइटहाउस",
+    "start_date": "2005-10-09",
+    "wikidata": "Q141259667"
+  }
+},
+{
+  "type": "way",
+  "id": 1554740437,
+  "center": {
+    "lat": 9.8050273,
+    "lon": 79.0786338
+  },
+  "tags": {
+    "building": "yes",
+    "height": "49",
+    "man_made": "lighthouse",
+    "name": "Passipattinam Lighthouse",
+    "name:en": "Passipattinam Lighthouse",
+    "name:hi": "पासीपट्टिनम दीपस् तंभ",
+    "operator": "DGLL India",
+    "start_date": "2005-10-09",
+    "website": "https://www.dgll.nic.in/DGLL-light-house-location/about-chennai/passipattinam-lighthouse",
+    "wikidata": "Q141263207"
+  }
+},
+{
+  "type": "way",
+  "id": 1555096862,
+  "center": {
+    "lat": 9.2880871,
+    "lon": 79.2185322
+  },
+  "tags": {
+    "building:part": "yes",
+    "height": "15",
+    "man_made": "lighthouse"
+  }
+},
+{
+  "type": "way",
+  "id": 1556538603,
+  "center": {
+    "lat": 8.7856225,
+    "lon": 78.1969943
+  },
+  "tags": {
+    "building": "yes",
+    "height": "22.5",
+    "man_made": "lighthouse",
+    "name": "Pandiyan Tivu Lighthouse",
+    "name:en": "Pandiyan Tivu Lighthouse",
+    "start_date": "1980-04-28",
+    "wikidata": "Q141320843"
+  }
+},
+{
+  "type": "way",
+  "id": 1556633698,
+  "center": {
+    "lat": 8.3729144,
+    "lon": 78.0656508
+  },
+  "tags": {
+    "alt_name": "Manapad Lighthouse;Manappad Point Lighthouse;Manappad Lighthouse",
+    "building": "yes",
+    "height": "18",
+    "man_made": "lighthouse",
+    "name": "Manapad Point Lighthouse",
+    "name:en": "Manapad Point Lighthouse",
+    "name:hi": "मणप् पाड प् वाइंट दीपस् तंभ",
+    "operator": "DGLL India",
+    "start_date": "1888",
+    "wikidata": "Q141341669"
+  }
+},
+{
+  "type": "way",
+  "id": 1557932073,
+  "center": {
+    "lat": 8.2693655,
+    "lon": 73.0260739
+  },
+  "tags": {
+    "height": "49.5",
+    "man_made": "lighthouse",
+    "name": "Minicoy Island Light House",
+    "name:ta": "மினிகாய் தீவு கலங்கரை விளக்கு",
+    "operator": "Directorate General of Lighthouses and Lightships, India",
+    "source": "PerryCastañeda;https://en.wikipedia.org/wiki/Minicoy_Island_Lighthouse",
+    "start_date": "1885",
+    "wikidata": "Q22696416",
+    "wikipedia": "ta:மினிகாய் தீவு கலங்கரை விளக்கு"
+  }
+},
+{
+  "type": "way",
+  "id": 1558085570,
+  "center": {
+    "lat": 8.1244162,
+    "lon": 77.3166712
+  },
+  "tags": {
+    "alt_name": "Muttom Lighthouse;Muttum Point Lighthouse",
+    "building": "yes",
+    "height": "21.5",
+    "layer": "1",
+    "man_made": "lighthouse",
+    "min_height": "5",
+    "name": "Muttom Point Lighthouse",
+    "name:en": "Muttom Point Lighthouse",
+    "roof:colour": "#E96B39",
+    "roof:shape": "dome",
+    "wikidata": "Q141431205"
+  }
+},
+{
+  "type": "way",
+  "id": 1558262992,
+  "center": {
+    "lat": 8.0813530,
+    "lon": 77.5469712
+  },
+  "tags": {
+    "alt_name": "Cape Comorin Lighthouse",
+    "building": "yes",
+    "height": "30.5",
+    "man_made": "lighthouse",
+    "name": "Kanyakumari Lighthouse",
+    "name:en": "Kanyakumari Lighthouse",
+    "name:ml": "കന്യാകുമാരി ദീപസ്തംഭം",
+    "name:ta": "கன்னியாகுமரி கலங்கரை விளக்கம்",
+    "start_date": "1971-11-04",
+    "tourism": "attraction",
+    "wikidata": "Q24641208"
+  }
+},
+{
+  "type": "way",
+  "id": 1558280049,
+  "center": {
+    "lat": 8.6635193,
+    "lon": 76.7644131
+  },
+  "tags": {
+    "building": "yes",
+    "height": "38",
+    "layer": "1",
+    "loc_name": "Anchuthengu Lighthouse",
+    "man_made": "lighthouse",
+    "name": "Anjengo Lighthouse",
+    "name:en": "Anjengo Lighthouse",
+    "operator": "Directorate General of Lighthouses and Lightships",
+    "start_date": "1988-04-30",
+    "website": "https://www.dgll.nic.in/DGLL-light-house-location/about-kochi/anjengo-lighthouse",
+    "wikidata": "Q20572565",
+    "wikimedia_commons": "File:Anjengo_Fort_and_Lighthouse.jpg"
+  }
+},
+{
+  "type": "way",
+  "id": 1558769048,
+  "center": {
+    "lat": 9.4939002,
+    "lon": 76.3209537
+  },
+  "tags": {
+    "addr:city": "Alappuzha",
+    "addr:country": "IN",
+    "addr:postcode": "688012",
+    "addr:state": "Kerala",
+    "addr:street": "Alappuzha Bazar Post",
+    "address": "Head Light Keeper, Alappuza Lighthouse",
+    "alt_name": "Alleppey Lighthouse",
+    "building": "yes",
+    "height": "28",
+    "layer": "3",
+    "man_made": "lighthouse",
+    "min_height": "3",
+    "name": "Alappuzha Lighthouse",
+    "name:en": "Alappuzha Lighthouse",
+    "operator": "Directorate General of Lighthouses and Lightships",
+    "phone": "+91-4772253459",
+    "start_date": "1862-03-28",
+    "website": "https://www.dgll.nic.in/DGLL-light-house-location/about-kochi/alappuzha-lighthouse",
+    "wikidata": "Q1426089"
+  }
+},
+{
+  "type": "way",
+  "id": 1558778913,
+  "center": {
+    "lat": 9.3197499,
+    "lon": 76.3790555
+  },
+  "tags": {
+    "alt_name": "Tottapalli Lighthouse;Tottapally Lighthouse",
+    "man_made": "lighthouse",
+    "name": "Thottapally Lighthouse",
+    "name:en": "Thottapally Lighthouse",
+    "wikidata": "Q141450515"
+  }
+},
+{
+  "type": "way",
+  "id": 1558812698,
+  "center": {
+    "lat": 9.7482640,
+    "lon": 76.2864543
+  },
+  "tags": {
+    "addr:city": "Cherthala",
+    "addr:postcode": "688531",
+    "addr:street": "Andakaranazhy, Pattanakkad",
+    "building": "yes",
+    "ele": "35.67",
+    "height": "30",
+    "man_made": "lighthouse",
+    "name": "Manakkodam Lighthouse",
+    "name:en": "Manakkodam Lighthouse",
+    "operator": "Directorate General of Lighthouses and Lightships",
+    "phone": "+91-478-2562364",
+    "wikidata": "Q18127759",
+    "wikimedia_commons": "Category:Manakkodam Lighthouse",
+    "wikipedia": "en:Manakkodam Lighthouse"
+  }
+},
+{
+  "type": "way",
+  "id": 1558982771,
+  "center": {
+    "lat": 10.2033285,
+    "lon": 76.1576788
+  },
+  "tags": {
+    "alt_name": "Periyar River Lighthouse",
+    "man_made": "lighthouse",
+    "name": "Azhikode Lighthouse",
+    "name:en": "Azhikode Lighthouse",
+    "start_date": "1982-04-30",
+    "wikidata": "Q18169253",
+    "wikipedia": "en:Azhikode Lighthouse"
+  }
+},
+{
+  "type": "way",
+  "id": 1559000276,
+  "center": {
+    "lat": 10.5539310,
+    "lon": 76.0173256
+  },
+  "tags": {
+    "addr:city": "Thrissur",
+    "addr:postcode": "680512",
+    "addr:street": "Madu, (via) Orumanayur",
+    "alt_name": "Chettuva lighthouse",
+    "building": "yes",
+    "ele": "33.8",
+    "height": "30",
+    "layer": "1",
+    "man_made": "lighthouse",
+    "name": "Chetwai Lighthouse",
+    "name:en": "Chetwai Lighthouse",
+    "operator": "Directorate General of Lighthouses and Lightships",
+    "phone": "+91-487-2532232",
+    "start_date": "1986",
+    "survey:date": "2021-07-07",
+    "website": "https://www.dgll.nic.in/DGLL-light-house-location/about-kochi/chetwai-lighthouse",
+    "wikidata": "Q18387166",
+    "wikipedia": "en:Chetwai Lighthouse"
+  }
+},
+{
+  "type": "way",
+  "id": 1559020175,
+  "center": {
+    "lat": 11.4965353,
+    "lon": 72.9992079
+  },
+  "tags": {
+    "alt_name": "Kiltan North Lighthouse",
+    "building": "yes",
+    "man_made": "lighthouse",
+    "name": "Kiltan (North) Lighthouse",
+    "name:en": "Kiltan (North) Lighthouse",
+    "operator": "Directorate General of Lighthouses And Lightships",
+    "website": "https://www.dgll.nic.in/DGLL-light-house-location/about-kochi/kiltan-lighthouse-north"
+  }
+},
+{
+  "type": "way",
+  "id": 1559044814,
+  "center": {
+    "lat": 11.4688223,
+    "lon": 73.0077452
+  },
+  "tags": {
+    "alt_name": "Kiltan South Lighthouse;Kiltan Lighthouse (South)",
+    "building": "yes",
+    "height": "37",
+    "layer": "1",
+    "man_made": "lighthouse",
+    "min_height": "1",
+    "name": "Kiltan (South) Lighthouse",
+    "name:en": "Kiltan (South) Lighthouse",
+    "operator": "Directorate General of Lighthouses And Lightships",
+    "start_date": "1977-04-06",
+    "website": "https://www.dgll.nic.in/DGLL-light-house-location/about-kochi/kiltan-lighthouse-south",
+    "wikidata": "Q141458602"
+  }
+},
+{
+  "type": "way",
+  "id": 1559075699,
+  "center": {
+    "lat": 11.6984689,
+    "lon": 72.7157264
+  },
+  "tags": {
+    "alt_name": "Chethlath Lighthouse",
+    "man_made": "lighthouse",
+    "name": "Chetlat Lighthouse",
+    "name:en": "Chetlat Lighthouse",
+    "operator": "Directorate General of Lighthouses And Lightships",
+    "start_date": "1984-05-14",
+    "website": "https://www.dgll.nic.in/DGLL-light-house-location/about-kochi/chetlat-lighthouse"
+  }
+},
+{
+  "type": "way",
+  "id": 1559094049,
+  "center": {
+    "lat": 11.2573775,
+    "lon": 72.7892418
+  },
+  "tags": {
+    "alt_name": "Kadamat Lighthouse;Kadamath Lighthouse;Kadmath Lighthouse;Cardamum Island Lighthouse",
+    "building": "yes",
+    "man_made": "lighthouse",
+    "name": "Kadmat Lighthouse",
+    "name:en": "Kadmat Lighthouse",
+    "operator": "Directorate General of Lighthouses And Lightships",
+    "website": "https://www.dgll.nic.in/DGLL-light-house-location/kochi/kadamat-lighthouse",
+    "wikidata": "Q141460217"
+  }
+},
+{
+  "type": "way",
+  "id": 1559118032,
+  "center": {
+    "lat": 11.1127864,
+    "lon": 72.7192981
+  },
+  "tags": {
+    "alt_name": "Amini Island Lighthouse",
+    "building": "yes",
+    "man_made": "lighthouse",
+    "name": "Amini Lighthouse",
+    "name:en": "Amini Lighthouse",
+    "operator": "Directorate General of Lighthouses And Lightships",
+    "website": "https://www.dgll.nic.in/DGLL-light-house-location/about-kochi/amini-lighthouse",
+    "wikidata": "Q141461312"
+  }
+},
+{
+  "type": "way",
+  "id": 1559258289,
+  "center": {
+    "lat": 10.8772765,
+    "lon": 72.2054270
+  },
+  "tags": {
+    "building": "yes",
+    "height": "30",
+    "man_made": "lighthouse",
+    "name": "Agatti Lighthouse",
+    "name:en": "Agatti Lighthouse",
+    "start_date": "1986-02-28",
+    "website": "https://www.dgll.nic.in/DGLL-light-house-location/kochi/agatti-lighthouse",
+    "wikidata": "Q141474175"
+  }
+},
+{
+  "type": "way",
+  "id": 1559274148,
+  "center": {
+    "lat": 10.0388612,
+    "lon": 72.2833170
+  },
+  "tags": {
+    "alt_name": "Suheli Par Lighthouse;Cheriyakara Lighthouse;Cheriyakara Island Lighthouse",
+    "building": "yes",
+    "height": "30",
+    "man_made": "lighthouse",
+    "material": "cast_iron",
+    "name": "Suhelipar Lighthouse",
+    "name:en": "Suhelipar Lighthouse",
+    "operator": "Directorate General of Lighthouses And Lightships",
+    "start_date": "1975",
+    "website": "https://www.dgll.nic.in/DGLL-light-house-location/about-kochi/suhelipar-lighthouse",
+    "wikidata": "Q141474485"
+  }
+},
+{
+  "type": "way",
+  "id": 1559289253,
+  "center": {
+    "lat": 10.1351780,
+    "lon": 72.3269386
+  },
+  "tags": {
+    "alt_name": "Suhelipar North Light;Valiyakara Islet Lighthouse",
+    "building": "yes",
+    "height": "15",
+    "man_made": "lighthouse",
+    "material": "steel",
+    "name": "Valiyakara Lighthouse",
+    "name:en": "Valiyakara Lighthouse",
+    "operator": "Directorate General of Lighthouses And Lightships",
+    "start_date": "1998",
+    "website": "https://www.dgll.nic.in/DGLL-light-house-location/about-kochi/valiyakara-lighthouse",
+    "wikidata": "Q141475015"
+  }
+},
+{
+  "type": "way",
+  "id": 1559358877,
+  "center": {
+    "lat": 10.0834574,
+    "lon": 73.6477013
+  },
+  "tags": {
+    "alt_name": "Kalpeni Light House",
+    "building": "yes",
+    "height": "41",
+    "layer": "1",
+    "man_made": "lighthouse",
+    "min_height": "0.6",
+    "name": "Kalpeni Lighthouse",
+    "name:en": "Kalpeni Lighthouse",
+    "operator": "Directorate General of Lighthouses And Lightships",
+    "start_date": "1976-11-21",
+    "website": "https://www.dgll.nic.in/DGLL-light-house-location/kochi/kalpeni-lighthouse",
+    "wikidata": "Q141477158"
+  }
+},
+{
+  "type": "way",
+  "id": 1559881863,
+  "center": {
+    "lat": 10.8134140,
+    "lon": 73.6604727
+  },
+  "tags": {
+    "building": "yes",
+    "height": "10",
+    "man_made": "lighthouse",
+    "name": "Androth West Lighthouse",
+    "name:en": "Androth West Lighthouse",
+    "operator": "Directorate General of Lighthouses And Lightships",
+    "start_date": "1975-12-20",
+    "website": "https://www.dgll.nic.in/DGLL-light-house-location/about-kochi/androth-west-lighthouse",
+    "wikidata": "Q141488953"
+  }
+},
+{
+  "type": "way",
+  "id": 1559983597,
+  "center": {
+    "lat": 10.5611493,
+    "lon": 72.6461191
+  },
+  "tags": {
+    "building": "yes",
+    "height": "38",
+    "man_made": "lighthouse",
+    "name": "Kavaratti Lighthouse",
+    "name:en": "Kavaratti Lighthouse",
+    "operator": "Directorate General of Lighthouses And Lightships",
+    "start_date": "1988-10-28",
+    "website": "https://www.dgll.nic.in/DGLL-light-house-location/kochi/kavaratti-lighthouse",
+    "wikidata": "Q141490190"
+  }
+},
+{
+  "type": "way",
+  "id": 1560107235,
+  "center": {
+    "lat": 10.7779293,
+    "lon": 75.9169387
+  },
+  "tags": {
+    "addr:city": "Malappuram",
+    "addr:postcode": "679583",
+    "addr:street": "Ponnani Nagaram",
+    "building": "yes",
+    "ele": "34.13",
+    "height": "30",
+    "man_made": "lighthouse",
+    "name": "Ponnani Lighthouse",
+    "name:en": "Ponnani Lighthouse",
+    "operator": "Directorate General of Lighthouses and Lightships",
+    "phone": "+91-494-2666028",
+    "start_date": "1983-04-17",
+    "website": "https://www.dgll.nic.in/DGLL-light-house-location/about-kochi/ponnani-lighthouse"
+  }
+},
+{
+  "type": "way",
+  "id": 1560139646,
+  "center": {
+    "lat": 11.1582037,
+    "lon": 75.8058452
+  },
+  "tags": {
+    "building": "yes",
+    "height": "30",
+    "layer": "1",
+    "man_made": "lighthouse",
+    "min_height": "2",
+    "name": "Beypore Lighthouse",
+    "name:en": "Beypore Lighthouse",
+    "operator": "Directorate General of Lighthouses and Lightships",
+    "website": "https://www.dgll.nic.in/DGLL-light-house-location/kochi/beypore-lighthouse",
+    "wikidata": "Q16137790"
+  }
+},
+{
+  "type": "way",
+  "id": 1560967679,
+  "center": {
+    "lat": 11.4690212,
+    "lon": 75.6372162
+  },
+  "tags": {
+    "addr:city": "Kozhikode",
+    "addr:postcode": "673529",
+    "addr:street": "Kadalur, Thikkodi",
+    "building": "yes",
+    "ele": "57",
+    "height": "34",
+    "man_made": "lighthouse",
+    "name": "Kadalur Point Lighthouse",
+    "name:en": "Kadalur Point Lighthouse",
+    "operator": "Directorate General of Lighthouses and Lightships",
+    "phone": "+91-496-2691064",
+    "start_date": "1909-10-20",
+    "website": "https://www.dgll.nic.in/DGLL-light-house-location/about-kochi/kadalur-point-lighthouse",
+    "wikidata": "Q20575355"
+  }
+},
+{
+  "type": "way",
+  "id": 1561016130,
+  "center": {
+    "lat": 11.7483098,
+    "lon": 75.4859876
+  },
+  "tags": {
+    "addr:city": "Kannur",
+    "alt_name": "Tellicherry Lighthouse",
+    "man_made": "lighthouse",
+    "name": "Thalassery Lighthouse",
+    "name:en": "Thalassery Lighthouse",
+    "operator": "Directorate General of Lighthouses and Lightships",
+    "wikidata": "Q33981664"
+  }
+},
+{
+  "type": "way",
+  "id": 1561026466,
+  "center": {
+    "lat": 11.9422480,
+    "lon": 75.3022702
+  },
+  "tags": {
+    "man_made": "lighthouse",
+    "name": "Azhikal Lighthouse",
+    "name:en": "Azhikal Lighthouse"
+  }
+},
+{
+  "type": "way",
+  "id": 1561069422,
+  "center": {
+    "lat": 12.5054578,
+    "lon": 74.9731027
+  },
+  "tags": {
+    "alt_name": "Nellikkunnu Lighthouse",
+    "building": "yes",
+    "height": "30",
+    "man_made": "lighthouse",
+    "name": "Kasaragod Lighthouse",
+    "name:en": "Kasaragod Lighthouse",
+    "operator": "Directorate General of Lighthouses and Lightships",
+    "start_date": "1984-09-15",
+    "website": "https://www.dgll.nic.in/DGLL-light-house-location/about-kochi/kasargod-lighthouse",
+    "wikidata": "Q141523816"
+  }
+},
+{
+  "type": "way",
+  "id": 1561305043,
+  "center": {
+    "lat": 13.2239269,
+    "lon": 74.7368225
+  },
+  "tags": {
+    "alt_name": "Kapu Lighthouse;Kap Lighthouse",
+    "building": "yes",
+    "height": "34",
+    "man_made": "lighthouse",
+    "name": "Kaup Lighthouse",
+    "name:en": "Kaup Lighthouse",
+    "opening_hours": "Mo-Su 15:00-18:00",
+    "operator": "Directorate General of Lighthouses and Lightships (DGLL India)",
+    "start_date": "1901-04-30",
+    "website": "https://www.dgll.nic.in/DGLL-light-house-location/about-goa/kaup-lighthouse",
+    "wikidata": "Q29959903"
+  }
+},
+{
+  "type": "way",
+  "id": 1561314427,
+  "center": {
+    "lat": 12.8476567,
+    "lon": 74.8378831
+  },
+  "tags": {
+    "building": "yes",
+    "disused": "yes",
+    "height": "11",
+    "man_made": "lighthouse"
+  }
+},
+{
+  "type": "way",
+  "id": 1561355565,
+  "center": {
+    "lat": 13.3441968,
+    "lon": 74.6847475
+  },
+  "tags": {
+    "building": "yes",
+    "height": "12",
+    "man_made": "lighthouse",
+    "name": "Malpe Lighthouse",
+    "name:en": "Malpe Lighthouse",
+    "operator": "DGLL Mumbai",
+    "start_date": "1973",
+    "website": "https://www.dgll.nic.in/DGLL-light-house-location/about-goa/malpe-lighthouse",
+    "wikidata": "Q141533495"
+  }
+},
+{
+  "type": "way",
+  "id": 1561377908,
+  "center": {
+    "lat": 13.6237257,
+    "lon": 74.6699091
+  },
+  "tags": {
+    "building": "yes",
+    "height": "31.5",
+    "man_made": "lighthouse",
+    "name": "Kundapur Lighthouse",
+    "name:en": "Kundapur Lighthouse",
+    "operator": "Directorate General of Lighthouses and Lightships (DGLL India)",
+    "start_date": "2007-10-23",
+    "website": "https://www.dgll.nic.in/DGLL-light-house-location/about-goa/kundapur-lighthouse",
+    "wikidata": "Q141535174"
+  }
+},
+{
+  "type": "way",
+  "id": 1561663700,
+  "center": {
+    "lat": 13.6606328,
+    "lon": 74.6576877
+  },
+  "tags": {
+    "alt_name": "Tipu Sultan Gudda Lighthouse;Gangolli Lighthouse;Ganguli Lighthouse",
+    "building": "yes",
+    "man_made": "lighthouse",
+    "name": "Tippu Sultan Gudda Lighthouse",
+    "name:en": "Tippu Sultan Gudda Lighthouse",
+    "operator": "Karnataka Maritime Board",
+    "wikidata": "Q141540958"
+  }
+},
+{
+  "type": "way",
+  "id": 1561710099,
+  "center": {
+    "lat": 13.9663039,
+    "lon": 74.5331099
+  },
+  "tags": {
+    "building": "yes",
+    "height": "14",
+    "man_made": "lighthouse",
+    "name": "Bhatkal Lighthouse",
+    "name:en": "Bhatkal Lighthouse",
+    "operator": "DGLL Mumbai",
+    "start_date": "1959-04-15",
+    "wikidata": "Q141542539"
+  }
+},
+{
+  "type": "way",
+  "id": 1561930553,
+  "center": {
+    "lat": 14.2773496,
+    "lon": 74.4427929
+  },
+  "tags": {
+    "alt_name": "Honavar Lighthouse",
+    "building": "yes",
+    "height": "21",
+    "man_made": "lighthouse",
+    "name": "Honnavar Lighthouse",
+    "name:en": "Honnavar Lighthouse",
+    "operator": "DGLL Mumbai",
+    "start_date": "2009",
+    "website": "https://www.dgll.nic.in/DGLL-light-house-location/about-goa/honnavar-lighthouse",
+    "wikidata": "Q119085590"
+  }
+},
+{
+  "type": "way",
+  "id": 1564521724,
+  "center": {
+    "lat": 14.8204653,
+    "lon": 74.0605726
+  },
+  "tags": {
+    "height": "20",
+    "man_made": "lighthouse",
+    "name": "Oyster Rocks Lighthouse",
+    "name:en": "Oyster Rocks Lighthouse",
+    "website": "https://www.dgll.nic.in/DGLL-light-house-location/about-goa/oyster-rocks-lighthouse",
+    "wikidata": "Q7116356",
+    "wikipedia": "en:Oyster Rock Lighthouse"
+  }
+},
+{
+  "type": "way",
+  "id": 1564908319,
+  "center": {
+    "lat": 15.1448653,
+    "lon": 73.9581998
+  },
+  "tags": {
+    "building": "yes",
+    "height": "15",
+    "layer": "1",
+    "man_made": "lighthouse",
+    "min_height": "2",
+    "name": "Betul Lighthouse",
+    "name:en": "Betul Lighthouse",
+    "start_date": "2014",
+    "website": "https://www.dgll.nic.in/DGLL-light-house-location/about-goa/betul-lighthouse",
+    "wikidata": "Q141638998"
+  }
+},
+{
+  "type": "way",
+  "id": 1565232189,
+  "center": {
+    "lat": 15.4907164,
+    "lon": 73.7740447
+  },
+  "tags": {
+    "man_made": "lighthouse",
+    "name": "Aguada Point Lighthouse",
+    "name:en": "Aguada Point Lighthouse"
+  }
+},
+{
+  "type": "way",
+  "id": 1565272901,
+  "center": {
+    "lat": 15.5003953,
+    "lon": 73.8119131
+  },
+  "tags": {
+    "alt_name": "Raaj-Magus Lighthouse;Reis-Magos Lighthouse",
+    "building": "yes",
+    "historic": "monument",
+    "man_made": "lighthouse",
+    "name": "Reis Magos Lighthouse",
+    "name:en": "Reis Magos Lighthouse"
+  }
+},
+{
+  "type": "way",
+  "id": 1566039928,
+  "center": {
+    "lat": 15.8553566,
+    "lon": 73.6149438
+  },
+  "tags": {
+    "building": "yes",
+    "height": "13",
+    "man_made": "lighthouse",
+    "name": "Vengurla Point Lighthouse",
+    "name:en": "Vengurla Point Lighthouse",
+    "start_date": "1968",
+    "tourism": "attraction",
+    "wikidata": "Q141666908"
+  }
+},
+{
+  "type": "way",
+  "id": 1566503835,
+  "center": {
+    "lat": 15.8895512,
+    "lon": 73.4624075
+  },
+  "tags": {
+    "alt_name": "Vengurla Rock Lighthouse",
+    "building": "yes",
+    "man_made": "lighthouse",
+    "name": "Vengurla Rocks Lighthouse",
+    "name:en": "Vengurla Rocks Lighthouse",
+    "start_date": "1931",
+    "website": "https://www.dgll.nic.in/DGLL-light-house-location/about-goa/vengurla-rocks-lighthouse",
+    "wikidata": "Q141672735"
+  }
+},
+{
+  "type": "way",
+  "id": 1566806629,
+  "center": {
+    "lat": 16.2005494,
+    "lon": 73.4303357
+  },
+  "tags": {
+    "alt_name": "Achara Lighthouse;Achra Point Lighthouse;Achra Lighthouse",
+    "building": "yes",
+    "height": "17",
+    "man_made": "lighthouse",
+    "material": "concrete",
+    "name": "Achara Point Lighthouse",
+    "name:en": "Achara Point Lighthouse",
+    "website": "https://www.dgll.nic.in/DGLL-light-house-location/about-goa/achara-point-lighthouse",
+    "wikidata": "Q141680179"
+  }
+},
+{
+  "type": "way",
+  "id": 1566902415,
+  "center": {
+    "lat": 16.6059684,
+    "lon": 73.3212792
+  },
+  "tags": {
+    "building": "yes",
+    "man_made": "lighthouse",
+    "name": "Rajapur Bay Lighthouse",
+    "name:en": "Rajapur Bay Lighthouse",
+    "website": "https://www.dgll.nic.in/DGLL-light-house-location/about-mumbai/rajapur-bay-lighthouse",
+    "wikidata": "Q141681093"
+  }
+},
+{
+  "type": "way",
+  "id": 1569375879,
+  "center": {
+    "lat": 16.6201047,
+    "lon": 73.3336283
+  },
+  "tags": {
+    "building": "yes",
+    "height": "9.1",
+    "man_made": "lighthouse",
+    "name": "Musakazi Point Lighthouse",
+    "name:en": "Musakazi Point Lighthouse"
+  }
+},
+{
+  "type": "way",
+  "id": 1569487927,
+  "center": {
+    "lat": 16.9877287,
+    "lon": 73.2723808
+  },
+  "tags": {
+    "building": "yes",
+    "height": "15.25",
+    "man_made": "lighthouse",
+    "name": "Ratnagiri Lighthouse",
+    "name:en": "Ratnagiri Lighthouse",
+    "operator": "DGLL Mumbai",
+    "website": "https://www.dgll.nic.in/DGLL-light-house-location/about-mumbai/ratnagiri-town-and-dgps-station",
+    "wikidata": "Q141764087"
+  }
+},
+{
+  "type": "way",
+  "id": 1572079215,
+  "center": {
+    "lat": 22.4768555,
+    "lon": 69.0694141
+  },
+  "tags": {
+    "building": "yes",
+    "man_made": "lighthouse"
+  }
+},
+{
+  "type": "way",
+  "id": 1573374707,
+  "center": {
+    "lat": 17.8087982,
+    "lon": 73.0893157
+  },
+  "tags": {
+    "building": "yes",
+    "height": "10",
+    "man_made": "lighthouse",
+    "name": "Harnai Lighthouse",
+    "name:en": "Harnai Lighthouse",
+    "operator": "DGLL Mumbai",
+    "website": "https://www.dgll.nic.in/DGLL-light-house-location/about-mumbai/harnai-lighthouse"
+  }
+},
+{
+  "type": "way",
+  "id": 1578285198,
+  "center": {
+    "lat": 18.2805619,
+    "lon": 72.9361963
+  },
+  "tags": {
+    "alt_name": "Nanvel Point Lighthouse;Nanvali Lighthouse;Rajpuri Point Lighthouse",
+    "building": "yes",
+    "height": "18.3",
+    "loc_name": "Nanoli Lighthouse",
+    "man_made": "lighthouse",
+    "name": "Nanwel Point Lighthouse",
+    "name:en": "Nanwel Point Lighthouse",
+    "operator": "DGLL Mumbai",
+    "website": "https://www.dgll.nic.in/DGLL-light-house-location/about-mumbai/nanwel-point-lighthouse",
+    "wikidata": "Q142125281"
+  }
+},
+{
+  "type": "way",
+  "id": 1578883579,
+  "center": {
+    "lat": 18.5969251,
+    "lon": 72.8485246
+  },
+  "tags": {
+    "building": "yes",
+    "height": "16",
+    "man_made": "lighthouse",
+    "material": "masonry",
+    "name": "Chaul Kadu Lighthouse",
+    "name:en": "Chaul Kadu Lighthouse",
+    "operator": "DGLL Mumbai",
+    "website": "https://www.dgll.nic.in/DGLL-light-house-location/about-mumbai/chaul-kadu-lighthouse",
+    "wikidata": "Q142141117"
+  }
+},
+{
+  "type": "way",
+  "id": 1579389354,
+  "center": {
+    "lat": 18.5383061,
+    "lon": 72.9059275
+  },
+  "tags": {
+    "alt_name": "Chaul Lighthouse",
+    "building": "yes",
+    "height": "12.7",
+    "man_made": "lighthouse",
+    "name": "Korlai Fort Lighthouse",
+    "name:en": "Korlai Fort Lighthouse",
+    "operator": "DGLL Mumbai",
+    "website": "https://www.dgll.nic.in/DGLL-light-house-location/about-mumbai/korlai-fort-lighthouse",
+    "wikidata": "Q142154560"
+  }
+},
+{
+  "type": "way",
+  "id": 1579943862,
+  "center": {
+    "lat": 18.7032878,
+    "lon": 72.8133745
+  },
+  "tags": {
+    "height": "17",
+    "man_made": "lighthouse",
+    "material": "masonry",
+    "name": "Kanhoji Angre Lighthouse",
+    "name:en": "Kanhoji Angre Lighthouse",
+    "old_name": "Khanderi Island Lighthouse",
+    "operator": "Mumbai Port Trust",
+    "website": "https://www.dgll.nic.in/DGLL-light-house-location/about-mumbai/kanhoji-angre-lighthouse",
+    "wikidata": "Q142175195"
+  }
+},
+{
+  "type": "way",
+  "id": 1580091919,
+  "center": {
+    "lat": 18.8791800,
+    "lon": 72.7997583
+  },
+  "tags": {
+    "alt_name": "Prong's Reef Lighthouse;Prong's Lighthouse",
+    "building": "yes",
+    "height": "41",
+    "loc_name": "Colaba Lighthouse",
+    "man_made": "lighthouse",
+    "name": "Prongs Reef Lighthouse",
+    "name:en": "Prongs Reef Lighthouse",
+    "operator": "DGLL Mumbai",
+    "website": "https://www.dgll.nic.in/DGLL-light-house-location/about-mumbai/prongs-reef-lighthouse",
+    "wikidata": "Q16956772",
+    "wikipedia": "en:Prong's Lighthouse"
+  }
+},
+{
+  "type": "way",
+  "id": 1580198001,
+  "center": {
+    "lat": 18.8897183,
+    "lon": 72.8325397
+  },
+  "tags": {
+    "building": "yes",
+    "disused": "yes",
+    "height": "22",
+    "man_made": "lighthouse",
+    "name": "Sunk Rock Lighthouse",
+    "name:en": "Sunk Rock Lighthouse",
+    "operator": "Mumbai Port Authority",
+    "wikidata": "Q7640412",
+    "wikipedia": "en:Sunk Rock Lighthouse"
+  }
+},
+{
+  "type": "way",
+  "id": 1580210969,
+  "center": {
+    "lat": 18.8343646,
+    "lon": 72.8966582
+  },
+  "tags": {
+    "alt_name": "Kasha's Rock Lighthouse",
+    "building": "yes",
+    "man_made": "lighthouse",
+    "name": "Kashyacha Khadak Lighthouse",
+    "name:en": "Gull Island Lighthouse"
+  }
+},
+{
+  "type": "way",
+  "id": 1582421211,
+  "center": {
+    "lat": 19.2783980,
+    "lon": 72.7807804
+  },
+  "tags": {
+    "building": "yes",
+    "height": "12.8",
+    "loc_name": "Uttan Lighthouse",
+    "man_made": "lighthouse",
+    "material": "masonry",
+    "name": "Uttan Point Lighthouse",
+    "name:en": "Uttan Point Lighthouse",
+    "start_date": "1960-12-15",
+    "website": "https://www.dgll.nic.in/DGLL-light-house-location/about-mumbai/uttan-point-lighthouse-and-dgps-station",
+    "wikidata": "Q89104801"
+  }
+},
+{
+  "type": "way",
+  "id": 1582476239,
+  "center": {
+    "lat": 19.4575513,
+    "lon": 72.7466426
+  },
+  "tags": {
+    "building": "yes",
+    "height": "45",
+    "man_made": "lighthouse",
+    "material": "concrete",
+    "name": "Arnala Lighthouse",
+    "name:en": "Arnala Lighthouse",
+    "operator": "DGLL",
+    "start_date": "2019-04",
+    "website": "https://www.dgll.nic.in/DGLL-light-house-location/about-mumbai/arnala-lighthouse",
+    "wikidata": "Q142227629"
+  }
+},
+{
+  "type": "way",
+  "id": 1582817485,
+  "center": {
+    "lat": 19.7197376,
+    "lon": 72.7032582
+  },
+  "tags": {
+    "building": "yes",
+    "height": "30",
+    "man_made": "lighthouse",
+    "name": "Satpati Lighthouse",
+    "name:en": "Satpati Lighthouse",
+    "start_date": "2009-07-16",
+    "website": "https://www.dgll.nic.in/DGLL-light-house-location/about-mumbai/satpati-lighthouse",
+    "wikidata": "Q142234186"
+  }
+},
+{
+  "type": "way",
+  "id": 1583747667,
+  "center": {
+    "lat": 19.8460645,
+    "lon": 72.6572240
+  },
+  "tags": {
+    "alt_name": "Tarapur Lighthouse",
+    "building": "yes",
+    "height": "23",
+    "man_made": "lighthouse",
+    "material": "masonry",
+    "name": "Tarapur Point Lighthouse",
+    "name:en": "Tarapur Point Lighthouse",
+    "operator": "DGLL",
+    "start_date": "1961-06-21",
+    "website": "https://www.dgll.nic.in/DGLL-light-house-location/about-mumbai/tarapur-point-lighthouse",
+    "wikidata": "Q142262327"
+  }
+},
+{
+  "type": "way",
+  "id": 1584622871,
+  "center": {
+    "lat": 20.1959078,
+    "lon": 72.7476201
+  },
+  "tags": {
+    "alt_name": "Umergam Lighthouse;Umbargaon Lighthouse;Umergaon Lighthouse",
+    "building": "yes",
+    "height": "30",
+    "man_made": "lighthouse",
+    "material": "reinforced_concrete",
+    "name": "Umargam Lighthouse",
+    "name:en": "Umargam Lighthouse",
+    "operator": "DGLL",
+    "website": "https://www.dgll.nic.in/DGLL-light-house-location/about-mumbai/umergam-lighthouse",
+    "wikidata": "Q142289581"
+  }
+},
+{
+  "type": "way",
+  "id": 1586968513,
+  "center": {
+    "lat": 20.4096799,
+    "lon": 72.8307634
+  },
+  "tags": {
+    "man_made": "lighthouse",
+    "name": "Daman Lighthouse",
+    "name:en": "Daman Lighthouse",
+    "start_date": "1999",
+    "wikidata": "Q142339261"
+  }
+},
+{
+  "type": "way",
+  "id": 1587016973,
+  "center": {
+    "lat": 20.6296657,
+    "lon": 72.8869890
+  },
+  "tags": {
+    "alt_name": "Bulsar Khari Lighthouse",
+    "building": "yes",
+    "height": "45",
+    "man_made": "lighthouse",
+    "name": "Valsad Khadi Lighthouse",
+    "name:en": "Valsad Khadi Lighthouse",
+    "operator": "DGLL",
+    "start_date": "2019-02-19",
+    "wikidata": "Q142341923"
+  }
+},
+{
+  "type": "way",
+  "id": 1587491084,
+  "center": {
+    "lat": 20.8112957,
+    "lon": 72.8298114
+  },
+  "tags": {
+    "building": "yes",
+    "height": "30",
+    "man_made": "lighthouse",
+    "material": "reinforced_concrete",
+    "name": "Kanai Creek Lighthouse",
+    "name:en": "Kanai Creek Lighthouse",
+    "operator": "DGLL",
+    "start_date": "1983-03-13",
+    "website": "https://www.dgll.nic.in/DGLL-light-house-location/about-mumbai/kanai-creek-lighthouse",
+    "wikidata": "Q142349615"
+  }
+},
+{
+  "type": "way",
+  "id": 1587529391,
+  "center": {
+    "lat": 20.9348391,
+    "lon": 72.7612162
+  },
+  "tags": {
+    "building": "yes",
+    "height": "34",
+    "man_made": "lighthouse",
+    "name": "Wasi Borsi Lighthouse",
+    "name:en": "Wasi Borsi Lighthouse",
+    "operator": "DGLL",
+    "start_date": "1982-03-31",
+    "website": "https://www.dgll.nic.in/DGLL-light-house-location/about-mumbai/wasi-borsi-lighthouse",
+    "wikidata": "Q142351103"
+  }
+},
+{
+  "type": "way",
+  "id": 1589030286,
+  "center": {
+    "lat": 21.0921191,
+    "lon": 72.6424995
+  },
+  "tags": {
+    "building": "yes",
+    "building:colour": "white",
+    "height": "25",
+    "man_made": "lighthouse",
+    "material": "masonry",
+    "name": "Hazira Lighthouse",
+    "name:en": "Hazira Lighthouse",
+    "operator": "DGLL",
+    "start_date": "1966-06-01",
+    "website": "https://www.dgll.nic.in/DGLL-light-house-location/about-mumbai/hazira-lighthouse-and-dgps-station",
+    "wikidata": "Q142369890"
+  }
+},
+{
+  "type": "way",
+  "id": 1590447923,
+  "center": {
+    "lat": 21.6595603,
+    "lon": 72.5481278
+  },
+  "tags": {
+    "alt_name": "Luvara Point Lighthouse;Broach Point Lighthouse",
+    "building": "yes",
+    "height": "24",
+    "layer": "1",
+    "man_made": "lighthouse",
+    "name": "Luhara Point Lighthouse",
+    "name:en": "Luhara Point Lighthouse",
+    "operator": "DGLL Mumbai",
+    "start_date": "1977-05-25",
+    "website": "https://www.dgll.nic.in/DGLL-light-house-location/about-mumbai/luhara-point-lighthouse",
+    "wikidata": "Q142395126"
+  }
+},
+{
+  "type": "way",
+  "id": 1593707874,
+  "center": {
+    "lat": 21.9160828,
+    "lon": 72.5460597
+  },
+  "tags": {
+    "building": "yes",
+    "man_made": "lighthouse",
+    "material": "masonry"
+  }
+},
+{
+  "type": "way",
+  "id": 1593738537,
+  "center": {
+    "lat": 21.7794508,
+    "lon": 72.2328172
+  },
+  "tags": {
+    "building": "yes",
+    "layer": "1",
+    "man_made": "lighthouse",
+    "name": "Ruvapari Lighthouse",
+    "name:en": "Ruvapari Lighthouse",
+    "operator": "DGLL",
+    "stilts": "yes",
+    "website": "https://www.dgll.nic.in/DGLL-light-house-location/about-jamnagar/ruvapari-lighthouse"
+  }
+},
+{
+  "type": "way",
+  "id": 1594331428,
+  "center": {
+    "lat": 21.6918070,
+    "lon": 72.2781059
+  },
+  "tags": {
+    "building": "yes",
+    "man_made": "lighthouse",
+    "material": "masonry",
+    "name": "Ghogha Lighthouse",
+    "name:en": "Ghogha Lighthouse",
+    "operator": "DGLL",
+    "website": "https://www.dgll.nic.in/DGLL-light-house-location/about-jamnagar/ghogha-lighthouse"
+  }
+},
+{
+  "type": "way",
+  "id": 1594345669,
+  "center": {
+    "lat": 21.5990858,
+    "lon": 72.3524558
+  },
+  "tags": {
+    "alt_name": "Piram Island Lighthouse",
+    "building": "yes",
+    "height": "27",
+    "man_made": "lighthouse",
+    "material": "masonry",
+    "name": "Piram Lighthouse",
+    "name:en": "Piram Lighthouse",
+    "operator": "DGLL",
+    "start_date": "1968-09-15",
+    "website": "https://www.dgll.nic.in/DGLL-light-house-location/about-jamnagar/piram-lighthouse",
+    "wikidata": "Q142574287"
+  }
+},
+{
+  "type": "way",
+  "id": 1594643201,
+  "center": {
+    "lat": 21.4029847,
+    "lon": 72.1843981
+  },
+  "tags": {
+    "building": "yes",
+    "height": "24",
+    "man_made": "lighthouse",
+    "name": "Alang Lighthouse",
+    "name:en": "Alang Lighthouse",
+    "operator": "DGLL",
+    "website": "https://www.dgll.nic.in/DGLL-light-house-location/about-jamnagar/alang-lighthouse",
+    "wikidata": "Q142598468"
+  }
+},
+{
+  "type": "way",
+  "id": 1594993735,
+  "center": {
+    "lat": 21.2036651,
+    "lon": 72.1089995
+  },
+  "tags": {
+    "building": "yes",
+    "height": "30.48",
+    "man_made": "lighthouse",
+    "name": "Gopnath Point Lighthouse",
+    "name:en": "Gopnath Point Lighthouse",
+    "operator": "DGLL",
+    "website": "https://www.dgll.nic.in/DGLL-light-house-location/about-jamnagar/gopnath-lighthouse-dgps-station",
+    "wikidata": "Q142637088"
+  }
+},
+{
+  "type": "way",
+  "id": 1595762790,
+  "center": {
+    "lat": 21.1799938,
+    "lon": 72.0606794
+  },
+  "tags": {
+    "alt_name": "Zhanjhmer Lighthouse;Zanjhmer Lighthouse;Zanzmer Lighthouse",
+    "building": "yes",
+    "height": "4.7",
+    "man_made": "lighthouse",
+    "name": "Jhanjhmer Lighthouse",
+    "name:en": "Jhanjhmer Lighthouse",
+    "operator": "DGLL",
+    "start_date": "1970-07-15",
+    "website": "https://www.dgll.nic.in/DGLL-light-house-location/about-jamnagar/jhanjhmer-lighthouse",
+    "wikidata": "Q142830936"
+  }
+},
+{
+  "type": "way",
+  "id": 1595791998,
+  "center": {
+    "lat": 21.0403316,
+    "lon": 71.8046636
+  },
+  "tags": {
+    "alt_name": "Jegari Lighthouse",
+    "building": "yes",
+    "height": "29",
+    "man_made": "lighthouse",
+    "material": "masonry",
+    "name": "Jegri island Lighthouse",
+    "name:en": "Jegri island Lighthouse",
+    "old_name": "Katpur Lighthouse",
+    "operator": "DGLL",
+    "start_date": "1960-01-15",
+    "website": "https://www.dgll.nic.in/DGLL-light-house-location/about-jamnagar/jegri-island-lighthouse",
+    "wikidata": "Q142833285"
+  }
+},
+{
+  "type": "way",
+  "id": 1595962093,
+  "center": {
+    "lat": 20.9040496,
+    "lon": 71.5263793
+  },
+  "tags": {
+    "alt_name": "Savaibet Island Lighthouse",
+    "building": "yes",
+    "height": "27",
+    "man_made": "lighthouse",
+    "name": "Savaibet Lighthouse",
+    "name:en": "Savaibet Lighthouse",
+    "operator": "DGLL Directorate General of Lighthouses And Lightships",
+    "website": "https://www.dgll.nic.in/DGLL-light-house-location/about-jamnagar/savaibet-lighthouse"
+  }
+},
+{
+  "type": "way",
+  "id": 1596205520,
+  "center": {
+    "lat": 20.8582489,
+    "lon": 71.3815541
+  },
+  "tags": {
+    "alt_name": "Jafarabad Lighthouse",
+    "building": "yes",
+    "building:colour": "white",
+    "man_made": "lighthouse",
+    "material": "reinforced_concrete",
+    "name": "Jafrabad Lighthouse",
+    "name:en": "Jafrabad Lighthouse",
+    "operator": "DGLL",
+    "start_date": "2022",
+    "website": "https://www.dgll.nic.in/DGLL-light-house-location/about-jamnagar/jafrabad-lighthouse",
+    "wikidata": "Q142856188"
+  }
+},
+{
+  "type": "way",
+  "id": 1596666316,
+  "center": {
+    "lat": 20.7931120,
+    "lon": 71.2059498
+  },
+  "tags": {
+    "alt_name": "Rajpara Lighthouse;Rajpura Lighthouse",
+    "building": "yes",
+    "man_made": "lighthouse",
+    "name": "Saiyad Rajpara Lighthouse",
+    "name:en": "Saiyad Rajpara Lighthouse",
+    "operator": "DGLL"
+  }
+},
+{
+  "type": "way",
+  "id": 1596671953,
+  "center": {
+    "lat": 20.7752594,
+    "lon": 71.1518088
+  },
+  "tags": {
+    "building": "yes",
+    "man_made": "lighthouse",
+    "name": "Simar Lighthouse",
+    "name:en": "Simar Lighthouse"
+  }
+},
+{
+  "type": "way",
+  "id": 1597041378,
+  "center": {
+    "lat": 20.7407175,
+    "lon": 71.0798358
+  },
+  "tags": {
+    "building": "yes",
+    "man_made": "lighthouse",
+    "name": "Nawabandar Lighthouse",
+    "name:en": "Nawabandar Lighthouse"
+  }
+},
+{
+  "type": "way",
+  "id": 1597044652,
+  "center": {
+    "lat": 20.7190652,
+    "lon": 70.9960770
+  },
+  "tags": {
+    "building": "yes",
+    "man_made": "lighthouse",
+    "name": "Forte do Mar Lighthouse",
+    "name:en": "Forte do Mar Lighthouse"
+  }
+},
+{
+  "type": "way",
+  "id": 1597047995,
+  "center": {
+    "lat": 20.7139605,
+    "lon": 70.9959081
+  },
+  "tags": {
+    "building": "yes",
+    "ele": "31.37",
+    "layer": "1",
+    "man_made": "lighthouse",
+    "name": "Cavaleiro Lighthouse",
+    "name:en": "Cavaleiro Lighthouse"
+  }
+},
+{
+  "type": "way",
+  "id": 1597322895,
+  "center": {
+    "lat": 20.6913889,
+    "lon": 70.8277392
+  },
+  "tags": {
+    "alt_name": "Diu Head Lighthouse",
+    "building": "yes",
+    "height": "37",
+    "man_made": "lighthouse",
+    "material": "masonry",
+    "name": "Diu-Head Lighthouse",
+    "name:en": "Diu-Head Lighthouse",
+    "operator": "DGLL",
+    "wikidata": "Q142955213"
+  }
+},
+{
+  "type": "way",
+  "id": 1597436823,
+  "center": {
+    "lat": 20.9113274,
+    "lon": 70.3532192
+  },
+  "tags": {
+    "alt_name": "Khadkhad Lighthouse",
+    "building": "yes",
+    "height": "34",
+    "man_made": "lighthouse",
+    "material": "masonry",
+    "name": "Veraval Lighthouse",
+    "name:en": "Veraval Lighthouse",
+    "operator": "DGLL",
+    "start_date": "1967",
+    "wikidata": "Q135512476"
+  }
+},
+{
+  "type": "way",
+  "id": 1597489964,
+  "center": {
+    "lat": 20.8990535,
+    "lon": 70.3832158
+  },
+  "tags": {
+    "alt_name": "Bhirbhanjan Lighthouse;Bhirria Lighthouse",
+    "building": "yes",
+    "height": "6",
+    "man_made": "lighthouse",
+    "material": "masonry",
+    "name": "Bhidbhanjan Lighthouse",
+    "name:en": "Bhidbhanjan Lighthouse",
+    "operator": "DGLL",
+    "start_date": "1936"
+  }
+},
+{
+  "type": "way",
+  "id": 1597506640,
+  "center": {
+    "lat": 21.1071667,
+    "lon": 70.1067165
+  },
+  "tags": {
+    "building": "yes",
+    "height": "35",
+    "man_made": "lighthouse",
+    "material": "reinforced_concrete",
+    "name": "Mangrol Lighthouse",
+    "name:en": "Mangrol Lighthouse",
+    "operator": "DGLL",
+    "start_date": "1986",
+    "wikidata": "Q143040922"
+  }
+},
+{
+  "type": "relation",
+  "id": 2889839,
+  "center": {
+    "lat": 13.1283237,
+    "lon": 80.3003969
+  },
+  "tags": {
+    "industrial": "port",
+    "landuse": "industrial",
+    "name": "Kasimedu Fishing Harbour",
+    "type": "multipolygon"
+  }
+},
+{
+  "type": "relation",
+  "id": 6033291,
+  "center": {
+    "lat": 11.3190770,
+    "lon": 75.7454024
+  },
+  "tags": {
+    "addr:city": "Kozhikode",
+    "addr:street": "Beach Road",
+    "landuse": "industrial",
+    "name": "Puthiyappa Fishing Harbour",
+    "name:ml": "പുതിയാപ്പ ഹാർബർ",
+    "port": "fishing",
+    "type": "multipolygon"
+  }
+},
+{
+  "type": "relation",
+  "id": 8530704,
+  "center": {
+    "lat": 8.9372182,
+    "lon": 76.5386034
+  },
+  "tags": {
+    "harbour": "yes",
+    "landuse": "harbour",
+    "name": "Neendakara Fishing Harbour",
+    "name:ml": "നീണ്ടകര ഹാർബർ",
+    "type": "multipolygon"
+  }
+},
+{
+  "type": "relation",
+  "id": 11278578,
+  "center": {
+    "lat": 8.7946391,
+    "lon": 78.1602869
+  },
+  "tags": {
+    "industrial": "port",
+    "landuse": "industrial",
+    "name": "Thoothukudi Fishing Harbour",
+    "type": "multipolygon"
+  }
+}
+
+  ]
+}

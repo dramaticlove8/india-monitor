@@ -18,7 +18,10 @@
 //      the hourly forecast of the next 2 days. Open-Meteo picks the nearest sea grid cell.
 //   3. For each port keeps the hour nearest to now (wave height, swell height, wind-wave
 //      height, direction the waves come from, wave period, sea temperature) and the highest
-//      wave height of the next 24 hours with its time (worked out by us, labelled so).
+//      wave height of the next 24 hours with its time (worked out by us, labelled so), and the
+//      hourly wave height and sea level (tide) of the next 48 hours for the card's chart.
+//      Open-Meteo warns that its sea level (tide) values are not accurate near the coast; the
+//      card says so next to the chart.
 //   4. Numbers are copied as given (rounded to 0.1); nothing is invented. A port with no
 //      sea data is left out.
 //   5. If Open-Meteo cannot be reached, the file from the last run is kept and the job fails.
@@ -30,7 +33,8 @@ const ROOT = new URL('../', import.meta.url);
 const PORTS = new URL('web/public/data/ports.json', ROOT);
 const USER_AGENT = 'IndiaMonitor-port-sea/0.1 (+https://github.com/dramaticlove8/india-monitor)';
 const API = 'https://marine-api.open-meteo.com/v1/marine';
-const HOURLY = ['wave_height', 'wave_direction', 'wave_period', 'swell_wave_height', 'wind_wave_height', 'sea_surface_temperature'];
+const HOURLY = ['wave_height', 'wave_direction', 'wave_period', 'swell_wave_height', 'wind_wave_height', 'sea_surface_temperature', 'sea_level_height_msl'];
+const SERIES_H = 48; // hours of wave and tide forecast kept for the card's chart
 
 const SOURCE = {
   name: 'Open-Meteo Marine Weather API',
@@ -59,7 +63,7 @@ const url = `${API}?${new URLSearchParams({
   latitude: ports.map((p) => p.lat).join(','),
   longitude: ports.map((p) => p.lon).join(','),
   hourly: HOURLY.join(','),
-  forecast_days: '2',
+  forecast_days: '3', // 3 calendar days (GMT) so that 48 hours from now are always covered
   timeformat: 'unixtime',
   timezone: 'GMT',
 })}`;
@@ -82,6 +86,19 @@ if (list.length !== ports.length) throw new Error(`Open-Meteo gave ${list.length
 const r1 = (x) => (typeof x === 'number' && Number.isFinite(x) ? Math.round(x * 10) / 10 : null);
 const iso = (unix) => new Date(unix * 1000).toISOString().replace(/\.\d+Z$/, 'Z');
 const nowS = now.getTime() / 1000;
+
+const r2 = (x) => (typeof x === 'number' && Number.isFinite(x) ? Math.round(x * 100) / 100 : null);
+// Hourly wave height and sea level for the next SERIES_H hours, starting at the hour nearest now.
+function series(h, times, i) {
+  const end = Math.min(times.length, i + SERIES_H + 1);
+  const wave = [];
+  const tide = [];
+  for (let j = i; j < end; j++) {
+    wave.push(r1(h.wave_height?.[j]));
+    tide.push(r2(h.sea_level_height_msl?.[j]));
+  }
+  return { from: iso(times[i]), stepH: 1, waveM: wave, tideM: tide.some((v) => v !== null) ? tide : null };
+}
 
 const out = {};
 let missing = 0;
@@ -112,6 +129,7 @@ list.forEach((a, n) => {
     seaC: r1(h.sea_surface_temperature?.[i]),
     max24M: r1(max),
     max24At: maxAt === null ? null : iso(maxAt),
+    series: series(h, times, i),
     // Where the sea grid cell is (Open-Meteo picks the nearest sea cell; it can be a few km out).
     cell: [Math.round(a.latitude * 100) / 100, Math.round(a.longitude * 100) / 100],
   };
@@ -125,11 +143,12 @@ const data = {
     'Forecast model values, not measurements. waveM = significant wave height (m) at the hour nearest the run, ' +
     'swellM / windWaveM its swell and wind-wave parts, fromDeg = direction the waves come from, periodS = wave period, ' +
     'seaC = sea surface temperature. max24M / max24At = highest wave height in the next 24 hours, worked out by India Monitor. ' +
+    'series = hourly wave height (waveM) and sea level incl. tides (tideM, m above mean sea level; Open-Meteo: not accurate near the coast) from series.from. ' +
     'Not for navigation.',
   sample: false,
   generatedAt: new Date(now.getTime() + 5.5 * 3600_000).toISOString().replace(/\.\d+Z$/, '+05:30'),
   source: SOURCE,
   ports: out,
 };
-writeFileSync(outFile, JSON.stringify(data, null, 1) + '\n');
+writeFileSync(outFile, JSON.stringify(data) + "\n"); // no spacing: the 48-hour series would triple the size
 console.log(`Sea data for ${Object.keys(out).length} of ${ports.length} ports (${missing} without sea data). Wrote ${decodeURIComponent(outFile.pathname)}`);

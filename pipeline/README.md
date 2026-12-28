@@ -175,9 +175,25 @@ Sea forecast near each port → `web/public/data/port-sea.json`. Source and why:
 node pipeline/port-sea.mjs
 ```
 
-1. One request to the Open-Meteo Marine API with every port's position (hourly, next 2 days; no key; free for non-commercial use).
-2. For each port: the hour nearest now (wave, swell and wind-wave height, direction, period, sea temperature) and the highest wave in the next 24 hours (worked out by us).
+1. One request to the Open-Meteo Marine API with every port's position (hourly, next 3 calendar days; no key; free for non-commercial use).
+2. For each port: the hour nearest now (wave, swell and wind-wave height, direction, period, sea temperature), the highest wave in the next 24 hours (worked out by us), and the hourly wave height and sea level with tides for the next 48 hours (the card's charts; Open-Meteo says sea level is not accurate near the coast).
 3. If Open-Meteo cannot be reached, or gives a different number of answers than ports, the job stops with an error and the last file is kept.
 
 Test on a saved answer: `node pipeline/port-sea.mjs --offline C:\path\to\answer.json --out C:\path\to\copy.json --now 2026-12-28T06:00:00Z`
+
+## port-visits.mjs
+
+Recent ship visits at each port → `web/public/data/port-visits.json`. Source and why: [docs/ports-sources.md](../docs/ports-sources.md).
+
+```
+GFW_TOKEN=… node pipeline/port-visits.mjs [--pages N] [--limit N]
+```
+
+1. Asks Global Fishing Watch (Events API, port visits, confidence 4) for the last 14 days inside a box around India's coasts, page by page. Needs the `GFW_TOKEN` secret (the site owner's personal token; never printed, never in the site).
+2. Keeps visits at anchorages GFW lists under India and gives each to our nearest port within 10 km.
+3. For each port: visits that started in the 7 days up to the newest visit, and the 5 latest (ship name, arrival, hours in port).
+4. `complete: false` when not all pages were read (the workflow's first runs use `--pages 1 --limit 100`); the site never shows such a file.
+5. If the token is missing or GFW cannot be reached, the job stops with an error and the last file is kept.
+
+Test on a saved answer (no token needed): `node pipeline/port-visits.mjs --offline C:\path\to\answer.json --out C:\path\to\copy.json`
 

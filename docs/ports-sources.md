@@ -18,24 +18,31 @@ Last checked: 28 December 2026.
 
 Rules for reading OpenStreetMap automatically: the public Overpass server is meant for one-off queries, not for websites that call it all the time (https://wiki.openstreetmap.org/wiki/Overpass_API). So we query it **once, by hand**, save the result in `web/map-source/ports/`, and the site only reads our own static file. No calls from visitors' browsers.
 
+| **Global Fishing Watch** Events API, port visits (https://globalfishingwatch.org/our-apis/documentation/docs/v3/events) | Recent ship visits at each port (ship name as broadcast, arrival, hours in port), worked out by GFW from AIS ship signals for all vessel types, about 3 days behind. Only high-confidence visits (confidence 4). | Licence and rate limits page (https://globalfishingwatch.org/our-apis/documentation/docs/license-rate-limits), read 28 Dec 2026: "available for noncommercial use only in accordance with the CC BY-NC 4.0 license"; pages that use it must show "Powered by Global Fishing Watch" linked to globalfishingwatch.org; tokens must not be shared or put in a public web interface; 50,000 requests a day. The token is the GitHub secret GFW_TOKEN (made by the site owner). |
+| **Basic Port Statistics of India 2024-25** (Ministry of Ports, Shipping and Waterways), Table 3.2.2 | Cargo handled at each major port, million tonnes, 2020-21 to 2024-25. Copied by hand into `web/map-source/ports/cargo-bps-2024-25.json`; the 12 ports add up to the table's total every year. | Ministry copyright policy (https://shipmin.gov.in/en/footer/copyrightpolicy): may be reproduced free of charge without specific permission, accurately, not misleadingly, with the source prominently acknowledged. Checked against **data.gov.in** "Traffic Handled at Major Ports in India" (Government Open Data Licence – India) for 4 ports: all years match. data.gov.in has Chennai, Visakhapatnam and JNPA only up to 2020-21 or earlier, so the Ministry table is the one used. Container numbers are left out (the PDF's container tables did not come out readable). |
+| **Press Information Bureau (PIB)** Hindi releases | Official Hindi names of the 12 major ports ("… बंदरगाह", release of 21 Jul 2026, PRID=2287144), Haldia (PRID=2017224) and Vizhinjam (PRID=2126094). | Names are facts; each is credited with a link on the card (Hindi view). |
+
 ## Not checked yet
 
 | Source | Why |
 |---|---|
 | **US NGA World Port Index** (Pub 150) | Its website (msi.nga.mil) returned "503 Service Unavailable" on every page, three times on 28 December 2026, so its terms could not be read. nga.mil's general privacy page says information on the site may be copied unless stated otherwise, with credit requested, but that page is not about the World Port Index. Not used until its own page can be read. |
-| **Indian Ports Association** (ipa.nic.in) | Site did not respond (connection timed out). |
+| **Indian Ports Association** (ipa.nic.in) | Site did not respond (connection timed out, again on 28 Dec 2026). |
+| **Directorate General of Lighthouses and Lightships** (dgll.nic.in) | Every page returned 503 or timed out on 28 Dec 2026, so no official lighthouse list or terms could be read. Lighthouses come from OpenStreetMap instead (India has 205 lighthouses per the Ministry; our filtered OSM list has 186). |
+| **Department of Fisheries** (dof.gov.in) | Its policy page asks for permission by email before reuse, and no harbour list with positions was found. Extra fishing harbours come from OpenStreetMap. |
 | **INCOIS directly** (incois.gov.in: high wave, swell surge and tsunami bulletins) | Its copyright, terms and disclaimer pages gave "404 Not Found", the home page and SARAT page came back empty to our reader, and tsunami.incois.gov.in has a broken security certificate. So its own terms could not be read. INCOIS alerts that reach **SACHET** are used from there (see above). |
 | **IMD directly** (mausam.imd.gov.in, rsmcnewdelhi.imd.gov.in: cyclone bulletins and port warning signals) | The IMD site has only a Disclaimer page (no copyright or reuse terms), the cyclone bulletins load by script, and the RSMC New Delhi site refuses automated readers (403). Port warning signals ("Signal III at Paradip") are only inside bulletins. Not used. IMD alerts that reach **SACHET** are used from there. IMD also links a CAP feed on a cloud server (cap-sources.s3.amazonaws.com/in-imd-en/rss.xml); its terms were not checked. |
 
 ## Hindi names
 
-The Ministry's Hindi page (https://shipmin.gov.in/hi/content/पोर्ट्स, updated 20 December 2022) is older than the English one: it still uses the old "Port Trust" (पत्तन न्यास) names, lists only 11 ports, and uses old names for Kandla and Kolkata. So we do **not** copy those names as the current official names. A Hindi name is shown only where a source gives one (for example OpenStreetMap's `name:hi`); otherwise the card shows the English name.
+The Ministry's Hindi page (https://shipmin.gov.in/hi/content/पोर्ट्स, updated 20 December 2022) is older than the English one: it still uses the old "Port Trust" (पत्तन न्यास) names, lists only 11 ports, and uses old names for Kandla and Kolkata. So we do **not** copy those names as the current official names. Instead, the 12 major ports, Haldia and Vizhinjam use the names in PIB Hindi releases (see "Can use"), exactly as written; other ports keep OpenStreetMap's `name:hi` where there is one, otherwise the card shows the English name. Port authorities' own sites often say "पत्तन प्राधिकरण"; we follow PIB's one style ("बंदरगाह") for all major ports.
 
 ## Not used
 
 | Source | Reason |
 |---|---|
 | Live ship-tracking sites (MarineTraffic, VesselFinder and others) | Paid, and their terms forbid reuse. Also not what this layer is for. |
+| Live AIS ship positions | Not offered under open terms for India; the layer shows past port visits (Global Fishing Watch) instead. |
 | MET Norway Oceanforecast | Covers only north-western Europe (https://api.met.no/weatherapi/oceanforecast/2.0/documentation). |
 
 ## How the port parts are worked out (our own work, said so on the site)
@@ -43,4 +50,8 @@ The Ministry's Hindi page (https://shipmin.gov.in/hi/content/पोर्ट्�
 - **Alerts for a port:** an alert counts for a port when the port's district (from our district map) is one of the alert's districts, or the port lies inside the alert's polygon or circle. The text is never changed.
 - **Sea state word:** from the wave height, by the WMO sea state table (code 3700: calm, smooth, slight, moderate, rough, very rough, high, very high, phenomenal).
 - **Highest wave in the next 24 hours:** picked by us from Open-Meteo's hourly forecast.
+- **48-hour charts:** Open-Meteo's hourly wave height and sea level (with tides) drawn as two small charts. Open-Meteo says its sea level is not accurate near the coast (MeteoFrance SMOC model, about 8 km cells, measured from mean sea level); the card says so and points to official tide tables.
+- **Ship visits:** GFW visits inside a box around India, kept only when GFW lists the anchorage under India, and given to our nearest port within 10 km. "Visits in 7 days" counts visits that started in the 7 days up to the newest visit in the data.
+- **Cargo change:** the percentage change from the year before, worked out by us from the Ministry's figures.
+- **Lighthouses:** OSM features tagged as lighthouses or major lights, kept only with sea-light tags or "light" in the name, in a coastal state or on the islands; two within 300 m count as one.
 - **News:** a story on the site is shown on a port's card when its headline or summary names the port (whole words; our own list of names per port in `web/scripts/prepare-ports.mjs`, for example "JNPA", "Nhava Sheva", "Kandla Port"). Plain town names are not used ("Paradip" alone is also a refinery).

@@ -11,12 +11,15 @@ import { activeWarnings, issued, loadWeather } from './weatherLayer';
 // liveMap.ts places the markers and names (never over other labels) and opens
 // the card; this file only builds the pieces.
 
-export type PortKind = 'major' | 'minor' | 'other';
+/** light = lighthouse (OpenStreetMap; kept in ports.json "lights" and added to the list on load). */
+export type PortKind = 'major' | 'minor' | 'other' | 'light';
 
 export interface Port {
   id: string;
   en: string;
   hi?: string;
+  /** Where the official Hindi name was published (PIB release). */
+  hiSrc?: string;
   kind: PortKind;
   /** State code, e.g. "TN". */
   st: string;
@@ -37,12 +40,20 @@ export interface Port {
   locode?: string;
   /** The marker sits at a named terminal inside the port. */
   via?: boolean;
+  /** Lighthouses: range of the light in nautical miles, tower height, first lit (as tagged on OSM). */
+  /** Major ports: cargo handled, million tonnes, one value per year in the "bps" source's years. */
+  cargoMt?: number[];
+  rangeNm?: number;
+  heightM?: number;
+  since?: string;
 }
 
 export interface PortsData {
   licence: { name: string; url: string; note: string };
-  sources: { id: string; name: string; url: string; credit: string; dataAsOf?: string }[];
+  sources: { id: string; name: string; url: string; credit: string; dataAsOf?: string; years?: string[] }[];
   ports: Port[];
+  /** Lighthouses; loadPorts() appends them to `ports`, so the map treats them like any marker. */
+  lights?: Port[];
 }
 
 /** Sea forecast near one port (port-sea.json, pipeline/port-sea.mjs). */
@@ -56,6 +67,8 @@ export interface PortSea {
   seaC: number | null;
   max24M: number | null;
   max24At: string | null;
+  /** Hourly forecast from `from`: wave height and sea level incl. tides (tideM null when Open-Meteo has none). */
+  series?: { from: string; stepH: number; waveM: (number | null)[]; tideM: (number | null)[] | null };
 }
 export interface PortSeaData {
   sample: boolean;
@@ -85,11 +98,21 @@ export interface PortAlertsData {
   source: { name: string; url: string };
   alerts: PortAlert[];
 }
+/** Recent ship visits per port (port-visits.json, pipeline/port-visits.mjs, from Global Fishing Watch). */
+export interface PortVisitsData {
+  sample: boolean;
+  complete: boolean;
+  generatedAt: string;
+  dataUntil: string | null;
+  source: { name: string; url: string; credit: string; licence: { name: string; url: string } };
+  ports: Record<string, { visits7d: number; latest: { ship: string | null; arrived: string; hours: number | null }[] }>;
+}
 /** What is happening around the ports: each file may be missing (then that part is just not shown). */
 export interface PortExtras {
   weather: WeatherData | null;
   sea: PortSeaData | null;
   alerts: PortAlertsData | null;
+  visits: PortVisitsData | null;
 }
 
 let portsFile: Promise<PortsData> | null = null;
@@ -97,7 +120,7 @@ export function loadPorts(): Promise<PortsData> {
   portsFile ??= fetch('./data/ports.json').then((r) => {
     if (!r.ok) throw new Error(`ports.json: ${r.status}`);
     return r.json() as Promise<PortsData>;
-  });
+  }).then((d) => ({ ...d, ports: [...d.ports, ...(d.lights ?? [])] }));
   portsFile.catch(() => (portsFile = null)); // allow a retry next time
   return portsFile;
 }
@@ -115,18 +138,21 @@ async function getOptional<T>(name: string): Promise<T | null> {
 
 /** Weather warnings, sea forecast and sea alerts: fetched when the layer is first switched on. */
 export async function loadPortExtras(): Promise<PortExtras> {
-  const [weather, sea, alerts] = await Promise.all([
+  const [weather, sea, alerts, visits] = await Promise.all([
     loadWeather().then((w) => ((w.warningsSample ?? w.sample) ? null : w)).catch(() => null),
     getOptional<PortSeaData>('port-sea.json'),
     getOptional<PortAlertsData>('port-alerts.json'),
+    // A test run that read only part of the data is never shown.
+    getOptional<PortVisitsData>('port-visits.json').then((v) => (v?.complete && v.dataUntil ? v : null)),
   ]);
-  return { weather, sea, alerts };
+  return { weather, sea, alerts, visits };
 }
 
 type AnyAlert = WeatherWarning | PortAlert;
 
 /** Active official alerts for a port: weather warnings for its district plus sea alerts that name it (each once). */
 export function portAlerts(p: Port, x: PortExtras, now = Date.now()): AnyAlert[] {
+  if (p.kind === 'light') return []; // alerts are shown for ports only
   const out = new Map<string, AnyAlert>();
   const dt = p.dt.toLowerCase();
   if (x.weather) {
@@ -161,7 +187,7 @@ function newsRe(p: Port): RegExp | null {
   if (newsRes.has(p.id)) return newsRes.get(p.id)!;
   const names = new Set(p.news ?? []);
   // A full port name ("Krishnapatnam Port") is safe to look for; a plain place name ("Kollam") is not.
-  for (const n of [p.en, p.osmName, p.hi]) if (n && /\b(port|harbour)\b/i.test(n)) names.add(n);
+  for (const n of [p.en, p.osmName, p.hi]) if (n && /\b(port|harbour)\b|बंदरगाह|पोर्ट/i.test(n)) names.add(n);
   const re = names.size
     ? new RegExp(`(?<![\\p{L}\\p{M}\\p{N}])(${[...names].map(escapeRe).join('|')})(?![\\p{L}\\p{M}\\p{N}])`, 'iu')
     : null;
@@ -183,17 +209,22 @@ export const PORT_SHOW_AT: Record<PortKind, { mark: number; name: number }> = {
   major: { mark: 1, name: 1.6 },
   minor: { mark: 1.8, name: 3 },
   other: { mark: 3, name: 5 },
+  light: { mark: 2.6, name: 6 },
 };
 
 /** Marker radius in screen pixels. */
-export const PORT_R: Record<PortKind, number> = { major: 8, minor: 6, other: 3 };
+export const PORT_R: Record<PortKind, number> = { major: 8, minor: 6, other: 3, light: 4 };
 
-const KIND_KEY: Record<PortKind, StringKey> = { major: 'portMajor', minor: 'portMinor', other: 'portOther' };
+const KIND_KEY: Record<PortKind, StringKey> = { major: 'portMajor', minor: 'portMinor', other: 'portOther', light: 'portLight' };
 
 /** Our own anchor drawing, centred on 0,0 and about 10 units tall. */
 const ANCHOR = 'M0-3.2V4.6M-2.6-1.4H2.6M-4.2 1.6Q-3.8 4.6 0 4.6Q3.8 4.6 4.2 1.6';
 
+/** Our own lighthouse drawing: a small tower with a lit top. */
+const TOWER = 'M-1.6 3.6L-1 -1.4H1L1.6 3.6Z';
+
 function markShape(kind: PortKind): string {
+  if (kind === 'light') return `<circle class="pt__ring" r="${PORT_R.light}"/><path class="pt__tower" d="${TOWER}"/><circle class="pt__lamp" cy="-2.6" r="1.2"/>`;
   if (kind === 'other') return `<circle class="pt__ring" r="${PORT_R.other}"/>`;
   const s = kind === 'major' ? 1 : 0.72;
   return `<circle class="pt__ring" r="${PORT_R[kind]}"/>
@@ -201,7 +232,7 @@ function markShape(kind: PortKind): string {
 }
 
 export function portName(p: Port, lang: Lang): string {
-  return lang === 'hi' && p.hi ? p.hi : p.en;
+  return (lang === 'hi' && p.hi ? p.hi : p.en) || t(KIND_KEY[p.kind], lang); // unnamed lighthouses: "Lighthouse"
 }
 
 /** Invisible tap area around a map marker (screen pixels), so even the small harbour dots are easy to tap on a phone. */
@@ -252,6 +283,63 @@ function alertsBlock(alerts: AnyAlert[], x: PortExtras, lang: Lang): string {
     </section>`;
 }
 
+/** Our own small line chart of one hourly series (no library). Returns '' when there is too little data. */
+function lineChart(
+  vals: (number | null)[], from: string, stepH: number, now: number, lang: Lang,
+  cls: string, label: string, fmt: (v: number) => string, zero: boolean,
+): string {
+  const pts = vals.map((v, i) => [i, v] as const).filter((d): d is readonly [number, number] => d[1] !== null);
+  if (pts.length < 6) return '';
+  const W = 280, H = 64, L = 4, R = 4, T = 12, B = 14;
+  const n = vals.length - 1;
+  const ys = pts.map((d) => d[1]);
+  let lo = zero ? 0 : Math.min(...ys);
+  let hi = Math.max(...ys);
+  if (hi - lo < 0.2) (hi += 0.1), (lo = zero ? 0 : lo - 0.1);
+  const X = (i: number) => L + ((W - L - R) * i) / n;
+  const Y = (v: number) => T + (H - T - B) * (1 - (v - lo) / (hi - lo));
+  const path = pts.map(([i, v], k) => `${k ? 'L' : 'M'}${X(i).toFixed(1)} ${Y(v).toFixed(1)}`).join('');
+  const area = zero ? `<path class="ptc__area ptc__area--${cls}" d="${path}L${X(pts[pts.length - 1][0]).toFixed(1)} ${Y(lo)}L${X(pts[0][0]).toFixed(1)} ${Y(lo)}Z"/>` : '';
+  const t0 = Date.parse(from);
+  const hours = (now - t0) / 3600_000 / stepH;
+  const nowLine = hours >= 0 && hours <= n ? `<line class="ptc__now" x1="${X(hours).toFixed(1)}" x2="${X(hours).toFixed(1)}" y1="${T - 2}" y2="${H - B}"/>` : '';
+  // Day marks at local midnight (IST) with the weekday under them.
+  const marks: string[] = [];
+  const IST = 5.5 * 3600_000;
+  const DAY = 86_400_000;
+  const tEnd = t0 + n * stepH * 3600_000;
+  // IST midnight is at :30 UTC, between two hourly points: place it at its exact position.
+  for (let mid = Math.ceil((t0 + IST) / DAY) * DAY - IST; mid < tEnd; mid += DAY) {
+    if (mid <= t0) continue;
+    const x = X((mid - t0) / 3600_000 / stepH);
+    if (x > W - 30) continue; // no room for the label
+    const day = new Date(mid).toLocaleDateString(lang === 'hi' ? 'hi-IN' : 'en-IN', { weekday: 'short', day: 'numeric', timeZone: 'Asia/Kolkata' });
+    marks.push(`<line class="ptc__day" x1="${x.toFixed(1)}" x2="${x.toFixed(1)}" y1="${T}" y2="${H - B}"/><text class="ptc__lbl" x="${(x + 2).toFixed(1)}" y="${H - 3}">${esc(day)}</text>`);
+  }
+  const iMax = pts.reduce((a, b) => (b[1] > a[1] ? b : a));
+  const iMin = pts.reduce((a, b) => (b[1] < a[1] ? b : a));
+  const tag = (d: readonly [number, number], above: boolean) =>
+    `<circle class="ptc__dot ptc__dot--${cls}" cx="${X(d[0]).toFixed(1)}" cy="${Y(d[1]).toFixed(1)}" r="2"/>` +
+    `<text class="ptc__val" x="${Math.min(Math.max(X(d[0]), 18), W - 18).toFixed(1)}" y="${(above ? Y(d[1]) - 4 : Y(d[1]) + 10).toFixed(1)}" text-anchor="middle">${esc(fmt(d[1]))}</text>`;
+  const summary = `${label}: ${fmt(iMin[1])} – ${fmt(iMax[1])}`;
+  return `<figure class="ptc">
+      <figcaption>${esc(label)}</figcaption>
+      <svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(summary)}">
+        ${marks.join('')}${area}<path class="ptc__line ptc__line--${cls}" d="${path}"/>${nowLine}
+        ${tag(iMax, true)}${zero ? '' : tag(iMin, false)}
+      </svg></figure>`;
+}
+
+function seaCharts(s: PortSea, lang: Lang, now: number): string {
+  const sr = s.series;
+  if (!sr) return '';
+  const num = (v: number, d: number) => v.toLocaleString(lang === 'hi' ? 'hi-IN' : 'en-IN', { maximumFractionDigits: d, minimumFractionDigits: d });
+  const waves = lineChart(sr.waveM, sr.from, sr.stepH, now, lang, 'wave', t('portChartWaves', lang), (v) => `${num(v, 1)} m`, true);
+  const tide = sr.tideM ? lineChart(sr.tideM, sr.from, sr.stepH, now, lang, 'tide', t('portChartTide', lang), (v) => `${v > 0 ? '+' : ''}${num(v, 2)} m`, false) : '';
+  if (!waves && !tide) return '';
+  return `<div class="ptc__wrap">${waves}${tide}</div>${tide ? `<p class="pop__note">${esc(t('portTideNote', lang))}</p>` : ''}`;
+}
+
 function seaBlock(p: Port, x: PortExtras, lang: Lang, now: number): string {
   const s = x.sea?.ports[p.id];
   if (!x.sea || !s) return '';
@@ -269,9 +357,48 @@ function seaBlock(p: Port, x: PortExtras, lang: Lang, now: number): string {
         ${s.seaC !== null ? row('portSeaTemp', `${s.seaC} °C`) : ''}
         ${s.max24M !== null && s.max24At ? row('portMax24', `${m(s.max24M)} · ${formatTime(s.max24At, lang)}`) : ''}
       </ul>
+      ${seaCharts(s, lang, now)}
       ${old ? `<p class="pop__note pop__note--old">${esc(t('portSeaOld', lang))}</p>` : ''}
       <p class="pop__note">${esc(t('portSeaFor', lang))} ${esc(formatTime(s.at, lang))}. ${esc(t('portSeaNote', lang))}</p>
       <p class="pop__note">${link(x.sea.source.url, x.sea.source.credit)} · ${esc(x.sea.source.models)}</p>
+    </section>`;
+}
+
+function visitsBlock(p: Port, x: PortExtras, lang: Lang): string {
+  const v = x.visits;
+  if (!v || !v.dataUntil || p.kind === 'light') return '';
+  const pv = v.ports[p.id];
+  const day = (s: string) => new Date(s).toLocaleDateString(lang === 'hi' ? 'hi-IN' : 'en-IN', { day: 'numeric', month: 'short', timeZone: 'Asia/Kolkata' });
+  const n = pv?.visits7d ?? 0;
+  const ships = (pv?.latest ?? []).map((s) => `
+        <li><b>${esc(s.ship || t('portShipNoName', lang))}</b><span>${esc(t('portArrived', lang))} ${esc(day(s.arrived))}${s.hours !== null ? ` · ${esc(s.hours.toLocaleString(lang === 'hi' ? 'hi-IN' : 'en-IN'))} ${esc(t('portHours', lang))}` : ''}</span></li>`).join('');
+  return `
+    <section class="pop__ptsec">
+      <h4>${esc(t('portVisitsHead', lang))}</h4>
+      <p class="pop__ptbig">${esc(t('portVisitsCount', lang).replace('{n}', n.toLocaleString(lang === 'hi' ? 'hi-IN' : 'en-IN')).replace('{date}', day(v.dataUntil)))}</p>
+      ${ships ? `<ul class="pop__ptnews pop__ptships">${ships}</ul>` : ''}
+      <p class="pop__note">${esc(t('portVisitsNote', lang))}</p>
+      <p class="pop__note">${link(v.source.url, v.source.credit)} (${esc(v.source.licence.name)})</p>
+    </section>`;
+}
+
+function cargoBlock(p: Port, data: PortsData, lang: Lang): string {
+  const src = data.sources.find((s) => s.id === 'bps');
+  const v = p.cargoMt;
+  if (!src?.years || !v || v.length !== src.years.length) return '';
+  const fmt = (x: number) => x.toLocaleString(lang === 'hi' ? 'hi-IN' : 'en-IN', { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+  const max = Math.max(...v);
+  const last = v[v.length - 1];
+  const prev = v[v.length - 2];
+  const pct = Math.round(((last - prev) / prev) * 1000) / 10;
+  const bars = v.map((x, i) => `
+        <li><span>${esc(src.years![i])}</span><i style="--w:${((x / max) * 100).toFixed(1)}%"></i><b>${esc(fmt(x))}</b></li>`).join('');
+  return `
+    <section class="pop__ptsec">
+      <h4>${esc(t('portCargoHead', lang))}</h4>
+      <ul class="pop__ptbars">${bars}</ul>
+      <p class="pop__note">${esc(t('portCargoChange', lang).replace('{pct}', `${pct > 0 ? '+' : ''}${pct.toLocaleString(lang === 'hi' ? 'hi-IN' : 'en-IN')}`).replace('{year}', src.years[src.years.length - 1]))}${p.id === 'way-128551164' ? ` ${esc(t('portCargoSmp', lang))}` : ''}</p>
+      <p class="pop__note">${link(src.url, src.credit)}</p>
     </section>`;
 }
 
@@ -291,10 +418,35 @@ function newsBlock(news: Story[], lang: Lang): string {
 const osmUrl = (p: Port) => `https://www.openstreetmap.org/${p.osm}`;
 
 /** The card that opens when a port is tapped: name, kind, state, who runs it, credit and links. */
+/** Card for a lighthouse: name, place, facts as tagged on OpenStreetMap, credit and link. */
+function lightPop(p: Port, data: PortsData, lang: Lang): string {
+  const st = getState(p.st);
+  const osm = data.sources.find((s) => s.id === 'osm');
+  const row = (key: StringKey, value: string) => `<li><span>${esc(t(key, lang))}</span><b>${esc(value)}</b></li>`;
+  const n = (v: number) => v.toLocaleString(lang === 'hi' ? 'hi-IN' : 'en-IN');
+  return `
+    <button type="button" class="pop__close" aria-label="${esc(t('close', lang))}">×</button>
+    <div class="pop__chips"><span>${esc(t('portLight', lang))}</span></div>
+    <h3 class="pop__pthead"><svg viewBox="-9 -9 18 18" aria-hidden="true" class="pt pt--light">${markShape('light')}</svg>${esc(portName(p, lang))}</h3>
+    ${lang === 'hi' && !p.hi && p.en ? `<p class="pop__note">${esc(t('portEnglishName', lang))}</p>` : ''}
+    <ul class="pop__ptrows">
+      ${st ? row('portState', pick(st.name, lang)) : ''}
+      ${p.operator ? row('portOperator', p.operator) : ''}
+      ${p.rangeNm ? row('portLightRange', `${n(p.rangeNm)} ${t('portNm', lang)}`) : ''}
+      ${p.heightM ? row('portLightHeight', `${n(p.heightM)} m`) : ''}
+      ${p.since ? row('portLightSince', p.since) : ''}
+    </ul>
+    <p class="pop__note">${esc(t('portLightNote', lang))}</p>
+    <div class="pop__meta"><a href="${esc(safeUrl(osmUrl(p)))}" target="_blank" rel="noopener noreferrer">${esc(t('portOnOsm', lang))} ↗</a></div>
+    <p class="pop__note">${osm ? `${esc(osm.credit)} (${esc(data.licence.name)})` : ''}</p>`;
+}
+
 export function portPop(p: Port, data: PortsData, lang: Lang, extras?: PortExtras, stories: Story[] = [], now = Date.now()): string {
+  if (p.kind === 'light') return lightPop(p, data, lang);
   const st = getState(p.st);
   const osm = data.sources.find((s) => s.id === 'osm');
   const ministry = data.sources.find((s) => s.id === 'mopsw');
+  const pib = data.sources.find((s) => s.id === 'pib');
   const row = (key: StringKey, value: string) => `<li><span>${esc(t(key, lang))}</span><b>${esc(value)}</b></li>`;
   return `
     <button type="button" class="pop__close" aria-label="${esc(t('close', lang))}">×</button>
@@ -310,6 +462,9 @@ export function portPop(p: Port, data: PortsData, lang: Lang, extras?: PortExtra
     </ul>
     ${extras ? alertsBlock(portAlerts(p, extras, now), extras, lang) : ''}
     ${extras ? seaBlock(p, extras, lang, now) : ''}
+    ${extras ? visitsBlock(p, extras, lang) : ''}
+    ${cargoBlock(p, data, lang)}
+    ${p.id === 'way-340326508' ? `<p class="pop__note">${esc(t('portHaldiaCargo', lang))}</p>` : ''}
     ${newsBlock(portNews(p, stories), lang)}
     ${p.kind === 'major' ? `<p class="pop__note">${esc(t('portMajorNote', lang))}</p>` : ''}
     ${p.via ? `<p class="pop__note">${esc(t('portVia', lang))}</p>` : ''}
@@ -317,7 +472,7 @@ export function portPop(p: Port, data: PortsData, lang: Lang, extras?: PortExtra
       <a href="${esc(safeUrl(osmUrl(p)))}" target="_blank" rel="noopener noreferrer">${esc(t('portOnOsm', lang))} ↗</a>
       ${p.kind === 'major' && ministry ? `<a href="${esc(safeUrl(ministry.url))}" target="_blank" rel="noopener noreferrer">${esc(t('portMinistry', lang))} ↗</a>` : ''}
     </div>
-    <p class="pop__note">${osm ? `${esc(osm.credit)} (${esc(data.licence.name)})` : ''}${p.kind === 'major' && ministry ? ` · ${esc(ministry.credit)}` : ''}</p>`;
+    <p class="pop__note">${osm ? `${esc(osm.credit)} (${esc(data.licence.name)})` : ''}${p.kind === 'major' && ministry ? ` · ${esc(ministry.credit)}` : ''}${lang === 'hi' && p.hiSrc && pib ? ` · ${link(p.hiSrc, pib.credit)}` : ''}</p>`;
 }
 
 /** Key under the map while the layer is on. */
@@ -325,7 +480,7 @@ export function portsLegend(lang: Lang): string {
   const item = (kind: PortKind) =>
     `<li><svg viewBox="-9 -9 18 18" aria-hidden="true" class="pt pt--${kind}">${markShape(kind)}</svg>${esc(t(KIND_KEY[kind], lang))}</li>`;
   const warn = `<li class="livemap__ptwarnkey" hidden><svg viewBox="-9 -9 18 18" aria-hidden="true" class="pt pt--warn"><g class="pt__warn"><circle r="4"/><path d="M0-2.2V0.6M0 1.9V2"/></g></svg>${esc(t('portWarnKey', lang))} <span class="livemap__ptwarnn"></span></li>`;
-  return `<span class="livemap__wxhead">${esc(t('portsLegend', lang))}</span><ul>${item('major')}${item('minor')}${item('other')}${warn}</ul>
+  return `<span class="livemap__wxhead">${esc(t('portsLegend', lang))}</span><ul>${item('major')}${item('minor')}${item('other')}${item('light')}${warn}</ul>
     <p class="livemap__wxhint">${esc(t('portsFixed', lang))} ${esc(t('portsZoomHint', lang))}</p>`;
 }
 
@@ -335,6 +490,7 @@ export function portsSourceLine(data: PortsData, lang: Lang, extras?: PortExtras
   const live = [
     extras?.alerts || extras?.weather ? `${esc(t('portAlertsHead', lang))}: ${link('https://sachet.ndma.gov.in/', 'SACHET (NDMA)')}` : '',
     extras?.sea ? `${link(extras.sea.source.url, extras.sea.source.credit)} · ${esc(t('updated', lang))} ${esc(formatTime(extras.sea.generatedAt, lang))}` : '',
+    extras?.visits ? link(extras.visits.source.url, extras.visits.source.credit) : '',
   ].filter(Boolean);
   return `${esc(t('portsName', lang))}: ${osm ? link(osm.url, osm.credit) : ''}, ${link(data.licence.url, data.licence.name)}${ministry ? ` · ${link(ministry.url, ministry.credit)}` : ''}${live.map((l) => ` · ${l}`).join('')}`;
 }

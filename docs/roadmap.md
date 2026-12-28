@@ -70,7 +70,9 @@ Follows the build plan in the project draft. Tick items as they are done.
   - [x] Map layer: anchor markers (bigger for major ports), names as you zoom in without overlaps, tap card, key and source line, English and Hindi
   - [x] What is happening at a port: official alerts for its area (SACHET weather warnings + new `pipeline/port-alerts.mjs` for sea and coast alerts), sea forecast (`pipeline/port-sea.mjs`, Open-Meteo Marine), news on the site that names the port; amber "!" on ports with an alert
   - [ ] Not possible for now: IMD port warning signals and INCOIS bulletins read directly (no readable terms, blocked or broken site); they come only through SACHET
-  - [ ] Later: Hindi names for more ports (official source), the 2 major ports not yet operational, NGA World Port Index when its site can be read, yearly cargo per major port, lighthouses and fishing harbours
+  - [x] More: 48-hour wave and tide charts (Open-Meteo), yearly cargo per major port (Ministry's Basic Port Statistics 2024-25), official Hindi names for the major ports (PIB), 186 lighthouses and 13 more fishing harbours (OpenStreetMap), recent ship visits (`pipeline/port-visits.mjs`, Global Fishing Watch; first runs read one page and are hidden until checked)
+  - [ ] Ship visits: check the first real GFW run, then remove `--pages 1 --limit 100` from the workflow step so the site shows them
+  - [ ] Later: Hindi names for more ports (official source), the 2 major ports not yet operational, NGA World Port Index when its site can be read, container traffic (TEUs) per major port, an official lighthouse list when dgll.nic.in can be read
 - [ ] Internet layer
   - [x] Sources checked (`docs/outage-sources.md`): SFLC.in tracker (CC BY-NC-SA 4.0) and Cloudflare Radar (CC BY-NC 4.0) usable with credit; IODA needs permission
   - [x] Job `pipeline/outages.mjs` (SFLC.in list + "Active" list + recent entry pages, cached; Cloudflare Radar API with a read-only token) → `outages.json`, every scheduled run

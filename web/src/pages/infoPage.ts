@@ -213,8 +213,8 @@ const PAGES: Record<string, Info> = {
             url: 'https://www.openstreetmap.org/copyright',
             terms: 'https://opendatacommons.org/licenses/odbl/1-0/',
             what: {
-              en: 'Positions of seaports and harbours for the Ports layer (© OpenStreetMap contributors, ODbL). Our ports file is shared under the same licence.',
-              hi: 'बंदरगाह परत के लिए बंदरगाहों की जगहें (© OpenStreetMap contributors, ODbL)। हमारी बंदरगाह फ़ाइल भी इसी लाइसेंस के तहत है।',
+              en: 'Positions of seaports, harbours and lighthouses for the Ports layer (© OpenStreetMap contributors, ODbL). Our ports file is shared under the same licence.',
+              hi: 'बंदरगाह परत के लिए बंदरगाहों, हार्बरों और प्रकाश स्तंभों की जगहें (© OpenStreetMap contributors, ODbL)। हमारी बंदरगाह फ़ाइल भी इसी लाइसेंस के तहत है।',
             },
           },
           {
@@ -222,8 +222,17 @@ const PAGES: Record<string, Info> = {
             url: 'https://open-meteo.com/',
             terms: 'https://open-meteo.com/en/terms',
             what: {
-              en: 'Sea forecast near each port for the Ports layer: waves, swell, sea temperature (CC BY 4.0, free plan for non-commercial use; wave models by Météo-France via the E.U. Copernicus Marine Service, ECMWF, NOAA, DWD). Not for navigation.',
+              en: 'Sea forecast near each port for the Ports layer: waves, swell, sea temperature, 48-hour wave and tide charts (CC BY 4.0, free plan for non-commercial use; wave models by Météo-France via the E.U. Copernicus Marine Service, ECMWF, NOAA, DWD). Not for navigation.',
               hi: 'बंदरगाह परत के लिए हर बंदरगाह के पास समुद्र का पूर्वानुमान: लहरें, स्वेल, समुद्र का तापमान (CC BY 4.0, ग़ैर-व्यावसायिक उपयोग के लिए मुफ़्त; लहरों के मॉडल Météo-France (E.U. Copernicus Marine Service), ECMWF, NOAA, DWD के)। नौवहन के लिए नहीं।',
+            },
+          },
+          {
+            name: 'Global Fishing Watch',
+            url: 'https://globalfishingwatch.org',
+            terms: 'https://globalfishingwatch.org/our-apis/documentation/docs/license-rate-limits',
+            what: {
+              en: 'Recent ship visits at each port for the Ports layer, worked out from ships’ AIS signals (Powered by Global Fishing Watch, CC BY-NC 4.0, non-commercial use).',
+              hi: 'बंदरगाह परत के लिए हर बंदरगाह पर हाल में आए जहाज़, जहाज़ों के AIS संकेतों से निकाले गए (Powered by Global Fishing Watch, CC BY-NC 4.0, ग़ैर-व्यावसायिक उपयोग)।',
             },
           },
           {
@@ -231,8 +240,17 @@ const PAGES: Record<string, Info> = {
             url: 'https://shipmin.gov.in/en/division/ports-wing',
             terms: 'https://shipmin.gov.in/en/footer/copyrightpolicy',
             what: {
-              en: 'Official names of India’s 12 operational major ports.',
-              hi: 'भारत के 12 चालू महापत्तनों के आधिकारिक नाम।',
+              en: 'Official names of India’s 12 operational major ports, and their yearly cargo (Basic Port Statistics of India 2024-25).',
+              hi: 'भारत के 12 चालू महापत्तनों के आधिकारिक नाम, और उनका सालाना माल (Basic Port Statistics of India 2024-25)।',
+            },
+          },
+          {
+            name: 'Press Information Bureau (PIB)',
+            url: 'https://pib.gov.in/PressReleasePage.aspx?PRID=2287144',
+            terms: 'https://pib.gov.in/',
+            what: {
+              en: 'Official Hindi names of the major ports, as written in PIB’s Hindi releases.',
+              hi: 'महापत्तनों के आधिकारिक हिंदी नाम, जैसे PIB की हिंदी विज्ञप्तियों में लिखे हैं।',
             },
           },
           {

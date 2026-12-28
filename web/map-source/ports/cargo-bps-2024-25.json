@@ -1,0 +1,28 @@
+{
+  "_note": "Cargo traffic handled at each major port, million tonnes, financial years. Copied by hand from Table 3.2.2 'Port-wise Cargo Traffic Handled at Major Ports in 1991-92 to 2024-25' (page 167) of Basic Port Statistics of India 2024-25, Ministry of Ports, Shipping and Waterways (one-off download OK'd by the user, 28 Dec 2026). Checked against data.gov.in 'Traffic Handled at Major Ports in India' (GODL) for Deendayal, Mumbai, Kamarajar and SMP Kolkata: all years match. SMP Kolkata = Kolkata Dock System + Haldia Dock Complex together. Used by web/scripts/prepare-ports.mjs.",
+  "source": {
+    "name": "Basic Port Statistics of India 2024-25, Table 3.2.2",
+    "publisher": "Ministry of Ports, Shipping and Waterways, Government of India",
+    "url": "https://www.shipmin.gov.in/sites/default/files/BPS%202024-25_compressed.pdf",
+    "terms": "https://shipmin.gov.in/en/footer/copyrightpolicy",
+    "termsNote": "Material may be reproduced free of charge in any format or media without requiring specific permission, if reproduced accurately, not in a misleading context, and the source is prominently acknowledged.",
+    "check": "https://www.data.gov.in/catalog/traffic-handled-major-ports-india"
+  },
+  "years": ["2020-21", "2021-22", "2022-23", "2023-24", "2024-25"],
+  "unit": "million tonnes",
+  "ports": {
+    "way/770728728": [117.57, 127.10, 137.56, 132.37, 150.16],
+    "way/206817484": [53.32, 59.89, 63.61, 67.26, 68.63],
+    "way/49499133": [64.81, 76.00, 83.86, 85.82, 92.12],
+    "way/124351625": [21.99, 18.46, 17.33, 20.63, 18.13],
+    "relation/18821078": [36.50, 39.30, 41.42, 45.71, 46.01],
+    "way/97246721": [31.50, 34.55, 35.26, 36.32, 37.75],
+    "node/5315518550": [31.79, 34.12, 38.04, 41.40, 41.72],
+    "relation/2882852": [43.55, 48.56, 48.95, 51.60, 54.96],
+    "way/369454724": [25.89, 38.74, 43.51, 45.28, 48.41],
+    "relation/14724956": [69.84, 69.03, 73.75, 81.09, 82.62],
+    "way/84730819": [114.55, 116.13, 135.36, 145.38, 150.41],
+    "way/128551164": [61.37, 58.18, 65.66, 66.45, 63.95]
+  },
+  "allMajorPorts": [672.68, 720.05, 784.30, 819.29, 854.86]
+}

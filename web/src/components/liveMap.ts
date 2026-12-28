@@ -544,7 +544,7 @@ export async function mountLiveMap(
         const layerG = svgEl.querySelector<SVGGElement>('.layer-ports')!;
         layerG.innerHTML = d.ports.map((p, i) => portSvg(p, i, lang)).join('');
         const els = layerG.querySelectorAll<SVGGElement>('.pt');
-        const order = { major: 0, minor: 1, other: 2 };
+        const order = { major: 0, minor: 1, other: 2, light: 3 };
         portMarks = d.ports
           .map((p, i) => {
             const [x, y] = project(p.lon, p.lat);

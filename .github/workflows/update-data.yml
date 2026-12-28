@@ -12,7 +12,8 @@
 #   - Earthquakes (USGS, public domain): on every run, so every 30 minutes.
 #     Source and its terms: docs/earthquake-sources.md
 #   - Ports: sea and coast alerts (SACHET) on every run; sea forecast at each port
-#     (Open-Meteo Marine, one request for all ports) every 3 hours. Terms: docs/ports-sources.md
+#     (Open-Meteo Marine, one request for all ports) and recent ship visits (Global Fishing Watch,
+#     needs the GFW_TOKEN secret) every 3 hours. Terms: docs/ports-sources.md
 #   - Forest and farm fires (NASA FIRMS satellite detections): on every run (3 requests;
 #     FIRMS allows 5000 per 10 minutes). Needs the FIRMS_MAP_KEY secret. Terms: docs/fire-sources.md
 # After each run the site is rebuilt and sent to Cloudflare Pages, once the two
@@ -125,7 +126,7 @@ jobs:
       # (the site hides ended alerts and marks a sea forecast older than 12 hours as old).
       - name: Start from the latest ports data
         run: |
-          for f in port-alerts.json port-sea.json; do
+          for f in port-alerts.json port-sea.json port-visits.json; do
             if git show FETCH_HEAD:$f > /tmp/$f 2>/dev/null; then
               cp /tmp/$f web/public/data/$f
               echo "Restored $f from the data branch"
@@ -178,6 +179,15 @@ jobs:
         continue-on-error: true # an Open-Meteo outage keeps the last port-sea.json
         run: node pipeline/port-sea.mjs
 
+      # First runs read one small page only (--pages 1): the file is marked incomplete and the site
+      # shows nothing from it until the output has been checked and this limit is removed.
+      - name: Ports, ship visits (Global Fishing Watch)
+        if: steps.what.outputs.job == 'forecast' || steps.what.outputs.job == 'both'
+        continue-on-error: true # a GFW outage or missing token keeps the last port-visits.json
+        env:
+          GFW_TOKEN: ${{ secrets.GFW_TOKEN }}
+        run: node pipeline/port-visits.mjs --pages 1 --limit 100
+
       - name: Save the data on the data branch
         run: |
           tmp=$(mktemp -d)
@@ -187,6 +197,7 @@ jobs:
           cp web/public/data/earthquakes.json "$tmp/"
           cp web/public/data/fires.json "$tmp/" # fires layer
           cp web/public/data/port-alerts.json web/public/data/port-sea.json "$tmp/" 2>/dev/null || true # ports layer
+          cp web/public/data/port-visits.json "$tmp/" 2>/dev/null || true # ports layer
           cd "$tmp"
           git init -q -b data
           git config user.name "github-actions[bot]"
@@ -196,7 +207,7 @@ jobs:
           if [ -f air-quality.json ]; then git add air-quality.json; fi # air quality
           git add earthquakes.json
           git add fires.json # fires layer
-          for f in port-alerts.json port-sea.json; do if [ -f $f ]; then git add $f; fi; done # ports layer
+          for f in port-alerts.json port-sea.json port-visits.json; do if [ -f $f ]; then git add $f; fi; done # ports layer
           git commit -q -m "Data update $(date -u +%Y-%m-%dT%H:%MZ)"
           git push -q --force "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git" data
 

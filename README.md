@@ -17,6 +17,7 @@ india monitor/
 │   ├── air-quality.mjs    ← air quality (AQI) at CPCB stations, from data.gov.in
 │   ├── port-alerts.mjs    ← sea and coast alerts (SACHET) that cover a port
 │   ├── port-sea.mjs       ← sea forecast at each port, from Open-Meteo Marine
+│   ├── port-visits.mjs    ← recent ship visits at each port, from Global Fishing Watch
 │   └── fires.mjs          ← satellite fire detections over India, from NASA FIRMS
 ├── docs/
 │   ├── India Monitor project draft.docx   ← the original plan
@@ -69,7 +70,7 @@ The `pipeline/` folder next to `web/` holds the small programs that fetch offici
 
 `earthquakes.mjs` gets recent earthquakes in and around India from the USGS feed on every run (every 30 minutes); `earthquakes.json` is kept on the `data` branch too. Source and its terms: `docs/earthquake-sources.md`.
 
-Code: https://github.com/dramaticlove8/india-monitor, licensed **AGPL-3.0**. The licence covers our own code only. Data from others keeps its own licence and credit: map data (udit-001/india-maps-data), Natural Earth, GeoNames (CC BY 4.0), MET Norway (CC BY 4.0), Global Energy Monitor (CC BY 4.0, oil and gas fields), SACHET/NDMA alerts, the LGD district list, OpenStreetMap (ports; `web/public/data/ports.json` is published under the ODbL, the same licence as its OSM source), SFLC.in's Internet Shutdowns Tracker (CC BY-NC-SA 4.0, so `outages.json` is CC BY-NC-SA 4.0 too) and Cloudflare Radar (CC BY-NC 4.0), and Open-Meteo (CC BY 4.0, sea forecast at ports; free plan for non-commercial use only).
+Code: https://github.com/dramaticlove8/india-monitor, licensed **AGPL-3.0**. The licence covers our own code only. Data from others keeps its own licence and credit: map data (udit-001/india-maps-data), Natural Earth, GeoNames (CC BY 4.0), MET Norway (CC BY 4.0), Global Energy Monitor (CC BY 4.0, oil and gas fields), SACHET/NDMA alerts, the LGD district list, OpenStreetMap (ports; `web/public/data/ports.json` is published under the ODbL, the same licence as its OSM source), SFLC.in's Internet Shutdowns Tracker (CC BY-NC-SA 4.0, so `outages.json` is CC BY-NC-SA 4.0 too) and Cloudflare Radar (CC BY-NC 4.0), Open-Meteo (CC BY 4.0, sea forecast at ports; free plan for non-commercial use only), Global Fishing Watch (CC BY-NC 4.0, ship visits at ports; non-commercial use only), the Ministry of Ports, Shipping and Waterways (port names and yearly cargo) and PIB (Hindi port names).
 Earthquake data comes from the U.S. Geological Survey (public domain; credited on the map as USGS asks).
 Fire data comes from NASA FIRMS (NASA's open data policy; credited "NASA FIRMS" with the LANCE acknowledgement, as NASA asks).
 
@@ -145,6 +146,8 @@ Switch on **Ports** in the map's Layers panel (group "Transport and infrastructu
 - Data: `web/public/data/ports.json` (58 ports), made once by `npm run ports` (`web/scripts/prepare-ports.mjs`) from two saved OpenStreetMap downloads in `web/map-source/ports/` (see `SOURCE.md` there). Which OSM features count as ports is a hand list in that script. Positions and the few Hindi names (OSM `name:hi`) come from OSM; nothing is filled in from memory. Sources and their terms: `docs/ports-sources.md`.
 - Deendayal (Kandla) and Visakhapatnam have no named OSM point for the whole port, so their markers sit at a named terminal inside the port, and the card says so.
 - **What is happening at a port** (on its card): official alerts for its district or sea area (weather warnings from `weather.json` plus sea and coast alerts such as high waves, swell surge and tsunami from `port-alerts.json`, both from SACHET, text exactly as issued); the sea forecast nearby (wave height with the WMO sea state word, swell and wind waves, direction, period, sea temperature, highest in the next 24 hours; Open-Meteo Marine, CC BY 4.0, non-commercial, "not for navigation"); and up to 3 stories on the site that name the port. A port with an active alert gets a small amber "!" on its marker. Jobs: `pipeline/port-alerts.mjs` (every run) and `pipeline/port-sea.mjs` (every 3 hours, one request for all ports); both keep the last file if their source fails.
+- **More on the card:** 48-hour wave and tide charts (Open-Meteo; tides "not accurate near the coast"), yearly cargo for the 12 major ports (Ministry's Basic Port Statistics 2024-25, copied into `web/map-source/ports/cargo-bps-2024-25.json`), official Hindi names for the major ports (PIB), and recent ship visits (`pipeline/port-visits.mjs`, Global Fishing Watch, "Powered by Global Fishing Watch", needs the `GFW_TOKEN` secret; shown only once a full run has worked).
+- **Lighthouses:** 186 lighthouses from OpenStreetMap (picked by fixed rules in `prepare-ports.mjs`), with their own marker and a simple card; 13 more fishing harbours.
 
 ## Internet layer
 

@@ -696,6 +696,9 @@ a { color: inherit; }
 .pt__ring { fill: rgb(10 10 10 / 88%); stroke: #2dd4bf; stroke-width: 1.4; }
 .pt--major .pt__ring { stroke-width: 2; }
 .pt--other .pt__ring { fill: #2dd4bf; stroke: #0a0a0a; stroke-width: 1; }
+.pt--light .pt__ring { stroke: #facc15; stroke-width: 1; }
+.pt__tower { fill: #e5e5e5; }
+.pt__lamp { fill: #facc15; }
 .pt__anchor, .pt__eye { fill: none; stroke: #5eead4; stroke-width: 1.5; stroke-linecap: round; }
 .pt__name { font-size: 10px; font-weight: 600; fill: #99f6e4; paint-order: stroke; stroke: #0a0a0a; stroke-width: 3px; stroke-linejoin: round; }
 .pt--major .pt__name { font-weight: 700; }
@@ -716,6 +719,28 @@ a { color: inherit; }
 .pop__ptnews { list-style: none; margin: 0.2rem 0; padding: 0; display: grid; gap: 0.4rem; font-size: 0.85rem; }
 .pop__ptnews span { display: block; color: var(--m-muted); font-size: 0.75rem; }
 .pop__note--old { color: #fbbf24; }
+.pop__ptbars { list-style: none; margin: 0.3rem 0; padding: 0; display: grid; gap: 0.2rem; font-size: 0.78rem; }
+.pop__ptbars li { display: grid; grid-template-columns: 4.2rem 1fr 3rem; align-items: center; gap: 0.4rem; }
+.pop__ptbars span { color: var(--m-muted); }
+.pop__ptbars i { display: block; height: 0.55rem; width: var(--w); background: #2dd4bf; border-radius: 2px; }
+.pop__ptbars b { text-align: right; font-variant-numeric: tabular-nums; }
+.pop__ptbig { margin: 0.2rem 0; font-weight: 600; }
+.pop__ptships b { display: block; font-weight: 600; }
+/* 48-hour wave and tide charts in the port card (our own SVG; the card follows the dark map). */
+.ptc__wrap { display: grid; gap: 0.35rem; margin: 0.45rem 0 0.2rem; }
+.ptc { margin: 0; }
+.ptc figcaption { font-size: 0.72rem; color: var(--m-muted); margin-bottom: 0.1rem; }
+.ptc svg { display: block; width: 100%; height: auto; overflow: visible; }
+.ptc__line { fill: none; stroke-width: 1.6; stroke-linejoin: round; }
+.ptc__line--wave { stroke: #38bdf8; }
+.ptc__line--tide { stroke: #a78bfa; }
+.ptc__area--wave { fill: rgba(56, 189, 248, 0.16); }
+.ptc__dot--wave { fill: #38bdf8; }
+.ptc__dot--tide { fill: #a78bfa; }
+.ptc__day { stroke: rgba(255, 255, 255, 0.14); stroke-dasharray: 2 2; }
+.ptc__now { stroke: #fbbf24; stroke-width: 1; }
+.ptc__lbl, .ptc__val { font-size: 8.5px; fill: var(--m-muted); }
+.ptc__val { fill: currentColor; }
 
 /* ---- Earthquakes layer (quakeLayer.ts). The map is dark in both themes, so these colours are fixed.
    Newer = brighter and more solid; the last hour also pulses. */
