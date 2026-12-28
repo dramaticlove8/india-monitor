@@ -691,6 +691,7 @@ a { color: inherit; }
 
 /* ---- Ports layer (portsLayer.ts). The map is dark in both themes, so these colours are fixed. */
 .pt { cursor: pointer; outline: none; }
+.pt__hit { fill: transparent; stroke: none; } /* invisible, bigger tap area */
 .pt__ring { fill: rgb(10 10 10 / 88%); stroke: #2dd4bf; stroke-width: 1.4; }
 .pt--major .pt__ring { stroke-width: 2; }
 .pt--other .pt__ring { fill: #2dd4bf; stroke: #0a0a0a; stroke-width: 1; }

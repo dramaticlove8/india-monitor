@@ -76,10 +76,14 @@ export function portName(p: Port, lang: Lang): string {
   return lang === 'hi' && p.hi ? p.hi : p.en;
 }
 
+/** Invisible tap area around a map marker (screen pixels), so even the small harbour dots are easy to tap on a phone. */
+const HIT_R = 12;
+
 /** One marker with its (hidden until placed) name. data-pt = index in the ports list. */
 export function portSvg(p: Port, i: number, lang: Lang): string {
   return `<g class="pt pt--${p.kind}" data-pt="${i}" display="none" tabindex="0" role="button"
       aria-label="${esc(portName(p, lang))}, ${esc(t(KIND_KEY[p.kind], lang))}">
+      <circle class="pt__hit" r="${HIT_R}"/>
       ${markShape(p.kind)}
       <text class="pt__name" x="${PORT_R[p.kind] + 3}" dy="0.35em" display="none">${esc(portName(p, lang))}</text>
     </g>`;
