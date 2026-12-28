@@ -1,0 +1,231 @@
+{
+ "sample": false,
+ "generatedAt": "2026-12-28T16:00:00.000Z",
+ "windowDays": 7,
+ "sources": [
+  {
+   "id": "tripura",
+   "state": "TR",
+   "name": "Department of Information and Cultural Affairs, Government of Tripura",
+   "short": "ICA Tripura",
+   "url": "https://ica.tripura.gov.in/press-release",
+   "terms": "https://ica.tripura.gov.in/copyright-policy",
+   "ok": true,
+   "checkedAt": "2026-12-28T16:00:00.000Z",
+   "latest": "2026-12-28"
+  },
+  {
+   "id": "meghalaya",
+   "state": "ML",
+   "name": "Meghalaya Government Portal",
+   "short": "meghalaya.gov.in",
+   "url": "https://meghalaya.gov.in/whats-new/press-releases",
+   "terms": "https://meghalaya.gov.in/termsofuse",
+   "ok": true,
+   "checkedAt": "2026-12-28T16:00:00.000Z",
+   "latest": "2026-12-17"
+  }
+ ],
+ "items": [
+  {
+   "id": "tripura-1gih5wi",
+   "source": "tripura",
+   "state": "TR",
+   "title": "Eng PR # Chief Minister at the MoU Signing Ceremony with IIT Madras and Statement of Intent with Google (4358-26)",
+   "url": "https://ica.tripura.gov.in/sites/default/files/4358-26%20Eng%20PR%20%23%20Chief%20Minister%20at%20the%20MoU%20Signing%20Ceremony%20with%20IIT%20Madras%20and%20Statement%20of%20Intent%20with%20Google.pdf",
+   "date": "2026-12-28"
+  },
+  {
+   "id": "tripura-9bndy1",
+   "source": "tripura",
+   "state": "TR",
+   "title": "Inauguration of two day fish festival at Kumarghat (4356)",
+   "url": "https://ica.tripura.gov.in/sites/default/files/4356_26.pdf",
+   "date": "2026-12-28"
+  },
+  {
+   "id": "tripura-1syzad1",
+   "source": "tripura",
+   "state": "TR",
+   "title": "CM inaugurates Bipul Charu O Kala Utsav at Rabindra Satabarshiki Bhavan (4357-26)",
+   "url": "https://ica.tripura.gov.in/sites/default/files/4357-26%20CM%20inaugurates%20Bipul%20Charu%20O%20Kala%20Utsav%20at%20Rabindra%20Satabarshiki%20Bhavan.pdf",
+   "date": "2026-12-28"
+  },
+  {
+   "id": "tripura-1fj4yuy",
+   "source": "tripura",
+   "state": "TR",
+   "title": "Clarification of news published in Rashtriya Kantha on 22nd December, 2026 (4355)",
+   "url": "https://ica.tripura.gov.in/sites/default/files/4355_26.pdf",
+   "date": "2026-12-28"
+  },
+  {
+   "id": "tripura-1sx02po",
+   "source": "tripura",
+   "state": "TR",
+   "title": "North Tripura District achieved National Jal award in two categories (4353)",
+   "url": "https://ica.tripura.gov.in/sites/default/files/4353_26.pdf",
+   "date": "2026-12-28"
+  },
+  {
+   "id": "tripura-103dlnh",
+   "source": "tripura",
+   "state": "TR",
+   "title": "Press release of Health Deptt. (4352)",
+   "url": "https://ica.tripura.gov.in/sites/default/files/4352_26.pdf",
+   "date": "2026-12-28"
+  },
+  {
+   "id": "tripura-mpihsr",
+   "source": "tripura",
+   "state": "TR",
+   "title": "CM attend MoU signing programme at TIFT (4354)",
+   "url": "https://ica.tripura.gov.in/sites/default/files/4354_26.pdf",
+   "date": "2026-12-28"
+  },
+  {
+   "id": "tripura-79r4la",
+   "source": "tripura",
+   "state": "TR",
+   "title": "English Press Release: CM attend state level inter school band competition (4351)",
+   "url": "https://ica.tripura.gov.in/sites/default/files/4351_26.pdf",
+   "date": "2026-12-28"
+  },
+  {
+   "id": "tripura-9qyjme",
+   "source": "tripura",
+   "state": "TR",
+   "title": "CM attend state level inter school band competition (4350-26)",
+   "url": "https://ica.tripura.gov.in/sites/default/files/4350%3D26.pdf",
+   "date": "2026-12-28"
+  },
+  {
+   "id": "tripura-nqlcl3",
+   "source": "tripura",
+   "state": "TR",
+   "title": "Chief Secretaries Conference in presence of Prime Minister (4349-26)",
+   "url": "https://ica.tripura.gov.in/sites/default/files/4349-26%20Chief%20Secretaries%20Conference%20in%20presence%20of%20Prime%20Minister.pdf",
+   "date": "2026-12-28"
+  },
+  {
+   "id": "tripura-gptomm",
+   "source": "tripura",
+   "state": "TR",
+   "title": "Kokborok Press Release: CM attends centenary celebration programme of Krishnanagar Bani Mandir HS School (4347-26)",
+   "url": "https://ica.tripura.gov.in/sites/default/files/4347%3D26.pdf",
+   "date": "2026-12-28"
+  },
+  {
+   "id": "tripura-e7ncix",
+   "source": "tripura",
+   "state": "TR",
+   "title": "Eng PR # Chief Secretaries Conference in presence of Prime Minister (4348-26)",
+   "url": "https://ica.tripura.gov.in/sites/default/files/4348-26%20Eng%20PR%20%23%20Chief%20Secretaries%20Conference%20in%20presence%20of%20Prime%20Minister.pdf",
+   "date": "2026-12-28"
+  },
+  {
+   "id": "tripura-jytnf3",
+   "source": "tripura",
+   "state": "TR",
+   "title": "Kokborok Press Release : CM attends All Tripura Mega Quiz prog. at Dr. Shyamaprasad Mukherjee Town Hall (4346-26)",
+   "url": "https://ica.tripura.gov.in/sites/default/files/4346%3D26.pdf",
+   "date": "2026-12-28"
+  },
+  {
+   "id": "tripura-swr52",
+   "source": "tripura",
+   "state": "TR",
+   "title": "CM attends All Tripura Mega Quiz prog. at Dr. Shyamaprasad Mukherjee Town Hall (4345-26)",
+   "url": "https://ica.tripura.gov.in/sites/default/files/4345-26%20CM%20attends%20All%20Tripura%20Mega%20Quiz%20prog.%20at%20Dr.%20Shyamaprasad%20Mukherjee%20Town%20Hall.pdf",
+   "date": "2026-12-27"
+  },
+  {
+   "id": "tripura-ek65i5",
+   "source": "tripura",
+   "state": "TR",
+   "title": "Press Meet of Mayor (4344-26)",
+   "url": "https://ica.tripura.gov.in/sites/default/files/4344-26%20Press%20Meet%20of%20Mayor.pdf",
+   "date": "2026-12-27"
+  },
+  {
+   "id": "tripura-15ygszb",
+   "source": "tripura",
+   "state": "TR",
+   "title": "Eng PR # Governor listens to the 141st episode of the Prime Minister's Mann Ki Baat in Udaipur (4343-26)",
+   "url": "https://ica.tripura.gov.in/sites/default/files/4343-26%20Eng%20PR%20%23%20Governor%20listens%20to%20the%20141st%20episode%20of%20the%20Prime%20Minister%27s%20Mann%20Ki%20Baat%20in%20Udaipur.pdf",
+   "date": "2026-12-27"
+  },
+  {
+   "id": "tripura-4hd2i5",
+   "source": "tripura",
+   "state": "TR",
+   "title": "Governor attends Maan Ki Baat prog. at Udaipur (4342-26)",
+   "url": "https://ica.tripura.gov.in/sites/default/files/4342-26%20Governor%20attends%20Maan%20Ki%20Baat%20prog.%20at%20Udaipur.pdf",
+   "date": "2026-12-27"
+  },
+  {
+   "id": "tripura-8c8obi",
+   "source": "tripura",
+   "state": "TR",
+   "title": "CM attends centenary celebration programme of Krishnanagar Bani Mandir HS School (4340)",
+   "url": "https://ica.tripura.gov.in/sites/default/files/4340_26.pdf",
+   "date": "2026-12-26"
+  },
+  {
+   "id": "tripura-115v5dp",
+   "source": "tripura",
+   "state": "TR",
+   "title": "English Press Release : inaugurated and laid foundation stone of various projects at KLS (4341)",
+   "url": "https://ica.tripura.gov.in/sites/default/files/4341_26.pdf",
+   "date": "2026-12-26"
+  },
+  {
+   "id": "tripura-diiqr8",
+   "source": "tripura",
+   "state": "TR",
+   "title": "Governor inaugurated Dance Carnival and Award Programme (4339)",
+   "url": "https://ica.tripura.gov.in/sites/default/files/4339_26.pdf",
+   "date": "2026-12-26"
+  },
+  {
+   "id": "tripura-qwduly",
+   "source": "tripura",
+   "state": "TR",
+   "title": "CM inaugurated and laid foundation stone of various projects at KLS (4337)",
+   "url": "https://ica.tripura.gov.in/sites/default/files/4337_26.pdf",
+   "date": "2026-12-26"
+  },
+  {
+   "id": "tripura-1jq0bo5",
+   "source": "tripura",
+   "state": "TR",
+   "title": "English Press Release : Governor inaugurated Platinum Jubilee Celebration of Surjyamaninagar HS School (4338)",
+   "url": "https://ica.tripura.gov.in/sites/default/files/4338_26.pdf",
+   "date": "2026-12-26"
+  },
+  {
+   "id": "tripura-1x3vfiv",
+   "source": "tripura",
+   "state": "TR",
+   "title": "MLA Ratan Chakraborty inaugurated Christmas Mela at Mariam Nagar (4336)",
+   "url": "https://ica.tripura.gov.in/sites/default/files/4336_26.pdf",
+   "date": "2026-12-26"
+  },
+  {
+   "id": "tripura-14a8ygo",
+   "source": "tripura",
+   "state": "TR",
+   "title": "Governor inaugurated Platinum Jubilee Celebration of Surjyamaninagar HS School (4335)",
+   "url": "https://ica.tripura.gov.in/sites/default/files/4335_26.pdf",
+   "date": "2026-12-26"
+  },
+  {
+   "id": "tripura-1doi29r",
+   "source": "tripura",
+   "state": "TR",
+   "title": "Higher Education Minister inaugurated state level Atal Kabita Utsab (4334-26)",
+   "url": "https://ica.tripura.gov.in/sites/default/files/4334-26%20Higher%20Education%20Minister%20inaugurated%20state%20level%20Atal%20Kabita%20Utsab.pdf",
+   "date": "2026-12-25"
+  }
+ ]
+}

@@ -78,9 +78,10 @@ export const MAP_LAYERS: MapLayer[] = [
   { id: 'elections', group: 'society', ready: false, colour: '#f472b6',
     name: { en: 'Elections', hi: 'चुनाव' },
     about: { en: 'Upcoming polls and results by state', hi: 'राज्यवार आगामी चुनाव और नतीजे' } },
-  { id: 'government', group: 'society', ready: false, colour: '#c084fc',
+  // government updates layer (governmentLayer.ts)
+  { id: 'government', group: 'society', ready: true, colour: '#c084fc',
     name: { en: 'Government updates', hi: 'सरकारी सूचनाएं' },
-    about: { en: 'Official notices by state', hi: 'राज्यवार आधिकारिक सूचनाएं' } },
+    about: { en: 'Official press releases by state, last 7 days', hi: 'राज्यवार आधिकारिक प्रेस विज्ञप्तियां, पिछले 7 दिन' } },
   { id: 'health', group: 'society', ready: false, colour: '#4ade80',
     name: { en: 'Health', hi: 'स्वास्थ्य' },
     about: { en: 'Health alerts and campaigns', hi: 'स्वास्थ्य चेतावनियां और अभियान' } },

@@ -149,6 +149,36 @@ const PAGES: Record<string, Info> = {
           },
         ],
       },
+      // ---- Government updates layer (state press releases)
+      {
+        heading: { en: 'Government updates', hi: 'सरकारी सूचनाएं' },
+        items: [
+          {
+            name: 'Department of Information and Cultural Affairs, Government of Tripura',
+            url: 'https://ica.tripura.gov.in/press-release',
+            terms: 'https://ica.tripura.gov.in/copyright-policy',
+            what: {
+              en: 'Press releases of the Government of Tripura: headline, date and a link to the release, shown exactly as published.',
+              hi: 'त्रिपुरा सरकार की प्रेस विज्ञप्तियां: शीर्षक, तारीख़ और विज्ञप्ति का लिंक, ठीक वैसे ही जैसे जारी हुईं।',
+            },
+          },
+          {
+            name: 'Meghalaya Government Portal',
+            url: 'https://meghalaya.gov.in/whats-new/press-releases',
+            terms: 'https://meghalaya.gov.in/termsofuse',
+            what: {
+              en: 'Press releases of the Government of Meghalaya: headline, release date and a link, shown exactly as published.',
+              hi: 'मेघालय सरकार की प्रेस विज्ञप्तियां: शीर्षक, जारी होने की तारीख़ और लिंक, ठीक वैसे ही जैसे जारी हुईं।',
+            },
+          },
+        ],
+        paragraphs: [
+          {
+            en: 'Both sites let others reproduce their material free of charge, without asking first, if it is accurate and the source is credited. We show the headlines unchanged, never a summary of our own, and every item links to the official release. PIB is not used because its website refuses automated readers, and we never get around a block. Most other states ask for permission by email first, so they are not shown yet. RBI press releases appear in the News layer, so they are not repeated here.',
+            hi: 'दोनों साइटें बिना पूछे अपनी सामग्री मुफ़्त में दोबारा दिखाने देती हैं, अगर वह सही हो और स्रोत का श्रेय दिया जाए। हम शीर्षक बिना बदले दिखाते हैं, अपनी तरफ़ से कोई सार नहीं लिखते, और हर विज्ञप्ति आधिकारिक स्रोत से जुड़ी है। PIB का इस्तेमाल नहीं होता क्योंकि उसकी वेबसाइट स्वचालित पाठकों को मना करती है, और हम कभी कोई रोक नहीं तोड़ते। ज़्यादातर दूसरे राज्य पहले ईमेल से अनुमति मांगते हैं, इसलिए वे अभी नहीं दिखाए गए। RBI की प्रेस विज्ञप्तियां ख़बरों की परत में आती हैं, इसलिए यहां दोहराई नहीं जातीं।',
+          },
+        ],
+      },
       // ---- Earthquakes layer (USGS)
       {
         heading: { en: 'Earthquakes', hi: 'भूकंप' },
@@ -412,6 +442,12 @@ const PAGES: Record<string, Info> = {
             name: 'Railway and flight sources: terms and credit',
             url: `${REPO}/blob/main/docs/rail-flight-sources.md`,
             what: { en: 'Which railway and flight sources we checked, and why there are no live trains or flights.', hi: 'हमने रेल और उड़ानों के कौन-से स्रोत जांचे, और लाइव ट्रेनें या उड़ानें क्यों नहीं हैं (अंग्रेज़ी में)।' },
+          },
+          // government updates layer
+          {
+            name: 'Government sources: terms and reasons',
+            url: `${REPO}/blob/main/docs/government-sources.md`,
+            what: { en: 'Every official source checked for the Government updates layer (PIB, Gazette, MyGov, each state), its terms and why it is or is not used.', hi: 'सरकारी सूचनाओं की परत के लिए जांचा गया हर आधिकारिक स्रोत (PIB, गज़ट, MyGov, हर राज्य), उसकी शर्तें और वह क्यों इस्तेमाल होता है या नहीं (अंग्रेज़ी में)।' },
           },
         ],
       },

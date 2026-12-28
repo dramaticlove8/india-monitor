@@ -11,6 +11,7 @@ import { esc, formatTime, safeUrl } from '../lib/html';
 import { pick, t, topicName } from '../lib/i18n';
 import { countByState } from './indiaMap';
 import { internetLayer } from './internetLayer';
+import { governmentLayer, governmentShell } from './governmentLayer'; // government updates layer
 import { MAP_LAYERS, bindLayersControl, layerOn, layersControl } from './mapLayers';
 import {
   BADGE, activeWarnings, badgeSvg, badgeWidth, isStale, levelRank, loadWeather, topLevel, warnLegend, warnPop,
@@ -151,6 +152,7 @@ export function liveMapShell(data: AppData, lang: Lang): string {
         <p class="livemap__wxsrc livemap__portsrc"></p>
       </div>
       <div class="livemap__net" hidden></div>
+      ${governmentShell(lang) /* government updates layer */}
       <div class="livemap__og" hidden>
         ${ogLegend(lang)}
         <p class="livemap__ogsrc"></p>
@@ -456,6 +458,20 @@ export async function mountLiveMap(
   // ---- Internet layer (internetLayer.ts): states the source names, plus a national notice under the map
   const net = internetLayer({
     section, group: svgEl.querySelector<SVGGElement>('.layer-internet')!, features, path, lang,
+    onDrawn: () => scheduleUpdate(),
+    openPop: (html, el) => {
+      hideTip();
+      clearActive();
+      pop.innerHTML = html;
+      pop.hidden = false;
+      pop.querySelector<HTMLButtonElement>('.pop__close')!.focus();
+      el?.classList.add('is-active');
+    },
+  });
+
+  // ---- Government updates layer (governmentLayer.ts): a notice icon on each state with a source
+  const gov = governmentLayer({
+    section, group: svgEl.querySelector<SVGGElement>('.layer-government')!, features, path, lang,
     onDrawn: () => scheduleUpdate(),
     openPop: (html, el) => {
       hideTip();
@@ -875,6 +891,7 @@ export async function mountLiveMap(
     const s = 1 / px; // map units per screen pixel: keeps markers and text a fixed screen size
     const k = transform.k;
     net.resize(s / k);
+    gov.resize(s / k); // government updates layer
     const rect = svgEl.getBoundingClientRect();
     const viewW = rect.width;
     const viewH = rect.height;
@@ -1149,6 +1166,7 @@ export async function mountLiveMap(
   ensurePorts();
   ensureOilGas();
   net.sync();
+  gov.sync(); // government updates layer
   air.sync(); // air quality layer
   fires.sync(); // fires layer
   gas.sync(); // gas pipelines & LNG layer
@@ -1163,6 +1181,7 @@ export async function mountLiveMap(
     ensurePorts();
     ensureOilGas();
     net.sync();
+    gov.sync(); // government updates layer
     air.sync(); // air quality layer
     fires.sync(); // fires layer
     gas.sync(); // gas pipelines & LNG layer
@@ -1221,6 +1240,7 @@ export async function mountLiveMap(
       const n = counts.get(code) ?? 0;
       html = `<strong>${esc(s ? pick(s.name, lang) : code)}</strong><span>${n} ${esc(t(n === 1 ? 'storyCountOne' : 'storiesCount', lang))}${alertStates.has(code) ? ` · ⚠ ${esc(t('alertTitle', lang))}` : ''}</span>`;
     }
+    if (!html && !dotId) html = gov.tip(target); // government updates layer
     if (!html && !dotId) html = net.tip(target);
     if (!html && country) {
       const name = neighbourNames.get(country);
@@ -1378,6 +1398,7 @@ export async function mountLiveMap(
       target.closest('.wxw-d')!.classList.add('is-active');
       return;
     }
+    if (gov.activate(target)) return; // government updates layer
     if (net.activate(target)) return;
     const code = target.closest('.st')?.getAttribute('data-code');
     const inDistrict = at && code ? districtAt(at.x, at.y) : null;

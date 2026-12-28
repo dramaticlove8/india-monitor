@@ -16,6 +16,8 @@
 #     needs the GFW_TOKEN secret) every 3 hours. Terms: docs/ports-sources.md
 #   - Forest and farm fires (NASA FIRMS satellite detections): on every run (3 requests;
 #     FIRMS allows 5000 per 10 minutes). Needs the FIRMS_MAP_KEY secret. Terms: docs/fire-sources.md
+#   - Government updates (state press release lists: Tripura, Meghalaya): every 3 hours
+#     (one page per source). Terms: docs/government-sources.md
 # After each run the site is rebuilt and sent to Cloudflare Pages, once the two
 # Cloudflare secrets exist (see docs/hosting.md). Until then the data is still
 # refreshed and kept on the `data` branch.
@@ -113,6 +115,15 @@ jobs:
             echo "Restored air-quality.json from the data branch"
           fi
 
+      # Government updates layer: start from the last saved file, so releases that moved off the
+      # sources' first page, and a failed source's last releases, are kept (runs every 3 hours).
+      - name: Start from the latest government updates
+        run: |
+          if git show FETCH_HEAD:government.json > /tmp/government.json 2>/dev/null; then
+            cp /tmp/government.json web/public/data/government.json
+            echo "Restored government.json from the data branch"
+          fi
+
       # Fires: start from the last saved file, so a failed update keeps the last detections
       # (the site marks fire data older than 6 hours as old).
       - name: Start from the latest fire data
@@ -186,6 +197,12 @@ jobs:
           GFW_TOKEN: ${{ secrets.GFW_TOKEN }}
         run: node pipeline/port-visits.mjs
 
+      # Government updates layer
+      - name: Government updates (Tripura, Meghalaya press releases)
+        if: steps.what.outputs.job == 'forecast' || steps.what.outputs.job == 'both'
+        continue-on-error: true # a state site outage keeps the last government.json
+        run: node pipeline/government.mjs
+
       - name: Save the data on the data branch
         run: |
           tmp=$(mktemp -d)
@@ -196,6 +213,7 @@ jobs:
           cp web/public/data/fires.json "$tmp/" # fires layer
           cp web/public/data/port-alerts.json web/public/data/port-sea.json "$tmp/" 2>/dev/null || true # ports layer
           cp web/public/data/port-visits.json "$tmp/" 2>/dev/null || true # ports layer
+          cp web/public/data/government.json "$tmp/" 2>/dev/null || true # government updates layer
           cd "$tmp"
           git init -q -b data
           git config user.name "github-actions[bot]"
@@ -206,6 +224,7 @@ jobs:
           git add earthquakes.json
           git add fires.json # fires layer
           for f in port-alerts.json port-sea.json port-visits.json; do if [ -f $f ]; then git add $f; fi; done # ports layer
+          if [ -f government.json ]; then git add government.json; fi # government updates layer
           git commit -q -m "Data update $(date -u +%Y-%m-%dT%H:%MZ)"
           git push -q --force "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git" data
 

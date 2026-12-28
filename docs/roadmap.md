@@ -79,6 +79,11 @@ Follows the build plan in the project draft. Tick items as they are done.
   - [x] Map layer: states shaded (ongoing / ended in the last 7 days) with an icon, tap card with the source's own words and link, national/network notice under the map, legend and source line, English and Hindi
   - [ ] Cloudflare Radar token added as a GitHub secret by the owner (until then only SFLC.in is read)
   - [ ] Later: ask IODA (Georgia Tech) for permission to show its state-level signals
+- [ ] Government updates layer
+  - [x] Sources checked (`docs/government-sources.md`): PIB allows reuse but blocks automated readers; Gazette, MyGov not usable; Tripura and Meghalaya allow reuse without asking; most states need emailed permission
+  - [x] Job `pipeline/government.mjs` (Tripura + Meghalaya press release lists, page 1, every 3 hours) → `government.json`
+  - [x] Map layer: purple notice icon with count per state (hollow when nothing in 7 days), tap card with exact headlines and links by date, key and source line, English and Hindi
+  - [ ] Later: more states if the owner emails for permission (Madhya Pradesh has Hindi and English RSS; Punjab has a clean list); PIB only if PIB allows automated reading
 - [ ] Oil & gas fields layer (was "Oil & gas")
   - [x] Sources checked (`docs/oil-gas-sources.md`): OpenStreetMap too thin for platforms; ONGC does not allow reuse; GEM's tracker (CC BY 4.0) chosen for named fields
   - [x] `npm run oilgas` makes `oil-gas.json` from GEM's March 2026 release: 27 fields (17 offshore, 10 onshore)

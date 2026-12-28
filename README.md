@@ -44,6 +44,7 @@ india monitor/
     │       ├── weather.json   ← weather badges for the map (SAMPLE now; see "Weather layer" below)
     │       ├── ports.json     ← seaports for the Ports layer (made by `npm run ports` from OpenStreetMap; ODbL; don't edit)
     │       ├── outages.json   ← internet shutdowns and outages (see "Internet layer" below)
+    │       ├── government.json ← recent state government press releases (see "Government updates layer" below)
     │       ├── oil-gas.json   ← oil and gas fields for the map (made by `npm run oilgas` from GEM; see "Oil & gas fields layer")
     │       ├── gas-routes.json ← gas, oil and LPG pipelines and LNG terminals (made by `npm run gasroutes` from GEM; see "Oil & gas pipelines layer")
     │       ├── industry.json  ← steel, cement and chemical plants (made by `npm run industry` from GEM; see "Heavy industry layer")
@@ -62,6 +63,7 @@ india monitor/
         │   ├── weatherLayer.ts ← the Weather layer: badges, icons, detail card
         │   ├── portsLayer.ts ← the Ports layer: anchor markers, card, key
         │   ├── internetLayer.ts ← the Internet layer: shaded states, icons, card, national notice
+        │   ├── governmentLayer.ts ← the Government updates layer: notice icons, card, key (CSS in styles/government.css)
         │   ├── oilGasLayer.ts ← the Oil & gas fields layer: markers, card, key
         │   ├── gasRoutesLayer.ts ← the Oil & gas pipelines layer: lines, terminals, card, key, state panel
         │   ├── industryLayer.ts ← the Heavy industry layer: plant signs, names, card, key (CSS in styles/industry.css)
@@ -166,6 +168,14 @@ Switch on **Internet** in the map's Layers panel (under Transport and infrastruc
 - **We never add a cause.** The card shows only the source's own words: SFLC.in's description and its "Preventive"/"Reactive" label, or Cloudflare Radar's own cause label (for example "Government directed"), marked as that source's label.
 - Sources, both non-commercial licences with credit (details: `docs/outage-sources.md`): **SFLC.in Internet Shutdowns Tracker** (ordered shutdowns, state and district; built from news reports and orders, so new entries can be days late; an entry stays "ongoing" while SFLC.in lists it as "Active", and the card says so) and **Cloudflare Radar** (confirmed outages, mostly country and network level; needs the free read-only `CLOUDFLARE_RADAR_TOKEN` GitHub secret, otherwise it is skipped and marked "not checked this time"). IODA (Georgia Tech) would give state-level signals but needs permission.
 - Data: `web/public/data/outages.json`, written by `pipeline/outages.mjs` on every scheduled run and fetched only when someone switches the layer on.
+
+## Government updates layer
+
+Switch on **Government updates** in the Layers panel (group "Politics and society"). It shows official press releases from the last 7 days, placed on the state whose government issued them.
+
+- Each state with a source gets a small **purple notice icon** (a page with a folded corner) with the number of releases. A **hollow, dashed icon** means the source was checked but has nothing from the last 7 days. Tap one for a card listing the releases by date: **each headline exactly as the government published it**, linking to the official release. We never write a summary of our own and never translate.
+- Sources now (details and every source checked: `docs/government-sources.md`): **Tripura** (Department of Information and Cultural Affairs) and **Meghalaya** (Government Portal). Both allow reuse without asking, with credit. **PIB is not used**: its website refuses automated readers, and we never get around a block. MyGov bans bots, the Gazette has no list a job can read, and most other states ask for permission by email first. RBI is already in the News layer, so it is not repeated.
+- Data: `web/public/data/government.json`, written by `pipeline/government.mjs` every 3 hours and fetched only when someone switches the layer on.
 
 ## Oil & gas fields layer
 

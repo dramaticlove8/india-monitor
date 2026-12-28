@@ -107,6 +107,24 @@ Test without the internet on files already on disk (`sflc-list.html`, optional `
 node pipeline/outages.mjs --offline C:\path\to\files --out C:\path\to\copy-of-outages.json --now 2026-12-28T06:00:00Z
 ```
 
+## government.mjs
+
+Recent state government press releases → `web/public/data/government.json` (Government updates layer). Sources and why: [docs/government-sources.md](../docs/government-sources.md).
+
+```powershell
+node pipeline/government.mjs
+```
+
+1. Reads page 1 of each press release list once per run (every 3 hours on GitHub), with a User-Agent that names this project: **Tripura** (ica.tripura.gov.in/press-release) and **Meghalaya** (meghalaya.gov.in/whats-new/press-releases). Both allow reuse without asking, with credit.
+2. Keeps each release's headline exactly as published (only HTML entities and spacing are cleaned), its date and its own link. The state is the state that issued it, never a guess from the text.
+3. Keeps releases dated in the last 7 days (India dates), at most 40 per source, including last run's releases that have moved off page 1. If a source fails, its releases from the last real run are kept and the failure is noted in `sources`.
+
+Test without the internet on saved pages (`tripura.html`, `meghalaya.html` in one folder):
+
+```powershell
+node pipeline/government.mjs --offline C:\path\to\files --out C:\path\to\copy-of-government.json --now 2026-12-28T16:00:00Z
+```
+
 ## fires.mjs
 
 Satellite fire detections over India → `web/public/data/fires.json`. Source and why: [docs/fire-sources.md](../docs/fire-sources.md).
