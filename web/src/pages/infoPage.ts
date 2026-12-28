@@ -538,6 +538,16 @@ const PAGES: Record<string, Info> = {
               hi: 'रेल और उड़ानें परत: नियमित उड़ानों वाले भारत के हवाई अड्डे (नाम, IATA/ICAO कोड, शहर, ऊंचाई)। सार्वजनिक डोमेन। तय जगहें: लाइव उड़ानें या देरी नहीं।',
             },
           },
+          // elections layer
+          {
+            name: 'Election Commission of India (ECI)',
+            url: 'https://www.eci.gov.in/term-of-houses',
+            terms: 'https://www.eci.gov.in/terms-and-conditions',
+            what: {
+              en: 'Elections layer: each state assembly’s term and seats, announced poll schedules and bye-elections (checked every 3 hours), and seats won by each party at the last general election, from ECI’s statistical reports, with party names as ECI writes them. Facts are reused with credit and a link; ECI’s logo and design are not used. ECI does not say who forms the government, so neither do we.',
+              hi: 'चुनाव परत: हर राज्य विधानसभा का कार्यकाल और सीटें, घोषित चुनाव कार्यक्रम और उपचुनाव (हर 3 घंटे में जांचे जाते हैं), और पिछले आम चुनाव में हर दल की जीती सीटें, ECI की सांख्यिकीय रिपोर्टों से; दलों के नाम वैसे ही, जैसे ECI लिखता है। तथ्य श्रेय और लिंक के साथ लिए गए हैं; ECI का लोगो और डिज़ाइन इस्तेमाल नहीं होता। सरकार कौन बनाता है, यह ECI नहीं बताता, इसलिए हम भी नहीं।',
+            },
+          },
         ],
       },
       {
@@ -619,6 +629,12 @@ const PAGES: Record<string, Info> = {
             name: 'Government sources: terms and reasons',
             url: `${REPO}/blob/main/docs/government-sources.md`,
             what: { en: 'Every official source checked for the Government updates layer (PIB, Gazette, MyGov, each state), its terms and why it is or is not used.', hi: 'सरकारी सूचनाओं की परत के लिए जांचा गया हर आधिकारिक स्रोत (PIB, गज़ट, MyGov, हर राज्य), उसकी शर्तें और वह क्यों इस्तेमाल होता है या नहीं (अंग्रेज़ी में)।' },
+          },
+          // elections layer
+          {
+            name: 'Election sources: terms and checks',
+            url: `${REPO}/blob/main/docs/election-sources.md`,
+            what: { en: 'What ECI allows, which other sources we checked, and how the map stays neutral.', hi: 'ECI क्या अनुमति देता है, हमने और कौन-से स्रोत जांचे, और नक्शा निष्पक्ष कैसे रहता है (अंग्रेज़ी में)।' },
           },
         ],
       },

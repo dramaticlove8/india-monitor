@@ -1,0 +1,85 @@
+/* Elections layer (components/electionsLayer.ts).
+   The map box is dark in both themes (rule 9), so these colours are fixed.
+   One colour only, the layer's pink (#f472b6), in neutral shades: ECI publishes no party colours,
+   and a shade says only how near a poll is, never who won.
+   Distinct from the other state shadings: alerts are solid official colours, the internet layer is
+   magenta with diagonal hatching; here polls are pink with a solid border (cross-hatched while polling),
+   and assemblies whose term ends soon are pink dots with a dashed border. */
+.livemap { --el: #f472b6; --el-light: #fbcfe8; --el-dark: #3b0f24; }
+
+.el-st { cursor: pointer; outline: none; stroke: var(--el); stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+.el-st--announced { fill: rgba(244, 114, 182, 0.28); stroke-width: 2; }
+.el-st--polling { fill: url(#el-cross); stroke-width: 2.6; }
+.el-st--counted { fill: rgba(244, 114, 182, 0.14); stroke-width: 1.4; }
+.el-st--due { fill: url(#el-dots); stroke-width: 1.6; stroke-dasharray: 5 3; }
+.el-pat { stroke: var(--el); stroke-width: 2; opacity: 0.75; }
+.el-patdot { fill: var(--el); opacity: 0.85; }
+.el-st:hover, .el-st:focus-visible, .el-st.is-active { stroke: var(--el-light); stroke-width: 3; }
+
+/* The tag: a dark pill with a pink outline, a ballot box and a date or year */
+.el-tag { cursor: pointer; outline: none; }
+.el-tag__bg { fill: var(--el-dark); stroke: var(--el); stroke-width: 1; }
+.el-tag__t { font-size: 9px; font-weight: 700; fill: var(--el-light); font-variant-numeric: tabular-nums; pointer-events: none; }
+.el-ic { fill: none; stroke: var(--el); stroke-width: 1.3; stroke-linejoin: round; stroke-linecap: round; }
+.el-tag--none .el-tag__bg { stroke-dasharray: 2 1.5; stroke: #c06090; }
+.el-tag--none .el-tag__t { fill: #e8b4cf; }
+.el-tag--polling .el-tag__bg, .el-tag--announced .el-tag__bg { fill: var(--el); }
+.el-tag--polling .el-tag__t, .el-tag--announced .el-tag__t { fill: #0a0a0a; }
+.el-tag--polling .el-ic, .el-tag--announced .el-ic { stroke: #0a0a0a; }
+.el-tag:hover .el-tag__bg, .el-tag:focus-visible .el-tag__bg, .el-tag.is-active .el-tag__bg { stroke: #ffffff; stroke-width: 1.6; stroke-dasharray: none; }
+/* A bye-election in the state: a small ring at the tag's right end */
+.el-bye { fill: var(--el-dark); stroke: var(--el-light); stroke-width: 1.4; }
+
+/* Key, notices, table and source under the map (inside the always-dark map box) */
+.livemap__el {
+  margin: 0; padding: 0.5rem 1rem 0; display: flex; flex-wrap: wrap; align-items: center; gap: 0.3rem 1rem;
+  font-size: 0.74rem; color: var(--m-muted);
+}
+.livemap__el[hidden] { display: none; }
+.livemap__el ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 0.3rem 0.8rem; }
+.livemap__el li { display: inline-flex; align-items: center; gap: 0.35rem; }
+.livemap__el li svg { width: 16px; height: 16px; flex: none; overflow: visible; }
+.livemap__el li svg.el-keytag { width: 44px; }
+.livemap__el li .el-st { stroke-width: 1.4; }
+.livemap__elhead { font-weight: 700; }
+.livemap__elnow { flex-basis: 100%; color: var(--m-text); }
+.livemap__elnow p { margin: 0.2rem 0; }
+.livemap__elnone { color: var(--m-muted); }
+.livemap__elbye { font-size: 0.72rem; color: var(--m-muted); }
+.livemap__elnote { flex-basis: 100%; margin: 0; font-size: 0.76rem; color: #b5b5b5; }
+.livemap__elsrc { flex-basis: 100%; margin: 0 0 0.3rem; }
+.livemap__el a { color: var(--m-dot); text-decoration: none; }
+.livemap__elrow {
+  font: inherit; color: var(--m-text); background: transparent; border: 0; border-bottom: 1px dotted var(--el);
+  padding: 0.1rem 0; margin: 0.1rem 0; min-height: 24px; cursor: pointer;
+}
+.livemap__elrow:hover, .livemap__elrow:focus-visible { color: var(--el-light); }
+
+.livemap__elall { flex-basis: 100%; }
+.livemap__elall summary { cursor: pointer; color: var(--m-text); font-weight: 600; padding: 0.2rem 0; min-height: 24px; }
+.livemap__eltable { max-height: 18rem; overflow: auto; margin-top: 0.3rem; }
+.livemap__eltable table { border-collapse: collapse; width: 100%; font-size: 0.74rem; }
+.livemap__eltable th, .livemap__eltable td { text-align: left; padding: 0.2rem 0.5rem 0.2rem 0; border-bottom: 1px solid var(--m-line); white-space: nowrap; }
+.livemap__eltable th { color: var(--m-muted); font-weight: 600; position: sticky; top: 0; background: var(--m-panel, #141414); }
+.livemap__eltable tbody tr { cursor: pointer; color: var(--m-text); }
+.livemap__eltable tbody tr:hover, .livemap__eltable tbody tr:focus-visible { background: rgba(244, 114, 182, 0.1); outline: none; }
+
+/* Status chips (key rows, card) */
+.el-chip, .pop__chips .el-chip { display: inline-block; border-radius: 999px; padding: 0.02rem 0.5rem; font-size: 0.7rem; border: 1px solid var(--el); color: var(--el-light); }
+.pop__chips .el-chip--polling, .el-chip--polling, .pop__chips .el-chip--announced, .el-chip--announced { background: var(--el); color: #0a0a0a; }
+.pop__chips .el-chip--due, .el-chip--due { border-style: dashed; }
+.pop__chips .el-chip--none, .el-chip--none { border-color: var(--m-line); color: var(--m-muted); }
+.el-chip--bye { border-color: var(--el-light); }
+
+/* The card */
+.elc p { margin: 0.3rem 0; }
+.elc__poll { border-left: 2px solid var(--el); padding-left: 0.5rem; margin: 0.4rem 0; }
+.elc__poll--bye { border-left-style: dashed; }
+.elc__poll ul { margin: 0.2rem 0; padding-left: 1rem; }
+.elc__what { font-weight: 700; color: var(--el-light); }
+.elc__title { font-size: 0.78rem; color: var(--m-muted); }
+.elc__list { list-style: none; margin: 0.2rem 0; padding: 0; }
+.elc__list li { display: flex; justify-content: space-between; gap: 0.8rem; padding: 0.12rem 0; border-bottom: 1px solid var(--m-line); }
+.elc__list small { color: var(--m-muted); }
+.elc__n { font-weight: 700; font-variant-numeric: tabular-nums; }
+.elc__note { font-size: 0.74rem; color: var(--m-muted); }

@@ -135,6 +135,12 @@ Follows the build plan in the project draft. Tick items as they are done.
   - [x] Map: orange price tags (P / D in ₹ a litre) at the 4 metros, small ₹ tag where crowded, tap card with vegetables in ₹ a kg, key, credits, English and Hindi
   - [x] Chennai: Koyambedu is not in the Agmarknet data; Chennai uses farmers' markets (Uzhavar Sandhai) inside the city (Ambattur, then Pallavaram, Nanganallur, Medavakkam, Jameenrayapettai), clearly labelled (owner's choice, 28 Dec 2026)
   - [ ] Later: more cities; DoCA retail prices only with emailed permission
+- [x] Elections layer (28 Dec 2026)
+  - [x] Sources checked (`docs/election-sources.md`): ECI (facts with credit and link; no reuse policy beyond its app terms), PIB (free with credit, for checking dates only); data.gov.in has no assembly results; TCPD/Lok Dhaba unreachable, not used
+  - [x] `pipeline/elections.mjs` (every 3 hours): assembly terms, announced poll schedules and bye-elections from ECI's own data feed
+  - [x] `pipeline/election-results.mjs` (by hand, after each election): seats won by party from ECI's statistical reports, all 31 assemblies
+  - [x] Map layer: states shaded by status in one neutral pink (polling, announced, result declared, term ends within 6 months), tags with next poll date or last election year, card with schedule and seats won, table of all assemblies, English and Hindi; no party colours, no "won the state"
+  - [ ] Later: re-run `election-results.mjs` after each new assembly result; state page panel
 - [x] Air quality layer (CPCB on data.gov.in, GODL; terms in `docs/air-quality-sources.md`)
   - [x] Licence and terms read (GODL: any lawful use, credit required, no endorsement)
   - [x] Job `pipeline/air-quality.mjs`: all stations, AQI = highest pollutant sub-index (needs 3 pollutants incl. PM2.5 or PM10), readings over 6 h dropped; key only from the `DATA_GOV_IN_KEY` secret. First live run 28 Dec 2026 (00:00 IST readings): 547 stations, 525 shown

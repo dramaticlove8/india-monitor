@@ -76,9 +76,10 @@ export const MAP_LAYERS: MapLayer[] = [
     name: { en: 'Methane plumes', hi: 'मीथेन उत्सर्जन' },
     about: { en: 'Big methane leaks seen by satellites (UNEP)', hi: 'उपग्रहों से दिखे बड़े मीथेन रिसाव (UNEP)' } },
 
-  { id: 'elections', group: 'society', ready: false, colour: '#f472b6',
+  // elections layer (electionsLayer.ts)
+  { id: 'elections', group: 'society', ready: true, colour: '#f472b6',
     name: { en: 'Elections', hi: 'चुनाव' },
-    about: { en: 'Upcoming polls and results by state', hi: 'राज्यवार आगामी चुनाव और नतीजे' } },
+    about: { en: 'Assembly polls and latest results by state (ECI)', hi: 'राज्यवार विधानसभा चुनाव और पिछले नतीजे (ECI)' } },
   // government updates layer (governmentLayer.ts)
   { id: 'government', group: 'society', ready: true, colour: '#c084fc',
     name: { en: 'Government updates', hi: 'सरकारी सूचनाएं' },

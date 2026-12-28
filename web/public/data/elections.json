@@ -1,0 +1,2050 @@
+{
+ "sample": false,
+ "generatedAt": "2026-12-28T15:59:37.087Z",
+ "recentDays": 30,
+ "credit": "Source: Election Commission of India (eci.gov.in). Party names as ECI writes them.",
+ "resultsReadOn": "2026-12-28",
+ "resultsSourceUrl": "https://www.eci.gov.in/statistical-reports",
+ "sources": [
+  {
+   "id": "terms",
+   "name": "ECI: Terms of the Houses",
+   "url": "https://www.eci.gov.in/term-of-the-houses",
+   "ok": true,
+   "checkedAt": "2026-12-28T15:59:37.087Z"
+  },
+  {
+   "id": "general",
+   "name": "ECI: Assembly elections",
+   "url": "https://www.eci.gov.in/assembly-elections-new",
+   "ok": true,
+   "checkedAt": "2026-12-28T15:59:37.087Z"
+  },
+  {
+   "id": "bye",
+   "name": "ECI: Bye-elections",
+   "url": "https://www.eci.gov.in/bye-elections",
+   "ok": true,
+   "checkedAt": "2026-12-28T15:59:37.087Z"
+  }
+ ],
+ "states": {
+  "AP": {
+   "termFrom": "2024-06-21",
+   "termTo": "2029-06-20",
+   "seats": 175,
+   "last": {
+    "year": 2024,
+    "url": "https://www.eci.gov.in/statistical-report/ae/2024/2",
+    "seats": 175,
+    "parties": [
+     {
+      "abbr": "TDP",
+      "name": "Telugu Desam",
+      "type": "state",
+      "contested": 144,
+      "won": 135,
+      "votePct": 46.1
+     },
+     {
+      "abbr": "JnP",
+      "name": "Janasena Party",
+      "type": "registered",
+      "contested": 21,
+      "won": 21,
+      "votePct": 6.95
+     },
+     {
+      "abbr": "YSRCP",
+      "name": "Yuvajana Sramika Rythu Congress Party",
+      "type": "state",
+      "contested": 175,
+      "won": 11,
+      "votePct": 39.81
+     },
+     {
+      "abbr": "BJP",
+      "name": "Bharatiya Janata Party",
+      "type": "national",
+      "contested": 10,
+      "won": 8,
+      "votePct": 2.86
+     }
+    ]
+   }
+  },
+  "AR": {
+   "termFrom": "2024-06-14",
+   "termTo": "2029-06-13",
+   "seats": 60,
+   "last": {
+    "year": 2024,
+    "url": "https://www.eci.gov.in/statistical-report/ae/2024/3",
+    "seats": 50,
+    "notCounted": {
+     "seats": 10,
+     "unopposed": true
+    },
+    "parties": [
+     {
+      "abbr": "BJP",
+      "name": "Bharatiya Janata Party",
+      "type": "national",
+      "contested": 50,
+      "won": 36,
+      "votePct": 54.93
+     },
+     {
+      "abbr": "NPEP",
+      "name": "National People's Party",
+      "type": "national",
+      "contested": 20,
+      "won": 5,
+      "votePct": 16.22
+     },
+     {
+      "abbr": "NCP",
+      "name": "Nationalist Congress Party",
+      "type": "state-other",
+      "contested": 15,
+      "won": 3,
+      "votePct": 10.5
+     },
+     {
+      "abbr": "IND",
+      "name": null,
+      "type": "independent",
+      "contested": 13,
+      "won": 3,
+      "votePct": 4.66
+     },
+     {
+      "abbr": "PPA",
+      "name": "People's Party Of Arunachal",
+      "type": "state",
+      "contested": 11,
+      "won": 2,
+      "votePct": 7.29
+     },
+     {
+      "abbr": "INC",
+      "name": "Indian National Congress",
+      "type": "national",
+      "contested": 19,
+      "won": 1,
+      "votePct": 5.59
+     }
+    ]
+   }
+  },
+  "AS": {
+   "termFrom": "2026-05-21",
+   "termTo": "2031-05-20",
+   "seats": 126,
+   "last": {
+    "year": 2026,
+    "url": "https://www.eci.gov.in/statistical-report/ae/2026/23",
+    "seats": 126,
+    "parties": [
+     {
+      "abbr": "BJP",
+      "name": "Bharatiya Janata Party",
+      "type": "national",
+      "contested": 90,
+      "won": 82,
+      "votePct": 38.29
+     },
+     {
+      "abbr": "INC",
+      "name": "Indian National Congress",
+      "type": "national",
+      "contested": 99,
+      "won": 19,
+      "votePct": 30.21
+     },
+     {
+      "abbr": "AGP",
+      "name": "Asom Gana Parishad",
+      "type": "state",
+      "contested": 26,
+      "won": 10,
+      "votePct": 6.56
+     },
+     {
+      "abbr": "BOPF",
+      "name": "Bodoland Peoples Front",
+      "type": "state",
+      "contested": 11,
+      "won": 10,
+      "votePct": 3.77
+     },
+     {
+      "abbr": "AIUDF",
+      "name": "All India United Democratic Front",
+      "type": "state",
+      "contested": 30,
+      "won": 2,
+      "votePct": 5.53
+     },
+     {
+      "abbr": "RJRD",
+      "name": "Raijor Dal",
+      "type": "registered",
+      "contested": 13,
+      "won": 2,
+      "votePct": 2.72
+     },
+     {
+      "abbr": "AITC",
+      "name": "All India Trinamool Congress",
+      "type": "state-other",
+      "contested": 22,
+      "won": 1,
+      "votePct": 0.9
+     }
+    ]
+   }
+  },
+  "BR": {
+   "termFrom": "2025-12-01",
+   "termTo": "2030-11-30",
+   "seats": 243,
+   "last": {
+    "year": 2025,
+    "url": "https://www.eci.gov.in/statistical-report/ae/2025/16",
+    "seats": 243,
+    "parties": [
+     {
+      "abbr": "BJP",
+      "name": "Bharatiya Janata Party",
+      "type": "national",
+      "contested": 101,
+      "won": 89,
+      "votePct": 20.45
+     },
+     {
+      "abbr": "JD(U)",
+      "name": "Janata Dal (united)",
+      "type": "state",
+      "contested": 101,
+      "won": 85,
+      "votePct": 19.61
+     },
+     {
+      "abbr": "RJD",
+      "name": "Rashtriya Janata Dal",
+      "type": "state",
+      "contested": 143,
+      "won": 25,
+      "votePct": 23.42
+     },
+     {
+      "abbr": "LJPRV",
+      "name": "Lok Janshakti Party (ram Vilas)",
+      "type": "state",
+      "contested": 28,
+      "won": 19,
+      "votePct": 5.07
+     },
+     {
+      "abbr": "INC",
+      "name": "Indian National Congress",
+      "type": "national",
+      "contested": 61,
+      "won": 6,
+      "votePct": 8.87
+     },
+     {
+      "abbr": "AIMIM",
+      "name": "All India Majlis-e-ittehadul Muslimeen",
+      "type": "state-other",
+      "contested": 28,
+      "won": 5,
+      "votePct": 1.89
+     },
+     {
+      "abbr": "HAMS",
+      "name": "Hindustani Awam Morcha (secular)",
+      "type": "registered",
+      "contested": 6,
+      "won": 5,
+      "votePct": 1.19
+     },
+     {
+      "abbr": "RSHTLKM",
+      "name": "Rashtriya Lok Morcha",
+      "type": "registered",
+      "contested": 6,
+      "won": 4,
+      "votePct": 1.08
+     },
+     {
+      "abbr": "CPI(ML)(L)",
+      "name": "Communist Party Of India (marxist-leninist) (liberation)",
+      "type": "state",
+      "contested": 20,
+      "won": 2,
+      "votePct": 2.89
+     },
+     {
+      "abbr": "BSP",
+      "name": "Bahujan Samaj Party",
+      "type": "national",
+      "contested": 181,
+      "won": 1,
+      "votePct": 1.65
+     },
+     {
+      "abbr": "CPI(M)",
+      "name": "Communist Party Of India (marxist)",
+      "type": "national",
+      "contested": 4,
+      "won": 1,
+      "votePct": 0.61
+     },
+     {
+      "abbr": "IIP",
+      "name": "Indian Inclusive Party",
+      "type": "registered",
+      "contested": 3,
+      "won": 1,
+      "votePct": 0.37
+     }
+    ]
+   }
+  },
+  "CG": {
+   "termFrom": "2023-12-19",
+   "termTo": "2028-12-18",
+   "seats": 90,
+   "last": {
+    "year": 2023,
+    "url": "https://www.eci.gov.in/chhattisgarh-legislative-election-2023-statistical-report",
+    "seats": 90,
+    "parties": [
+     {
+      "abbr": "BJP",
+      "name": "Bharatiya Janata Party",
+      "type": "national",
+      "contested": 90,
+      "won": 54,
+      "votePct": 46.87
+     },
+     {
+      "abbr": "INC",
+      "name": "Indian National Congress",
+      "type": "national",
+      "contested": 90,
+      "won": 35,
+      "votePct": 42.77
+     },
+     {
+      "abbr": "GGP",
+      "name": "Gondvana Gantantra Party",
+      "type": "registered",
+      "contested": 32,
+      "won": 1,
+      "votePct": 1.41
+     }
+    ]
+   }
+  },
+  "GA": {
+   "termFrom": "2022-03-15",
+   "termTo": "2027-03-14",
+   "seats": 40,
+   "last": {
+    "year": 2022,
+    "url": "https://old.eci.gov.in/files/file/14168-goa-general-legislative-election-2022/",
+    "seats": 40,
+    "parties": [
+     {
+      "abbr": "BJP",
+      "name": "Bharatiya Janata Party",
+      "type": "national",
+      "contested": 40,
+      "won": 20,
+      "votePct": 33.31
+     },
+     {
+      "abbr": "INC",
+      "name": "Indian National Congress",
+      "type": "national",
+      "contested": 37,
+      "won": 11,
+      "votePct": 23.46
+     },
+     {
+      "abbr": "IND",
+      "name": null,
+      "type": "independent",
+      "contested": 68,
+      "won": 3,
+      "votePct": 9.35
+     },
+     {
+      "abbr": "MAG",
+      "name": "Maharashtrawadi Gomantak",
+      "type": "state",
+      "contested": 13,
+      "won": 2,
+      "votePct": 7.6
+     },
+     {
+      "abbr": "AAAP",
+      "name": "Aam Aadmi Party",
+      "type": "state-other",
+      "contested": 39,
+      "won": 2,
+      "votePct": 6.77
+     },
+     {
+      "abbr": "RVLTGONP",
+      "name": "Revolutionary Goans Party",
+      "type": "registered",
+      "contested": 38,
+      "won": 1,
+      "votePct": 9.81
+     },
+     {
+      "abbr": "GFP",
+      "name": "Goa Forward Party",
+      "type": "state",
+      "contested": 3,
+      "won": 1,
+      "votePct": 1.84
+     }
+    ]
+   }
+  },
+  "GJ": {
+   "termFrom": "2022-12-20",
+   "termTo": "2027-12-19",
+   "seats": 182,
+   "last": {
+    "year": 2022,
+    "url": "https://old.eci.gov.in/files/file/14750-gujarat-general-legislative-election-2022/",
+    "seats": 182,
+    "parties": [
+     {
+      "abbr": "BJP",
+      "name": "Bharatiya Janata Party",
+      "type": "national",
+      "contested": 182,
+      "won": 156,
+      "votePct": 52.5
+     },
+     {
+      "abbr": "INC",
+      "name": "Indian National Congress",
+      "type": "national",
+      "contested": 179,
+      "won": 17,
+      "votePct": 27.28
+     },
+     {
+      "abbr": "AAAP",
+      "name": "Aam Aadmi Party",
+      "type": "state-other",
+      "contested": 181,
+      "won": 5,
+      "votePct": 12.92
+     },
+     {
+      "abbr": "IND",
+      "name": null,
+      "type": "independent",
+      "contested": 623,
+      "won": 3,
+      "votePct": 3.69
+     },
+     {
+      "abbr": "SP",
+      "name": "Samajwadi Party",
+      "type": "state-other",
+      "contested": 17,
+      "won": 1,
+      "votePct": 0.29
+     }
+    ]
+   }
+  },
+  "HR": {
+   "termFrom": "2024-10-25",
+   "termTo": "2029-10-24",
+   "seats": 90,
+   "last": {
+    "year": 2024,
+    "url": "https://www.eci.gov.in/statistical-report/ae/2024/6",
+    "seats": 90,
+    "parties": [
+     {
+      "abbr": "BJP",
+      "name": "Bharatiya Janata Party",
+      "type": "national",
+      "contested": 89,
+      "won": 48,
+      "votePct": 40.1
+     },
+     {
+      "abbr": "INC",
+      "name": "Indian National Congress",
+      "type": "national",
+      "contested": 89,
+      "won": 37,
+      "votePct": 39.24
+     },
+     {
+      "abbr": "IND",
+      "name": null,
+      "type": "independent",
+      "contested": 464,
+      "won": 3,
+      "votePct": 10.47
+     },
+     {
+      "abbr": "INLD",
+      "name": "Indian National Lok Dal",
+      "type": "state",
+      "contested": 51,
+      "won": 2,
+      "votePct": 4.16
+     }
+    ]
+   }
+  },
+  "HP": {
+   "termFrom": "2023-01-04",
+   "termTo": "2028-01-03",
+   "seats": 68,
+   "last": {
+    "year": 2022,
+    "url": "https://old.eci.gov.in/files/file/14751-himachal-pradesh-general-legislative-election-2022/",
+    "seats": 68,
+    "parties": [
+     {
+      "abbr": "INC",
+      "name": "Indian National Congress",
+      "type": "national",
+      "contested": 68,
+      "won": 40,
+      "votePct": 43.9
+     },
+     {
+      "abbr": "BJP",
+      "name": "Bharatiya Janata Party",
+      "type": "national",
+      "contested": 68,
+      "won": 25,
+      "votePct": 43
+     },
+     {
+      "abbr": "IND",
+      "name": null,
+      "type": "independent",
+      "contested": 99,
+      "won": 3,
+      "votePct": 9.7
+     }
+    ]
+   }
+  },
+  "JH": {
+   "termFrom": "2024-12-09",
+   "termTo": "2029-12-08",
+   "seats": 81,
+   "last": {
+    "year": 2024,
+    "url": "https://www.eci.gov.in/statistical-report/ae/2024/9",
+    "seats": 81,
+    "parties": [
+     {
+      "abbr": "JMM",
+      "name": "Jharkhand Mukti Morcha",
+      "type": "state",
+      "contested": 43,
+      "won": 34,
+      "votePct": 23.74
+     },
+     {
+      "abbr": "BJP",
+      "name": "Bharatiya Janata Party",
+      "type": "national",
+      "contested": 68,
+      "won": 21,
+      "votePct": 33.61
+     },
+     {
+      "abbr": "INC",
+      "name": "Indian National Congress",
+      "type": "national",
+      "contested": 30,
+      "won": 16,
+      "votePct": 15.76
+     },
+     {
+      "abbr": "RJD",
+      "name": "Rashtriya Janata Dal",
+      "type": "state",
+      "contested": 7,
+      "won": 4,
+      "votePct": 3.48
+     },
+     {
+      "abbr": "CPI(ML)(L)",
+      "name": "Communist Party Of India (marxist-leninist) (liberation)",
+      "type": "state-other",
+      "contested": 4,
+      "won": 2,
+      "votePct": 1.91
+     },
+     {
+      "abbr": "JLKM",
+      "name": "Jharkhand Loktantrik Krantikari Morcha",
+      "type": "registered",
+      "contested": 68,
+      "won": 1,
+      "votePct": 6.2
+     },
+     {
+      "abbr": "AJSUP",
+      "name": "Ajsu Party",
+      "type": "state",
+      "contested": 10,
+      "won": 1,
+      "votePct": 3.59
+     },
+     {
+      "abbr": "JD(U)",
+      "name": "Janata Dal (united)",
+      "type": "state-other",
+      "contested": 2,
+      "won": 1,
+      "votePct": 0.82
+     },
+     {
+      "abbr": "LJPRV",
+      "name": "Lok Janshakti Party(ram Vilas)",
+      "type": "state-other",
+      "contested": 1,
+      "won": 1,
+      "votePct": 0.62
+     }
+    ]
+   }
+  },
+  "KA": {
+   "termFrom": "2023-05-22",
+   "termTo": "2028-05-21",
+   "seats": 224,
+   "last": {
+    "year": 2023,
+    "url": "https://old.eci.gov.in/files/file/15163-karnataka-2023/",
+    "seats": 224,
+    "parties": [
+     {
+      "abbr": "INC",
+      "name": "Indian National Congress",
+      "type": "national",
+      "contested": 223,
+      "won": 135,
+      "votePct": 42.88
+     },
+     {
+      "abbr": "BJP",
+      "name": "Bharatiya Janata Party",
+      "type": "national",
+      "contested": 224,
+      "won": 66,
+      "votePct": 36
+     },
+     {
+      "abbr": "JD(S)",
+      "name": "Janata Dal (secular)",
+      "type": "state",
+      "contested": 209,
+      "won": 19,
+      "votePct": 13.3
+     },
+     {
+      "abbr": "IND",
+      "name": null,
+      "type": "independent",
+      "contested": 917,
+      "won": 2,
+      "votePct": 4.07
+     },
+     {
+      "abbr": "KRPP",
+      "name": "Kalyana Rajya Pragathi Paksha",
+      "type": "registered",
+      "contested": 46,
+      "won": 1,
+      "votePct": 0.63
+     },
+     {
+      "abbr": "SKP",
+      "name": "Sarvodaya Karnataka Paksha",
+      "type": "registered",
+      "contested": 8,
+      "won": 1,
+      "votePct": 0.25
+     }
+    ]
+   }
+  },
+  "KL": {
+   "termFrom": "2026-05-21",
+   "termTo": "2031-05-20",
+   "seats": 140,
+   "last": {
+    "year": 2026,
+    "url": "https://www.eci.gov.in/statistical-report/ae/2026/24",
+    "seats": 140,
+    "parties": [
+     {
+      "abbr": "INC",
+      "name": "Indian National Congress",
+      "type": "national",
+      "contested": 92,
+      "won": 63,
+      "votePct": 28.96
+     },
+     {
+      "abbr": "CPI(M)",
+      "name": "Communist Party Of India (marxist)",
+      "type": "national",
+      "contested": 77,
+      "won": 26,
+      "votePct": 21.89
+     },
+     {
+      "abbr": "IUML",
+      "name": "Indian Union Muslim League",
+      "type": "state",
+      "contested": 26,
+      "won": 22,
+      "votePct": 11.08
+     },
+     {
+      "abbr": "CPI",
+      "name": "Communist Party Of India",
+      "type": "state",
+      "contested": 24,
+      "won": 8,
+      "votePct": 6.68
+     },
+     {
+      "abbr": "KEC",
+      "name": "Kerala Congress",
+      "type": "state",
+      "contested": 8,
+      "won": 7,
+      "votePct": 2.45
+     },
+     {
+      "abbr": "IND",
+      "name": null,
+      "type": "independent",
+      "contested": 281,
+      "won": 4,
+      "votePct": 6.35
+     },
+     {
+      "abbr": "BJP",
+      "name": "Bharatiya Janata Party",
+      "type": "national",
+      "contested": 98,
+      "won": 3,
+      "votePct": 11.49
+     },
+     {
+      "abbr": "RSP",
+      "name": "Revolutionary Socialist Party",
+      "type": "state",
+      "contested": 4,
+      "won": 3,
+      "votePct": 1.22
+     },
+     {
+      "abbr": "RJD",
+      "name": "Rashtriya Janata Dal",
+      "type": "state-other",
+      "contested": 3,
+      "won": 1,
+      "votePct": 0.83
+     },
+     {
+      "abbr": "KEC(J)",
+      "name": "Kerala Congress (jacob)",
+      "type": "registered",
+      "contested": 1,
+      "won": 1,
+      "votePct": 0.42
+     },
+     {
+      "abbr": "RMPOI",
+      "name": "Revolutionary Marxist Party Of India",
+      "type": "registered",
+      "contested": 1,
+      "won": 1,
+      "votePct": 0.33
+     },
+     {
+      "abbr": "CMPKSC",
+      "name": "Communist Marxist Party Kerala State Committee",
+      "type": "registered",
+      "contested": 1,
+      "won": 1,
+      "votePct": 0.21
+     }
+    ]
+   }
+  },
+  "MP": {
+   "termFrom": "2023-12-18",
+   "termTo": "2028-12-17",
+   "seats": 230,
+   "last": {
+    "year": 2023,
+    "url": "https://www.eci.gov.in/mp-legislative-election-2023-statistical-report",
+    "seats": 230,
+    "parties": [
+     {
+      "abbr": "BJP",
+      "name": "Bharatiya Janata Party",
+      "type": "national",
+      "contested": 230,
+      "won": 163,
+      "votePct": 49.03
+     },
+     {
+      "abbr": "INC",
+      "name": "Indian National Congress",
+      "type": "national",
+      "contested": 230,
+      "won": 66,
+      "votePct": 40.8
+     },
+     {
+      "abbr": "BHRTADVSIP",
+      "name": "Bharat Adivasi Party",
+      "type": "registered",
+      "contested": 8,
+      "won": 1,
+      "votePct": 0.25
+     }
+    ]
+   }
+  },
+  "MH": {
+   "termFrom": "2024-12-07",
+   "termTo": "2029-12-06",
+   "seats": 288,
+   "last": {
+    "year": 2024,
+    "url": "https://www.eci.gov.in/statistical-report/ae/2024/8",
+    "seats": 288,
+    "parties": [
+     {
+      "abbr": "BJP",
+      "name": "Bharatiya Janata Party",
+      "type": "national",
+      "contested": 149,
+      "won": 132,
+      "votePct": 26.97
+     },
+     {
+      "abbr": "SHS",
+      "name": "Shiv Sena",
+      "type": "state",
+      "contested": 81,
+      "won": 57,
+      "votePct": 12.47
+     },
+     {
+      "abbr": "NCP",
+      "name": "Nationalist Congress Party",
+      "type": "state",
+      "contested": 59,
+      "won": 41,
+      "votePct": 9.07
+     },
+     {
+      "abbr": "SHSUBT",
+      "name": "Shiv Sena (uddhav Balasaheb Thackrey)",
+      "type": "state",
+      "contested": 95,
+      "won": 20,
+      "votePct": 10.03
+     },
+     {
+      "abbr": "INC",
+      "name": "Indian National Congress",
+      "type": "national",
+      "contested": 101,
+      "won": 16,
+      "votePct": 12.51
+     },
+     {
+      "abbr": "NCPSP",
+      "name": "Nationalist Congress Party – Sharadchandra Pawar",
+      "type": "state",
+      "contested": 86,
+      "won": 10,
+      "votePct": 11.36
+     },
+     {
+      "abbr": "IND",
+      "name": null,
+      "type": "independent",
+      "contested": 2086,
+      "won": 2,
+      "votePct": 7.21
+     },
+     {
+      "abbr": "JSS",
+      "name": "Jan Surajya Shakti",
+      "type": "registered",
+      "contested": 6,
+      "won": 2,
+      "votePct": 0.62
+     },
+     {
+      "abbr": "SP",
+      "name": "Samajwadi Party",
+      "type": "state-other",
+      "contested": 9,
+      "won": 2,
+      "votePct": 0.39
+     },
+     {
+      "abbr": "AIMIM",
+      "name": "All India Majlis-e-ittehadul Muslimeen",
+      "type": "state-other",
+      "contested": 17,
+      "won": 1,
+      "votePct": 0.86
+     },
+     {
+      "abbr": "PWPI",
+      "name": "Peasants And Workers Party Of India",
+      "type": "registered",
+      "contested": 18,
+      "won": 1,
+      "votePct": 0.77
+     },
+     {
+      "abbr": "RSPS",
+      "name": "Rashtriya Samaj Paksha",
+      "type": "registered",
+      "contested": 93,
+      "won": 1,
+      "votePct": 0.42
+     },
+     {
+      "abbr": "CPI(M)",
+      "name": "Communist Party Of India (marxist)",
+      "type": "national",
+      "contested": 3,
+      "won": 1,
+      "votePct": 0.35
+     },
+     {
+      "abbr": "RSHYVSWBHM",
+      "name": "Rashtriya Yuva Swabhiman Party",
+      "type": "registered",
+      "contested": 2,
+      "won": 1,
+      "votePct": 0.31
+     },
+     {
+      "abbr": "RSVA",
+      "name": "Rajarshi Shahu Vikas Aghadi",
+      "type": "registered",
+      "contested": 1,
+      "won": 1,
+      "votePct": 0.21
+     }
+    ]
+   }
+  },
+  "MN": {
+   "termFrom": "2022-03-14",
+   "termTo": "2027-03-13",
+   "seats": 60,
+   "last": {
+    "year": 2022,
+    "url": "https://old.eci.gov.in/files/file/14166-manipur-general-legislative-election-2022/",
+    "seats": 60,
+    "parties": [
+     {
+      "abbr": "BJP",
+      "name": "Bharatiya Janata Party",
+      "type": "national",
+      "contested": 60,
+      "won": 32,
+      "votePct": 37.83
+     },
+     {
+      "abbr": "NPEP",
+      "name": "National People's Party",
+      "type": "national",
+      "contested": 38,
+      "won": 7,
+      "votePct": 17.3
+     },
+     {
+      "abbr": "JD(U)",
+      "name": "Janata Dal (United)",
+      "type": "state-other",
+      "contested": 38,
+      "won": 6,
+      "votePct": 10.77
+     },
+     {
+      "abbr": "INC",
+      "name": "Indian National Congress",
+      "type": "national",
+      "contested": 53,
+      "won": 5,
+      "votePct": 16.83
+     },
+     {
+      "abbr": "NPF",
+      "name": "Naga Peoples Front",
+      "type": "state",
+      "contested": 10,
+      "won": 5,
+      "votePct": 8.09
+     },
+     {
+      "abbr": "IND",
+      "name": null,
+      "type": "independent",
+      "contested": 30,
+      "won": 3,
+      "votePct": 5.08
+     },
+     {
+      "abbr": "KPA",
+      "name": "Kuki People’s Alliance",
+      "type": "registered",
+      "contested": 2,
+      "won": 2,
+      "votePct": 1.01
+     }
+    ]
+   }
+  },
+  "ML": {
+   "termFrom": "2023-03-06",
+   "termTo": "2028-03-05",
+   "seats": 60,
+   "last": {
+    "year": 2023,
+    "url": "https://old.eci.gov.in/files/file/15053-meghalaya-general-legislative-election-2023-including-ac-23/",
+    "seats": 60,
+    "parties": [
+     {
+      "abbr": "NPEP",
+      "name": "National People's Party",
+      "type": "national",
+      "contested": 57,
+      "won": 26,
+      "votePct": 31.66
+     },
+     {
+      "abbr": "UDP",
+      "name": "United Democratic Party",
+      "type": "state",
+      "contested": 46,
+      "won": 12,
+      "votePct": 16.82
+     },
+     {
+      "abbr": "AITC",
+      "name": "All India Trinamool Congress",
+      "type": "national",
+      "contested": 56,
+      "won": 5,
+      "votePct": 13.55
+     },
+     {
+      "abbr": "INC",
+      "name": "Indian National Congress",
+      "type": "national",
+      "contested": 60,
+      "won": 5,
+      "votePct": 13.01
+     },
+     {
+      "abbr": "VOTPP",
+      "name": "Voice Of The People Party",
+      "type": "registered",
+      "contested": 18,
+      "won": 4,
+      "votePct": 5.36
+     },
+     {
+      "abbr": "BJP",
+      "name": "Bharatiya Janata Party",
+      "type": "national",
+      "contested": 60,
+      "won": 2,
+      "votePct": 9.17
+     },
+     {
+      "abbr": "IND",
+      "name": null,
+      "type": "independent",
+      "contested": 44,
+      "won": 2,
+      "votePct": 3.53
+     },
+     {
+      "abbr": "HSPDP",
+      "name": "Hill State People’s Democratic Party",
+      "type": "state",
+      "contested": 11,
+      "won": 2,
+      "votePct": 3.5
+     },
+     {
+      "abbr": "PDF",
+      "name": "People's Democratic Front",
+      "type": "state",
+      "contested": 9,
+      "won": 2,
+      "votePct": 1.85
+     }
+    ]
+   }
+  },
+  "MZ": {
+   "termFrom": "2023-12-12",
+   "termTo": "2028-12-11",
+   "seats": 40,
+   "last": {
+    "year": 2023,
+    "url": "https://www.eci.gov.in/mizoram-legislative-election-2023-statistical-report",
+    "seats": 40,
+    "parties": [
+     {
+      "abbr": "ZPM",
+      "name": "Zoram People’s Movement",
+      "type": "registered",
+      "contested": 40,
+      "won": 27,
+      "votePct": 38.03
+     },
+     {
+      "abbr": "MNF",
+      "name": "Mizo National Front",
+      "type": "state",
+      "contested": 40,
+      "won": 10,
+      "votePct": 35.25
+     },
+     {
+      "abbr": "BJP",
+      "name": "Bharatiya Janata Party",
+      "type": "national",
+      "contested": 23,
+      "won": 2,
+      "votePct": 5.08
+     },
+     {
+      "abbr": "INC",
+      "name": "Indian National Congress",
+      "type": "national",
+      "contested": 40,
+      "won": 1,
+      "votePct": 20.89
+     }
+    ]
+   }
+  },
+  "NL": {
+   "termFrom": "2023-03-20",
+   "termTo": "2028-03-19",
+   "seats": 60,
+   "last": {
+    "year": 2023,
+    "url": "https://old.eci.gov.in/files/file/14874-nagaland-general-legislative-election-2023/",
+    "seats": 60,
+    "parties": [
+     {
+      "abbr": "NDPP",
+      "name": "Nationalist Democratic Progressive Party",
+      "type": "state",
+      "contested": 40,
+      "won": 25,
+      "votePct": 32.24
+     },
+     {
+      "abbr": "BJP",
+      "name": "Bharatiya Janata Party",
+      "type": "national",
+      "contested": 20,
+      "won": 12,
+      "votePct": 18.8
+     },
+     {
+      "abbr": "NCP",
+      "name": "Nationalist Congress Party",
+      "type": "national",
+      "contested": 12,
+      "won": 7,
+      "votePct": 9.56
+     },
+     {
+      "abbr": "NPEP",
+      "name": "National People's Party",
+      "type": "national",
+      "contested": 12,
+      "won": 5,
+      "votePct": 5.76
+     },
+     {
+      "abbr": "IND",
+      "name": null,
+      "type": "independent",
+      "contested": 19,
+      "won": 4,
+      "votePct": 6.27
+     },
+     {
+      "abbr": "LJPRV",
+      "name": "Lok Janshakti Party(ram Vilas)",
+      "type": "state-other",
+      "contested": 16,
+      "won": 2,
+      "votePct": 8.64
+     },
+     {
+      "abbr": "NPF",
+      "name": "Naga Peoples Front",
+      "type": "state",
+      "contested": 22,
+      "won": 2,
+      "votePct": 7.09
+     },
+     {
+      "abbr": "RPPRINAT",
+      "name": "Republican Party Of India (athawale)",
+      "type": "registered",
+      "contested": 8,
+      "won": 2,
+      "votePct": 3.69
+     },
+     {
+      "abbr": "JD(U)",
+      "name": "Janata Dal (united)",
+      "type": "state-other",
+      "contested": 7,
+      "won": 1,
+      "votePct": 3.25
+     }
+    ]
+   }
+  },
+  "DL": {
+   "termFrom": "2025-02-24",
+   "termTo": "2030-02-23",
+   "seats": 70,
+   "last": {
+    "year": 2025,
+    "url": "https://www.eci.gov.in/statistical-report/ae/2025/10",
+    "seats": 70,
+    "parties": [
+     {
+      "abbr": "BJP",
+      "name": "Bharatiya Janata Party",
+      "type": "national",
+      "contested": 68,
+      "won": 48,
+      "votePct": 45.82
+     },
+     {
+      "abbr": "AAAP",
+      "name": "Aam Aadmi Party",
+      "type": "national",
+      "contested": 70,
+      "won": 22,
+      "votePct": 43.82
+     }
+    ]
+   }
+  },
+  "OD": {
+   "termFrom": "2024-07-22",
+   "termTo": "2029-07-21",
+   "seats": 147,
+   "last": {
+    "year": 2024,
+    "url": "https://www.eci.gov.in/statistical-report/ae/2024/4",
+    "seats": 147,
+    "parties": [
+     {
+      "abbr": "BJP",
+      "name": "Bharatiya Janata Party",
+      "type": "national",
+      "contested": 147,
+      "won": 78,
+      "votePct": 40.49
+     },
+     {
+      "abbr": "BJD",
+      "name": "Biju Janata Dal",
+      "type": "state",
+      "contested": 147,
+      "won": 51,
+      "votePct": 40.64
+     },
+     {
+      "abbr": "INC",
+      "name": "Indian National Congress",
+      "type": "national",
+      "contested": 145,
+      "won": 14,
+      "votePct": 13.4
+     },
+     {
+      "abbr": "IND",
+      "name": null,
+      "type": "independent",
+      "contested": 425,
+      "won": 3,
+      "votePct": 3.39
+     },
+     {
+      "abbr": "CPI(M)",
+      "name": "Communist Party Of India (marxist)",
+      "type": "national",
+      "contested": 7,
+      "won": 1,
+      "votePct": 0.38
+     }
+    ]
+   }
+  },
+  "PY": {
+   "termFrom": "2026-05-20",
+   "termTo": "2031-05-19",
+   "seats": 30,
+   "last": {
+    "year": 2026,
+    "url": "https://www.eci.gov.in/statistical-report/ae/2026/25",
+    "seats": 30,
+    "parties": [
+     {
+      "abbr": "AINRC",
+      "name": "All India N.r. Congress",
+      "type": "state",
+      "contested": 16,
+      "won": 12,
+      "votePct": 23.3
+     },
+     {
+      "abbr": "DMK",
+      "name": "Dravida Munnetra Kazhagam",
+      "type": "state",
+      "contested": 13,
+      "won": 5,
+      "votePct": 13.85
+     },
+     {
+      "abbr": "BJP",
+      "name": "Bharatiya Janata Party",
+      "type": "national",
+      "contested": 10,
+      "won": 4,
+      "votePct": 12.28
+     },
+     {
+      "abbr": "IND",
+      "name": null,
+      "type": "independent",
+      "contested": 117,
+      "won": 3,
+      "votePct": 8.75
+     },
+     {
+      "abbr": "TVK",
+      "name": "Tamilaga Vettri Kazhagam",
+      "type": "registered",
+      "contested": 28,
+      "won": 2,
+      "votePct": 16.85
+     },
+     {
+      "abbr": "INC",
+      "name": "Indian National Congress",
+      "type": "national",
+      "contested": 22,
+      "won": 1,
+      "votePct": 17.68
+     },
+     {
+      "abbr": "LJK",
+      "name": "Latchiya Jananayaka Katchi (ljk)",
+      "type": "registered",
+      "contested": 2,
+      "won": 1,
+      "votePct": 2.32
+     },
+     {
+      "abbr": "NYMK",
+      "name": "Neyam Makkal Kazhagam",
+      "type": "registered",
+      "contested": 2,
+      "won": 1,
+      "votePct": 1.81
+     },
+     {
+      "abbr": "ADMK",
+      "name": "All India Anna Dravida Munnetra Kazhagam",
+      "type": "state",
+      "contested": 2,
+      "won": 1,
+      "votePct": 1.09
+     }
+    ]
+   }
+  },
+  "PB": {
+   "termFrom": "2022-03-17",
+   "termTo": "2027-03-16",
+   "seats": 117,
+   "last": {
+    "year": 2022,
+    "url": "https://old.eci.gov.in/files/file/14165-punjab-general-legislative-election-2022/",
+    "seats": 117,
+    "parties": [
+     {
+      "abbr": "AAAP",
+      "name": "Aam Aadmi Party",
+      "type": "state",
+      "contested": 117,
+      "won": 92,
+      "votePct": 42.01
+     },
+     {
+      "abbr": "INC",
+      "name": "Indian National Congress",
+      "type": "national",
+      "contested": 117,
+      "won": 18,
+      "votePct": 22.98
+     },
+     {
+      "abbr": "SAD",
+      "name": "Shiromani Akali Dal",
+      "type": "state",
+      "contested": 97,
+      "won": 3,
+      "votePct": 18.38
+     },
+     {
+      "abbr": "BJP",
+      "name": "Bharatiya Janata Party",
+      "type": "national",
+      "contested": 73,
+      "won": 2,
+      "votePct": 6.6
+     },
+     {
+      "abbr": "IND",
+      "name": null,
+      "type": "independent",
+      "contested": 459,
+      "won": 1,
+      "votePct": 2.94
+     },
+     {
+      "abbr": "BSP",
+      "name": "Bahujan Samaj Party",
+      "type": "national",
+      "contested": 20,
+      "won": 1,
+      "votePct": 1.77
+     }
+    ]
+   }
+  },
+  "RJ": {
+   "termFrom": "2023-12-20",
+   "termTo": "2028-12-19",
+   "seats": 200,
+   "last": {
+    "year": 2023,
+    "url": "https://www.eci.gov.in/rajasthan-legislative-election-2023-including-statistical-report",
+    "seats": 200,
+    "parties": [
+     {
+      "abbr": "BJP",
+      "name": "Bharatiya Janata Party",
+      "type": "national",
+      "contested": 200,
+      "won": 115,
+      "votePct": 42.1
+     },
+     {
+      "abbr": "INC",
+      "name": "Indian National Congress",
+      "type": "national",
+      "contested": 199,
+      "won": 70,
+      "votePct": 39.96
+     },
+     {
+      "abbr": "IND",
+      "name": null,
+      "type": "independent",
+      "contested": 734,
+      "won": 8,
+      "votePct": 7.48
+     },
+     {
+      "abbr": "BHRTADVSIP",
+      "name": "Bharat Adivasi Party",
+      "type": "registered",
+      "contested": 27,
+      "won": 3,
+      "votePct": 2.36
+     },
+     {
+      "abbr": "BSP",
+      "name": "Bahujan Samaj Party",
+      "type": "national",
+      "contested": 185,
+      "won": 2,
+      "votePct": 1.83
+     },
+     {
+      "abbr": "RLTP",
+      "name": "Rashtriya Loktantrik Party",
+      "type": "state",
+      "contested": 78,
+      "won": 1,
+      "votePct": 2.4
+     },
+     {
+      "abbr": "RLD",
+      "name": "Rashtriya Lok Dal",
+      "type": "registered",
+      "contested": 1,
+      "won": 1,
+      "votePct": 0.21
+     }
+    ]
+   }
+  },
+  "SK": {
+   "termFrom": "2024-06-12",
+   "termTo": "2029-06-11",
+   "seats": 32,
+   "last": {
+    "year": 2024,
+    "url": "https://www.eci.gov.in/statistical-report/ae/2024/5",
+    "seats": 32,
+    "parties": [
+     {
+      "abbr": "SKM",
+      "name": "Sikkim Krantikari Morcha",
+      "type": "state",
+      "contested": 32,
+      "won": 31,
+      "votePct": 58.97
+     },
+     {
+      "abbr": "SDF",
+      "name": "Sikkim Democratic Front",
+      "type": "state",
+      "contested": 32,
+      "won": 1,
+      "votePct": 27.64
+     }
+    ]
+   }
+  },
+  "TN": {
+   "termFrom": "2026-05-11",
+   "termTo": "2031-05-10",
+   "seats": 234,
+   "last": {
+    "year": 2026,
+    "url": "https://www.eci.gov.in/statistical-report/ae/2026/26",
+    "seats": 234,
+    "parties": [
+     {
+      "abbr": "TVK",
+      "name": "Tamilaga Vettri Kazhagam",
+      "type": "registered",
+      "contested": 233,
+      "won": 108,
+      "votePct": 35.07
+     },
+     {
+      "abbr": "DMK",
+      "name": "Dravida Munnetra Kazhagam",
+      "type": "state",
+      "contested": 176,
+      "won": 59,
+      "votePct": 24.28
+     },
+     {
+      "abbr": "ADMK",
+      "name": "All India Anna Dravida Munnetra Kazhagam",
+      "type": "state",
+      "contested": 172,
+      "won": 47,
+      "votePct": 21.3
+     },
+     {
+      "abbr": "INC",
+      "name": "Indian National Congress",
+      "type": "national",
+      "contested": 28,
+      "won": 5,
+      "votePct": 3.38
+     },
+     {
+      "abbr": "PMK",
+      "name": "Pattali Makkal Katchi",
+      "type": "registered",
+      "contested": 18,
+      "won": 4,
+      "votePct": 2.18
+     },
+     {
+      "abbr": "VCK",
+      "name": "Viduthalai Chiruthaigal Katchi",
+      "type": "state",
+      "contested": 8,
+      "won": 2,
+      "votePct": 1.1
+     },
+     {
+      "abbr": "CPI",
+      "name": "Communist Party Of India",
+      "type": "state",
+      "contested": 5,
+      "won": 2,
+      "votePct": 0.66
+     },
+     {
+      "abbr": "CPI(M)",
+      "name": "Communist Party Of India (marxist)",
+      "type": "national",
+      "contested": 5,
+      "won": 2,
+      "votePct": 0.6
+     },
+     {
+      "abbr": "IUML",
+      "name": "Indian Union Muslim League",
+      "type": "state-other",
+      "contested": 2,
+      "won": 2,
+      "votePct": 0.29
+     },
+     {
+      "abbr": "BJP",
+      "name": "Bharatiya Janata Party",
+      "type": "national",
+      "contested": 33,
+      "won": 1,
+      "votePct": 2.99
+     },
+     {
+      "abbr": "DMDK",
+      "name": "Desiya Murpokku Dravida Kazhagam",
+      "type": "state",
+      "contested": 10,
+      "won": 1,
+      "votePct": 1.2
+     },
+     {
+      "abbr": "AMMKMNKZ",
+      "name": "Amma Makkal Munnettra Kazagam",
+      "type": "registered",
+      "contested": 11,
+      "won": 1,
+      "votePct": 0.87
+     }
+    ]
+   }
+  },
+  "TS": {
+   "termFrom": "2023-12-09",
+   "termTo": "2028-12-08",
+   "seats": 119,
+   "last": {
+    "year": 2023,
+    "url": "https://www.eci.gov.in/telangana-legislative-election-2023-statistical-report",
+    "seats": 119,
+    "parties": [
+     {
+      "abbr": "INC",
+      "name": "Indian National Congress",
+      "type": "national",
+      "contested": 118,
+      "won": 64,
+      "votePct": 39.69
+     },
+     {
+      "abbr": "BHRS",
+      "name": "Bharat Rashtra Samithi",
+      "type": "state",
+      "contested": 119,
+      "won": 39,
+      "votePct": 37.62
+     },
+     {
+      "abbr": "BJP",
+      "name": "Bharatiya Janata Party",
+      "type": "national",
+      "contested": 111,
+      "won": 8,
+      "votePct": 14
+     },
+     {
+      "abbr": "AIMIM",
+      "name": "All India Majlis-e-ittehadul Muslimeen",
+      "type": "state",
+      "contested": 9,
+      "won": 7,
+      "votePct": 2.23
+     },
+     {
+      "abbr": "CPI",
+      "name": "Communist Party Of India",
+      "type": "state-other",
+      "contested": 1,
+      "won": 1,
+      "votePct": 0.35
+     }
+    ]
+   }
+  },
+  "TR": {
+   "termFrom": "2023-03-24",
+   "termTo": "2028-03-23",
+   "seats": 60,
+   "last": {
+    "year": 2023,
+    "url": "https://old.eci.gov.in/files/file/14875-tripura-general-legislative-election-2023/",
+    "seats": 60,
+    "parties": [
+     {
+      "abbr": "BJP",
+      "name": "Bharatiya Janata Party",
+      "type": "national",
+      "contested": 55,
+      "won": 32,
+      "votePct": 38.97
+     },
+     {
+      "abbr": "TMP",
+      "name": "Tipra Motha Party",
+      "type": "registered",
+      "contested": 42,
+      "won": 13,
+      "votePct": 19.69
+     },
+     {
+      "abbr": "CPI(M)",
+      "name": "Communist Party Of India (marxist)",
+      "type": "national",
+      "contested": 43,
+      "won": 11,
+      "votePct": 24.62
+     },
+     {
+      "abbr": "INC",
+      "name": "Indian National Congress",
+      "type": "national",
+      "contested": 13,
+      "won": 3,
+      "votePct": 8.56
+     },
+     {
+      "abbr": "IPFT",
+      "name": "Indigenous People's Front Of Tripura",
+      "type": "state",
+      "contested": 6,
+      "won": 1,
+      "votePct": 1.26
+     }
+    ]
+   }
+  },
+  "UP": {
+   "termFrom": "2022-05-23",
+   "termTo": "2027-05-22",
+   "seats": 403,
+   "last": {
+    "year": 2022,
+    "url": "https://old.eci.gov.in/files/file/14185-uttar-pradesh-general-legislative-election-2022/",
+    "seats": 403,
+    "parties": [
+     {
+      "abbr": "BJP",
+      "name": "Bharatiya Janata Party",
+      "type": "national",
+      "contested": 376,
+      "won": 255,
+      "votePct": 41.29
+     },
+     {
+      "abbr": "SP",
+      "name": "Samajwadi Party",
+      "type": "state",
+      "contested": 347,
+      "won": 111,
+      "votePct": 32.06
+     },
+     {
+      "abbr": "ADAL",
+      "name": "Apna Dal (Soneylal)",
+      "type": "registered",
+      "contested": 17,
+      "won": 12,
+      "votePct": 1.62
+     },
+     {
+      "abbr": "RLD",
+      "name": "Rashtriya Lok Dal",
+      "type": "state",
+      "contested": 33,
+      "won": 8,
+      "votePct": 2.85
+     },
+     {
+      "abbr": "SBSP",
+      "name": "Suheldev Bharatiya Samaj Party",
+      "type": "registered",
+      "contested": 19,
+      "won": 6,
+      "votePct": 1.36
+     },
+     {
+      "abbr": "NINSHAD",
+      "name": "Nirbal Indian Shoshit Hamara Aam Dal",
+      "type": "registered",
+      "contested": 10,
+      "won": 6,
+      "votePct": 0.91
+     },
+     {
+      "abbr": "INC",
+      "name": "Indian National Congress",
+      "type": "national",
+      "contested": 399,
+      "won": 2,
+      "votePct": 2.33
+     },
+     {
+      "abbr": "JDL",
+      "name": "Jansatta Dal Loktantrik",
+      "type": "registered",
+      "contested": 16,
+      "won": 2,
+      "votePct": 0.21
+     },
+     {
+      "abbr": "BSP",
+      "name": "Bahujan Samaj Party",
+      "type": "national",
+      "contested": 403,
+      "won": 1,
+      "votePct": 12.88
+     }
+    ]
+   }
+  },
+  "UK": {
+   "termFrom": "2022-03-29",
+   "termTo": "2027-03-28",
+   "seats": 70,
+   "last": {
+    "year": 2022,
+    "url": "https://old.eci.gov.in/files/file/14169-uttarakhand-general-legislative-election-2022/",
+    "seats": 70,
+    "parties": [
+     {
+      "abbr": "BJP",
+      "name": "Bharatiya Janata Party",
+      "type": "national",
+      "contested": 70,
+      "won": 47,
+      "votePct": 44.33
+     },
+     {
+      "abbr": "INC",
+      "name": "Indian National Congress",
+      "type": "national",
+      "contested": 70,
+      "won": 19,
+      "votePct": 37.91
+     },
+     {
+      "abbr": "IND",
+      "name": null,
+      "type": "independent",
+      "contested": 152,
+      "won": 2,
+      "votePct": 5.58
+     },
+     {
+      "abbr": "BSP",
+      "name": "Bahujan Samaj Party",
+      "type": "national",
+      "contested": 54,
+      "won": 2,
+      "votePct": 4.82
+     }
+    ]
+   }
+  },
+  "JK": {
+   "termFrom": "2024-11-04",
+   "termTo": "2029-11-03",
+   "seats": 90,
+   "last": {
+    "year": 2024,
+    "url": "https://www.eci.gov.in/statistical-report/ae/2024/7",
+    "seats": 90,
+    "parties": [
+     {
+      "abbr": "JKN",
+      "name": "Jammu & Kashmir National Conference",
+      "type": "state",
+      "contested": 56,
+      "won": 42,
+      "votePct": 23.78
+     },
+     {
+      "abbr": "BJP",
+      "name": "Bharatiya Janata Party",
+      "type": "national",
+      "contested": 62,
+      "won": 29,
+      "votePct": 26.03
+     },
+     {
+      "abbr": "IND",
+      "name": null,
+      "type": "independent",
+      "contested": 346,
+      "won": 7,
+      "votePct": 16.89
+     },
+     {
+      "abbr": "INC",
+      "name": "Indian National Congress",
+      "type": "national",
+      "contested": 39,
+      "won": 6,
+      "votePct": 12.15
+     },
+     {
+      "abbr": "JKPDP",
+      "name": "Jammu & Kashmir Peoples Democratic Party",
+      "type": "state",
+      "contested": 81,
+      "won": 3,
+      "votePct": 9.1
+     },
+     {
+      "abbr": "JPC",
+      "name": "Jammu & Kashmir People Conference",
+      "type": "registered",
+      "contested": 20,
+      "won": 1,
+      "votePct": 2.52
+     },
+     {
+      "abbr": "CPI(M)",
+      "name": "Communist Party Of India (marxist)",
+      "type": "national",
+      "contested": 1,
+      "won": 1,
+      "votePct": 0.6
+     },
+     {
+      "abbr": "AAAP",
+      "name": "Aam Aadmi Party",
+      "type": "national",
+      "contested": 7,
+      "won": 1,
+      "votePct": 0.53
+     }
+    ]
+   }
+  },
+  "WB": {
+   "termFrom": "2026-05-15",
+   "termTo": "2031-05-14",
+   "seats": 294,
+   "last": {
+    "year": 2026,
+    "url": "https://www.eci.gov.in/statistical-report/ae/2026/28",
+    "seats": 294,
+    "parties": [
+     {
+      "abbr": "BJP",
+      "name": "Bharatiya Janata Party",
+      "type": "national",
+      "contested": 294,
+      "won": 208,
+      "votePct": 46.28
+     },
+     {
+      "abbr": "AITC",
+      "name": "All India Trinamool Congress",
+      "type": "state",
+      "contested": 291,
+      "won": 80,
+      "votePct": 41
+     },
+     {
+      "abbr": "INC",
+      "name": "Indian National Congress",
+      "type": "national",
+      "contested": 293,
+      "won": 2,
+      "votePct": 3
+     },
+     {
+      "abbr": "AJUP",
+      "name": "Aam Janata Unnayan Party",
+      "type": "registered",
+      "contested": 143,
+      "won": 2,
+      "votePct": 0.74
+     },
+     {
+      "abbr": "CPI(M)",
+      "name": "Communist Party Of India (marxist)",
+      "type": "national",
+      "contested": 197,
+      "won": 1,
+      "votePct": 4.54
+     },
+     {
+      "abbr": "AISF",
+      "name": "All India Secular Front",
+      "type": "registered",
+      "contested": 30,
+      "won": 1,
+      "votePct": 1.53
+     }
+    ]
+   }
+  }
+ },
+ "polls": []
+}

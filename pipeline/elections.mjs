@@ -1,0 +1,207 @@
+// Elections job: state assembly terms, announced polls and the latest results → web/public/data/elections.json
+//
+//   node pipeline/elections.mjs                     read ECI live and write the file
+//   node pipeline/elections.mjs --offline <dir> [--out <file>] [--now <ISO time>]
+//                                                   test on saved ECI answers: <dir> holds terms.json,
+//                                                   acstate.json, ac-<year>-<ECI state code>.json, bye-<year>.json
+//                                                   (a missing file = that part fails)
+//
+// Source: Election Commission of India (www.eci.gov.in). Terms checked 28 Dec 2026: see docs/election-sources.md.
+// robots.txt allows all. The job reads a handful of small JSON answers that ECI's own pages use,
+// one at a time with a pause, on the 3-hourly run:
+//   - get-election-data?page_seo_name=term-of-houses   "Terms of the Houses": each assembly's term and seats
+//   - get-ac-election-state                            which states had or have a general assembly election, by year
+//   - get-ac-election-details?iYear=&st_code=&election_id=3   the schedule (per phase) of one of those
+//   - get-bye-election-details?iyear=                  bye-election schedules of a year
+// Results (seats won by party in each assembly's latest general election) come from
+// pipeline/election-results.json, made by hand with pipeline/election-results.mjs from ECI's Statistical Reports.
+//
+// Rules this job keeps:
+//   - Only ECI's own dates, numbers and wording. Party names exactly as ECI writes them.
+//   - Never says who governs, who is allied, or who may win. No party colours (ECI publishes none).
+//   - A state is linked to a bye-election only when ECI's title names the state.
+//   - If ECI fails, the parts from the last run are kept and the failure is noted in `sources`.
+
+import { readFileSync, writeFileSync, existsSync } from 'node:fs';
+import { join, dirname } from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const HERE = dirname(fileURLToPath(import.meta.url));
+const OUT_DEFAULT = join(HERE, '..', 'web', 'public', 'data', 'elections.json');
+const RESULTS = join(HERE, 'election-results.json');
+const API = 'https://www.eci.gov.in/eci-backend/public/api';
+const USER_AGENT = 'IndiaMonitor-elections/0.1 (+https://github.com/dramaticlove8/india-monitor)';
+/** Polls stay on the map this many days after counting, as "result declared". */
+const RECENT_DAYS = 30;
+
+// ECI state codes → our state codes.
+const ECI_CODE = {
+  S01: 'AP', S02: 'AR', S03: 'AS', S04: 'BR', S05: 'GA', S06: 'GJ', S07: 'HR', S08: 'HP', S10: 'KA', S11: 'KL',
+  S12: 'MP', S13: 'MH', S14: 'MN', S15: 'ML', S16: 'MZ', S17: 'NL', S18: 'OD', S19: 'PB', S20: 'RJ', S21: 'SK',
+  S22: 'TN', S23: 'TR', S24: 'UP', S25: 'WB', S26: 'CG', S27: 'JH', S28: 'UK', S29: 'TS',
+  U01: 'AN', U02: 'CH', U03: 'DH', U05: 'DL', U06: 'LD', U07: 'PY', U08: 'JK', U09: 'LA',
+};
+// State names as ECI writes them (in tables and titles) → our codes. Lower case, "&" written "and".
+const NAMES = {
+  'andhra pradesh': 'AP', 'arunachal pradesh': 'AR', assam: 'AS', bihar: 'BR', chhattisgarh: 'CG', chhatisgarh: 'CG',
+  goa: 'GA', gujarat: 'GJ', haryana: 'HR', 'himachal pradesh': 'HP', jharkhand: 'JH', karnataka: 'KA', kerala: 'KL',
+  'madhya pradesh': 'MP', maharashtra: 'MH', manipur: 'MN', meghalaya: 'ML', mizoram: 'MZ', nagaland: 'NL',
+  'nct delhi': 'DL', 'nct of delhi': 'DL', delhi: 'DL', odisha: 'OD', puducherry: 'PY', punjab: 'PB', rajasthan: 'RJ',
+  sikkim: 'SK', 'tamil nadu': 'TN', telangana: 'TS', tripura: 'TR', 'uttar pradesh': 'UP', uttarakhand: 'UK',
+  'ut of jammu and kashmir': 'JK', 'jammu and kashmir': 'JK', 'west bengal': 'WB',
+};
+const norm = (s) => s.toLowerCase().replace(/&amp;/g, '&').replace(/&/g, 'and').replace(/\s+/g, ' ').trim();
+
+const args = process.argv.slice(2);
+const opt = (name) => { const i = args.indexOf(name); return i >= 0 ? args[i + 1] : undefined; };
+const offlineDir = opt('--offline');
+const outFile = opt('--out') ?? OUT_DEFAULT;
+const now = opt('--now') ? new Date(opt('--now')) : new Date();
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+
+/** One ECI answer: from the API, or from a saved file in --offline mode. */
+async function get(path, file) {
+  if (offlineDir) {
+    const p = join(offlineDir, file);
+    if (!existsSync(p)) throw new Error(`offline: no ${file}`);
+    return JSON.parse(readFileSync(p, 'utf8'));
+  }
+  await sleep(1500);
+  const res = await fetch(`${API}/${path}`, { headers: { 'User-Agent': USER_AGENT, Accept: 'application/json' }, signal: AbortSignal.timeout(30000) });
+  if (!res.ok) throw new Error(`${path}: HTTP ${res.status}`);
+  const j = await res.json();
+  if (!j || j.success === false) throw new Error(`${path}: ECI answered without success`);
+  return j;
+}
+
+/** "21.05.2026" → "2026-05-21" */
+const isoDate = (d) => { const m = d.match(/^(\d{2})\.(\d{2})\.(\d{4})$/); return m ? `${m[3]}-${m[2]}-${m[1]}` : null; };
+const ymd = (d) => (/^\d{4}-\d{2}-\d{2}$/.test(d ?? '') ? d : null);
+
+/** "Terms of the Houses" table → { code: { termFrom, termTo, seats } } */
+function parseTerms(j) {
+  const html = j?.cmsPagesData?.page_content ?? '';
+  const out = {};
+  for (const m of html.matchAll(/<tr>([\s\S]*?)<\/tr>/g)) {
+    const cells = [...m[1].matchAll(/<td[^>]*>([\s\S]*?)<\/td>/g)].map((x) => x[1].replace(/<[^>]+>/g, '').replace(/&nbsp;/g, ' ').trim());
+    if (!/^\d+$/.test(cells[0] ?? '')) continue;
+    const code = NAMES[norm(cells[1] ?? '')];
+    if (!code) continue;
+    // Some rows keep an older term in hidden cells (Delhi): the last two dates are the current term.
+    const dates = cells.map(isoDate).filter(Boolean);
+    if (dates.length < 2) continue;
+    const lastDate = cells.map(isoDate).lastIndexOf(dates[dates.length - 1]);
+    const nums = cells.slice(lastDate + 1).map((c) => Number(c));
+    out[code] = { termFrom: dates[dates.length - 2], termTo: dates[dates.length - 1], seats: Number.isFinite(nums[1]) ? nums[1] : null };
+  }
+  if (Object.keys(out).length < 28) throw new Error(`terms: only ${Object.keys(out).length} assemblies found`);
+  return out;
+}
+
+function phaseOf(x) {
+  return {
+    phase: typeof x.phase === 'number' ? x.phase : null,
+    notification: ymd(x.date_of_gazette_notification),
+    lastNomination: ymd(x.last_date_of_nominations),
+    poll: ymd(x.date_of_poll),
+    counting: ymd(x.date_of_counting),
+    completeBy: ymd(x.date_before_which_election_shall_be_completed),
+  };
+}
+
+/** Last counting day of a poll (or the date by which it must be completed). */
+const endOf = (p) => p.phases.map((x) => x.counting ?? x.completeBy).filter(Boolean).sort().pop() ?? null;
+const keep = (p) => { const e = endOf(p); return !e || Date.parse(e) >= now.getTime() - RECENT_DAYS * 86400000; };
+
+async function generalPolls() {
+  const states = (await get('get-ac-election-state', 'acstate.json')).message ?? {};
+  const year = now.getUTCFullYear();
+  const polls = [];
+  for (const y of Object.keys(states).filter((y) => Number(y) >= year - 1).sort()) {
+    for (const st of Object.keys(states[y])) {
+      const code = ECI_CODE[st];
+      if (!code) continue;
+      const j = await get(`get-ac-election-details?iYear=${y}&st_code=${st}&election_id=3`, `ac-${y}-${st}.json`);
+      const rows = Array.isArray(j.message) ? j.message : [];
+      if (!rows.length) continue;
+      const p = {
+        id: `ac-${y}-${code}`,
+        kind: 'general',
+        title: rows[0].election_title ?? null,
+        states: [code],
+        phases: rows.map(phaseOf).sort((a, b) => (a.phase ?? 0) - (b.phase ?? 0)),
+        url: `https://www.eci.gov.in/election-details/${y}/${st}/3`,
+      };
+      if (keep(p)) polls.push(p);
+    }
+  }
+  return polls;
+}
+
+async function byePolls() {
+  const year = now.getUTCFullYear();
+  const polls = [];
+  for (const y of [year - 1, year]) {
+    let j;
+    try { j = await get(`get-bye-election-details?iyear=${y}`, `bye-${y}.json`); } catch (e) { if (y === year - 1) continue; throw e; }
+    const list = Object.values(j.message?.[String(y)] ?? {});
+    for (const [i, x] of list.entries()) {
+      const title = String(x.election_title ?? '').replace(/\s+/g, ' ').trim();
+      // States named in ECI's title, longest names first so "Jammu and Kashmir" is not read as something shorter.
+      const t = ` ${norm(title)} `;
+      const states = [...new Set(Object.keys(NAMES).sort((a, b) => b.length - a.length)
+        .filter((n) => t.includes(` ${n} `) || t.includes(` ${n},`)).map((n) => NAMES[n]))];
+      const p = { id: `bye-${y}-${i + 1}`, kind: 'bye', title, states, phases: [phaseOf(x)], url: 'https://www.eci.gov.in/bye-elections' };
+      if (keep(p)) polls.push(p);
+    }
+  }
+  return polls;
+}
+
+const prev = existsSync(outFile) ? (() => { try { return JSON.parse(readFileSync(outFile, 'utf8')); } catch { return null; } })() : null;
+const results = JSON.parse(readFileSync(RESULTS, 'utf8'));
+const checkedAt = now.toISOString();
+const sources = [];
+
+async function part(id, name, url, fn, fallback) {
+  try {
+    const v = await fn();
+    sources.push({ id, name, url, ok: true, checkedAt });
+    return v;
+  } catch (e) {
+    console.error(`${id}: ${e.message}`);
+    const old = prev?.sources?.find((s) => s.id === id);
+    sources.push({ id, name, url, ok: false, error: String(e.message).slice(0, 200), checkedAt: old?.checkedAt ?? null });
+    return fallback;
+  }
+}
+
+const terms = await part('terms', 'ECI: Terms of the Houses', 'https://www.eci.gov.in/term-of-the-houses', async () => parseTerms(await get('get-election-data?page_seo_name=term-of-houses', 'terms.json')),
+  prev ? Object.fromEntries(Object.entries(prev.states ?? {}).map(([c, s]) => [c, { termFrom: s.termFrom, termTo: s.termTo, seats: s.seats }])) : {});
+const general = await part('general', 'ECI: Assembly elections', 'https://www.eci.gov.in/assembly-elections-new', generalPolls, (prev?.polls ?? []).filter((p) => p.kind === 'general' && keep(p)));
+const bye = await part('bye', 'ECI: Bye-elections', 'https://www.eci.gov.in/bye-elections', byePolls, (prev?.polls ?? []).filter((p) => p.kind === 'bye' && keep(p)));
+
+const states = {};
+for (const code of new Set([...Object.keys(terms), ...Object.keys(results.states)])) {
+  const r = results.states[code];
+  states[code] = {
+    termFrom: terms[code]?.termFrom ?? null,
+    termTo: terms[code]?.termTo ?? null,
+    seats: terms[code]?.seats ?? null,
+    last: r ?? null,
+  };
+}
+
+const data = {
+  sample: false,
+  generatedAt: checkedAt,
+  recentDays: RECENT_DAYS,
+  credit: 'Source: Election Commission of India (eci.gov.in). Party names as ECI writes them.',
+  resultsReadOn: results.readOn,
+  resultsSourceUrl: results.sourceUrl,
+  sources,
+  states,
+  polls: [...general, ...bye],
+};
+writeFileSync(outFile, `${JSON.stringify(data, null, 1)}\n`);
+console.log(`elections: ${Object.keys(states).length} assemblies, ${data.polls.length} polls (${general.length} general, ${bye.length} bye); sources ${sources.map((s) => `${s.id} ${s.ok ? 'ok' : 'FAILED'}`).join(', ')}`);

@@ -1,0 +1,166 @@
+// Elections layer, results part (run by hand, once after each state election):
+// seats won by each party in each assembly's latest general election → pipeline/election-results.json
+//
+//   node pipeline/election-results.mjs <dir>
+//       <dir>/perf/<CODE>.xlsx     ECI Statistical Report "5 - Performance of Political Parties"
+//       <dir>/parties/<CODE>.xlsx  ECI Statistical Report "3 - List Of Political Parties Participated"
+//       (CODE = our state code, e.g. UP, TS, CG). Needs the `unzip` command.
+//
+// Source: Election Commission of India, Statistical Reports (www.eci.gov.in/statistical-reports).
+// Terms: see docs/election-sources.md. We keep only facts (seats contested and won, vote share,
+// party names exactly as ECI writes them) and link every state to its ECI report page.
+// Nothing here says who formed a government or which parties were allied: ECI does not report that.
+
+import { execFileSync } from 'node:child_process';
+import { readFileSync, writeFileSync, existsSync } from 'node:fs';
+import { join, dirname } from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const HERE = dirname(fileURLToPath(import.meta.url));
+const OUT = join(HERE, 'election-results.json');
+const NEW = 'https://www.eci.gov.in';
+const OLD = 'https://old.eci.gov.in/files/file';
+
+/** The latest general election to each assembly, and its ECI report page (read 28 Dec 2026). */
+const ELECTIONS = {
+  AP: { year: 2024, url: `${NEW}/statistical-report/ae/2024/2` },
+  AR: { year: 2024, url: `${NEW}/statistical-report/ae/2024/3` },
+  AS: { year: 2026, url: `${NEW}/statistical-report/ae/2026/23` },
+  BR: { year: 2025, url: `${NEW}/statistical-report/ae/2025/16` },
+  CG: { year: 2023, url: `${NEW}/chhattisgarh-legislative-election-2023-statistical-report` },
+  DL: { year: 2025, url: `${NEW}/statistical-report/ae/2025/10` },
+  GA: { year: 2022, url: `${OLD}/14168-goa-general-legislative-election-2022/` },
+  GJ: { year: 2022, url: `${OLD}/14750-gujarat-general-legislative-election-2022/` },
+  HR: { year: 2024, url: `${NEW}/statistical-report/ae/2024/6` },
+  HP: { year: 2022, url: `${OLD}/14751-himachal-pradesh-general-legislative-election-2022/` },
+  JK: { year: 2024, url: `${NEW}/statistical-report/ae/2024/7` },
+  JH: { year: 2024, url: `${NEW}/statistical-report/ae/2024/9` },
+  KA: { year: 2023, url: `${OLD}/15163-karnataka-2023/` },
+  KL: { year: 2026, url: `${NEW}/statistical-report/ae/2026/24` },
+  MP: { year: 2023, url: `${NEW}/mp-legislative-election-2023-statistical-report` },
+  MH: { year: 2024, url: `${NEW}/statistical-report/ae/2024/8` },
+  MN: { year: 2022, url: `${OLD}/14166-manipur-general-legislative-election-2022/` },
+  ML: { year: 2023, url: `${OLD}/15053-meghalaya-general-legislative-election-2023-including-ac-23/` },
+  MZ: { year: 2023, url: `${NEW}/mizoram-legislative-election-2023-statistical-report` },
+  NL: { year: 2023, url: `${OLD}/14874-nagaland-general-legislative-election-2023/` },
+  OD: { year: 2024, url: `${NEW}/statistical-report/ae/2024/4` },
+  PY: { year: 2026, url: `${NEW}/statistical-report/ae/2026/25` },
+  PB: { year: 2022, url: `${OLD}/14165-punjab-general-legislative-election-2022/` },
+  RJ: { year: 2023, url: `${NEW}/rajasthan-legislative-election-2023-including-statistical-report` },
+  SK: { year: 2024, url: `${NEW}/statistical-report/ae/2024/5` },
+  TN: { year: 2026, url: `${NEW}/statistical-report/ae/2026/26` },
+  TS: { year: 2023, url: `${NEW}/telangana-legislative-election-2023-statistical-report` },
+  TR: { year: 2023, url: `${OLD}/14875-tripura-general-legislative-election-2023/` },
+  UP: { year: 2022, url: `${OLD}/14185-uttar-pradesh-general-legislative-election-2022/` },
+  UK: { year: 2022, url: `${OLD}/14169-uttarakhand-general-legislative-election-2022/` },
+  WB: { year: 2026, url: `${NEW}/statistical-report/ae/2026/28` },
+};
+
+// ---- a tiny XLSX reader (first sheet only): unzip + the sheet's XML
+function rows(file) {
+  const read = (p) => { try { return execFileSync('unzip', ['-p', file, p], { encoding: 'utf8', maxBuffer: 1e8 }); } catch { return ''; } };
+  const dec = (s) => s.replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&apos;/g, "'")
+    .replace(/&#(\d+);/g, (_, n) => String.fromCharCode(+n)).replace(/&amp;/g, '&');
+  const shared = [...read('xl/sharedStrings.xml').matchAll(/<si>([\s\S]*?)<\/si>/g)]
+    .map((m) => dec([...m[1].matchAll(/<t[^>]*>([\s\S]*?)<\/t>/g)].map((x) => x[1]).join('')));
+  const col = (ref) => [...ref.replace(/\d+/g, '')].reduce((a, c) => a * 26 + c.charCodeAt(0) - 64, 0) - 1;
+  const out = [];
+  for (const r of read('xl/worksheets/sheet1.xml').matchAll(/<row[^>]*>([\s\S]*?)<\/row>/g)) {
+    const row = [];
+    for (const c of r[1].matchAll(/<c r="([A-Z]+\d+)"([^>]*?)(?:\/>|>([\s\S]*?)<\/c>)/g)) {
+      const type = (c[2].match(/t="(\w+)"/) || [])[1];
+      const inner = c[3] || '';
+      let v = (inner.match(/<v>([\s\S]*?)<\/v>/) || [])[1];
+      if (type === 's') v = shared[+v];
+      else if (type === 'inlineStr') v = [...inner.matchAll(/<t[^>]*>([\s\S]*?)<\/t>/g)].map((x) => dec(x[1])).join('');
+      else if (v != null) v = dec(v);
+      row[col(c[1])] = (v ?? '').toString().trim();
+    }
+    out.push(Array.from(row, (x) => x ?? ''));
+  }
+  return out;
+}
+
+const clean = (s) => s.replace(/\s+/g, ' ').trim();
+const TYPE = [
+  [/^NATIONAL PARTIES/i, 'national'],
+  [/^STATE PARTIES\s*-\s*OTHER/i, 'state-other'],
+  [/^STATE PARTIES/i, 'state'],
+  [/^REGISTERED/i, 'registered'],
+  [/^INDEPENDENTS/i, 'independent'],
+];
+
+/** Party abbreviation → full name, from report 3. */
+function partyNames(file) {
+  const names = new Map();
+  for (const r of rows(file)) {
+    if (/^\d+(\.0)?$/.test(r[0] ?? '') && r[1] && r[2]) names.set(clean(r[1]), clean(r[2]));
+  }
+  return names;
+}
+
+function results(code, dir) {
+  const perf = rows(join(dir, 'perf', `${code}.xlsx`));
+  const names = partyNames(join(dir, 'parties', `${code}.xlsx`));
+  // Header row: the one with "Won"; "Contested" is the column before it, votes come after "FD".
+  const head = perf.find((r) => r.some((c) => /^won$/i.test(c)));
+  if (!head) throw new Error(`${code}: no "Won" column`);
+  const iWon = head.findIndex((c) => /^won$/i.test(c));
+  const iCont = head.findIndex((c) => /^contested$/i.test(c));
+  const iVotes = head.findIndex((c) => /^votes( polled)?$/i.test(c));
+  const iPct = iVotes + 1;
+  let type = null;
+  const parties = [];
+  let totalWon = null;
+  let excluded = null;
+  for (const r of perf) {
+    const first = clean(r[0] ?? '');
+    // e.g. Arunachal Pradesh 2024: "*The Report is based on ... excluding data of 10 ACs ... due to unopposed election"
+    const ex = first.match(/excluding data of (\d+) ACs/i);
+    if (ex) { excluded = { seats: Number(ex[1]), unopposed: /unopposed/i.test(first) }; continue; }
+    const t = TYPE.find(([re]) => re.test(first));
+    if (t) { type = t[1]; continue; }
+    if (/^grand total/i.test(first)) { totalWon = Number(r[iWon]); continue; }
+    if (!/^\d+$/.test(first) || !r[1]) continue;
+    const abbr = clean(r[1]);
+    if (abbr === 'NOTA') continue;
+    const won = Number(r[iWon]);
+    if (!Number.isFinite(won)) throw new Error(`${code}: bad seat count for ${abbr}`);
+    const pct = parseFloat(String(r[iPct]).replace('%', ''));
+    parties.push({
+      abbr,
+      name: abbr === 'IND' ? null : (names.get(abbr) ?? null),
+      type,
+      contested: Number(r[iCont]),
+      won,
+      votePct: Number.isFinite(pct) ? Math.round(pct * 100) / 100 : null,
+    });
+  }
+  const sum = parties.reduce((a, p) => a + p.won, 0);
+  if (totalWon != null && sum !== totalWon) throw new Error(`${code}: seats add up to ${sum}, ECI total says ${totalWon}`);
+  const missing = parties.filter((p) => p.abbr !== 'IND' && !p.name).map((p) => p.abbr);
+  if (missing.length) console.warn(`${code}: no full name for ${missing.join(', ')} (abbreviation shown)`);
+  return { seats: sum, ...(excluded ? { notCounted: excluded } : {}), parties: parties.filter((p) => p.won > 0).sort((a, b) => b.won - a.won || b.votePct - a.votePct) };
+}
+
+const dir = process.argv[2];
+if (!dir || !existsSync(dir)) {
+  console.error('usage: node pipeline/election-results.mjs <dir with perf/ and parties/>');
+  process.exit(1);
+}
+const states = {};
+for (const [code, e] of Object.entries(ELECTIONS)) {
+  const r = results(code, dir);
+  states[code] = { year: e.year, url: e.url, ...r };
+  const top = r.parties[0];
+  console.log(`${code} ${e.year}: ${r.seats} seats; most: ${top.abbr} ${top.won}`);
+}
+const prev = existsSync(OUT) ? JSON.parse(readFileSync(OUT, 'utf8')) : null;
+writeFileSync(OUT, `${JSON.stringify({
+  source: 'Election Commission of India, Statistical Reports: "Performance of Political Parties" and "List Of Political Parties Participated"',
+  sourceUrl: 'https://www.eci.gov.in/statistical-reports',
+  readOn: prev?.readOn && JSON.stringify(prev.states) === JSON.stringify(states) ? prev.readOn : new Date().toISOString().slice(0, 10),
+  note: 'Seats won in the latest general election to each assembly, as ECI reports them. Party names as ECI writes them. Bye-elections since then are not counted.',
+  states,
+}, null, 1)}\n`);
+console.log(`wrote ${OUT}`);

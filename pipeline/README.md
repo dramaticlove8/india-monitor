@@ -312,3 +312,27 @@ node pipeline/floods.mjs
 4. If GDACS fails, the last run's cyclones and floods are kept (and `sources.gdacs.ok` is false); the same for SACHET's alerts. If both fail, the job stops with an error and the old file stays.
 
 Test on saved files: `node pipeline/floods.mjs --offline C:\path\to\dir --out C:\path\to\copy.json --now 2026-11-02T12:00:00Z` (the folder holds `rss_tc.xml`, `rss_fl.xml`, `geom-<eventid>.json` and CAP files in `cap/`).
+
+## elections.mjs
+
+State assembly elections from the **Election Commission of India** → `web/public/data/elections.json` (elections layer). Terms: [docs/election-sources.md](../docs/election-sources.md).
+
+```powershell
+node pipeline/elections.mjs
+```
+
+- Reads ECI's own data feed (`www.eci.gov.in/eci-backend/public/api/...`, the one its website reads): the "Term of the Houses" table (every assembly's term and seats), the general assembly election schedules of this year and last year, and bye-elections. About 4 requests plus 1 per state with an assembly election this year or last, 1.5 seconds apart, every 3 hours.
+- Keeps polls until 30 days after counting. Merges in the seats won from `pipeline/election-results.json` (below).
+- If a part cannot be read, that part of the last file is kept and `sources` says which failed.
+- Test: `node pipeline/elections.mjs --now 2026-04-20T06:00:00Z --out C:\path\to\copy.json` (pretends it is that day), or `--offline C:\path\to\saved-answers`.
+
+## election-results.mjs
+
+Seats won by each party at the latest general election of each assembly → `pipeline/election-results.json`. **Run by hand** after a new assembly result (not scheduled; results do not change until the next election).
+
+```powershell
+node pipeline/election-results.mjs C:\path\to\eci-reports
+```
+
+- The folder holds ECI's statistical reports, downloaded by hand from the report pages listed in the script: `perf/<STATE>.xlsx` ("Performance of Political Parties") and `parties/<STATE>.xlsx` ("List of Political Parties", for full party names). Not in git.
+- Party names and short forms exactly as ECI writes them; NOTA left out; the seats must add up to ECI's grand total, or the script stops. Seats ECI's report leaves out (won unopposed) are recorded as `notCounted`.

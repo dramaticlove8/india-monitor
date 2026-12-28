@@ -33,6 +33,8 @@
 #   - Floods and cyclones (GDACS cyclone tracks and flood events, SACHET flood alerts): on every run
 #     (2 GDACS lists + one track per active cyclone; SACHET files come from the warnings job's cache).
 #     Terms: docs/flood-sources.md
+#   - Elections (Election Commission of India: assembly terms, poll schedules, bye-elections): every 3 hours
+#     (about 4 small requests, plus 1 per state with an assembly election this year or last). Terms: docs/election-sources.md
 # After each run the site is rebuilt and sent to Cloudflare Pages, once the two
 # Cloudflare secrets exist (see docs/hosting.md). Until then the data is still
 # refreshed and kept on the `data` branch.
@@ -212,6 +214,14 @@ jobs:
             echo "Restored floods.json from the data branch"
           fi
 
+      # Elections layer: start from the last saved file, so a failed ECI request keeps the last schedule.
+      - name: Start from the latest elections data
+        run: |
+          if git show FETCH_HEAD:elections.json > /tmp/elections.json 2>/dev/null; then
+            cp /tmp/elections.json web/public/data/elections.json
+            echo "Restored elections.json from the data branch"
+          fi
+
       - name: Official weather warnings (SACHET)
         if: steps.what.outputs.job == 'warnings' || steps.what.outputs.job == 'both'
         continue-on-error: true # a SACHET outage must not stop the weather update or the site
@@ -303,6 +313,11 @@ jobs:
         continue-on-error: true # a GDACS or SACHET outage keeps that part of the last floods.json
         run: node pipeline/floods.mjs
 
+      - name: Elections (ECI)
+        if: steps.what.outputs.job == 'forecast' || steps.what.outputs.job == 'both'
+        continue-on-error: true # an ECI outage keeps the last elections.json (elections layer)
+        run: node pipeline/elections.mjs
+
       - name: Save the data on the data branch
         run: |
           tmp=$(mktemp -d)
@@ -320,6 +335,7 @@ jobs:
           cp web/public/data/farming.json "$tmp/" 2>/dev/null || true # farming layer
           cp web/public/data/health.json "$tmp/" 2>/dev/null || true # health layer
           cp web/public/data/floods.json "$tmp/" 2>/dev/null || true # floods layer
+          cp web/public/data/elections.json "$tmp/" 2>/dev/null || true # elections layer
           cd "$tmp"
           git init -q -b data
           git config user.name "github-actions[bot]"
@@ -337,6 +353,7 @@ jobs:
           if [ -f farming.json ]; then git add farming.json; fi # farming layer
           if [ -f health.json ]; then git add health.json; fi # health layer
           if [ -f floods.json ]; then git add floods.json; fi # floods layer
+          if [ -f elections.json ]; then git add elections.json; fi # elections layer
           git commit -q -m "Data update $(date -u +%Y-%m-%dT%H:%MZ)"
           git push -q --force "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git" data
 

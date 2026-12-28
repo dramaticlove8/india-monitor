@@ -55,6 +55,7 @@ india monitor/
     │       ├── gas-routes.json ← gas, oil and LPG pipelines and LNG terminals (made by `npm run gasroutes` from GEM; see "Oil & gas pipelines layer")
     │       ├── industry.json  ← steel, cement and chemical plants (made by `npm run industry` from GEM; see "Heavy industry layer")
     │       ├── coal.json      ← coal mines and coal terminals (made by `npm run coal` from GEM; see "Coal mines & terminals layer")
+    │       ├── elections.json ← assembly terms, polls and last results (written by `pipeline/elections.mjs` from ECI; see "Elections layer")
     │       ├── earthquakes.json ← recent quakes for the Earthquakes layer (written by `pipeline/earthquakes.mjs` from USGS)
     │       ├── fires.json     ← satellite fire detections, last 48 hours (written by `pipeline/fires.mjs` from NASA FIRMS)
     │       ├── rail.json      ← railway lines, big stations and airports (made by `npm run rail` from OpenStreetMap + OurAirports; see "Railways and flights layer")
@@ -78,6 +79,7 @@ india monitor/
         │   ├── gasRoutesLayer.ts ← the Oil & gas pipelines layer: lines, terminals, card, key, state panel
         │   ├── industryLayer.ts ← the Heavy industry layer: plant signs, names, card, key (CSS in styles/industry.css)
         │   ├── coalLayer.ts     ← the Coal mines & terminals layer: mine and terminal signs, names, card, key (CSS in styles/coal.css)
+        │   ├── electionsLayer.ts ← the Elections layer: shaded states, tags, card, table, key (CSS in styles/elections.css)
         │   ├── airLayer.ts  ← the Air quality layer: station dots, key, card (CSS in styles/air.css)
         │   ├── quakeLayer.ts ← the Earthquakes layer: circles, card, key, status-bar line
         │   ├── firesLayer.ts ← the Forest and farm fires layer: district circles, dots, card, key (CSS in styles/fires.css)
@@ -253,6 +255,15 @@ Switch on **Coal mines & terminals** in the Layers panel (group "Energy and indu
 - Data: `web/public/data/coal.json` (about 240 KB, 33 KB compressed): 489 mines (366 working, 123 planned or being built; 345 exact locations) and 39 terminals (32 working, 3 being built, 4 planned), from **Global Energy Monitor**: Global Coal Mine Tracker, August 2026 release, and Global Coal Terminals Tracker, December 2024 release, both **CC BY 4.0**, credited under the map and in every card. Mothballed, shelved, cancelled and closed mines and cancelled, shelved and retired terminal parts are left out (same rule as the pipelines layer). It is fetched only when someone switches the layer on.
 - Made by `npm run coal` (`web/scripts/prepare-coal.mjs`) from the two GEM spreadsheets (in the GEM bundle the owner downloaded through GEM's form; not in git). It keeps the India rows in `web/map-source/gem/gcmt-india.csv` and `gctt-india.csv`. Nothing is made up. See `web/map-source/gem/SOURCE.md`.
 - The Ministry of Coal and Coal India need permission to reuse their material, so they are not used. Full source check: `docs/coal-sources.md`.
+
+## Elections layer
+
+Switch on **Elections** in the Layers panel (group "Politics and society"). It shows state assembly elections only, from the **Election Commission of India (ECI)**. States are shaded in one neutral pink by status: **cross-hatched with a solid border = polling under way**, **light fill with a solid border = poll announced**, **thin fill = result declared** (shown for 30 days after counting), **pink dots with a dashed border = assembly term ends within 6 months**. Each state has a small tag with a ballot box: the next poll date, the month the term ends, or the year of the last assembly election; a small ring on the tag means a bye-election in the state. Tags give way to names and story dots and stay inside their state. Tap a state or tag for the poll phases (notification, last day for nominations, poll and counting dates, as ECI lists them), the assembly's seats and term, and the seats won by each party at the last general election, with a link to ECI's report. Under the map: notices for polls now, the next terms to end, a table of all assemblies, and the credit.
+
+- **Strictly neutral.** Only ECI's facts. Party names and short forms exactly as ECI writes them (in English, also on the Hindi page). One colour for all parties: ECI publishes no party colours. The card says "seats won", never "won the state" or "formed the government", because ECI does not report who forms the government or who is allied. Bye-elections after the general election are not counted in the seat numbers (the card says so).
+- **`pipeline/elections.mjs`** runs every 3 hours (small requests to ECI's own data feed: about 4, plus 1 per state with an assembly election this year or last, the one its website reads): each assembly's term dates and seats, announced general election schedules and bye-elections. If ECI cannot be read, the last file is kept. The status (polling, announced…) is worked out in the browser from ECI's dates, so it changes on the day even between runs.
+- **`pipeline/election-results.mjs`** is run by hand after each assembly result: it reads ECI's statistical reports ("Performance of Political Parties" and "List of Political Parties") for the latest general election of each of the 31 assemblies and writes `pipeline/election-results.json`, which the scheduled job merges in. Seats add up to ECI's totals; where ECI's report leaves out seats won unopposed (Arunachal Pradesh 2024: 10), the card says so.
+- Data: `web/public/data/elections.json` (about 40 KB, fetched only when someone switches the layer on). Full source check: `docs/election-sources.md`.
 
 ## Power plants layer
 

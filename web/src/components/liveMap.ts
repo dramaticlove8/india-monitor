@@ -35,6 +35,7 @@ import { createMethaneLayer, methaneShell } from './methaneLayer'; // methane pl
 import { createFarmingLayer, farmingShell } from './farmingLayer'; // farming layer
 import { createHealthLayer, healthShell } from './healthLayer'; // health layer
 import { createFloodsLayer, floodsShell } from './floodsLayer'; // floods layer
+import { electionsShell, createElectionsLayer } from './electionsLayer'; // elections layer
 import { currentQuakes, loadQuakes, quakePop, quakeSvg, quakeTip, quakesLegend, quakesSourceLine, type Quake, type QuakesData } from './quakeLayer';
 
 // Interactive dark map of India, in the spirit of World Monitor.
@@ -179,6 +180,7 @@ export function liveMapShell(data: AppData, lang: Lang): string {
       ${farmingShell(lang) /* farming layer */}
       ${healthShell(lang) /* health layer */}
       ${floodsShell(lang) /* floods layer */}
+      ${electionsShell(lang) /* elections layer */}
       <div class="livemap__wx livemap__eq" hidden>
         <div class="livemap__eqkey">${quakesLegend(lang)}</div>
         <p class="livemap__wxsrc livemap__eqsrc"></p>
@@ -643,6 +645,19 @@ export async function mountLiveMap(
   const health = createHealthLayer({ section, svgEl, project, lang, redraw: () => scheduleUpdate() });
   // ---- floods layer (floodsLayer.ts): cyclone tracks/cones, flood signs, striped flood-alert districts
   const floods = createFloodsLayer({ section, svgEl, project, lang, path: (f) => path(f), redraw: () => scheduleUpdate() });
+  // ---- elections layer (electionsLayer.ts): states shaded by poll status, small tags with the next poll or last election year
+  const elections = createElectionsLayer({
+    section, svgEl, features, path, lang,
+    redraw: () => scheduleUpdate(),
+    openPop: (html, el) => {
+      hideTip();
+      clearActive();
+      pop.innerHTML = html;
+      pop.hidden = false;
+      pop.querySelector<HTMLButtonElement>('.pop__close')!.focus();
+      el?.classList.add('is-active');
+    },
+  });
 
   // ---- earthquakes (quakeLayer.ts): earthquakes.json is fetched the first time the layer is switched on.
   // Older quakes are drawn first, so the newest sit on top. Redrawn every minute, so
@@ -1210,6 +1225,7 @@ export async function mountLiveMap(
     air.placeCities({ toScreen, scale, viewW, viewH, taken, dotBoxes, k });
     gas.placeNames({ k, taken, dotBoxes }); // gas pipelines & LNG layer: terminal names
     rail.placeNames({ k, taken, dotBoxes }); // railways and flights layer: airport codes and station names
+    elections.place({ toScreen, scale, viewW, viewH, taken, dotBoxes }); // elections layer: tags after names, before industry, plants, coal, fires
     // Plants (heavy industry layer): after every name and marker, so they give way; before fires.
     industry.place({ toScreen, scale, viewW, viewH, k, taken, dotBoxes, own: new BoxGrid() });
     plants.place({ toScreen, scale, viewW, viewH, k, taken, dotBoxes, own: new BoxGrid() }); // power plants layer: gives way to all of the above
@@ -1286,6 +1302,7 @@ export async function mountLiveMap(
   methane.sync(); // methane plumes layer
   farming.sync(); // farming layer
   floods.sync(); // floods layer
+  elections.sync(); // elections layer
   ensureQuakes();
   bindLayersControl(section, () => {
     ensureWeather();
@@ -1308,6 +1325,7 @@ export async function mountLiveMap(
     methane.sync(); // methane plumes layer
     farming.sync(); // farming layer
     floods.sync(); // floods layer
+    elections.sync(); // elections layer
     ensureQuakes();
     applyLayers(section);
     scheduleUpdate();
@@ -1343,6 +1361,7 @@ export async function mountLiveMap(
     if (!html) html = health.tip(target); // health layer
     if (!html) html = floods.tip(target); // floods layer
     if (!html) html = fires.tip(target, e.clientX, e.clientY); // fires layer
+    if (!html) html = elections.tip(target); // elections layer
     if (html) {
       // station dot
     } else if (eqIndex != null && quakeList[Number(eqIndex)]) {
@@ -1585,6 +1604,7 @@ export async function mountLiveMap(
       target.closest('.wxw-d')!.classList.add('is-active');
       return;
     }
+    if (elections.activate(target)) return; // elections layer
     if (gov.activate(target)) return; // government updates layer
     if (net.activate(target)) return;
     const code = target.closest('.st')?.getAttribute('data-code');
@@ -1634,7 +1654,7 @@ export async function mountLiveMap(
     el?.classList.add('is-active');
   }
   function clearActive() {
-    svgEl.querySelectorAll('.dot.is-active, .wx.is-active, .wxw-d.is-active, .pt.is-active, .net-st.is-active, .og.is-active, .aq.is-active, .aqp.is-active, .eq.is-active, .fi-b.is-active, .fi-sel.is-active, .gr-t.is-active, .gr-sel.is-active, .ind.is-active, .biz.is-active, .pp.is-active, .cl-m.is-active, .cl-t.is-active, .rl-a.is-active, .rl-s.is-active, .rd-sel.is-active, .mth.is-active, .fm.is-active, .hl.is-active, [data-fl].is-active' /* methane plumes layer, health layer */).forEach((d) => d.classList.remove('is-active'));
+    svgEl.querySelectorAll('.dot.is-active, .wx.is-active, .wxw-d.is-active, .pt.is-active, .net-st.is-active, .og.is-active, .aq.is-active, .aqp.is-active, .eq.is-active, .fi-b.is-active, .fi-sel.is-active, .gr-t.is-active, .gr-sel.is-active, .ind.is-active, .biz.is-active, .pp.is-active, .cl-m.is-active, .cl-t.is-active, .rl-a.is-active, .rl-s.is-active, .rd-sel.is-active, .mth.is-active, .fm.is-active, .hl.is-active, [data-fl].is-active, .el-st.is-active, .el-tag.is-active' /* methane plumes layer, health layer; elections layer */).forEach((d) => d.classList.remove('is-active'));
   }
 
   pop.addEventListener('click', (e) => {
