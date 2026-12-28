@@ -426,7 +426,7 @@ const STRINGS = {
   loadError: { en: 'Could not load the news. Please try again.', hi: 'ख़बरें लोड नहीं हो सकीं। कृपया फिर कोशिश करें।' },
 
   // ---- Oil & gas layer (components/oilGasLayer.ts)
-  layerOilGasName: { en: 'Oil & gas', hi: 'तेल और गैस' },
+  layerOilGasName: { en: 'Oil & gas fields', hi: 'तेल और गैस क्षेत्र' },
   ogLegendOffshore: { en: 'Offshore field (at sea)', hi: 'समुद्र में तेल-गैस क्षेत्र' },
   ogLegendOnshore: { en: 'Onshore field (on land)', hi: 'ज़मीन पर तेल-गैस क्षेत्र' },
   ogLegendGroup: { en: 'Bigger sign = group of fields', hi: 'बड़ा निशान = कई क्षेत्रों का समूह' },

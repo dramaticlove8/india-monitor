@@ -16,7 +16,7 @@ import { pick, t } from '../lib/i18n';
 // states, capitals and big cities, sea names and islands at every zoom;
 // districts, towns and famous places as you zoom in. (Project rule.)
 
-export type LayerGroup = 'core' | 'environment' | 'society' | 'economy' | 'infrastructure';
+export type LayerGroup = 'core' | 'environment' | 'society' | 'economy' | 'energy' | 'infrastructure';
 
 export interface MapLayer {
   id: string;
@@ -37,6 +37,7 @@ export const LAYER_GROUPS: Record<LayerGroup, Bilingual> = {
   environment: { en: 'Weather and environment', hi: 'मौसम और पर्यावरण' },
   society: { en: 'Politics and society', hi: 'राजनीति और समाज' },
   economy: { en: 'Economy', hi: 'अर्थव्यवस्था' },
+  energy: { en: 'Energy and industry', hi: 'ऊर्जा और उद्योग' },
   infrastructure: { en: 'Transport and infrastructure', hi: 'परिवहन और बुनियादी ढांचा' },
 };
 
@@ -69,6 +70,10 @@ export const MAP_LAYERS: MapLayer[] = [
   { id: 'fires', group: 'environment', ready: true, colour: '#f97316',
     name: { en: 'Forest and farm fires', hi: 'जंगल और खेतों की आग' },
     about: { en: 'Satellite heat detections, last 48 hours (NASA)', hi: 'सैटेलाइट से दिखी आग, पिछले 48 घंटे (NASA)' } },
+  // methane plumes (GEM methane tracker, CC BY-NC; not decided yet)
+  { id: 'methane', group: 'environment', ready: false, colour: '#f9a8d4',
+    name: { en: 'Methane plumes', hi: 'मीथेन उत्सर्जन' },
+    about: { en: 'Satellite estimates of big methane leaks', hi: 'उपग्रह से अनुमानित बड़े मीथेन रिसाव' } },
 
   { id: 'elections', group: 'society', ready: false, colour: '#f472b6',
     name: { en: 'Elections', hi: 'चुनाव' },
@@ -80,13 +85,24 @@ export const MAP_LAYERS: MapLayer[] = [
     name: { en: 'Health', hi: 'स्वास्थ्य' },
     about: { en: 'Health alerts and campaigns', hi: 'स्वास्थ्य चेतावनियां और अभियान' } },
 
-  { id: 'oilgas', group: 'economy', ready: true, colour: '#fb7185',
-    name: { en: 'Oil & gas', hi: 'तेल और गैस' },
+  // ---- energy and industry (GEM trackers, CC BY 4.0; each new layer gets its own session)
+  { id: 'oilgas', group: 'energy', ready: true, colour: '#fb7185',
+    name: { en: 'Oil & gas fields', hi: 'तेल और गैस क्षेत्र' },
     about: { en: 'Oil and gas fields: fixed places, not live', hi: 'तेल और गैस क्षेत्र: तय जगहें, लाइव नहीं' } },
   // oil & gas pipelines layer (gasRoutesLayer.ts)
-  { id: 'gasroutes', group: 'economy', ready: true, colour: '#a78bfa',
+  { id: 'gasroutes', group: 'energy', ready: true, colour: '#a78bfa',
     name: { en: 'Oil & gas pipelines', hi: 'तेल और गैस पाइपलाइन' },
     about: { en: 'Gas, crude oil and LPG pipeline routes and LNG terminals, not live flow', hi: 'गैस, कच्चे तेल और LPG पाइपलाइन के रास्ते और LNG टर्मिनल, लाइव बहाव नहीं' } },
+  { id: 'powerplants', group: 'energy', ready: false, colour: '#22d3ee',
+    name: { en: 'Power plants', hi: 'बिजली घर' },
+    about: { en: 'Coal, gas, solar, wind, hydro, nuclear and bioenergy plants', hi: 'कोयला, गैस, सौर, पवन, जल, परमाणु और जैव ऊर्जा बिजली घर' } },
+  { id: 'coal', group: 'energy', ready: false, colour: '#a8a29e',
+    name: { en: 'Coal mines & terminals', hi: 'कोयला खदानें और टर्मिनल' },
+    about: { en: 'Coal mines and coal-handling ports', hi: 'कोयला खदानें और कोयला बंदरगाह' } },
+  { id: 'industry', group: 'energy', ready: false, colour: '#d4a373',
+    name: { en: 'Heavy industry', hi: 'भारी उद्योग' },
+    about: { en: 'Steel, cement, iron ore mines and chemical plants', hi: 'इस्पात, सीमेंट, लौह अयस्क खदानें और रसायन संयंत्र' } },
+
   { id: 'business', group: 'economy', ready: false, colour: '#facc15',
     name: { en: 'Business news', hi: 'कारोबार की ख़बरें' },
     about: { en: 'Company and industry news by place', hi: 'जगह के हिसाब से कंपनी और उद्योग की ख़बरें' } },

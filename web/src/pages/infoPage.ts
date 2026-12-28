@@ -263,8 +263,8 @@ const PAGES: Record<string, Info> = {
             url: 'https://globalenergymonitor.org/projects/global-oil-gas-extraction-tracker/',
             terms: 'https://creativecommons.org/licenses/by/4.0/',
             what: {
-              en: 'Oil & gas layer: India’s oil and gas fields from the Global Oil and Gas Extraction Tracker, March 2026 release (CC BY 4.0). Fixed locations, not live tracking.',
-              hi: 'तेल और गैस परत: भारत के तेल और गैस क्षेत्र, Global Oil and Gas Extraction Tracker (मार्च 2026) से (CC BY 4.0)। तय जगहें, लाइव ट्रैकिंग नहीं।',
+              en: 'Oil & gas fields layer: India’s oil and gas fields from the Global Oil and Gas Extraction Tracker, March 2026 release (CC BY 4.0). Fixed locations, not live tracking.',
+              hi: 'तेल और गैस क्षेत्र परत: भारत के तेल और गैस क्षेत्र, Global Oil and Gas Extraction Tracker (मार्च 2026) से (CC BY 4.0)। तय जगहें, लाइव ट्रैकिंग नहीं।',
             },
           },
           // gas pipelines & LNG layer

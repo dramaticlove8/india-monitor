@@ -44,7 +44,7 @@ india monitor/
     │       ├── weather.json   ← weather badges for the map (SAMPLE now; see "Weather layer" below)
     │       ├── ports.json     ← seaports for the Ports layer (made by `npm run ports` from OpenStreetMap; ODbL; don't edit)
     │       ├── outages.json   ← internet shutdowns and outages (see "Internet layer" below)
-    │       ├── oil-gas.json   ← oil and gas fields for the map (made by `npm run oilgas` from GEM; see "Oil & gas layer")
+    │       ├── oil-gas.json   ← oil and gas fields for the map (made by `npm run oilgas` from GEM; see "Oil & gas fields layer")
     │       ├── gas-routes.json ← gas, oil and LPG pipelines and LNG terminals (made by `npm run gasroutes` from GEM; see "Oil & gas pipelines layer")
     │       ├── earthquakes.json ← recent quakes for the Earthquakes layer (written by `pipeline/earthquakes.mjs` from USGS)
     │       ├── fires.json     ← satellite fire detections, last 48 hours (written by `pipeline/fires.mjs` from NASA FIRMS)
@@ -59,7 +59,7 @@ india monitor/
         │   ├── weatherLayer.ts ← the Weather layer: badges, icons, detail card
         │   ├── portsLayer.ts ← the Ports layer: anchor markers, card, key
         │   ├── internetLayer.ts ← the Internet layer: shaded states, icons, card, national notice
-        │   ├── oilGasLayer.ts ← the Oil & gas layer: markers, card, key
+        │   ├── oilGasLayer.ts ← the Oil & gas fields layer: markers, card, key
         │   ├── gasRoutesLayer.ts ← the Oil & gas pipelines layer: lines, terminals, card, key, state panel
         │   ├── airLayer.ts  ← the Air quality layer: station dots, key, card (CSS in styles/air.css)
         │   ├── quakeLayer.ts ← the Earthquakes layer: circles, card, key, status-bar line
@@ -161,9 +161,9 @@ Switch on **Internet** in the map's Layers panel (under Transport and infrastruc
 - Sources, both non-commercial licences with credit (details: `docs/outage-sources.md`): **SFLC.in Internet Shutdowns Tracker** (ordered shutdowns, state and district; built from news reports and orders, so new entries can be days late; an entry stays "ongoing" while SFLC.in lists it as "Active", and the card says so) and **Cloudflare Radar** (confirmed outages, mostly country and network level; needs the free read-only `CLOUDFLARE_RADAR_TOKEN` GitHub secret, otherwise it is skipped and marked "not checked this time"). IODA (Georgia Tech) would give state-level signals but needs permission.
 - Data: `web/public/data/outages.json`, written by `pipeline/outages.mjs` on every scheduled run and fetched only when someone switches the layer on.
 
-## Oil & gas layer
+## Oil & gas fields layer
 
-Switch on **Oil & gas** in the Layers panel (group "Economy"). India's oil and gas fields appear as small signs: **rose = offshore** (at sea), **sand = onshore** (on land), and a bigger sign for a **group of fields** (for example Mumbai High or KG-D6). Names show as you zoom in (groups from 1.8×, single fields from 2.6×), never over other labels; capitals keep their names first. Tap a sign for the name, offshore/onshore with the state (or "km off the coast of" a state), operator, status, fuel, start year, basin, whether the location is exact or approximate, a GEM.wiki link and the credit. Where GEM gives them, the card also shows **production** (oil in barrels a year, gas in m³ a year) and **reserves**, with the year of the figure; in Hindi the numbers use लाख, करोड़ and अरब. Reserves keep GEM's meaning apart: "still to be produced", "expected total output", "in the ground, not all can be produced" or "probable". When the source puts several fields at the same point, one sign lists them all.
+Switch on **Oil & gas fields** in the Layers panel (group "Energy and industry"; until 28 Dec 2026 it was "Oil & gas" under "Economy"). India's oil and gas fields appear as small signs: **rose = offshore** (at sea), **sand = onshore** (on land), and a bigger sign for a **group of fields** (for example Mumbai High or KG-D6). Names show as you zoom in (groups from 1.8×, single fields from 2.6×), never over other labels; capitals keep their names first. Tap a sign for the name, offshore/onshore with the state (or "km off the coast of" a state), operator, status, fuel, start year, basin, whether the location is exact or approximate, a GEM.wiki link and the credit. Where GEM gives them, the card also shows **production** (oil in barrels a year, gas in m³ a year) and **reserves**, with the year of the figure; in Hindi the numbers use लाख, करोड़ and अरब. Reserves keep GEM's meaning apart: "still to be produced", "expected total output", "in the ground, not all can be produced" or "probable". When the source puts several fields at the same point, one sign lists them all.
 
 - **These are fixed locations, not live tracking.** No free live rig tracking exists. The card, the key and the Layers panel all say so.
 - Data: `web/public/data/oil-gas.json`, 27 fields (17 offshore, 10 onshore), from **Global Energy Monitor**, Global Oil and Gas Extraction Tracker, March 2026 release, **CC BY 4.0**, credited under the map and in every card. It is fetched only when someone switches the layer on.
@@ -172,7 +172,7 @@ Switch on **Oil & gas** in the Layers panel (group "Economy"). India's oil and g
 
 ## Oil & gas pipelines layer
 
-Switch on **Oil & gas pipelines** in the Layers panel (group "Economy"; until 28 Dec 2026 it was "Gas pipelines & LNG"). India's pipelines are drawn under all other markers and labels, coloured by what they carry: **violet = gas**, **orange = crude oil**, **yellow = LPG** (GEM calls these NGL lines; all of India's are LPG). Line style shows status: **solid = working**, **dashed = being built**, **dotted = planned**. LNG import terminals (Dahej, Hazira, Mundra, Chhara, Dabhol, Kochi, Ennore, Dhamra, and the ones being built or planned) are small tank signs; their names appear as you zoom in, only where there is room. Tap or hover a line for the pipeline's name, what it carries, status, owner, from/to, length, capacity, start year, countries (for cross-border plans), GEM's route accuracy, a GEM.wiki link and the credit. Tap a terminal for its owner, capacity (working, being built, planned, in million tonnes a year), start year, its parts (phases and expansions), and whether the location is exact or approximate.
+Switch on **Oil & gas pipelines** in the Layers panel (group "Energy and industry"; until 28 Dec 2026 it was "Gas pipelines & LNG" under "Economy"). India's pipelines are drawn under all other markers and labels, coloured by what they carry: **violet = gas**, **orange = crude oil**, **yellow = LPG** (GEM calls these NGL lines; all of India's are LPG). Line style shows status: **solid = working**, **dashed = being built**, **dotted = planned**. LNG import terminals (Dahej, Hazira, Mundra, Chhara, Dabhol, Kochi, Ennore, Dhamra, and the ones being built or planned) are small tank signs; their names appear as you zoom in, only where there is room. Tap or hover a line for the pipeline's name, what it carries, status, owner, from/to, length, capacity, start year, countries (for cross-border plans), GEM's route accuracy, a GEM.wiki link and the credit. Tap a terminal for its owner, capacity (working, being built, planned, in million tonnes a year), start year, its parts (phases and expansions), and whether the location is exact or approximate.
 
 - **Key switches:** "Gas", "Crude oil", "LPG", "Working", "Being built" and "Planned" in the key are buttons: tap one to hide or show those lines and names (gas off also hides the LNG terminals).
 - **Pipeline names** appear along the lines as you zoom in (long pipelines from 2.4×, others from 3.6×; not for planned ones), only where nothing else is.

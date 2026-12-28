@@ -79,12 +79,13 @@ Follows the build plan in the project draft. Tick items as they are done.
   - [x] Map layer: states shaded (ongoing / ended in the last 7 days) with an icon, tap card with the source's own words and link, national/network notice under the map, legend and source line, English and Hindi
   - [ ] Cloudflare Radar token added as a GitHub secret by the owner (until then only SFLC.in is read)
   - [ ] Later: ask IODA (Georgia Tech) for permission to show its state-level signals
-- [ ] Oil & gas layer
+- [ ] Oil & gas fields layer (was "Oil & gas")
   - [x] Sources checked (`docs/oil-gas-sources.md`): OpenStreetMap too thin for platforms; ONGC does not allow reuse; GEM's tracker (CC BY 4.0) chosen for named fields
   - [x] `npm run oilgas` makes `oil-gas.json` from GEM's March 2026 release: 27 fields (17 offshore, 10 onshore)
   - [x] Map layer: offshore/onshore signs, bigger sign for groups of fields, names on zoom without overlaps, tap card with operator, status, accuracy and credit, key and source line, "fixed locations, not live" note, English and Hindi
   - [x] Production and reserves in the cards (GEM's own figures, with the year where GEM gives one): 19 sites with production, 18 with reserves
   - [ ] Later: refresh when GEM publishes a new release; field outlines if GEM adds them for India
+- [x] Layers panel: new group "Energy and industry" after Economy (28 Dec 2026): Oil & gas fields and Oil & gas pipelines moved there; Power plants, Coal mines & terminals and Heavy industry added as "Soon" (GEM trackers, CC BY 4.0; one session per layer later). Economy keeps Business, Prices, Farming. "Methane plumes" added as "Soon" under Weather and environment (GEM, CC BY-NC; not decided)
 - [x] Oil & gas pipelines layer (was "Gas pipelines & LNG"; own layer, owner's decisions 28 Dec 2026)
   - [x] Sources checked (`docs/gas-pipeline-sources.md`): GEM's Global Gas Infrastructure Tracker (CC BY 4.0) chosen; PNGRB and PPAC need permission
   - [x] `npm run gasroutes` makes `gas-routes.json` from GEM's October 2026 release: 57 pipelines and 16 LNG terminals (working, being built, planned)
