@@ -42,6 +42,30 @@ The script also works out which states each mapped route passes through (route p
 
 To refresh: download the new release from the same page into `ggit/` and run `npm run gasroutes`. Update the release name in the script's SOURCE and here.
 
+# Power plants (Global Energy Monitor)
+
+Used by the **Power plants** map layer. Full source check: `docs/power-plant-sources.md`.
+
+- `power/`: seven tracker files copied out of GEM's data bundle (`goit/gem-data.zip` on the owner's computer, downloaded through GEM's form on 28 Dec 2026). **Not in git** (about 31 MB). Each file's own "About" sheet says "Distributed under a Creative Commons Attribution 4.0 International License":
+  - `Global-Coal-Plant-Tracker-July-2026.xlsx` (sheet "Units"): "Global Energy Monitor, Global Coal Plant Tracker, July 2026 release."
+  - `Global Oil and Gas Plant Tracker (GOGPT) - August 2026.xlsx` (sheet "Gas & Oil Units"): "Global Energy Monitor, Global Oil and Gas Plant Tracker, August 2026 release."
+  - `Global-Hydropower-Tracker-March-2026.xlsx` (sheet "Data"): "Global Energy Monitor, Global Hydropower Tracker, March 2026 release."
+  - `Global-Nuclear-Power-Tracker-August-2026.xlsx` (sheet "Data"): "Global Energy Monitor, Global Nuclear Power Tracker, August 2026 release."
+  - `Global-Solar-Power-Tracker-February-2026.xlsx` (sheet "Utility-Scale (1 MW+)"): "Global Solar Power Tracker, Global Energy Monitor, February 2026 release." Rows with a "TZ" ID are from TransitionZero's Solar Asset Mapper (CC BY-NC 4.0); India's are all under 20 MW, so none are kept.
+  - `Global-Wind-Power-Tracker-February-2026.xlsx` (sheet "Data"): "Global Energy Monitor, Global Wind Power Tracker, February 2026 release."
+  - `Global Bioenergy Power Tracker (GBPT) - v4.xlsx` (sheet "Data"): "Global Energy Monitor, Global Bioenergy Power Tracker, September 2026 release."
+  - (`Geothermal-Power-Tracker-March-2026-Final.xlsx` was also copied; it has no plant in India and is not used.)
+- `power-india.csv`: the India unit rows of the plants shown (3,158 rows), with values unchanged and the columns of all seven trackers put under one set of names. Made by `npm run powerplants`.
+- `npm run powerplants` (`scripts/prepare-power-plants.mjs`) writes `public/data/powerplants.json`. It reads the seven xlsx files if they are all in `power/`, otherwise the CSV.
+
+What is kept (owner's choice, 28 Dec 2026): units that are operating, under construction or proposed (GEM: announced, pre-permit, permitted, pre-construction), grouped into plants by GEM's location ID; plants of 50 MW or more (all nuclear sites). That is 2,093 plants: coal 294, gas & oil 76, hydro 330, nuclear 15, solar 889, wind 481, bioenergy 8.
+
+How a plant is built from its units: capacity is added up by status (working, being built, planned); its status is "working" if any unit works, else "being built" if any is, else "planned"; owners and operators of all units are listed once each (at most 3, then "+n"); the location is "approximate" if GEM marks any unit so. The state is the one the point falls in, or the nearest within 60 km (coastal and offshore sites).
+
+Limits: each tracker has its own lower limit (coal 30 MW, gas 50 MW, hydro 30 MW, wind 10 MW, solar 1 MW, bioenergy 10 MW). Most wind farm positions (833 of 895 sites) are approximate. Capacity is nameplate, not output.
+
+To refresh: copy the new releases into `power/` and run `npm run powerplants`. Update the release names in the script's TRACKERS and here.
+
 # Oil and LPG pipelines (Global Energy Monitor)
 
 Used by the **Oil & gas pipelines** map layer, next to the gas pipelines above.

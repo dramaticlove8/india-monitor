@@ -319,6 +319,16 @@ const PAGES: Record<string, Info> = {
               hi: 'भारी उद्योग परत: भारत के अमोनिया, मेथनॉल और पेट्रोकेमिकल संयंत्र, Global Chemicals Tracker (नवंबर 2026) से (CC BY 4.0)।',
             },
           },
+          // power plants layer
+          {
+            name: 'Global Energy Monitor (power plants)',
+            url: 'https://globalenergymonitor.org/projects/global-coal-plant-tracker/',
+            terms: 'https://creativecommons.org/licenses/by/4.0/',
+            what: {
+              en: 'Power plants layer: India’s power plants of 50 MW or more (working, being built and planned) from seven GEM trackers: Global Coal Plant Tracker (July 2026), Global Oil and Gas Plant Tracker (August 2026), Global Hydropower Tracker (March 2026), Global Nuclear Power Tracker (August 2026), Global Solar Power Tracker (February 2026), Global Wind Power Tracker (February 2026) and Global Bioenergy Power Tracker (September 2026), all CC BY 4.0. Units are grouped into plants by India Monitor. Listed capacity, not live output. The solar tracker’s TransitionZero rows (CC BY-NC 4.0) are all under 20 MW, so none are shown.',
+              hi: 'बिजली घर परत: भारत के 50 मेगावाट या उससे बड़े बिजली घर (चालू, निर्माणाधीन और प्रस्तावित), GEM के सात ट्रैकरों से: Global Coal Plant Tracker (जुलाई 2026), Global Oil and Gas Plant Tracker (अगस्त 2026), Global Hydropower Tracker (मार्च 2026), Global Nuclear Power Tracker (अगस्त 2026), Global Solar Power Tracker (फ़रवरी 2026), Global Wind Power Tracker (फ़रवरी 2026) और Global Bioenergy Power Tracker (सितंबर 2026), सभी CC BY 4.0। इकाइयों को बिजली घरों में India Monitor ने जोड़ा है। दर्ज क्षमता, लाइव उत्पादन नहीं। सौर ट्रैकर की TransitionZero वाली पंक्तियां (CC BY-NC 4.0) सभी 20 मेगावाट से छोटी हैं, इसलिए कोई नहीं दिखाई गई।',
+            },
+          },
         ],
       },
       {

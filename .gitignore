@@ -23,3 +23,5 @@ web/map-source/gem/ggit/
 web/map-source/gem/goit/
 # GEM heavy industry downloads (steel, cement, chemicals xlsx; the India rows are kept in web/map-source/gem/gist-*, gcct-*, gct-*.csv)
 web/map-source/gem/industry/
+# GEM power plant trackers (about 31 MB, copied from gem-data.zip; the India rows are kept in web/map-source/gem/power-india.csv)
+web/map-source/gem/power/
