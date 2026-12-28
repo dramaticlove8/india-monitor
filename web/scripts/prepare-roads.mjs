@@ -1,0 +1,337 @@
+// Makes the list of India's national highways and expressways for the "Roads and highways" map layer.
+//   in:  map-source/roads/raw/ways-*.json       OpenStreetMap ways tagged highway=motorway or highway=trunk
+//                                              inside India (Overpass answers, not in git: about 150 MB)
+//        map-source/roads/raw/nh-relations.json OpenStreetMap national highway routes (route=road, network=IN:NH*)
+//        public/data/india-states.topo.json     our state outlines (to keep only roads inside India)
+//   out: public/data/roads.json                 expressways and main NHs: { _note, part, source, generatedAt, grid, roads: [...] }
+//        public/data/roads-spurs.json           NH spurs (three-digit numbers), the same shape
+// Run with:  npm run roads
+//
+// Source: © OpenStreetMap contributors, Open Database License (ODbL 1.0).
+// roads.json is made from OpenStreetMap data, so it is offered under the ODbL too
+// (see docs/road-sources.md). Nothing is made up: road numbers and names are OSM's
+// own tags. Lines are only made lighter for the web:
+//   - points snapped to a 0.01° grid (about 1 km), so a road's two carriageways
+//     and its many small pieces become one line;
+//   - then points that change the line by less than about 500 m are dropped.
+// So lines are right at India and state zoom, and can be off by up to about 1 km
+// when zoomed in close.
+//
+// Kept: every motorway (expressway) piece with a name or number, and trunk roads
+// with a national highway number (NH ...), from the way's own ref or from an
+// NH route it belongs to. Unnumbered trunk roads and ramps are left out.
+
+import { existsSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { feature } from 'topojson-client';
+import { geoBounds, geoContains } from 'd3-geo';
+
+const RAW = new URL('../map-source/roads/raw/', import.meta.url);
+const OUT = new URL('../public/data/roads.json', import.meta.url);
+const OUT_SPURS = new URL('../public/data/roads-spurs.json', import.meta.url);
+const STATES = new URL('../public/data/india-states.topo.json', import.meta.url);
+
+/** Grid step in degrees; coordinates in roads.json are whole grid steps (lon×100, lat×100). */
+const GRID = 0.01;
+/** Douglas-Peucker tolerance, in grid steps. */
+const TOL = 0.75;
+
+if (!existsSync(RAW)) throw new Error('map-source/roads/raw/ is missing: see web/map-source/roads/SOURCE.md');
+
+// ---------- 1. read the Overpass answers ----------
+
+const ways = new Map();
+let osmBase = '';
+for (const f of readdirSync(RAW).filter((n) => /^ways-\d+\.json$/.test(n)).sort()) {
+  const j = JSON.parse(readFileSync(new URL(f, RAW), 'utf8'));
+  if (j.remark) console.warn(`${f}: ${j.remark}`);
+  osmBase ||= j.osm3s?.timestamp_osm_base ?? '';
+  for (const e of j.elements) {
+    if (ways.has(e.id)) continue; // a way across two tiles comes twice
+    const g = e.geometry;
+    const coords = g?.type === 'LineString' ? g.coordinates : g?.type === 'MultiLineString' ? g.coordinates.flat() : null;
+    if (!coords || coords.length < 2) continue;
+    const t = e.tags ?? {};
+    ways.set(e.id, { id: e.id, highway: t.highway, ref: t.ref || '', name: t.name || '', nameHi: t['name:hi'] || '', coords });
+  }
+}
+console.log(`OSM ways read: ${ways.size} (OSM data as of ${osmBase})`);
+
+/** "NH44", "NH-44", "NH 148N;AH1" → ["NH 44"], ["NH 148N"]; "NE-4" → ["NE 4"]. */
+function nhRefs(s) {
+  const out = [];
+  for (const m of String(s).matchAll(/\bN\s*([HE])\s*-?\s*(\d{1,3}[A-Z]{0,2})\b/gi)) {
+    const r = `N${m[1].toUpperCase()} ${m[2].toUpperCase()}`;
+    if (!out.includes(r)) out.push(r);
+  }
+  return out;
+}
+
+// NH routes: way id → the NH numbers of the routes it belongs to.
+const relRefs = new Map();
+const relFile = new URL('nh-relations.json', RAW);
+if (existsSync(relFile)) {
+  const j = JSON.parse(readFileSync(relFile, 'utf8'));
+  let n = 0;
+  for (const r of j.elements) {
+    const refs = nhRefs(r.tags?.ref ?? '');
+    if (!refs.length) continue;
+    n++;
+    for (const m of r.members ?? []) {
+      if (m.type !== 'way') continue;
+      const list = relRefs.get(m.ref) ?? [];
+      for (const x of refs) if (!list.includes(x)) list.push(x);
+      relRefs.set(m.ref, list);
+    }
+  }
+  console.log(`NH routes read: ${n}, ways in them: ${relRefs.size}`);
+}
+
+// ---------- 2. states (to keep only roads inside India, and for the card) ----------
+
+const topo = JSON.parse(readFileSync(STATES, 'utf8'));
+const stateShapes = feature(topo, topo.objects.states).features.map((f) => ({ code: f.properties.code, f, b: geoBounds(f) }));
+function stateIn(lon, lat) {
+  for (const s of stateShapes) {
+    const [[w, so], [e, n]] = s.b;
+    if (lon < w || lon > e || lat < so || lat > n) continue;
+    if (geoContains(s.f, [lon, lat])) return s.code;
+  }
+  return null;
+}
+
+// ---------- 3. group the ways into roads ----------
+
+const cleanName = (s) => s.replace(/\s+/g, ' ').trim();
+const isExName = (s) => /expressway|एक्सप्रेसवे/i.test(s);
+const groups = new Map();
+let outside = 0;
+let unnumbered = 0;
+for (const w of ways.values()) {
+  const own = nhRefs(w.ref);
+  const refs = own.length ? own : (relRefs.get(w.id) ?? []).filter((r) => r.startsWith('NH'));
+  let key;
+  let kind;
+  if (w.highway === 'motorway') {
+    kind = 'ex';
+    const name = cleanName(w.name);
+    if (isExName(name)) key = `ex:${name}`;
+    else if (own.find((r) => r.startsWith('NE'))) key = `ex:${own.find((r) => r.startsWith('NE'))}`;
+    else if (refs.length) key = `ex:${refs[0]}`;
+    else if (name) key = `ex:${name}`;
+  } else if (w.highway === 'trunk') {
+    kind = 'nh';
+    const nh = refs.find((r) => r.startsWith('NH'));
+    if (nh) key = `nh:${nh}`;
+  }
+  if (!key) { unnumbered++; continue; }
+  const mid = w.coords[Math.floor(w.coords.length / 2)];
+  const st = stateIn(mid[0], mid[1]);
+  if (!st) { outside++; continue; }
+  let g = groups.get(key);
+  if (!g) groups.set(key, (g = { key, kind, refs: new Set(), names: new Map(), namesHi: new Map(), ways: [] }));
+  for (const r of own) g.refs.add(r);
+  for (const r of refs) g.refs.add(r);
+  const len = w.coords.length;
+  if (w.name) g.names.set(cleanName(w.name), (g.names.get(cleanName(w.name)) ?? 0) + len);
+  if (w.nameHi) g.namesHi.set(cleanName(w.nameHi), (g.namesHi.get(cleanName(w.nameHi)) ?? 0) + len);
+  g.ways.push(w.coords);
+}
+console.log(`Left out: ${unnumbered} trunk/motorway pieces without an NH number or name, ${outside} outside our India outline`);
+
+// ---------- 4. snap, join and simplify each road's lines ----------
+
+function simplify(pts, tol) {
+  if (pts.length < 3) return pts;
+  const keep = new Uint8Array(pts.length);
+  keep[0] = keep[pts.length - 1] = 1;
+  const stack = [[0, pts.length - 1]];
+  while (stack.length) {
+    const [a, b] = stack.pop();
+    const [ax, ay] = pts[a];
+    const [bx, by] = pts[b];
+    const dx = bx - ax;
+    const dy = by - ay;
+    const len2 = dx * dx + dy * dy;
+    let best = -1;
+    let bestD = 0;
+    for (let i = a + 1; i < b; i++) {
+      const [px, py] = pts[i];
+      let t = len2 ? ((px - ax) * dx + (py - ay) * dy) / len2 : 0;
+      t = Math.max(0, Math.min(1, t));
+      const d = Math.hypot(px - ax - t * dx, py - ay - t * dy);
+      if (d > bestD) { bestD = d; best = i; }
+    }
+    if (bestD > tol) { keep[best] = 1; stack.push([a, best], [best, b]); }
+  }
+  return pts.filter((_, i) => keep[i]);
+}
+
+const kmOf = ([x1, y1], [x2, y2]) => {
+  const R = 6371;
+  const toR = Math.PI / 180;
+  const a = y1 * GRID * toR;
+  const b = y2 * GRID * toR;
+  const h = Math.sin((b - a) / 2) ** 2 + Math.cos(a) * Math.cos(b) * Math.sin(((x2 - x1) * GRID * toR) / 2) ** 2;
+  return 2 * R * Math.asin(Math.sqrt(h));
+};
+
+/** Unique grid segments of all the ways, joined into as few lines as possible. */
+function joinLines(wayList) {
+  const adj = new Map();
+  const segs = new Set();
+  const node = (x, y) => `${x},${y}`;
+  const link = (a, b) => {
+    if (!adj.has(a)) adj.set(a, new Set());
+    adj.get(a).add(b);
+  };
+  for (const coords of wayList) {
+    let prev = null;
+    for (const [lon, lat] of coords) {
+      const p = node(Math.round(lon / GRID), Math.round(lat / GRID));
+      if (prev && prev !== p) {
+        const s = prev < p ? `${prev}|${p}` : `${p}|${prev}`;
+        if (!segs.has(s)) { segs.add(s); link(prev, p); link(p, prev); }
+      }
+      prev = p;
+    }
+  }
+  // Snapping can draw a short diagonal next to a corner (a tiny triangle): drop the diagonal.
+  const used = new Set();
+  const segKey = (a, b) => (a < b ? `${a}|${b}` : `${b}|${a}`);
+  const lines = [];
+  let km = 0;
+  const walk = (start, next) => {
+    const line = [start];
+    let a = start;
+    let b = next;
+    while (true) {
+      used.add(segKey(a, b));
+      line.push(b);
+      const n = adj.get(b);
+      if (n.size !== 2) break;
+      const c = [...n].find((x) => x !== a);
+      if (!c || used.has(segKey(b, c))) break;
+      a = b;
+      b = c;
+    }
+    return line;
+  };
+  // Start at ends and junctions first, then whatever is left (loops).
+  const starts = [...adj.keys()].sort((p, q) => (adj.get(p).size === 2) - (adj.get(q).size === 2));
+  for (const s of starts) {
+    for (const n of adj.get(s)) {
+      if (used.has(segKey(s, n))) continue;
+      const pts = walk(s, n).map((p) => p.split(',').map(Number));
+      for (let i = 1; i < pts.length; i++) km += kmOf(pts[i - 1], pts[i]);
+      lines.push(pts);
+    }
+  }
+  return { lines, km };
+}
+
+/** Lines whose ends come within about 10 km of each other belong to one road. */
+function clusters(lines) {
+  const near = (a, b) => a.some(([x, y]) => b.some(([u, v]) => Math.abs(x - u) <= 10 && Math.abs(y - v) <= 10));
+  const groupOf = lines.map((_, i) => i);
+  const find = (i) => (groupOf[i] === i ? i : (groupOf[i] = find(groupOf[i])));
+  for (let i = 0; i < lines.length; i++) {
+    for (let j = i + 1; j < lines.length; j++) {
+      if (find(i) !== find(j) && near(lines[i], lines[j])) groupOf[find(i)] = find(j);
+    }
+  }
+  const out = new Map();
+  lines.forEach((l, i) => out.set(find(i), [...(out.get(find(i)) ?? []), l]));
+  return [...out.values()];
+}
+const lineKm = (l) => l.reduce((n, p, i) => (i ? n + kmOf(l[i - 1], p) : 0), 0);
+
+const roads = [];
+let points = 0;
+for (const g of groups.values()) {
+  const joined = joinLines(g.ways);
+  // An expressway known only by its name ("Outer Ring Road") can be several roads in
+  // different cities: split it where its pieces are far apart. An NH stays one road.
+  const byName = g.kind === 'ex' && !nhRefs(g.key.slice(3)).length;
+  const parts = byName ? clusters(joined.lines) : [joined.lines];
+  for (const lines of parts) {
+  const km = byName ? lines.reduce((n, l) => n + lineKm(l), 0) : joined.km;
+  // Carriageways snapped side by side leave short stubs: keep lines of 2 km or more.
+  const kept = lines.map((l) => simplify(l, TOL)).filter((l) => l.length >= 2 && (l.length > 2 || kmOf(l[0], l[1]) >= 2));
+  if (!kept.length || km < 3) continue;
+  points += kept.reduce((n, l) => n + l.length, 0);
+  // States: every point and every halfway point of the light lines.
+  const states = [];
+  for (const l of kept) {
+    for (let i = 0; i < l.length; i++) {
+      const pts = i ? [[(l[i - 1][0] + l[i][0]) / 2, (l[i - 1][1] + l[i][1]) / 2], l[i]] : [l[i]];
+      for (const [x, y] of pts) {
+        const c = stateIn(x * GRID, y * GRID);
+        if (c && !states.includes(c)) states.push(c);
+      }
+    }
+  }
+  // OSM names along the road, by how much of it they cover; only names on at least a fifth of it.
+  const total = [...g.names.values()].reduce((a, b) => a + b, 0) || 1;
+  const top = (m, n) => [...m.entries()].filter(([, v]) => v / total >= 0.2).sort((a, b) => b[1] - a[1]).slice(0, n).map(([s]) => s);
+  const refs = [...g.refs].sort((a, b) => parseInt(a.slice(3)) - parseInt(b.slice(3)));
+  // "Bundelkhand Expressway बुंदेलखंड एक्सप्रेसवे": English and Hindi in one OSM name.
+  const both = g.key.slice(3).match(/^([^\u0900-\u097F]+?)\s+([\u0900-\u097F][\u0900-\u097F\s-]*)$/);
+  const label = both ? both[1] : g.key.slice(3);
+  const ref = g.kind === 'nh' ? label : refs.find((r) => r.startsWith('NE')) ?? refs[0];
+  const digits = parseInt((ref ?? '').replace(/^\D+/, ''), 10);
+  const road = {
+    kind: g.kind,
+    // Expressways and the main NHs (one or two digits) at every zoom; NH spurs (three digits) when zoomed in.
+    // Short expressway pieces (city flyovers, links under 30 km) also wait for zoom.
+    tier: (g.kind === 'ex' ? km >= 30 : digits < 100) ? 1 : 2,
+    ref: ref || undefined,
+    name: g.kind === 'ex' && !nhRefs(label).length ? label : undefined,
+    // Most-used local names along the road (OSM name tags), by mapped length.
+    alsoNames: top(g.names, 3).filter((n) => n !== label && !nhRefs(n).length).slice(0, 2),
+    // Hindi name only for expressways (NH cards say "राष्ट्रीय राजमार्ग 44"); local name:hi tags on NHs are often a bypass.
+    nameHi: g.kind === 'ex' && !nhRefs(label).length ? (both ? both[2].trim() : [...g.namesHi.entries()].sort((a, b) => b[1] - a[1])[0]?.[0]) : undefined,
+    km: Math.round(km / (g.kind === 'ex' ? 5 : 10)) * (g.kind === 'ex' ? 5 : 10) || Math.round(km),
+    states,
+    // Each line: [x0, y0, dx1, dy1, dx2, dy2, ...] in grid steps (x = lon×100, y = lat×100).
+    lines: kept.map((l) => l.flatMap(([x, y], i) => (i ? [x - l[i - 1][0], y - l[i - 1][1]] : [x, y]))),
+  };
+  if (!road.ref && !road.name) continue;
+  if (!road.alsoNames.length) delete road.alsoNames;
+  roads.push(road);
+  }
+}
+roads.sort((a, b) => a.tier - b.tier || b.km - a.km);
+
+const note =
+  'National highways and expressways in India, made by India Monitor (web/scripts/prepare-roads.mjs) from OpenStreetMap. ' +
+  'Lines are simplified (snapped to a 0.01 degree grid, about 1 km). Each line is [x0, y0, dx1, dy1, ...]: x = lon*100, y = lat*100, ' +
+  'then steps from the point before. Mapped roads only: not live traffic, closures or works. ' +
+  'Data (c) OpenStreetMap contributors, available under the Open Database License (ODbL 1.0): https://opendatacommons.org/licenses/odbl/1-0/ . ' +
+  'This file is a derived database and is offered under the ODbL too.';
+const head = {
+  source: {
+    name: 'OpenStreetMap',
+    credit: '© OpenStreetMap contributors',
+    url: 'https://www.openstreetmap.org/copyright',
+    licence: 'ODbL 1.0',
+    licenceUrl: 'https://opendatacommons.org/licenses/odbl/1-0/',
+    osmBase,
+  },
+  generatedAt: new Date().toISOString(),
+  grid: GRID,
+};
+// Two files, so a phone at India zoom loads only the main roads:
+//   roads.json        expressways (30 km or longer) and main NHs (one or two digits), loaded when the layer is switched on
+//   roads-spurs.json  NH spurs (three digits) and short expressway pieces, loaded only when the visitor zooms in
+const write = (url, list, part) => {
+  const json = JSON.stringify({ _note: note, part, ...head, roads: list });
+  writeFileSync(url, json + '\n');
+  return (json.length / 1024).toFixed(0);
+};
+const count = (k, tr) => roads.filter((r) => r.kind === k && (!tr || r.tier === tr)).length;
+const mainKb = write(OUT, roads.filter((r) => r.tier === 1), 'main');
+const spurKb = write(OUT_SPURS, roads.filter((r) => r.tier === 2), 'spurs');
+console.log(
+  `roads.json ${mainKb} KB (${count('ex', 1)} expressways, ${count('nh', 1)} main NHs), ` +
+  `roads-spurs.json ${spurKb} KB (${count('nh', 2)} NH spurs, ${count('ex', 2)} short expressway pieces), ${points} points`,
+);

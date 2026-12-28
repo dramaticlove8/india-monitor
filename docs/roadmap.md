@@ -118,6 +118,11 @@ Follows the build plan in the project draft. Tick items as they are done.
   - [ ] Later: state page panel (the state's mines and output); refresh when GEM publishes new releases
 - [x] Railways and flights layer (28 Dec 2026): sources checked (`docs/rail-flight-sources.md`; no source allows live trains or flights), main/branch lines and freight corridors + big stations from OpenStreetMap (ODbL), airports with scheduled flights from OurAirports (public domain); track-style lines, station squares, plane signs, tap cards, key switches, credit; English and Hindi
   - [ ] Later: live train running or flights only if a source allows it in writing; airport passenger numbers if data.gov.in / AAI can be read normally
+- [x] Roads and highways layer (28 Dec 2026)
+  - [x] Sources checked (`docs/road-sources.md`): OpenStreetMap (ODbL, credit + share-alike) chosen; Natural Earth has no Indian NH numbers; NHAI needs permission; data.gov.in has only tables; no open source for closures or works found
+  - [x] `npm run roads` makes `roads.json` (expressways + main NHs, ~135 KB) and `roads-spurs.json` (NH spurs, ~180 KB, loaded on zoom) from a one-off OSM download, snapped to ~1 km and simplified
+  - [x] Map layer: slate lines under everything (expressways hollow double line, main NHs solid, spurs thin from 2×), number signs on zoom, key switches, tap card (number, name, length, states, credit), English and Hindi
+  - [ ] Later: road closures or works, if an open official source appears; a state page panel (NH length by state from data.gov.in, GODL)
 - [x] Air quality layer (CPCB on data.gov.in, GODL; terms in `docs/air-quality-sources.md`)
   - [x] Licence and terms read (GODL: any lawful use, credit required, no endorsement)
   - [x] Job `pipeline/air-quality.mjs`: all stations, AQI = highest pollutant sub-index (needs 3 pollutants incl. PM2.5 or PM10), readings over 6 h dropped; key only from the `DATA_GOV_IN_KEY` secret. First live run 28 Dec 2026 (00:00 IST readings): 547 stations, 525 shown

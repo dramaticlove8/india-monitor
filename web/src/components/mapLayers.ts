@@ -118,9 +118,10 @@ export const MAP_LAYERS: MapLayer[] = [
     name: { en: 'Farming and crops', hi: 'खेती और फ़सलें' },
     about: { en: 'Sowing, harvest and mandi news', hi: 'बुआई, कटाई और मंडी की ख़बरें' } },
 
-  { id: 'roads', group: 'infrastructure', ready: false, colour: '#94a3b8',
+  // roads and highways layer (roadsLayer.ts)
+  { id: 'roads', group: 'infrastructure', ready: true, colour: '#94a3b8',
     name: { en: 'Roads and highways', hi: 'सड़कें और राजमार्ग' },
-    about: { en: 'Closures and traffic problems', hi: 'बंद रास्ते और यातायात की दिक़्क़तें' } },
+    about: { en: 'National highways and expressways (mapped roads, not live traffic)', hi: 'राष्ट्रीय राजमार्ग और एक्सप्रेसवे (नक़्शे पर सड़कें, लाइव यातायात नहीं)' } },
   // railways and flights layer (railLayer.ts)
   { id: 'rail', group: 'infrastructure', ready: true, colour: '#e2e8f0',
     name: { en: 'Railways and flights', hi: 'रेल और उड़ानें' },

@@ -29,3 +29,5 @@ web/map-source/gem/power/
 web/map-source/gem/coal/
 # Railways and flights: raw OpenStreetMap and OurAirports downloads (about 80 MB; only web/public/data/rail.json is kept)
 web/map-source/rail/raw/
+# OpenStreetMap road download (about 130 MB; only the light web/public/data/roads.json is kept)
+web/map-source/roads/raw/

@@ -17,7 +17,8 @@
     "industry": "node scripts/prepare-industry.mjs",
     "powerplants": "node scripts/prepare-power-plants.mjs",
     "coal": "node scripts/prepare-coal.mjs",
-    "rail": "node scripts/prepare-rail.mjs"
+    "rail": "node scripts/prepare-rail.mjs",
+    "roads": "node scripts/prepare-roads.mjs"
   },
   "devDependencies": {
     "@types/d3-geo": "^3.1.1",

@@ -28,6 +28,7 @@ import { businessShell, createBusinessLayer } from './businessLayer'; // busines
 import { createPowerPlantsLayer, powerPlantsShell } from './powerPlantsLayer'; // power plants layer
 import { coalShell, createCoalLayer } from './coalLayer'; // coal mines & terminals layer
 import { createRailLayer, railShell } from './railLayer'; // railways and flights layer
+import { createRoadsLayer, roadsShell } from './roadsLayer'; // roads and highways layer
 import { currentQuakes, loadQuakes, quakePop, quakeSvg, quakeTip, quakesLegend, quakesSourceLine, type Quake, type QuakesData } from './quakeLayer';
 
 // Interactive dark map of India, in the spirit of World Monitor.
@@ -165,6 +166,7 @@ export function liveMapShell(data: AppData, lang: Lang): string {
       ${powerPlantsShell(lang) /* power plants layer */}
       ${coalShell(lang) /* coal mines & terminals layer */}
       ${railShell(lang) /* railways and flights layer */}
+      ${roadsShell(lang) /* roads and highways layer */}
       <div class="livemap__wx livemap__eq" hidden>
         <div class="livemap__eqkey">${quakesLegend(lang)}</div>
         <p class="livemap__wxsrc livemap__eqsrc"></p>
@@ -614,6 +616,8 @@ export async function mountLiveMap(
   // ---- coal mines & terminals layer (coalLayer.ts): markers that give way to everything but fires
   const coal = createCoalLayer({ section, svgEl, project, lang, redraw: () => scheduleUpdate() });
   const rail = createRailLayer({ section, svgEl, project, lang, redraw: () => scheduleUpdate() }); // railways and flights layer
+  // ---- roads and highways layer (roadsLayer.ts): highway lines under everything, pipelines included
+  const roads = createRoadsLayer({ section, svgEl, project, lang, redraw: () => scheduleUpdate() });
 
   // ---- earthquakes (quakeLayer.ts): earthquakes.json is fetched the first time the layer is switched on.
   // Older quakes are drawn first, so the newest sit on top. Redrawn every minute, so
@@ -950,6 +954,7 @@ export async function mountLiveMap(
     gas.place({ toScreen, scale, viewW, viewH, dotBoxes }); // gas pipelines & LNG layer: terminal markers
     biz.place({ toScreen, scale, viewW, viewH, dotBoxes }); // business news layer
     rail.place({ toScreen, scale, viewW, viewH, k, dotBoxes }); // railways and flights layer: airport and station markers
+    roads.place({ toScreen, scale, viewW, viewH, k }); // roads and highways layer: spurs when zoomed in
 
     // Oil & gas markers: always shown while the layer is on. Other labels keep clear of them,
     // except capitals (base map first), which may sit over a marker if there is no other room.
@@ -1117,6 +1122,7 @@ export async function mountLiveMap(
     plants.place({ toScreen, scale, viewW, viewH, k, taken, dotBoxes, own: new BoxGrid() }); // power plants layer: gives way to all of the above
 
     coal.place({ toScreen, scale, viewW, viewH, k, taken, dotBoxes, own: new BoxGrid() }); // coal mines & terminals layer: after all names and markers
+    roads.placeNames({ k, taken, dotBoxes }); // roads and highways layer: road number signs
 
     // Fire circles (fires layer): last of all, so names and every other marker win the room.
     fires.place({ toScreen, scale, viewW, viewH, k, taken, dotBoxes, own: new BoxGrid() });
@@ -1175,6 +1181,7 @@ export async function mountLiveMap(
   plants.sync(); // power plants layer
   coal.sync(); // coal mines & terminals layer
   rail.sync(); // railways and flights layer
+  roads.sync(); // roads and highways layer
   ensureQuakes();
   bindLayersControl(section, () => {
     ensureWeather();
@@ -1190,6 +1197,7 @@ export async function mountLiveMap(
     plants.sync(); // power plants layer
     coal.sync(); // coal mines & terminals layer
     rail.sync(); // railways and flights layer
+    roads.sync(); // roads and highways layer
     ensureQuakes();
     applyLayers(section);
     scheduleUpdate();
@@ -1217,6 +1225,7 @@ export async function mountLiveMap(
     if (!html) html = plants.tip(target); // power plants layer
     if (!html) html = coal.tip(target); // coal mines & terminals layer
     if (!html) html = rail.tip(target); // railways and flights layer
+    if (!html) html = roads.tip(target); // roads and highways layer
     if (!html) html = fires.tip(target, e.clientX, e.clientY); // fires layer
     if (html) {
       // station dot
@@ -1327,6 +1336,16 @@ export async function mountLiveMap(
       pop.hidden = false;
       pop.querySelector<HTMLButtonElement>('.pop__close')!.focus();
       rl.el?.classList.add('is-active');
+      return;
+    }
+    const rd = roads.card(target); // roads and highways layer
+    if (rd) {
+      hideTip();
+      clearActive();
+      pop.innerHTML = rd.html;
+      pop.hidden = false;
+      pop.querySelector<HTMLButtonElement>('.pop__close')!.focus();
+      rd.el?.classList.add('is-active');
       return;
     }
     const fi = fires.card(target, at); // fires layer
@@ -1447,7 +1466,7 @@ export async function mountLiveMap(
     el?.classList.add('is-active');
   }
   function clearActive() {
-    svgEl.querySelectorAll('.dot.is-active, .wx.is-active, .wxw-d.is-active, .pt.is-active, .net-st.is-active, .og.is-active, .aq.is-active, .aqp.is-active, .eq.is-active, .fi-b.is-active, .fi-sel.is-active, .gr-t.is-active, .gr-sel.is-active, .ind.is-active, .biz.is-active, .pp.is-active, .cl-m.is-active, .cl-t.is-active, .rl-a.is-active, .rl-s.is-active').forEach((d) => d.classList.remove('is-active'));
+    svgEl.querySelectorAll('.dot.is-active, .wx.is-active, .wxw-d.is-active, .pt.is-active, .net-st.is-active, .og.is-active, .aq.is-active, .aqp.is-active, .eq.is-active, .fi-b.is-active, .fi-sel.is-active, .gr-t.is-active, .gr-sel.is-active, .ind.is-active, .biz.is-active, .pp.is-active, .cl-m.is-active, .cl-t.is-active, .rl-a.is-active, .rl-s.is-active, .rd-sel.is-active').forEach((d) => d.classList.remove('is-active'));
   }
 
   pop.addEventListener('click', (e) => {

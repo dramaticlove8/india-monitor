@@ -1,0 +1,60 @@
+/* Roads and highways layer (components/roadsLayer.ts).
+   The map box is dark in both themes (rule 9), so these colours are fixed.
+   Slate grey, so roads read as calm background lines under every other layer.
+   A road look, unlike the pipelines (violet/orange/yellow, dashes for status):
+   expressways are a hollow double line, main NHs a solid line, spurs a thin dim line. */
+.livemap { --rd-line: #94a3b8; --rd-light: #cbd5e1; --rd-dim: #64748b; }
+
+/* Lines: fixed screen width at every zoom. */
+.rd-l { fill: none; stroke-linecap: round; stroke-linejoin: round; vector-effect: non-scaling-stroke; pointer-events: none; }
+.rd-l--ex-case { stroke: var(--rd-light, #cbd5e1); stroke-width: 3.6; }
+.rd-l--ex { stroke: #0a0a0a; stroke-width: 1.4; }
+.rd-l--nh { stroke: var(--rd-line, #94a3b8); stroke-width: 1.4; stroke-opacity: 0.85; }
+.rd-l--spur { stroke: var(--rd-dim, #64748b); stroke-width: 1; stroke-opacity: 0.9; }
+/* Key: the expressway's dark core sits on the dark key background */
+.livemap__rd .rd-l--ex { stroke: #141414; }
+
+/* Wide invisible lines for tapping and hovering */
+.rd-hit { fill: none; stroke: transparent; stroke-width: 9; stroke-linecap: round; vector-effect: non-scaling-stroke; pointer-events: stroke; cursor: pointer; outline: none; }
+.rd-hit:hover, .rd-hit:focus-visible { stroke: rgb(148 163 184 / 28%); }
+.rd-sel { fill: none; stroke: #ffffff; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; vector-effect: non-scaling-stroke; pointer-events: none; display: none; }
+.rd-sel.is-active { display: inline; }
+
+/* Spurs only when zoomed in */
+.layer-roads:not(.rd-zoomed) .rd-c-spur { display: none; }
+
+/* Switches in the key: a switched-off kind is hidden (lines, tap lines, signs) */
+.rd-hide-ex .rd-c-ex, .rd-hide-nh .rd-c-nh, .rd-hide-spur .rd-c-spur { display: none; }
+
+/* Road number signs ("NH 44") and expressway names */
+.rd-sign { pointer-events: none; }
+.rd-sign rect { fill: #0a0a0a; stroke: var(--rd-line, #94a3b8); stroke-width: 1; }
+.rd-sign text { font-size: 9.5px; font-weight: 700; fill: var(--rd-light, #cbd5e1); letter-spacing: 0.02em; }
+.rd-sign--ex rect { stroke: var(--rd-light, #cbd5e1); }
+.rd-sign--spur rect { stroke: var(--rd-dim, #64748b); }
+.rd-sign--spur text { fill: #94a3b8; }
+
+/* Key, note and source under the map (inside the always-dark map box) */
+.livemap__rd {
+  margin: 0; padding: 0.5rem 1rem 0; display: flex; flex-wrap: wrap; align-items: center; gap: 0.3rem 1rem;
+  font-size: 0.74rem; color: var(--m-muted);
+}
+.livemap__rd[hidden] { display: none; }
+.livemap__rd ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0.3rem 0.6rem; }
+.livemap__rd li { display: inline-flex; align-items: center; }
+.livemap__rdhead { font-weight: 700; }
+.livemap__rdnote { flex-basis: 100%; margin: 0; font-size: 0.78rem; color: #b5b5b5; }
+.livemap__rdsrc { flex-basis: 100%; margin: 0; }
+.livemap__rd a { color: var(--m-dot); text-decoration: none; }
+.rd-sw {
+  display: inline-flex; align-items: center; gap: 0.35rem; padding: 0.15rem 0.5rem; min-height: 28px;
+  font: inherit; color: var(--m-text); background: transparent; border: 1px solid var(--m-line); border-radius: 999px; cursor: pointer;
+}
+.rd-sw svg { width: 22px; height: 14px; flex: none; overflow: visible; }
+.rd-sw[aria-pressed="false"] { color: var(--m-muted); text-decoration: line-through; opacity: 0.6; }
+.rd-sw:focus-visible { outline: 2px solid var(--rd-line, #94a3b8); outline-offset: 2px; }
+
+/* Card */
+.rd-st { font-weight: 700; color: var(--rd-light, #cbd5e1); }
+.rd-states { margin: 0 0 0.3rem; font-size: 0.8rem; color: var(--m-text); }
+.rd-states span { color: var(--m-muted); }

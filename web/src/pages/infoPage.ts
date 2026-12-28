@@ -252,6 +252,16 @@ const PAGES: Record<string, Info> = {
               hi: 'बंदरगाह परत के लिए बंदरगाहों, हार्बरों और प्रकाश स्तंभों की जगहें (© OpenStreetMap contributors, ODbL)। हमारी बंदरगाह फ़ाइल भी इसी लाइसेंस के तहत है।',
             },
           },
+          // roads and highways layer
+          {
+            name: 'OpenStreetMap (roads)',
+            url: 'https://www.openstreetmap.org/copyright',
+            terms: 'https://opendatacommons.org/licenses/odbl/1-0/',
+            what: {
+              en: 'Roads and highways layer: national highways and expressways as mapped by OpenStreetMap volunteers, simplified to about 1 km (© OpenStreetMap contributors, ODbL). Our road files are shared under the same licence. Mapped roads only, not live traffic or closures.',
+              hi: 'सड़कें और राजमार्ग परत: OpenStreetMap स्वयंसेवकों के बनाए नक़्शे से राष्ट्रीय राजमार्ग और एक्सप्रेसवे, लगभग 1 किमी तक सरल किए गए (© OpenStreetMap contributors, ODbL)। हमारी सड़क फ़ाइलें भी इसी लाइसेंस के तहत हैं। सिर्फ़ नक़्शे पर सड़कें, लाइव यातायात या बंद रास्ते नहीं।',
+            },
+          },
           {
             name: 'Open-Meteo',
             url: 'https://open-meteo.com/',
