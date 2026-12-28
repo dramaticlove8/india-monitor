@@ -6,14 +6,14 @@ const STRINGS = {
   appName: { en: 'India Monitor', hi: 'इंडिया मॉनिटर' },
   tagline: { en: 'Understand India today in two minutes', hi: 'दो मिनट में जानिए आज का भारत' },
   sampleBanner: {
-    en: 'Test version: news is real (BBC News, BBC Hindi, RBI). The market section is sample data. Weather and official warnings are real.',
-    hi: 'टेस्ट वर्ज़न: ख़बरें असली हैं (BBC News, BBC हिंदी, RBI)। बाज़ार वाला हिस्सा नमूना डेटा है। मौसम और आधिकारिक चेतावनियां असली हैं।',
+    en: 'Test version: only the market section is sample. Everything else is real data, with its source shown.',
+    hi: 'टेस्ट वर्ज़न: सिर्फ़ बाज़ार वाला हिस्सा नमूना है। बाक़ी सब असली डेटा है, स्रोत के साथ।',
   },
   // Status bar under the top bar
   testBadge: { en: 'Test version', hi: 'टेस्ट वर्ज़न' },
   testNote: {
-    en: 'News is real (BBC News, BBC Hindi, RBI). Market section is sample. Weather and official warnings are real.',
-    hi: 'ख़बरें असली हैं (BBC News, BBC हिंदी, RBI)। बाज़ार वाला हिस्सा नमूना है। मौसम और आधिकारिक चेतावनियां असली हैं।',
+    en: 'Only the market section is sample; the rest is real data.',
+    hi: 'सिर्फ़ बाज़ार वाला हिस्सा नमूना है; बाक़ी सब असली डेटा है।',
   },
   statusWarnings: { en: 'official weather warnings', hi: 'आधिकारिक मौसम चेतावनियां' },
   statusWarning1: { en: 'official weather warning', hi: 'आधिकारिक मौसम चेतावनी' },

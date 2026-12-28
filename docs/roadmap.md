@@ -28,6 +28,7 @@ Follows the build plan in the project draft. Tick items as they are done.
   - [x] Light/dark switch: sun/moon button in the top bar; charcoal stays the default, light is remembered on the device and applied before the page draws; the map stays dark in both
   - [x] Info pages rewritten to match the real site: Sources (every real source with credit and terms link), Corrections (stories are word for word, so the source corrects them), Privacy (language + light/dark saved on device, no tracking, Cloudflare host), Contact (GitHub issues until an email exists)
   - [x] State pages: capital weather, a small districts map (warned districts coloured, capital dot, link to the full map) and the state's own official warnings, above the news
+  - [x] Test version note now says only the market section is sample; phone status bar slimmed to about two lines (weather time hidden on phones, it is under the map)
   - [ ] Later: bottom tab bar on phones, Hindi spacing check
 - [ ] Show the page to 10 people and write down what they say
 

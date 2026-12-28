@@ -150,8 +150,14 @@ a { color: inherit; }
 .stat--quake .stat__btn { display: inline; text-align: start; line-height: 1.6; }
 .stat--quake .stat__eq { margin-right: 0.3rem; }
 .stat--quake .stat__go { margin-left: 0.4rem; white-space: nowrap; }
+/* Phones: keep the bar to about two lines. The weather time is also under the map. */
 @media (max-width: 700px) {
-  .stat--test { margin-left: 0; }
+  .statusbar { font-size: 0.74rem; }
+  .statusbar__in { padding: 0.3rem 0.75rem; gap: 0.15rem 0.9rem; }
+  .stat__btn { min-height: 26px; }
+  .stat[data-stat="wx"] { display: none; }
+  .stat--test { margin-left: 0; display: block; line-height: 1.45; }
+  .stat--test .badge-sample { margin-right: 0.4rem; }
 }
 
 .topbar {
