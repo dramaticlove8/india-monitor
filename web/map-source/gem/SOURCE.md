@@ -23,7 +23,7 @@ To refresh: download the new release from the same page, put the xlsx here, and 
 
 # Gas pipelines and LNG terminals (Global Energy Monitor)
 
-Used by the **Gas pipelines & LNG** map layer. Full source check: `docs/gas-pipeline-sources.md`.
+Used by the **Oil & gas pipelines** map layer (with the oil pipelines below). Full source check: `docs/gas-pipeline-sources.md`.
 
 - `ggit/`: the original download (7 files, about 250 MB). **Not in git**; kept only on the project owner's computer. Only two are used: `GEM-GGIT-Gas-Pipelines-2026-10.zip` (its GeoJSON has the routes) and `GEM-GGIT-LNG-Terminals-2026-10 v2.xlsx`. The LNG carrier and ownership files that came with it are not used.
   - From: Global Energy Monitor (GEM), Global Gas Infrastructure Tracker (GGIT), October 2026 release: https://globalenergymonitor.org/projects/global-gas-infrastructure-tracker/
@@ -38,4 +38,20 @@ What is shown (owner's choice, 28 Dec 2026): operating, under construction and p
 
 Limits: GEM marks each route's accuracy (high, medium, low, very low = straight line). Routes are made lighter for the web (rounded to about 100 m; bends under about 300 m dropped). GGIT tracks transmission pipelines, so local city gas distribution pipes are not in it. Terminal positions are "exact" for the 8 operating ones and "approximate" for the rest.
 
+The script also works out which states each mapped route passes through (route points and midpoints tested against our state outlines) and each terminal's state code, for the state pages.
+
 To refresh: download the new release from the same page into `ggit/` and run `npm run gasroutes`. Update the release name in the script's SOURCE and here.
+
+# Oil and LPG pipelines (Global Energy Monitor)
+
+Used by the **Oil & gas pipelines** map layer, next to the gas pipelines above.
+
+- `goit/`: the original download. **Not in git**; kept only on the project owner's computer. The owner downloaded GEM's full data bundle (`gem-data.zip`, 34 trackers, about 295 MB) on 28 Dec 2026 through GEM's download form; only two files were copied out of it: `GEM-GOIT-Oil-NGL-Pipelines-2026-06.xlsx` (its Copyright sheet) and `GEM-GOIT-Oil-NGL-Pipelines-2026-06-corrected.zip` (its GeoJSON has the routes). Nothing else in the bundle is used.
+  - From: Global Energy Monitor (GEM), Global Oil Infrastructure Tracker (GOIT), Oil/NGL Pipelines, June 2026 release: https://globalenergymonitor.org/projects/global-oil-infrastructure-tracker/
+  - Licence: CC BY 4.0. The spreadsheet's own "Copyright" sheet says "Distributed under a Creative Commons Attribution 4.0 International License".
+  - Credit (GEM's recommended citation): "Global Oil Infrastructure Tracker - Oil/NGL Pipelines - June 2026 release."
+- `goit-india-pipelines.geojson`: the 24 India pipelines from GEM's GeoJSON, some columns left out, values and routes unchanged. Made by `npm run gasroutes`.
+
+What is shown (same rule as gas): operating, under construction and proposed. That is 22 pipelines: 11 crude oil and 11 NGL (all of India's NGL lines are LPG lines). Left out: 1 cancelled, 1 retired.
+
+Limits: route accuracy is "medium" for most and "low" for some. GOIT tracks crude oil and NGL pipelines; pipelines for refined products (petrol, diesel) are not in it.

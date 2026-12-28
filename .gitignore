@@ -20,3 +20,4 @@ docs/India Monitor project draft*
 web/map-source/gem/*.xlsx
 # GEM gas tracker download (about 250 MB; the India rows are kept in web/map-source/gem/ggit-india-*.*)
 web/map-source/gem/ggit/
+web/map-source/gem/goit/

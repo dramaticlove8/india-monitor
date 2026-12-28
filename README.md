@@ -45,7 +45,7 @@ india monitor/
     │       ├── ports.json     ← seaports for the Ports layer (made by `npm run ports` from OpenStreetMap; ODbL; don't edit)
     │       ├── outages.json   ← internet shutdowns and outages (see "Internet layer" below)
     │       ├── oil-gas.json   ← oil and gas fields for the map (made by `npm run oilgas` from GEM; see "Oil & gas layer")
-    │       ├── gas-routes.json ← gas pipelines and LNG terminals (made by `npm run gasroutes` from GEM; see "Gas pipelines & LNG layer")
+    │       ├── gas-routes.json ← gas, oil and LPG pipelines and LNG terminals (made by `npm run gasroutes` from GEM; see "Oil & gas pipelines layer")
     │       ├── earthquakes.json ← recent quakes for the Earthquakes layer (written by `pipeline/earthquakes.mjs` from USGS)
     │       ├── fires.json     ← satellite fire detections, last 48 hours (written by `pipeline/fires.mjs` from NASA FIRMS)
     │       └── market.json
@@ -60,7 +60,7 @@ india monitor/
         │   ├── portsLayer.ts ← the Ports layer: anchor markers, card, key
         │   ├── internetLayer.ts ← the Internet layer: shaded states, icons, card, national notice
         │   ├── oilGasLayer.ts ← the Oil & gas layer: markers, card, key
-        │   ├── gasRoutesLayer.ts ← the Gas pipelines & LNG layer: lines, terminals, card, key
+        │   ├── gasRoutesLayer.ts ← the Oil & gas pipelines layer: lines, terminals, card, key, state panel
         │   ├── airLayer.ts  ← the Air quality layer: station dots, key, card (CSS in styles/air.css)
         │   ├── quakeLayer.ts ← the Earthquakes layer: circles, card, key, status-bar line
         │   └── firesLayer.ts ← the Forest and farm fires layer: district circles, dots, card, key (CSS in styles/fires.css)
@@ -170,13 +170,16 @@ Switch on **Oil & gas** in the Layers panel (group "Economy"). India's oil and g
 - Made by `npm run oilgas` (`web/scripts/prepare-oil-gas.mjs`) from GEM's spreadsheet (downloaded by the owner through GEM's form; not in git). It keeps the India rows in `web/map-source/gem/goget-india.csv`. Nothing is made up; 3 fields without coordinates are left out. See `web/map-source/gem/SOURCE.md`.
 - Why not single platforms: OpenStreetMap has almost none mapped around India (2 unnamed ones in Mumbai harbour, checked 28 Dec 2026). ONGC's website does not allow reuse. Full source check: `docs/oil-gas-sources.md`.
 
-## Gas pipelines & LNG layer
+## Oil & gas pipelines layer
 
-Switch on **Gas pipelines & LNG** in the Layers panel (group "Economy"). India's gas transmission pipelines are drawn as violet lines under all other markers and labels: **solid = working**, **dashed = being built**, **dotted = planned**. LNG import terminals (Dahej, Hazira, Mundra, Chhara, Dabhol, Kochi, Ennore, Dhamra, and the ones being built or planned) are small tank signs; their names appear as you zoom in, only where there is room. Tap or hover a line for the pipeline's name, status, owner, from/to, length, capacity, start year, countries (for cross-border plans), GEM's route accuracy, a GEM.wiki link and the credit. Tap a terminal for its owner, capacity (working, being built, planned, in million tonnes a year), start year, its parts (phases and expansions), and whether the location is exact or approximate.
+Switch on **Oil & gas pipelines** in the Layers panel (group "Economy"; until 28 Dec 2026 it was "Gas pipelines & LNG"). India's pipelines are drawn under all other markers and labels, coloured by what they carry: **violet = gas**, **orange = crude oil**, **yellow = LPG** (GEM calls these NGL lines; all of India's are LPG). Line style shows status: **solid = working**, **dashed = being built**, **dotted = planned**. LNG import terminals (Dahej, Hazira, Mundra, Chhara, Dabhol, Kochi, Ennore, Dhamra, and the ones being built or planned) are small tank signs; their names appear as you zoom in, only where there is room. Tap or hover a line for the pipeline's name, what it carries, status, owner, from/to, length, capacity, start year, countries (for cross-border plans), GEM's route accuracy, a GEM.wiki link and the credit. Tap a terminal for its owner, capacity (working, being built, planned, in million tonnes a year), start year, its parts (phases and expansions), and whether the location is exact or approximate.
 
-- **These are mapped routes and fixed places, not live gas flows.** Many routes are approximate (GEM marks a straight line where it only knows the two ends). The card, the key and the Layers panel say so.
-- Data: `web/public/data/gas-routes.json` (about 60 KB), 57 pipelines (35 working, 19 being built, 3 planned) and 16 terminals (8 working, 2 being built, 6 planned), from **Global Energy Monitor**, Global Gas Infrastructure Tracker, October 2026 release, **CC BY 4.0**, credited under the map and in every card. Cancelled, shelved and retired ones are left out (owner's choice). It is fetched only when someone switches the layer on.
-- Made by `npm run gasroutes` (`web/scripts/prepare-gas-routes.mjs`) from GEM's download (owner filled in GEM's form; about 250 MB, not in git). It keeps the India rows in `web/map-source/gem/ggit-india-pipelines.geojson` and `ggit-india-lng.csv`. Routes are only made lighter (about 100 m rounding). Nothing is made up; one planned pipeline without a route (Ennore-Barshi) is left out. See `web/map-source/gem/SOURCE.md`.
+- **Key switches:** "Gas", "Crude oil", "LPG", "Working", "Being built" and "Planned" in the key are buttons: tap one to hide or show those lines and names (gas off also hides the LNG terminals).
+- **Pipeline names** appear along the lines as you zoom in (long pipelines from 2.4×, others from 3.6×; not for planned ones), only where nothing else is.
+- **State pages** have an "Oil & gas pipelines" panel (hidden when the state has none): its LNG terminals, and the pipelines that start, end or pass through it. Which states a route passes through is worked out by us from GEM's mapped route (the panel says so).
+- **These are mapped routes and fixed places, not live flows.** Pipelines that carry petrol and diesel from refineries are not in GEM's data, and the key says so. Many routes are approximate (GEM marks a straight line where it only knows the two ends). The card, the key and the Layers panel say so.
+- Data: `web/public/data/gas-routes.json` (about 85 KB): 79 pipelines (57 gas, 11 crude oil, 11 LPG; 54 working, 22 being built, 3 planned) and 16 LNG terminals (8 working, 2 being built, 6 planned), from **Global Energy Monitor**: Global Gas Infrastructure Tracker, October 2026 release, and Global Oil Infrastructure Tracker (Oil/NGL Pipelines), June 2026 release, both **CC BY 4.0**, credited under the map and in every card (each card names the tracker it comes from). Cancelled, shelved and retired ones are left out (owner's choice). It is fetched only when someone switches the layer on.
+- Made by `npm run gasroutes` (`web/scripts/prepare-gas-routes.mjs`) from GEM's downloads (owner filled in GEM's forms; not in git). It keeps the India rows in `web/map-source/gem/ggit-india-pipelines.geojson`, `goit-india-pipelines.geojson` and `ggit-india-lng.csv`. Routes are only made lighter (about 100 m rounding). Nothing is made up; one planned pipeline without a route (Ennore-Barshi) is left out. See `web/map-source/gem/SOURCE.md`.
 - PNGRB and PPAC need written permission to reuse their material, so they are not used. Full source check: `docs/gas-pipeline-sources.md`.
 
 ## Air quality layer

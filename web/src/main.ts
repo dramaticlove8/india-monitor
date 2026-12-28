@@ -9,6 +9,7 @@ import { fillStatusBar } from './components/statusBar';
 import { fillWarningsPanel } from './components/warningsPanel';
 import { fillStateDash } from './components/stateDash';
 import { fillAirStateDash, fillAirWorst } from './components/airLayer';
+import { fillGasStateDash } from './components/gasRoutesLayer'; // gas pipelines & LNG panel on state pages
 import { topBar } from './components/topBar';
 import { loadData } from './data/load';
 import { esc } from './lib/html';
@@ -53,6 +54,7 @@ function render(): void {
   fillAirWorst(root, lang); // air quality: worst cities panel
   fillStateDash(root, lang);
   fillAirStateDash(root, lang); // air quality panel on state pages
+  fillGasStateDash(root, lang); // gas pipelines & LNG panel on state pages
 
   const mapEl = root.querySelector<HTMLElement>('#india-map');
   if (mapEl) {

@@ -475,20 +475,27 @@ const STRINGS = {
   ogFigNote: { en: 'Figures as given by GEM. The year is shown where GEM gives one; older figures may have changed since.', hi: 'आंकड़े GEM के अनुसार। जहां GEM साल बताता है, वहां साल दिखाया गया है; पुराने आंकड़े अब बदल चुके हो सकते हैं।' },
 
   // ---- Gas pipelines & LNG layer (components/gasRoutesLayer.ts)
-  grLayer: { en: 'Gas pipelines & LNG', hi: 'गैस पाइपलाइन और LNG' },
+  grLayer: { en: 'Oil & gas pipelines', hi: 'तेल और गैस पाइपलाइन' },
   grNotLive: { en: 'Mapped routes, not live', hi: 'नक़्शे पर रास्ते, लाइव नहीं' },
   grNote: {
-    en: 'Lines show where gas pipelines run, as mapped by Global Energy Monitor. They are not live gas flows, and many routes are only approximate. Tap a line or a terminal for details.',
-    hi: 'रेखाएं दिखाती हैं कि गैस पाइपलाइन कहां से गुज़रती हैं, जैसा Global Energy Monitor ने नक़्शे पर बनाया है। यह लाइव गैस बहाव नहीं है, और कई रास्ते सिर्फ़ अनुमानित हैं। जानकारी के लिए किसी रेखा या टर्मिनल पर टैप करें।',
+    en: 'Lines show where gas, crude oil and LPG pipelines run, as mapped by Global Energy Monitor. They are not live flows, and many routes are only approximate. Pipelines for petrol and diesel are not in the source. Tap a line or a terminal for details.',
+    hi: 'रेखाएं दिखाती हैं कि गैस, कच्चे तेल और LPG की पाइपलाइन कहां से गुज़रती हैं, जैसा Global Energy Monitor ने नक़्शे पर बनाया है। यह लाइव बहाव नहीं है, और कई रास्ते सिर्फ़ अनुमानित हैं। पेट्रोल और डीज़ल की पाइपलाइन स्रोत में नहीं हैं। जानकारी के लिए किसी रेखा या टर्मिनल पर टैप करें।',
   },
   grPipeNote: {
-    en: 'Mapped route, not exact, and not live gas flow. A straight line means the source only knows where the pipeline starts and ends.',
-    hi: 'नक़्शे पर बना रास्ता, सटीक नहीं, और लाइव गैस बहाव नहीं। सीधी रेखा का मतलब है कि स्रोत को सिर्फ़ पाइपलाइन का शुरू और आख़िरी छोर पता है।',
+    en: 'Mapped route, not exact, and not live flow. A straight line means the source only knows where the pipeline starts and ends.',
+    hi: 'नक़्शे पर बना रास्ता, सटीक नहीं, और लाइव बहाव नहीं। सीधी रेखा का मतलब है कि स्रोत को सिर्फ़ पाइपलाइन का शुरू और आख़िरी छोर पता है।',
   },
   grTermNote: {
     en: 'LNG import terminal: ships bring liquefied gas here and it is turned back into gas. Capacity is the most it can take in a year, not what it handles today.',
     hi: 'LNG आयात टर्मिनल: जहाज़ यहां तरल गैस लाते हैं और उसे फिर से गैस बनाया जाता है। क्षमता साल में अधिकतम मात्रा है, आज कितनी आ रही है वह नहीं।',
   },
+  grFuelGas: { en: 'Gas', hi: 'गैस' },
+  grFuelOil: { en: 'Crude oil', hi: 'कच्चा तेल' },
+  grFuelNgl: { en: 'LPG', hi: 'LPG' },
+  grCarries: { en: 'Carries', hi: 'क्या ले जाती है' },
+  grCarriesGas: { en: 'Natural gas', hi: 'प्राकृतिक गैस' },
+  grCarriesOil: { en: 'Crude oil', hi: 'कच्चा तेल' },
+  grCarriesNgl: { en: 'LPG (the source lists it as natural gas liquids, NGL)', hi: 'LPG (स्रोत में प्राकृतिक गैस द्रव, NGL)' },
   grStOperating: { en: 'Working', hi: 'चालू' },
   grStConstruction: { en: 'Being built', hi: 'निर्माणाधीन' },
   grStProposed: { en: 'Planned', hi: 'प्रस्तावित' },
@@ -524,7 +531,19 @@ const STRINGS = {
   grMore: { en: 'More on GEM.wiki', hi: 'GEM.wiki पर और जानकारी' },
   grPipelinesCount: { en: 'pipelines', hi: 'पाइपलाइन' },
   grTerminalsCount: { en: 'LNG terminals', hi: 'LNG टर्मिनल' },
-  grLoadError: { en: 'Gas pipeline data could not be loaded.', hi: 'गैस पाइपलाइन का डेटा लोड नहीं हो सका।' },
+  grSwitchHint: { en: 'Tap to hide or show', hi: 'छिपाने या दिखाने के लिए टैप करें' },
+  grTerminalsHead: { en: 'LNG terminals', hi: 'LNG टर्मिनल' },
+  grPipesHead: { en: 'Pipelines through this state', hi: 'इस राज्य से गुज़रने वाली पाइपलाइन' },
+  grShowAll: { en: 'Show all', hi: 'सब दिखाएं' },
+  grSdStarts: { en: 'starts here', hi: 'यहां से शुरू' },
+  grSdEnds: { en: 'ends here', hi: 'यहां ख़त्म' },
+  grSdWithin: { en: 'within the state', hi: 'राज्य के अंदर' },
+  grSdCrosses: { en: 'passes through', hi: 'यहां से गुज़रती है' },
+  grSdNote: {
+    en: 'Mapped routes, not live flow. Which states a pipeline passes through is worked out by India Monitor from the source’s routes, which can be approximate.',
+    hi: 'नक़्शे पर बने रास्ते, लाइव बहाव नहीं। पाइपलाइन किन राज्यों से गुज़रती है, यह India Monitor ने स्रोत के रास्तों से निकाला है, जो अनुमानित हो सकते हैं।',
+  },
+  grLoadError: { en: 'Pipeline data could not be loaded.', hi: 'पाइपलाइन का डेटा लोड नहीं हो सका।' },
 } satisfies Record<string, Bilingual>;
 
 export type StringKey = keyof typeof STRINGS;

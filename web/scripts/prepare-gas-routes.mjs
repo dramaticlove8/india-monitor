@@ -1,14 +1,17 @@
-// Makes the list of India's gas pipelines and LNG terminals for the "Gas pipelines & LNG" map layer.
+// Makes the list of India's gas, oil and LPG pipelines and LNG terminals for the "Oil & gas pipelines" map layer.
 //   in:  map-source/gem/ggit/GEM-GGIT-Gas-Pipelines-*.zip        (GEM download with the GeoJSON routes; not in git)
 //        map-source/gem/ggit/GEM-GGIT-LNG-Terminals-*.xlsx       (GEM download; not in git)
+//        map-source/gem/goit/GEM-GOIT-Oil-NGL-Pipelines-*.zip    (GEM download with the GeoJSON routes; not in git)
 //        or, when those are missing, the India extracts below (made from them by this script)
-//   out: map-source/gem/ggit-india-pipelines.geojson   India pipelines from GEM's GeoJSON: kept columns, values and routes unchanged
+//   out: map-source/gem/ggit-india-pipelines.geojson   India gas pipelines from GEM's GeoJSON: kept columns, values and routes unchanged
+//        map-source/gem/goit-india-pipelines.geojson   India oil and LPG (NGL) pipelines, the same way
 //        map-source/gem/ggit-india-lng.csv             India rows of GEM's "LNG Terminals" sheet, values unchanged
 //        public/data/gas-routes.json                   { _note, source, generatedAt, pipelines: [...], terminals: [...] }
 // Run with:  npm run gasroutes
 //
-// Source: Global Energy Monitor, Global Gas Infrastructure Tracker (GGIT),
-// October 2026 release, CC BY 4.0. Nothing is made up: names, owners, status,
+// Sources: Global Energy Monitor, Global Gas Infrastructure Tracker (GGIT),
+// October 2026 release, and Global Oil Infrastructure Tracker (GOIT), Oil/NGL
+// Pipelines, June 2026 release; both CC BY 4.0. Nothing is made up: names, owners, status,
 // years, capacities, routes and positions are kept as GEM gives them. Routes are
 // only made lighter for the web (points rounded to about 100 m, and points that
 // change the line by less than about 300 m dropped). A pipeline without a route
@@ -19,12 +22,17 @@
 
 import { existsSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { inflateRawSync } from 'node:zlib';
+import { feature } from 'topojson-client';
+import { geoBounds, geoContains } from 'd3-geo';
 
 const GEM_DIR = new URL('../map-source/gem/', import.meta.url);
 const DL_DIR = new URL('ggit/', GEM_DIR);
 const PIPE_EXTRACT = new URL('ggit-india-pipelines.geojson', GEM_DIR);
+const OIL_DIR = new URL('goit/', GEM_DIR);
+const OIL_EXTRACT = new URL('goit-india-pipelines.geojson', GEM_DIR);
 const LNG_CSV = new URL('ggit-india-lng.csv', GEM_DIR);
 const OUT = new URL('../public/data/gas-routes.json', import.meta.url);
+const STATES = new URL('../public/data/india-states.topo.json', import.meta.url);
 
 const SOURCE = {
   name: 'Global Energy Monitor',
@@ -32,6 +40,16 @@ const SOURCE = {
   release: 'October 2026',
   citation: 'Global Energy Monitor, Global Gas Infrastructure Tracker, October 2026 release',
   url: 'https://globalenergymonitor.org/projects/global-gas-infrastructure-tracker/',
+  licence: 'CC BY 4.0',
+  licenceUrl: 'https://creativecommons.org/licenses/by/4.0/',
+};
+
+const OIL_SOURCE = {
+  name: 'Global Energy Monitor',
+  dataset: 'Global Oil Infrastructure Tracker',
+  release: 'June 2026',
+  citation: 'Global Energy Monitor, Global Oil Infrastructure Tracker - Oil/NGL Pipelines, June 2026 release',
+  url: 'https://globalenergymonitor.org/projects/global-oil-infrastructure-tracker/',
   licence: 'CC BY 4.0',
   licenceUrl: 'https://creativecommons.org/licenses/by/4.0/',
 };
@@ -142,28 +160,33 @@ function parseCsv(text) {
   return rows;
 }
 
-const findDl = (re) => (existsSync(DL_DIR) ? readdirSync(DL_DIR).filter((f) => re.test(f)).sort().pop() : undefined);
+const findDl = (re, dir = DL_DIR) => (existsSync(dir) ? readdirSync(dir).filter((f) => re.test(f)).sort().pop() : undefined);
 const isIndia = (s) => /\bIndia\b/.test(s ?? '');
 
 // ---------- 1. India pipelines: from GEM's zip if present, else the extract ----------
 
-let pipeFeatures;
-const pipeZip = findDl(/^GEM-GGIT-Gas-Pipelines-.*\.zip$/i);
-if (pipeZip) {
-  console.log(`Reading ${pipeZip}`);
-  const zip = unzip(readFileSync(new URL(pipeZip, DL_DIR)));
-  const entry = [...zip.keys()].find((k) => /\.geojson$/i.test(k));
-  if (!entry) throw new Error('no .geojson in the pipelines zip');
-  const all = JSON.parse(zip.get(entry)());
-  pipeFeatures = all.features
+/** India pipelines from a GEM pipelines zip (its GeoJSON) in `dir`, saved to `extract`; or the extract when the zip is missing. */
+function indiaPipelines(dir, zipRe, extract, source, label) {
+  const name = findDl(zipRe, dir);
+  if (!name) {
+    console.log(`GEM ${label} zip not found: using map-source/gem/${extract.pathname.split('/').pop()}`);
+    return JSON.parse(readFileSync(extract, 'utf8')).features;
+  }
+  console.log(`Reading ${name}`);
+  const zip = unzip(readFileSync(new URL(name, dir)));
+  const entry = [...zip.keys()].find((k) => /\.geojson$/i.test(k) && !k.startsWith('__MACOSX/'));
+  if (!entry) throw new Error(`no .geojson in ${name}`);
+  const features = JSON.parse(zip.get(entry)()).features
     .filter((f) => isIndia(f.properties.CountriesOrAreas))
     .map((f) => ({ type: 'Feature', properties: Object.fromEntries(PIPE_COLS.map((c) => [c, f.properties[c] ?? ''])), geometry: f.geometry }));
-  writeFileSync(PIPE_EXTRACT, JSON.stringify({ type: 'FeatureCollection', _source: SOURCE.citation + ', CC BY 4.0. India rows only, routes unchanged.', features: pipeFeatures }) + '\n');
-  console.log(`Wrote map-source/gem/ggit-india-pipelines.geojson (${pipeFeatures.length} India pipelines)`);
-} else {
-  console.log('GEM pipelines zip not found: using map-source/gem/ggit-india-pipelines.geojson');
-  pipeFeatures = JSON.parse(readFileSync(PIPE_EXTRACT, 'utf8')).features;
+  writeFileSync(extract, JSON.stringify({ type: 'FeatureCollection', _source: source.citation + ', CC BY 4.0. India rows only, routes unchanged.', features }) + '\n');
+  console.log(`Wrote map-source/gem/${extract.pathname.split('/').pop()} (${features.length} India pipelines)`);
+  return features;
 }
+const pipeFeatures = [
+  ...indiaPipelines(DL_DIR, /^GEM-GGIT-Gas-Pipelines-.*\.zip$/i, PIPE_EXTRACT, SOURCE, 'gas pipelines'),
+  ...indiaPipelines(OIL_DIR, /^GEM-GOIT-Oil-NGL-Pipelines-.*\.zip$/i, OIL_EXTRACT, OIL_SOURCE, 'oil pipelines'),
+];
 
 // ---------- 2. India LNG terminal units: from GEM's xlsx if present, else the CSV ----------
 
@@ -189,7 +212,7 @@ const year = (s) => (s && /^\d{4}(\.0+)?$/.test(String(s).trim()) ? Number(Strin
 const r3 = (x) => Math.round(x * 1e3) / 1e3;
 const r4 = (x) => Math.round(x * 1e4) / 1e4;
 /** "GAIL Ltd [100.00%]" → "GAIL Ltd"; "A [50%]; B [50%]" → "A (50%), B (50%)". */
-const owners = (s) => blank(s)?.split(/;\s*/).map((o) => o.replace(/\s*\[100(\.0+)?%\]/, '').replace(/\s*\[([\d.]+)%\]/, (_, p) => ` (${+p}%)`)).join(', ');
+const owners = (s) => (blank(s) === '--' ? undefined : blank(s))?.split(/;\s*/).map((o) => o.replace(/\s*\[100(\.0*)?%\]/, '').replace(/\s*\[([\d.]+)%\]/, (_, p) => ` (${+p}%)`)).join(', ');
 
 /** Douglas-Peucker on [lon, lat] points, tolerance in degrees. */
 function simplify(pts, tol) {
@@ -228,6 +251,40 @@ function lightLine(coords) {
   return simplify(pts, 0.003);
 }
 
+// ---------- states (for the state pages) ----------
+// Which states a pipeline's mapped route passes through, worked out by us from
+// GEM's route points (routes can be approximate, so this can be too).
+
+const topo = JSON.parse(readFileSync(STATES, 'utf8'));
+const stateShapes = feature(topo, topo.objects.states).features.map((f) => ({ code: f.properties.code, f, b: geoBounds(f) }));
+function stateIn(lon, lat) {
+  for (const s of stateShapes) {
+    const [[w, so], [e, n]] = s.b;
+    if (lon < w || lon > e || lat < so || lat > n) continue;
+    if (geoContains(s.f, [lon, lat])) return s.code;
+  }
+  return null;
+}
+/** GEM's state names (as used for India's LNG terminals) → our codes. */
+const STATE_CODES = {
+  gujarat: 'GJ', maharashtra: 'MH', karnataka: 'KA', kerala: 'KL', 'tamil nadu': 'TN', puducherry: 'PY',
+  'andhra pradesh': 'AP', odisha: 'OD', 'west bengal': 'WB', 'andaman and nicobar islands': 'AN', goa: 'GA',
+};
+/** Adds the points halfway along each segment, so short state crossings are not missed. */
+function routeStates(lines) {
+  const seen = [];
+  for (const l of lines) {
+    for (let i = 0; i < l.length; i++) {
+      const pts = i ? [[(l[i - 1][0] + l[i][0]) / 2, (l[i - 1][1] + l[i][1]) / 2], l[i]] : [l[i]];
+      for (const [lon, lat] of pts) {
+        const c = stateIn(lon, lat);
+        if (c && !seen.includes(c)) seen.push(c);
+      }
+    }
+  }
+  return seen;
+}
+
 // ---------- 3. pipelines ----------
 
 const pipelines = [];
@@ -248,10 +305,13 @@ for (const f of pipeFeatures) {
     if (l.length >= 2) { lines.push(l); pointsOut += l.length; }
   }
   if (!lines.length) { noRoute.push(p.PipelineName); continue; }
+  // GGIT rows say "Gas"; GOIT rows "Oil" or "NGL" (in India: LPG lines).
+  const fuel = /^oil/i.test(p.Fuel) ? 'oil' : /^ngl/i.test(p.Fuel) ? 'ngl' : 'gas';
   pipelines.push({
     id: p.ProjectID,
     name: blank(p.PipelineName),
     segment: blank(p.SegmentName),
+    fuel,
     status,
     owner: owners(p.Owner),
     parent: owners(p.Parent) !== owners(p.Owner) ? owners(p.Parent) : undefined,
@@ -267,6 +327,8 @@ for (const f of pipeFeatures) {
     /** GEM's route accuracy: high, medium, low, or "very low (straight line/schematic)". */
     routeAccuracy: blank(p.RouteAccuracy),
     wiki: blank(p.Wiki),
+    /** States the mapped route passes through (worked out by India Monitor from the route), in route order. */
+    states: routeStates(lines),
     lines,
   });
 }
@@ -300,6 +362,8 @@ for (const [id, all] of byProject) {
     operator: blank(first.Operator),
     place: blank([blank(first.Location), blank(first['State/Province'])].filter(Boolean).join(', ')),
     state: blank(first['State/Province']),
+    /** Our state code: GEM's state name, else the state the point falls in. */
+    st: STATE_CODES[blank(first['State/Province'])?.toLowerCase() ?? ''] ?? stateIn(+first.Longitude, +first.Latitude) ?? undefined,
     lat: r4(+first.Latitude),
     lon: r4(+first.Longitude),
     accuracy: blank(first.Accuracy),
@@ -325,8 +389,9 @@ terminals.sort((a, b) => STATUS_ORDER(a.status) - STATUS_ORDER(b.status) || a.na
 // ---------- 5. write ----------
 
 const out = {
-  _note: 'Made by web/scripts/prepare-gas-routes.mjs from GEM GGIT (CC BY 4.0). Mapped pipeline routes and fixed terminal locations, not live gas flows. Routes are as accurate as GEM marks them (routeAccuracy); lines are lightly simplified. Shown: operating, construction, proposed.',
+  _note: 'Made by web/scripts/prepare-gas-routes.mjs from GEM GGIT and GOIT (CC BY 4.0). Mapped pipeline routes and fixed terminal locations, not live flows. fuel: gas, oil (crude) or ngl (LPG). Routes are as accurate as GEM marks them (routeAccuracy); lines are lightly simplified. Shown: operating, construction, proposed.',
   source: SOURCE,
+  oilSource: OIL_SOURCE,
   generatedAt: new Date().toISOString(),
   pipelines,
   terminals,
@@ -335,8 +400,11 @@ writeFileSync(OUT, JSON.stringify(out) + '\n');
 
 const count = (list, s) => list.filter((x) => x.status === s).length;
 console.log(`Wrote public/data/gas-routes.json (${Math.round(JSON.stringify(out).length / 1024)} KB)`);
+for (const f of ['gas', 'oil', 'ngl']) console.log(`  ${f}: ${pipelines.filter((p) => p.fuel === f).length} pipelines`);
 console.log(`  pipelines ${pipelines.length}: ${SHOWN.map((s) => `${s} ${count(pipelines, s)}`).join(', ')}; route points ${pointsIn} -> ${pointsOut}`);
 console.log(`  terminals ${terminals.length}: ${SHOWN.map((s) => `${s} ${count(terminals, s)}`).join(', ')}`);
 if (noRoute.length) console.log(`  left out (no route in GEM's file): ${noRoute.join('; ')}`);
 if (noPlace.length) console.log(`  left out (no coordinates in GEM's file): ${noPlace.join('; ')}`);
+for (const p of pipelines) if (!p.states.length) console.log(`  no state found for: ${p.name}`);
+for (const t of terminals) if (!t.st) console.log(`  no state code for terminal: ${t.name}`);
 for (const t of terminals) console.log(`  ${t.status.padEnd(12)} ${t.name.padEnd(34)} ${String(t.mtpaOperating ?? '').padEnd(5)} ${t.accuracy}`);

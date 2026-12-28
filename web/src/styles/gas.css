@@ -43,3 +43,42 @@
 .gr-unitshead { margin: 0.2rem 0 0.15rem; font-size: 0.78rem; color: var(--m-muted); }
 .gr-units { list-style: none; margin: 0 0 0.35rem; padding: 0; display: grid; gap: 0.15rem; font-size: 0.78rem; }
 .gr-units b { color: var(--m-text); font-weight: 600; }
+
+/* Status switches in the key: a switched-off status is hidden on the map (lines, tap lines, names, terminals) */
+.gr-sw {
+  display: inline-flex; align-items: center; gap: 0.35rem; padding: 0.15rem 0.5rem; min-height: 28px;
+  font: inherit; color: var(--m-text); background: transparent; border: 1px solid var(--m-line); border-radius: 999px; cursor: pointer;
+}
+.gr-sw svg { width: 22px; height: 14px; flex: none; overflow: visible; }
+.gr-sw[aria-pressed="false"] { color: var(--m-muted); text-decoration: line-through; opacity: 0.6; }
+.gr-sw:focus-visible { outline: 2px solid var(--gr-line, #a78bfa); outline-offset: 2px; }
+.gr-hide-operating :is(.gr-l--operating, .gr-hit--operating, .gr-n--operating),
+.gr-hide-construction :is(.gr-l--construction, .gr-hit--construction, .gr-n--construction),
+.gr-hide-proposed :is(.gr-l--proposed, .gr-hit--proposed, .gr-n--proposed) { display: none; }
+
+/* Pipeline names along the lines (when zoomed in) */
+.gr-n { font-size: 9.5px; font-weight: 600; font-style: italic; fill: #c4b5fd; paint-order: stroke; stroke: #0a0a0a; stroke-width: 3px; stroke-linejoin: round; pointer-events: none; }
+
+/* State page panel (stateDash) */
+.gr-sd h3 { margin: 0.2rem 0 0.3rem; font-size: 0.82rem; color: var(--muted); font-weight: 600; }
+.gr-sd .gr-units { font-size: 0.85rem; margin-bottom: 0.6rem; }
+.gr-sd .gr-units b { color: var(--ink); }
+.gr-sd details summary { cursor: pointer; font-size: 0.82rem; color: var(--accent); margin: 0 0 0.4rem; }
+.gr-sd .gr-st { color: inherit; font-weight: 600; }
+
+/* Colour = what the pipeline carries (oil & gas pipelines). Gas violet, crude oil orange, LPG yellow. */
+.gr-l--f-oil { stroke: #fb923c; }
+.gr-l--f-ngl { stroke: #facc15; }
+.gr-l--key { stroke: #d4d4d4; }
+.gr-n--f-oil { fill: #fdba74; }
+.gr-n--f-ngl { fill: #fde047; }
+.gr-hit--f-oil:hover, .gr-hit--f-oil:focus-visible { stroke: rgb(251 146 60 / 25%); }
+.gr-hit--f-ngl:hover, .gr-hit--f-ngl:focus-visible { stroke: rgb(250 204 21 / 25%); }
+.gr-hide-f-gas :is(.gr-l--f-gas, .gr-hit--f-gas, .gr-n--f-gas),
+.gr-hide-f-oil :is(.gr-l--f-oil, .gr-hit--f-oil, .gr-n--f-oil),
+.gr-hide-f-ngl :is(.gr-l--f-ngl, .gr-hit--f-ngl, .gr-n--f-ngl) { display: none; }
+.livemap__gr ul + ul { flex-basis: 100%; }
+/* State page: a small dot in the pipeline's colour */
+.gr-fdot { display: inline-block; width: 0.55em; height: 0.55em; border-radius: 50%; margin-right: 0.35em; vertical-align: 0.05em; background: #a78bfa; }
+.gr-fdot--oil { background: #fb923c; }
+.gr-fdot--ngl { background: #ca8a04; }

@@ -273,8 +273,17 @@ const PAGES: Record<string, Info> = {
             url: 'https://globalenergymonitor.org/projects/global-gas-infrastructure-tracker/',
             terms: 'https://creativecommons.org/licenses/by/4.0/',
             what: {
-              en: 'Gas pipelines & LNG layer: India’s gas pipelines (working, being built and planned) and LNG terminals from the Global Gas Infrastructure Tracker, October 2026 release (CC BY 4.0). Mapped routes, not live gas flows.',
-              hi: 'गैस पाइपलाइन और LNG परत: भारत की गैस पाइपलाइन (चालू, निर्माणाधीन और प्रस्तावित) और LNG टर्मिनल, Global Gas Infrastructure Tracker (अक्टूबर 2026) से (CC BY 4.0)। नक़्शे पर रास्ते, लाइव गैस बहाव नहीं।',
+              en: 'Oil & gas pipelines layer: India’s gas pipelines (working, being built and planned) and LNG terminals from the Global Gas Infrastructure Tracker, October 2026 release (CC BY 4.0). Mapped routes, not live gas flows.',
+              hi: 'तेल और गैस पाइपलाइन परत: भारत की गैस पाइपलाइन (चालू, निर्माणाधीन और प्रस्तावित) और LNG टर्मिनल, Global Gas Infrastructure Tracker (अक्टूबर 2026) से (CC BY 4.0)। नक़्शे पर रास्ते, लाइव गैस बहाव नहीं।',
+            },
+          },
+          {
+            name: 'Global Energy Monitor (oil pipelines)',
+            url: 'https://globalenergymonitor.org/projects/global-oil-infrastructure-tracker/',
+            terms: 'https://creativecommons.org/licenses/by/4.0/',
+            what: {
+              en: 'Oil & gas pipelines layer: India’s crude oil and LPG pipelines (working and being built) from the Global Oil Infrastructure Tracker, Oil/NGL Pipelines, June 2026 release (CC BY 4.0). Mapped routes, not live flows.',
+              hi: 'तेल और गैस पाइपलाइन परत: भारत की कच्चे तेल और LPG पाइपलाइन (चालू और निर्माणाधीन), Global Oil Infrastructure Tracker (जून 2026) से (CC BY 4.0)। नक़्शे पर रास्ते, लाइव बहाव नहीं।',
             },
           },
         ],

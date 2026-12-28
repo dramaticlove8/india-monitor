@@ -85,11 +85,15 @@ Follows the build plan in the project draft. Tick items as they are done.
   - [x] Map layer: offshore/onshore signs, bigger sign for groups of fields, names on zoom without overlaps, tap card with operator, status, accuracy and credit, key and source line, "fixed locations, not live" note, English and Hindi
   - [x] Production and reserves in the cards (GEM's own figures, with the year where GEM gives one): 19 sites with production, 18 with reserves
   - [ ] Later: refresh when GEM publishes a new release; field outlines if GEM adds them for India
-- [x] Gas pipelines & LNG layer (own layer, owner's decision 28 Dec 2026)
+- [x] Oil & gas pipelines layer (was "Gas pipelines & LNG"; own layer, owner's decisions 28 Dec 2026)
   - [x] Sources checked (`docs/gas-pipeline-sources.md`): GEM's Global Gas Infrastructure Tracker (CC BY 4.0) chosen; PNGRB and PPAC need permission
   - [x] `npm run gasroutes` makes `gas-routes.json` from GEM's October 2026 release: 57 pipelines and 16 LNG terminals (working, being built, planned)
   - [x] Map layer: violet lines under everything (solid/dashed/dotted by status), LNG terminal signs with names on zoom, tap cards with owner, length, capacity, route accuracy and credit, key and source line, "not live gas flow" note, English and Hindi
-  - [ ] Later: oil pipelines from GEM's Global Oil Infrastructure Tracker if wanted; refresh when GEM publishes a new release
+  - [x] Key switches to hide or show each status; pipeline names along the lines on zoom
+  - [x] State page panel: the state's LNG terminals and pipelines (starts / ends / passes through, from the mapped route)
+  - [x] Live check on india-monitor.pages.dev (28 Dec 2026)
+  - [x] Oil and LPG pipelines from GEM's Global Oil Infrastructure Tracker (June 2026, CC BY 4.0): 11 crude oil and 11 LPG lines in the same layer, renamed "Oil & gas pipelines"; colours gas violet, oil orange, LPG yellow; fuel switches in the key
+  - [ ] Later: refresh when GEM publishes a new release
 - [x] Air quality layer (CPCB on data.gov.in, GODL; terms in `docs/air-quality-sources.md`)
   - [x] Licence and terms read (GODL: any lawful use, credit required, no endorsement)
   - [x] Job `pipeline/air-quality.mjs`: all stations, AQI = highest pollutant sub-index (needs 3 pollutants incl. PM2.5 or PM10), readings over 6 h dropped; key only from the `DATA_GOV_IN_KEY` secret. First live run 28 Dec 2026 (00:00 IST readings): 547 stations, 525 shown
