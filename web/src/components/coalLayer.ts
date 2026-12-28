@@ -366,11 +366,15 @@ export function createCoalLayer(o: {
     ensure();
   }
 
-  /** Screen boxes of markers that are not in the shared grids (earthquake circles, internet icons, oil & gas signs). */
+  /**
+   * Screen boxes of markers that are not in the shared grids (earthquake circles, internet icons, oil & gas signs),
+   * and the tap circles of port markers: the port's own box in dotBoxes is only its ring, but a coal sign inside
+   * its bigger tap circle would crowd the port and catch taps meant for it.
+   */
   function otherMarkers(): Box[] {
     const rect = svgEl.getBoundingClientRect();
     const out: Box[] = [];
-    svgEl.querySelectorAll('.layer-earthquakes .eq__c, .net-ic, .layer-oilgas .og').forEach((el) => {
+    svgEl.querySelectorAll('.layer-earthquakes .eq__c, .net-ic, .layer-oilgas .og, .layer-ports .pt__hit').forEach((el) => {
       if (el.closest('[display="none"]')) return;
       const r = el.getBoundingClientRect();
       if (r.width || r.height) out.push([r.left - rect.left, r.top - rect.top, r.right - rect.left, r.bottom - rect.top]);
@@ -414,9 +418,13 @@ export function createCoalLayer(o: {
         show = false;
         if (inView) {
           const R = m.r + 1;
-          // A terminal may move a little to one side (up, right, down, left) when its place is taken.
+          // A terminal may move a little to one side (up, right, down, left) when its place is taken,
+          // then a little further (clear of a port's tap circle).
           const d = 2 * R + 3;
-          const tries: [number, number][] = m.kind === 'term' ? [[0, 0], [0, -d], [d, 0], [0, d], [-d, 0]] : [[0, 0]];
+          const d2 = R + 15;
+          const tries: [number, number][] = m.kind === 'term'
+            ? [[0, 0], [0, -d], [d, 0], [0, d], [-d, 0], [0, -d2], [d2, 0], [0, d2], [-d2, 0]]
+            : [[0, 0]];
           const q = R * 0.5;
           const at = tries.find(([dx, dy]) =>
             clearOf([m.sx + dx - R, m.sy + dy - R, m.sx + dx + R, m.sy + dy + R], [m.sx + dx - q, m.sy + dy - q, m.sx + dx + q, m.sy + dy + q]));
