@@ -1,5 +1,5 @@
 import { feature } from 'topojson-client';
-import { geoMercator, geoPath, type GeoPermissibleObjects } from 'd3-geo';
+import { geoBounds, geoCentroid, geoMercator, geoPath, type GeoPermissibleObjects } from 'd3-geo';
 import type { Feature, FeatureCollection, Geometry } from 'geojson';
 import type { Topology } from 'topojson-specification';
 import type { CityWeather, Lang, WeatherData, WeatherWarning } from '../data/types';
@@ -92,12 +92,35 @@ function mapSvg(code: string, dist: DistrictsFile, warned: Map<string, ShadeLeve
   const W = 400;
   const H = 300;
   const fc = { type: 'FeatureCollection', features: mine.map((m) => m.f) } as FeatureCollection<Geometry>;
-  const projection = geoMercator().fitExtent([[10, 10], [W - 10, H - 10]], fc as GeoPermissibleObjects);
+  // Tiny island territories (Lakshadweep) can be simplified down to a single point in the
+  // districts file. Fitting a zero-size shape divides by zero, so fit a padded box instead
+  // (around the shapes and the capital) and draw such districts as dots.
+  const span = (b: [[number, number], [number, number]]) => Math.min(b[1][0] - b[0][0], b[1][1] - b[0][1]);
+  const [[x0, y0], [x1, y1]] = geoBounds(fc as GeoPermissibleObjects);
+  let fitTo: GeoPermissibleObjects = fc as GeoPermissibleObjects;
+  if (!(span([[x0, y0], [x1, y1]]) > 0.05)) {
+    const lons = [x0, x1, ...(capital ? [capital.lon] : [])];
+    const lats = [y0, y1, ...(capital ? [capital.lat] : [])];
+    const pad = 0.6;
+    fitTo = {
+      type: 'MultiPoint',
+      coordinates: [
+        [Math.min(...lons) - pad, Math.min(...lats) - pad],
+        [Math.max(...lons) + pad, Math.max(...lats) + pad],
+      ],
+    };
+  }
+  const projection = geoMercator().fitExtent([[10, 10], [W - 10, H - 10]], fitTo);
   const path = geoPath(projection);
   const shapes = mine
     .map(({ f, name }) => {
       const level = warned.get(name);
       const cls = level ? `smap__d smap__d--${level}` : 'smap__d';
+      if (!(span(geoBounds(f as GeoPermissibleObjects)) > 0.01)) {
+        const xy = projection(geoCentroid(f as GeoPermissibleObjects));
+        if (!xy || !Number.isFinite(xy[0]) || !Number.isFinite(xy[1])) return '';
+        return `<circle class="${cls}" cx="${xy[0].toFixed(1)}" cy="${xy[1].toFixed(1)}" r="7"><title>${esc(name)}</title></circle>`;
+      }
       return `<path class="${cls}" d="${path(f) ?? ''}"><title>${esc(name)}</title></path>`;
     })
     .join('');
