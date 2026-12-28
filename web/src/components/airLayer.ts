@@ -351,7 +351,8 @@ export function createAirLayer(o: {
       if (show) {
         const [sx, sy] = p.toScreen(d.x, d.y);
         const box: [number, number, number, number] = [sx - R - 1, sy - R - 1, sx + R + 1, sy + R + 1];
-        show = box[2] > 0 && box[0] < p.viewW && box[3] > 0 && box[1] < p.viewH && !p.own.hits(...box) && !p.taken.hits(...box);
+        // Not over port markers or story dots (they sit in dotBoxes), so a tap there opens their card.
+        show = box[2] > 0 && box[0] < p.viewW && box[3] > 0 && box[1] < p.viewH && !p.own.hits(...box) && !p.taken.hits(...box) && !p.dotBoxes.hits(...box);
         if (show) {
           p.own.add(...box);
           p.dotBoxes.add(...box);
