@@ -88,6 +88,8 @@ Follows the build plan in the project draft. Tick items as they are done.
   - [x] City badges at full-India view (average of a city's stations, worked out by us and labelled so); station dots from zoom 2.2
   - [x] Trend: the job keeps each station's readings of the last 12 hours; card shows the change since about 3 hours ago
   - [x] Status bar line "Air: 6 stations Severe · See on map →", only for fresh real Very Poor / Severe stations (never SAMPLE)
+  - [x] District colours: districts with stations filled in the CPCB colour of their average (job finds each station's district; display only, taps still open the state)
+  - [x] Home page: "Worst air now" panel (5 cities by average AQI, fresh real data only; tap a row to open the city on the map)
   - [x] State pages: Air quality panel (worst 5, "Show all", reading time, credit), hidden when the state has no stations
   - [ ] CPCB health statements per category and CPCB's daily bulletin: CPCB's copyright policy needs its prior permission; only with that permission
 - [ ] Earthquakes layer

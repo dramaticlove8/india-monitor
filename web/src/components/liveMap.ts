@@ -554,7 +554,7 @@ export async function mountLiveMap(
       });
   }
   // ---- air quality layer (airLayer.ts): station dots, fetched the first time it is switched on
-  const air = createAirLayer({ section, svgEl, project, lang, redraw: () => scheduleUpdate() });
+  const air = createAirLayer({ section, svgEl, project, lang, redraw: () => scheduleUpdate(), path: (f) => path(f) });
   // ---- fires layer (firesLayer.ts): district circles, dots when zoomed in
   const fires = createFiresLayer({ section, svgEl, project, lang, getTransform: () => transform, redraw: () => scheduleUpdate() });
 

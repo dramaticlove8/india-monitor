@@ -8,7 +8,7 @@ import { layerOn } from './components/mapLayers';
 import { fillStatusBar } from './components/statusBar';
 import { fillWarningsPanel } from './components/warningsPanel';
 import { fillStateDash } from './components/stateDash';
-import { fillAirStateDash } from './components/airLayer';
+import { fillAirStateDash, fillAirWorst } from './components/airLayer';
 import { topBar } from './components/topBar';
 import { loadData } from './data/load';
 import { esc } from './lib/html';
@@ -50,6 +50,7 @@ function render(): void {
   // If that fails, the simple tile map takes its place.
   fillStatusBar(root, lang);
   fillWarningsPanel(root, lang);
+  fillAirWorst(root, lang); // air quality: worst cities panel
   fillStateDash(root, lang);
   fillAirStateDash(root, lang); // air quality panel on state pages
 
@@ -99,6 +100,17 @@ root.addEventListener('click', (e) => {
     if (parseRoute().name === 'home') render();
     else go('/');
     setTimeout(() => root.querySelector('#india-map')?.scrollIntoView({ behavior: 'smooth', block: 'start' }), 80);
+  }
+  // Air quality (airLayer.ts): a city in the "Worst air today" panel → its badge on the map.
+  const aqCity = target.closest<HTMLElement>('[data-action="show-air-city"]')?.dataset.city;
+  if (aqCity) {
+    layerOn.air = true;
+    render();
+    setTimeout(() => {
+      root.querySelector('#india-map')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      const badge = [...root.querySelectorAll<SVGGElement>('.aqp')].find((g) => g.dataset.city === aqCity && !g.hasAttribute('display'));
+      badge?.dispatchEvent(new MouseEvent('click', { bubbles: true }));
+    }, 900);
   }
   // Air quality (airLayer.ts): status bar line and state page panel.
   if (target.closest('[data-action="show-air"]')) {

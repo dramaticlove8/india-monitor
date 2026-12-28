@@ -1,3 +1,6 @@
+import type { Feature, FeatureCollection, Geometry } from 'geojson';
+import type { GeometryCollection, Topology } from 'topojson-specification';
+import { feature } from 'topojson-client';
 import type { Lang } from '../data/types';
 import { getState } from '../data/states';
 import { esc, formatTime, safeUrl } from '../lib/html';
@@ -27,6 +30,8 @@ export interface AqStation {
   /** Sub-index of each pollutant that had a value. */
   pollutants: Record<string, number>;
   readingAt: string;
+  /** Index of the station's district in india-districts.json (our map), or null. */
+  district?: number | null;
   /** Earlier readings of the last hours, [unix seconds, AQI], oldest first (the last one is now). */
   hist?: [number, number][];
 }
@@ -123,6 +128,9 @@ export function aqCities(d: AirQualityData, now = Date.now()): AqCity[] {
     };
   });
 }
+
+/** Stable key for a city (state + name), used to open its badge from the home page list. */
+export const cityKey = (c: AqCity) => `${c.stateCode ?? ''}|${c.city.toLowerCase()}`;
 
 /** Width of a city badge in screen pixels (fits the number). */
 const pillW = (n: number) => 10 + String(n).length * 7;
@@ -261,8 +269,11 @@ export function createAirLayer(o: {
   lang: Lang;
   /** Called when the dots are drawn, so the map places them. */
   redraw: () => void;
+  /** The map's path generator, for district shapes. */
+  path: (f: Feature<Geometry>) => string | null;
 }) {
   const { section, svgEl, project, lang } = o;
+
   let data: AirQualityData | null = null;
   let requested = false;
   /** Worst reading first, so it wins the room where stations crowd together. */
@@ -297,7 +308,7 @@ export function createAirLayer(o: {
           cities
             .map((c, i) => {
               const w = pillW(c.avg);
-              return `<g class="aqp aq--${c.category}${c.old ? ' aq--old' : ''}" data-aqp="${i}" display="none" tabindex="0" role="button"
+              return `<g class="aqp aq--${c.category}${c.old ? ' aq--old' : ''}" data-aqp="${i}" data-city="${esc(cityKey(c))}" display="none" tabindex="0" role="button"
                   aria-label="${esc(`${c.city}: AQI ${c.avg}, ${catName(c.category, lang)}`)}">
                   <rect class="aqp__box" x="${-w / 2}" y="${-PILL_H / 2}" width="${w}" height="${PILL_H}" rx="8"/>
                   <text class="aqp__t" text-anchor="middle" dy="0.36em">${c.avg}</text></g>`;
@@ -314,6 +325,7 @@ export function createAirLayer(o: {
           const [x, y] = project(s.lon, s.lat);
           return { s, el: els[i], x, y };
         });
+        drawDistricts(d, now);
         section.querySelector('.livemap__aqsrc')!.innerHTML = sourceLine(d, lang);
         o.redraw();
       })
@@ -324,8 +336,52 @@ export function createAirLayer(o: {
       });
   }
 
+  /**
+   * District colours: each district with stations is filled, lightly, in the CPCB colour of
+   * its stations' average AQI. Drawn under the district borders and every marker.
+   */
+  function drawDistricts(d: AirQualityData, now: number) {
+    if (!d.stations.some((s) => s.district != null)) return;
+    fetch('./data/india-districts.json')
+      .then((r) => {
+        if (!r.ok) throw new Error(`india-districts.json: ${r.status}`);
+        return r.json() as Promise<{ topo: Topology<{ districts: GeometryCollection }> }>;
+      })
+      .then((dist) => {
+        if (!section.isConnected) return;
+        const fc = feature(dist.topo, dist.topo.objects.districts) as FeatureCollection<Geometry>;
+        const by = new Map<number, AqStation[]>();
+        for (const s of d.stations) if (s.district != null) by.set(s.district, [...(by.get(s.district) ?? []), s]);
+        // Display only: taps go through to the state underneath (opens the state page);
+        // the numbers are in the city badges, station dots and state pages.
+        const shapes: string[] = [];
+        for (const [i, list] of by) {
+          const f = fc.features[i];
+          const dd = f && o.path(f);
+          if (!dd) continue;
+          const avg = Math.round(list.reduce((n, s) => n + s.aqi, 0) / list.length);
+          const old = list.every((s) => isOld(s, now));
+          shapes.push(`<path class="aqd aq--${aqCategory(avg)}${old ? ' aq--old' : ''}" d="${dd}" aria-hidden="true"/>`);
+        }
+        let g = svgEl.querySelector<SVGGElement>('.aqd-g');
+        if (!g) {
+          g = document.createElementNS('http://www.w3.org/2000/svg', 'g');
+          g.setAttribute('class', 'aqd-g');
+          svgEl.querySelector('.states')?.after(g);
+        }
+        g.innerHTML = shapes.join('');
+        if (!layerOn.air) g.setAttribute('display', 'none');
+      })
+      .catch((err) => console.error(err));
+  }
+
   /** Show or hide the legend with the layer switch. */
   function sync() {
+    const dg = svgEl.querySelector<SVGGElement>('.aqd-g');
+    if (dg) {
+      if (layerOn.air) dg.removeAttribute('display');
+      else dg.setAttribute('display', 'none');
+    }
     section.querySelector<HTMLElement>('.livemap__aq')!.hidden = !layerOn.air;
     ensure();
   }
@@ -547,5 +603,55 @@ export function fillAirStatus(root: HTMLElement, lang: Lang): void {
     })
     .catch(() => {
       /* no air file: no air line */
+    });
+}
+
+// ---- Home page: "Worst air today" panel ----
+
+export function airWorstShell(lang: Lang): string {
+  return `
+    <section class="panel aqpanel" aria-labelledby="aqw-title" data-aq-worst hidden>
+      <header class="panel__head">
+        <h2 id="aqw-title">${esc(t('aqWorstTitle', lang))}</h2>
+        <span class="wpanel__count"></span>
+      </header>
+      <div class="aqpanel__body"></div>
+    </section>`;
+}
+
+/** Fills the panel: the 5 cities with the highest average AQI, fresh real readings only; else hidden. */
+export function fillAirWorst(root: HTMLElement, lang: Lang): void {
+  const panel = root.querySelector<HTMLElement>('[data-aq-worst]');
+  if (!panel) return;
+  loadAir()
+    .then((d) => {
+      if (!panel.isConnected || d.sample) return;
+      const now = Date.now();
+      const cities = aqCities({ ...d, stations: freshStations(d, now) }, now)
+        .sort((a, b) => b.avg - a.avg)
+        .slice(0, 5);
+      if (!cities.length) return;
+      const rows = cities
+        .map((c) => {
+          const st = c.stateCode ? getState(c.stateCode) : undefined;
+          return `<li><button type="button" class="aqrow" data-action="show-air-city" data-city="${esc(cityKey(c))}">
+              <span class="aq-mini aq--${c.category}">${c.avg}</span>
+              <span class="aqrow__main"><b>${esc(c.city)}</b>${st ? `<small> · ${esc(pick(st.name, lang))}</small>` : ''}</span>
+              <span class="aqrow__cat">${esc(catName(c.category, lang))}</span>
+            </button></li>`;
+        })
+        .join('');
+      const newest = d.stations.map((s) => s.readingAt).sort().pop()!;
+      panel.querySelector('.wpanel__count')!.textContent = formatTime(newest, lang);
+      panel.querySelector('.aqpanel__body')!.innerHTML = `
+        <ul class="wpanel__list aqpanel__list">${rows}</ul>
+        <div class="wpanel__foot">
+          <p class="wpanel__src">${esc(t('aqWorstNote', lang))} <a href="${esc(safeUrl(d.source.url))}" target="_blank" rel="noopener noreferrer">CPCB · data.gov.in ↗</a></p>
+          <button type="button" class="wpanel__map" data-action="show-air">${esc(t('statusSeeMap', lang))} →</button>
+        </div>`;
+      panel.hidden = false;
+    })
+    .catch(() => {
+      /* no air file: no panel */
     });
 }

@@ -19,6 +19,7 @@
 //    or PM10. Other stations are left out.
 // 3. Leaves out stations whose reading is older than MAX_AGE_HOURS. (The site also marks
 //    a reading older than 3 hours as old, in case this job stops.)
+// 3b. Finds each station's district on our own map (for colouring districts).
 // 4. Keeps each station's readings of the last HISTORY_HOURS (from the previous file),
 //    so the site can show whether the AQI went up or down. No history is ever invented:
 //    a station's history starts with the first run that saw it.
@@ -168,6 +169,54 @@ for (const { r, values, times } of byStation.values()) {
   });
 }
 stations.sort((a, b) => b.aqi - a.aqi);
+
+// District of each station, from our own map's districts (web/public/data/india-districts.json),
+// so the site can colour districts by their stations' average AQI. Same point-in-polygon as fires.mjs.
+const dist = JSON.parse(readFileSync(new URL('web/public/data/india-districts.json', ROOT), 'utf8'));
+const topo = dist.topo;
+const [tsx, tsy] = topo.transform.scale;
+const [ttx, tty] = topo.transform.translate;
+const arcs = topo.arcs.map((arc) => {
+  let x = 0;
+  let y = 0;
+  return arc.map(([dx, dy]) => {
+    x += dx;
+    y += dy;
+    return [x * tsx + ttx, y * tsy + tty];
+  });
+});
+const arcPoints = (i) => (i >= 0 ? arcs[i] : arcs[~i].slice().reverse());
+const ring = (ids) => ids.flatMap((i, k) => (k ? arcPoints(i).slice(1) : arcPoints(i)));
+const shapes = topo.objects.districts.geometries.map((g, i) => {
+  const polys = g.type === 'Polygon' ? [g.arcs] : g.type === 'MultiPolygon' ? g.arcs : [];
+  const rings = polys.flatMap((p) => p.map(ring));
+  let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
+  for (const r of rings) for (const [x, y] of r) {
+    if (x < x0) x0 = x;
+    if (x > x1) x1 = x;
+    if (y < y0) y0 = y;
+    if (y > y1) y1 = y;
+  }
+  return { i, rings, box: [x0, y0, x1, y1] };
+});
+function inRings(rings, x, y) {
+  let inside = false; // even-odd over all rings, so holes work
+  for (const r of rings) {
+    for (let a = 0, b = r.length - 1; a < r.length; b = a++) {
+      const [xa, ya] = r[a];
+      const [xb, yb] = r[b];
+      if (ya > y !== yb > y && x < ((xb - xa) * (y - ya)) / (yb - ya) + xa) inside = !inside;
+    }
+  }
+  return inside;
+}
+let noDistrict = 0;
+for (const s of stations) {
+  const hit = shapes.find(({ box: [x0, y0, x1, y1], rings }) => s.lon >= x0 && s.lon <= x1 && s.lat >= y0 && s.lat <= y1 && inRings(rings, s.lon, s.lat));
+  s.district = hit ? hit.i : null;
+  if (!hit) noDistrict++;
+}
+if (noDistrict) console.warn(`${noDistrict} station(s) outside our district shapes (no district colour).`);
 
 // History: [reading time in unix seconds, AQI], oldest first, from the previous file.
 const stationKey = (s) => `${s.stateCode}|${s.city}|${s.station}`;

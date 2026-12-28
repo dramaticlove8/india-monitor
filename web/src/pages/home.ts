@@ -6,6 +6,7 @@ import { marketPanel } from '../components/marketPanel';
 import { storyList } from '../components/storyCard';
 import { inPageLanguageFirst } from '../lib/storyOrder';
 import { warningsPanelShell } from '../components/warningsPanel';
+import { airWorstShell } from '../components/airLayer';
 import { esc } from '../lib/html';
 import { t } from '../lib/i18n';
 
@@ -24,6 +25,7 @@ export function homePage(data: AppData, lang: Lang): string {
           ${storyList(top10, lang, { showRank: true, sample: data.storiesSample })}
         </section>
         ${warningsPanelShell(lang)}
+        ${airWorstShell(lang) /* air quality: worst cities (airLayer.ts) */}
         ${marketPanel(data.market, lang)}
       </div>
     </div>`;

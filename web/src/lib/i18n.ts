@@ -267,8 +267,8 @@ const STRINGS = {
   aqLicence: { en: 'Licence', hi: 'लाइसेंस' },
   aqLoadError: { en: 'Air quality could not be loaded.', hi: 'हवा की गुणवत्ता लोड नहीं हो सकी।' },
   aqCityHint: {
-    en: 'At full-India view each badge is a city’s average AQI (worked out by India Monitor).',
-    hi: 'पूरे भारत के नक्शे पर हर बैज एक शहर का औसत AQI है (इंडिया मॉनिटर ने निकाला)।',
+    en: 'At full-India view each badge is a city’s average AQI, and districts with stations are coloured by their stations’ average (both worked out by India Monitor; districts without a station stay uncoloured).',
+    hi: 'पूरे भारत के नक्शे पर हर बैज एक शहर का औसत AQI है, और स्टेशन वाले ज़िलों का रंग उनके स्टेशनों के औसत से है (दोनों इंडिया मॉनिटर ने निकाले; बिना स्टेशन वाले ज़िलों में रंग नहीं)।',
   },
   aqStation1: { en: 'station', hi: 'स्टेशन' },
   aqCityAvg: { en: 'Average of', hi: 'औसत,' },
@@ -281,6 +281,11 @@ const STRINGS = {
   aqZoomForStations: { en: 'Zoom in to see each station.', hi: 'हर स्टेशन देखने के लिए ज़ूम करें।' },
   aqStatusAir: { en: 'Air:', hi: 'हवा:' },
   aqShowAll: { en: 'Show all', hi: 'सभी दिखाएं' },
+  aqWorstTitle: { en: 'Worst air now', hi: 'अभी सबसे ख़राब हवा' },
+  aqWorstNote: {
+    en: 'City = average AQI of its stations (worked out by India Monitor).',
+    hi: 'शहर = उसके स्टेशनों का औसत AQI (इंडिया मॉनिटर ने निकाला)।',
+  },
   aqMoreOnMap: { en: 'more stations on the map', hi: 'और स्टेशन नक्शे पर' },
   aqWorse: { en: 'worse', hi: 'ख़राब हुआ' },
   aqBetter: { en: 'better', hi: 'सुधरा' },

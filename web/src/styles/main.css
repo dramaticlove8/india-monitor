@@ -232,11 +232,12 @@ a { color: inherit; }
 @media (min-width: 900px) {
   .dash__grid {
     grid-template-columns: minmax(0, 2fr) minmax(300px, 1fr);
-    grid-template-areas: "news warn" "news market";
-    grid-template-rows: auto 1fr;
+    grid-template-areas: "news warn" "news air" "news market";
+    grid-template-rows: auto auto 1fr;
   }
   .panel--news { grid-area: news; }
   .wpanel { grid-area: warn; }
+  .aqpanel { grid-area: air; } /* air quality: worst cities */
   .market { grid-area: market; }
   .dash .livemap__svg { height: min(74vh, 720px); max-height: none; }
 }

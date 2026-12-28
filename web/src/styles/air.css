@@ -65,3 +65,19 @@
   margin: 0 0 0.5rem; padding: 0.25rem 0.6rem; border: 1px solid var(--line, #333); border-radius: 6px;
   background: transparent; color: var(--accent); font: inherit; font-size: 0.8rem; cursor: pointer;
 }
+
+/* District colours (average of a district's stations), under borders and markers */
+.aqd { fill: var(--aq); fill-opacity: 0.45; stroke: none; pointer-events: none; }
+.aqd.aq--old { fill-opacity: 0.15; }
+
+/* Home page: worst air panel (rows like the warnings panel) */
+.aqpanel__list li { border-bottom: 1px solid var(--line); }
+.aqrow {
+  display: flex; align-items: center; gap: 0.6rem; width: 100%; padding: 0.55rem 0.9rem;
+  background: none; border: 0; color: var(--ink); font: inherit; text-align: left; cursor: pointer;
+}
+.aqrow:hover, .aqrow:focus-visible { background: var(--hover, rgb(127 127 127 / 10%)); }
+.aqrow .aq-mini { min-width: 2.6em; font-size: 0.82rem; }
+.aqrow__main { flex: 1; min-width: 0; font-size: 0.88rem; }
+.aqrow__main small { color: var(--muted); font-size: 0.78rem; }
+.aqrow__cat { color: var(--ink-soft); font-size: 0.78rem; white-space: nowrap; }

@@ -64,4 +64,5 @@ Read on 28 December 2026: https://docs.openaq.org/about/terms , https://docs.ope
 ## What India Monitor works out itself (not CPCB figures)
 
 - **City badge** (full-India view): the plain average of the AQI of a city's stations in the file, with the CPCB category of that average. It is labelled as worked out by India Monitor and "not an official CPCB city AQI" in the card.
+- **District colour** (map): each district with at least one station is lightly filled in the CPCB colour of its stations' average AQI. Stations are matched to districts by the job, with our own map's district shapes. Districts without a station stay uncoloured; nothing is guessed for them.
 - **Trend** (station card, state page): the change from the newest earlier reading of the same station at least 2.5 hours older, from readings our own job saved in the last 12 hours. Nothing is invented: a station's history starts with the first run that saw it, and no arrow shows until there are two readings far enough apart.
