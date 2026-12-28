@@ -99,9 +99,10 @@ export const MAP_LAYERS: MapLayer[] = [
   { id: 'coal', group: 'energy', ready: false, colour: '#a8a29e',
     name: { en: 'Coal mines & terminals', hi: 'कोयला खदानें और टर्मिनल' },
     about: { en: 'Coal mines and coal-handling ports', hi: 'कोयला खदानें और कोयला बंदरगाह' } },
-  { id: 'industry', group: 'energy', ready: false, colour: '#d4a373',
+  // heavy industry layer (industryLayer.ts)
+  { id: 'industry', group: 'energy', ready: true, colour: '#d4a373',
     name: { en: 'Heavy industry', hi: 'भारी उद्योग' },
-    about: { en: 'Steel, cement, iron ore mines and chemical plants', hi: 'इस्पात, सीमेंट, लौह अयस्क खदानें और रसायन संयंत्र' } },
+    about: { en: 'Big steel, cement and chemical plants: fixed places, not live', hi: 'बड़े इस्पात, सीमेंट और रसायन संयंत्र: तय जगहें, लाइव नहीं' } },
 
   // business news layer (businessLayer.ts): reads stories.json
   { id: 'business', group: 'economy', ready: true, colour: '#facc15',

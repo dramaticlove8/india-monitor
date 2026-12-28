@@ -70,8 +70,8 @@ Follows the build plan in the project draft. Tick items as they are done.
   - [x] Map layer: anchor markers (bigger for major ports), names as you zoom in without overlaps, tap card, key and source line, English and Hindi
   - [x] What is happening at a port: official alerts for its area (SACHET weather warnings + new `pipeline/port-alerts.mjs` for sea and coast alerts), sea forecast (`pipeline/port-sea.mjs`, Open-Meteo Marine), news on the site that names the port; amber "!" on ports with an alert
   - [ ] Not possible for now: IMD port warning signals and INCOIS bulletins read directly (no readable terms, blocked or broken site); they come only through SACHET
-  - [x] More: 48-hour wave and tide charts (Open-Meteo), yearly cargo per major port (Ministry's Basic Port Statistics 2024-25), official Hindi names for the major ports (PIB), 186 lighthouses and 13 more fishing harbours (OpenStreetMap), recent ship visits (`pipeline/port-visits.mjs`, Global Fishing Watch; first runs read one page and are hidden until checked)
-  - [ ] Ship visits: first real run worked (28 Dec, one page); fixed to keep only visits that started in the window; check a full `--test` run, then remove `--test` from the workflow step so the site shows them
+  - [x] More: 48-hour wave and tide charts (Open-Meteo), yearly cargo per major port (Ministry's Basic Port Statistics 2024-25), official Hindi names for the major ports (PIB), 186 lighthouses and 13 more fishing harbours (OpenStreetMap), recent ship visits (`pipeline/port-visits.mjs`, Global Fishing Watch)
+  - [x] Ship visits on the site: a full hidden run (28 Dec, 9 pm IST) read all 9,756 records (visits up to 24 Dec) and matched visits to 36 ports; checked, then `--test` was removed. The card says the data is a few days behind and that counts include tugs, ferries and other small boats
   - [ ] Later: Hindi names for more ports (official source), the 2 major ports not yet operational, NGA World Port Index when its site can be read, container traffic (TEUs) per major port, an official lighthouse list when dgll.nic.in can be read
 - [ ] Internet layer
   - [x] Sources checked (`docs/outage-sources.md`): SFLC.in tracker (CC BY-NC-SA 4.0) and Cloudflare Radar (CC BY-NC 4.0) usable with credit; IODA needs permission
@@ -95,6 +95,11 @@ Follows the build plan in the project draft. Tick items as they are done.
   - [x] Live check on india-monitor.pages.dev (28 Dec 2026)
   - [x] Oil and LPG pipelines from GEM's Global Oil Infrastructure Tracker (June 2026, CC BY 4.0): 11 crude oil and 11 LPG lines in the same layer, renamed "Oil & gas pipelines"; colours gas violet, oil orange, LPG yellow; fuel switches in the key
   - [ ] Later: refresh when GEM publishes a new release
+- [x] Heavy industry layer (owner's choices 28 Dec 2026: steel, cement and chemicals; working, being built and planned)
+  - [x] Sources checked (`docs/industry-sources.md`): GEM's steel, cement and chemicals trackers, CC BY 4.0 (from the GEM bundle already downloaded; no new download)
+  - [x] `npm run industry` makes `industry.json`: 566 plants (steel 107, cement 330, chemicals 129)
+  - [x] Map layer: factory signs per sector (tan steel, stone-blue cement, olive chemicals), ring style by status, size by capacity, plants give way to names and all other markers, names on zoom, tap card with owner, capacity, status, accuracy and credit, key with sector and status switches, English and Hindi
+  - [ ] Later: state page panel; iron ore mines (GEM, CC BY 4.0) in a mining layer if wanted; refresh when GEM publishes new releases
 - [x] Air quality layer (CPCB on data.gov.in, GODL; terms in `docs/air-quality-sources.md`)
   - [x] Licence and terms read (GODL: any lawful use, credit required, no endorsement)
   - [x] Job `pipeline/air-quality.mjs`: all stations, AQI = highest pollutant sub-index (needs 3 pollutants incl. PM2.5 or PM10), readings over 6 h dropped; key only from the `DATA_GOV_IN_KEY` secret. First live run 28 Dec 2026 (00:00 IST readings): 547 stations, 525 shown

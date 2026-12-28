@@ -193,7 +193,7 @@ GFW_TOKEN=… node pipeline/port-visits.mjs [--pages N] [--limit N]
 2. Keeps visits at anchorages GFW lists under India and gives each to our nearest port within 10 km.
 3. For each port: visits that started in the 7 days up to the newest visit, and the 5 latest (ship name, arrival, hours in port).
 4. Only visits that started within the 14 days are kept (GFW also returns boats moored for months that overlap the window).
-5. `complete: false` when not all pages were read, or with `--test` (the workflow uses it until a full run has been checked); the site never shows such a file.
+5. `complete: false` when not all pages were read, or with `--test` (for trying a change without showing it); the site never shows such a file. The workflow runs it without `--test`.
 6. If the token is missing or GFW cannot be reached, the job stops with an error and the last file is kept.
 
 Test on a saved answer (no token needed): `node pipeline/port-visits.mjs --offline C:\path\to\answer.json --out C:\path\to\copy.json`

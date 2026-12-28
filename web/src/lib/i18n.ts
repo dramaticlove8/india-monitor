@@ -192,8 +192,8 @@ const STRINGS = {
   portVisitsHead: { en: 'Ships at this port', hi: 'इस बंदरगाह पर जहाज़' },
   portVisitsCount: { en: '{n} ship visits in the 7 days up to {date}', hi: '{date} तक के 7 दिनों में {n} जहाज़ आए' },
   portVisitsNote: {
-    en: 'Worked out by Global Fishing Watch from ships’ position signals (AIS), about 3 days behind. Ships that do not send signals are missed, and a visit can occasionally be wrong. Matched to this port by India Monitor.',
-    hi: 'Global Fishing Watch ने जहाज़ों के स्थान संकेतों (AIS) से निकाला, लगभग 3 दिन पुराना। जो जहाज़ संकेत नहीं भेजते वे छूट जाते हैं, और कभी-कभी कोई यात्रा गलत हो सकती है। इस बंदरगाह से मिलान India Monitor ने किया।',
+    en: 'Worked out by Global Fishing Watch from ships’ position signals (AIS), a few days behind. The count includes tugs, ferries, dredgers and other small boats, not only cargo ships. Ships that do not send signals are missed, and a visit can occasionally be wrong. Matched to this port by India Monitor.',
+    hi: 'Global Fishing Watch ने जहाज़ों के स्थान संकेतों (AIS) से निकाला, कुछ दिन पुराना। गिनती में टगबोट, फ़ेरी, ड्रेजर और दूसरी छोटी नावें भी हैं, केवल मालवाहक जहाज़ नहीं। जो जहाज़ संकेत नहीं भेजते वे छूट जाते हैं, और कभी-कभी कोई यात्रा गलत हो सकती है। इस बंदरगाह से मिलान India Monitor ने किया।',
   },
   portShipNoName: { en: 'Ship (no name sent)', hi: 'जहाज़ (नाम नहीं भेजा)' },
   portArrived: { en: 'arrived', hi: 'पहुँचा' },

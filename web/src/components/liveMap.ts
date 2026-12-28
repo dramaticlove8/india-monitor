@@ -23,6 +23,7 @@ import { airShell, createAirLayer } from './airLayer'; // air quality layer
 import { createFiresLayer, firesShell } from './firesLayer'; // fires layer
 import { createGasLayer, gasShell } from './gasRoutesLayer'; // gas pipelines & LNG layer
 import { businessShell, createBusinessLayer } from './businessLayer'; // business news layer
+import { createIndustryLayer, industryShell } from './industryLayer'; // heavy industry layer
 import { currentQuakes, loadQuakes, quakePop, quakeSvg, quakeTip, quakesLegend, quakesSourceLine, type Quake, type QuakesData } from './quakeLayer';
 
 // Interactive dark map of India, in the spirit of World Monitor.
@@ -155,6 +156,7 @@ export function liveMapShell(data: AppData, lang: Lang): string {
       ${firesShell(lang) /* fires layer */}
       ${gasShell(lang) /* gas pipelines & LNG layer */}
       ${businessShell(lang) /* business news layer */}
+      ${industryShell(lang) /* heavy industry layer */}
       <div class="livemap__wx livemap__eq" hidden>
         <div class="livemap__eqkey">${quakesLegend(lang)}</div>
         <p class="livemap__wxsrc livemap__eqsrc"></p>
@@ -581,6 +583,8 @@ export async function mountLiveMap(
   const gas = createGasLayer({ section, svgEl, project, lang, redraw: () => scheduleUpdate() });
   // ---- business news layer (businessLayer.ts): tiles on states, read from stories.json
   const biz = createBusinessLayer({ section, svgEl, project, centreOf: (c) => centres.get(c), stories: data.stories, sample: !!data.storiesSample, lang });
+  // ---- heavy industry layer (industryLayer.ts): steel, cement and chemical plants
+  const industry = createIndustryLayer({ section, svgEl, project, lang, redraw: () => scheduleUpdate() });
 
   // ---- earthquakes (quakeLayer.ts): earthquakes.json is fetched the first time the layer is switched on.
   // Older quakes are drawn first, so the newest sit on top. Redrawn every minute, so
@@ -1042,6 +1046,8 @@ export async function mountLiveMap(
     // Air quality city badges (air quality layer): after all names, only in free room.
     air.placeCities({ toScreen, scale, viewW, viewH, taken, dotBoxes, k });
     gas.placeNames({ k, taken, dotBoxes }); // gas pipelines & LNG layer: terminal names
+    // Plants (heavy industry layer): after every name and marker, so they give way; before fires.
+    industry.place({ toScreen, scale, viewW, viewH, k, taken, dotBoxes, own: new BoxGrid() });
 
     // Fire circles (fires layer): last of all, so names and every other marker win the room.
     fires.place({ toScreen, scale, viewW, viewH, k, taken, dotBoxes, own: new BoxGrid() });
@@ -1095,6 +1101,7 @@ export async function mountLiveMap(
   fires.sync(); // fires layer
   gas.sync(); // gas pipelines & LNG layer
   biz.sync(); // business news layer
+  industry.sync(); // heavy industry layer
   ensureQuakes();
   bindLayersControl(section, () => {
     ensureWeather();
@@ -1105,6 +1112,7 @@ export async function mountLiveMap(
     fires.sync(); // fires layer
     gas.sync(); // gas pipelines & LNG layer
     biz.sync(); // business news layer
+    industry.sync(); // heavy industry layer
     ensureQuakes();
     applyLayers(section);
     scheduleUpdate();
@@ -1128,6 +1136,7 @@ export async function mountLiveMap(
     let html = air.tip(target); // air quality layer
     if (!html) html = gas.tip(target); // gas pipelines & LNG layer
     if (!html) html = biz.tip(target); // business news layer
+    if (!html) html = industry.tip(target); // heavy industry layer
     if (!html) html = fires.tip(target, e.clientX, e.clientY); // fires layer
     if (html) {
       // station dot
@@ -1197,6 +1206,16 @@ export async function mountLiveMap(
       pop.hidden = false;
       pop.querySelector<HTMLButtonElement>('.pop__close')!.focus();
       gr.el?.classList.add('is-active');
+      return;
+    }
+    const ind = industry.card(target); // heavy industry layer
+    if (ind) {
+      hideTip();
+      clearActive();
+      pop.innerHTML = ind.html;
+      pop.hidden = false;
+      pop.querySelector<HTMLButtonElement>('.pop__close')!.focus();
+      ind.el?.classList.add('is-active');
       return;
     }
     const fi = fires.card(target, at); // fires layer
@@ -1316,7 +1335,7 @@ export async function mountLiveMap(
     el?.classList.add('is-active');
   }
   function clearActive() {
-    svgEl.querySelectorAll('.dot.is-active, .wx.is-active, .wxw-d.is-active, .pt.is-active, .net-st.is-active, .og.is-active, .aq.is-active, .aqp.is-active, .eq.is-active, .fi-b.is-active, .fi-sel.is-active, .gr-t.is-active, .gr-sel.is-active, .biz.is-active').forEach((d) => d.classList.remove('is-active'));
+    svgEl.querySelectorAll('.dot.is-active, .wx.is-active, .wxw-d.is-active, .pt.is-active, .net-st.is-active, .og.is-active, .aq.is-active, .aqp.is-active, .eq.is-active, .fi-b.is-active, .fi-sel.is-active, .gr-t.is-active, .gr-sel.is-active, .biz.is-active, .ind.is-active').forEach((d) => d.classList.remove('is-active'));
   }
 
   pop.addEventListener('click', (e) => {

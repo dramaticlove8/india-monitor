@@ -46,6 +46,7 @@ india monitor/
     │       ├── outages.json   ← internet shutdowns and outages (see "Internet layer" below)
     │       ├── oil-gas.json   ← oil and gas fields for the map (made by `npm run oilgas` from GEM; see "Oil & gas fields layer")
     │       ├── gas-routes.json ← gas, oil and LPG pipelines and LNG terminals (made by `npm run gasroutes` from GEM; see "Oil & gas pipelines layer")
+    │       ├── industry.json  ← steel, cement and chemical plants (made by `npm run industry` from GEM; see "Heavy industry layer")
     │       ├── earthquakes.json ← recent quakes for the Earthquakes layer (written by `pipeline/earthquakes.mjs` from USGS)
     │       ├── fires.json     ← satellite fire detections, last 48 hours (written by `pipeline/fires.mjs` from NASA FIRMS)
     │       └── market.json
@@ -61,6 +62,7 @@ india monitor/
         │   ├── internetLayer.ts ← the Internet layer: shaded states, icons, card, national notice
         │   ├── oilGasLayer.ts ← the Oil & gas fields layer: markers, card, key
         │   ├── gasRoutesLayer.ts ← the Oil & gas pipelines layer: lines, terminals, card, key, state panel
+        │   ├── industryLayer.ts ← the Heavy industry layer: plant signs, names, card, key (CSS in styles/industry.css)
         │   ├── airLayer.ts  ← the Air quality layer: station dots, key, card (CSS in styles/air.css)
         │   ├── quakeLayer.ts ← the Earthquakes layer: circles, card, key, status-bar line
         │   └── firesLayer.ts ← the Forest and farm fires layer: district circles, dots, card, key (CSS in styles/fires.css)
@@ -72,7 +74,7 @@ The `pipeline/` folder next to `web/` holds the small programs that fetch offici
 
 `earthquakes.mjs` gets recent earthquakes in and around India from the USGS feed on every run (every 30 minutes); `earthquakes.json` is kept on the `data` branch too. Source and its terms: `docs/earthquake-sources.md`.
 
-Code: https://github.com/dramaticlove8/india-monitor, licensed **AGPL-3.0**. The licence covers our own code only. Data from others keeps its own licence and credit: map data (udit-001/india-maps-data), Natural Earth, GeoNames (CC BY 4.0), MET Norway (CC BY 4.0), Global Energy Monitor (CC BY 4.0, oil and gas fields; gas pipelines and LNG terminals), SACHET/NDMA alerts, the LGD district list, OpenStreetMap (ports; `web/public/data/ports.json` is published under the ODbL, the same licence as its OSM source), SFLC.in's Internet Shutdowns Tracker (CC BY-NC-SA 4.0, so `outages.json` is CC BY-NC-SA 4.0 too) and Cloudflare Radar (CC BY-NC 4.0), Open-Meteo (CC BY 4.0, sea forecast at ports; free plan for non-commercial use only), Global Fishing Watch (CC BY-NC 4.0, ship visits at ports; non-commercial use only), the Ministry of Ports, Shipping and Waterways (port names and yearly cargo) and PIB (Hindi port names).
+Code: https://github.com/dramaticlove8/india-monitor, licensed **AGPL-3.0**. The licence covers our own code only. Data from others keeps its own licence and credit: map data (udit-001/india-maps-data), Natural Earth, GeoNames (CC BY 4.0), MET Norway (CC BY 4.0), Global Energy Monitor (CC BY 4.0, oil and gas fields; gas pipelines and LNG terminals; steel, cement and chemical plants), SACHET/NDMA alerts, the LGD district list, OpenStreetMap (ports; `web/public/data/ports.json` is published under the ODbL, the same licence as its OSM source), SFLC.in's Internet Shutdowns Tracker (CC BY-NC-SA 4.0, so `outages.json` is CC BY-NC-SA 4.0 too) and Cloudflare Radar (CC BY-NC 4.0), Open-Meteo (CC BY 4.0, sea forecast at ports; free plan for non-commercial use only), Global Fishing Watch (CC BY-NC 4.0, ship visits at ports; non-commercial use only), the Ministry of Ports, Shipping and Waterways (port names and yearly cargo) and PIB (Hindi port names).
 Earthquake data comes from the U.S. Geological Survey (public domain; credited on the map as USGS asks).
 Fire data comes from NASA FIRMS (NASA's open data policy; credited "NASA FIRMS" with the LANCE acknowledgement, as NASA asks).
 
@@ -181,6 +183,16 @@ Switch on **Oil & gas pipelines** in the Layers panel (group "Energy and industr
 - Data: `web/public/data/gas-routes.json` (about 85 KB): 79 pipelines (57 gas, 11 crude oil, 11 LPG; 54 working, 22 being built, 3 planned) and 16 LNG terminals (8 working, 2 being built, 6 planned), from **Global Energy Monitor**: Global Gas Infrastructure Tracker, October 2026 release, and Global Oil Infrastructure Tracker (Oil/NGL Pipelines), June 2026 release, both **CC BY 4.0**, credited under the map and in every card (each card names the tracker it comes from). Cancelled, shelved and retired ones are left out (owner's choice). It is fetched only when someone switches the layer on.
 - Made by `npm run gasroutes` (`web/scripts/prepare-gas-routes.mjs`) from GEM's downloads (owner filled in GEM's forms; not in git). It keeps the India rows in `web/map-source/gem/ggit-india-pipelines.geojson`, `goit-india-pipelines.geojson` and `ggit-india-lng.csv`. Routes are only made lighter (about 100 m rounding). Nothing is made up; one planned pipeline without a route (Ennore-Barshi) is left out. See `web/map-source/gem/SOURCE.md`.
 - PNGRB and PPAC need written permission to reuse their material, so they are not used. Full source check: `docs/gas-pipeline-sources.md`.
+
+## Heavy industry layer
+
+Switch on **Heavy industry** in the Layers panel (group "Energy and industry"). India's big steel, cement and chemical plants are small signs on a dark disc, each sector with its own sign and tint: **a works hall with a chimney (tan) = steel**, **two silos (pale stone-blue) = cement**, **a flask (soft olive) = chemicals** (ammonia, methanol and petrochemicals). The ring shows status: **solid = working**, **dashed = being built**, **dotted and paler = planned**. A bigger sign means a bigger plant. Tap or hover a plant for its owner, parent company, state ownership, status, start year and capacity: steel and iron capacity by status, furnaces, products and workforce (steel); cement and clinker capacity, 2024-25 output, plant type and kilns (cement); products, feedstock and each product's capacity (chemicals). The card also says whether GEM marks the location exact or approximate, links to the plant's GEM.wiki page and credits the tracker it comes from.
+
+- **Plants give way.** They are placed after every name, badge and other layer's marker, and only where they cover none of them (bigger plants first, so the biggest show at full-India view). Zoom in to see more; names appear from about 2.2× (biggest plants) to 4.2×, only in free room. Fire circles keep off the plants.
+- **Key switches** hide or show each sector and each status.
+- **Fixed places, not live output.** Capacity is what a plant can make in a year, not what it makes now. The steel tracker only lists plants of 0.5 million tonnes a year or more.
+- Data: `web/public/data/industry.json` (about 290 KB, fetched only when someone switches the layer on): 566 plants (steel 107, cement 330, chemicals 129), from **Global Energy Monitor**: Global Iron and Steel Tracker (December 2026, V1), Global Cement and Concrete Tracker (July 2026, V1) and Global Chemicals Tracker (November 2026, V1), all **CC BY 4.0**, credited under the map and in every card. Working, being-built and planned plants are shown; cancelled, retired and mothballed ones are left out (owner's choice).
+- Made by `npm run industry` (`web/scripts/prepare-industry.mjs`) from the files in GEM's data bundle the owner downloaded on 28 Dec 2026 (not in git). It keeps the India rows in `web/map-source/gem/gist-india-*.csv`, `gcct-india.csv` and `gct-india-*.csv`. Nothing is made up. Full source check: `docs/industry-sources.md`; details: `web/map-source/gem/SOURCE.md`.
 
 ## Air quality layer
 

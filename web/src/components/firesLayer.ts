@@ -297,7 +297,7 @@ export function createFiresLayer(o: {
   }
 
   /** Taps on other markers (stories, quakes, ports…) are theirs, not ours. */
-  const otherMarker = (target: Element) => !!target.closest('.dot, .eq, .pt, .og, .wx, .aq, .net-st, .livemap__pop');
+  const otherMarker = (target: Element) => !!target.closest('.dot, .eq, .pt, .og, .wx, .aq, .net-st, .ind, .livemap__pop');
 
   function bubbleOf(target: Element): Bubble | null {
     const el = target.closest('.fi-b');

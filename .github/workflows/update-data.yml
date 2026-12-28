@@ -179,14 +179,12 @@ jobs:
         continue-on-error: true # an Open-Meteo outage keeps the last port-sea.json
         run: node pipeline/port-sea.mjs
 
-      # --test: reads all pages but marks the file incomplete, so the site shows nothing from it
-      # until a full run's output has been checked; then --test is removed.
       - name: Ports, ship visits (Global Fishing Watch)
         if: steps.what.outputs.job == 'forecast' || steps.what.outputs.job == 'both'
         continue-on-error: true # a GFW outage or missing token keeps the last port-visits.json
         env:
           GFW_TOKEN: ${{ secrets.GFW_TOKEN }}
-        run: node pipeline/port-visits.mjs --test
+        run: node pipeline/port-visits.mjs
 
       - name: Save the data on the data branch
         run: |

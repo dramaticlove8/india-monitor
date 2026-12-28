@@ -21,3 +21,5 @@ web/map-source/gem/*.xlsx
 # GEM gas tracker download (about 250 MB; the India rows are kept in web/map-source/gem/ggit-india-*.*)
 web/map-source/gem/ggit/
 web/map-source/gem/goit/
+# GEM heavy industry downloads (steel, cement, chemicals xlsx; the India rows are kept in web/map-source/gem/gist-*, gcct-*, gct-*.csv)
+web/map-source/gem/industry/
