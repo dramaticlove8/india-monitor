@@ -48,11 +48,12 @@ Our credit line (tap card and key):
 > Agmarknet, Directorate of Marketing & Inspection, Ministry of Agriculture and Farmers Welfare, *year*, Current Daily Price of Various Commodities from Various Markets (Mandi), Open Government Data Platform India (data.gov.in), *dd/mm*, https://www.data.gov.in/resource/current-daily-price-various-commodities-various-markets-mandi. Government Open Data License – India (GODL): https://www.data.gov.in/Godl
 
 How we read it (kept small: the site has blocked heavy use before):
-- One filtered request per city (state + district, at most 200 rows): Delhi; Mumbai (Thane, for Vashi APMC, only if Mumbai has no rows); Chennai; Kolkata. So 4–5 small requests a run.
-- For each vegetable the job takes the newest day at the city's **main mandi** (Delhi: Azadpur; Mumbai: Mumbai / Vashi APMC; Chennai: Koyambedu; Kolkata: Bara Bazar (Posta), Sealdah Koley Market), else another mandi in the same district, marked "not the main mandi".
+- One filtered request per city district (state + district, at most 200 rows): Delhi; Mumbai (then Thane, for Vashi APMC); Chennai (then Thiruvallur, then Chengalpet); Kolkata. A city's next district is read only while a vegetable is still missing, so 4–7 small requests a run.
+- For each vegetable the job takes the newest day at the city's **main mandi** (Delhi: Azadpur; Mumbai: Mumbai / Vashi APMC; Kolkata: Bara Bazar (Posta), Sealdah Koley Market), else another mandi in the same district, marked "not the main mandi".
+- **Chennai is different.** Its wholesale market, Koyambedu, is not in the Agmarknet data: none of the 6,044 rows read on 28 Dec 2026 (all states, including every onion, tomato and potato row) named it, and no row had the district "Chennai". All Tamil Nadu rows near Chennai are **Uzhavar Sandhai**, the state's farmers' markets, where farmers sell straight to shoppers. With the owner's OK (28 Dec 2026) Chennai uses only the farmers' markets inside the city, in this order: Ambattur (Thiruvallur district), then Pallavaram, Nanganallur, Medavakkam, Jameenrayapettai (Chengalpet district). Farther markets in those districts (for example Tiruthani) are never used. The card's heading and note say these are farmers' markets, not wholesale mandi prices, and should not be compared with the other cities.
 - A mandi that did not report today keeps its last price, with its own date, for up to 7 days; older prices are dropped.
 - The site shows ₹ a kg (the quintal price ÷ 100) and says so. The big number is the **modal price** ("most trades"), with the min–max range. These are **wholesale mandi prices, not shop prices**, and the card says so.
-- First live run (28 Dec 2026): Delhi, Mumbai and Kolkata had all three; the Chennai district returned no rows that day.
+- First live run (28 Dec 2026): Delhi, Mumbai and Kolkata had all three; the Chennai district returned no rows that day. Chennai's farmers' markets were found the same day in rows already saved by the farming job (no new download).
 
 ## How often
 

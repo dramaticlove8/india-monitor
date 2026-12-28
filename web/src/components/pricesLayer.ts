@@ -27,6 +27,8 @@ interface FoodItem {
   max: number | null;
   modal: number;
   mainMandi: boolean;
+  /** Uzhavar Sandhai: a Tamil Nadu farmers' market (farmers sell direct), not a wholesale mandi. */
+  farmersMarket?: boolean;
 }
 type Change = { since?: string; prev?: number; sinceAtLeast?: string };
 interface FuelCity { id: string; petrol: number; diesel: number; petrolChange?: Change; dieselChange?: Change }
@@ -335,11 +337,12 @@ export function createPricesLayer(o: {
       const it = food[id];
       if (!it) return `<li class="pr-none"><span>${esc(t(k, lang))}</span><small>${esc(t('prNoReport', lang))}</small></li>`;
       const old = ageDays(it.date) > FOOD_OLD_DAYS;
-      const range = it.min != null && it.max != null ? `${t('prRange', lang)} ₹${perKg(it.min, lang)}–${perKg(it.max, lang)}` : '';
+      const range = it.min != null && it.max != null && it.min !== it.max ? `${t('prRange', lang)} ₹${perKg(it.min, lang)}–${perKg(it.max, lang)}` : '';
       return `<li${old ? ' class="pr-oldrow"' : ''}><span>${esc(t(k, lang))}</span><b class="pr-num">₹${esc(perKg(it.modal, lang))}</b>
         <small>${esc([t('prModal', lang), range].filter(Boolean).join(' · '))}<br>
-          <span lang="en">${esc(it.market)}</span>${it.mainMandi ? '' : ` (${esc(t('prOtherMandi', lang))})`} · ${esc(day(it.date, lang))}${old ? ` · ${esc(t('prOld', lang))}` : ''}${it.variety && it.variety !== t(k, 'en') ? ` · <span lang="en">${esc(it.variety)}</span>` : ''}</small></li>`;
+          <span lang="en">${esc(it.market)}</span>${it.farmersMarket ? ` (${esc(t('prFarmers', lang))})` : it.mainMandi ? '' : ` (${esc(t('prOtherMandi', lang))})`} · ${esc(day(it.date, lang))}${old ? ` · ${esc(t('prOld', lang))}` : ''}${it.variety && it.variety !== t(k, 'en') ? ` · <span lang="en">${esc(it.variety)}</span>` : ''}</small></li>`;
     }).join('');
+    const farm = FOODS.some(([id]) => food[id]?.farmersMarket);
     return `<button type="button" class="pop__close" aria-label="${esc(t('close', lang))}">×</button>
       <div class="pr-card">
       <div class="pop__chips"><span class="pr-chip">${esc(t('prLayer', lang))}</span></div>
@@ -347,9 +350,9 @@ export function createPricesLayer(o: {
       <p class="pr-sub">${esc(t('prFuelHead', lang))}</p>
       ${fuelHtml}
       <div class="pop__meta">${fuelCredit(d)}</div>
-      <p class="pr-sub">${esc(t('prFoodHead', lang))}</p>
+      <p class="pr-sub">${esc(t(farm ? 'prFoodHeadFarm' : 'prFoodHead', lang))}</p>
       <ul class="pr-list pr-list--food">${foodRows}</ul>
-      <p class="pop__note">${esc(t('prFoodNote', lang))}</p>
+      <p class="pop__note">${esc(t(farm ? 'prFarmNote' : 'prFoodNote', lang))}</p>
       <div class="pop__meta">${foodCredit(d)}</div>
       </div>`;
   }

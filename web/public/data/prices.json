@@ -1,6 +1,6 @@
 {
  "sample": false,
- "generatedAt": "2026-12-28T15:42:03.747Z",
+ "generatedAt": "2026-12-28T16:09:10.152Z",
  "sources": {
   "fuel": {
    "name": "Petroleum Planning & Analysis Cell (PPAC), Ministry of Petroleum and Natural Gas, Government of India",
@@ -112,7 +112,7 @@
    }
   ],
   "pdfUrl": null,
-  "readAt": "2026-12-28T15:42:03.747Z"
+  "readAt": "2026-12-28T16:09:10.152Z"
  },
  "food": {
   "cities": [
@@ -194,7 +194,44 @@
    },
    {
     "id": "chennai",
-    "items": {}
+    "items": {
+     "onion": {
+      "market": "Ambattur(Uzhavar Sandhai )",
+      "district": "Thiruvallur",
+      "variety": "Bellary",
+      "grade": "Local",
+      "date": "2026-12-28",
+      "min": 5000,
+      "max": 5000,
+      "modal": 5000,
+      "mainMandi": true,
+      "farmersMarket": true
+     },
+     "tomato": {
+      "market": "Ambattur(Uzhavar Sandhai )",
+      "district": "Thiruvallur",
+      "variety": "Deshi",
+      "grade": "Local",
+      "date": "2026-12-28",
+      "min": 3000,
+      "max": 3000,
+      "modal": 3000,
+      "mainMandi": true,
+      "farmersMarket": true
+     },
+     "potato": {
+      "market": "Ambattur(Uzhavar Sandhai )",
+      "district": "Thiruvallur",
+      "variety": "Red Nanital",
+      "grade": "Local",
+      "date": "2026-12-28",
+      "min": 4000,
+      "max": 4000,
+      "modal": 4000,
+      "mainMandi": true,
+      "farmersMarket": true
+     }
+    }
    },
    {
     "id": "kolkata",
@@ -235,6 +272,6 @@
     }
    }
   ],
-  "readAt": "2026-12-28T15:42:03.747Z"
+  "readAt": "2026-12-28T16:09:10.152Z"
  }
 }

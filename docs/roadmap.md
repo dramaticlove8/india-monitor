@@ -133,7 +133,7 @@ Follows the build plan in the project draft. Tick items as they are done.
   - [x] Sources checked: PPAC metro table (free reproduction with credit; prices at IOCL outlets), Agmarknet daily mandi prices (GODL); DoCA Price Monitoring Cell not used (needs emailed permission)
   - [x] Job `pipeline/prices.mjs` with our own PDF reader `pipeline/pdf-text.mjs`: 4-metro petrol/diesel + onion, tomato, potato at the main mandis; skips when read under 6 h ago; first live run 28 Dec 2026
   - [x] Map: orange price tags (P / D in ₹ a litre) at the 4 metros, small ₹ tag where crowded, tap card with vegetables in ₹ a kg, key, credits, English and Hindi
-  - [ ] Chennai mandi: the "Chennai" district returned no rows on 28 Dec 2026; find which district Koyambedu is listed under (one small request, with the owner's OK)
+  - [x] Chennai: Koyambedu is not in the Agmarknet data; Chennai uses farmers' markets (Uzhavar Sandhai) inside the city (Ambattur, then Pallavaram, Nanganallur, Medavakkam, Jameenrayapettai), clearly labelled (owner's choice, 28 Dec 2026)
   - [ ] Later: more cities; DoCA retail prices only with emailed permission
 - [x] Air quality layer (CPCB on data.gov.in, GODL; terms in `docs/air-quality-sources.md`)
   - [x] Licence and terms read (GODL: any lawful use, credit required, no endorsement)

@@ -540,6 +540,12 @@ const STRINGS = {
     en: 'Wholesale mandi prices, not shop prices. Agmarknet gives them per quintal (100 kg); India Monitor shows them per kg. “Most trades” is the modal price.',
     hi: 'ये थोक मंडी के दाम हैं, दुकान के नहीं। Agmarknet इन्हें प्रति क्विंटल (100 किलो) देता है; इंडिया मॉनिटर इन्हें प्रति किलो दिखाता है। “ज़्यादातर सौदे” मॉडल दाम है।',
   },
+  prFoodHeadFarm: { en: 'Vegetables at farmers’ markets, ₹ a kg', hi: 'किसान बाज़ार में सब्ज़ियां, ₹ प्रति किलो' },
+  prFarmers: { en: 'farmers’ market', hi: 'किसान बाज़ार' },
+  prFarmNote: {
+    en: 'Chennai’s wholesale market (Koyambedu) is not in the Agmarknet data, so these are Tamil Nadu farmers’ markets (Uzhavar Sandhai) inside the city, where farmers sell straight to shoppers. They are not wholesale mandi prices, so do not compare them with the other cities. Agmarknet gives them per quintal (100 kg); India Monitor shows them per kg. “Most trades” is the modal price.',
+    hi: 'चेन्नई का थोक बाज़ार (कोयम्बेडु) Agmarknet के डेटा में नहीं है, इसलिए ये शहर के अंदर तमिलनाडु के किसान बाज़ारों (Uzhavar Sandhai) के दाम हैं, जहां किसान सीधे ख़रीदारों को बेचते हैं। ये थोक मंडी के दाम नहीं हैं, इसलिए इन्हें दूसरे शहरों से न मिलाएं। Agmarknet इन्हें प्रति क्विंटल (100 किलो) देता है; इंडिया मॉनिटर इन्हें प्रति किलो दिखाता है। “ज़्यादातर सौदे” मॉडल दाम है।',
+  },
   prOld: { en: 'old', hi: 'पुराना' },
   prNoFuel: { en: 'Fuel prices could not be read.', hi: 'ईंधन के दाम नहीं पढ़े जा सके।' },
   prCities: { en: 'metro cities', hi: 'महानगर' },

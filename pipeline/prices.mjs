@@ -20,7 +20,8 @@
 // Requests are kept small, as the sites ask:
 //  - The run is skipped when the last file was made less than MIN_HOURS ago (unless --force).
 //  - PPAC: one page read; the PDF (about 3 MB) is downloaded only when its link has changed.
-//  - data.gov.in: one filtered request per city (state + district, at most 200 rows).
+//  - data.gov.in: one filtered request per city district (state + district, at most 200 rows);
+//    a city's next district is read only while a vegetable is still missing (4-7 requests).
 // If one source fails, its last values are kept (with their own dates) and the other is still updated.
 
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
@@ -52,7 +53,12 @@ const now = Date.now();
 const CITIES = [
   { id: 'delhi', st: 'DL', name: { en: 'Delhi', hi: 'दिल्ली' }, lat: 28.6139, lon: 77.209, state: 'NCT of Delhi', districts: ['Delhi'], markets: [/azadpur/i, /keshopur/i, /gazipur|shahdara/i] },
   { id: 'mumbai', st: 'MH', name: { en: 'Mumbai', hi: 'मुंबई' }, lat: 19.076, lon: 72.8777, state: 'Maharashtra', districts: ['Mumbai', 'Thane'], markets: [/vashi|mumbai/i] },
-  { id: 'chennai', st: 'TN', name: { en: 'Chennai', hi: 'चेन्नई' }, lat: 13.0827, lon: 80.2707, state: 'Tamil Nadu', districts: ['Chennai'], markets: [/koyambedu/i, /chennai/i] },
+  // Chennai's wholesale market (Koyambedu) does not report to Agmarknet (checked 28 Dec 2026), so
+  // Chennai uses farmers' markets (Uzhavar Sandhai) INSIDE the city only (strict: no other market in
+  // those districts): Ambattur (Thiruvallur district), then Pallavaram, Nanganallur, Medavakkam,
+  // Jameenrayapettai (Chengalpet district). The card says these are farmers' markets, not mandis.
+  { id: 'chennai', st: 'TN', name: { en: 'Chennai', hi: 'चेन्नई' }, lat: 13.0827, lon: 80.2707, state: 'Tamil Nadu', districts: ['Chennai', 'Thiruvallur', 'Chengalpet'], strict: true,
+    markets: [/koyambedu/i, /^chennai/i, /ambattur/i, /pallavaram/i, /nanganallur/i, /medavakkam/i, /jameenrayapettai/i] },
   { id: 'kolkata', st: 'WB', name: { en: 'Kolkata', hi: 'कोलकाता' }, lat: 22.5726, lon: 88.3639, state: 'West Bengal', districts: ['Kolkata'], markets: [/bara bazar|posta/i, /sealdah|koley/i] },
 ];
 /** Commodities, as Agmarknet names them exactly ("Onion Green" is a different one). */
@@ -175,11 +181,13 @@ function pickFoods(city, records) {
       .filter((r) => String(r.commodity).trim() === name && city.districts.some((d) => String(r.district).trim().toLowerCase() === d.toLowerCase()))
       .map((r) => ({ r, date: mandiDate(r.arrival_date), min: rupees(r.min_price), max: rupees(r.max_price), modal: rupees(r.modal_price) }))
       .filter((x) => x.date && x.modal);
-    if (!rows.length) continue;
     const rank = (x) => {
       const i = city.markets.findIndex((re) => re.test(x.r.market));
       return i < 0 ? city.markets.length : i;
     };
+    // strict: only the listed markets (Chennai: farmers' markets inside the city, never farther ones).
+    if (city.strict) rows.splice(0, rows.length, ...rows.filter((x) => rank(x) < city.markets.length));
+    if (!rows.length) continue;
     rows.sort((a, b) => b.date.localeCompare(a.date) || rank(a) - rank(b));
     const best = rows.filter((x) => x.date === rows[0].date).sort((a, b) => rank(a) - rank(b))[0];
     out[id] = {
@@ -192,6 +200,8 @@ function pickFoods(city, records) {
       max: best.max,
       modal: best.modal,
       mainMandi: rank(best) < city.markets.length,
+      // Uzhavar Sandhai: Tamil Nadu's farmers' markets (farmers sell direct), not wholesale mandis.
+      farmersMarket: /uzhavar\s*sandhai/i.test(best.r.market) || undefined,
     };
   }
   return out;
@@ -218,8 +228,9 @@ async function readFood() {
       if (!Array.isArray(d.records)) throw new Error(`data.gov.in: no records list for ${c.id} (${d.message ?? 'unknown answer'})`);
       console.log(`data.gov.in: ${c.id} / ${district}: ${d.records.length} rows`);
       records = records.concat(d.records);
-      // Mumbai: Thane (Vashi APMC, Navi Mumbai) only when the city itself has no rows.
-      if (records.some((r) => FOODS.some(([, n]) => String(r.commodity).trim() === n))) break;
+      // The next district (Mumbai: Thane; Chennai: Thiruvallur, then Chengalpet) is read only
+      // while a vegetable is still missing.
+      if (Object.keys(pickFoods(c, records)).length === FOODS.length) break;
     }
     cities.push({ id: c.id, items: pickFoods(c, records) });
   }
