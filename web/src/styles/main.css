@@ -635,6 +635,9 @@ a { color: inherit; }
   position: absolute; left: 10px; right: 10px; bottom: 10px; z-index: 3;
   max-width: 400px; padding: 0.85rem 0.95rem; border-radius: 12px;
   background: rgb(16 16 16 / 96%); border: 1px solid #333333; box-shadow: 0 10px 30px rgb(0 0 0 / 45%);
+  /* A tall card (a big power plant, a long alert list) stays inside the map and scrolls,
+     instead of growing up over the Layers button on a short phone map. */
+  max-height: calc(100% - 20px); overflow-y: auto; overscroll-behavior: contain;
 }
 .livemap__pop h3 { font-size: 1rem; margin: 0.35rem 1.6rem 0.3rem 0; }
 .livemap__pop p { margin: 0 0 0.45rem; font-size: 0.88rem; color: #c4c4c4; }
