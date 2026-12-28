@@ -1,0 +1,58 @@
+/* Farming and crops layer (components/farmingLayer.ts).
+   The map box is dark in both themes (rule 9), so these colours are fixed.
+   Lime (#84cc16) is this layer's own colour; the marker is a leaf on a rounded square,
+   a shape no other layer uses. */
+.livemap { --fm-line: #84cc16; --fm-light: #d9f99d; }
+
+/* Leaf marker */
+.fm { cursor: pointer; outline: none; }
+.fm__bg { fill: #0a0a0a; stroke: var(--fm-line, #84cc16); stroke-width: 1.6; }
+.fm__leaf { fill: var(--fm-line, #84cc16); }
+.fm__vein { fill: none; stroke: #0a0a0a; stroke-width: 0.9; stroke-linecap: round; }
+.fm:hover .fm__bg, .fm:focus-visible .fm__bg, .fm.is-active .fm__bg { fill: #262626; stroke: #ffffff; }
+
+/* Price badge (a crop is picked in the key) */
+.fm-b__bg { fill: #0f1a05; stroke: var(--fm-line, #84cc16); stroke-width: 1.4; }
+.fm-b__t { font-size: 10px; font-weight: 700; fill: var(--fm-light, #d9f99d); font-variant-numeric: tabular-nums; pointer-events: none; }
+.fm-b--old .fm-b__bg { stroke-dasharray: 3 2; stroke-opacity: 0.7; }
+.fm-b--old .fm-b__t { fill-opacity: 0.7; }
+.fm:hover .fm-b__bg, .fm:focus-visible .fm-b__bg, .fm.is-active .fm-b__bg { stroke: #ffffff; fill: #1c2e0a; }
+
+/* Key, crop switches, note and source under the map (inside the always-dark map box) */
+.livemap__fm {
+  margin: 0; padding: 0.5rem 1rem 0; display: flex; flex-wrap: wrap; align-items: center; gap: 0.35rem 0.75rem;
+  font-size: 0.74rem; color: var(--m-muted);
+}
+.livemap__fm[hidden] { display: none; }
+.livemap__fmhead { font-weight: 700; display: inline-flex; align-items: center; gap: 0.35rem; flex-basis: 100%; }
+.livemap__fmhead svg { width: 14px; height: 14px; flex: none; overflow: visible; }
+.fm-crops { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0.3rem; }
+.fm-sw {
+  padding: 0.15rem 0.55rem; min-height: 28px; font: inherit; color: var(--m-text); background: transparent;
+  border: 1px solid var(--m-line); border-radius: 999px; cursor: pointer;
+}
+.fm-sw[aria-pressed="true"] { border-color: var(--fm-line, #84cc16); color: var(--fm-light, #d9f99d); background: #15200a; }
+.fm-sw:focus-visible { outline: 2px solid var(--fm-line, #84cc16); outline-offset: 2px; }
+.livemap__fmnote { flex-basis: 100%; margin: 0; font-size: 0.78rem; color: #b5b5b5; }
+.livemap__fmsrc { flex-basis: 100%; margin: 0; }
+.livemap__fm a { color: var(--m-dot); text-decoration: none; }
+.fm-old { color: #f59e0b; font-weight: 700; }
+
+/* Card */
+.fm-list { list-style: none; margin: 0.2rem 0 0.4rem; padding: 0; display: grid; gap: 0.1rem; }
+.fm-row { border-bottom: 1px solid var(--m-line); }
+.fm-row summary {
+  list-style: none; cursor: pointer; display: grid; grid-template-columns: 1fr auto; gap: 0 0.5rem; padding: 0.3rem 0;
+}
+.fm-row summary::-webkit-details-marker { display: none; }
+.fm-row summary:focus-visible { outline: 2px solid var(--fm-line, #84cc16); outline-offset: 1px; }
+.fm-row__name { font-weight: 600; color: var(--m-text); }
+.fm-row__name::before { content: '▸ '; color: var(--fm-line, #84cc16); }
+.fm-row details[open] .fm-row__name::before { content: '▾ '; }
+.fm-row__price { color: var(--fm-light, #d9f99d); font-variant-numeric: tabular-nums; }
+.fm-row__sub { grid-column: 1 / -1; color: var(--m-muted); font-size: 0.74rem; }
+.fm-row.is-picked .fm-row__name { color: var(--fm-light, #d9f99d); }
+.fm-tophead { margin: 0 0 0.1rem 0.9rem; font-size: 0.72rem; color: var(--m-muted); }
+.fm-tops { list-style: none; margin: 0 0 0.35rem; padding: 0 0 0 0.9rem; display: grid; gap: 0.12rem; font-size: 0.76rem; color: var(--m-muted); }
+.fm-tops b { color: var(--m-text); font-weight: 600; }
+.fm-var { margin: 0 0 0.35rem 0.9rem; font-size: 0.72rem; color: var(--m-muted); }

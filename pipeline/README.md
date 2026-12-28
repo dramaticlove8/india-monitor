@@ -267,3 +267,16 @@ node pipeline/methane.mjs
 - **Writes:** per source: id, position, state, district, sector, source type, how often seen, status, notified/feedback, number of plumes, the biggest rate, and every plume (time UTC, satellite, kg/h, uncertainty, wind, notified), newest first; plus the source, the licence and what we changed.
 - **Licence:** CC BY-NC-SA 4.0: no commercial use; credit UNEP IMEO with a link to the platform and say what was changed; `methane.json` is under the same licence.
 - **Test offline** with a saved zip: `node pipeline/methane.mjs --zip C:\path\to\plumes_csv.zip --file-time 2026-12-28T02:58:26Z --out C:\path\to\test.json`
+## farming.mjs
+
+Crop prices in the mandis, from **Agmarknet** on data.gov.in (GODL) → `web/public/data/farming.json`. Terms: `docs/farming-sources.md`.
+
+```powershell
+node pipeline/farming.mjs --key-file .env --force
+```
+
+1. Reads data.gov.in at most once every 6 hours (unless `--force`), with one small filtered request per commodity, 1.5 s apart. The key comes only from `DATA_GOV_IN_KEY` (or a `--key-file` with that line).
+2. Saves every raw record it read (no key) to `pipeline/.cache/mandi-records.json`, so the prices layer reads the same data without asking data.gov.in again (onion, potato and tomato are read for it).
+3. Per state and crop: median of the mandis' modal prices (last 7 days), range, number of mandis, newest date, latest mandis. A crop whose request failed keeps its last prices.
+
+Test without the internet: `node pipeline/farming.mjs --offline <saved records.json> --out <copy.json>` (save records with `--save <file>` on a real run).

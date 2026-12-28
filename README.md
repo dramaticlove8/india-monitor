@@ -19,7 +19,8 @@ india monitor/
 │   ├── port-sea.mjs       ← sea forecast at each port, from Open-Meteo Marine
 │   ├── port-visits.mjs    ← recent ship visits at each port, from Global Fishing Watch
 │   ├── fires.mjs          ← satellite fire detections over India, from NASA FIRMS
-│   └── methane.mjs        ← methane plumes seen by satellites, from UNEP IMEO (Eye on Methane)
+│   ├── methane.mjs        ← methane plumes seen by satellites, from UNEP IMEO (Eye on Methane)
+│   └── farming.mjs        ← crop prices in the mandis (Agmarknet), from data.gov.in
 ├── docs/
 │   ├── India Monitor project draft.docx   ← the original plan
 │   ├── India Monitor project draft (text).txt
@@ -76,7 +77,8 @@ india monitor/
         │   ├── quakeLayer.ts ← the Earthquakes layer: circles, card, key, status-bar line
         │   ├── firesLayer.ts ← the Forest and farm fires layer: district circles, dots, card, key (CSS in styles/fires.css)
         │   ├── railLayer.ts ← the Railways and flights layer: lines, stations, airports, card, key (CSS in styles/rail.css)
-        │   └── methaneLayer.ts ← the Methane plumes layer: wisp signs, card, key (CSS in styles/methane.css)
+        │   ├── methaneLayer.ts ← the Methane plumes layer: wisp signs, card, key (CSS in styles/methane.css)
+        │   └── farmingLayer.ts ← the Farming and crops layer: leaf markers, crop price badges, card, key (CSS in styles/farming.css)
         ├── pages/         ← whole screens (home, state, search, info pages)
         └── styles/        ← CSS
 ```
@@ -323,6 +325,15 @@ Switch on **Methane plumes** in the map's Layers panel (group "Weather and envir
 - **A note in every card:** a rate is an estimate from one moment, not the usual amount; the cause is not confirmed.
 - Only plumes from the sharp satellites (NASA EMIT, DLR EnMAP, ASI PRISMA, Landsat, Sentinel-2), which IMEO ties to a source; the coarse Sentinel-5P plumes have only approximate positions and are left out (owner's choice).
 - Data: `web/public/data/methane.json` (about 46 KB, fetched only when the layer is switched on): 66 sources (30 waste, 32 oil and gas, 3 steel, 1 coal) with 409 plumes from 2022 to 2026 (file of 28 Dec 2026). Written by `pipeline/methane.mjs` from IMEO's public "Sources and plumes (CSV)" file, every 3 hours, downloading only when the file has changed. Licence **CC BY-NC-SA 4.0** (no commercial use), so `methane.json` is under the same licence. Credit: UNEP IMEO, Eye on Methane, with a link. Sources checked: `docs/methane-sources.md` (Global Energy Monitor's methane tracker and Carbon Mapper were also checked).
+## Farming and crops layer
+
+Switch on **Farming and crops** in the map's Layers panel (group "Economy"). Each state with recent mandi prices gets a lime **leaf** marker; tap it for the state's crops: the state price (₹ per quintal), the range, how many mandis reported, the newest date, and (tap a crop) the latest mandis. **Pick a crop in the key** (wheat, paddy, rice, maize, bajra, jowar, gram, tur, mustard, soybean, groundnut, cotton) and each state shows that crop's price as a small badge instead. Markers only go where there is room after place names and other layers' markers; zoom in to see more states. Prices whose newest date is more than 3 days old are marked old.
+
+- Data: `web/public/data/farming.json`, written by `pipeline/farming.mjs` from Agmarknet's "Current Daily Price of Various Commodities from Various Markets (Mandi)" on data.gov.in, under the Government Open Data License – India. Terms and the credit we show: `docs/farming-sources.md`.
+- The state price is the **median of the state's mandis' modal prices** (last 7 days, each mandi once, varieties together), worked out by India Monitor. These are wholesale prices, **not MSP and not shop prices**; the key and card say so.
+- Gentle on data.gov.in: at most one read every 6 hours, one small filtered request per commodity. Needs the `DATA_GOV_IN_KEY` secret (local test: `node pipeline/farming.mjs --key-file .env --force`).
+- **Ready to share**: the same read also covers onion, potato and tomato, and the raw records are saved to `pipeline/.cache/mandi-records.json`, so the "Fuel and food prices" layer could use them instead of its own small mandi requests (its owner decides; for now it keeps its own).
+- Sowing progress is not shown yet: no reuse terms found for the Agriculture Ministry's sowing figures.
 
 ## Rules we follow (from the draft)
 

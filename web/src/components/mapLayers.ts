@@ -115,9 +115,9 @@ export const MAP_LAYERS: MapLayer[] = [
   { id: 'prices', group: 'economy', ready: true, colour: '#fb923c',
     name: { en: 'Fuel and food prices', hi: 'ईंधन और खाने के दाम' },
     about: { en: 'Petrol and diesel in the 4 metros; onion, tomato, potato at mandis', hi: '4 महानगरों में पेट्रोल-डीज़ल; मंडियों में प्याज़, टमाटर, आलू' } },
-  { id: 'farming', group: 'economy', ready: false, colour: '#84cc16',
+  { id: 'farming', group: 'economy', ready: true, colour: '#84cc16',
     name: { en: 'Farming and crops', hi: 'खेती और फ़सलें' },
-    about: { en: 'Sowing, harvest and mandi news', hi: 'बुआई, कटाई और मंडी की ख़बरें' } },
+    about: { en: 'Crop prices in the mandis, by state', hi: 'राज्यवार मंडियों में फ़सलों के भाव' } },
 
   // roads and highways layer (roadsLayer.ts)
   { id: 'roads', group: 'infrastructure', ready: true, colour: '#94a3b8',

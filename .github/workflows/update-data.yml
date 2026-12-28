@@ -26,6 +26,10 @@
 #     secret for the mandi prices. Terms: docs/price-sources.md
 #   - Methane plumes (UNEP IMEO, Eye on Methane): every 3 hours, and the ~12 MB file is downloaded
 #     only when it has changed (If-Modified-Since). Terms: docs/methane-sources.md
+#   - Farming: crop prices in the mandis (Agmarknet on data.gov.in): the job runs every time but
+#     reads data.gov.in at most once every 6 hours (one small request per commodity). Needs the
+#     DATA_GOV_IN_KEY secret. Its raw records are shared with the prices layer through pipeline/.cache.
+#     Terms: docs/farming-sources.md
 # After each run the site is rebuilt and sent to Cloudflare Pages, once the two
 # Cloudflare secrets exist (see docs/hosting.md). Until then the data is still
 # refreshed and kept on the `data` branch.
@@ -179,6 +183,15 @@ jobs:
             echo "Restored methane.json from the data branch"
           fi
 
+      # Farming: start from the last saved file, so a failed or skipped read keeps the last prices
+      # (and the 6-hour wait between reads works from its read time).
+      - name: Start from the latest farming data
+        run: |
+          if git show FETCH_HEAD:farming.json > /tmp/farming.json 2>/dev/null; then
+            cp /tmp/farming.json web/public/data/farming.json
+            echo "Restored farming.json from the data branch"
+          fi
+
       - name: Official weather warnings (SACHET)
         if: steps.what.outputs.job == 'warnings' || steps.what.outputs.job == 'both'
         continue-on-error: true # a SACHET outage must not stop the weather update or the site
@@ -205,6 +218,12 @@ jobs:
         env:
           DATA_GOV_IN_KEY: ${{ secrets.DATA_GOV_IN_KEY }}
         run: node pipeline/air-quality.mjs
+
+      - name: Farming, mandi crop prices (Agmarknet, data.gov.in)
+        continue-on-error: true # a data.gov.in outage keeps the last farming.json
+        env:
+          DATA_GOV_IN_KEY: ${{ secrets.DATA_GOV_IN_KEY }}
+        run: node pipeline/farming.mjs
 
       - name: Earthquakes (USGS)
         continue-on-error: true # a USGS outage keeps the last earthquakes.json
@@ -267,6 +286,7 @@ jobs:
           cp web/public/data/power.json "$tmp/" 2>/dev/null || true # power cuts layer
           cp web/public/data/prices.json "$tmp/" 2>/dev/null || true # prices layer
           cp web/public/data/methane.json "$tmp/" # methane plumes layer
+          cp web/public/data/farming.json "$tmp/" 2>/dev/null || true # farming layer
           cd "$tmp"
           git init -q -b data
           git config user.name "github-actions[bot]"
@@ -281,6 +301,7 @@ jobs:
           if [ -f power.json ]; then git add power.json; fi # power cuts layer
           if [ -f prices.json ]; then git add prices.json; fi # prices layer
           git add methane.json # methane plumes layer
+          if [ -f farming.json ]; then git add farming.json; fi # farming layer
           git commit -q -m "Data update $(date -u +%Y-%m-%dT%H:%MZ)"
           git push -q --force "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git" data
 

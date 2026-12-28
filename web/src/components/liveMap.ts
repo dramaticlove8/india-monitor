@@ -32,6 +32,7 @@ import { createRoadsLayer, roadsShell } from './roadsLayer'; // roads and highwa
 import { createPowerLayer, powerShell } from './powerCutsLayer'; // power cuts layer
 import { createPricesLayer, pricesShell } from './pricesLayer'; // prices layer
 import { createMethaneLayer, methaneShell } from './methaneLayer'; // methane plumes layer
+import { createFarmingLayer, farmingShell } from './farmingLayer'; // farming layer
 import { currentQuakes, loadQuakes, quakePop, quakeSvg, quakeTip, quakesLegend, quakesSourceLine, type Quake, type QuakesData } from './quakeLayer';
 
 // Interactive dark map of India, in the spirit of World Monitor.
@@ -173,6 +174,7 @@ export function liveMapShell(data: AppData, lang: Lang): string {
       ${powerShell(lang) /* power cuts layer */}
       ${pricesShell(lang) /* prices layer */}
       ${methaneShell(lang) /* methane plumes layer */}
+      ${farmingShell(lang) /* farming layer */}
       <div class="livemap__wx livemap__eq" hidden>
         <div class="livemap__eqkey">${quakesLegend(lang)}</div>
         <p class="livemap__wxsrc livemap__eqsrc"></p>
@@ -631,6 +633,8 @@ export async function mountLiveMap(
   const prices = createPricesLayer({ section, svgEl, project, lang, redraw: () => scheduleUpdate() }); // prices layer
   // ---- methane plumes layer (methaneLayer.ts): satellite-seen methane sources
   const methane = createMethaneLayer({ section, svgEl, project, lang, redraw: () => scheduleUpdate() });
+  // ---- farming layer (farmingLayer.ts): a leaf (or a crop's price) per state, placed after all names
+  const farming = createFarmingLayer({ section, svgEl, centres, lang, redraw: () => scheduleUpdate() });
 
   // ---- earthquakes (quakeLayer.ts): earthquakes.json is fetched the first time the layer is switched on.
   // Older quakes are drawn first, so the newest sit on top. Redrawn every minute, so
@@ -1203,6 +1207,7 @@ export async function mountLiveMap(
     power.place({ toScreen, scale, viewW, viewH, taken, dotBoxes }); // power cuts layer: badges, only in free room
     // Methane sources (methane plumes layer): give way to names, markers and plants; before fires.
     methane.place({ toScreen, scale, viewW, viewH, k, taken, dotBoxes, own: new BoxGrid() });
+    farming.place({ toScreen, scale, viewW, viewH, taken, dotBoxes }); // farming layer: state markers, only in free room
 
     // Fire circles (fires layer): last of all, so names and every other marker win the room.
     fires.place({ toScreen, scale, viewW, viewH, k, taken, dotBoxes, own: new BoxGrid() });
@@ -1265,6 +1270,7 @@ export async function mountLiveMap(
   power.sync(); // power cuts layer
   prices.sync(); // prices layer
   methane.sync(); // methane plumes layer
+  farming.sync(); // farming layer
   ensureQuakes();
   bindLayersControl(section, () => {
     ensureWeather();
@@ -1284,6 +1290,7 @@ export async function mountLiveMap(
     power.sync(); // power cuts layer
     prices.sync(); // prices layer
     methane.sync(); // methane plumes layer
+    farming.sync(); // farming layer
     ensureQuakes();
     applyLayers(section);
     scheduleUpdate();
@@ -1315,6 +1322,7 @@ export async function mountLiveMap(
     if (!html) html = power.tip(target); // power cuts layer
     if (!html) html = prices.tip(target); // prices layer
     if (!html) html = methane.tip(target); // methane plumes layer
+    if (!html) html = farming.tip(target); // farming layer
     if (!html) html = fires.tip(target, e.clientX, e.clientY); // fires layer
     if (html) {
       // station dot
@@ -1459,6 +1467,16 @@ export async function mountLiveMap(
       mth.el?.classList.add('is-active');
       return;
     }
+    const fm = farming.card(target); // farming layer
+    if (fm) {
+      hideTip();
+      clearActive();
+      pop.innerHTML = fm.html;
+      pop.hidden = false;
+      pop.querySelector<HTMLButtonElement>('.pop__close')!.focus();
+      fm.el?.classList.add('is-active');
+      return;
+    }
     const fi = fires.card(target, at); // fires layer
     if (fi) {
       hideTip();
@@ -1577,7 +1595,7 @@ export async function mountLiveMap(
     el?.classList.add('is-active');
   }
   function clearActive() {
-    svgEl.querySelectorAll('.dot.is-active, .wx.is-active, .wxw-d.is-active, .pt.is-active, .net-st.is-active, .og.is-active, .aq.is-active, .aqp.is-active, .eq.is-active, .fi-b.is-active, .fi-sel.is-active, .gr-t.is-active, .gr-sel.is-active, .ind.is-active, .biz.is-active, .pp.is-active, .cl-m.is-active, .cl-t.is-active, .rl-a.is-active, .rl-s.is-active, .rd-sel.is-active, .mth.is-active' /* methane plumes layer */).forEach((d) => d.classList.remove('is-active'));
+    svgEl.querySelectorAll('.dot.is-active, .wx.is-active, .wxw-d.is-active, .pt.is-active, .net-st.is-active, .og.is-active, .aq.is-active, .aqp.is-active, .eq.is-active, .fi-b.is-active, .fi-sel.is-active, .gr-t.is-active, .gr-sel.is-active, .ind.is-active, .biz.is-active, .pp.is-active, .cl-m.is-active, .cl-t.is-active, .rl-a.is-active, .rl-s.is-active, .rd-sel.is-active, .mth.is-active, .fm.is-active' /* methane plumes layer */).forEach((d) => d.classList.remove('is-active'));
   }
 
   pop.addEventListener('click', (e) => {

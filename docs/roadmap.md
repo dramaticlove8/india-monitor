@@ -167,6 +167,12 @@ Follows the build plan in the project draft. Tick items as they are done.
   - [x] `pipeline/methane.mjs` → `methane.json` every 3 hours, only when IMEO's file changed: 66 India sources, 409 plumes (sharp satellites only)
   - [x] Map: pink wisps leaning with the wind, core shape by sector, size by biggest plume, pale when old; sector switches, tap card, credit and licence; English and Hindi
   - [ ] Later: GEM's Carbon Mapper plumes (named facilities) if the owner wants them; coarse Sentinel-5P plumes as a separate switch
+- [ ] Farming and crops layer (Agmarknet mandi prices on data.gov.in, GODL; terms in `docs/farming-sources.md`)
+  - [x] Licence read (GODL on the dataset's API tab); sowing data: no reuse terms found, not used
+  - [x] `pipeline/farming.mjs` → `farming.json`: 12 crops by state (median of mandis' modal prices, range, mandis, date), at most every 6 h, one filtered request per commodity; raw records shared with the prices layer via `pipeline/.cache/mandi-records.json`
+  - [x] Map: lime leaf per state (only in free room), crop switches in the key turn markers into price badges, tap card with crops and latest mandis, credit, English and Hindi
+  - [x] First real read 28 Dec 2026 (user OK): 15 requests, 6,044 records, 20 states, 114 state-crop prices. The filter is a loose word match, so the job keeps only exact commodity names (e.g. "Paddy(Common)", "Red gram/Arhar/Tur(whole)") and drops duplicates
+  - [ ] Later: state page panel; sowing progress once its terms allow reuse
 - [ ] Hindi names for districts (district names show in English for now)
 - [ ] More towns and famous places in `web/public/data/places.json`
 - [ ] More detailed borders for close zoom (the current source file is coarse)

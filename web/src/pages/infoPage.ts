@@ -144,6 +144,21 @@ const PAGES: Record<string, Info> = {
           },
         ],
       },
+      // farming layer: Agmarknet mandi prices (GODL credit)
+      {
+        heading: { en: 'Farming and crops', hi: 'खेती और फ़सलें' },
+        items: [
+          {
+            name: 'Agmarknet (Directorate of Marketing and Inspection)',
+            url: 'https://www.data.gov.in/resource/current-daily-price-various-commodities-various-markets-mandi',
+            terms: 'https://www.data.gov.in/Godl',
+            what: {
+              en: 'Daily wholesale crop prices in the mandis, read at most every 6 hours. Credit: Directorate of Marketing and Inspection (Agmarknet), Ministry of Agriculture and Farmers Welfare, Current Daily Price of Various Commodities from Various Markets (Mandi), Open Government Data Platform India, https://www.data.gov.in/resource/current-daily-price-various-commodities-various-markets-mandi. Published under the Government Open Data License – India: https://www.data.gov.in/Godl. The state price (middle value of its mandis’ modal prices) and range are worked out by India Monitor; they are not MSP or shop prices. The Ministry does not endorse India Monitor.',
+              hi: 'मंडियों में फ़सलों के रोज़ के थोक भाव, अधिकतम हर 6 घंटे में पढ़े जाते हैं। श्रेय: Directorate of Marketing and Inspection (Agmarknet), कृषि एवं किसान कल्याण मंत्रालय, Current Daily Price of Various Commodities from Various Markets (Mandi), Open Government Data Platform India, https://www.data.gov.in/resource/current-daily-price-various-commodities-various-markets-mandi। Government Open Data License – India के तहत प्रकाशित: https://www.data.gov.in/Godl। राज्य का भाव (उसकी मंडियों के मॉडल भावों का बीच का मान) और दायरा इंडिया मॉनिटर निकालता है; ये MSP या दुकान के भाव नहीं हैं। मंत्रालय इंडिया मॉनिटर का समर्थन नहीं करता।',
+            },
+          },
+        ],
+      },
       {
         heading: { en: 'Internet outages', hi: 'इंटरनेट रुकावटें' },
         items: [
@@ -501,6 +516,12 @@ const PAGES: Record<string, Info> = {
             name: 'Air quality sources: terms and credit',
             url: `${REPO}/blob/main/docs/air-quality-sources.md`,
             what: { en: 'What the CPCB data licence allows, and the credit it asks for.', hi: 'CPCB डेटा का लाइसेंस क्या अनुमति देता है, और कौन-सा श्रेय मांगता है (अंग्रेज़ी में)।' },
+          },
+          // farming layer
+          {
+            name: 'Farming sources: terms and credit',
+            url: `${REPO}/blob/main/docs/farming-sources.md`,
+            what: { en: 'What the Agmarknet data licence allows, the credit it asks for, and why sowing data is not used yet.', hi: 'एगमार्कनेट डेटा का लाइसेंस क्या अनुमति देता है, कौन-सा श्रेय मांगता है, और बुआई के आंकड़े अभी क्यों नहीं (अंग्रेज़ी में)।' },
           },
           {
             name: 'Earthquake sources: terms and credit',
