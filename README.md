@@ -45,6 +45,7 @@ india monitor/
     │       ├── ports.json     ← seaports for the Ports layer (made by `npm run ports` from OpenStreetMap; ODbL; don't edit)
     │       ├── outages.json   ← internet shutdowns and outages (see "Internet layer" below)
     │       ├── oil-gas.json   ← oil and gas fields for the map (made by `npm run oilgas` from GEM; see "Oil & gas layer")
+    │       ├── gas-routes.json ← gas pipelines and LNG terminals (made by `npm run gasroutes` from GEM; see "Gas pipelines & LNG layer")
     │       ├── earthquakes.json ← recent quakes for the Earthquakes layer (written by `pipeline/earthquakes.mjs` from USGS)
     │       ├── fires.json     ← satellite fire detections, last 48 hours (written by `pipeline/fires.mjs` from NASA FIRMS)
     │       └── market.json
@@ -59,6 +60,7 @@ india monitor/
         │   ├── portsLayer.ts ← the Ports layer: anchor markers, card, key
         │   ├── internetLayer.ts ← the Internet layer: shaded states, icons, card, national notice
         │   ├── oilGasLayer.ts ← the Oil & gas layer: markers, card, key
+        │   ├── gasRoutesLayer.ts ← the Gas pipelines & LNG layer: lines, terminals, card, key
         │   ├── airLayer.ts  ← the Air quality layer: station dots, key, card (CSS in styles/air.css)
         │   ├── quakeLayer.ts ← the Earthquakes layer: circles, card, key, status-bar line
         │   └── firesLayer.ts ← the Forest and farm fires layer: district circles, dots, card, key (CSS in styles/fires.css)
@@ -70,7 +72,7 @@ The `pipeline/` folder next to `web/` holds the small programs that fetch offici
 
 `earthquakes.mjs` gets recent earthquakes in and around India from the USGS feed on every run (every 30 minutes); `earthquakes.json` is kept on the `data` branch too. Source and its terms: `docs/earthquake-sources.md`.
 
-Code: https://github.com/dramaticlove8/india-monitor, licensed **AGPL-3.0**. The licence covers our own code only. Data from others keeps its own licence and credit: map data (udit-001/india-maps-data), Natural Earth, GeoNames (CC BY 4.0), MET Norway (CC BY 4.0), Global Energy Monitor (CC BY 4.0, oil and gas fields), SACHET/NDMA alerts, the LGD district list, OpenStreetMap (ports; `web/public/data/ports.json` is published under the ODbL, the same licence as its OSM source), SFLC.in's Internet Shutdowns Tracker (CC BY-NC-SA 4.0, so `outages.json` is CC BY-NC-SA 4.0 too) and Cloudflare Radar (CC BY-NC 4.0), Open-Meteo (CC BY 4.0, sea forecast at ports; free plan for non-commercial use only), Global Fishing Watch (CC BY-NC 4.0, ship visits at ports; non-commercial use only), the Ministry of Ports, Shipping and Waterways (port names and yearly cargo) and PIB (Hindi port names).
+Code: https://github.com/dramaticlove8/india-monitor, licensed **AGPL-3.0**. The licence covers our own code only. Data from others keeps its own licence and credit: map data (udit-001/india-maps-data), Natural Earth, GeoNames (CC BY 4.0), MET Norway (CC BY 4.0), Global Energy Monitor (CC BY 4.0, oil and gas fields; gas pipelines and LNG terminals), SACHET/NDMA alerts, the LGD district list, OpenStreetMap (ports; `web/public/data/ports.json` is published under the ODbL, the same licence as its OSM source), SFLC.in's Internet Shutdowns Tracker (CC BY-NC-SA 4.0, so `outages.json` is CC BY-NC-SA 4.0 too) and Cloudflare Radar (CC BY-NC 4.0), Open-Meteo (CC BY 4.0, sea forecast at ports; free plan for non-commercial use only), Global Fishing Watch (CC BY-NC 4.0, ship visits at ports; non-commercial use only), the Ministry of Ports, Shipping and Waterways (port names and yearly cargo) and PIB (Hindi port names).
 Earthquake data comes from the U.S. Geological Survey (public domain; credited on the map as USGS asks).
 Fire data comes from NASA FIRMS (NASA's open data policy; credited "NASA FIRMS" with the LANCE acknowledgement, as NASA asks).
 
@@ -167,6 +169,15 @@ Switch on **Oil & gas** in the Layers panel (group "Economy"). India's oil and g
 - Data: `web/public/data/oil-gas.json`, 27 fields (17 offshore, 10 onshore), from **Global Energy Monitor**, Global Oil and Gas Extraction Tracker, March 2026 release, **CC BY 4.0**, credited under the map and in every card. It is fetched only when someone switches the layer on.
 - Made by `npm run oilgas` (`web/scripts/prepare-oil-gas.mjs`) from GEM's spreadsheet (downloaded by the owner through GEM's form; not in git). It keeps the India rows in `web/map-source/gem/goget-india.csv`. Nothing is made up; 3 fields without coordinates are left out. See `web/map-source/gem/SOURCE.md`.
 - Why not single platforms: OpenStreetMap has almost none mapped around India (2 unnamed ones in Mumbai harbour, checked 28 Dec 2026). ONGC's website does not allow reuse. Full source check: `docs/oil-gas-sources.md`.
+
+## Gas pipelines & LNG layer
+
+Switch on **Gas pipelines & LNG** in the Layers panel (group "Economy"). India's gas transmission pipelines are drawn as violet lines under all other markers and labels: **solid = working**, **dashed = being built**, **dotted = planned**. LNG import terminals (Dahej, Hazira, Mundra, Chhara, Dabhol, Kochi, Ennore, Dhamra, and the ones being built or planned) are small tank signs; their names appear as you zoom in, only where there is room. Tap or hover a line for the pipeline's name, status, owner, from/to, length, capacity, start year, countries (for cross-border plans), GEM's route accuracy, a GEM.wiki link and the credit. Tap a terminal for its owner, capacity (working, being built, planned, in million tonnes a year), start year, its parts (phases and expansions), and whether the location is exact or approximate.
+
+- **These are mapped routes and fixed places, not live gas flows.** Many routes are approximate (GEM marks a straight line where it only knows the two ends). The card, the key and the Layers panel say so.
+- Data: `web/public/data/gas-routes.json` (about 60 KB), 57 pipelines (35 working, 19 being built, 3 planned) and 16 terminals (8 working, 2 being built, 6 planned), from **Global Energy Monitor**, Global Gas Infrastructure Tracker, October 2026 release, **CC BY 4.0**, credited under the map and in every card. Cancelled, shelved and retired ones are left out (owner's choice). It is fetched only when someone switches the layer on.
+- Made by `npm run gasroutes` (`web/scripts/prepare-gas-routes.mjs`) from GEM's download (owner filled in GEM's form; about 250 MB, not in git). It keeps the India rows in `web/map-source/gem/ggit-india-pipelines.geojson` and `ggit-india-lng.csv`. Routes are only made lighter (about 100 m rounding). Nothing is made up; one planned pipeline without a route (Ennore-Barshi) is left out. See `web/map-source/gem/SOURCE.md`.
+- PNGRB and PPAC need written permission to reuse their material, so they are not used. Full source check: `docs/gas-pipeline-sources.md`.
 
 ## Air quality layer
 

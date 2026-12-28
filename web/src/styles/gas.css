@@ -1,0 +1,45 @@
+/* Gas pipelines & LNG layer (components/gasRoutesLayer.ts).
+   The map box is dark in both themes (rule 9), so these colours are fixed.
+   Violet is used by no other layer. */
+.livemap { --gr-line: #a78bfa; --gr-light: #ddd6fe; }
+
+/* Pipelines: fixed screen width at every zoom. Working = solid, being built = dashed, planned = dotted. */
+.gr-l { fill: none; stroke: var(--gr-line, #a78bfa); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; vector-effect: non-scaling-stroke; pointer-events: none; }
+.gr-l--construction { stroke-dasharray: 6 4; stroke-linecap: butt; }
+.gr-l--proposed { stroke-dasharray: 1 4; stroke-width: 2; stroke-opacity: 0.8; }
+/* Wide invisible lines for tapping and hovering */
+.gr-hit { fill: none; stroke: transparent; stroke-width: 9; stroke-linecap: round; vector-effect: non-scaling-stroke; pointer-events: stroke; cursor: pointer; outline: none; }
+.gr-hit:hover, .gr-hit:focus-visible { stroke: rgb(167 139 250 / 25%); }
+.gr-sel { fill: none; stroke: #ffffff; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; vector-effect: non-scaling-stroke; pointer-events: none; display: none; }
+.gr-sel.is-active { display: inline; }
+
+/* LNG terminals */
+.gr-t { cursor: pointer; outline: none; }
+.gr-t__disc { fill: #0a0a0a; stroke: var(--gr-line, #a78bfa); stroke-width: 1.8; }
+.gr-t__sign { fill: var(--gr-light, #ddd6fe); }
+.gr-t--construction .gr-t__disc { stroke-dasharray: 3 2; }
+.gr-t--proposed .gr-t__disc { stroke-dasharray: 1 2; stroke-opacity: 0.85; }
+.gr-t--proposed .gr-t__sign { fill-opacity: 0.6; }
+.gr-t:hover .gr-t__disc, .gr-t:focus-visible .gr-t__disc, .gr-t.is-active .gr-t__disc { fill: #262626; stroke: #ffffff; stroke-dasharray: none; }
+.gr-t__name { font-size: 10px; font-weight: 600; fill: var(--gr-light, #ddd6fe); paint-order: stroke; stroke: #0a0a0a; stroke-width: 3px; stroke-linejoin: round; pointer-events: none; }
+
+/* Key, note and source under the map (inside the always-dark map box) */
+.livemap__gr {
+  margin: 0; padding: 0.5rem 1rem 0; display: flex; flex-wrap: wrap; align-items: center; gap: 0.3rem 1rem;
+  font-size: 0.74rem; color: var(--m-muted);
+}
+.livemap__gr[hidden] { display: none; }
+.livemap__gr ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0.3rem 1rem; }
+.livemap__gr li { display: inline-flex; align-items: center; gap: 0.35rem; }
+.livemap__gr li svg { width: 22px; height: 14px; flex: none; overflow: visible; }
+.livemap__gr li svg[viewBox^="-8"] { width: 14px; }
+.livemap__grhead { font-weight: 700; }
+.livemap__grnote { flex-basis: 100%; margin: 0; font-size: 0.78rem; color: #b5b5b5; }
+.livemap__grsrc { flex-basis: 100%; margin: 0; }
+.livemap__gr a { color: var(--m-dot); text-decoration: none; }
+
+/* Card */
+.gr-st { font-weight: 700; color: var(--gr-light, #ddd6fe); }
+.gr-unitshead { margin: 0.2rem 0 0.15rem; font-size: 0.78rem; color: var(--m-muted); }
+.gr-units { list-style: none; margin: 0 0 0.35rem; padding: 0; display: grid; gap: 0.15rem; font-size: 0.78rem; }
+.gr-units b { color: var(--m-text); font-weight: 600; }

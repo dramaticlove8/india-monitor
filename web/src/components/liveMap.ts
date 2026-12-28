@@ -21,6 +21,7 @@ import { PORT_R, PORT_SHOW_AT, loadPortExtras, loadPorts, markPortAlerts, portAl
 import { groupSites, markerLabel, markerRadius, markerSvg as ogMarkerSvg, ogLegend, ogPop, ogSourceLine, ogTip, type OilGasData, type OilGasMarker } from './oilGasLayer';
 import { airShell, createAirLayer } from './airLayer'; // air quality layer
 import { createFiresLayer, firesShell } from './firesLayer'; // fires layer
+import { createGasLayer, gasShell } from './gasRoutesLayer'; // gas pipelines & LNG layer
 import { currentQuakes, loadQuakes, quakePop, quakeSvg, quakeTip, quakesLegend, quakesSourceLine, type Quake, type QuakesData } from './quakeLayer';
 
 // Interactive dark map of India, in the spirit of World Monitor.
@@ -151,6 +152,7 @@ export function liveMapShell(data: AppData, lang: Lang): string {
       </div>
       ${airShell(lang) /* air quality layer */}
       ${firesShell(lang) /* fires layer */}
+      ${gasShell(lang) /* gas pipelines & LNG layer */}
       <div class="livemap__wx livemap__eq" hidden>
         <div class="livemap__eqkey">${quakesLegend(lang)}</div>
         <p class="livemap__wxsrc livemap__eqsrc"></p>
@@ -572,6 +574,8 @@ export async function mountLiveMap(
   const air = createAirLayer({ section, svgEl, project, lang, redraw: () => scheduleUpdate(), path: (f) => path(f) });
   // ---- fires layer (firesLayer.ts): district circles, dots when zoomed in
   const fires = createFiresLayer({ section, svgEl, project, lang, getTransform: () => transform, redraw: () => scheduleUpdate() });
+  // ---- gas pipelines & LNG layer (gasRoutesLayer.ts): pipeline lines under everything, LNG terminal markers
+  const gas = createGasLayer({ section, svgEl, project, lang, redraw: () => scheduleUpdate() });
 
   // ---- earthquakes (quakeLayer.ts): earthquakes.json is fetched the first time the layer is switched on.
   // Older quakes are drawn first, so the newest sit on top. Redrawn every minute, so
@@ -923,6 +927,7 @@ export async function mountLiveMap(
     }
     // Air quality dots (air quality layer): after badges, before labels.
     air.place({ toScreen, scale, viewW, viewH, taken, dotBoxes, own: new BoxGrid(), k });
+    gas.place({ toScreen, scale, viewW, viewH, dotBoxes }); // gas pipelines & LNG layer: terminal markers
 
     // Oil & gas markers: always shown while the layer is on. Other labels keep clear of them,
     // except capitals (base map first), which may sit over a marker if there is no other room.
@@ -1013,6 +1018,7 @@ export async function mountLiveMap(
 
     // Air quality city badges (air quality layer): after all names, only in free room.
     air.placeCities({ toScreen, scale, viewW, viewH, taken, dotBoxes, k });
+    gas.placeNames({ k, taken, dotBoxes }); // gas pipelines & LNG layer: terminal names
 
     svgEl.classList.toggle('show-districts', k >= SHOW_AT.districtLines);
     levelEl.textContent = zoomLevelText(k, lang);
@@ -1061,6 +1067,7 @@ export async function mountLiveMap(
   net.sync();
   air.sync(); // air quality layer
   fires.sync(); // fires layer
+  gas.sync(); // gas pipelines & LNG layer
   ensureQuakes();
   bindLayersControl(section, () => {
     ensureWeather();
@@ -1069,6 +1076,7 @@ export async function mountLiveMap(
     net.sync();
     air.sync(); // air quality layer
     fires.sync(); // fires layer
+    gas.sync(); // gas pipelines & LNG layer
     ensureQuakes();
     applyLayers(section);
     scheduleUpdate();
@@ -1090,6 +1098,7 @@ export async function mountLiveMap(
     const ogIndex = target.closest('.og')?.getAttribute('data-og');
     const eqIndex = target.closest('.eq')?.getAttribute('data-eq');
     let html = air.tip(target); // air quality layer
+    if (!html) html = gas.tip(target); // gas pipelines & LNG layer
     if (!html) html = fires.tip(target, e.clientX, e.clientY); // fires layer
     if (html) {
       // station dot
@@ -1149,6 +1158,16 @@ export async function mountLiveMap(
       pop.hidden = false;
       pop.querySelector<HTMLButtonElement>('.pop__close')!.focus();
       aq.el.classList.add('is-active');
+      return;
+    }
+    const gr = gas.card(target); // gas pipelines & LNG layer
+    if (gr) {
+      hideTip();
+      clearActive();
+      pop.innerHTML = gr.html;
+      pop.hidden = false;
+      pop.querySelector<HTMLButtonElement>('.pop__close')!.focus();
+      gr.el?.classList.add('is-active');
       return;
     }
     const fi = fires.card(target, at); // fires layer
@@ -1268,7 +1287,7 @@ export async function mountLiveMap(
     el?.classList.add('is-active');
   }
   function clearActive() {
-    svgEl.querySelectorAll('.dot.is-active, .wx.is-active, .wxw-d.is-active, .pt.is-active, .net-st.is-active, .og.is-active, .aq.is-active, .aqp.is-active, .eq.is-active, .fi-b.is-active, .fi-sel.is-active').forEach((d) => d.classList.remove('is-active'));
+    svgEl.querySelectorAll('.dot.is-active, .wx.is-active, .wxw-d.is-active, .pt.is-active, .net-st.is-active, .og.is-active, .aq.is-active, .aqp.is-active, .eq.is-active, .fi-b.is-active, .fi-sel.is-active, .gr-t.is-active, .gr-sel.is-active').forEach((d) => d.classList.remove('is-active'));
   }
 
   pop.addEventListener('click', (e) => {

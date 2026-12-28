@@ -85,7 +85,11 @@ Follows the build plan in the project draft. Tick items as they are done.
   - [x] Map layer: offshore/onshore signs, bigger sign for groups of fields, names on zoom without overlaps, tap card with operator, status, accuracy and credit, key and source line, "fixed locations, not live" note, English and Hindi
   - [x] Production and reserves in the cards (GEM's own figures, with the year where GEM gives one): 19 sites with production, 18 with reserves
   - [ ] Later: refresh when GEM publishes a new release; field outlines if GEM adds them for India
-  - [ ] Gas pipelines and LNG terminals: their own layer (session "9. layer-gas-pipelines")
+- [x] Gas pipelines & LNG layer (own layer, owner's decision 28 Dec 2026)
+  - [x] Sources checked (`docs/gas-pipeline-sources.md`): GEM's Global Gas Infrastructure Tracker (CC BY 4.0) chosen; PNGRB and PPAC need permission
+  - [x] `npm run gasroutes` makes `gas-routes.json` from GEM's October 2026 release: 57 pipelines and 16 LNG terminals (working, being built, planned)
+  - [x] Map layer: violet lines under everything (solid/dashed/dotted by status), LNG terminal signs with names on zoom, tap cards with owner, length, capacity, route accuracy and credit, key and source line, "not live gas flow" note, English and Hindi
+  - [ ] Later: oil pipelines from GEM's Global Oil Infrastructure Tracker if wanted; refresh when GEM publishes a new release
 - [x] Air quality layer (CPCB on data.gov.in, GODL; terms in `docs/air-quality-sources.md`)
   - [x] Licence and terms read (GODL: any lawful use, credit required, no endorsement)
   - [x] Job `pipeline/air-quality.mjs`: all stations, AQI = highest pollutant sub-index (needs 3 pollutants incl. PM2.5 or PM10), readings over 6 h dropped; key only from the `DATA_GOV_IN_KEY` secret. First live run 28 Dec 2026 (00:00 IST readings): 547 stations, 525 shown

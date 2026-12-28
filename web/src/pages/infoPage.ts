@@ -267,6 +267,16 @@ const PAGES: Record<string, Info> = {
               hi: 'तेल और गैस परत: भारत के तेल और गैस क्षेत्र, Global Oil and Gas Extraction Tracker (मार्च 2026) से (CC BY 4.0)। तय जगहें, लाइव ट्रैकिंग नहीं।',
             },
           },
+          // gas pipelines & LNG layer
+          {
+            name: 'Global Energy Monitor (gas)',
+            url: 'https://globalenergymonitor.org/projects/global-gas-infrastructure-tracker/',
+            terms: 'https://creativecommons.org/licenses/by/4.0/',
+            what: {
+              en: 'Gas pipelines & LNG layer: India’s gas pipelines (working, being built and planned) and LNG terminals from the Global Gas Infrastructure Tracker, October 2026 release (CC BY 4.0). Mapped routes, not live gas flows.',
+              hi: 'गैस पाइपलाइन और LNG परत: भारत की गैस पाइपलाइन (चालू, निर्माणाधीन और प्रस्तावित) और LNG टर्मिनल, Global Gas Infrastructure Tracker (अक्टूबर 2026) से (CC BY 4.0)। नक़्शे पर रास्ते, लाइव गैस बहाव नहीं।',
+            },
+          },
         ],
       },
       {

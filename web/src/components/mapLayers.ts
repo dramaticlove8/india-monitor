@@ -83,6 +83,10 @@ export const MAP_LAYERS: MapLayer[] = [
   { id: 'oilgas', group: 'economy', ready: true, colour: '#fb7185',
     name: { en: 'Oil & gas', hi: 'तेल और गैस' },
     about: { en: 'Oil and gas fields: fixed places, not live', hi: 'तेल और गैस क्षेत्र: तय जगहें, लाइव नहीं' } },
+  // gas pipelines & LNG layer (gasRoutesLayer.ts)
+  { id: 'gasroutes', group: 'economy', ready: true, colour: '#a78bfa',
+    name: { en: 'Gas pipelines & LNG', hi: 'गैस पाइपलाइन और LNG' },
+    about: { en: 'Mapped pipeline routes and LNG terminals, not live flow', hi: 'पाइपलाइन के रास्ते और LNG टर्मिनल, लाइव बहाव नहीं' } },
   { id: 'business', group: 'economy', ready: false, colour: '#facc15',
     name: { en: 'Business news', hi: 'कारोबार की ख़बरें' },
     about: { en: 'Company and industry news by place', hi: 'जगह के हिसाब से कंपनी और उद्योग की ख़बरें' } },

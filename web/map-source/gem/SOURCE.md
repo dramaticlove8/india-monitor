@@ -20,3 +20,22 @@ Limits: GEM lists only fields producing over about 1 million barrels of oil equi
 The state is GEM's own when given. Otherwise it is the state an "exact" point falls in. For offshore sites, it is the nearest coastal state and the distance to its coast. An approximate onshore point with no state from GEM gets no state (Hazarigaon).
 
 To refresh: download the new release from the same page, put the xlsx here, and run `npm run oilgas`. Update the release name in the script's SOURCE and here.
+
+# Gas pipelines and LNG terminals (Global Energy Monitor)
+
+Used by the **Gas pipelines & LNG** map layer. Full source check: `docs/gas-pipeline-sources.md`.
+
+- `ggit/`: the original download (7 files, about 250 MB). **Not in git**; kept only on the project owner's computer. Only two are used: `GEM-GGIT-Gas-Pipelines-2026-10.zip` (its GeoJSON has the routes) and `GEM-GGIT-LNG-Terminals-2026-10 v2.xlsx`. The LNG carrier and ownership files that came with it are not used.
+  - From: Global Energy Monitor (GEM), Global Gas Infrastructure Tracker (GGIT), October 2026 release: https://globalenergymonitor.org/projects/global-gas-infrastructure-tracker/
+  - Downloaded by the project owner on 28 Dec 2026 through GEM's download form.
+  - Licence: CC BY 4.0. Both files' own "Copyright"/"About" sheets say "Distributed under a Creative Commons Attribution 4.0 International License".
+  - Credit (GEM's recommended citation): "Global Energy Monitor, Global Gas Infrastructure Tracker, October 2026 release."
+- `ggit-india-pipelines.geojson`: the 75 India pipelines from GEM's GeoJSON, some columns left out, values and routes unchanged. Made by `npm run gasroutes`.
+- `ggit-india-lng.csv`: the 40 India unit rows (29 terminals) of the "LNG Terminals" sheet, some columns left out, values unchanged.
+- `npm run gasroutes` (`scripts/prepare-gas-routes.mjs`) writes `public/data/gas-routes.json` (about 60 KB). It reads the download if it is in `ggit/`, otherwise the two India files.
+
+What is shown (owner's choice, 28 Dec 2026): operating, under construction and proposed. That is 57 pipelines (35 operating, 19 under construction, 3 proposed) and 16 terminals (8 operating, 2 under construction, 6 proposed). Left out: 17 cancelled, shelved or retired pipelines, 13 cancelled terminals, and Ennore-Barshi (proposed, no route in GEM's file).
+
+Limits: GEM marks each route's accuracy (high, medium, low, very low = straight line). Routes are made lighter for the web (rounded to about 100 m; bends under about 300 m dropped). GGIT tracks transmission pipelines, so local city gas distribution pipes are not in it. Terminal positions are "exact" for the 8 operating ones and "approximate" for the rest.
+
+To refresh: download the new release from the same page into `ggit/` and run `npm run gasroutes`. Update the release name in the script's SOURCE and here.

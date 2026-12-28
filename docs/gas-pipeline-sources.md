@@ -1,0 +1,48 @@
+# Gas pipeline and LNG terminal sources
+
+Which sources the gas pipelines and LNG terminals map layer may use, and why. Every source's terms were read on its own website (rule 6). A source is used only if its terms let a free website show its data without asking for permission.
+
+There is no free live data on gas flows. The layer shows **mapped routes and fixed terminal locations**, not live flows.
+
+Last checked: 28 December 2026.
+
+## Can be used
+
+| Source | What it has | Terms | Credit we must show |
+|---|---|---|---|
+| **Global Energy Monitor (GEM)**, Global Gas Infrastructure Tracker (GGIT), October 2026 release (pipelines and LNG terminals) | Gas transmission pipelines (name, operator/owners, status, length, capacity where known) and LNG import and export terminals (name, owner, status, capacity, latitude/longitude with "exact" or "approximate" accuracy). Worldwide: 4,608 pipelines, 1,273 LNG terminal projects. Pipeline routes come as **GeoJSON, GeoPackage and shapefile** files, as well as Excel, "via the download form" (GGIT FAQ). | GEM's download form asks you to review and accept "Global Energy Monitor's Creative Commons Public License". GEM's licence page (https://globalenergymonitor.org/creative-commons-license) is the full text of **CC BY 4.0**. The tracker page itself does not name the licence, so the licence must be **confirmed in the downloaded file's "About" sheet** before use (not every GEM tracker is CC BY; the solar tracker is CC BY-NC). | "Global Gas Infrastructure Tracker, Global Energy Monitor, October 2026" (GEM's recommended citation), with a link, plus "CC BY 4.0". |
+| **GEM, Global Oil Infrastructure Tracker (GOIT)** (optional, for oil pipelines) | Oil and natural gas liquids (NGL) transmission pipelines. Worldwide: 1,634 oil pipelines, 292 NGL pipelines. Routes come only as **GeoJSON and GeoPackage** ("we no longer include routes in the downloadable Excel files"). | Same GEM form and CC licence tick; to be confirmed in the downloaded file. The page's dates disagree: "most recent release ... March 2025", but the citation says "June 2026 release". The file will tell us which. | "Global Oil Infrastructure Tracker, Global Energy Monitor, June 2026 release" (or the date in the file), with a link, plus "CC BY 4.0". |
+
+## How accurate the routes are (GEM's own words, summarised)
+
+- Accuracy varies. GEM has mapped routes of 100 km or longer first and is adding shorter ones.
+- A **straight or low-detail line** is probably drawn only from the start and end points (sometimes midpoints).
+- A **curvy line** came from official sources or was traced from an image.
+- Some pipelines in GEM's database have **no route at all**; they cannot be drawn.
+- Terminal locations are marked "exact" or "approximate".
+
+So the tap card will say: "Mapped route, not exact. Not live gas flow."
+
+## Practical limits
+
+- **GEM download:** the form asks for full name, email, organisation, sector, country, how you will use the data (at least 100 characters), and a tick to confirm you reviewed GEM's Creative Commons licence. **The user fills it in themselves** (it is personal data). GEM then emails a ZIP file. The gas and oil trackers each have their own form on their own page.
+- The ZIP may be large (worldwide routes). Only an India extract is kept in the repo; the big files stay out of git (like the GOGET xlsx).
+
+## Not usable
+
+| Source | Reason |
+|---|---|
+| **PNGRB** (Petroleum and Natural Gas Regulatory Board), pngrb.gov.in | Website Policies (https://www.pngrb.gov.in/eng-web/website-policy.html): contents "may not be reproduced, in whole or in part, without prior permission". Linking is allowed without permission, but not inside frames. Its "Gas Infra Map" PDF (GAS_INFRASTRUCTURE_MOI_2024.pdf, over 10 MB) is a picture map, not map data, and needs permission anyway. We may **link** to PNGRB pages. |
+| **PPAC** (Petroleum Planning & Analysis Cell), ppac.gov.in | Website Policies (https://ppac.gov.in/website-policies): material may be reproduced free of charge "after taking proper permission by sending a mail". (Its Terms & Conditions page is looser, but the copyright policy asks for permission.) It has a small "Existing Pipeline Structure" Excel list, a table without routes. Not used without permission. |
+| Live pipeline flow data | Not published openly for India. |
+
+## Used now
+
+**Global Energy Monitor, GGIT, October 2026 release** (owner's choice on 28 December 2026: gas and LNG only, no oil pipelines; operating, under construction and proposed shown). The owner downloaded it through GEM's form. Both files' own "Copyright"/"About" sheets confirm CC BY 4.0.
+
+- India has 75 pipelines in the file (35 operating, 19 under construction, 4 proposed, 14 cancelled, 2 shelved, 1 retired). 74 have a route. Shown: 57 (Ennore-Barshi, proposed, has no route).
+- Route accuracy as GEM marks it: high, medium, low, or very low (straight line).
+- 29 LNG terminals (40 units: phases and expansions). Shown: 16 (8 operating: Dahej, Hazira, Mundra, Chhara, Dabhol, Kochi, Ennore, Dhamra; 2 under construction: Jafrabad FSRU, Jaigarh; 6 proposed). The 8 operating ones have exact locations; the rest are approximate.
+- GGIT tracks gas transmission pipelines, so local city gas distribution pipes are not in it.
+- How the file is made: `npm run gasroutes` (`web/scripts/prepare-gas-routes.mjs`) writes `web/public/data/gas-routes.json`. Details are in `web/map-source/gem/SOURCE.md`.
+- Credit shown under the map and in every card: "Global Energy Monitor, Global Gas Infrastructure Tracker (October 2026)", linked, plus "CC BY 4.0". The Sources page lists it too.
