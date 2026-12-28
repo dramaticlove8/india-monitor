@@ -192,6 +192,14 @@ jobs:
             echo "Restored farming.json from the data branch"
           fi
 
+      # health layer
+      - name: Start from the latest health data
+        run: |
+          if git show FETCH_HEAD:health.json > /tmp/health.json 2>/dev/null; then
+            cp /tmp/health.json web/public/data/health.json
+            echo "Restored health.json from the data branch"
+          fi
+
       - name: Official weather warnings (SACHET)
         if: steps.what.outputs.job == 'warnings' || steps.what.outputs.job == 'both'
         continue-on-error: true # a SACHET outage must not stop the weather update or the site
@@ -272,6 +280,13 @@ jobs:
         continue-on-error: true # an IMEO outage keeps the last methane.json
         run: node pipeline/methane.mjs
 
+      # health layer: IDSP publishes one report a week, so every 3 hours is plenty.
+      # Each report PDF is downloaded once (kept in pipeline/.cache/idsp/).
+      - name: Health, disease outbreaks (IDSP)
+        if: steps.what.outputs.job == 'forecast' || steps.what.outputs.job == 'both'
+        continue-on-error: true # an IDSP outage or a report we can't read keeps the last health.json
+        run: node pipeline/health.mjs
+
       - name: Save the data on the data branch
         run: |
           tmp=$(mktemp -d)
@@ -287,6 +302,7 @@ jobs:
           cp web/public/data/prices.json "$tmp/" 2>/dev/null || true # prices layer
           cp web/public/data/methane.json "$tmp/" # methane plumes layer
           cp web/public/data/farming.json "$tmp/" 2>/dev/null || true # farming layer
+          cp web/public/data/health.json "$tmp/" 2>/dev/null || true # health layer
           cd "$tmp"
           git init -q -b data
           git config user.name "github-actions[bot]"
@@ -302,6 +318,7 @@ jobs:
           if [ -f prices.json ]; then git add prices.json; fi # prices layer
           git add methane.json # methane plumes layer
           if [ -f farming.json ]; then git add farming.json; fi # farming layer
+          if [ -f health.json ]; then git add health.json; fi # health layer
           git commit -q -m "Data update $(date -u +%Y-%m-%dT%H:%MZ)"
           git push -q --force "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git" data
 

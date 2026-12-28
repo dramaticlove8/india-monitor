@@ -33,6 +33,7 @@ import { createPowerLayer, powerShell } from './powerCutsLayer'; // power cuts l
 import { createPricesLayer, pricesShell } from './pricesLayer'; // prices layer
 import { createMethaneLayer, methaneShell } from './methaneLayer'; // methane plumes layer
 import { createFarmingLayer, farmingShell } from './farmingLayer'; // farming layer
+import { createHealthLayer, healthShell } from './healthLayer'; // health layer
 import { currentQuakes, loadQuakes, quakePop, quakeSvg, quakeTip, quakesLegend, quakesSourceLine, type Quake, type QuakesData } from './quakeLayer';
 
 // Interactive dark map of India, in the spirit of World Monitor.
@@ -175,6 +176,7 @@ export function liveMapShell(data: AppData, lang: Lang): string {
       ${pricesShell(lang) /* prices layer */}
       ${methaneShell(lang) /* methane plumes layer */}
       ${farmingShell(lang) /* farming layer */}
+      ${healthShell(lang) /* health layer */}
       <div class="livemap__wx livemap__eq" hidden>
         <div class="livemap__eqkey">${quakesLegend(lang)}</div>
         <p class="livemap__wxsrc livemap__eqsrc"></p>
@@ -635,6 +637,8 @@ export async function mountLiveMap(
   const methane = createMethaneLayer({ section, svgEl, project, lang, redraw: () => scheduleUpdate() });
   // ---- farming layer (farmingLayer.ts): a leaf (or a crop's price) per state, placed after all names
   const farming = createFarmingLayer({ section, svgEl, centres, lang, redraw: () => scheduleUpdate() });
+  // ---- health layer (healthLayer.ts): IDSP outbreak crosses, one per district
+  const health = createHealthLayer({ section, svgEl, project, lang, redraw: () => scheduleUpdate() });
 
   // ---- earthquakes (quakeLayer.ts): earthquakes.json is fetched the first time the layer is switched on.
   // Older quakes are drawn first, so the newest sit on top. Redrawn every minute, so
@@ -991,6 +995,7 @@ export async function mountLiveMap(
     biz.place({ toScreen, scale, viewW, viewH, dotBoxes }); // business news layer
     rail.place({ toScreen, scale, viewW, viewH, k, dotBoxes }); // railways and flights layer: airport and station markers
     roads.place({ toScreen, scale, viewW, viewH, k }); // roads and highways layer: spurs when zoomed in
+    health.place({ toScreen, scale, viewW, viewH, taken, dotBoxes, own: new BoxGrid() }); // health layer: crosses, before names
 
     // Weather badges sit just above their city, after every point marker and before labels:
     // a badge never covers a port, oil & gas sign, gas terminal, internet icon, earthquake circle,
@@ -1260,6 +1265,7 @@ export async function mountLiveMap(
   gov.sync(); // government updates layer
   air.sync(); // air quality layer
   fires.sync(); // fires layer
+  health.sync(); // health layer
   gas.sync(); // gas pipelines & LNG layer
   industry.sync(); // heavy industry layer
   biz.sync(); // business news layer
@@ -1280,6 +1286,7 @@ export async function mountLiveMap(
     gov.sync(); // government updates layer
     air.sync(); // air quality layer
     fires.sync(); // fires layer
+    health.sync(); // health layer
     gas.sync(); // gas pipelines & LNG layer
     industry.sync(); // heavy industry layer
     biz.sync(); // business news layer
@@ -1323,6 +1330,7 @@ export async function mountLiveMap(
     if (!html) html = prices.tip(target); // prices layer
     if (!html) html = methane.tip(target); // methane plumes layer
     if (!html) html = farming.tip(target); // farming layer
+    if (!html) html = health.tip(target); // health layer
     if (!html) html = fires.tip(target, e.clientX, e.clientY); // fires layer
     if (html) {
       // station dot
@@ -1477,6 +1485,16 @@ export async function mountLiveMap(
       fm.el?.classList.add('is-active');
       return;
     }
+    const hl = health.card(target); // health layer
+    if (hl) {
+      hideTip();
+      clearActive();
+      pop.innerHTML = hl.html;
+      pop.hidden = false;
+      pop.querySelector<HTMLButtonElement>('.pop__close')!.focus();
+      hl.el.classList.add('is-active');
+      return;
+    }
     const fi = fires.card(target, at); // fires layer
     if (fi) {
       hideTip();
@@ -1595,7 +1613,7 @@ export async function mountLiveMap(
     el?.classList.add('is-active');
   }
   function clearActive() {
-    svgEl.querySelectorAll('.dot.is-active, .wx.is-active, .wxw-d.is-active, .pt.is-active, .net-st.is-active, .og.is-active, .aq.is-active, .aqp.is-active, .eq.is-active, .fi-b.is-active, .fi-sel.is-active, .gr-t.is-active, .gr-sel.is-active, .ind.is-active, .biz.is-active, .pp.is-active, .cl-m.is-active, .cl-t.is-active, .rl-a.is-active, .rl-s.is-active, .rd-sel.is-active, .mth.is-active, .fm.is-active' /* methane plumes layer */).forEach((d) => d.classList.remove('is-active'));
+    svgEl.querySelectorAll('.dot.is-active, .wx.is-active, .wxw-d.is-active, .pt.is-active, .net-st.is-active, .og.is-active, .aq.is-active, .aqp.is-active, .eq.is-active, .fi-b.is-active, .fi-sel.is-active, .gr-t.is-active, .gr-sel.is-active, .ind.is-active, .biz.is-active, .pp.is-active, .cl-m.is-active, .cl-t.is-active, .rl-a.is-active, .rl-s.is-active, .rd-sel.is-active, .mth.is-active, .fm.is-active, .hl.is-active' /* methane plumes layer, health layer */).forEach((d) => d.classList.remove('is-active'));
   }
 
   pop.addEventListener('click', (e) => {

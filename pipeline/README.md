@@ -125,6 +125,23 @@ Test without the internet on saved pages (`tripura.html`, `meghalaya.html` in on
 node pipeline/government.mjs --offline C:\path\to\files --out C:\path\to\copy-of-government.json --now 2026-12-28T16:00:00Z
 ```
 
+## health.mjs
+
+Disease outbreaks from IDSP's weekly outbreak reports → `web/public/data/health.json`. Source and why: [docs/health-sources.md](../docs/health-sources.md).
+
+```powershell
+node pipeline/health.mjs
+node pipeline/health.mjs --offline C:\path\to\report.pdf --report-url <the report's address> --out C:\path\to\copy-of-health.json --debug
+```
+
+1. Reads IDSP's Weekly Outbreaks page and takes the newest 3 reports that are PDFs on idsp.mohfw.gov.in.
+2. Downloads each PDF once (`pipeline/.cache/idsp/`, older ones are deleted when they drop out).
+3. Reads the outbreak tables with `idsp-pdf.mjs` (our own reader for simple Word-made PDFs; no packages). Word tags each table cell as its own marked-content piece, which keeps stretched text in narrow cells together. Columns come from the table's header line.
+4. Copies every field as written; only plain numbers become numbers; dates (day first) become YYYY-MM-DD. The district is matched to `india-districts.json` (exact, a few official renamings, or a spelling within 2 letters); otherwise the state middle, marked `atState`.
+5. If the page or a report can't be read, the job fails and the last file is kept.
+
+Runs on the 3-hourly workflow runs (IDSP publishes one report a week).
+
 ## fires.mjs
 
 Satellite fire detections over India → `web/public/data/fires.json`. Source and why: [docs/fire-sources.md](../docs/fire-sources.md).

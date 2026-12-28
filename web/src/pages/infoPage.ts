@@ -302,6 +302,27 @@ const PAGES: Record<string, Info> = {
           },
         ],
       },
+      // ---- Health layer (IDSP weekly outbreak reports)
+      {
+        heading: { en: 'Health', hi: 'स्वास्थ्य' },
+        items: [
+          {
+            name: 'Integrated Disease Surveillance Programme (IDSP), NCDC, Ministry of Health & Family Welfare',
+            url: 'https://idsp.mohfw.gov.in/index4.php?lang=1&level=0&linkid=406&lid=3689',
+            terms: 'https://idsp.mohfw.gov.in/index1.php?lang=1&level=0&linkid=50&lid=629',
+            what: {
+              en: 'Disease outbreaks that states reported in IDSP’s weekly outbreak reports: disease, district, dates, cases and deaths as the report gives them. Reproduced with IDSP’s credit, as its copyright policy asks.',
+              hi: 'IDSP की साप्ताहिक प्रकोप रिपोर्टों में राज्यों द्वारा बताए गए रोग प्रकोप: रोग, ज़िला, तारीख़ें, मामले और मौतें, जैसे रिपोर्ट में दी गई हैं। IDSP की कॉपीराइट नीति के अनुसार उसके श्रेय के साथ।',
+            },
+          },
+        ],
+        paragraphs: [
+          {
+            en: 'IDSP publishes each weekly report some weeks after the week it covers. We copy the facts in IDSP’s own words and add no medical advice of our own.',
+            hi: 'IDSP हर साप्ताहिक रिपोर्ट उस हफ़्ते के कुछ हफ़्ते बाद प्रकाशित करता है। हम जानकारी IDSP के अपने शब्दों में देते हैं और अपनी ओर से कोई चिकित्सा सलाह नहीं जोड़ते।',
+          },
+        ],
+      },
       {
         heading: { en: 'Map', hi: 'नक्शा' },
         items: [
@@ -539,6 +560,12 @@ const PAGES: Record<string, Info> = {
             name: 'Methane sources: terms and credit',
             url: `${REPO}/blob/main/docs/methane-sources.md`,
             what: { en: 'UNEP IMEO, Global Energy Monitor and Carbon Mapper terms compared, and why IMEO is used.', hi: 'UNEP IMEO, ग्लोबल एनर्जी मॉनिटर और कार्बन मैपर की शर्तों की तुलना, और IMEO क्यों (अंग्रेज़ी में)।' },
+          },
+          // health layer
+          {
+            name: 'Health sources: terms and credit',
+            url: `${REPO}/blob/main/docs/health-sources.md`,
+            what: { en: 'Which health sources we checked, IDSP’s copyright policy, and why others are not used yet.', hi: 'हमने कौन-से स्वास्थ्य स्रोत जांचे, IDSP की कॉपीराइट नीति, और बाक़ी अभी क्यों नहीं (अंग्रेज़ी में)।' },
           },
           // fires layer
           {

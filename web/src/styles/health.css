@@ -1,0 +1,39 @@
+/* Health layer (components/healthLayer.ts): disease outbreaks reported to IDSP.
+   A green plus-shaped cross, not a circle: story counts are green circles.
+   The map box is dark in both themes (rule 9), so these colours are fixed. */
+.layer-health { --hl: #4ade80; --hl-dark: #0b1f12; }
+
+.hl { cursor: pointer; outline: none; }
+.hl__hit { fill: transparent; stroke: none; }
+.hl__x { fill: var(--hl, #4ade80); stroke: #0a0a0a; stroke-width: 1.2; stroke-linejoin: round; }
+.hl__x--ctl { fill: var(--hl-dark, #0b1f12); stroke: var(--hl, #4ade80); stroke-width: 1.6; }
+.hl__x--old { opacity: 0.6; }
+.hl:hover .hl__x, .hl:focus-visible .hl__x, .hl.is-active .hl__x { stroke: #ffffff; stroke-width: 1.8; opacity: 1; }
+.hl__nb { fill: #0a0a0a; stroke: var(--hl, #4ade80); stroke-width: 1; }
+.hl__n { fill: #d1fae5; font-size: 6.5px; font-weight: 700; text-anchor: middle; pointer-events: none; font-variant-numeric: tabular-nums; }
+
+/* Key, note and source under the map (inside the always-dark map box) */
+.livemap__hl {
+  margin: 0; padding: 0.5rem 1rem 0; display: flex; flex-wrap: wrap; align-items: center; gap: 0.3rem 1rem;
+  font-size: 0.74rem; color: var(--m-muted);
+}
+.livemap__hl[hidden] { display: none; }
+.livemap__hl ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0.3rem 1rem; }
+.livemap__hl li { display: inline-flex; align-items: center; gap: 0.35rem; }
+.livemap__hl svg { width: 14px; height: 14px; flex: none; overflow: visible; }
+.livemap__hlhead { font-weight: 700; }
+.livemap__hlnote { flex-basis: 100%; margin: 0; font-size: 0.78rem; color: #b5b5b5; }
+.livemap__hlsrc { flex-basis: 100%; margin: 0; }
+.livemap__hlsrc a { color: var(--m-dot); text-decoration: none; }
+.hl-old { color: #f59e0b; }
+
+/* Tap card */
+.pop__hlhead { display: flex; align-items: center; gap: 0.45rem; }
+.pop__hlhead svg { width: 16px; height: 16px; flex: none; overflow: visible; }
+.pop__hlplace { margin: 0.35rem 0 0; font-size: 0.82rem; }
+.hl-pop__sep { border: 0; border-top: 1px solid var(--m-line); margin: 0.6rem 0; }
+.hl-pop__late { color: #d4d4d4; }
+.hl-pop__note { margin: 0.35rem 0; font-size: 0.8rem; }
+.hl-pop__note summary { cursor: pointer; color: var(--m-muted); }
+.hl-pop__note p { margin: 0.35rem 0 0; color: #d4d4d4; line-height: 1.45; }
+.hl-pop__advice { color: #b5b5b5; }

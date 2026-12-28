@@ -82,9 +82,10 @@ export const MAP_LAYERS: MapLayer[] = [
   { id: 'government', group: 'society', ready: true, colour: '#c084fc',
     name: { en: 'Government updates', hi: 'सरकारी सूचनाएं' },
     about: { en: 'Official press releases by state, last 7 days', hi: 'राज्यवार आधिकारिक प्रेस विज्ञप्तियां, पिछले 7 दिन' } },
-  { id: 'health', group: 'society', ready: false, colour: '#4ade80',
+  // health layer (healthLayer.ts): IDSP weekly outbreak reports
+  { id: 'health', group: 'society', ready: true, colour: '#4ade80',
     name: { en: 'Health', hi: 'स्वास्थ्य' },
-    about: { en: 'Health alerts and campaigns', hi: 'स्वास्थ्य चेतावनियां और अभियान' } },
+    about: { en: 'Disease outbreaks reported officially (IDSP)', hi: 'आधिकारिक रूप से बताए गए रोग प्रकोप (IDSP)' } },
 
   // ---- energy and industry (GEM trackers, CC BY 4.0; each new layer gets its own session)
   { id: 'oilgas', group: 'energy', ready: true, colour: '#fb7185',

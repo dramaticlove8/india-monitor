@@ -20,7 +20,9 @@ india monitor/
 │   ├── port-visits.mjs    ← recent ship visits at each port, from Global Fishing Watch
 │   ├── fires.mjs          ← satellite fire detections over India, from NASA FIRMS
 │   ├── methane.mjs        ← methane plumes seen by satellites, from UNEP IMEO (Eye on Methane)
-│   └── farming.mjs        ← crop prices in the mandis (Agmarknet), from data.gov.in
+│   ├── farming.mjs        ← crop prices in the mandis (Agmarknet), from data.gov.in
+│   ├── health.mjs         ← disease outbreaks from IDSP's weekly reports (health layer)
+│   └── idsp-pdf.mjs       ← our own small PDF text reader for IDSP reports (used by health.mjs)
 ├── docs/
 │   ├── India Monitor project draft.docx   ← the original plan
 │   ├── India Monitor project draft (text).txt
@@ -56,6 +58,7 @@ india monitor/
     │       ├── fires.json     ← satellite fire detections, last 48 hours (written by `pipeline/fires.mjs` from NASA FIRMS)
     │       ├── rail.json      ← railway lines, big stations and airports (made by `npm run rail` from OpenStreetMap + OurAirports; see "Railways and flights layer")
     │       ├── methane.json   ← methane sources and their plumes (written by `pipeline/methane.mjs` from UNEP IMEO; CC BY-NC-SA 4.0)
+    │       ├── health.json    ← disease outbreaks for the Health layer (written by `pipeline/health.mjs` from IDSP)
     │       └── market.json
     └── src/
         ├── main.ts        ← starts the app
@@ -78,7 +81,8 @@ india monitor/
         │   ├── firesLayer.ts ← the Forest and farm fires layer: district circles, dots, card, key (CSS in styles/fires.css)
         │   ├── railLayer.ts ← the Railways and flights layer: lines, stations, airports, card, key (CSS in styles/rail.css)
         │   ├── methaneLayer.ts ← the Methane plumes layer: wisp signs, card, key (CSS in styles/methane.css)
-        │   └── farmingLayer.ts ← the Farming and crops layer: leaf markers, crop price badges, card, key (CSS in styles/farming.css)
+        │   ├── farmingLayer.ts ← the Farming and crops layer: leaf markers, crop price badges, card, key (CSS in styles/farming.css)
+        │   └── healthLayer.ts ← the Health layer: outbreak crosses, card, key, its own English/Hindi words (CSS in styles/health.css)
         ├── pages/         ← whole screens (home, state, search, info pages)
         └── styles/        ← CSS
 ```
@@ -334,6 +338,16 @@ Switch on **Farming and crops** in the map's Layers panel (group "Economy"). Eac
 - Gentle on data.gov.in: at most one read every 6 hours, one small filtered request per commodity. Needs the `DATA_GOV_IN_KEY` secret (local test: `node pipeline/farming.mjs --key-file .env --force`).
 - **Ready to share**: the same read also covers onion, potato and tomato, and the raw records are saved to `pipeline/.cache/mandi-records.json`, so the "Fuel and food prices" layer could use them instead of its own small mandi requests (its owner decides; for now it keeps its own).
 - Sowing progress is not shown yet: no reuse terms found for the Agriculture Ministry's sowing figures.
+
+## Health layer
+
+Switch on **Health** in the map's Layers panel (group "Politics and society"). It shows disease outbreaks that states reported to India's **Integrated Disease Surveillance Programme (IDSP)**, from IDSP's weekly outbreak reports (the newest 3 weeks).
+
+- **One green cross per district** (a plus shape, so it is not mistaken for the green story-count circles). Filled = "Under Surveillance", outlined = "Under Control" (IDSP's own status words), faded = an earlier week. A small number means more than one outbreak in that district. Crosses never cover story dots, ports or other crosses: they wait for more zoom, and the source line says how many.
+- **Tap** a cross for the disease, district, cases, deaths, the date the outbreak began and the date it was reported, the status, the IDSP week, IDSP's Unique ID, IDSP's own comment and action taken (opens on tap, unchanged), a link to that week's report (PDF) and the credit. Values are exactly as the report gives them; nothing is worked out by us.
+- **No medical advice:** every card says the facts are as reported by IDSP and India Monitor adds no medical advice. Disease names and IDSP's comments stay in IDSP's English (Hindi pages say so).
+- **Not live:** IDSP publishes each report some weeks after the week it covers (on 28 Dec 2026 the newest was week 41: 5–11 Oct 2026, 41 outbreaks).
+- Data: `web/public/data/health.json`, written by `pipeline/health.mjs` every 3 hours (each PDF read once, with our own reader `pipeline/idsp-pdf.mjs`). Terms and credit: `docs/health-sources.md`. Health campaigns (MoHFW, PIB) are not shown: both sites block automated readers.
 
 ## Rules we follow (from the draft)
 

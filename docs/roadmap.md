@@ -173,6 +173,11 @@ Follows the build plan in the project draft. Tick items as they are done.
   - [x] Map: lime leaf per state (only in free room), crop switches in the key turn markers into price badges, tap card with crops and latest mandis, credit, English and Hindi
   - [x] First real read 28 Dec 2026 (user OK): 15 requests, 6,044 records, 20 states, 114 state-crop prices. The filter is a loose word match, so the job keeps only exact commodity names (e.g. "Paddy(Common)", "Red gram/Arhar/Tur(whole)") and drops duplicates
   - [ ] Later: state page panel; sowing progress once its terms allow reuse
+- [x] Health layer (IDSP weekly outbreak reports; terms in `docs/health-sources.md`)
+  - [x] Sources checked: IDSP (copyright policy: reproduce with prominent credit) used; WHO DON (licence covers publications only), MoHFW and PIB (block automated readers), data.gov.in (not checked yet) not used
+  - [x] `pipeline/health.mjs` + own PDF reader `pipeline/idsp-pdf.mjs` → `health.json` every 3 hours: newest 3 weekly reports, every field as written, district matched to our map
+  - [x] Map: green crosses by district (filled = under surveillance, outlined = under control, faded = earlier week), tap card with IDSP's words and PDF link, key, source line, credit, English and Hindi
+  - [ ] Later: health campaigns (needs a source whose terms and access allow it: data.gov.in in the browser with the user's OK, or MoHFW/PIB permission)
 - [ ] Hindi names for districts (district names show in English for now)
 - [ ] More towns and famous places in `web/public/data/places.json`
 - [ ] More detailed borders for close zoom (the current source file is coarse)
