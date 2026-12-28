@@ -11,11 +11,12 @@
 .fi-sel { fill: none; stroke: #ffffff; stroke-linecap: round; stroke-width: 10; vector-effect: non-scaling-stroke; pointer-events: none; display: none; }
 .fi-sel.is-active { display: inline; }
 
-/* District circles at India zoom */
+/* District circles: hollow rings with a dark middle, so they can't be mistaken for the
+   filled air-quality dots (CPCB colours), and the map shows through. */
 .fi-b { cursor: pointer; outline: none; }
-.fi-b__c { fill: rgb(249 115 22 / 55%); stroke: #fdba74; stroke-width: 1.2; }
-.fi-b:hover .fi-b__c, .fi-b:focus-visible .fi-b__c, .fi-b.is-active .fi-b__c { stroke: #ffffff; stroke-width: 2; }
-.fi-b__n { fill: #ffffff; font-size: 9.5px; font-weight: 700; text-anchor: middle; pointer-events: none; font-variant-numeric: tabular-nums; }
+.fi-b__c { fill: rgb(10 10 10 / 45%); stroke: #ff6a3d; stroke-width: 2; }
+.fi-b:hover .fi-b__c, .fi-b:focus-visible .fi-b__c, .fi-b.is-active .fi-b__c { stroke: #ffffff; stroke-width: 2.4; }
+.fi-b__n { fill: #ffc2a8; font-size: 8.5px; font-weight: 700; text-anchor: middle; pointer-events: none; font-variant-numeric: tabular-nums; }
 
 /* Key, note and source under the map (inside the always-dark map box) */
 .livemap__fi {

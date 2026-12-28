@@ -899,7 +899,6 @@ export async function mountLiveMap(
 
     // Earthquake circles keep a fixed screen size; they do not push labels away.
     for (const m of quakeMarks) m.el.setAttribute('transform', `translate(${m.x},${m.y}) ${scale}`);
-    fires.place({ toScreen, scale, viewW, viewH, k }); // fires layer
 
     // Port markers: like story dots, other labels keep their text off them.
     // A smaller port waits for more zoom when it would cover a bigger one.
@@ -1019,6 +1018,9 @@ export async function mountLiveMap(
     // Air quality city badges (air quality layer): after all names, only in free room.
     air.placeCities({ toScreen, scale, viewW, viewH, taken, dotBoxes, k });
     gas.placeNames({ k, taken, dotBoxes }); // gas pipelines & LNG layer: terminal names
+
+    // Fire circles (fires layer): last of all, so names and every other marker win the room.
+    fires.place({ toScreen, scale, viewW, viewH, k, taken, dotBoxes, own: new BoxGrid() });
 
     svgEl.classList.toggle('show-districts', k >= SHOW_AT.districtLines);
     levelEl.textContent = zoomLevelText(k, lang);

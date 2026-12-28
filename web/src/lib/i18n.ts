@@ -391,7 +391,7 @@ const STRINGS = {
   fiMedium: { en: 'Medium (5–20 MW)', hi: 'मध्यम (5–20 MW)' },
   fiStrong: { en: 'Strong (over 20 MW)', hi: 'तेज़ (20 MW से ज़्यादा)' },
   fiLowConf: { en: 'Faded = low confidence', hi: 'हल्का रंग = कम भरोसा' },
-  fiBubbleKey: { en: 'Number per district (zoom in for each spot)', hi: 'ज़िले में संख्या (हर जगह देखने के लिए ज़ूम करें)' },
+  fiBubbleKey: { en: 'Number per district (all-India view: 5 or more; hidden where a name or marker sits; zoom in for every spot)', hi: 'ज़िले में संख्या (पूरे भारत के नक्शे पर: 5 या ज़्यादा; किसी नाम या निशान की जगह पर छिपी; हर जगह देखने के लिए ज़ूम करें)' },
   fiNote: {
     en: 'These are heat spots seen by satellite, not confirmed forest fires. Many are farm burning; some are factories or gas flares. Clouds can hide fires. Each dot is the centre of a 375 m–1 km square. Not meant for local decisions.',
     hi: 'ये सैटेलाइट से दिखे गर्म स्थान हैं, पक्की जंगल की आग नहीं। इनमें से कई खेतों में पराली जलाने की आग है, और कुछ कारखाने या गैस की लपटें। बादल आग को छिपा सकते हैं। हर बिंदु 375 मीटर–1 किमी के एक वर्ग का बीच है। स्थानीय फ़ैसलों के लिए नहीं।',

@@ -17,6 +17,11 @@ import '../styles/fires.css';
 //
 // liveMap.ts calls this file at a few marked spots ("fires layer").
 
+interface Boxes {
+  hits(x0: number, y0: number, x1: number, y1: number): boolean;
+  add(x0: number, y0: number, x1: number, y1: number): void;
+}
+
 export interface FiresData {
   sample: boolean;
   generatedAt: string;
@@ -54,12 +59,19 @@ interface Bubble {
   last: string;
   x: number;
   y: number;
-  r: number;
   el: SVGGElement;
+  circle: SVGCircleElement;
+  label: SVGTextElement;
+  /** Radius drawn last time, so the circle is only touched when it changes. */
+  r: number;
 }
 
 /** Zoom level from which single dots replace the district circles (same as district names). */
 export const FIRE_DOTS_AT = 2.8;
+/** Below this zoom (all of India) circles are smaller and only busy districts show. */
+const FIRE_WIDE_BELOW = 1.8;
+const WIDE_MIN = 5; // detections a district needs to show at India zoom
+const SMALL_R = 2.4; // tiny ring where a full circle would cover a name
 const HOUR = 3600_000;
 const HIT_PX = 12;
 type Strength = 'weak' | 'mid' | 'strong';
@@ -68,7 +80,7 @@ const STRENGTH_KEY: Record<Strength, StringKey> = { weak: 'fiWeak', mid: 'fiMedi
 
 const strength = (frp: number | null): Strength => (frp == null || frp < 5 ? 'weak' : frp < 20 ? 'mid' : 'strong');
 const isLow = (c: Fire['conf']) => c === 'l' || (typeof c === 'number' && c < 30);
-const bubbleR = (n: number) => Math.min(16, 2.6 + 1.5 * Math.sqrt(n));
+const bubbleR = (n: number, wide: boolean) => (wide ? Math.min(9, 2.5 + 0.8 * Math.sqrt(n)) : Math.min(13, 2.6 + 1.2 * Math.sqrt(n)));
 
 function ago(ms: number, lang: Lang, now = Date.now()): string {
   const mins = Math.max(1, Math.round((now - ms) / 60000));
@@ -181,19 +193,19 @@ export function createFiresLayer(o: {
         ${[...paths].map(([cls, segs]) => `<path class="fi-d fi-d--${cls}" d="${segs.join('')}"/>`).join('')}
       </g>
       <g class="fi-bubbles">${rows
-        .map(([st, name, , n], k) => {
-          const r = bubbleR(n);
-          return `<g class="fi-b" data-fb="${k}" display="none" tabindex="0" role="button"
+        .map(
+          ([st, name, , n], k) => `<g class="fi-b" data-fb="${k}" display="none" tabindex="0" role="button"
               aria-label="${esc(`${name}, ${stateName(st, lang)}: ${n} ${t(n === 1 ? 'fiCountOne' : 'fiCount', lang)}`)}">
-              <circle class="fi-b__c" r="${r.toFixed(1)}"/>${r >= 8 ? `<text class="fi-b__n" dy="0.35em">${n}</text>` : ''}</g>`;
-        })
+              <circle class="fi-b__c" r="0"/><text class="fi-b__n" dy="0.35em" display="none">${n}</text></g>`,
+        )
         .join('')}</g>`;
     dotsG = g.querySelector('.fi-dots');
     sel = g.querySelector('.fi-sel');
     const els = g.querySelectorAll<SVGGElement>('.fi-b');
     bubbles = rows.map(([st, name, i, n, frp, last], k) => {
       const w = where.get(i)!;
-      return { st, name, n, frp, last, x: w.x / w.n, y: w.y / w.n, r: bubbleR(n), el: els[k] };
+      const el = els[k];
+      return { st, name, n, frp, last, x: w.x / w.n, y: w.y / w.n, el, circle: el.querySelector('circle')!, label: el.querySelector('text')!, r: 0 };
     });
     section.querySelector('.livemap__fisrc')!.innerHTML = sourceLine(d, fires.length, rows.length, lang);
     o.redraw();
@@ -230,15 +242,50 @@ export function createFiresLayer(o: {
     ensure();
   }
 
-  /** Called in the map's placing pass. Circles at India zoom, dots when zoomed in. */
-  function place(p: { toScreen: (x: number, y: number) => [number, number]; scale: string; viewW: number; viewH: number; k: number }) {
+  /**
+   * Called last in the map's placing pass, after every name and marker: a circle shows
+   * only where it covers no name, no other marker and no bigger fire circle. At India
+   * zoom circles are smaller and only districts with WIDE_MIN+ detections show.
+   * Dots (zoomed in) are tiny and drawn everywhere.
+   */
+  function place(p: {
+    toScreen: (x: number, y: number) => [number, number];
+    scale: string;
+    viewW: number;
+    viewH: number;
+    k: number;
+    taken: Boxes;
+    dotBoxes: Boxes;
+    own: Boxes;
+  }) {
     const dots = !!layerOn.fires && p.k >= FIRE_DOTS_AT;
+    const wide = p.k < FIRE_WIDE_BELOW;
     if (dotsG) dotsG.style.display = dots ? '' : 'none';
     for (const b of bubbles) {
-      let show = !!layerOn.fires && !dots;
+      let show = !!layerOn.fires && !dots && (!wide || b.n >= WIDE_MIN);
+      let r = bubbleR(b.n, wide);
       if (show) {
         const [sx, sy] = p.toScreen(b.x, b.y);
-        show = sx > -b.r && sx < p.viewW + b.r && sy > -b.r && sy < p.viewH + b.r;
+        const fits = (rr: number) => {
+          const box: [number, number, number, number] = [sx - rr, sy - rr, sx + rr, sy + rr];
+          const inner = rr * 0.7; // fire circles may touch each other a little
+          return (
+            box[2] > 0 && box[0] < p.viewW && box[3] > 0 && box[1] < p.viewH &&
+            !p.taken.hits(...box) && !p.dotBoxes.hits(...box) &&
+            !p.own.hits(sx - inner, sy - inner, sx + inner, sy + inner)
+          );
+        };
+        // Full ring where there is room; otherwise a tiny ring, which fits in the gaps
+        // between names, badges and markers.
+        if (!fits(r)) r = fits(SMALL_R) ? SMALL_R : 0;
+        show = r > 0;
+        if (show) p.own.add(sx - r, sy - r, sx + r, sy + r);
+      }
+      if (show && r !== b.r) {
+        b.r = r;
+        b.circle.setAttribute('r', r.toFixed(1));
+        if (r >= 7.5) b.label.removeAttribute('display');
+        else b.label.setAttribute('display', 'none');
       }
       if (show) {
         b.el.setAttribute('transform', `translate(${b.x},${b.y}) ${p.scale}`);
