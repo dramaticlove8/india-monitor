@@ -1,6 +1,8 @@
 // Recent ship visits at India's ports → web/public/data/port-visits.json
 //
-//   GFW_TOKEN=… node pipeline/port-visits.mjs [--pages N] [--limit N]
+//   GFW_TOKEN=… node pipeline/port-visits.mjs [--pages N] [--limit N] [--test]
+//                                                 --test: read everything but mark the file complete: false,
+//                                                 so the site does not show it (to check a run first)
 //                                                 ask Global Fishing Watch and write the file
 //   node pipeline/port-visits.mjs --offline <file> [--out <file>] [--now <ISO time>]
 //                                                 test on an answer already on disk (no token needed)
@@ -19,7 +21,9 @@
 //   1. Reads the ports from web/public/data/ports.json (lighthouses are not ports: left out).
 //   2. Asks for the high-confidence port visits of the last 14 days inside a box around
 //      India's coasts (POST /v3/events with a GeoJSON polygon), page by page (--pages, --limit).
-//   3. Keeps visits whose anchorage GFW lists under India (flag "IND") and gives each to our
+//   3. GFW also returns visits that began long before but overlap the 14 days (boats moored for
+//      months): only visits that STARTED within the 14 days are kept.
+//      Then keeps visits whose anchorage GFW lists under India (flag "IND") and gives each to our
 //      nearest port within 10 km of the anchorage. Others are counted as "not matched".
 //   4. For each port: how many visits started in the last 7 days of data, and the 5 latest
 //      (ship name as broadcast, arrival time, hours in port). Nothing is invented.
@@ -65,8 +69,9 @@ const opt = (name) => {
 const offlineFile = opt('--offline');
 const outFile = opt('--out') ? new URL(`file:///${opt('--out').replace(/\\/g, '/')}`) : new URL('web/public/data/port-visits.json', ROOT);
 const now = opt('--now') ? new Date(opt('--now')) : new Date();
-const maxPages = Number(opt('--pages') ?? 20);
+const maxPages = Number(opt('--pages') ?? 40); // about 10,000 visits in 14 days = 20 pages of 500
 const limit = Number(opt('--limit') ?? 500);
+const testRun = args.includes('--test');
 
 const ports = JSON.parse(readFileSync(PORTS, 'utf8')).ports;
 const day = (d) => d.toISOString().slice(0, 10);
@@ -128,7 +133,13 @@ const byPort = new Map();
 let foreign = 0;
 let unmatched = 0;
 let newest = 0;
+let older = 0;
+const since = now.getTime() - DAYS * 86_400_000;
 for (const e of entries) {
+  if (!(Date.parse(e.start) >= since)) {
+    older++;
+    continue;
+  }
   const pv = e.port_visit ?? {};
   const anc = pv.intermediateAnchorage ?? pv.startAnchorage;
   if (!anc || typeof anc.lat !== 'number') continue;
@@ -176,17 +187,18 @@ const data = {
     `port within ${MATCH_KM} km by India Monitor. visits7d = visits that started in the ${COUNT_DAYS} days up to dataUntil. ` +
     'complete = false: not all pages were read, do not show.',
   sample: false,
-  complete,
+  complete: complete && !testRun,
+  test: testRun || undefined,
   generatedAt: new Date(now.getTime() + 5.5 * 3600_000).toISOString().replace(/\.\d+Z$/, '+05:30'),
   dataUntil: newest ? iso(newest) : null,
   source: SOURCE,
-  counts: { asked: total, read: entries.length, otherCountries: foreign, notMatched: unmatched },
+  counts: { asked: total, read: entries.length, startedBefore: older, otherCountries: foreign, notMatched: unmatched },
   ports: out,
 };
-if (complete && entries.length === 0) throw new Error('GFW gave no port visits: keeping the old file');
+if (complete && byPort.size === 0) throw new Error('No recent port visits matched our ports: keeping the old file');
 writeFileSync(outFile, JSON.stringify(data) + '\n');
 console.log(
   `Port visits: read ${entries.length} of ${total ?? '?'} (${complete ? 'all' : 'NOT all'} pages); ` +
-    `${foreign} at other countries' ports, ${unmatched} not near our ports; ${byPort.size} ports with visits. ` +
+    `${older} started before the ${DAYS} days, ${foreign} at other countries' ports, ${unmatched} not near our ports; ${byPort.size} ports with visits. ` +
     `Wrote ${decodeURIComponent(outFile.pathname)}`,
 );
