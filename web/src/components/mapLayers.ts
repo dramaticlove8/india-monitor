@@ -104,7 +104,8 @@ export const MAP_LAYERS: MapLayer[] = [
     name: { en: 'Heavy industry', hi: 'भारी उद्योग' },
     about: { en: 'Big steel, cement and chemical plants: fixed places, not live', hi: 'बड़े इस्पात, सीमेंट और रसायन संयंत्र: तय जगहें, लाइव नहीं' } },
 
-  { id: 'business', group: 'economy', ready: false, colour: '#facc15',
+  // business news layer (businessLayer.ts): reads stories.json
+  { id: 'business', group: 'economy', ready: true, colour: '#facc15',
     name: { en: 'Business news', hi: 'कारोबार की ख़बरें' },
     about: { en: 'Company and industry news by place', hi: 'जगह के हिसाब से कंपनी और उद्योग की ख़बरें' } },
   { id: 'prices', group: 'economy', ready: false, colour: '#fb923c',

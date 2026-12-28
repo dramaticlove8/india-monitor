@@ -544,6 +544,19 @@ const STRINGS = {
     hi: 'नक़्शे पर बने रास्ते, लाइव बहाव नहीं। पाइपलाइन किन राज्यों से गुज़रती है, यह India Monitor ने स्रोत के रास्तों से निकाला है, जो अनुमानित हो सकते हैं।',
   },
   grLoadError: { en: 'Pipeline data could not be loaded.', hi: 'पाइपलाइन का डेटा लोड नहीं हो सका।' },
+
+  // ---- Business news layer (components/businessLayer.ts)
+  bizLayer: { en: 'Business news', hi: 'कारोबार की ख़बरें' },
+  bizKeyTile: { en: 'Business and economy stories in the state (number)', hi: 'राज्य में कारोबार और अर्थव्यवस्था की ख़बरें (संख्या)' },
+  bizOne: { en: 'business story', hi: 'कारोबार की ख़बर' },
+  bizMany: { en: 'business stories', hi: 'कारोबार की ख़बरें' },
+  bizNational: { en: 'Across India:', hi: 'पूरे भारत से:' },
+  bizNone: { en: 'No business or economy stories in the last 7 days.', hi: 'पिछले 7 दिनों में कारोबार या अर्थव्यवस्था की कोई ख़बर नहीं।' },
+  bizSample: { en: 'Shown only with real news.', hi: 'सिर्फ़ असली ख़बरों के साथ दिखता है।' },
+  bizNote: {
+    en: 'Business and economy stories from this site’s news sources, last 7 days. Headlines exactly as each source wrote them, with its link.',
+    hi: 'इस साइट के ख़बर स्रोतों से कारोबार और अर्थव्यवस्था की ख़बरें, पिछले 7 दिन। हर शीर्षक वैसा ही जैसा स्रोत ने लिखा, उसके लिंक के साथ।',
+  },
 } satisfies Record<string, Bilingual>;
 
 export type StringKey = keyof typeof STRINGS;

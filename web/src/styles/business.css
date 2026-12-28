@@ -1,0 +1,30 @@
+/* Business news layer (components/businessLayer.ts). Map colours: the map is dark in both themes. */
+.biz { cursor: pointer; outline: none; }
+.biz__box { fill: #facc15; stroke: #111111; stroke-width: 1.5; }
+.biz__n { font-size: 9px; font-weight: 800; fill: #111111; pointer-events: none; font-family: system-ui, sans-serif; }
+.biz:hover .biz__box, .biz:focus-visible .biz__box, .biz.is-active .biz__box { fill: #fde68a; stroke: #ffffff; }
+
+/* Key, "across India" list and note under the map */
+.livemap__biz {
+  margin: 0; padding: 0.5rem 1rem 0; display: flex; flex-wrap: wrap; align-items: center; gap: 0.3rem 1rem;
+  font-size: 0.74rem; color: var(--m-muted);
+}
+.livemap__biz[hidden] { display: none; }
+.livemap__biz ul { list-style: none; margin: 0; padding: 0; }
+.livemap__biz > ul { display: flex; flex-wrap: wrap; gap: 0.3rem 1rem; }
+.livemap__biz > ul li { display: inline-flex; align-items: center; gap: 0.35rem; }
+.livemap__biz > ul li svg { width: 14px; height: 14px; flex: none; overflow: visible; }
+.livemap__bizhead { font-weight: 700; }
+.livemap__biznat { flex-basis: 100%; }
+.livemap__bizsub { margin: 0.15rem 0; font-weight: 600; color: #d4d4d4; }
+.livemap__bizempty { margin: 0; }
+.livemap__biznote { flex-basis: 100%; margin: 0; font-size: 0.78rem; color: #b5b5b5; }
+
+/* A story line: headline, then the source link right next to it, then the time */
+.biz-list { display: grid; gap: 0.35rem; }
+.biz-list li { line-height: 1.4; }
+.biz-h { color: var(--m-text); }
+.biz-src { margin-left: 0.35rem; color: var(--m-dot); font-weight: 600; text-decoration: none; white-space: nowrap; }
+.biz-src:hover { text-decoration: underline; }
+.biz-time { margin-left: 0.35rem; color: var(--m-muted); white-space: nowrap; }
+.biz-list--card { list-style: none; margin: 0.3rem 0 0.5rem; padding: 0; font-size: 0.85rem; }
