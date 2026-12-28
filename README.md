@@ -45,6 +45,7 @@ india monitor/
     │       ├── ports.json     ← seaports for the Ports layer (made by `npm run ports` from OpenStreetMap; ODbL; don't edit)
     │       ├── outages.json   ← internet shutdowns and outages (see "Internet layer" below)
     │       ├── government.json ← recent state government press releases (see "Government updates layer" below)
+    │       ├── power.json     ← yesterday's electricity shortage by state (see "Power cuts layer")
     │       ├── oil-gas.json   ← oil and gas fields for the map (made by `npm run oilgas` from GEM; see "Oil & gas fields layer")
     │       ├── gas-routes.json ← gas, oil and LPG pipelines and LNG terminals (made by `npm run gasroutes` from GEM; see "Oil & gas pipelines layer")
     │       ├── industry.json  ← steel, cement and chemical plants (made by `npm run industry` from GEM; see "Heavy industry layer")
@@ -64,6 +65,7 @@ india monitor/
         │   ├── portsLayer.ts ← the Ports layer: anchor markers, card, key
         │   ├── internetLayer.ts ← the Internet layer: shaded states, icons, card, national notice
         │   ├── governmentLayer.ts ← the Government updates layer: notice icons, card, key (CSS in styles/government.css)
+        │   ├── powerCutsLayer.ts ← the Power cuts layer: dotted states, badges, card, key
         │   ├── oilGasLayer.ts ← the Oil & gas fields layer: markers, card, key
         │   ├── gasRoutesLayer.ts ← the Oil & gas pipelines layer: lines, terminals, card, key, state panel
         │   ├── industryLayer.ts ← the Heavy industry layer: plant signs, names, card, key (CSS in styles/industry.css)
@@ -80,7 +82,7 @@ The `pipeline/` folder next to `web/` holds the small programs that fetch offici
 
 `earthquakes.mjs` gets recent earthquakes in and around India from the USGS feed on every run (every 30 minutes); `earthquakes.json` is kept on the `data` branch too. Source and its terms: `docs/earthquake-sources.md`.
 
-Code: https://github.com/dramaticlove8/india-monitor, licensed **AGPL-3.0**. The licence covers our own code only. Data from others keeps its own licence and credit: map data (udit-001/india-maps-data), Natural Earth, GeoNames (CC BY 4.0), MET Norway (CC BY 4.0), Global Energy Monitor (CC BY 4.0, oil and gas fields; gas pipelines and LNG terminals; steel, cement and chemical plants), SACHET/NDMA alerts, the LGD district list, OpenStreetMap (ports and railways; `web/public/data/ports.json` and the railway parts of `rail.json` are published under the ODbL, the same licence as their OSM source), OurAirports (public domain, airports), SFLC.in's Internet Shutdowns Tracker (CC BY-NC-SA 4.0, so `outages.json` is CC BY-NC-SA 4.0 too) and Cloudflare Radar (CC BY-NC 4.0), Open-Meteo (CC BY 4.0, sea forecast at ports; free plan for non-commercial use only), Global Fishing Watch (CC BY-NC 4.0, ship visits at ports; non-commercial use only), the Ministry of Ports, Shipping and Waterways (port names and yearly cargo) and PIB (Hindi port names).
+Code: https://github.com/dramaticlove8/india-monitor, licensed **AGPL-3.0**. The licence covers our own code only. Data from others keeps its own licence and credit: map data (udit-001/india-maps-data), Natural Earth, GeoNames (CC BY 4.0), MET Norway (CC BY 4.0), Global Energy Monitor (CC BY 4.0, oil and gas fields; gas pipelines and LNG terminals; steel, cement and chemical plants), SACHET/NDMA alerts, the LGD district list, OpenStreetMap (ports and railways; `web/public/data/ports.json` and the railway parts of `rail.json` are published under the ODbL, the same licence as their OSM source), OurAirports (public domain, airports), SFLC.in's Internet Shutdowns Tracker (CC BY-NC-SA 4.0, so `outages.json` is CC BY-NC-SA 4.0 too) and Cloudflare Radar (CC BY-NC 4.0), Open-Meteo (CC BY 4.0, sea forecast at ports; free plan for non-commercial use only), Global Fishing Watch (CC BY-NC 4.0, ship visits at ports; non-commercial use only), the Ministry of Ports, Shipping and Waterways (port names and yearly cargo), PIB (Hindi port names) and Vidyut PRAVAH, Ministry of Power (state power shortage; for information only).
 Earthquake data comes from the U.S. Geological Survey (public domain; credited on the map as USGS asks).
 Fire data comes from NASA FIRMS (NASA's open data policy; credited "NASA FIRMS" with the LANCE acknowledgement, as NASA asks).
 
@@ -176,6 +178,16 @@ Switch on **Government updates** in the Layers panel (group "Politics and societ
 - Each state with a source gets a small **purple notice icon** (a page with a folded corner) with the number of releases. A **hollow, dashed icon** means the source was checked but has nothing from the last 7 days. Tap one for a card listing the releases by date: **each headline exactly as the government published it**, linking to the official release. We never write a summary of our own and never translate.
 - Sources now (details and every source checked: `docs/government-sources.md`): **Tripura** (Department of Information and Cultural Affairs) and **Meghalaya** (Government Portal). Both allow reuse without asking, with credit. **PIB is not used**: its website refuses automated readers, and we never get around a block. MyGov bans bots, the Gazette has no list a job can read, and most other states ask for permission by email first. RBI is already in the News layer, so it is not repeated.
 - Data: `web/public/data/government.json`, written by `pipeline/government.mjs` every 3 hours and fetched only when someone switches the layer on.
+
+## Power cuts layer
+
+Switch on **Power cuts** in the Layers panel (under Transport and infrastructure). It shows **yesterday's electricity shortage in each state**, as the states reported it to the Ministry of Power.
+
+- **States with a shortage** get a yellow dot screen: denser = a bigger shortage at peak demand, as a share of what was needed (3 % or more, 1–3 %, under 1 %); a sparse dashed one = short over the day but not at the peak. Dots, not a flat fill, so the layer still reads where it overlaps the Internet layer. A small badge (bolt + peak %) sits in the state where there is room; it never covers a name or another marker.
+- **Tap a state or badge** for the day, the peak shortage (MW and %), the energy not supplied over the day (MU and %), a link to the state's Vidyut PRAVAH page and the credit. Under the map: the All India figures, the biggest shortages (tap to open), how many states reported none, and which have no figures (Andaman & Nicobar, Lakshadweep, Ladakh, and Dadra & Nagar Haveli and Daman & Diu have no page at the source).
+- **What it is not:** it does not say where in a state, for how long, or why the power was off, and local breakdowns are not included. The card says so.
+- Source (details: `docs/power-cut-sources.md`): **Vidyut PRAVAH**, Ministry of Power (no licence on the site, only a "for information only" disclaimer; the owner agreed to use it with credit). Grid-India's daily PSP reports need written consent and are not used; CEA's monthly figures on data.gov.in end in January 2024.
+- Data: `web/public/data/power.json`, written by `pipeline/power.mjs` once a day (it stops at once when the file already has yesterday; a partial read is retried every 3 hours at most; 4 seconds between pages) and fetched only when someone switches the layer on.
 
 ## Oil & gas fields layer
 

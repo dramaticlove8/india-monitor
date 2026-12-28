@@ -1,0 +1,81 @@
+{
+ "sample": false,
+ "generatedAt": "2026-12-28T15:30:00.000Z",
+ "checkedAt": "2026-12-28T15:30:00.000Z",
+ "forDate": "2026-12-27",
+ "complete": false,
+ "source": {
+  "name": "Vidyut PRAVAH, Ministry of Power, Government of India",
+  "url": "https://vidyutpravah.in/",
+  "note": "Peak demand shortage and energy shortage as reported by the states. For information only."
+ },
+ "india": {
+  "peakMW": 943,
+  "peakPct": 0.5,
+  "energyMU": 45,
+  "energyPct": 1
+ },
+ "noPage": [
+  "AN",
+  "LD",
+  "LA",
+  "DH"
+ ],
+ "failed": [
+  "HP",
+  "DL",
+  "AS",
+  "RJ",
+  "CG",
+  "MP",
+  "MH",
+  "TS",
+  "AP",
+  "PY",
+  "UK",
+  "JH",
+  "TN",
+  "PB",
+  "KA",
+  "WB",
+  "TR",
+  "SK",
+  "NL",
+  "MZ",
+  "MN",
+  "ML",
+  "JK",
+  "HR",
+  "GA",
+  "GJ",
+  "CH",
+  "BR",
+  "AR"
+ ],
+ "states": [
+  {
+   "code": "UP",
+   "peakMW": 850,
+   "peakPct": 3.7,
+   "energyMU": 9.8,
+   "energyPct": 2,
+   "url": "https://vidyutpravah.in/state-data/uttar-pradesh"
+  },
+  {
+   "code": "OD",
+   "peakMW": 0,
+   "peakPct": 0,
+   "energyMU": 1,
+   "energyPct": 0.9,
+   "url": "https://vidyutpravah.in/state-data/Odisha"
+  },
+  {
+   "code": "KL",
+   "peakMW": 0,
+   "peakPct": 0,
+   "energyMU": 0,
+   "energyPct": 0,
+   "url": "https://vidyutpravah.in/state-data/kerala"
+  }
+ ]
+}

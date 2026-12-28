@@ -474,6 +474,42 @@ const STRINGS = {
   ogPerYear: { en: 'a year', hi: 'प्रति वर्ष' },
   ogFigNote: { en: 'Figures as given by GEM. The year is shown where GEM gives one; older figures may have changed since.', hi: 'आंकड़े GEM के अनुसार। जहां GEM साल बताता है, वहां साल दिखाया गया है; पुराने आंकड़े अब बदल चुके हो सकते हैं।' },
 
+  // ---- Power cuts layer (components/powerCutsLayer.ts)
+  pwLayer: { en: 'Power cuts', hi: 'बिजली कटौती' },
+  pwHead: { en: 'Electricity shortage yesterday, as reported by the states', hi: 'कल बिजली की कमी, राज्यों के बताए अनुसार' },
+  pwFor: { en: 'For', hi: 'तारीख़' },
+  pwYesterday: { en: 'yesterday', hi: 'कल' },
+  pwPeak: { en: 'Short at peak demand', hi: 'सबसे ज़्यादा मांग (पीक) के समय कमी' },
+  pwEnergy: { en: 'Energy not supplied over the day', hi: 'पूरे दिन में जो बिजली नहीं मिल सकी' },
+  pwOfNeed: { en: '{p} of what was needed', hi: 'ज़रूरत का {p}' },
+  pwKeyHigh: { en: '3 % or more short at peak', hi: 'पीक पर 3 % या ज़्यादा कमी' },
+  pwKeyMid: { en: '1–3 % short at peak', hi: 'पीक पर 1–3 % कमी' },
+  pwKeyLow: { en: 'Under 1 % short at peak', hi: 'पीक पर 1 % से कम कमी' },
+  pwKeyEnergy: { en: 'Short over the day only', hi: 'सिर्फ़ दिन भर में कमी' },
+  pwIndia: { en: 'All India', hi: 'पूरा भारत' },
+  pwNone: { en: 'No state reported a shortage for this day.', hi: 'इस दिन किसी राज्य ने कमी नहीं बताई।' },
+  pwNoShortOne: { en: '1 state reported no shortage.', hi: '1 राज्य ने कोई कमी नहीं बताई।' },
+  pwNoShortCount: { en: '{n} states reported no shortage.', hi: '{n} राज्यों ने कोई कमी नहीं बताई।' },
+  pwNoData: { en: 'No figures for: {list}.', hi: 'इनके आंकड़े नहीं हैं: {list}।' },
+  pwNote: {
+    en: 'States report these figures to the Ministry of Power the next day. They show how much demand the state could not meet, which means supply to some users was cut, but not where in the state or for how long the power was off, and not why. Local breakdowns are not included.',
+    hi: 'राज्य ये आंकड़े अगले दिन बिजली मंत्रालय को बताते हैं। इनसे पता चलता है कि राज्य कितनी मांग पूरी नहीं कर सका, यानी कुछ उपभोक्ताओं की बिजली काटी गई; यह नहीं कि राज्य में कहां या कितनी देर बिजली गई, और न ही क्यों। स्थानीय ख़राबी इसमें शामिल नहीं है।',
+  },
+  pwCardNote: {
+    en: 'As reported by the state. It does not say where in the state, for how long, or why.',
+    hi: 'राज्य के बताए अनुसार। इसमें यह नहीं है कि राज्य में कहां, कितनी देर, या क्यों।',
+  },
+  pwOld: { en: 'These figures are more than 2 days old.', hi: 'ये आंकड़े 2 दिन से ज़्यादा पुराने हैं।' },
+  pwSource: { en: 'Source', hi: 'स्रोत' },
+  pwCredit: {
+    en: 'Vidyut PRAVAH, Ministry of Power, Government of India (figures as reported by the states; for information only)',
+    hi: 'विद्युत प्रवाह, बिजली मंत्रालय, भारत सरकार (राज्यों के बताए आंकड़े; सिर्फ़ जानकारी के लिए)',
+  },
+  pwStatePage: { en: 'This state on Vidyut PRAVAH', hi: 'विद्युत प्रवाह पर यह राज्य' },
+  pwLoading: { en: 'Loading power shortage figures…', hi: 'बिजली की कमी के आंकड़े लोड हो रहे हैं…' },
+  pwLoadError: { en: 'Power shortage figures could not be loaded. Try again later.', hi: 'बिजली की कमी के आंकड़े लोड नहीं हो सके। बाद में फिर कोशिश करें।' },
+  pwTop: { en: 'Biggest shortages', hi: 'सबसे ज़्यादा कमी' },
+
   // ---- Gas pipelines & LNG layer (components/gasRoutesLayer.ts)
   grLayer: { en: 'Oil & gas pipelines', hi: 'तेल और गैस पाइपलाइन' },
   grNotLive: { en: 'Mapped routes, not live', hi: 'नक़्शे पर रास्ते, लाइव नहीं' },

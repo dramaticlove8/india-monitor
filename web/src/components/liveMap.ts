@@ -29,6 +29,7 @@ import { createPowerPlantsLayer, powerPlantsShell } from './powerPlantsLayer'; /
 import { coalShell, createCoalLayer } from './coalLayer'; // coal mines & terminals layer
 import { createRailLayer, railShell } from './railLayer'; // railways and flights layer
 import { createRoadsLayer, roadsShell } from './roadsLayer'; // roads and highways layer
+import { createPowerLayer, powerShell } from './powerCutsLayer'; // power cuts layer
 import { currentQuakes, loadQuakes, quakePop, quakeSvg, quakeTip, quakesLegend, quakesSourceLine, type Quake, type QuakesData } from './quakeLayer';
 
 // Interactive dark map of India, in the spirit of World Monitor.
@@ -167,6 +168,7 @@ export function liveMapShell(data: AppData, lang: Lang): string {
       ${coalShell(lang) /* coal mines & terminals layer */}
       ${railShell(lang) /* railways and flights layer */}
       ${roadsShell(lang) /* roads and highways layer */}
+      ${powerShell(lang) /* power cuts layer */}
       <div class="livemap__wx livemap__eq" hidden>
         <div class="livemap__eqkey">${quakesLegend(lang)}</div>
         <p class="livemap__wxsrc livemap__eqsrc"></p>
@@ -618,6 +620,8 @@ export async function mountLiveMap(
   const rail = createRailLayer({ section, svgEl, project, lang, redraw: () => scheduleUpdate() }); // railways and flights layer
   // ---- roads and highways layer (roadsLayer.ts): highway lines under everything, pipelines included
   const roads = createRoadsLayer({ section, svgEl, project, lang, redraw: () => scheduleUpdate() });
+  // ---- power cuts layer (powerCutsLayer.ts): states shaded by yesterday's shortage, badges where there is room
+  const power = createPowerLayer({ section, svgEl, features, path, lang, redraw: () => scheduleUpdate(), openPop: (html, el) => { hideTip(); clearActive(); pop.innerHTML = html; pop.hidden = false; pop.querySelector<HTMLButtonElement>('.pop__close')!.focus(); el?.classList.add('is-active'); } }); // power cuts layer
 
   // ---- earthquakes (quakeLayer.ts): earthquakes.json is fetched the first time the layer is switched on.
   // Older quakes are drawn first, so the newest sit on top. Redrawn every minute, so
@@ -1123,6 +1127,7 @@ export async function mountLiveMap(
 
     coal.place({ toScreen, scale, viewW, viewH, k, taken, dotBoxes, own: new BoxGrid() }); // coal mines & terminals layer: after all names and markers
     roads.placeNames({ k, taken, dotBoxes }); // roads and highways layer: road number signs
+    power.place({ toScreen, scale, viewW, viewH, taken, dotBoxes }); // power cuts layer: badges, only in free room
 
     // Fire circles (fires layer): last of all, so names and every other marker win the room.
     fires.place({ toScreen, scale, viewW, viewH, k, taken, dotBoxes, own: new BoxGrid() });
@@ -1182,6 +1187,7 @@ export async function mountLiveMap(
   coal.sync(); // coal mines & terminals layer
   rail.sync(); // railways and flights layer
   roads.sync(); // roads and highways layer
+  power.sync(); // power cuts layer
   ensureQuakes();
   bindLayersControl(section, () => {
     ensureWeather();
@@ -1198,6 +1204,7 @@ export async function mountLiveMap(
     coal.sync(); // coal mines & terminals layer
     rail.sync(); // railways and flights layer
     roads.sync(); // roads and highways layer
+    power.sync(); // power cuts layer
     ensureQuakes();
     applyLayers(section);
     scheduleUpdate();
@@ -1226,6 +1233,7 @@ export async function mountLiveMap(
     if (!html) html = coal.tip(target); // coal mines & terminals layer
     if (!html) html = rail.tip(target); // railways and flights layer
     if (!html) html = roads.tip(target); // roads and highways layer
+    if (!html) html = power.tip(target); // power cuts layer
     if (!html) html = fires.tip(target, e.clientX, e.clientY); // fires layer
     if (html) {
       // station dot
@@ -1348,6 +1356,8 @@ export async function mountLiveMap(
       rd.el?.classList.add('is-active');
       return;
     }
+    const pw = power.card(target); // power cuts layer
+    if (pw) { hideTip(); clearActive(); pop.innerHTML = pw.html; pop.hidden = false; pop.querySelector<HTMLButtonElement>('.pop__close')!.focus(); pw.el?.classList.add('is-active'); return; } // power cuts layer
     const fi = fires.card(target, at); // fires layer
     if (fi) {
       hideTip();

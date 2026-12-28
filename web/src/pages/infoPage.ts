@@ -179,6 +179,27 @@ const PAGES: Record<string, Info> = {
           },
         ],
       },
+      // ---- Power cuts layer (Vidyut PRAVAH)
+      {
+        heading: { en: 'Power cuts', hi: 'बिजली कटौती' },
+        items: [
+          {
+            name: 'Vidyut PRAVAH, Ministry of Power, Government of India',
+            url: 'https://vidyutpravah.in/',
+            terms: 'https://vidyutpravah.in/',
+            what: {
+              en: 'Yesterday’s electricity shortage in each state: how much was short at peak demand (MW) and over the day (MU), as the states report it. Read once a day. The site’s own terms are a disclaimer: for information only, no guarantee.',
+              hi: 'हर राज्य में कल बिजली की कमी: पीक मांग के समय कितनी कमी रही (MW) और पूरे दिन में (MU), जैसा राज्य बताते हैं। दिन में एक बार पढ़ा जाता है। साइट की अपनी शर्त एक अस्वीकरण है: सिर्फ़ जानकारी के लिए, कोई गारंटी नहीं।',
+            },
+          },
+        ],
+        paragraphs: [
+          {
+            en: 'Grid-India’s daily power supply reports are not used or linked, because its website policy needs written consent first. The Central Electricity Authority’s monthly figures on data.gov.in end in January 2024, so they are too old for this map.',
+            hi: 'ग्रिड-इंडिया की रोज़ की बिजली आपूर्ति रिपोर्ट न इस्तेमाल की जाती है न उसका लिंक दिया जाता है, क्योंकि उसकी वेबसाइट नीति में पहले लिखित अनुमति ज़रूरी है। data.gov.in पर केंद्रीय विद्युत प्राधिकरण के मासिक आंकड़े जनवरी 2024 पर ख़त्म होते हैं, इसलिए वे इस नक़्शे के लिए बहुत पुराने हैं।',
+          },
+        ],
+      },
       // ---- Earthquakes layer (USGS)
       {
         heading: { en: 'Earthquakes', hi: 'भूकंप' },

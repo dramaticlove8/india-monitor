@@ -1,0 +1,74 @@
+/* Power cuts layer (components/powerCutsLayer.ts).
+   The map box is dark in both themes (rule 9), so these colours are fixed.
+   Yellow (#fde047) is this layer's own; states get a dot screen, not a flat fill,
+   so they stay readable under or over the Internet layer's shading. */
+.livemap { --pw: #fde047; --pw-ink: #1a1500; }
+
+/* States: dots in map units, so they grow with zoom like the state itself. */
+.pw-dot { fill: var(--pw, #fde047); }
+.pw-st { stroke: var(--pw, #fde047); stroke-width: 1.2; stroke-opacity: 0.75; vector-effect: non-scaling-stroke; cursor: pointer; outline: none; }
+.pw-st--high { fill: url(#pw-dots-high); stroke-width: 1.6; stroke-opacity: 1; }
+.pw-st--mid { fill: url(#pw-dots-mid); }
+.pw-st--low { fill: url(#pw-dots-low); stroke-opacity: 0.6; }
+.pw-st--energy { fill: url(#pw-dots-energy); stroke-dasharray: 3 3; stroke-opacity: 0.55; }
+.pw-st:hover, .pw-st:focus-visible, .pw-st.is-active { stroke: #ffffff; stroke-width: 2.4; stroke-opacity: 1; stroke-dasharray: none; }
+
+/* Badges: bolt + figure, fixed screen size */
+.pw-b { cursor: pointer; }
+.pw-b__bg { fill: #0a0a0a; stroke: var(--pw, #fde047); stroke-width: 1.3; }
+.pw-b--high .pw-b__bg { fill: var(--pw, #fde047); }
+.pw-b--energy .pw-b__bg { stroke-dasharray: 2 2; }
+.pw-bolt { fill: var(--pw, #fde047); }
+.pw-b--high .pw-bolt { fill: var(--pw-ink, #1a1500); }
+.pw-b__t { font-size: 10px; font-weight: 700; fill: var(--pw, #fde047); pointer-events: none; }
+.pw-b--high .pw-b__t { fill: var(--pw-ink, #1a1500); }
+.pw-b:hover .pw-b__bg { stroke: #ffffff; }
+
+/* Key, figures and source under the map (inside the always-dark map box) */
+.livemap__pw {
+  margin: 0; padding: 0.5rem 1rem 0; display: flex; flex-wrap: wrap; align-items: center; gap: 0.3rem 1rem;
+  font-size: 0.74rem; color: var(--m-muted);
+}
+.livemap__pw[hidden] { display: none; }
+.livemap__pw ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0.3rem 1rem; }
+.livemap__pw li { display: inline-flex; align-items: center; gap: 0.35rem; }
+.livemap__pw li svg { width: 14px; height: 14px; flex: none; overflow: visible; }
+.livemap__pwhead { flex-basis: 100%; font-weight: 700; color: var(--pw, #fde047); }
+.livemap__pwbody { flex-basis: 100%; display: grid; gap: 0.25rem; }
+.livemap__pwbody p { margin: 0; }
+.livemap__pwbody b { color: var(--m-text); }
+.livemap__pwday strong, .livemap__pwindia strong { color: var(--m-text); }
+.livemap__pwold { color: #fca5a5; font-weight: 600; }
+.livemap__pwnote { flex-basis: 100%; margin: 0; font-size: 0.78rem; color: #b5b5b5; }
+.livemap__pwsrc { flex-basis: 100%; margin: 0; }
+.livemap__pw a { color: var(--pw, #fde047); text-decoration: none; }
+.livemap__pw a:hover { text-decoration: underline; }
+.livemap__pwtop { display: flex; flex-wrap: wrap; align-items: center; gap: 0.3rem 0.4rem; }
+.livemap__pwtop strong { color: var(--m-text); margin-right: 0.2rem; }
+.livemap__pwrow {
+  display: inline-flex; align-items: center; gap: 0.35rem; min-height: 28px; padding: 0.15rem 0.55rem;
+  font: inherit; color: var(--m-text); background: transparent; border: 1px solid var(--m-line); border-radius: 999px; cursor: pointer;
+}
+.livemap__pwrow:hover, .livemap__pwrow:focus-visible { border-color: var(--pw, #fde047); outline: none; }
+
+/* Key swatches: the same dot screens, drawn with CSS */
+.pw-key { stroke: var(--pw, #fde047); stroke-width: 1.2; fill: #0a0a0a; }
+.pw-key--high { fill: rgb(253 224 71 / 70%); }
+.pw-key--mid { fill: rgb(253 224 71 / 45%); }
+.pw-key--low { fill: rgb(253 224 71 / 25%); }
+.pw-key--energy { fill: rgb(253 224 71 / 12%); stroke-dasharray: 2 2; }
+.pw-sw { width: 10px; height: 10px; border-radius: 2px; border: 1px solid var(--pw, #fde047); flex: none; }
+.pw-sw--high { background: rgb(253 224 71 / 70%); }
+.pw-sw--mid { background: rgb(253 224 71 / 45%); }
+.pw-sw--low { background: rgb(253 224 71 / 25%); }
+.pw-sw--energy { background: rgb(253 224 71 / 12%); border-style: dashed; }
+
+/* Card */
+.pw-chip { display: inline-block; padding: 0.05rem 0.5rem; border-radius: 999px; font-size: 0.72rem; font-weight: 700; border: 1px solid var(--pw, #fde047); color: var(--pw, #fde047); }
+.pw-chip--high { background: var(--pw, #fde047); color: var(--pw-ink, #1a1500); }
+.pw-figs { margin: 0.3rem 0; display: grid; gap: 0.1rem; font-size: 0.82rem; }
+.pw-figs dt { color: var(--m-muted); }
+.pw-figs dd { margin: 0 0 0.25rem; }
+.pw-figs b { color: var(--m-text); }
+.pw-card-note { font-size: 0.76rem; color: #b5b5b5; }
+.pw-card-src { font-size: 0.72rem; color: var(--m-muted); margin-top: 0.35rem; }

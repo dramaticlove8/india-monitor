@@ -216,3 +216,20 @@ GFW_TOKEN=… node pipeline/port-visits.mjs [--pages N] [--limit N]
 
 Test on a saved answer (no token needed): `node pipeline/port-visits.mjs --offline C:\path\to\answer.json --out C:\path\to\copy.json`
 
+
+## power.mjs
+
+Yesterday's electricity shortage in each state → `web/public/data/power.json`. Source and why: [docs/power-cut-sources.md](../docs/power-cut-sources.md).
+
+```powershell
+node pipeline/power.mjs
+```
+
+1. Stops at once if `power.json` already has every state for yesterday (India date). A partial or failed read is tried again at most every 3 hours. `--force` reads anyway.
+2. Reads the **Vidyut PRAVAH** (Ministry of Power) home page for the All India figures and the page's date, then the 32 state pages, 4 seconds apart, with a User-Agent that names this project. About 33 small HTML pages a day.
+3. Copies each state's "Shortage for yesterday" exactly as given: during peak (MW, % of requirement) and energy (MU, %). The only thing worked out is the day: the page's own date minus one.
+4. A state page that fails keeps last run's figures only if they are for the same day; otherwise the state is left out and listed in `failed`. If the home page fails, the job stops with an error and the last file is kept.
+
+Runs on every workflow run but does real work once a day. Grid-India's daily PSP report is not used: its website policy needs written consent first.
+
+Test on saved pages (`home.html` and `<slug>.html`, for example `uttar-pradesh.html`): `node pipeline/power.mjs --offline C:\path\to\pages --out C:\path\to\copy.json`
