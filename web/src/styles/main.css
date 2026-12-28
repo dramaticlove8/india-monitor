@@ -969,3 +969,28 @@ a { color: inherit; }
 .netc--old { border-left-color: #6b6b6b; }
 .livemap__pop .netc__old { font-size: 0.78rem; color: #fcd34d; }
 .netc-list { max-height: 46vh; overflow-y: auto; }
+
+/* Weather: rain map (districts by rain expected in the next 24 h; IMD rainfall categories) and 3-day outlook */
+.wxr-d { stroke: none; pointer-events: none; }
+.wxr-d--vlight { fill: rgb(125 211 252 / 18%); }
+.wxr-d--light { fill: rgb(56 189 248 / 34%); }
+.wxr-d--moderate { fill: rgb(37 99 235 / 50%); }
+.wxr-d--heavy { fill: rgb(29 78 216 / 66%); }
+.wxr-d--vheavy { fill: rgb(124 58 237 / 72%); }
+.wxr-d--extreme { fill: rgb(192 38 211 / 80%); }
+.livemap__wxrain { flex-basis: 100%; display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem 1rem; margin-top: 0.3rem; }
+.livemap__wxrain[hidden] { display: none; }
+.livemap__wxrain ul { flex-basis: 100%; }
+.livemap__wxrain .livemap__wxhint { flex-basis: 100%; }
+.livemap__wxrange { color: #9a9a9a; font-size: 0.78rem; }
+.livemap__wxrainbtn {
+  font: inherit; font-size: 0.85rem; font-weight: 600; color: #e5e5e5; background: #1c1c1c;
+  border: 1px solid #3a3a3a; border-radius: 999px; padding: 0.35rem 0.8rem; min-height: 36px; cursor: pointer;
+}
+.livemap__wxrainbtn[aria-pressed="true"] { background: #1e3a8a; border-color: #3b82f6; color: #ffffff; }
+.livemap__wxrainbtn:focus-visible { outline: 2px solid #ffffff; outline-offset: 2px; }
+.wx3__head { margin: 0.6rem 0 0.25rem; font-size: 0.85rem; }
+.wx3 { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.2rem; }
+.wx3 li { display: grid; grid-template-columns: 6rem 16px 1fr auto; align-items: center; gap: 0.5rem; font-size: 0.85rem; }
+.wx3 svg { width: 16px; height: 16px; }
+.wx3__rain { color: #7dd3fc; min-width: 3.6rem; text-align: right; }

@@ -14,7 +14,7 @@ import { internetLayer } from './internetLayer';
 import { governmentLayer, governmentShell } from './governmentLayer'; // government updates layer
 import { MAP_LAYERS, bindLayersControl, layerOn, layersControl } from './mapLayers';
 import {
-  BADGE, activeWarnings, badgeSvg, badgeWidth, isStale, levelRank, loadWeather, topLevel, warnLegend, warnPop,
+  BADGE, activeWarnings, badgeSvg, badgeWidth, isStale, levelRank, loadWeather, rainBand, rainControl, topLevel, warnLegend, warnPop,
   warnSourceLine, warnTip,
   wxLegend, wxPop, wxSourceLine, wxTip,
 } from './weatherLayer';
@@ -153,6 +153,7 @@ export function liveMapShell(data: AppData, lang: Lang): string {
       <div class="livemap__wx" hidden>
         <div class="livemap__wxwarn" hidden></div>
         ${wxLegend(lang)}
+        <div class="livemap__wxrain" hidden></div>
         <p class="livemap__wxsrc"></p>
       </div>
       <div class="livemap__wx livemap__ports" hidden>
@@ -516,13 +517,13 @@ export async function mountLiveMap(
     const index = new Map(dist.labels.map(([name, st], i) => [`${st}|${name}`, i]));
     const items: CityWeather[] = [];
     const shapes: { f: Feature<Geometry>; c: CityWeather }[] = [];
-    for (const [st, name, tempC, minC, maxC, condition, rainMm, humidity, windKph, windDir] of d.districts) {
+    for (const [st, name, tempC, minC, maxC, condition, rainMm, humidity, windKph, windDir, rain24Mm, days] of d.districts) {
       const i = index.get(`${st}|${name}`);
       if (i === undefined) continue;
       const [, , lon, lat] = dist.labels[i];
       const state = getState(st);
       const c: CityWeather = {
-        name: { en: name, hi: name }, lat, lon, tier: 3, tempC, minC, maxC, condition, rainMm, humidity, windKph, windDir,
+        name: { en: name, hi: name }, lat, lon, tier: 3, tempC, minC, maxC, condition, rainMm, humidity, windKph, windDir, rain24Mm, days,
         place: `${t('wxDistrictOf', lang)} · ${state ? pick(state.name, lang) : st}`,
       };
       items.push(c);
@@ -530,6 +531,29 @@ export async function mountLiveMap(
     }
     return { items, shapes };
   }
+
+  // ---- rain map: districts coloured by rain expected in the next 24 hours (off until switched on)
+  let rainOn = false;
+  function drawRain() {
+    const box = section.querySelector<HTMLElement>('.livemap__wxrain')!;
+    const hasRain = wxDistricts.some((x) => x.c.rain24Mm != null);
+    box.hidden = !hasRain;
+    if (hasRain) box.innerHTML = rainControl(rainOn, lang);
+    const g = svgEl.querySelector<SVGGElement>('.layer-weather .wxr');
+    if (!g) return;
+    g.innerHTML = rainOn
+      ? wxDistricts
+        .map(({ f, c }) => ({ f, band: rainBand(c.rain24Mm ?? 0) }))
+        .filter(({ band }) => band !== 'none')
+        .map(({ f, band }) => `<path class="wxr-d wxr-d--${band}" d="${path(f) ?? ''}"></path>`)
+        .join('')
+      : '';
+  }
+  section.addEventListener('click', (e) => {
+    if (!(e.target as HTMLElement).closest('[data-wxrain]')) return;
+    rainOn = !rainOn;
+    drawRain();
+  });
 
   function ensureWeather() {
     if (!layerOn.weather || weatherRequested) return;
@@ -549,7 +573,7 @@ export async function mountLiveMap(
         const items = wxItems.map((c, i) => ({ c, i, w: badgeWidth(c), xy: project(c.lon, c.lat) }));
         const layerG = svgEl.querySelector<SVGGElement>('.layer-weather')!;
         // Warned districts first (underneath), badges on top.
-        layerG.innerHTML = `<g class="wxw"></g><g class="wxb">${items.map(({ c, i, w }) => badgeSvg(c, i, w, stale, lang)).join('')}</g>`;
+        layerG.innerHTML = `<g class="wxr"></g><g class="wxw"></g><g class="wxb">${items.map(({ c, i, w }) => badgeSvg(c, i, w, stale, lang)).join('')}</g>`;
         const els = layerG.querySelectorAll<SVGGElement>('.wx');
         badges = items
           .map(({ c, w, xy: [x, y] }, n) => ({
@@ -558,6 +582,7 @@ export async function mountLiveMap(
           }))
           .sort((a, b) => a.c.tier - b.c.tier); // capitals get room first
         section.querySelector('.livemap__wxsrc')!.innerHTML = wxSourceLine(d, lang);
+        drawRain();
         drawWarnings();
         scheduleUpdate();
       })

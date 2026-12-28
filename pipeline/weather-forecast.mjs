@@ -13,6 +13,9 @@
 // 3. From each forecast takes: temperature, humidity, wind (speed + where it comes from)
 //    and sky right now; rain expected in the next 6 hours; and the high and low of the
 //    next 24 hours (worked out by us from the hourly values, so the card says so).
+//    Also, worked out by us: total rain in the next 24 hours (for the rain map) and a
+//    3-day outlook (today's remaining hours, tomorrow, the day after, by IST calendar day):
+//    low, high, total rain and the sky for the afternoon.
 // 4. Writes cities and districts into weather.json with sample: false, the source, the
 //    required credit ("Data from MET Norway", CC BY 4.0) and the time. Warnings and
 //    everything else in the file are kept.
@@ -44,6 +47,10 @@ if (!contact || !/^https:\/\/github\.com\/[\w.-]+\/[\w.-]+\/?$/.test(contact)) {
 const USER_AGENT = `IndiaMonitor-weather/0.1 ${contact.replace(/^https:\/\//, '').replace(/\/$/, '')}`;
 const outFile = opt('--out') ?? new URL('web/public/data/weather.json', ROOT);
 const limit = opt('--limit') ? Number(opt('--limit')) : Infinity;
+// --cache-only: test with the forecasts already in pipeline/.cache/met (no request at all);
+// "now" is then the time the cached forecasts were made, and the file is not changed.
+const cacheOnly = args.includes('--cache-only');
+let NOW = Date.now();
 
 const data = JSON.parse(readFileSync(outFile, 'utf8'));
 const districts = JSON.parse(readFileSync(DISTRICTS, 'utf8'));
@@ -58,7 +65,8 @@ async function forecast(lat, lon) {
   const lo = round2(lon).toFixed(2);
   const file = new URL(`${la}_${lo}.json`, CACHE);
   const cached = existsSync(file) ? JSON.parse(readFileSync(file, 'utf8')) : null;
-  if (cached && Date.parse(cached.expires) > Date.now()) return { body: cached.body, fetched: false };
+  if (cached && (cacheOnly || Date.parse(cached.expires) > Date.now())) return { body: cached.body, fetched: false };
+  if (cacheOnly) throw new Error('not in cache');
   const headers = { 'User-Agent': USER_AGENT, 'Accept-Encoding': 'gzip' };
   if (cached?.lastModified) headers['If-Modified-Since'] = cached.lastModified;
   await sleep(GAP_MS);
@@ -88,10 +96,56 @@ function condition(symbol = '') {
 const DIRS = ['N', 'NE', 'E', 'SE', 'S', 'SW', 'W', 'NW'];
 const compass = (deg) => DIRS[Math.round((((deg % 360) + 360) % 360) / 45) % 8];
 
+const IST_MS = 5.5 * 3600e3;
+/** The IST calendar day of a time, as YYYY-MM-DD. */
+const istDay = (ms) => new Date(ms + IST_MS).toISOString().slice(0, 10);
+const SKY_RANK = { clear: 0, partly: 1, haze: 2, cloudy: 3, fog: 4, rain: 5, snow: 6, thunder: 7 };
+
+/**
+ * Rain in each step, without counting any hour twice: MET Norway gives hourly steps
+ * (next_1_hours) for the first ~2.5 days, then 6-hourly steps (next_6_hours).
+ */
+function rainSteps(series) {
+  return series.map((e) => {
+    const t = Date.parse(e.time);
+    if (e.data.next_1_hours) return { t, h: 1, mm: e.data.next_1_hours.details?.precipitation_amount ?? 0 };
+    if (e.data.next_6_hours) return { t, h: 6, mm: e.data.next_6_hours.details?.precipitation_amount ?? 0 };
+    return null;
+  }).filter(Boolean);
+}
+const r1 = (v) => Math.round(v * 10) / 10;
+
+/** 3 days by IST calendar day: today's remaining hours, tomorrow, the day after. */
+function outlook(series, fromMs, days) {
+  const steps = rainSteps(series);
+  return days.map((day) => {
+    const temps = series.filter((e) => Date.parse(e.time) >= fromMs && istDay(Date.parse(e.time)) === day)
+      .map((e) => e.data.instant.details.air_temperature);
+    const rain = steps.filter((s) => s.t >= fromMs && istDay(s.t) === day).reduce((a, s) => a + s.mm, 0);
+    // Sky: the most significant sky between 11:30 and 17:30 IST (06–12 UTC).
+    const syms = series.filter((e) => Date.parse(e.time) >= fromMs && istDay(Date.parse(e.time)) === day)
+      .map((e) => ({ hUtc: new Date(e.time).getUTCHours(), c: condition(e.data.next_1_hours?.summary?.symbol_code ?? e.data.next_6_hours?.summary?.symbol_code) }));
+    // A day with rain (0.5 mm or more) shows its wettest sky, so the icon never says "clear" next to a rain amount.
+    const afternoon = syms.filter((x) => x.hUtc >= 6 && x.hUtc < 12);
+    const pickFrom = rain >= 0.5 || !afternoon.length ? syms : afternoon;
+    const sky = pickFrom.reduce((top, x) => (SKY_RANK[x.c] > SKY_RANK[top] ? x.c : top), pickFrom[0]?.c ?? 'clear');
+    if (!temps.length) return null;
+    return [Math.round(Math.min(...temps)), Math.round(Math.max(...temps)), r1(rain), sky];
+  });
+}
+
+/** Which 3 days the outlook covers: today unless less than 3 hours of it are left. */
+function outlookDays(now) {
+  const today = istDay(now);
+  const day = (n) => istDay(Date.parse(`${today}T12:00:00+05:30`) + n * 86400e3);
+  const leftToday = Date.parse(`${day(1)}T00:00:00+05:30`) - now;
+  return leftToday < 3 * 3600e3 ? [day(1), day(2), day(3)] : [today, day(1), day(2)];
+}
+
 /** The numbers our card shows, from one forecast. */
 function summarise(body) {
   const series = body?.properties?.timeseries ?? [];
-  const now = Date.now();
+  const now = NOW;
   // The latest entry not in the future (the forecast's "now").
   let i = series.findIndex((e) => Date.parse(e.time) > now);
   i = i <= 0 ? 0 : i - 1;
@@ -110,8 +164,11 @@ function summarise(body) {
     humidity: Math.round(d.relative_humidity),
     windKph: Math.round(d.wind_speed * 3.6),
     windDir: compass(d.wind_from_direction),
+    rain24Mm: r1(rainSteps(series).filter((s) => s.t >= Date.parse(cur.time) && s.t + s.h * 3600e3 <= Date.parse(cur.time) + 24 * 3600e3 + 1).reduce((a, s) => a + s.mm, 0)),
+    days: outlook(series, Date.parse(cur.time), DAYS),
   };
 }
+let DAYS = outlookDays(NOW);
 
 let fetchedCount = 0;
 let failed = 0;
@@ -122,6 +179,11 @@ async function get(lat, lon, what) {
   try {
     const { body, fetched } = await forecast(lat, lon);
     if (fetched) fetchedCount++;
+    if (cacheOnly && done === 1) {
+      // Pretend "now" is when the cached forecasts were made.
+      NOW = Date.parse(body.properties.meta.updated_at) + 30 * 60e3;
+      DAYS = outlookDays(NOW);
+    }
     return summarise(body);
   } catch (err) {
     failed++;
@@ -138,7 +200,7 @@ for (const c of data.cities) {
 const rows = [];
 for (const [name, st, lon, lat] of districts.labels) {
   const w = await get(lat, lon, `${name}, ${st}`);
-  if (w) rows.push([st, name, w.tempC, w.minC, w.maxC, w.condition, w.rainMm, w.humidity, w.windKph, w.windDir]);
+  if (w) rows.push([st, name, w.tempC, w.minC, w.maxC, w.condition, w.rainMm, w.humidity, w.windKph, w.windDir, w.rain24Mm, w.days]);
 }
 
 if (cities.length === 0 && rows.length === 0) {
@@ -146,27 +208,39 @@ if (cities.length === 0 && rows.length === 0) {
   process.exit(1);
 }
 // A partial test run (--limit) keeps the old file's other places, so it is never half real, half SAMPLE.
-if (limit !== Infinity) {
+if (limit !== Infinity || cacheOnly) {
+  if (cacheOnly && args.includes('--write-test')) {
+    // Local test file only (never committed by the job): same shape as a real run.
+    writeOut(true);
+    console.log('Cache-only test: wrote the file from cached forecasts.');
+    process.exit(0);
+  }
   console.log(`Test run: ${cities.length} cities, ${rows.length} districts fetched (${fetchedCount} new requests). File not changed.`);
   console.log(JSON.stringify({ city: cities[0], district: rows[0] }, null, 1));
   process.exit(0);
 }
 
-const ist = new Date(Date.now() + 5.5 * 3600e3).toISOString().slice(0, 19) + '+05:30';
+writeOut(false);
+console.log(`Wrote ${cities.length} cities and ${rows.length} districts (${fetchedCount} new requests to MET Norway, ${failed} failed).`);
+
+function writeOut() {
+const ist = new Date(NOW + 5.5 * 3600e3).toISOString().slice(0, 19) + '+05:30';
 data.sample = false;
 data.generatedAt = ist;
 data.source = { name: 'MET Norway', url: 'https://api.met.no/' };
 data.credit = 'Data from MET Norway (CC BY 4.0)';
-data.highLowNote = 'High and low: worked out by India Monitor from MET Norway\'s hourly forecast for the next 24 hours (not the responsibility of MET Norway).';
+data.highLowNote = 'High and low, 24-hour rain and the 3-day outlook: worked out by India Monitor from MET Norway\'s forecast (not the responsibility of MET Norway).';
+data.outlookDays = DAYS;
 data.cities = cities;
 data.districts = rows;
 data._note = 'Weather for city badges and every map district, from MET Norway (pipeline/weather-forecast.mjs); do not edit by hand. '
   + 'cities: tempC now, minC/maxC = next 24 h low/high (worked out by us), condition (clear | partly | cloudy | haze | fog | rain | thunder | snow), rainMm = rain expected in the next 6 hours, humidity %, windKph, windDir (where the wind comes from). '
-  + 'districts: [state, district, tempC, minC, maxC, condition, rainMm, humidity, windKph, windDir]. '
+  + 'rain24Mm = rain expected in the next 24 hours; days = 3-day outlook for the dates in outlookDays (IST), each [minC, maxC, rainMm, condition] or null (worked out by us). '
+  + 'districts: [state, district, tempC, minC, maxC, condition, rainMm, humidity, windKph, windDir, rain24Mm, days]. '
   + 'warnings: official weather warnings copied exactly as issued (pipeline/weather-warnings.mjs); warningsSample says whether they are SAMPLE.';
 
 const { districts: dRows, ...rest } = data;
 let text = JSON.stringify(rest, null, 1);
 text = text.replace(/\n}$/, `,\n "districts": [\n${dRows.map((r) => `  ${JSON.stringify(r)}`).join(',\n')}\n ]\n}`);
 writeFileSync(outFile, text + '\n');
-console.log(`Wrote ${cities.length} cities and ${rows.length} districts (${fetchedCount} new requests to MET Norway, ${failed} failed).`);
+}

@@ -1,4 +1,4 @@
-import type { CityWeather, IssuedText, Lang, WarningLevel, WeatherCondition, WeatherData, WeatherWarning } from '../data/types';
+import type { CityWeather, DayOutlook, IssuedText, Lang, WarningLevel, WeatherCondition, WeatherData, WeatherWarning } from '../data/types';
 import { esc, formatTime, safeUrl } from '../lib/html';
 import { pick, t, type StringKey } from '../lib/i18n';
 
@@ -116,6 +116,33 @@ function windDirName(dir: string, lang: Lang): string {
   return n ? n[lang] : dir;
 }
 
+const rainText = (mm: number, lang: Lang) =>
+  mm > 0 ? `${mm < 1 ? mm.toFixed(1) : Math.round(mm)} mm` : t('wxNoRain', lang);
+
+const istDay = (ms: number) => new Date(ms + 5.5 * 3600e3).toISOString().slice(0, 10);
+
+/** "Today", "Tomorrow", else a short weekday and date, for an IST date. */
+function dayName(day: string, lang: Lang): string {
+  const today = istDay(Date.now());
+  if (day === today) return t('wxToday', lang);
+  if (day === istDay(Date.parse(`${today}T12:00:00+05:30`) + 86400e3)) return t('wxTomorrow', lang);
+  return new Intl.DateTimeFormat(lang === 'hi' ? 'hi-IN' : 'en-IN', { weekday: 'short', day: 'numeric', month: 'short', timeZone: 'Asia/Kolkata' })
+    .format(new Date(`${day}T12:00:00+05:30`));
+}
+
+/** The 3-day outlook in a card: one row per day with sky, high / low and total rain. */
+function outlookHtml(days: (DayOutlook | null)[], dates: string[], lang: Lang): string {
+  const rows = days
+    .map((d, i) => (d && dates[i] ? `<li>
+        <span class="wx3__day">${esc(dayName(dates[i], lang))}</span>
+        <svg viewBox="-7 -7 14 14" role="img" aria-label="${esc(conditionName(d[3], lang))}"><title>${esc(conditionName(d[3], lang))}</title>${wxIcon(d[3])}</svg>
+        <b>${deg(d[1])} / ${deg(d[0])}</b>
+        <span class="wx3__rain">${esc(d[2] > 0 ? rainText(d[2], lang) : t('wxNoRainShort', lang))}</span>
+      </li>` : ''))
+    .join('');
+  return rows ? `<h4 class="wx3__head">${esc(t('wxOutlook', lang))}</h4><ul class="wx3">${rows}</ul>` : '';
+}
+
 /** The card that opens when a badge is tapped. Always shows the source and time. */
 export function wxPop(c: CityWeather, data: WeatherData, lang: Lang): string {
   return `
@@ -131,10 +158,12 @@ export function wxPop(c: CityWeather, data: WeatherData, lang: Lang): string {
     ${c.place ? `<p class="pop__place">${esc(c.place)}</p>` : ''}
     <ul class="pop__wx">
       <li><span>${esc(t('wxHighLow', lang))}</span><b>${deg(c.maxC)} / ${deg(c.minC)}</b></li>
-      <li><span>${esc(t('wxRain6h', lang))}</span><b>${c.rainMm > 0 ? `${c.rainMm < 1 ? c.rainMm.toFixed(1) : Math.round(c.rainMm)} mm` : esc(t('wxNoRain', lang))}</b></li>
+      <li><span>${esc(t('wxRain6h', lang))}</span><b>${esc(rainText(c.rainMm, lang))}</b></li>
+      ${c.rain24Mm != null ? `<li><span>${esc(t('wxRain24h', lang))}</span><b>${esc(rainText(c.rain24Mm, lang))}</b></li>` : ''}
       <li><span>${esc(t('wxHumidity', lang))}</span><b>${Math.round(c.humidity)}%</b></li>
       ${c.windKph != null ? `<li><span>${esc(t('wxWind', lang))}</span><b>${Math.round(c.windKph)} ${esc(t('wxKmh', lang))}${c.windDir ? ` · ${esc(t('wxFrom', lang))} ${esc(windDirName(c.windDir, lang))}` : ''}</b></li>` : ''}
     </ul>
+    ${c.days?.length && data.outlookDays ? outlookHtml(c.days, data.outlookDays, lang) : ''}
     ${isStale(data) ? `<p class="pop__warn">${esc(t('wxOld', lang))}</p>` : ''}
     ${data.highLowNote ? `<p class="pop__note">${esc(data.highLowNote)}</p>` : ''}
     <div class="pop__meta">
@@ -148,6 +177,30 @@ export function wxLegend(lang: Lang): string {
   const sw = (band: string, key: StringKey) =>
     `<li><svg viewBox="-8 -8 16 16" aria-hidden="true"><rect class="lg-wx lg-wx--${band}" x="-7" y="-5" width="14" height="10" rx="5"/></svg>${esc(t(key, lang))}</li>`;
   return `<span class="livemap__wxhead">${esc(t('wxLegend', lang))}</span><ul>${sw('cold', 'wxCold')}${sw('mild', 'wxMild')}${sw('warm', 'wxWarm')}${sw('hot', 'wxHot')}</ul><p class="livemap__wxhint">${esc(t('wxZoomHint', lang))}</p>`;
+}
+
+// ---- rain map: districts coloured by rain expected in the next 24 hours
+
+/** Bands follow IMD's categories for 24-hour rain (amounts here are MET Norway's forecast, not IMD's). */
+export type RainBand = 'none' | 'vlight' | 'light' | 'moderate' | 'heavy' | 'vheavy' | 'extreme';
+const RAIN_BANDS: [RainBand, number, StringKey][] = [
+  ['vlight', 0.1, 'wxRainVLight'], ['light', 2.5, 'wxRainLight'], ['moderate', 15.6, 'wxRainModerate'],
+  ['heavy', 64.5, 'wxRainHeavy'], ['vheavy', 115.6, 'wxRainVHeavy'], ['extreme', 204.5, 'wxRainExtreme'],
+];
+export function rainBand(mm: number): RainBand {
+  let band: RainBand = 'none';
+  for (const [b, from] of RAIN_BANDS) if (mm >= from) band = b;
+  return band;
+}
+
+/** The rain map switch and its colour key (key shown only while the rain map is on). */
+export function rainControl(on: boolean, lang: Lang): string {
+  const sw = (b: RainBand, key: StringKey, range: string) =>
+    `<li><svg viewBox="-8 -8 16 16" aria-hidden="true"><rect class="wxr-d wxr-d--${b}" x="-7" y="-5" width="14" height="10" rx="2"/></svg>${esc(t(key, lang))} <span class="livemap__wxrange">${range}</span></li>`;
+  const ranges = ['0.1–2.4', '2.5–15.5', '15.6–64.4', '64.5–115.5', '115.6–204.4', '≥ 204.5'];
+  return `<button type="button" class="livemap__wxrainbtn" data-wxrain aria-pressed="${on}">${esc(t('wxRainMap', lang))}</button>
+    ${on ? `<ul>${RAIN_BANDS.map(([b, , key], i) => sw(b, key, `${ranges[i]} mm`)).join('')}</ul>
+    <p class="livemap__wxhint">${esc(t('wxRainMapNote', lang))}</p>` : ''}`;
 }
 
 export function wxSourceLine(data: WeatherData, lang: Lang): string {

@@ -129,10 +129,17 @@ export interface CityWeather {
   windKph?: number;
   /** Where the wind comes from: N, NE, E, SE, S, SW, W, NW. */
   windDir?: string;
+  /** Rain expected in the next 24 hours, mm (worked out by us from MET Norway's forecast). */
+  rain24Mm?: number;
+  /** 3-day outlook for WeatherData.outlookDays (null where the forecast has no hours for that day). */
+  days?: (DayOutlook | null)[];
 }
 
+/** One day of the outlook: [low °C, high °C, total rain mm, afternoon sky]. */
+export type DayOutlook = [minC: number, maxC: number, rainMm: number, condition: WeatherCondition];
+
 /** One district's weather: [state code, district name as in india-districts.json, tempC, minC, maxC, condition, rainMm (next 6 h), humidity, windKph, windDir]. */
-export type DistrictWeatherRow = [st: string, district: string, tempC: number, minC: number, maxC: number, condition: WeatherCondition, rainMm: number, humidity: number, windKph: number, windDir: string];
+export type DistrictWeatherRow = [st: string, district: string, tempC: number, minC: number, maxC: number, condition: WeatherCondition, rainMm: number, humidity: number, windKph: number, windDir: string, rain24Mm?: number, days?: (DayOutlook | null)[]];
 
 /** public/data/weather.json */
 export interface WeatherData {
@@ -151,6 +158,8 @@ export interface WeatherData {
   warningsSample?: boolean;
   warningsSource?: { name: string; url: string };
   warningsUpdatedAt?: string;
+  /** The IST dates (YYYY-MM-DD) of the 3-day outlook in each place's `days`. */
+  outlookDays?: string[];
   /** Weather for every map district (same source and time as the cities). */
   districts?: DistrictWeatherRow[];
 }
