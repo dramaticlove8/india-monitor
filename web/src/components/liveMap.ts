@@ -974,6 +974,7 @@ export async function mountLiveMap(
     // later without regard to ports, and the second pass below then hides or shrinks any port that
     // would cover one of them: names win.
     const portBoxes = new BoxGrid();
+    const portHits = new BoxGrid(); // railways and flights layer: ports' 24 px tap circles (portsLayer HIT_R = 12)
     // A major port whose full anchor would cover an oil & gas sign may still get a small dot.
     const portSpots: { m: PortMark; sx: number; sy: number; r: number; fullOk: boolean }[] = [];
     const majorDots = new BoxGrid(); // where major ports' small dots would go: place names try to leave these free
@@ -992,12 +993,13 @@ export async function mountLiveMap(
       portBoxes.add(sx - b, sy - b, sx + b, sy + b);
       if (major) majorDots.add(sx - sd, sy - sd, sx + sd, sy + sd);
       portSpots.push({ m, sx, sy, r, fullOk });
+      portHits.add(sx - 12, sy - 12, sx + 12, sy + 12); // railways and flights layer
     }
     // Air quality dots (air quality layer): after badges, before labels.
     air.place({ toScreen, scale, viewW, viewH, taken, dotBoxes, own: new BoxGrid(), k });
     gas.place({ toScreen, scale, viewW, viewH, dotBoxes }); // gas pipelines & LNG layer: terminal markers
     biz.place({ toScreen, scale, viewW, viewH, dotBoxes }); // business news layer
-    rail.place({ toScreen, scale, viewW, viewH, k, dotBoxes }); // railways and flights layer: airport and station markers
+    rail.place({ toScreen, scale, viewW, viewH, k, dotBoxes, avoid: [portBoxes, portHits] }); // railways and flights layer: airport and station markers, clear of ports and their tap circles
     roads.place({ toScreen, scale, viewW, viewH, k }); // roads and highways layer: spurs when zoomed in
     health.place({ toScreen, scale, viewW, viewH, taken, dotBoxes, own: new BoxGrid() }); // health layer: crosses, before names
     floods.reserve({ toScreen, scale, viewW, viewH, k, dotBoxes }); // floods layer: cyclone signs keep their room

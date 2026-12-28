@@ -325,7 +325,7 @@ export function createRailLayer(o: {
   }
 
   /** Before labels: airport and station markers (fixed screen size) reserve their room, like story dots. */
-  function place(p: { toScreen: (x: number, y: number) => [number, number]; scale: string; viewW: number; viewH: number; k: number; dotBoxes: Boxes }) {
+  function place(p: { toScreen: (x: number, y: number) => [number, number]; scale: string; viewW: number; viewH: number; k: number; dotBoxes: Boxes; avoid?: Boxes[] }) {
     const on = !!layerOn.rail;
     group.classList.toggle('rl-far', p.k < FAR_K);
     const own: Box[] = [];
@@ -337,7 +337,7 @@ export function createRailLayer(o: {
           [m.sx, m.sy] = p.toScreen(m.x, m.y);
           const r = m.r + 1;
           const b: Box = [m.sx - r, m.sy - r, m.sx + r, m.sy + r];
-          show = m.sx > -10 && m.sx < p.viewW + 10 && m.sy > -10 && m.sy < p.viewH + 10 && !hitsOwn(b) && !p.dotBoxes.hits(...b);
+          show = m.sx > -10 && m.sx < p.viewW + 10 && m.sy > -10 && m.sy < p.viewH + 10 && !hitsOwn(b) && !p.dotBoxes.hits(...b) && !(p.avoid ?? []).some((g) => g.hits(...b));
           if (show) {
             own.push(b);
             p.dotBoxes.add(...b);
@@ -352,7 +352,7 @@ export function createRailLayer(o: {
         }
       }
     };
-    // Only where there is room (story dots, ports, terminals and other markers win); large airports pick first.
+    // Only where there is room (story dots, ports and their tap circles, terminals and other markers win); large airports pick first.
     placeSet(aps, railShow.airports);
     placeSet(sts, railShow.stations);
   }
