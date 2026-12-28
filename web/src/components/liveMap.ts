@@ -877,27 +877,6 @@ export async function mountLiveMap(
       }
     }
 
-    // Weather badges sit just above their city, and come before labels,
-    // so a city's name moves beside or below its badge instead of under it.
-    for (const b of badges) {
-      let show = layerOn.weather && k >= b.minK;
-      if (show) {
-        const [sx, sy] = toScreen(b.x, b.y);
-        const box: [number, number, number, number] = [sx - b.w / 2 - 1, sy + BADGE.top - 1, sx + b.w / 2 + 1, sy + BADGE.bottom];
-        // Like capital names, a capital's badge may sit over a story dot if there is no other room
-        // (dots are drawn on top, so they stay clickable).
-        const inView = box[2] > 0 && box[0] < viewW && box[3] > 0 && box[1] < viewH;
-        show = inView && (free(box) || (b.c.tier <= 1 && !taken.hits(...box)));
-        if (show) taken.add(...box);
-      }
-      if (show) {
-        b.el.setAttribute('transform', `translate(${b.x},${b.y}) ${scale}`);
-        b.el.removeAttribute('display');
-      } else {
-        b.el.setAttribute('display', 'none');
-      }
-    }
-
     // Earthquake circles keep a fixed screen size; they do not push labels away.
     for (const m of quakeMarks) m.el.setAttribute('transform', `translate(${m.x},${m.y}) ${scale}`);
 
@@ -944,6 +923,45 @@ export async function mountLiveMap(
         o.el.removeAttribute('display');
       } else {
         o.el.setAttribute('display', 'none');
+      }
+    }
+
+    // Weather badges sit just above their city, after every point marker and before labels:
+    // a badge never covers a port, oil & gas sign, gas terminal, internet icon, earthquake circle,
+    // air dot or capital marker (it hides instead), and a city's name moves beside or below its badge.
+    const markBoxes = new BoxGrid();
+    if (layerOn.weather) {
+      for (const l of labels) {
+        if ((l.kind === 'cap0' || l.kind === 'cap1') && k >= l.minK) {
+          const [sx, sy] = toScreen(l.x, l.y);
+          markBoxes.add(sx - 5, sy - 5, sx + 5, sy + 5);
+        }
+      }
+      const addEl = (el: Element) => {
+        if (el.closest('[display="none"]')) return;
+        const r = el.getBoundingClientRect();
+        if (r.width || r.height) markBoxes.add(r.left - rect.left, r.top - rect.top, r.right - rect.left, r.bottom - rect.top);
+      };
+      if (layerOn.earthquakes) svgEl.querySelectorAll('.layer-earthquakes .eq__c').forEach(addEl);
+      svgEl.querySelectorAll('.net-ic').forEach(addEl);
+    }
+    for (const b of badges) {
+      let show = layerOn.weather && k >= b.minK;
+      if (show) {
+        const [sx, sy] = toScreen(b.x, b.y);
+        const box: [number, number, number, number] = [sx - b.w / 2 - 1, sy + BADGE.top - 1, sx + b.w / 2 + 1, sy + BADGE.bottom];
+        const inView = box[2] > 0 && box[0] < viewW && box[3] > 0 && box[1] < viewH;
+        // Like capital names, a capital's badge may sit over a story dot if there is no other room
+        // (dots are drawn on top, so they stay clickable), but never over another marker.
+        const clear = !markBoxes.hits(...box) && !ogBoxes.hits(...box) && !portBoxes.hits(...box);
+        show = inView && clear && (free(box) || (b.c.tier <= 1 && !taken.hits(...box)));
+        if (show) taken.add(...box);
+      }
+      if (show) {
+        b.el.setAttribute('transform', `translate(${b.x},${b.y}) ${scale}`);
+        b.el.removeAttribute('display');
+      } else {
+        b.el.setAttribute('display', 'none');
       }
     }
 
