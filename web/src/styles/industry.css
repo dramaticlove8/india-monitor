@@ -1,0 +1,54 @@
+/* Heavy industry layer (components/industryLayer.ts).
+   The map box is dark in both themes (rule 9), so these colours are fixed.
+   Warm tan is the layer's colour (mapLayers.ts); each sector has its own sign and tint:
+   steel tan, cement pale stone-blue, chemicals soft olive. */
+.livemap { --ind-steel: #d4a373; --ind-cement: #b9c3cf; --ind-chem: #a3c585; }
+
+/* Plant signs: a dark disc with a factory sign. Working = solid ring, being built = dashed, planned = dotted and paler. */
+.ind { cursor: pointer; outline: none; --ind-c: var(--ind-steel); }
+.ind--cement { --ind-c: var(--ind-cement); }
+.ind--chem { --ind-c: var(--ind-chem); }
+.ind__disc { fill: #141414; stroke: var(--ind-c); stroke-width: 1.6; vector-effect: non-scaling-stroke; }
+.ind__sign { fill: var(--ind-c); }
+.ind--construction .ind__disc { stroke-dasharray: 3 2; }
+.ind--announced .ind__disc { stroke-dasharray: 1 2; stroke-opacity: 0.85; fill: #0a0a0a; }
+.ind--announced .ind__sign { fill-opacity: 0.7; }
+.ind:hover .ind__disc, .ind:focus-visible .ind__disc, .ind.is-active .ind__disc { fill: #262626; stroke: #ffffff; stroke-dasharray: none; }
+.ind__name {
+  font-size: 10px; font-weight: 600; fill: #ead7c3; paint-order: stroke; stroke: #0a0a0a; stroke-width: 3px; stroke-linejoin: round;
+  pointer-events: none;
+}
+.ind--cement .ind__name { fill: #dde3ea; }
+.ind--chem .ind__name { fill: #d3e5c3; }
+/* Status signs in the key: a plain ring, no sector colour */
+.ind--key { --ind-c: #d4d4d4; }
+
+/* Key, note and source under the map (inside the always-dark map box) */
+.livemap__ind {
+  margin: 0; padding: 0.5rem 1rem 0; display: flex; flex-wrap: wrap; align-items: center; gap: 0.3rem 1rem;
+  font-size: 0.74rem; color: var(--m-muted);
+}
+.livemap__ind[hidden] { display: none; }
+.livemap__ind ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0.3rem 0.6rem; }
+.livemap__ind ul + ul { flex-basis: 100%; }
+.livemap__indhead { font-weight: 700; }
+.livemap__indnote { flex-basis: 100%; margin: 0; font-size: 0.78rem; color: #b5b5b5; }
+.livemap__indsrc { flex-basis: 100%; margin: 0; }
+.livemap__ind a { color: var(--m-dot); text-decoration: none; }
+
+/* Sector and status switches in the key: a switched-off one is hidden on the map */
+.ind-sw {
+  display: inline-flex; align-items: center; gap: 0.35rem; padding: 0.15rem 0.5rem; min-height: 28px;
+  font: inherit; color: var(--m-text); background: transparent; border: 1px solid var(--m-line); border-radius: 999px; cursor: pointer;
+}
+.ind-sw svg { width: 16px; height: 16px; flex: none; overflow: visible; }
+.ind-sw .ind { cursor: inherit; }
+.ind-sw[aria-pressed="false"] { color: var(--m-muted); text-decoration: line-through; opacity: 0.6; }
+.ind-sw:focus-visible { outline: 2px solid var(--ind-steel); outline-offset: 2px; }
+
+/* Card */
+.ind-head { display: flex; align-items: center; gap: 0.4rem; }
+.ind-head svg { width: 20px; height: 20px; flex: none; }
+.ind-sub { margin: 0.2rem 0 0.15rem; font-size: 0.78rem; color: var(--m-muted); }
+.ind-list { list-style: none; margin: 0 0 0.35rem; padding: 0; display: grid; gap: 0.15rem; font-size: 0.78rem; }
+.ind-list b { color: var(--m-text); font-weight: 600; }

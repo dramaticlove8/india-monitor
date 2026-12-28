@@ -1,0 +1,197 @@
+GEM plant ID,Plant name (English),Country/area,Main production equipment,Status,Start date,Nominal crude steel capacity (ttpa),Nominal iron capacity (ttpa)
+P100001045296,Action Ispat and Power Jharsuguda steel plant,India,Steel other/unspecified,announced,unknown,7125.0,N/A
+P100001045296,Action Ispat and Power Jharsuguda steel plant,India,DRI; IF,operating,unknown,375.0,220.0
+P100001025815,Adhunik Metaliks Kuanrmunda steel plant,India,BF; DRI; EAF,operating,2003-05,500.0,330.0
+P100000120532,ArcelorMittal Bellary steel plant,India,Iron other/unspecified; Steel other/unspecified,cancelled,unknown,6000.0,>0
+P100001025671,ArcelorMittal Nippon Steel Anakapalle steel plant,India,BF; BOF,announced,2033.0,16700.0,10500.0
+P100001025671,ArcelorMittal Nippon Steel Anakapalle steel plant,India,BF; BOF,construction,47119.0,8599.0,8000.0
+P100001025669,ArcelorMittal Nippon Steel Gadchiroli steel plant,India,EAF,announced,unknown,6000.0,N/A
+P100000120513,ArcelorMittal Nippon Steel Hazira plant,India,BF; BOF,construction,2026-12,6000.0,8000.0
+P100000120513,ArcelorMittal Nippon Steel Hazira plant,India,BF; DRI; EAF; Iron other/unspecified; Steel other/unspecified,operating,1995,9600.0,11570.0
+P100000120513,ArcelorMittal Nippon Steel Hazira plant,India,Iron other/unspecified; Steel other/unspecified,announced,2028,9000.0,9000.0
+P100000120573,ArcelorMittal Nippon Steel Kendrapara plant,India,BF; BOF,announced,2032,24000.0,14001.0
+P100000121178,ArcelorMittal Nippon Steel Paradip plant,India,BF; BOF,announced,2029,7000.0,7000.0
+P100000120568,Arjas Steel Tadipatri plant,India,BF; BOF,operating,2012-11,1005.0,1024.0
+P100000120564,Atibir Industries Bhorandiha steel plant,India,BF,operating,2009,N/A,600.0
+P100000120564,Atibir Industries Bhorandiha steel plant,India,BOF,announced,unknown,600.0,N/A
+P100001023581,Baldota Koppal steel plant,India,BF; BOF; Iron other/unspecified; Steel other/unspecified,announced,unknown,10500.0,10800.0
+P100001062088,Bhagyalaxmi Metals Mul steel plant,India,DRI; IF,announced,unknown,672.0,700.0
+P100000120512,BMM Ispat Danapur steel plant,India,BF; BOF; DRI; EAF; IF,operating,2006,2208.0,1640.0
+P100001061667,BPA Metallics Raigarh steel plant,India,DRI; Steel other/unspecified,announced,unknown,613.0,717.0
+P100001082544,Captain Steel Debipur steel plant,India,IF,operating,2022,208.0,N/A
+P100001082544,Captain Steel Debipur steel plant,India,IF,announced,unknown,344.0,N/A
+P100001023577,Captain Steel Garbeta steel plant,India,Iron other/unspecified; Steel other/unspecified,announced,2026,800.0,800.0
+P100001045282,Crest Steel and Power Mangatta steel plant,India,DRI,construction,unknown,N/A,232.0
+P100001045282,Crest Steel and Power Mangatta steel plant,India,DRI; IF,operating,2005-01,96.0,232.0
+P100001045282,Crest Steel and Power Mangatta steel plant,India,IF,mothballed,2005-01,34.0,N/A
+P100001045282,Crest Steel and Power Mangatta steel plant,India,BF; EAF; IF,announced,unknown,1046.0,728.0
+P100000120534,Electrosteel Bokaro steel plant,India,BF; BOF,operating,2006,1500.0,1568.0
+P100000120534,Electrosteel Bokaro steel plant,India,BF; BOF; Steel other/unspecified,announced,2026,5500.0,1100.0
+P100000121207,Electrosteel Castings Srikalahasthi steel plant,India,BF; IF,operating,1994,>0,575.0
+P100000121207,Electrosteel Castings Srikalahasthi steel plant,India,IF,announced,unknown,>0,N/A
+P100000121207,Electrosteel Castings Srikalahasthi steel plant,India,IF,mothballed,1994,>0,N/A
+P100000121207,Electrosteel Castings Srikalahasthi steel plant,India,IF,operating pre-retirement,1994,>0,N/A
+P100000121195,Evonith Metallics Wardha steel plant,India,BF,operating,1994.0,N/A,1400.0
+P100000121195,Evonith Metallics Wardha steel plant,India,BF; BOF,announced,2027.0,3400.0,2000.0
+P100000121236,Evonith Value Steel Wardha steel plant,India,EAF,operating,1970,1080.0,N/A
+P100001045317,Gallantt Ispat Gorakhpur steel plant,India,DRI; IF,operating,1994.0,800.0,545.0
+P100001045317,Gallantt Ispat Gorakhpur steel plant,India,DRI,announced,2026.0,N/A,115.0
+P100000121216,Godawari Power and Ispat Sarora steel plant,India,BF; BOF,announced,2028,2200.0,2000.0
+P100000120557,Godawari Power and Ispat Siltara steel plant,India,BF; DRI; IF,operating,2001,659.0,584.0
+P100000120552,Hospet Steels Hospet plant,India,BF; BOF,operating,1998,650.0,700.0
+P100000120552,Hospet Steels Hospet plant,India,BF; BOF; EAF; IF,announced,2028,811.0,940.0
+P100000120552,Hospet Steels Hospet plant,India,DRI,cancelled,1998,N/A,500.0
+P100000120560,Jai Balaji Durgapur Unit IV steel plant,India,EAF; IF,announced,unknown,578.0,N/A
+P100000120560,Jai Balaji Durgapur Unit IV steel plant,India,BF; DRI; IF,operating,2009,295.0,200.0
+P100000120562,Jai Balaji Jyoti Steels Sundargarh plant,India,DRI; EAF; IF,announced,2030,330.0,594.0
+P100000120562,Jai Balaji Jyoti Steels Sundargarh plant,India,DRI; IF,operating,2003,92.0,120.0
+P100001025922,Jai Balaji Rajbandh Unit III steel plant,India,BF,operating,unknown,N/A,690.0
+P100001025922,Jai Balaji Rajbandh Unit III steel plant,India,EAF,announced,unknown,450.0,N/A
+P100000120547,Jayaswal Neco Industries Raipur steel plant,India,BF; EAF,announced,2025,1250.0,1000.0
+P100000120547,Jayaswal Neco Industries Raipur steel plant,India,BF; DRI; EAF,operating,1996,1200.0,1270.0
+P100000120544,Jindal Stainless Hisar steel plant,India,EAF,operating,1970,800.0,N/A
+P100000120543,Jindal Stainless Jajpur steel plant,India,BF; EAF,operating,2011,2200.0,2000.0
+P100000120543,Jindal Stainless Jajpur steel plant,India,BF; EAF; IF,announced,2027,999.0,840.0
+P100001061405,Jindal Stainless Maharashtra steel plant,India,Steel other/unspecified,announced,2029,4000.0,N/A
+P100000120515,Jindal Steel Angul steel plant,India,BF; BOF; DRI; EAF,operating,2013,6000.0,6050.0
+P100000121173,Jindal Steel Asanboni steel plant,India,BF; BOF,cancelled,unknown,6500.0,6200.0
+P100001062086,Jindal Steel Chhattisgarh steel plant,India,Iron other/unspecified; Steel other/unspecified,announced,unknown,7500.0,7500.0
+P100000121034,Jindal Steel Krishnapatnam steel plant,India,BOF; Iron other/unspecified,announced,unknown,3000.0,>0
+P100000120542,Jindal Steel Patratu steel plant,India,BF; BOF,announced,unknown,6000.0,3200.0
+P100000120516,Jindal Steel Raigarh steel plant,India,BF; DRI; EAF,operating,1989.0,3600.0,4370.0
+P100000120516,Jindal Steel Raigarh steel plant,India,BF; BOF; DRI,announced,2027.0,8100.0,11700.0
+P100001044907,JSOL Angul steel plant,India,BF; BOF,operating,2025-09,6300.0,4600.0
+P100001044907,JSOL Angul steel plant,India,BF; BOF; DRI; EAF,announced,2030,12900.0,14800.0
+P100001044907,JSOL Angul steel plant,India,DRI,construction,2026,N/A,2000.0
+P100000120521,JSW Bengal Steel Salboni plant,India,BF; BOF,cancelled,2036,10000.0,>0
+P100000120537,JSW BPSL Jharkhand steel plant,India,EAF,cancelled,2030,3000.0,N/A
+P100000120510,JSW BPSL Jharsuguda steel plant,India,BF; DRI; EAF; Steel other/unspecified,operating,2005,5000.0,4270.0
+P100000120570,JSW Green Steel Salav plant,India,DRI; EAF,announced,unknown,10000.0,>0
+P100000120570,JSW Green Steel Salav plant,India,DRI,operating,1993,N/A,900.0
+P100000120570,JSW Green Steel Salav plant,India,DRI; EAF; Iron other/unspecified,cancelled,1993,3000.0,2450.0
+P100001023560,JSW POSCO Keonjhar steel plant,India,BF; BOF,announced,2028,18000.0,18000.0
+P100000121039,JSW Rayalseema steel plant,India,EAF,announced,49035.0,1000.0,N/A
+P100000121039,JSW Rayalseema steel plant,India,EAF,construction,47362.0,1000.0,N/A
+P100000120517,JSW Steel Dolvi steel plant,India,BF; BOF; DRI; Steel other/unspecified,operating,1994,10200.0,10100.0
+P100000120517,JSW Steel Dolvi steel plant,India,DRI,cancelled,1994,N/A,2000.0
+P100000120517,JSW Steel Dolvi steel plant,India,BF; BOF,construction,2027-09,5000.0,4800.0
+P100001045504,JSW Steel Gadchiroli steel plant,India,Iron other/unspecified; Steel other/unspecified,announced,2029,25000.0,25000.0
+P100000120520,JSW Steel Jharkhand steel plant,India,BF; BOF; DRI,announced,unknown,10001.0,11000.0
+P100000120536,JSW Steel Raigarh steel plant,India,BF; DRI; EAF,operating,2008,950.0,1282.0
+P100000120536,JSW Steel Raigarh steel plant,India,EAF,construction,2027,250.0,N/A
+P100000120518,JSW Steel Salem steel plant,India,BF; BOF,operating,1998,1260.0,1366.0
+P100000120519,JSW Steel Vijayanagar steel plant,India,BF; BOF; DRI; EAF; Iron other/unspecified; Steel other/unspecified,operating,1994.0,15000.0,12900.0
+P100000120519,JSW Steel Vijayanagar steel plant,India,BF,operating pre-retirement,1994.0,N/A,2170.0
+P100000120539,JSW Utkal Steel Rajnagar plant,India,BF; BOF; DRI,announced,2029,6500.0,10200.0
+P100000120539,JSW Utkal Steel Rajnagar plant,India,BF; BOF,construction,2029,7000.0,4500.0
+P100000120538,JSW Vijayanagar Metallics steel plant,India,BF; BOF,operating,2024,5000.0,4500.0
+P100001025631,Kalyani Steels Dhenkanal steel plant,India,BF; BOF; EAF; IF,announced,2027.0,1509.0,1500.0
+P100001062093,Kapila Metals Jalna steel plant,India,DRI; IF,announced,unknown,1074.0,1098.0
+P100001045284,KIC Metaliks Durgapur steel plant,India,BF,operating,1998-02,N/A,235.0
+P100001045284,KIC Metaliks Durgapur steel plant,India,DRI; EAF; IF,announced,unknown,598.0,224.0
+P100000120522,Lloyds Metals and Energy Ltd Ghugus steel plant,India,DRI,operating,1995.0,N/A,600.0
+P100000120522,Lloyds Metals and Energy Ltd Ghugus steel plant,India,BF; Steel other/unspecified,announced,2027.0,1200.0,840.0
+P100000120522,Lloyds Metals and Energy Ltd Ghugus steel plant,India,EAF,construction,46419.0,1050.0,N/A
+P100000120522,Lloyds Metals and Energy Ltd Ghugus steel plant,India,IF,cancelled,1995.0,498.0,N/A
+P100000121179,Lloyds Metals and Energy Ltd Konsari steel plant,India,DRI,operating,2023,N/A,72.0
+P100000121179,Lloyds Metals and Energy Ltd Konsari steel plant,India,BF; BOF; DRI,announced,2028,3000.0,4896.0
+P100000120559,Mesco Steel Kalinganagar plant,India,BF; BOF,operating,2005,1200.0,1200.0
+P100000120559,Mesco Steel Kalinganagar plant,India,BF; BOF,cancelled,2005,2300.0,2300.0
+P100000121239,Mono Steel Gandhidham plant,India,BF; DRI; IF,operating,1990,770.0,255.0
+P100000120567,MSP Steel & Power Raigarh plant,India,DRI; IF,operating,2002,385.0,375.0
+P100000120567,MSP Steel & Power Raigarh plant,India,BF; DRI; IF,announced,2030,788.0,1028.0
+P100001062087,Mukand Sumi Special Steel Hospet steel plant,India,BF; Steel other/unspecified,operating,2021-08,450.0,450.0
+P100001062087,Mukand Sumi Special Steel Hospet steel plant,India,Steel other/unspecified,announced,2028,250.0,N/A
+P100001025672,N R Ispat and Power Raigarh steel plant,India,DRI; IF,operating,2008,297.0,456.0
+P100001025672,N R Ispat and Power Raigarh steel plant,India,IF,announced,unknown,415.0,N/A
+P100000120540,Neelachal Ispat Nigam steel plant,India,BF; BOF,operating,1982,1100.0,1100.0
+P100000120540,Neelachal Ispat Nigam steel plant,India,BF; BOF,announced,2030,4908.0,7830.0
+P100000120540,Neelachal Ispat Nigam steel plant,India,BOF,construction,2030,3492.0,N/A
+P100000121165,Nilachal Iron & Power Gamharia steel plant,India,DRI; IF,operating,2002,99.0,379.0
+P100000121165,Nilachal Iron & Power Gamharia steel plant,India,IF,announced,unknown,200.0,N/A
+P100000121165,Nilachal Iron & Power Gamharia steel plant,India,DRI,construction,unknown,N/A,198.0
+P100000121165,Nilachal Iron & Power Gamharia steel plant,India,DRI,cancelled,2002,N/A,198.0
+P100000120548,NMDC Karnataka steel plant,India,BOF,cancelled,2030,3000.0,N/A
+P100000120523,NMDC Nagarnar steel plant,India,BF; BOF,operating,2023-08-31,3000.0,3321.0
+P100000121188,Orissa Alloy Steel Kharagpur Plant,India,DRI; IF,operating,2021,550.0,744.0
+P100000121188,Orissa Alloy Steel Kharagpur Plant,India,BF,announced,unknown,N/A,770.0
+P100000121188,Orissa Alloy Steel Kharagpur Plant,India,DRI; IF,construction,unknown,1243.0,900.0
+P100000121187,Orissa Metaliks Kharagpur steel plant,India,BF; DRI; IF,operating,2017,900.0,1229.0
+P100000120566,Orissa Metaliks Markuta steel plant,India,BF; DRI; IF,operating,2008,600.0,1170.0
+P100000120566,Orissa Metaliks Markuta steel plant,India,BF; BOF; DRI; IF,announced,unknown,1860.0,1520.0
+P100000120563,Orissa Sponge Iron and Steel plant,India,DRI; IF,operating,1995,101.0,250.0
+P100000120563,Orissa Sponge Iron and Steel plant,India,DRI; IF,announced,2025,600.0,396.0
+P100000121189,Orissa Steel and Power Jhargram steel plant,India,DRI; EAF; IF,announced,unknown,1804.0,2000.0
+P100000120558,Prakash Industries Janjgir steel plant,India,DRI; IF,operating,1993,1190.0,1200.0
+P100000121190,Prakash Sponge Iron and Power Challakere steel plant,India,DRI; EAF; IF,announced,unknown,765.0,994.0
+P100000121190,Prakash Sponge Iron and Power Challakere steel plant,India,DRI,operating,unknown,N/A,90.0
+P100000120553,Ramsarup Industries Kharagpur steel plant,India,BF; DRI,operating,2007,N/A,930.0
+P100000120553,Ramsarup Industries Kharagpur steel plant,India,DRI; EAF,construction,2026,690.0,180.0
+P100001025938,Rashmi Green Hydrogen Steel Kharagpur steel plant,India,BF; BOF,announced,2030,2600.0,2000.0
+P100001025938,Rashmi Green Hydrogen Steel Kharagpur steel plant,India,BF,construction,unknown,N/A,1000.0
+P100000120556,Rashmi Metaliks Jamuria steel plant,India,BOF; EAF; Iron other/unspecified,construction,unknown,2500.0,1500.0
+P100000120555,Rashmi Metaliks Kharagpur steel plant,India,BF; IF,operating,2004,498.0,500.0
+P100000120555,Rashmi Metaliks Kharagpur steel plant,India,IF,announced,unknown,332.0,N/A
+P100000120531,RINL Vizag Steel plant,India,BF; BOF,operating,1989,7300.0,7500.0
+P100001025819,Rungta Mines Chaliyama steel plant,India,BF; DRI; IF; Steel other/unspecified,announced,unknown,6327.0,6321.0
+P100001025819,Rungta Mines Chaliyama steel plant,India,DRI; IF,operating,unknown,696.0,618.0
+P100000120569,Rungta Mines Dhenkanal steel plant,India,DRI; IF,construction,unknown,821.0,980.0
+P100000120569,Rungta Mines Dhenkanal steel plant,India,DRI; IF,operating,2021,206.0,261.0
+P100000120569,Rungta Mines Dhenkanal steel plant,India,BF; BOF; DRI; EAF; IF,announced,2030,6384.0,7938.0
+P100000121186,Rungta Mines Kamanda steel plant,India,BF; DRI; EAF; IF,announced,unknown,1428.0,1870.0
+P100000121186,Rungta Mines Kamanda steel plant,India,DRI; IF,operating,unknown,347.0,635.0
+P100000121185,Rungta Mines Karakhendra steel plant,India,IF,operating,2026,126.0,N/A
+P100000121185,Rungta Mines Karakhendra steel plant,India,EAF,construction,2025,554.0,N/A
+P100000121185,Rungta Mines Karakhendra steel plant,India,BF; DRI,announced,2025,N/A,645.0
+P100001025818,Rungta Mines Karakolha sponge iron plant,India,DRI; IF,announced,unknown,580.0,309.0
+P100001025818,Rungta Mines Karakolha sponge iron plant,India,DRI,operating,2006,N/A,180.0
+P100000120549,SAIL Alloy steel plant,India,EAF,operating,1965-01,501.0,N/A
+P100000120525,SAIL Bhilai steel plant,India,BF; BOF,operating,1959,6999.0,6933.0
+P100000120525,SAIL Bhilai steel plant,India,BOF; Iron other/unspecified,announced,2030,7000.0,7000.0
+P100000120525,SAIL Bhilai steel plant,India,BF,operating pre-retirement,1959,N/A,568.0
+P100000120526,SAIL Bokaro steel plant,India,BF; BOF,operating,1972,4652.0,5775.0
+P100000120526,SAIL Bokaro steel plant,India,BF; BOF; Steel other/unspecified,announced,2032,13000.0,5600.0
+P100000120527,SAIL Durgapur steel plant,India,BF; BOF,operating,1959,2499.0,2005.0
+P100000120527,SAIL Durgapur steel plant,India,BF; BOF,announced,2030,2229.0,2360.0
+P100000120527,SAIL Durgapur steel plant,India,BF,operating pre-retirement,1959,N/A,695.0
+P100000120524,SAIL IISCO steel plant,India,BF; BOF,operating,1918,2499.0,2700.0
+P100000120524,SAIL IISCO steel plant,India,BF; BOF,announced,2029,4599.0,4300.0
+P100000120550,SAIL Paradip steel plant,India,BOF; Iron other/unspecified,announced,unknown,3000.0,>0
+P100001081803,SAIL Ranchi DRI plant,India,DRI,announced,2027,N/A,1168.0
+P100000120528,SAIL Rourkela steel plant,India,BF; BOF,operating,1959,3282.0,4500.0
+P100000120528,SAIL Rourkela steel plant,India,BF; BOF,announced,2030,6012.0,6000.0
+P100000120528,SAIL Rourkela steel plant,India,BOF,operating pre-retirement,1959,918.0,N/A
+P100000121191,Shakambhari Ispat and Power Purulia steel plant,India,BF,announced,unknown,N/A,415.0
+P100000121191,Shakambhari Ispat and Power Purulia steel plant,India,DRI; IF,operating,2001,660.0,759.0
+P100000121192,Shri Bajrang Power & Ispat Tilda steel plant,India,DRI; Steel other/unspecified,operating,2013,500.0,600.0
+P100000121192,Shri Bajrang Power & Ispat Tilda steel plant,India,BF; BOF; DRI,announced,unknown,1100.0,1460.0
+P100000121183,Shyam Metalics Jamuria steel plant,India,BF; DRI; IF,operating,2013,1144.0,2252.0
+P100000121183,Shyam Metalics Jamuria steel plant,India,DRI; EAF,announced,unknown,400.0,462.0
+P100000121184,Shyam Metalics Sambalpur steel plant,India,BF,cancelled,2006,N/A,742.0
+P100000121184,Shyam Metalics Sambalpur steel plant,India,DRI; IF,operating,2006,1606.0,2054.0
+P100000121184,Shyam Metalics Sambalpur steel plant,India,EAF,announced,unknown,673.0,N/A
+P100000121182,Shyam Steel Mejia steel plant,India,DRI; EAF; IF,announced,unknown,490.0,560.0
+P100000121182,Shyam Steel Mejia steel plant,India,DRI; IF,operating,unknown,126.0,227.0
+P100000121181,Shyam Steel Raghunathpur steel plant,India,BF; BOF; DRI; EAF; IF,announced,unknown,1540.0,2048.0
+P100000121181,Shyam Steel Raghunathpur steel plant,India,DRI; IF,operating,2024,420.0,420.0
+P100000120575,Sunflag Iron and Steel plant,India,BF; DRI; EAF,operating,1989,525.0,562.0
+P100000120575,Sunflag Iron and Steel plant,India,BF; DRI; IF; Steel other/unspecified,announced,unknown,500.0,1040.0
+P100001025670,Surjagad Ispat Gadchiroli steel plant,India,DRI; IF; Steel other/unspecified,announced,2026-12,2000.0,948.0
+P100000121193,Swadesh Metallics Simga steel plant,India,BF; DRI; IF,announced,unknown,600.0,680.0
+P100000120546,Tata Metaliks Kharagpur steel plant,India,BF,operating,1990,N/A,600.0
+P100000120535,Tata Steel Gamharia steel plant,India,BF; DRI; EAF,operating,1971,1200.0,1295.0
+P100000120529,Tata Steel Jamshedpur steel plant,India,BF; BOF,operating,1912,11000.0,11045.0
+P100000120529,Tata Steel Jamshedpur steel plant,India,BF,mothballed,1912,N/A,975.0
+P100000120530,Tata Steel Kalinganagar steel plant,India,BF; BOF,operating,2016,8000.0,6500.0
+P100000120576,Tata Steel Ludhiana steel plant,India,EAF,construction,2027,750.0,N/A
+P100000120511,Tata Steel Meramandali steel plant,India,BF; BOF; DRI; EAF; IF; Steel other/unspecified,operating,2007,5510.0,7200.0
+P100000120511,Tata Steel Meramandali steel plant,India,BF; BOF; DRI; EAF,announced,2027,7620.0,5900.0
+P100000121194,Uttam Galva Ferrous Bellary steel plant,India,BF; BOF,announced,2028,6000.0,6464.0
+P100001054309,Vardhman Special Steels Ludhiana steel plant,India,EAF,announced,2029-07,500.0,N/A
+P100000121205,Vedanta Sesa Goa Pig Iron Plant,India,BF,operating,1992,N/A,1000.0
+P100000120541,Welspun Metallics Anjar Steel plant,India,BF; DRI; IF,operating,2004,288.0,644.0
+P100000120541,Welspun Metallics Anjar Steel plant,India,BF; BOF; Iron other/unspecified,announced,2030,4850.0,6640.0
+P100000120541,Welspun Metallics Anjar Steel plant,India,BOF,cancelled,2004,1550.0,N/A
+P100000120551,Xindia Steels Koppal plant,India,BF; BOF; DRI,cancelled,2029,5000.0,5000.0
+P100000121032,Yazdani Steel and Power Kalinganagar steel plant,India,DRI; IF,operating,2003,110.0,72.0
+P100000121032,Yazdani Steel and Power Kalinganagar steel plant,India,DRI; IF; Steel other/unspecified,announced,unknown,1080.0,256.0

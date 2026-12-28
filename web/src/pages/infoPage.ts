@@ -286,6 +286,34 @@ const PAGES: Record<string, Info> = {
               hi: 'तेल और गैस पाइपलाइन परत: भारत की कच्चे तेल और LPG पाइपलाइन (चालू और निर्माणाधीन), Global Oil Infrastructure Tracker (जून 2026) से (CC BY 4.0)। नक़्शे पर रास्ते, लाइव बहाव नहीं।',
             },
           },
+          // heavy industry layer
+          {
+            name: 'Global Energy Monitor (steel)',
+            url: 'https://globalenergymonitor.org/projects/global-iron-steel-tracker/',
+            terms: 'https://creativecommons.org/licenses/by/4.0/',
+            what: {
+              en: 'Heavy industry layer: India’s big steel plants (working, being built and planned) from the Global Iron and Steel Tracker, December 2026 (V1) release (CC BY 4.0). Fixed places and capacity, not live output.',
+              hi: 'भारी उद्योग परत: भारत के बड़े इस्पात संयंत्र (चालू, बन रहे और योजना में), Global Iron and Steel Tracker (दिसंबर 2026) से (CC BY 4.0)। तय जगहें और क्षमता, लाइव उत्पादन नहीं।',
+            },
+          },
+          {
+            name: 'Global Energy Monitor (cement)',
+            url: 'https://globalenergymonitor.org/projects/global-cement-concrete-tracker/',
+            terms: 'https://creativecommons.org/licenses/by/4.0/',
+            what: {
+              en: 'Heavy industry layer: India’s cement plants from the Global Cement and Concrete Tracker, July 2026 (V1) release (CC BY 4.0).',
+              hi: 'भारी उद्योग परत: भारत के सीमेंट संयंत्र, Global Cement and Concrete Tracker (जुलाई 2026) से (CC BY 4.0)।',
+            },
+          },
+          {
+            name: 'Global Energy Monitor (chemicals)',
+            url: 'https://globalenergymonitor.org/projects/global-chemicals-tracker/',
+            terms: 'https://creativecommons.org/licenses/by/4.0/',
+            what: {
+              en: 'Heavy industry layer: India’s ammonia, methanol and petrochemical plants from the Global Chemicals Tracker, November 2026 (V1) release (CC BY 4.0).',
+              hi: 'भारी उद्योग परत: भारत के अमोनिया, मेथनॉल और पेट्रोकेमिकल संयंत्र, Global Chemicals Tracker (नवंबर 2026) से (CC BY 4.0)।',
+            },
+          },
         ],
       },
       {

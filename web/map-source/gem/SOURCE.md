@@ -55,3 +55,33 @@ Used by the **Oil & gas pipelines** map layer, next to the gas pipelines above.
 What is shown (same rule as gas): operating, under construction and proposed. That is 22 pipelines: 11 crude oil and 11 NGL (all of India's NGL lines are LPG lines). Left out: 1 cancelled, 1 retired.
 
 Limits: route accuracy is "medium" for most and "low" for some. GOIT tracks crude oil and NGL pipelines; pipelines for refined products (petrol, diesel) are not in it.
+
+# Steel, cement and chemical plants (Global Energy Monitor)
+
+Used by the **Heavy industry** map layer. Full source check: `docs/industry-sources.md`.
+
+- `industry/`: three files copied out of GEM's full data bundle (`gem-data.zip`, which the project owner downloaded through GEM's download form on 28 Dec 2026; see the oil pipelines section above). **Not in git**; kept only on the project owner's computer:
+  - `Plant-level data - Global Iron and Steel Tracker - December 2026 (V1).xlsx`: https://globalenergymonitor.org/projects/global-iron-steel-tracker
+  - `Plant-level data - Global Cement and Concrete Tracker - July 2026 - Standard Copy V1.xlsx`: https://globalenergymonitor.org/projects/global-cement-concrete-tracker
+  - `Plant-level-data-Global-Chemicals-Tracker-November-2026-V1.xlsx`: https://globalenergymonitor.org/projects/global-chemicals-tracker
+  - (The bundle's iron ore mines file was also checked: CC BY 4.0, not used.)
+  - Licence: CC BY 4.0. Each file's own "About" sheet says "Distributed under a Creative Commons Attribution 4.0 International License".
+  - Credits (GEM's recommended citations): "Global Energy Monitor, Global Iron and Steel Tracker, December 2026 (V1) release."; "Global Energy Monitor, Global Cement and Concrete Tracker, July 2026 (V1) release"; "Global Energy Monitor, Global Chemicals Tracker, November 2026 (V1) release."
+- `gist-india-plants.csv` (113 rows) and `gist-india-capacities.csv` (196 rows): India rows of the steel file's "Plant data" and "Plant capacities and status" sheets.
+- `gcct-india.csv` (343 rows): India rows of the cement file's "Final data" sheet.
+- `gct-india-plants.csv` (130 rows) and `gct-india-capacities.csv` (207 rows): India rows of the chemicals file's "Plant Data" sheet, and the "Chemical Capacities" rows of those plants.
+- All CSVs keep some columns only, values unchanged. Made by `npm run industry`.
+- `npm run industry` (`scripts/prepare-industry.mjs`) writes `public/data/industry.json` (about 290 KB, fetched only when the layer is switched on). It reads the xlsx files if they are in `industry/`, otherwise the five CSVs.
+
+What is shown (owner's choice, 28 Dec 2026): operating, under construction and announced plants. That is 566: steel 107, cement 330, chemicals 129. Left out: 6 cancelled steel plants; 10 mothballed, 2 retired and 1 cancelled cement plants; 1 retired chemical plant.
+
+How the script reads GEM's data:
+- Steel status is kept per capacity row (one row per furnace group and status). A plant shows its most advanced status (working, else being built, else planned); GEM's "operating pre-retirement" counts as working. A plant with only cancelled or mothballed rows is left out. Capacities are added up per status and turned from thousand to million tonnes a year.
+- Chemicals capacity marked "developing" by GEM counts as planned (GEM's word is kept in the JSON as `gemStatus`).
+- GEM's "unknown", "N/A" and blank values are dropped. Start years are read from years, "YYYY-MM" dates and Excel day numbers.
+- The state is the one the point falls in on our state outlines; for coastal plants just outside the outline, GEM's own state name is used.
+- The marker size comes from capacity: steel (working, else being built, else planned), cement capacity, or the chemical plant's total product capacity.
+
+Limits: the steel tracker includes only plants of 0.5 million tonnes a year or more. Locations are "exact" or "approximate" as GEM marks them (chemicals: 75 of 129 approximate, mostly announced plans). Capacity is what a plant can make, not what it makes.
+
+To refresh: copy the new release's plant-level files into `industry/` and run `npm run industry`. Update the release names in the script's SOURCES and here.

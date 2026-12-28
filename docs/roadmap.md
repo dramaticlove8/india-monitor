@@ -95,6 +95,11 @@ Follows the build plan in the project draft. Tick items as they are done.
   - [x] Live check on india-monitor.pages.dev (28 Dec 2026)
   - [x] Oil and LPG pipelines from GEM's Global Oil Infrastructure Tracker (June 2026, CC BY 4.0): 11 crude oil and 11 LPG lines in the same layer, renamed "Oil & gas pipelines"; colours gas violet, oil orange, LPG yellow; fuel switches in the key
   - [ ] Later: refresh when GEM publishes a new release
+- [x] Heavy industry layer (owner's choices 28 Dec 2026: steel, cement and chemicals; working, being built and planned)
+  - [x] Sources checked (`docs/industry-sources.md`): GEM's steel, cement and chemicals trackers, CC BY 4.0 (from the GEM bundle already downloaded; no new download)
+  - [x] `npm run industry` makes `industry.json`: 566 plants (steel 107, cement 330, chemicals 129)
+  - [x] Map layer: factory signs per sector (tan steel, stone-blue cement, olive chemicals), ring style by status, size by capacity, plants give way to names and all other markers, names on zoom, tap card with owner, capacity, status, accuracy and credit, key with sector and status switches, English and Hindi
+  - [ ] Later: state page panel; iron ore mines (GEM, CC BY 4.0) in a mining layer if wanted; refresh when GEM publishes new releases
 - [x] Air quality layer (CPCB on data.gov.in, GODL; terms in `docs/air-quality-sources.md`)
   - [x] Licence and terms read (GODL: any lawful use, credit required, no endorsement)
   - [x] Job `pipeline/air-quality.mjs`: all stations, AQI = highest pollutant sub-index (needs 3 pollutants incl. PM2.5 or PM10), readings over 6 h dropped; key only from the `DATA_GOV_IN_KEY` secret. First live run 28 Dec 2026 (00:00 IST readings): 547 stations, 525 shown
