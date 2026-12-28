@@ -233,6 +233,8 @@ interface Label {
 
 type Side = 'r' | 'l' | 't' | 'b';
 const SIDES: Side[] = ['r', 'l', 't', 'b'];
+/** State capitals that are also India's biggest cities: placed before other capitals. */
+const METRO_CAPITALS = new Set(['Mumbai', 'Kolkata', 'Chennai', 'Bengaluru', 'Hyderabad']);
 
 /** Screen box of a label's text and marker for a given side. */
 function labelBox(sx: number, sy: number, w: number, h: number, side: Side): [number, number, number, number] {
@@ -792,7 +794,10 @@ export async function mountLiveMap(
       addLabels([
         ...p.cities.map(([en, hi, lat, lon, tier]) => {
           const [x, y] = project(lon, lat);
-          return { x, y, text: lang === 'hi' ? hi : en, kind: tierKind[tier], priority: tierPriority[tier], minK: tierMinK[tier] };
+          // The big metro capitals get first pick of space among capitals, so a smaller capital's
+          // name never pushes them out at India zoom.
+          const priority = tier === 1 && METRO_CAPITALS.has(en) ? 0.8 : tierPriority[tier];
+          return { x, y, text: lang === 'hi' ? hi : en, kind: tierKind[tier], priority, minK: tierMinK[tier] };
         }),
         ...p.landmarks.map(([en, hi, lat, lon, kind]) => {
           const [x, y] = project(lon, lat);
@@ -987,9 +992,22 @@ export async function mountLiveMap(
       }
     }
 
+    // Capital markers are reserved before any name is placed, so no name's text can cover
+    // another capital's dot (Bengaluru's name used to sit on Chennai's dot at India zoom).
+    const capMarks = new BoxGrid();
+    for (const l of labels) {
+      if (l.el && (l.kind === 'cap0' || l.kind === 'cap1') && k >= l.minK) {
+        const [sx, sy] = toScreen(l.x, l.y);
+        // A capital whose dot would sit on another capital's dot (Puducherry next to Chennai
+        // at India zoom) is hidden anyway, so it reserves nothing.
+        if (!capMarks.hits(sx - 5, sy - 5, sx + 5, sy + 5)) capMarks.add(sx - 4, sy - 4, sx + 4, sy + 4);
+      }
+    }
+
     for (const l of labels) {
       if (!l.el) continue;
       let show = k >= l.minK && (!l.layer || !!layerOn[l.layer]);
+      let markOnly = false;
       if (show) {
         const [sx, sy] = toScreen(l.x, l.y);
         const h = FONT[l.kind].px + 4;
@@ -998,24 +1016,41 @@ export async function mountLiveMap(
           show = false;
         } else if (isCentred(l.kind)) {
           const box: [number, number, number, number] = [sx - w / 2 - 2, sy - h / 2, sx + w / 2 + 2, sy + h / 2];
-          show = free(box) && !ogBoxes.hits(...box);
+          show = free(box) && !ogBoxes.hits(...box) && !capMarks.hits(...box);
           if (show) taken.add(...box);
         } else {
           const capital = l.kind === 'cap0' || l.kind === 'cap1';
           // Oil & gas names: their marker is drawn (and reserved) separately, so only the text needs room.
           const box = l.kind === 'og' ? textBox : labelBox;
-          let side = SIDES.find((sd) => !taken.hits(...box(sx, sy, w, h, sd)) && !dotBoxes.hits(...textBox(sx, sy, w, h, sd)) && !ogBoxes.hits(...box(sx, sy, w, h, sd)));
-          if (!side && capital) side = SIDES.find((sd) => !taken.hits(...box(sx, sy, w, h, sd)));
+          const clearOfCaps = (sd: Side) => !capMarks.hits(...textBox(sx, sy, w, h, sd));
+          let side = SIDES.find((sd) => !taken.hits(...box(sx, sy, w, h, sd)) && !dotBoxes.hits(...textBox(sx, sy, w, h, sd)) && !ogBoxes.hits(...box(sx, sy, w, h, sd)) && clearOfCaps(sd));
+          // A capital may then sit over story dots, and only its text and its own dot need room.
+          const ownDotFree = capital && !taken.hits(sx - 4, sy - 4, sx + 4, sy + 4);
+          if (!side && ownDotFree) side = SIDES.find((sd) => !taken.hits(...textBox(sx, sy, w, h, sd)) && clearOfCaps(sd));
           show = side !== undefined;
           if (side) {
             setSide(l, side);
-            taken.add(...box(sx, sy, w, h, side));
+            // Reserve the text and the marker, not the whole box around them: for a name above or
+            // below its dot, the box spans the name's width at the dot's height and would hide a
+            // capital dot standing next to it (Chennai beside Bengaluru at India zoom).
+            taken.add(...textBox(sx, sy, w, h, side));
+            if (l.kind !== 'og') taken.add(sx - 5, sy - 5, sx + 5, sy + 5);
+          } else if (ownDotFree) {
+            // No room for the name: a capital still keeps its marker (the name shows on zoom or hover).
+            show = true;
+            markOnly = true;
+            taken.add(sx - 5, sy - 5, sx + 5, sy + 5);
           }
         }
       }
       if (show) {
         l.el.setAttribute('transform', `translate(${l.x},${l.y}) ${scale}`);
         l.el.removeAttribute('display');
+        const text = l.el.querySelector('text');
+        if (text) {
+          if (markOnly) text.setAttribute('display', 'none');
+          else text.removeAttribute('display');
+        }
       } else {
         l.el.setAttribute('display', 'none');
       }
