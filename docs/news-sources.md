@@ -15,6 +15,7 @@ Last checked: 27 December 2026.
 Notes:
 - Stories are shown in the language the source wrote them in. We never translate or rewrite them. In English mode a Hindi story carries an "In Hindi" label, and the other way round.
 - BBC's India and Hindi feeds also carry stories about other countries. The job keeps only India stories.
+- **BBC News Business** (https://feeds.bbci.co.uk/news/business/rss.xml) was tested on 28 Dec 2026: 50 stories over six months, none about India. Not used. Business news comes from the India and Hindi feeds, as topic "business".
 - Most RBI releases are routine (auctions, weekly figures, penalties). The job keeps the notable ones.
 - **If India Monitor ever becomes a business** (for example the paid daily brief in the project draft), BBC's permission is needed first.
 

@@ -121,7 +121,7 @@ Follows the build plan in the project draft. Tick items as they are done.
 - [x] Business news layer (reads `stories.json`; topic economy/business; done 28 Dec 2026)
   - [x] Tiles with counts on states, "Across India" list under the map, tap card with each headline and its source link, English and Hindi
   - [x] BBC News Business feed tested by the news session (28 Dec 2026): no India stories, not added
-  - [ ] Maybe: a `business` topic split out of BBC India/Hindi stories (user to decide in the news session)
+  - [x] `business` topic split out of BBC India/Hindi stories (companies, plants, investment, results, closures; user said yes 28 Dec 2026). Few stories: about 1 a day today
 - [ ] Hindi names for districts (district names show in English for now)
 - [ ] More towns and famous places in `web/public/data/places.json`
 - [ ] More detailed borders for close zoom (the current source file is coarse)

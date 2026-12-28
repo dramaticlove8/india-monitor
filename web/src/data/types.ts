@@ -15,6 +15,8 @@ export type StateCode = string;
 export type Topic =
   | 'weather'
   | 'economy'
+  /** Company and industry news: plants, investment, results, closures, big orders. */
+  | 'business'
   | 'education'
   | 'transport'
   | 'technology'

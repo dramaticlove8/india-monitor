@@ -72,7 +72,7 @@ node pipeline/news.mjs
 1. Reads three free feeds, one request each, with a User-Agent that names this project: **BBC News** India page (English), **BBC News हिंदी**, and **Reserve Bank of India** press releases.
 2. Keeps India stories only (BBC's feeds also cover other countries) and drops routine RBI notices (auctions, weekly figures, penalties…).
 3. Finds the state from place names in the headline and summary: state names (English and Hindi, from `web/src/data/states.ts`), big cities (`places.json`) and district names. Exactly one state found → that state; none or several → "national" (no dot on the map). A place name found in two states (Aurangabad, Bilaspur…) is not used.
-4. Picks a topic from simple word lists (RBI is always "economy"; otherwise "general" if nothing fits).
+4. Picks a topic from simple word lists (RBI is always "economy"; company and industry news such as plants, investment, results and closures is "business"; otherwise "general" if nothing fits).
 5. Keeps the last 7 days, newest first, at most 40, and writes `sample: false`, the list of sources with their terms pages, and the stories.
 6. If a feed cannot be read, that source's stories from the last run are kept.
 

@@ -199,6 +199,8 @@ function findStates(text, places) {
 
 const TOPICS = [
   ['weather', /weather|rain|monsoon|cyclone|flood|fog|cold wave|heatwave|heat wave|snow|मौसम|बारिश|मानसून|चक्रवात|बाढ़|कोहरा|ठंड|शीतलहर|लू|बर्फ़|बर्फ/i],
+  // Business before economy: company and industry news (plants, investment, results, closures, big orders).
+  ['business', /\bcompan(y|ies)\b|\bfirms?\b|\bfactor(y|ies)\b|\bplants?\b|manufactur|\binvest(s|ed|ment|ments|or|ors)?\b|\bstartups?\b|\bipo\b|\bprofits?\b|\bquarterly results\b|\bearnings\b|\brevenue\b|\bmerger\b|\bacquisition\b|\blayoffs?\b|\bjob cuts\b|\bshut(s)? down\b|\bclosure\b|\bindustr(y|ies|ial)\b|\bconglomerate\b|\bbillionaire\b|adani|\btata\b|reliance|infosys|wipro|mahindra|maruti|vedanta|\bairtel\b|कंपनी|कंपनियों|कंपनियां|फ़ैक्ट्री|फैक्ट्री|कारखान|संयंत्र|प्लांट|निवेश|स्टार्टअप|मुनाफ़|मुनाफा|कारोबार|उद्योग|छंटनी|अदानी|अडानी|टाटा|रिलायंस|इंफ़ोसिस|इंफोसिस/i],
   ['economy', /rbi|reserve bank|bank|economy|inflation|gdp|budget|tax|rupee|market|trade|export|import|repo|loan|अर्थव्यवस्था|महंगाई|बजट|टैक्स|रुपय|बाज़ार|बैंक|व्यापार|निर्यात|कर्ज़/i],
   ['education', /school|college|university|exam|student|education|neet|jee|clat|cbse|स्कूल|कॉलेज|यूनिवर्सिटी|विश्वविद्यालय|परीक्षा|छात्र|शिक्षा|शिक्षक|भर्ती/i],
   ['transport', /train|railway|flight|airport|road|highway|metro|bus|traffic|ट्रेन|रेल|उड़ान|हवाई|सड़क|हाईवे|मेट्रो|बस/i],
