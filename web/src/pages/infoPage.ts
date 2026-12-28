@@ -218,6 +218,15 @@ const PAGES: Record<string, Info> = {
             },
           },
           {
+            name: 'Open-Meteo',
+            url: 'https://open-meteo.com/',
+            terms: 'https://open-meteo.com/en/terms',
+            what: {
+              en: 'Sea forecast near each port for the Ports layer: waves, swell, sea temperature (CC BY 4.0, free plan for non-commercial use; wave models by Météo-France via the E.U. Copernicus Marine Service, ECMWF, NOAA, DWD). Not for navigation.',
+              hi: 'बंदरगाह परत के लिए हर बंदरगाह के पास समुद्र का पूर्वानुमान: लहरें, स्वेल, समुद्र का तापमान (CC BY 4.0, ग़ैर-व्यावसायिक उपयोग के लिए मुफ़्त; लहरों के मॉडल Météo-France (E.U. Copernicus Marine Service), ECMWF, NOAA, DWD के)। नौवहन के लिए नहीं।',
+            },
+          },
+          {
             name: 'Ministry of Ports, Shipping and Waterways',
             url: 'https://shipmin.gov.in/en/division/ports-wing',
             terms: 'https://shipmin.gov.in/en/footer/copyrightpolicy',

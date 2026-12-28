@@ -151,3 +151,33 @@ Test without the internet on a feed file already on disk:
 ```powershell
 node pipeline/earthquakes.mjs --offline C:\path\to\2.5_week.geojson --out C:\path\to\copy.json --now 2026-12-28T06:00:00Z
 ```
+
+## port-alerts.mjs
+
+Official sea and coast alerts (high wave, swell surge, tsunami, storm surge, fishermen warnings, cyclone) that cover a port → `web/public/data/port-alerts.json`. Source and why: [docs/ports-sources.md](../docs/ports-sources.md).
+
+```
+node pipeline/port-alerts.mjs
+```
+
+1. Reads SACHET's all-India list (the same list as `weather-warnings.mjs`); CAP files already in `pipeline/.cache/cap/` are not fetched again.
+2. Keeps "Actual", public, not expired alerts whose event or headline is about the sea or coast.
+3. A port is covered when its district (`dt` in `ports.json`) is one of the alert's LGD districts, or it lies inside the alert's polygon or circle. Alerts that cover no port are left out.
+4. Text is copied exactly as issued, with issuer, official link and end time. If SACHET cannot be read, the job stops with an error and the last file is kept.
+
+Test on CAP files on disk: `node pipeline/port-alerts.mjs --offline C:\path\to\cap-folder --out C:\path\to\copy.json --now 2026-12-28T06:00:00Z`
+
+## port-sea.mjs
+
+Sea forecast near each port → `web/public/data/port-sea.json`. Source and why: [docs/ports-sources.md](../docs/ports-sources.md).
+
+```
+node pipeline/port-sea.mjs
+```
+
+1. One request to the Open-Meteo Marine API with every port's position (hourly, next 2 days; no key; free for non-commercial use).
+2. For each port: the hour nearest now (wave, swell and wind-wave height, direction, period, sea temperature) and the highest wave in the next 24 hours (worked out by us).
+3. If Open-Meteo cannot be reached, or gives a different number of answers than ports, the job stops with an error and the last file is kept.
+
+Test on a saved answer: `node pipeline/port-sea.mjs --offline C:\path\to\answer.json --out C:\path\to\copy.json --now 2026-12-28T06:00:00Z`
+

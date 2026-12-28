@@ -1,0 +1,873 @@
+{
+ "_note": "Sea conditions at each port for the Ports layer (pipeline/port-sea.mjs); do not edit by hand. Forecast model values, not measurements. waveM = significant wave height (m) at the hour nearest the run, swellM / windWaveM its swell and wind-wave parts, fromDeg = direction the waves come from, periodS = wave period, seaC = sea surface temperature. max24M / max24At = highest wave height in the next 24 hours, worked out by India Monitor. Not for navigation.",
+ "sample": false,
+ "generatedAt": "2026-12-28T14:40:10+05:30",
+ "source": {
+  "name": "Open-Meteo Marine Weather API",
+  "url": "https://open-meteo.com/",
+  "docs": "https://open-meteo.com/en/docs/marine-weather-api",
+  "licence": {
+   "name": "CC BY 4.0",
+   "url": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "credit": "Sea data by Open-Meteo.com (CC BY 4.0)",
+  "models": "Wave models: Météo-France MFWAM (E.U. Copernicus Marine Service), ECMWF, NOAA NCEP, DWD"
+ },
+ "ports": {
+  "relation-2882852": {
+   "at": "2026-12-28T09:00:00Z",
+   "waveM": 0.6,
+   "swellM": 0.4,
+   "windWaveM": 0.2,
+   "fromDeg": 105,
+   "periodS": 6.9,
+   "seaC": 27.4,
+   "max24M": 0.8,
+   "max24At": "2026-12-29T08:00:00Z",
+   "cell": [
+    13.08,
+    80.33
+   ]
+  },
+  "way-97246721": {
+   "at": "2026-12-28T09:00:00Z",
+   "waveM": 0.5,
+   "swellM": 0.4,
+   "windWaveM": 0,
+   "fromDeg": 265,
+   "periodS": 8.8,
+   "seaC": 30.7,
+   "max24M": 0.6,
+   "max24At": "2026-12-28T12:00:00Z",
+   "cell": [
+    10,
+    76.17
+   ]
+  },
+  "way-770728728": {
+   "at": "2026-12-28T09:00:00Z",
+   "waveM": 0.3,
+   "swellM": 0,
+   "windWaveM": 0.3,
+   "fromDeg": 11,
+   "periodS": 2.3,
+   "seaC": 20.8,
+   "max24M": 0.3,
+   "max24At": "2026-12-28T11:00:00Z",
+   "cell": [
+    22.92,
+    70.33
+   ]
+  },
+  "way-49499133": {
+   "at": "2026-12-28T09:00:00Z",
+   "waveM": 0.4,
+   "swellM": 0.3,
+   "windWaveM": 0.2,
+   "fromDeg": 314,
+   "periodS": 4.6,
+   "seaC": 25,
+   "max24M": 0.5,
+   "max24At": "2026-12-28T12:00:00Z",
+   "cell": [
+    19,
+    72.92
+   ]
+  },
+  "way-84730819": {
+   "at": "2026-12-28T09:00:00Z",
+   "waveM": 0.5,
+   "swellM": 0.4,
+   "windWaveM": 0,
+   "fromDeg": 172,
+   "periodS": 11.3,
+   "seaC": 24.5,
+   "max24M": 0.5,
+   "max24At": "2026-12-29T08:00:00Z",
+   "cell": [
+    20.25,
+    86.75
+   ]
+  },
+  "way-124351625": {
+   "at": "2026-12-28T09:00:00Z",
+   "waveM": 0.9,
+   "swellM": 0.8,
+   "windWaveM": 0.3,
+   "fromDeg": 305,
+   "periodS": 6.1,
+   "seaC": 28.1,
+   "max24M": 0.9,
+   "max24At": "2026-12-28T14:00:00Z",
+   "cell": [
+    15.42,
+    73.75
+   ]
+  },
+  "way-206817484": {
+   "at": "2026-12-28T09:00:00Z",
+   "waveM": 0.8,
+   "swellM": 0.3,
+   "windWaveM": 0.7,
+   "fromDeg": 325,
+   "periodS": 4.6,
+   "seaC": 25,
+   "max24M": 0.9,
+   "max24At": "2026-12-28T12:00:00Z",
+   "cell": [
+    18.92,
+    72.83
+   ]
+  },
+  "relation-18821078": {
+   "at": "2026-12-28T09:00:00Z",
+   "waveM": 1,
+   "swellM": 0.9,
+   "windWaveM": 0.1,
+   "fromDeg": 305,
+   "periodS": 6.8,
+   "seaC": 29.7,
+   "max24M": 1,
+   "max24At": "2026-12-28T09:00:00Z",
+   "cell": [
+    12.92,
+    74.75
+   ]
+  },
+  "relation-14724956": {
+   "at": "2026-12-28T09:00:00Z",
+   "waveM": 0.6,
+   "swellM": 0.5,
+   "windWaveM": 0.1,
+   "fromDeg": 147,
+   "periodS": 8.9,
+   "seaC": 26.2,
+   "max24M": 0.8,
+   "max24At": "2026-12-29T09:00:00Z",
+   "cell": [
+    17.67,
+    83.33
+   ]
+  },
+  "node-5315518550": {
+   "at": "2026-12-28T09:00:00Z",
+   "waveM": 0.6,
+   "swellM": 0.4,
+   "windWaveM": 0.2,
+   "fromDeg": 103,
+   "periodS": 7.2,
+   "seaC": 27.9,
+   "max24M": 0.9,
+   "max24At": "2026-12-28T18:00:00Z",
+   "cell": [
+    8.75,
+    78.25
+   ]
+  },
+  "way-369454724": {
+   "at": "2026-12-28T09:00:00Z",
+   "waveM": 0.6,
+   "swellM": 0.4,
+   "windWaveM": 0.2,
+   "fromDeg": 99,
+   "periodS": 6.7,
+   "seaC": 27.4,
+   "max24M": 0.7,
+   "max24At": "2026-12-29T08:00:00Z",
+   "cell": [
+    13.25,
+    80.33
+   ]
+  },
+  "way-136146085": {
+   "at": "2026-12-28T09:00:00Z",
+   "waveM": 0.5,
+   "swellM": 0.4,
+   "windWaveM": 0.1,
+   "fromDeg": 102,
+   "periodS": 5.5,
+   "seaC": 27.5,
+   "max24M": 0.6,
+   "max24At": "2026-12-29T08:00:00Z",
+   "cell": [
+    14.17,
+    80.17
+   ]
+  },
+  "relation-14279766": {
+   "at": "2026-12-28T09:00:00Z",
+   "waveM": 0.4,
+   "swellM": 0.2,
+   "windWaveM": 0.1,
+   "fromDeg": 106,
+   "periodS": 5.1,
+   "seaC": 26.3,
+   "max24M": 0.6,
+   "max24At": "2026-12-29T09:00:00Z",
+   "cell": [
+    17,
+    82.33
+   ]
+  },
+  "node-3362882366": {
+   "at": "2026-12-28T09:00:00Z",
+   "waveM": 1,
+   "swellM": 0.9,
+   "windWaveM": 0.1,
+   "fromDeg": 305,
+   "periodS": 6.8,
+   "seaC": 29.7,
+   "max24M": 1,
+   "max24At": "2026-12-28T09:00:00Z",
+   "cell": [
+    12.92,
+    74.75
+   ]
+  },
+  "way-169799364": {
+   "at": "2026-12-28T09:00:00Z",
+   "waveM": 0.1,
+   "swellM": 0.1,
+   "windWaveM": 0,
+   "fromDeg": 232,
+   "periodS": 6.7,
+   "seaC": 30,
+   "max24M": 0.2,
+   "max24At": "2026-12-28T15:00:00Z",
+   "cell": [
+    11.17,
+    75.75
+   ]
+  },
+  "way-173008361": {
+   "at": "2026-12-28T09:00:00Z",
+   "waveM": 0.9,
+   "swellM": 0.8,
+   "windWaveM": 0.1,
+   "fromDeg": 302,
+   "periodS": 6.7,
+   "seaC": 29.7,
+   "max24M": 0.9,
+   "max24At": "2026-12-28T09:00:00Z",
+   "cell": [
+    13.33,
+    74.67
+   ]
+  },
+  "way-452433118": {
+   "at": "2026-12-28T09:00:00Z",
+   "waveM": 0.8,
+   "swellM": 0.7,
+   "windWaveM": 0.1,
+   "fromDeg": 293,
+   "periodS": 6.7,
+   "seaC": 28.5,
+   "max24M": 0.8,
+   "max24At": "2026-12-28T09:00:00Z",
+   "cell": [
+    14.67,
+    74.17
+   ]
+  },
+  "way-658557382": {
+   "at": "2026-12-28T09:00:00Z",
+   "waveM": 0.9,
+   "swellM": 0.3,
+   "windWaveM": 0.8,
+   "fromDeg": 326,
+   "periodS": 4.6,
+   "seaC": 25.1,
+   "max24M": 1,
+   "max24At": "2026-12-28T12:00:00Z",
+   "cell": [
+    18.83,
+    72.83
+   ]
+  },
+  "way-668058868": {
+   "at": "2026-12-28T09:00:00Z",
+   "waveM": 0.9,
+   "swellM": 0.6,
+   "windWaveM": 0.5,
+   "fromDeg": 91,
+   "periodS": 5.9,
+   "seaC": 27.4,
+   "max24M": 1,
+   "max24At": "2026-12-28T15:00:00Z",
+   "cell": [
+    11.92,
+    79.92
+   ]
+  },
+  "way-684512907": {
+   "at": "2026-12-28T09:00:00Z",
+   "waveM": 0.5,
+   "swellM": 0.5,
+   "windWaveM": 0,
+   "fromDeg": 164,
+   "periodS": 10.9,
+   "seaC": 25.8,
+   "max24M": 0.6,
+   "max24At": "2026-12-29T08:00:00Z",
+   "cell": [
+    19.25,
+    85.08
+   ]
+  },
+  "way-902549545": {
+   "at": "2026-12-28T09:00:00Z",
+   "waveM": 0.9,
+   "swellM": 0.3,
+   "windWaveM": 0.8,
+   "fromDeg": 326,
+   "periodS": 4.6,
+   "seaC": 24.9,
+   "max24M": 1,
+   "max24At": "2026-12-28T12:00:00Z",
+   "cell": [
+    18.83,
+    72.83
+   ]
+  },
+  "way-369458013": {
+   "at": "2026-12-28T09:00:00Z",
+   "waveM": 0.6,
+   "swellM": 0.4,
+   "windWaveM": 0.2,
+   "fromDeg": 99,
+   "periodS": 6.7,
+   "seaC": 27.4,
+   "max24M": 0.7,
+   "max24At": "2026-12-29T08:00:00Z",
+   "cell": [
+    13.25,
+    80.33
+   ]
+  },
+  "way-369458014": {
+   "at": "2026-12-28T09:00:00Z",
+   "waveM": 0.7,
+   "swellM": 0.5,
+   "windWaveM": 0.2,
+   "fromDeg": 103,
+   "periodS": 6.8,
+   "seaC": 27.3,
+   "max24M": 0.9,
+   "max24At": "2026-12-29T09:00:00Z",
+   "cell": [
+    13.33,
+    80.42
+   ]
+  },
+  "way-1126744103": {
+   "at": "2026-12-28T09:00:00Z",
+   "waveM": 0.7,
+   "swellM": 0.5,
+   "windWaveM": 0.1,
+   "fromDeg": 198,
+   "periodS": 10,
+   "seaC": 30.1,
+   "max24M": 0.8,
+   "max24At": "2026-12-28T20:00:00Z",
+   "cell": [
+    8.33,
+    77
+   ]
+  },
+  "way-1164626902": {
+   "at": "2026-12-28T09:00:00Z",
+   "waveM": 0.6,
+   "swellM": 0.5,
+   "windWaveM": 0.3,
+   "fromDeg": 312,
+   "periodS": 4.8,
+   "seaC": 26,
+   "max24M": 0.7,
+   "max24At": "2026-12-28T12:00:00Z",
+   "cell": [
+    18.25,
+    73
+   ]
+  },
+  "way-1174705135": {
+   "at": "2026-12-28T09:00:00Z",
+   "waveM": 0.6,
+   "swellM": 0.6,
+   "windWaveM": 0.2,
+   "fromDeg": 147,
+   "periodS": 9.3,
+   "seaC": 26.1,
+   "max24M": 0.8,
+   "max24At": "2026-12-29T09:00:00Z",
+   "cell": [
+    17.33,
+    82.83
+   ]
+  },
+  "way-1175380692": {
+   "at": "2026-12-28T09:00:00Z",
+   "waveM": 0.6,
+   "swellM": 0.4,
+   "windWaveM": 0.1,
+   "fromDeg": 227,
+   "periodS": 9.4,
+   "seaC": 30.2,
+   "max24M": 0.6,
+   "max24At": "2026-12-28T12:00:00Z",
+   "cell": [
+    8.67,
+    76.75
+   ]
+  },
+  "way-1264420665": {
+   "at": "2026-12-28T09:00:00Z",
+   "waveM": 0.4,
+   "swellM": 0.1,
+   "windWaveM": 0.3,
+   "fromDeg": 9,
+   "periodS": 3.7,
+   "seaC": 20.5,
+   "max24M": 0.4,
+   "max24At": "2026-12-29T09:00:00Z",
+   "cell": [
+    23.25,
+    68.58
+   ]
+  },
+  "way-1392107255": {
+   "at": "2026-12-28T09:00:00Z",
+   "waveM": 0.7,
+   "swellM": 0.6,
+   "windWaveM": 0.1,
+   "fromDeg": 293,
+   "periodS": 6.5,
+   "seaC": 28.5,
+   "max24M": 0.7,
+   "max24At": "2026-12-28T09:00:00Z",
+   "cell": [
+    14.75,
+    74.17
+   ]
+  },
+  "way-1419118286": {
+   "at": "2026-12-28T09:00:00Z",
+   "waveM": 0.4,
+   "swellM": 0.2,
+   "windWaveM": 0.2,
+   "fromDeg": 123,
+   "periodS": 5.2,
+   "seaC": 26.6,
+   "max24M": 0.5,
+   "max24At": "2026-12-29T09:00:00Z",
+   "cell": [
+    16.25,
+    81.25
+   ]
+  },
+  "relation-5908934": {
+   "at": "2026-12-28T09:00:00Z",
+   "waveM": 0.7,
+   "swellM": 0.7,
+   "windWaveM": 0.1,
+   "fromDeg": 296,
+   "periodS": 6.7,
+   "seaC": 28.8,
+   "max24M": 0.7,
+   "max24At": "2026-12-28T09:00:00Z",
+   "cell": [
+    14.5,
+    74.33
+   ]
+  },
+  "relation-9087557": {
+   "at": "2026-12-28T09:00:00Z",
+   "waveM": 0.3,
+   "swellM": 0,
+   "windWaveM": 0.3,
+   "fromDeg": 30,
+   "periodS": 2.6,
+   "seaC": 22.6,
+   "max24M": 0.4,
+   "max24At": "2026-12-29T09:00:00Z",
+   "cell": [
+    22.75,
+    69.67
+   ]
+  },
+  "relation-12361369": {
+   "at": "2026-12-28T09:00:00Z",
+   "waveM": 0.5,
+   "swellM": 0.3,
+   "windWaveM": 0.2,
+   "fromDeg": 299,
+   "periodS": 6.7,
+   "seaC": 24.6,
+   "max24M": 0.5,
+   "max24At": "2026-12-28T09:00:00Z",
+   "cell": [
+    20.83,
+    70.33
+   ]
+  },
+  "relation-13654908": {
+   "at": "2026-12-28T09:00:00Z",
+   "waveM": 1,
+   "swellM": 0.8,
+   "windWaveM": 0.6,
+   "fromDeg": 310,
+   "periodS": 5.3,
+   "seaC": 27.2,
+   "max24M": 1.2,
+   "max24At": "2026-12-28T15:00:00Z",
+   "cell": [
+    17.25,
+    73.17
+   ]
+  },
+  "relation-14718755": {
+   "at": "2026-12-28T09:00:00Z",
+   "waveM": 0.5,
+   "swellM": 0.5,
+   "windWaveM": 0.1,
+   "fromDeg": 151,
+   "periodS": 9.1,
+   "seaC": 26.1,
+   "max24M": 0.7,
+   "max24At": "2026-12-29T08:00:00Z",
+   "cell": [
+    17.58,
+    83.25
+   ]
+  },
+  "relation-15661798": {
+   "at": "2026-12-28T09:00:00Z",
+   "waveM": 0.7,
+   "swellM": 0.6,
+   "windWaveM": 0.2,
+   "fromDeg": 293,
+   "periodS": 6.2,
+   "seaC": 27.9,
+   "max24M": 0.8,
+   "max24At": "2026-12-28T15:00:00Z",
+   "cell": [
+    15.75,
+    73.67
+   ]
+  },
+  "way-340326508": {
+   "at": "2026-12-28T09:00:00Z",
+   "waveM": 0.1,
+   "swellM": 0.1,
+   "windWaveM": 0,
+   "fromDeg": 183,
+   "periodS": 9.7,
+   "seaC": 21.4,
+   "max24M": 0.1,
+   "max24At": "2026-12-28T09:00:00Z",
+   "cell": [
+    21.92,
+    88.08
+   ]
+  },
+  "relation-2889839": {
+   "at": "2026-12-28T09:00:00Z",
+   "waveM": 0.6,
+   "swellM": 0.4,
+   "windWaveM": 0.2,
+   "fromDeg": 103,
+   "periodS": 6.9,
+   "seaC": 27.4,
+   "max24M": 0.7,
+   "max24At": "2026-12-28T21:00:00Z",
+   "cell": [
+    13.17,
+    80.33
+   ]
+  },
+  "relation-11278578": {
+   "at": "2026-12-28T09:00:00Z",
+   "waveM": 0.5,
+   "swellM": 0.4,
+   "windWaveM": 0.2,
+   "fromDeg": 103,
+   "periodS": 6.9,
+   "seaC": 28,
+   "max24M": 0.8,
+   "max24At": "2026-12-28T18:00:00Z",
+   "cell": [
+    8.83,
+    78.25
+   ]
+  },
+  "way-156026274": {
+   "at": "2026-12-28T09:00:00Z",
+   "waveM": 1,
+   "swellM": 0.9,
+   "windWaveM": 0.1,
+   "fromDeg": 306,
+   "periodS": 6.8,
+   "seaC": 29.6,
+   "max24M": 1,
+   "max24At": "2026-12-28T09:00:00Z",
+   "cell": [
+    12.83,
+    74.75
+   ]
+  },
+  "way-401389956": {
+   "at": "2026-12-28T09:00:00Z",
+   "waveM": 0.6,
+   "swellM": 0.4,
+   "windWaveM": 0.1,
+   "fromDeg": 227,
+   "periodS": 9.4,
+   "seaC": 30.2,
+   "max24M": 0.6,
+   "max24At": "2026-12-28T12:00:00Z",
+   "cell": [
+    8.67,
+    76.75
+   ]
+  },
+  "way-475691319": {
+   "at": "2026-12-28T09:00:00Z",
+   "waveM": 0.5,
+   "swellM": 0.3,
+   "windWaveM": 0,
+   "fromDeg": 251,
+   "periodS": 9.1,
+   "seaC": 30.3,
+   "max24M": 0.5,
+   "max24At": "2026-12-28T12:00:00Z",
+   "cell": [
+    10.17,
+    76.17
+   ]
+  },
+  "way-722702820": {
+   "at": "2026-12-28T09:00:00Z",
+   "waveM": 0.6,
+   "swellM": 0.4,
+   "windWaveM": 0,
+   "fromDeg": 270,
+   "periodS": 8.7,
+   "seaC": 30.7,
+   "max24M": 0.6,
+   "max24At": "2026-12-28T14:00:00Z",
+   "cell": [
+    9.92,
+    76.17
+   ]
+  },
+  "way-884625905": {
+   "at": "2026-12-28T09:00:00Z",
+   "waveM": 0.8,
+   "swellM": 0.6,
+   "windWaveM": 0.5,
+   "fromDeg": 71,
+   "periodS": 4.9,
+   "seaC": 27.5,
+   "max24M": 0.9,
+   "max24At": "2026-12-28T17:00:00Z",
+   "cell": [
+    10.92,
+    79.92
+   ]
+  },
+  "way-668058867": {
+   "at": "2026-12-28T09:00:00Z",
+   "waveM": 0.9,
+   "swellM": 0.6,
+   "windWaveM": 0.5,
+   "fromDeg": 91,
+   "periodS": 5.9,
+   "seaC": 27.4,
+   "max24M": 1,
+   "max24At": "2026-12-28T15:00:00Z",
+   "cell": [
+    11.92,
+    79.92
+   ]
+  },
+  "way-1081579630": {
+   "at": "2026-12-28T09:00:00Z",
+   "waveM": 0.7,
+   "swellM": 0.5,
+   "windWaveM": 0,
+   "fromDeg": 183,
+   "periodS": 9.7,
+   "seaC": 30.2,
+   "max24M": 0.8,
+   "max24At": "2026-12-28T12:00:00Z",
+   "cell": [
+    8.17,
+    77.17
+   ]
+  },
+  "way-1201702920": {
+   "at": "2026-12-28T09:00:00Z",
+   "waveM": 0.5,
+   "swellM": 0.5,
+   "windWaveM": 0,
+   "fromDeg": 159,
+   "periodS": 10.7,
+   "seaC": 25.8,
+   "max24M": 0.7,
+   "max24At": "2026-12-29T08:00:00Z",
+   "cell": [
+    18.58,
+    84.42
+   ]
+  },
+  "node-10994982184": {
+   "at": "2026-12-28T09:00:00Z",
+   "waveM": 0.1,
+   "swellM": 0.1,
+   "windWaveM": 0,
+   "fromDeg": 237,
+   "periodS": 6.9,
+   "seaC": 30.1,
+   "max24M": 0.2,
+   "max24At": "2026-12-28T15:00:00Z",
+   "cell": [
+    11.25,
+    75.67
+   ]
+  },
+  "relation-18250434": {
+   "at": "2026-12-28T09:00:00Z",
+   "waveM": 0.9,
+   "swellM": 0.4,
+   "windWaveM": 0.6,
+   "fromDeg": 100,
+   "periodS": 6.6,
+   "seaC": 28.2,
+   "max24M": 0.9,
+   "max24At": "2026-12-28T21:00:00Z",
+   "cell": [
+    8.08,
+    77.58
+   ]
+  },
+  "way-1304815070": {
+   "at": "2026-12-28T09:00:00Z",
+   "waveM": 0.6,
+   "swellM": 0.4,
+   "windWaveM": 0.5,
+   "fromDeg": 56,
+   "periodS": 4.2,
+   "seaC": 27.6,
+   "max24M": 0.7,
+   "max24At": "2026-12-28T17:00:00Z",
+   "cell": [
+    10.75,
+    79.92
+   ]
+  },
+  "node-293675089": {
+   "at": "2026-12-28T09:00:00Z",
+   "waveM": 0.9,
+   "swellM": 0.9,
+   "windWaveM": 0.2,
+   "fromDeg": 102,
+   "periodS": 5.4,
+   "seaC": 29.3,
+   "max24M": 0.9,
+   "max24At": "2026-12-28T09:00:00Z",
+   "cell": [
+    11.67,
+    92.75
+   ]
+  },
+  "way-1263687519": {
+   "at": "2026-12-28T09:00:00Z",
+   "waveM": 0.3,
+   "swellM": 0,
+   "windWaveM": 0.3,
+   "fromDeg": 14,
+   "periodS": 2.5,
+   "seaC": 21.2,
+   "max24M": 0.4,
+   "max24At": "2026-12-28T11:00:00Z",
+   "cell": [
+    22.83,
+    70.25
+   ]
+  },
+  "node-3732746903": {
+   "at": "2026-12-28T09:00:00Z",
+   "waveM": 0.6,
+   "swellM": 0.4,
+   "windWaveM": 0.1,
+   "fromDeg": 239,
+   "periodS": 8.9,
+   "seaC": 30,
+   "max24M": 0.7,
+   "max24At": "2026-12-28T12:00:00Z",
+   "cell": [
+    8.83,
+    76.58
+   ]
+  },
+  "way-1305023045": {
+   "at": "2026-12-28T09:00:00Z",
+   "waveM": 0.6,
+   "swellM": 0.4,
+   "windWaveM": 0.4,
+   "fromDeg": 79,
+   "periodS": 4.6,
+   "seaC": 27.4,
+   "max24M": 0.6,
+   "max24At": "2026-12-28T12:00:00Z",
+   "cell": [
+    11.67,
+    79.75
+   ]
+  },
+  "way-1304899637": {
+   "at": "2026-12-28T09:00:00Z",
+   "waveM": 0.9,
+   "swellM": 0.6,
+   "windWaveM": 0.5,
+   "fromDeg": 78,
+   "periodS": 5.4,
+   "seaC": 27.6,
+   "max24M": 1,
+   "max24At": "2026-12-28T18:00:00Z",
+   "cell": [
+    11.17,
+    79.92
+   ]
+  },
+  "way-1303771352": {
+   "at": "2026-12-28T09:00:00Z",
+   "waveM": 0.8,
+   "swellM": 0.4,
+   "windWaveM": 0.3,
+   "fromDeg": 118,
+   "periodS": 7.7,
+   "seaC": 27.9,
+   "max24M": 1.1,
+   "max24At": "2026-12-28T18:00:00Z",
+   "cell": [
+    8.42,
+    78.17
+   ]
+  },
+  "way-1304891879": {
+   "at": "2026-12-28T09:00:00Z",
+   "waveM": 0.7,
+   "swellM": 0.5,
+   "windWaveM": 0.4,
+   "fromDeg": 67,
+   "periodS": 4.7,
+   "seaC": 27.6,
+   "max24M": 0.7,
+   "max24At": "2026-12-28T14:00:00Z",
+   "cell": [
+    11,
+    79.92
+   ]
+  }
+ }
+}

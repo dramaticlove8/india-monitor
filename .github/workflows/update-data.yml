@@ -11,6 +11,8 @@
 #     DATA_GOV_IN_KEY secret. Terms: docs/air-quality-sources.md
 #   - Earthquakes (USGS, public domain): on every run, so every 30 minutes.
 #     Source and its terms: docs/earthquake-sources.md
+#   - Ports: sea and coast alerts (SACHET) on every run; sea forecast at each port
+#     (Open-Meteo Marine, one request for all ports) every 3 hours. Terms: docs/ports-sources.md
 #   - Forest and farm fires (NASA FIRMS satellite detections): on every run (3 requests;
 #     FIRMS allows 5000 per 10 minutes). Needs the FIRMS_MAP_KEY secret. Terms: docs/fire-sources.md
 # After each run the site is rebuilt and sent to Cloudflare Pages, once the two
@@ -119,6 +121,17 @@ jobs:
             echo "Restored fires.json from the data branch"
           fi
 
+      # Ports: start from the last saved files, so a failed update keeps the last alerts and sea forecast
+      # (the site hides ended alerts and marks a sea forecast older than 12 hours as old).
+      - name: Start from the latest ports data
+        run: |
+          for f in port-alerts.json port-sea.json; do
+            if git show FETCH_HEAD:$f > /tmp/$f 2>/dev/null; then
+              cp /tmp/$f web/public/data/$f
+              echo "Restored $f from the data branch"
+            fi
+          done
+
       - name: Official weather warnings (SACHET)
         if: steps.what.outputs.job == 'warnings' || steps.what.outputs.job == 'both'
         continue-on-error: true # a SACHET outage must not stop the weather update or the site
@@ -156,6 +169,15 @@ jobs:
           FIRMS_MAP_KEY: ${{ secrets.FIRMS_MAP_KEY }}
         run: node pipeline/fires.mjs
 
+      - name: Ports, sea and coast alerts (SACHET)
+        continue-on-error: true # a SACHET outage keeps the last port-alerts.json
+        run: node pipeline/port-alerts.mjs
+
+      - name: Ports, sea forecast (Open-Meteo Marine)
+        if: steps.what.outputs.job == 'forecast' || steps.what.outputs.job == 'both'
+        continue-on-error: true # an Open-Meteo outage keeps the last port-sea.json
+        run: node pipeline/port-sea.mjs
+
       - name: Save the data on the data branch
         run: |
           tmp=$(mktemp -d)
@@ -164,6 +186,7 @@ jobs:
           cp web/public/data/air-quality.json "$tmp/" 2>/dev/null || true # air quality
           cp web/public/data/earthquakes.json "$tmp/"
           cp web/public/data/fires.json "$tmp/" # fires layer
+          cp web/public/data/port-alerts.json web/public/data/port-sea.json "$tmp/" 2>/dev/null || true # ports layer
           cd "$tmp"
           git init -q -b data
           git config user.name "github-actions[bot]"
@@ -173,6 +196,7 @@ jobs:
           if [ -f air-quality.json ]; then git add air-quality.json; fi # air quality
           git add earthquakes.json
           git add fires.json # fires layer
+          for f in port-alerts.json port-sea.json; do if [ -f $f ]; then git add $f; fi; done # ports layer
           git commit -q -m "Data update $(date -u +%Y-%m-%dT%H:%MZ)"
           git push -q --force "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git" data
 

@@ -706,6 +706,16 @@ a { color: inherit; }
 .pop__ptrows li { display: grid; grid-template-columns: minmax(6.5rem, auto) 1fr; gap: 0.75rem; }
 .pop__ptrows span { color: var(--m-muted); }
 .pop__ptrows b { color: var(--m-text); font-weight: 600; }
+/* "!" on a port with an official alert (fixed colours: the map is always dark) */
+.pt__warn { display: none; }
+.pt--warn .pt__warn { display: inline; }
+.pt__warn circle { fill: #f59e0b; stroke: #0a0a0a; stroke-width: 1; }
+.pt__warn path { stroke: #0a0a0a; stroke-width: 1.4; stroke-linecap: round; fill: none; }
+.pop__ptsec { margin-top: 0.6rem; padding-top: 0.5rem; border-top: 1px solid var(--m-line, rgb(255 255 255 / 12%)); }
+.pop__ptsec h4 { margin: 0 0 0.3rem; font-size: 0.85rem; }
+.pop__ptnews { list-style: none; margin: 0.2rem 0; padding: 0; display: grid; gap: 0.4rem; font-size: 0.85rem; }
+.pop__ptnews span { display: block; color: var(--m-muted); font-size: 0.75rem; }
+.pop__note--old { color: #fbbf24; }
 
 /* ---- Earthquakes layer (quakeLayer.ts). The map is dark in both themes, so these colours are fixed.
    Newer = brighter and more solid; the last hour also pulses. */

@@ -1,7 +1,7 @@
 // Makes the list of seaports shown by the map's Ports layer.
 //   in:  map-source/ports/osm-ports-raw.json, osm-ports-raw-2.json  (OpenStreetMap, two one-off Overpass downloads;
 //                                                                     see map-source/ports/SOURCE.md)
-//        public/data/india-districts.json                           (our district shapes: gives each port's state)
+//        public/data/india-districts.json                           (our district shapes: gives each port's state and district)
 //   out: public/data/ports.json
 // Run with:  npm run ports
 //
@@ -57,6 +57,29 @@ const OTHER = [
   'way/1304891879',
 ];
 
+// Other names news reports use for a port (our own list), so the card can show news that
+// names it. Matched as whole words, case ignored. Plain town names are left out on purpose
+// ("Paradip" alone is also a town and a refinery): each phrase must mean the port itself.
+const NEWS_NAMES = {
+  'relation/2882852': ['Chennai Port', 'चेन्नई बंदरगाह'],
+  'way/97246721': ['Cochin Port', 'Kochi Port', 'कोच्चि बंदरगाह'],
+  'way/770728728': ['Deendayal Port', 'Kandla Port', 'Kandla', 'कांडला'],
+  'way/49499133': ['JNPA', 'JNPT', 'Nhava Sheva', 'Jawaharlal Nehru Port', 'जेएनपीए', 'न्हावा शेवा'],
+  'way/84730819': ['Paradip Port', 'Paradeep Port', 'पारादीप बंदरगाह', 'पारादीप पोर्ट'],
+  'way/128551164': ['Syama Prasad Mookerjee Port', 'Kolkata Port', 'Kolkata Dock', 'कोलकाता बंदरगाह'],
+  'way/124351625': ['Mormugao Port', 'Mormugao', 'मुरगांव'],
+  'way/206817484': ['Mumbai Port', 'मुंबई बंदरगाह'],
+  'relation/18821078': ['New Mangalore Port', 'NMPA', 'Panambur port'],
+  'relation/14724956': ['Visakhapatnam Port', 'Vizag Port', 'विशाखापत्तनम बंदरगाह'],
+  'node/5315518550': ['V.O. Chidambaranar Port', 'VOC Port', 'Tuticorin Port', 'Thoothukudi Port', 'तूतीकोरिन बंदरगाह'],
+  'way/369454724': ['Kamarajar Port', 'Ennore Port', 'कामराजर बंदरगाह'],
+  'way/136146085': ['Krishnapatnam Port'],
+  'relation/9087557': ['Mundra Port', 'Mundra', 'मुंद्रा'],
+  'way/1126744103': ['Vizhinjam', 'विझिंजम'],
+  'relation/14718755': ['Gangavaram Port'],
+  'way/340326508': ['Haldia Dock', 'Haldia Port', 'हल्दिया बंदरगाह'],
+};
+
 // Operators OSM gives on a second feature for the same port (same port, other OSM object).
 const OPERATOR_FROM = { 'way/136146085': 'node/3732668135' };
 
@@ -79,18 +102,18 @@ function districtAt(lon, lat) {
   return -1;
 }
 /** Ports sit on the shore, often just outside our simplified coastline: look around in growing circles (up to ~15 km). */
-function stateOf(lon, lat) {
+function districtOf(lon, lat) {
   const hit = districtAt(lon, lat);
-  if (hit >= 0) return d.labels[hit][1];
+  if (hit >= 0) return hit;
   for (let km = 1; km <= 15; km++) {
     const r = km / 111;
     for (let a = 0; a < 360; a += 15) {
       const rad = (a * Math.PI) / 180;
       const i = districtAt(lon + (r * Math.cos(rad)) / Math.cos((lat * Math.PI) / 180), lat + r * Math.sin(rad));
-      if (i >= 0) return d.labels[i][1];
+      if (i >= 0) return i;
     }
   }
-  return '';
+  return -1;
 }
 
 const r4 = (x) => Math.round(x * 1e4) / 1e4;
@@ -102,8 +125,9 @@ function add(ref, kind, authority, via) {
   if (!e) return problems.push(`${ref}: not in the downloaded files`);
   const t = e.tags || {};
   const c = e.center || e;
-  const st = stateOf(c.lon, c.lat);
-  if (!st) problems.push(`${ref}: no state found`);
+  const di = districtOf(c.lon, c.lat);
+  if (di < 0) problems.push(`${ref}: no district found`);
+  const [dt, st] = di >= 0 ? d.labels[di] : ['', ''];
   const osmName = t.name || '';
   const p = {
     id: ref.replace('/', '-'),
@@ -111,6 +135,8 @@ function add(ref, kind, authority, via) {
     en: authority ? authority.replace(/ (Authority|Limited)$/, '') : osmName,
     kind,
     st,
+    // District on our map (india-districts.json): official warnings are matched to ports by it.
+    dt,
     lat: r4(+c.lat),
     lon: r4(+c.lon),
     osm: ref,
@@ -122,6 +148,7 @@ function add(ref, kind, authority, via) {
   if (osmName && authority && osmName !== p.en) p.osmName = osmName;
   if (t['ref:LOCODE']) p.locode = t['ref:LOCODE'];
   if (via) p.via = true;
+  if (NEWS_NAMES[ref]) p.news = NEWS_NAMES[ref];
   if (!p.en) problems.push(`${ref}: no name`);
   ports.push(p);
 }

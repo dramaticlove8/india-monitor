@@ -17,7 +17,7 @@ import {
   warnSourceLine, warnTip,
   wxLegend, wxPop, wxSourceLine, wxTip,
 } from './weatherLayer';
-import { PORT_R, PORT_SHOW_AT, loadPorts, portPop, portSvg, portTip, portsLegend, portsSourceLine, type Port, type PortsData } from './portsLayer';
+import { PORT_R, PORT_SHOW_AT, loadPortExtras, loadPorts, markPortAlerts, portAlerts, portPop, portSvg, portTip, portsLegend, portsSourceLine, type Port, type PortExtras, type PortsData } from './portsLayer';
 import { groupSites, markerLabel, markerRadius, markerSvg as ogMarkerSvg, ogLegend, ogPop, ogSourceLine, ogTip, type OilGasData, type OilGasMarker } from './oilGasLayer';
 import { airShell, createAirLayer } from './airLayer'; // air quality layer
 import { createFiresLayer, firesShell } from './firesLayer'; // fires layer
@@ -526,6 +526,14 @@ export async function mountLiveMap(
   let portMarks: PortMark[] = [];
   let ports: PortsData | null = null;
   let portsRequested = false;
+  /** Official alerts and sea forecast for the ports (null until loaded; parts may be missing). */
+  let portExtras: PortExtras | null = null;
+  /** Real stories only: SAMPLE stories are never matched to a port. */
+  const portStories = data.storiesSample ? [] : data.stories;
+  function markPorts() {
+    if (!ports || !portExtras) return;
+    markPortAlerts(svgEl.querySelector('.layer-ports')!, section.querySelector('.livemap__ports'), ports.ports, portExtras);
+  }
   function ensurePorts() {
     if (!layerOn.ports || portsRequested) return;
     portsRequested = true;
@@ -546,6 +554,13 @@ export async function mountLiveMap(
           .sort((a, b) => order[a.p.kind] - order[b.p.kind]); // major ports get room first
         section.querySelector('.livemap__portsrc')!.innerHTML = portsSourceLine(d, lang);
         scheduleUpdate();
+        // What is happening at the ports: never blocks the markers, and each part may be missing.
+        loadPortExtras().then((x) => {
+          if (!section.isConnected) return;
+          portExtras = x;
+          markPorts();
+          section.querySelector('.livemap__portsrc')!.innerHTML = portsSourceLine(d, lang, x);
+        });
       })
       .catch((err) => {
         console.error(err);
@@ -655,6 +670,7 @@ export async function mountLiveMap(
   const expiryTimer = window.setInterval(() => {
     if (!section.isConnected) return window.clearInterval(expiryTimer);
     drawWarnings();
+    markPorts(); // an ended alert loses its "!" too
   }, 60_000);
 
   function districtWarnings(target: Element): { name: string; stateName: string; ws: WeatherWarning[] } | null {
@@ -1081,7 +1097,7 @@ export async function mountLiveMap(
       html = quakeTip(quakeList[Number(eqIndex)], lang);
     } else if (ptIndex != null && ports) {
       const p = ports.ports[Number(ptIndex)];
-      if (p) html = portTip(p, lang);
+      if (p) html = portTip(p, lang, portExtras ? portAlerts(p, portExtras) : []);
     } else if (ogIndex != null && ogMarkers[Number(ogIndex)]) {
       html = ogTip(ogMarkers[Number(ogIndex)].m, lang);
     } else if (wxIndex != null && weather) {
@@ -1164,7 +1180,7 @@ export async function mountLiveMap(
       if (p) {
         hideTip();
         clearActive();
-        pop.innerHTML = portPop(p, ports, lang);
+        pop.innerHTML = portPop(p, ports, lang, portExtras ?? undefined, portStories);
         pop.hidden = false;
         pop.querySelector<HTMLButtonElement>('.pop__close')!.focus();
         ptEl.classList.add('is-active');

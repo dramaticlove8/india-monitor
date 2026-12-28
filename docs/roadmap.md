@@ -68,7 +68,9 @@ Follows the build plan in the project draft. Tick items as they are done.
   - [x] Sources checked (`docs/ports-sources.md`): Ministry of Ports (official major port names, free reuse with credit), OpenStreetMap (positions, ODbL). NGA World Port Index site was down, not used.
   - [x] `ports.json`: 12 major ports, 25 other seaports, 21 harbours, from two saved OSM downloads (`npm run ports`)
   - [x] Map layer: anchor markers (bigger for major ports), names as you zoom in without overlaps, tap card, key and source line, English and Hindi
-  - [ ] Later: Hindi names for more ports (official source), the 2 major ports not yet operational, NGA World Port Index when its site can be read
+  - [x] What is happening at a port: official alerts for its area (SACHET weather warnings + new `pipeline/port-alerts.mjs` for sea and coast alerts), sea forecast (`pipeline/port-sea.mjs`, Open-Meteo Marine), news on the site that names the port; amber "!" on ports with an alert
+  - [ ] Not possible for now: IMD port warning signals and INCOIS bulletins read directly (no readable terms, blocked or broken site); they come only through SACHET
+  - [ ] Later: Hindi names for more ports (official source), the 2 major ports not yet operational, NGA World Port Index when its site can be read, yearly cargo per major port, lighthouses and fishing harbours
 - [ ] Internet layer
   - [x] Sources checked (`docs/outage-sources.md`): SFLC.in tracker (CC BY-NC-SA 4.0) and Cloudflare Radar (CC BY-NC 4.0) usable with credit; IODA needs permission
   - [x] Job `pipeline/outages.mjs` (SFLC.in list + "Active" list + recent entry pages, cached; Cloudflare Radar API with a read-only token) → `outages.json`, every scheduled run
