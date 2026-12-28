@@ -3,6 +3,7 @@
 //        or, when that file is missing, map-source/gem/goget-india.csv (India rows only, made from it by this script)
 //        public/data/india-states.topo.json                            (to find the state each field is in or off)
 //   out: map-source/gem/goget-india.csv   India rows of GEM's two "main data" sheets, values unchanged
+//        map-source/gem/goget-india-volumes.csv  India rows of GEM's production and reserves sheets, values unchanged
 //        public/data/oil-gas.json         { _note, source, generatedAt, sites: [...] }
 // Run with:  npm run oilgas
 //
@@ -19,6 +20,7 @@ import { geoBounds, geoContains, geoDistance } from 'd3-geo';
 
 const GEM_DIR = new URL('../map-source/gem/', import.meta.url);
 const CSV = new URL('goget-india.csv', GEM_DIR);
+const VOL_CSV = new URL('goget-india-volumes.csv', GEM_DIR);
 const STATES = new URL('../public/data/india-states.topo.json', import.meta.url);
 const OUT = new URL('../public/data/oil-gas.json', import.meta.url);
 
@@ -37,6 +39,11 @@ const COLS = [
   'Sheet', 'ID', 'Name', 'Fuel type', 'Country/Area', 'Subnational unit', 'Status', 'Discovery year',
   'Production start year', 'Operator', 'Owner(s)', 'Latitude', 'Longitude', 'Location accuracy',
   'Onshore/Offshore', 'Basin', 'Wiki URL',
+];
+// The columns we keep from GEM's production and reserves sheets (field and project level).
+const VOL_COLS = [
+  'Sheet', 'Table', 'ID', 'Name', 'Fuel description', 'Reserves classification', 'Quantity', 'Units',
+  'Quantity (converted)', 'Units (converted)', 'Data Year',
 ];
 
 // ---------- reading the xlsx (a zip of XML files) with Node's own tools ----------
@@ -110,6 +117,8 @@ function readXlsx(file) {
 
 // ---------- CSV ----------
 
+const year = (s) => (s && /^\d{4}(\.0+)?$/.test(s) ? Number(s.slice(0, 4)) : undefined);
+
 const csvCell = (s) => (/[",\n]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s);
 function parseCsv(text) {
   const rows = [];
@@ -135,9 +144,30 @@ function parseCsv(text) {
 
 const xlsx = existsSync(GEM_DIR) ? readdirSync(GEM_DIR).find((f) => /^Global-Oil-and-Gas-Extraction-Tracker.*\.xlsx$/i.test(f)) : undefined;
 let rows;
+let volRows;
 if (xlsx) {
   console.log(`Reading ${xlsx}`);
   const sheets = readXlsx(new URL(xlsx, GEM_DIR));
+  // Production and reserves: India rows of GEM's four volume sheets, values unchanged.
+  volRows = [];
+  for (const [sheet, kind, table, idCol, nameCol] of [
+    ['Field-level production data', 'field', 'production', 'Unit ID', 'Unit Name'],
+    ['Field-level reserves data', 'field', 'reserves', 'Unit ID', 'Unit Name'],
+    ['Project-level production data', 'project', 'production', 'Project ID', 'Project Name'],
+    ['Project-level reserves data', 'project', 'reserves', 'Project ID', 'Project Name'],
+  ]) {
+    const [head, ...body] = sheets.get(sheet) ?? [];
+    if (!head) throw new Error(`sheet missing: ${sheet}`);
+    const at = (r, col) => (head.indexOf(col) >= 0 ? r[head.indexOf(col)] ?? '' : '');
+    for (const r of body) {
+      if (!/\bIndia\b/.test(at(r, 'Country/Area'))) continue;
+      volRows.push(VOL_COLS.map((c) =>
+        c === 'Sheet' ? kind : c === 'Table' ? table : c === 'ID' ? at(r, idCol) : c === 'Name' ? at(r, nameCol)
+          : c === 'Quantity' ? at(r, 'Quantity') || at(r, 'Quantity (original)') : c === 'Units' ? at(r, 'Units') || at(r, 'Units (original)') : at(r, c)));
+    }
+  }
+  writeFileSync(VOL_CSV, [VOL_COLS, ...volRows].map((r) => r.map(csvCell).join(',')).join('\n') + '\n');
+  console.log(`Wrote map-source/gem/goget-india-volumes.csv (${volRows.length} India rows)`);
   rows = [];
   for (const [sheet, kind, idCol, nameCol, wikiCol] of [
     ['Field-level main data', 'field', 'Unit ID', 'Unit Name', 'Wiki URL (field)'],
@@ -155,8 +185,45 @@ if (xlsx) {
   writeFileSync(CSV, [COLS, ...rows].map((r) => r.map(csvCell).join(',')).join('\n') + '\n');
   console.log(`Wrote map-source/gem/goget-india.csv (${rows.length} India rows)`);
 } else {
-  console.log('GEM xlsx not found: using map-source/gem/goget-india.csv');
+  console.log('GEM xlsx not found: using map-source/gem/goget-india.csv and goget-india-volumes.csv');
   rows = parseCsv(readFileSync(CSV, 'utf8')).slice(1).filter((r) => r.length > 1);
+  volRows = parseCsv(readFileSync(VOL_CSV, 'utf8')).slice(1).filter((r) => r.length > 1);
+}
+
+// ---------- 1b. production and reserves per site ----------
+
+/** GEM's reserves wording → four plain groups. In-place amounts are not all recoverable, so they are kept apart. */
+function reserveKind(cls) {
+  const c = cls.toLowerCase();
+  if (/remaining/.test(c)) return 'remaining';
+  if (/^eur$|recoverable/.test(c)) return 'recoverable';
+  if (/in place|giip|oiip|discovered resources/.test(c)) return 'inPlace';
+  if (/probable|2p/.test(c)) return 'probable';
+  return null;
+}
+const sig3 = (n) => Number(Number(n).toPrecision(3));
+/** Site id → { production: [...], reserves: [...] }. Amounts in GEM's converted units: million bbl (oil) or million m³ (gas), per year for production. */
+const volumes = new Map();
+const unplaced = [];
+for (const r of volRows) {
+  const v = Object.fromEntries(VOL_COLS.map((c, i) => [c, r[i] ?? '']));
+  const amount = Number(v['Quantity (converted)']);
+  const unit = v['Units (converted)'];
+  const fuel = /bbl/.test(unit) ? 'oil' : /m³|m3|m\u00b3/.test(unit) ? 'gas' : null;
+  if (!fuel || !Number.isFinite(amount) || amount <= 0) { unplaced.push(`${v.Name} (${v.Table}: unclear unit "${unit}")`); continue; }
+  const entry = { fuel, amount: sig3(amount) };
+  if (/condensate/i.test(v['Fuel description'])) entry.condensate = true;
+  const y = year(v['Data Year']);
+  if (y) entry.year = y;
+  if (v.Table === 'reserves') {
+    const kind = reserveKind(v['Reserves classification']);
+    if (!kind) { unplaced.push(`${v.Name} (reserves: unknown class "${v['Reserves classification']}")`); continue; }
+    entry.kind = kind;
+    entry.gemClass = v['Reserves classification'];
+  }
+  const site = volumes.get(v.ID) ?? { production: [], reserves: [], name: v.Name };
+  site[v.Table].push(entry);
+  volumes.set(v.ID, site);
 }
 
 // ---------- 2. state each site is in (onshore) or off (offshore) ----------
@@ -197,7 +264,6 @@ const STATE_CODES = { gujarat: 'GJ', assam: 'AS', rajasthan: 'RJ', maharashtra: 
 const SUFFIX = /\s+(Oil and Gas|Gas|Oil)\s+(Field|Project|Asset)$/i;
 /** Map label: GEM's name without the country part and the "Oil and Gas Field" ending. The full name stays in `fullName`. */
 const shortName = (name) => name.replace(/\s*\([^()]*(India|Mumbai|Gujarat|Assam|Rajasthan|Mahrashtra)[^()]*\)\s*$/i, '').replace(SUFFIX, '').trim();
-const year = (s) => (s && /^\d{4}(\.0+)?$/.test(s) ? Number(s.slice(0, 4)) : undefined);
 const fix4 = (s) => Math.round(Number(s) * 1e4) / 1e4;
 const blank = (s) => (s && s.trim() ? s.trim() : undefined);
 
@@ -243,12 +309,14 @@ for (const r of rows) {
     /** Offshore: km from the nearest point of that state's coast (rounded). */
     offKm,
     wiki: blank(v['Wiki URL']),
+    production: volumes.get(v.ID)?.production.length ? volumes.get(v.ID).production : undefined,
+    reserves: volumes.get(v.ID)?.reserves.length ? volumes.get(v.ID).reserves : undefined,
   });
 }
 sites.sort((a, b) => (a.setting === b.setting ? 0 : a.setting === 'offshore' ? -1 : 1) || (a.kind === b.kind ? 0 : a.kind === 'project' ? -1 : 1) || a.name.localeCompare(b.name));
 
 const out = {
-  _note: 'Made by web/scripts/prepare-oil-gas.mjs from GEM GOGET (CC BY 4.0). Fixed locations of oil and gas fields, not live tracking. kind: field = one field; project = a group of fields GEM tracks together. Positions = about the middle of the field; accuracy as GEM gives it.',
+  _note: 'Made by web/scripts/prepare-oil-gas.mjs from GEM GOGET (CC BY 4.0). Fixed locations of oil and gas fields, not live tracking. kind: field = one field; project = a group of fields GEM tracks together. Positions = about the middle of the field; accuracy as GEM gives it. production/reserves: GEM figures, amount in million barrels (oil) or million cubic metres (gas), production per year; year = GEM data year (missing at project level); reserves kind: remaining | recoverable (expected total) | inPlace (in the ground, not all recoverable) | probable, gemClass = GEM wording.',
   source: SOURCE,
   generatedAt: new Date().toISOString(),
   sites,
@@ -259,5 +327,10 @@ const count = (f) => sites.filter(f).length;
 console.log(`Wrote public/data/oil-gas.json: ${sites.length} sites`);
 console.log(`  offshore ${count((s) => s.setting === 'offshore')} (groups ${count((s) => s.setting === 'offshore' && s.kind === 'project')}), onshore ${count((s) => s.setting === 'onshore')}`);
 console.log(`  exact ${count((s) => s.accuracy === 'exact')}, approximate ${count((s) => s.accuracy === 'approximate')}, no accuracy given ${count((s) => !s.accuracy)}`);
+const placed = new Set(sites.map((s) => s.id));
+console.log(`  with production figures ${count((s) => s.production)}, with reserves figures ${count((s) => s.reserves)}`);
+const lost = [...volumes].filter(([id]) => !placed.has(id)).map(([, v]) => v.name);
+if (lost.length) console.log(`  figures not shown (site has no coordinates): ${lost.join('; ')}`);
+if (unplaced.length) console.log(`  figures left out: ${unplaced.join('; ')}`);
 if (skipped.length) console.log(`  left out (no coordinates in GEM's file): ${skipped.join('; ')}`);
 for (const s of sites) console.log(`  ${s.setting?.padEnd(8)} ${s.kind.padEnd(7)} ${s.name.padEnd(28)} ${String(s.state).padEnd(3)} ${s.offKm != null ? `${s.offKm} km off` : ''}`);

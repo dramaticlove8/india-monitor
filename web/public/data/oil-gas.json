@@ -1,5 +1,5 @@
 {
- "_note": "Made by web/scripts/prepare-oil-gas.mjs from GEM GOGET (CC BY 4.0). Fixed locations of oil and gas fields, not live tracking. kind: field = one field; project = a group of fields GEM tracks together. Positions = about the middle of the field; accuracy as GEM gives it.",
+ "_note": "Made by web/scripts/prepare-oil-gas.mjs from GEM GOGET (CC BY 4.0). Fixed locations of oil and gas fields, not live tracking. kind: field = one field; project = a group of fields GEM tracks together. Positions = about the middle of the field; accuracy as GEM gives it. production/reserves: GEM figures, amount in million barrels (oil) or million cubic metres (gas), production per year; year = GEM data year (missing at project level); reserves kind: remaining | recoverable (expected total) | inPlace (in the ground, not all recoverable) | probable, gemClass = GEM wording.",
  "source": {
   "name": "Global Energy Monitor",
   "dataset": "Global Oil and Gas Extraction Tracker",
@@ -9,7 +9,7 @@
   "licence": "CC BY 4.0",
   "licenceUrl": "https://creativecommons.org/licenses/by/4.0/"
  },
- "generatedAt": "2026-12-27T19:43:01.462Z",
+ "generatedAt": "2026-12-28T12:33:46.335Z",
  "sites": [
   {
    "id": "L100000304953",
@@ -29,7 +29,25 @@
    "basin": "Mumbai Offshore",
    "state": "MH",
    "offKm": 70,
-   "wiki": "https://www.gem.wiki/Bassein_&_Satellite_Oil_and_Gas_Project_(Mumbai,_India)"
+   "wiki": "https://www.gem.wiki/Bassein_&_Satellite_Oil_and_Gas_Project_(Mumbai,_India)",
+   "production": [
+    {
+     "fuel": "oil",
+     "amount": 20.4
+    },
+    {
+     "fuel": "gas",
+     "amount": 10200
+    }
+   ],
+   "reserves": [
+    {
+     "fuel": "gas",
+     "amount": 111000,
+     "kind": "remaining",
+     "gemClass": "remaining reserves"
+    }
+   ]
   },
   {
    "id": "L100000313977",
@@ -47,7 +65,15 @@
    "accuracy": "approximate",
    "state": "GJ",
    "offKm": 22,
-   "wiki": "https://www.gem.wiki/GK-28/42_Gas_Project_(India)"
+   "wiki": "https://www.gem.wiki/GK-28/42_Gas_Project_(India)",
+   "reserves": [
+    {
+     "fuel": "gas",
+     "amount": 14800,
+     "kind": "remaining",
+     "gemClass": "remaining reserves"
+    }
+   ]
   },
   {
    "id": "L100000304952",
@@ -66,7 +92,25 @@
    "basin": "Mumbai Offshore",
    "state": "MH",
    "offKm": 60,
-   "wiki": "https://www.gem.wiki/Heera_&_Neelam_Oil_and_Gas_Project_(Mumbai,_India)"
+   "wiki": "https://www.gem.wiki/Heera_&_Neelam_Oil_and_Gas_Project_(Mumbai,_India)",
+   "production": [
+    {
+     "fuel": "gas",
+     "amount": 1050
+    },
+    {
+     "fuel": "oil",
+     "amount": 17.7
+    }
+   ],
+   "reserves": [
+    {
+     "fuel": "oil",
+     "amount": 3030,
+     "kind": "inPlace",
+     "gemClass": "inital oil in place"
+    }
+   ]
   },
   {
    "id": "L100000324448",
@@ -85,7 +129,26 @@
    "basin": "Krishna-Godavari Basin",
    "state": "AP",
    "offKm": 106,
-   "wiki": "https://www.gem.wiki/KG-D6_Gas_Project_(India)"
+   "wiki": "https://www.gem.wiki/KG-D6_Gas_Project_(India)",
+   "production": [
+    {
+     "fuel": "gas",
+     "amount": 10200
+    },
+    {
+     "fuel": "oil",
+     "amount": 7.67,
+     "condensate": true
+    }
+   ],
+   "reserves": [
+    {
+     "fuel": "gas",
+     "amount": 85000,
+     "kind": "inPlace",
+     "gemClass": "discovered resources"
+    }
+   ]
   },
   {
    "id": "L100000313971",
@@ -104,7 +167,27 @@
    "basin": "Krishna-Godavari",
    "state": "AP",
    "offKm": 29,
-   "wiki": "https://www.gem.wiki/KG-DWN-98/2_Oil_and_Gas_Project_(India)"
+   "wiki": "https://www.gem.wiki/KG-DWN-98/2_Oil_and_Gas_Project_(India)",
+   "production": [
+    {
+     "fuel": "gas",
+     "amount": 620
+    }
+   ],
+   "reserves": [
+    {
+     "fuel": "gas",
+     "amount": 147000,
+     "kind": "inPlace",
+     "gemClass": "GIIP"
+    },
+    {
+     "fuel": "oil",
+     "amount": 892,
+     "kind": "inPlace",
+     "gemClass": "OIIP"
+    }
+   ]
   },
   {
    "id": "L100000304951",
@@ -124,7 +207,31 @@
    "basin": "Mumbai Offshore",
    "state": "MH",
    "offKm": 137,
-   "wiki": "https://www.gem.wiki/Mumbai_High_Oil_and_Gas_Project_(Mumbai,_India)"
+   "wiki": "https://www.gem.wiki/Mumbai_High_Oil_and_Gas_Project_(Mumbai,_India)",
+   "production": [
+    {
+     "fuel": "oil",
+     "amount": 48.9
+    },
+    {
+     "fuel": "gas",
+     "amount": 13000
+    }
+   ],
+   "reserves": [
+    {
+     "fuel": "gas",
+     "amount": 40000,
+     "kind": "remaining",
+     "gemClass": "remaining reserves"
+    },
+    {
+     "fuel": "oil",
+     "amount": 610,
+     "kind": "remaining",
+     "gemClass": "remaining reserves"
+    }
+   ]
   },
   {
    "id": "L100000305033",
@@ -143,7 +250,25 @@
    "accuracy": "exact",
    "state": "MH",
    "offKm": 81,
-   "wiki": "https://www.gem.wiki/Panna-Mukta_Oil_and_Gas_Project_(Mahrashtra,_India)"
+   "wiki": "https://www.gem.wiki/Panna-Mukta_Oil_and_Gas_Project_(Mahrashtra,_India)",
+   "production": [
+    {
+     "fuel": "oil",
+     "amount": 3.65
+    },
+    {
+     "fuel": "gas",
+     "amount": 1450
+    }
+   ],
+   "reserves": [
+    {
+     "fuel": "gas",
+     "amount": 5890,
+     "kind": "remaining",
+     "gemClass": "remaining reserves"
+    }
+   ]
   },
   {
    "id": "L100000321271",
@@ -181,7 +306,35 @@
    "basin": "Krishna-Godavari",
    "state": "AP",
    "offKm": 29,
-   "wiki": "https://www.gem.wiki/Cluster_2_Oil_and_Gas_Field_(India)"
+   "wiki": "https://www.gem.wiki/Cluster_2_Oil_and_Gas_Field_(India)",
+   "production": [
+    {
+     "fuel": "gas",
+     "amount": 3650,
+     "year": 2024
+    },
+    {
+     "fuel": "oil",
+     "amount": 9.13,
+     "year": 2024
+    }
+   ],
+   "reserves": [
+    {
+     "fuel": "gas",
+     "amount": 50700,
+     "year": 2018,
+     "kind": "recoverable",
+     "gemClass": "EUR"
+    },
+    {
+     "fuel": "oil",
+     "amount": 172,
+     "year": 2018,
+     "kind": "recoverable",
+     "gemClass": "EUR"
+    }
+   ]
   },
   {
    "id": "L100000321265",
@@ -200,7 +353,14 @@
    "basin": "Mumbai",
    "state": "MH",
    "offKm": 183,
-   "wiki": "https://www.gem.wiki/D-1_Oil_and_Gas_Field_(India)"
+   "wiki": "https://www.gem.wiki/D-1_Oil_and_Gas_Field_(India)",
+   "production": [
+    {
+     "fuel": "oil",
+     "amount": 10.9,
+     "year": 2017
+    }
+   ]
   },
   {
    "id": "L100000321309",
@@ -218,7 +378,14 @@
    "basin": "Mumbai Offshore",
    "state": "GJ",
    "offKm": 17,
-   "wiki": "https://www.gem.wiki/Daman_Gas_Field_(India)"
+   "wiki": "https://www.gem.wiki/Daman_Gas_Field_(India)",
+   "production": [
+    {
+     "fuel": "gas",
+     "amount": 1640,
+     "year": 2023
+    }
+   ]
   },
   {
    "id": "L100000321264",
@@ -238,7 +405,16 @@
    "basin": "Krishna-Godavari",
    "state": "AP",
    "offKm": 22,
-   "wiki": "https://www.gem.wiki/Deen_Dayal_West_Oil_and_Gas_Field_(India)"
+   "wiki": "https://www.gem.wiki/Deen_Dayal_West_Oil_and_Gas_Field_(India)",
+   "reserves": [
+    {
+     "fuel": "gas",
+     "amount": 55000,
+     "year": 2024,
+     "kind": "inPlace",
+     "gemClass": "estimated in place"
+    }
+   ]
   },
   {
    "id": "L100000313100",
@@ -258,7 +434,16 @@
    "basin": "Krishna-Godavari Basin",
    "state": "AP",
    "offKm": 142,
-   "wiki": "https://www.gem.wiki/MJ_Gas_Field_(India)"
+   "wiki": "https://www.gem.wiki/MJ_Gas_Field_(India)",
+   "reserves": [
+    {
+     "fuel": "gas",
+     "amount": 31900,
+     "year": 2021,
+     "kind": "remaining",
+     "gemClass": "remaining recoverable reserves"
+    }
+   ]
   },
   {
    "id": "L100000313098",
@@ -278,7 +463,14 @@
    "basin": "Krishna-Godavari Basin",
    "state": "AP",
    "offKm": 53,
-   "wiki": "https://www.gem.wiki/R_Cluster_Gas_Field_(India)"
+   "wiki": "https://www.gem.wiki/R_Cluster_Gas_Field_(India)",
+   "production": [
+    {
+     "fuel": "gas",
+     "amount": 5000,
+     "year": 2020
+    }
+   ]
   },
   {
    "id": "L100000321311",
@@ -298,7 +490,24 @@
    "basin": "Mumbai",
    "state": "MH",
    "offKm": 55,
-   "wiki": "https://www.gem.wiki/Ratna_Oil_and_Gas_Field_(India)"
+   "wiki": "https://www.gem.wiki/Ratna_Oil_and_Gas_Field_(India)",
+   "reserves": [
+    {
+     "fuel": "oil",
+     "amount": 37.4,
+     "condensate": true,
+     "year": 2021,
+     "kind": "remaining",
+     "gemClass": "remaining recoverable reserves"
+    },
+    {
+     "fuel": "gas",
+     "amount": 620,
+     "year": 2021,
+     "kind": "remaining",
+     "gemClass": "remaining recoverable reserves"
+    }
+   ]
   },
   {
    "id": "L100000318025",
@@ -317,7 +526,14 @@
    "basin": "Mumbai Offshore",
    "state": "MH",
    "offKm": 98,
-   "wiki": "https://www.gem.wiki/Vasai_Oil_and_Gas_Field_(India)"
+   "wiki": "https://www.gem.wiki/Vasai_Oil_and_Gas_Field_(India)",
+   "production": [
+    {
+     "fuel": "gas",
+     "amount": 6570,
+     "year": 2018
+    }
+   ]
   },
   {
    "id": "L100000321297",
@@ -336,7 +552,16 @@
    "basin": "Krishna Godavari",
    "state": "AP",
    "offKm": 33,
-   "wiki": "https://www.gem.wiki/Vasistha_Gas_Field_(India)"
+   "wiki": "https://www.gem.wiki/Vasistha_Gas_Field_(India)",
+   "reserves": [
+    {
+     "fuel": "gas",
+     "amount": 9560,
+     "year": 2016,
+     "kind": "recoverable",
+     "gemClass": "EUR"
+    }
+   ]
   },
   {
    "id": "L100000314030",
@@ -354,7 +579,17 @@
    "accuracy": "approximate",
    "basin": "Rajasthan",
    "state": "RJ",
-   "wiki": "https://www.gem.wiki/Aishwariya_Barmer_Hill_Oil_Project_(Rajasthan,_India)"
+   "wiki": "https://www.gem.wiki/Aishwariya_Barmer_Hill_Oil_Project_(Rajasthan,_India)",
+   "production": [
+    {
+     "fuel": "oil",
+     "amount": 4.76
+    },
+    {
+     "fuel": "gas",
+     "amount": 24.9
+    }
+   ]
   },
   {
    "id": "L100000304970",
@@ -371,7 +606,25 @@
    "lon": 94.9688,
    "accuracy": "approximate",
    "state": "AS",
-   "wiki": "https://www.gem.wiki/Greater_Chandmari_Oil_and_Gas_Project_(Assam,_India)"
+   "wiki": "https://www.gem.wiki/Greater_Chandmari_Oil_and_Gas_Project_(Assam,_India)",
+   "production": [
+    {
+     "fuel": "gas",
+     "amount": 536
+    },
+    {
+     "fuel": "oil",
+     "amount": 4.83
+    }
+   ],
+   "reserves": [
+    {
+     "fuel": "gas",
+     "amount": 6970,
+     "kind": "remaining",
+     "gemClass": "remaining reserves"
+    }
+   ]
   },
   {
    "id": "L100000304969",
@@ -389,7 +642,25 @@
    "lon": 95.472,
    "accuracy": "exact",
    "state": "AS",
-   "wiki": "https://www.gem.wiki/Greater_Hapjan_Oil_and_Gas_Project_(Assam,_India)"
+   "wiki": "https://www.gem.wiki/Greater_Hapjan_Oil_and_Gas_Project_(Assam,_India)",
+   "production": [
+    {
+     "fuel": "gas",
+     "amount": 325
+    },
+    {
+     "fuel": "oil",
+     "amount": 9.72
+    }
+   ],
+   "reserves": [
+    {
+     "fuel": "gas",
+     "amount": 6740,
+     "kind": "remaining",
+     "gemClass": "remaining reserves"
+    }
+   ]
   },
   {
    "id": "L100000305018",
@@ -407,7 +678,25 @@
    "accuracy": "approximate",
    "basin": "Rajasthan",
    "state": "RJ",
-   "wiki": "https://www.gem.wiki/RJ-ON/6_Oil_and_Gas_Project_(Rajasthan,_India)"
+   "wiki": "https://www.gem.wiki/RJ-ON/6_Oil_and_Gas_Project_(Rajasthan,_India)",
+   "production": [
+    {
+     "fuel": "gas",
+     "amount": 412
+    },
+    {
+     "fuel": "oil",
+     "amount": 0.029
+    }
+   ],
+   "reserves": [
+    {
+     "fuel": "gas",
+     "amount": 3870,
+     "kind": "probable",
+     "gemClass": "2P reserves"
+    }
+   ]
   },
   {
    "id": "L100000304958",
@@ -425,7 +714,19 @@
    "accuracy": "exact",
    "basin": "Cambay",
    "state": "GJ",
-   "wiki": "https://www.gem.wiki/Ankleshwar_Oil_and_Gas_Field_(Gujarat,_India)"
+   "wiki": "https://www.gem.wiki/Ankleshwar_Oil_and_Gas_Field_(Gujarat,_India)",
+   "production": [
+    {
+     "fuel": "oil",
+     "amount": 6.72,
+     "year": 2017
+    },
+    {
+     "fuel": "gas",
+     "amount": 1160,
+     "year": 2017
+    }
+   ]
   },
   {
    "id": "L100000321308",
@@ -443,7 +744,19 @@
    "accuracy": "exact",
    "basin": "Assam-Arakan",
    "state": "AS",
-   "wiki": "https://www.gem.wiki/Geleki_Oil_and_Gas_Field_(Assam,_India)"
+   "wiki": "https://www.gem.wiki/Geleki_Oil_and_Gas_Field_(Assam,_India)",
+   "production": [
+    {
+     "fuel": "oil",
+     "amount": 2.85,
+     "year": 2011
+    },
+    {
+     "fuel": "gas",
+     "amount": 128,
+     "year": 2011
+    }
+   ]
   },
   {
    "id": "L100000321235",
@@ -459,7 +772,23 @@
    "lat": 26.2099,
    "lon": 94.217,
    "accuracy": "approximate",
-   "wiki": "https://www.gem.wiki/Hazarigaon_Oil_and_Gas_Field_(India)"
+   "wiki": "https://www.gem.wiki/Hazarigaon_Oil_and_Gas_Field_(India)",
+   "reserves": [
+    {
+     "fuel": "gas",
+     "amount": 424,
+     "year": 2022,
+     "kind": "inPlace",
+     "gemClass": "GIIP"
+    },
+    {
+     "fuel": "gas",
+     "amount": 258,
+     "year": 2022,
+     "kind": "recoverable",
+     "gemClass": "EUR"
+    }
+   ]
   },
   {
    "id": "L100000321253",
@@ -476,7 +805,19 @@
    "accuracy": "exact",
    "basin": "Cauvery",
    "state": "TN",
-   "wiki": "https://www.gem.wiki/Kuthalam_Oil_and_Gas_Field_(India)"
+   "wiki": "https://www.gem.wiki/Kuthalam_Oil_and_Gas_Field_(India)",
+   "production": [
+    {
+     "fuel": "oil",
+     "amount": 0.11,
+     "year": 2011
+    },
+    {
+     "fuel": "gas",
+     "amount": 197,
+     "year": 2011
+    }
+   ]
   },
   {
    "id": "L100000321266",
@@ -495,7 +836,23 @@
    "accuracy": "approximate",
    "basin": "Rajasthan Barmer",
    "state": "RJ",
-   "wiki": "https://www.gem.wiki/Raageshwari_Deep_Gas_Oil_and_Gas_Field_(Rajasthan,_India)"
+   "wiki": "https://www.gem.wiki/Raageshwari_Deep_Gas_Oil_and_Gas_Field_(Rajasthan,_India)",
+   "production": [
+    {
+     "fuel": "gas",
+     "amount": 1180,
+     "year": 2025
+    }
+   ],
+   "reserves": [
+    {
+     "fuel": "gas",
+     "amount": 10200,
+     "year": 2015,
+     "kind": "recoverable",
+     "gemClass": "recoverable reserves"
+    }
+   ]
   },
   {
    "id": "L100000318252",
@@ -514,7 +871,16 @@
    "accuracy": "approximate",
    "basin": "Rajasthan",
    "state": "RJ",
-   "wiki": "https://www.gem.wiki/SSG/SSF_Oil_and_Gas_Asset_(Rajasthan,_India)"
+   "wiki": "https://www.gem.wiki/SSG/SSF_Oil_and_Gas_Asset_(Rajasthan,_India)",
+   "reserves": [
+    {
+     "fuel": "gas",
+     "amount": 41900,
+     "year": 2024,
+     "kind": "probable",
+     "gemClass": "probable reserves"
+    }
+   ]
   }
  ]
 }

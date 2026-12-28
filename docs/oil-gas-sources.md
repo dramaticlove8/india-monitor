@@ -42,6 +42,7 @@ Last checked: 28 December 2026.
 - India has 30 rows. 27 have coordinates: 17 offshore (7 groups of fields, such as Mumbai High, Panna-Mukta, Heera & Neelam, Bassein & Satellite, KG-D6, KG-DWN-98/2 and GK-28/42, plus 10 single fields) and 10 onshore (Gujarat, Assam, Rajasthan, Tamil Nadu, and one approximate point in the Assam/Nagaland area).
 - 12 locations are exact and 15 approximate.
 - Left out, because they have no coordinates: Nagayalanka, Santhal, Satellite Cluster (KG-D6).
+- Production and reserves (added 28 Dec 2026): from the same file's four production and reserves sheets. 19 sites have production figures and 18 have reserves. The year is shown where GEM gives one (field level only; some are old, e.g. 2011). Figures for Nagayalanka and Satellite Cluster (KG-D6) are not shown, because those fields have no coordinates. Reserves are grouped by GEM's own wording, so in-place amounts are never shown as recoverable.
 - Only fields above GEM's size threshold are included, so smaller fields are missing. There are no single platforms and no terminals.
 - How the file is made: `npm run oilgas` (`web/scripts/prepare-oil-gas.mjs`) writes `web/public/data/oil-gas.json`. Details are in `web/map-source/gem/SOURCE.md`.
 - Credit shown under the map and in every card: "Global Energy Monitor, Global Oil and Gas Extraction Tracker (March 2026)", linked, plus "CC BY 4.0". The Sources page lists it too.

@@ -460,6 +460,19 @@ const STRINGS = {
   ogMore: { en: 'More on GEM.wiki', hi: 'GEM.wiki पर और जानकारी' },
   ogSitesCount: { en: 'fields', hi: 'क्षेत्र' },
   ogLoadError: { en: 'Oil and gas data could not be loaded.', hi: 'तेल और गैस का डेटा लोड नहीं हो सका।' },
+  ogProduction: { en: 'Production', hi: 'उत्पादन' },
+  ogReserves: { en: 'Reserves', hi: 'भंडार' },
+  ogFigOil: { en: 'Oil', hi: 'तेल' },
+  ogFigOilCond: { en: 'Oil and condensate', hi: 'तेल और कंडेनसेट' },
+  ogFigGas: { en: 'Gas', hi: 'गैस' },
+  ogResRemaining: { en: 'still to be produced', hi: 'अभी निकाला जाना बाकी' },
+  ogResRecoverable: { en: 'expected total output', hi: 'कुल अनुमानित उत्पादन' },
+  ogResInPlace: { en: 'in the ground, not all can be produced', hi: 'ज़मीन में मौजूद, पूरा निकाला नहीं जा सकता' },
+  ogResProbable: { en: 'probable reserves', hi: 'संभावित भंडार' },
+  ogUnitBarrels: { en: 'barrels', hi: 'बैरल' },
+  ogUnitM3: { en: 'm³', hi: 'घन मीटर' },
+  ogPerYear: { en: 'a year', hi: 'प्रति वर्ष' },
+  ogFigNote: { en: 'Figures as given by GEM. The year is shown where GEM gives one; older figures may have changed since.', hi: 'आंकड़े GEM के अनुसार। जहां GEM साल बताता है, वहां साल दिखाया गया है; पुराने आंकड़े अब बदल चुके हो सकते हैं।' },
 } satisfies Record<string, Bilingual>;
 
 export type StringKey = keyof typeof STRINGS;

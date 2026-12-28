@@ -35,6 +35,22 @@ export interface OilGasSite {
   /** Offshore only: km from that state's coast. */
   offKm?: number;
   wiki?: string;
+  /** GEM's production figures: amount in million barrels (oil) or million m³ (gas) a year. */
+  production?: OilGasFigure[];
+  /** GEM's reserves figures: amount in million barrels (oil) or million m³ (gas). */
+  reserves?: OilGasFigure[];
+}
+
+export interface OilGasFigure {
+  fuel: 'oil' | 'gas';
+  amount: number;
+  condensate?: boolean;
+  /** GEM's data year (field level only). */
+  year?: number;
+  /** Reserves only: remaining | recoverable (expected total) | inPlace (not all recoverable) | probable. */
+  kind?: 'remaining' | 'recoverable' | 'inPlace' | 'probable';
+  /** Reserves only: GEM's own wording, e.g. "remaining recoverable reserves". */
+  gemClass?: string;
 }
 
 export interface OilGasData {
@@ -129,6 +145,50 @@ export function ogTip(m: OilGasMarker, lang: Lang): string {
   return `<strong>${esc(s.name)}${more}</strong><span>${esc(t(s.kind === 'project' ? 'ogKindProject' : 'ogKindField', lang))} · ${esc(placeLine(s, lang))}</span>`;
 }
 
+// Number words: English counts in thousand / million / billion, Hindi in हज़ार / लाख / करोड़ / अरब.
+const SCALES: Record<Lang, [number, string][]> = {
+  en: [[1e9, 'billion'], [1e6, 'million'], [1e3, 'thousand']],
+  hi: [[1e9, 'अरब'], [1e7, 'करोड़'], [1e5, 'लाख'], [1e3, 'हज़ार']],
+};
+const RES_KEY: Record<NonNullable<OilGasFigure['kind']>, StringKey> = {
+  remaining: 'ogResRemaining',
+  recoverable: 'ogResRecoverable',
+  inPlace: 'ogResInPlace',
+  probable: 'ogResProbable',
+};
+
+/** "48.9 million barrels a year" / "4.89 करोड़ बैरल प्रति वर्ष". `amount` is in millions. */
+export function amountText(f: OilGasFigure, perYear: boolean, lang: Lang): string {
+  const n = f.amount * 1e6;
+  const [div, word] = SCALES[lang].find(([d]) => n >= d) ?? [1, ''];
+  const num = String(Number((n / div).toPrecision(3)));
+  const unit = t(f.fuel === 'oil' ? 'ogUnitBarrels' : 'ogUnitM3', lang);
+  return [num, word, unit, perYear ? t('ogPerYear', lang) : ''].filter(Boolean).join(' ');
+}
+
+function figureRows(list: OilGasFigure[] | undefined, perYear: boolean, lang: Lang): string {
+  if (!list?.length) return '';
+  const sorted = [...list].sort((a, b) => (a.fuel === b.fuel ? 0 : a.fuel === 'oil' ? -1 : 1));
+  return sorted.map((f) => {
+    const fuel = t(f.fuel === 'gas' ? 'ogFigGas' : f.condensate ? 'ogFigOilCond' : 'ogFigOil', lang);
+    const kind = f.kind ? ` · ${t(RES_KEY[f.kind], lang)}` : '';
+    const title = f.gemClass ? ` title="GEM: ${esc(f.gemClass)}"` : '';
+    return `<li${title}><span>${esc(fuel + kind)}</span><b>${esc(amountText(f, perYear, lang))}${f.year ? ` <small>(${f.year})</small>` : ''}</b></li>`;
+  }).join('');
+}
+
+/** Production and reserves, when GEM gives them. */
+function figuresBlock(s: OilGasSite, lang: Lang): string {
+  const prod = figureRows(s.production, true, lang);
+  const res = figureRows(s.reserves, false, lang);
+  if (!prod && !res) return '';
+  return `
+      <div class="og-figs">
+        ${prod ? `<h4>${esc(t('ogProduction', lang))}</h4><ul>${prod}</ul>` : ''}
+        ${res ? `<h4>${esc(t('ogReserves', lang))}</h4><ul>${res}</ul>` : ''}
+      </div>`;
+}
+
 function siteBlock(s: OilGasSite, lang: Lang): string {
   const row = (key: StringKey, value: string | number | undefined) =>
     value == null || value === '' ? '' : `<li><span>${esc(t(key, lang))}</span><b>${esc(String(value))}</b></li>`;
@@ -144,7 +204,7 @@ function siteBlock(s: OilGasSite, lang: Lang): string {
         ${row('ogStarted', s.started)}
         ${s.started ? '' : row('ogDiscovered', s.discovered)}
         ${row('ogBasin', s.basin)}
-      </ul>
+      </ul>${figuresBlock(s, lang)}
       <p class="og-acc${approx ? ' og-acc--approx' : ''}">${esc(t(approx ? 'ogApprox' : s.accuracy === 'exact' ? 'ogExact' : 'ogNoAcc', lang))}</p>
       ${s.wiki ? `<a class="og-wiki" href="${esc(safeUrl(s.wiki))}" target="_blank" rel="noopener noreferrer" title="${esc(s.fullName)}">${esc(t('ogMore', lang))} ↗</a>` : ''}
     </div>`;
@@ -160,7 +220,7 @@ export function ogPop(m: OilGasMarker, data: OilGasData, lang: Lang): string {
     </div>
     ${m.sites.length > 1 ? `<p class="og-same">${m.sites.length} ${esc(t('ogSameSpot', lang))}</p>` : ''}
     <div class="og-list">${m.sites.map((s) => siteBlock(s, lang)).join('')}</div>
-    <p class="pop__note">${esc(t('ogNote', lang))}</p>
+    <p class="pop__note">${esc(t('ogNote', lang))}${m.sites.some((s) => s.production || s.reserves) ? ` ${esc(t('ogFigNote', lang))}` : ''}</p>
     <div class="pop__meta">${ogCredit(data)}</div>`;
 }
 

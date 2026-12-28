@@ -1,0 +1,58 @@
+Sheet,Table,ID,Name,Fuel description,Reserves classification,Quantity,Units,Quantity (converted),Units (converted),Data Year
+field,production,L100000304958,"Ankleshwar Oil and Gas Field (Gujarat, India)",oil,,917.18,thousand tonnes/y,6.723,million bbl/y,2017.0
+field,production,L100000304958,"Ankleshwar Oil and Gas Field (Gujarat, India)",gas,,1163.74,million metric standard m³/y,1163.74,million m³/y,2017.0
+field,production,L100000321269,Cluster 2 Oil and Gas Field (India),gas,,10.0,million Sm³/d,3650.0,million m³/y,2024.0
+field,production,L100000321269,Cluster 2 Oil and Gas Field (India),oil,,25000.0,bbl/d,9.125,million bbl/y,2024.0
+field,production,L100000321265,D-1 Oil and Gas Field (India),oil,,30000.0,bbl/d,10.95,million bbl/y,2017.0
+field,production,L100000321309,Daman Gas Field (India),gas,,4.5,million Sm³/d,1642.5,million m³/y,2023.0
+field,production,L100000321308,"Geleki Oil and Gas Field (Assam, India)",oil,,7808.0,bbl/d,2.85,million bbl/y,2011.0
+field,production,L100000321308,"Geleki Oil and Gas Field (Assam, India)",gas,,0.35,million m³/d,127.75,million m³/y,2011.0
+field,production,L100000321253,Kuthalam Oil and Gas Field (India),oil,,301.0,bbl/d,0.11,million bbl/y,2011.0
+field,production,L100000321253,Kuthalam Oil and Gas Field (India),gas,,0.54,million m³/d,197.1,million m³/y,2011.0
+field,production,L100000321266,"Raageshwari Deep Gas Oil and Gas Field (Rajasthan, India)",gas,,114.0,million scf/d,1178.304,million m³/y,2025.0
+field,production,L100000313098,R Cluster Gas Field (India),gas,,13.7,million Sm³/d,5000.5,million m³/y,2020.0
+field,production,L100000313099,Satellite Cluster (KG-D6) Gas Field (India),gas,,6.3,million Sm³/d,2299.5,million m³/y,2021.0
+field,production,L100000318025,Vasai Oil and Gas Field (India),gas,,18.0,million m³/d,6570.0,million m³/y,2018.0
+field,reserves,L100000321269,Cluster 2 Oil and Gas Field (India),gas,EUR,50.7,bcm,50700.0,million m³,2018.0
+field,reserves,L100000321269,Cluster 2 Oil and Gas Field (India),oil,EUR,23.52,million metric tons,172.402,million bbl,2018.0
+field,reserves,L100000321264,Deen Dayal West Oil and Gas Field (India),gas,estimated in place,55.0,bcm,55000.0,million m³,2024.0
+field,reserves,L100000321235,Hazarigaon Oil and Gas Field (India),gas,GIIP,14.96,bcf,423.622,million m³,2022.0
+field,reserves,L100000321235,Hazarigaon Oil and Gas Field (India),gas,EUR,9.12,bcf,258.251,million m³,2022.0
+field,reserves,L100000313100,MJ Gas Field (India),gas,remaining recoverable reserves,1125.0,bcf,31856.625,million m³,2021.0
+field,reserves,L100000318253,Nagayalanka Oil and Gas Field (India),gas,remaining reserves,859.0,bcf,24324.303,million m³,2021.0
+field,reserves,L100000321266,"Raageshwari Deep Gas Oil and Gas Field (Rajasthan, India)",gas,recoverable reserves,359.0,bcf,10165.803,million m³,2015.0
+field,reserves,L100000321311,Ratna Oil and Gas Field (India),crude oil and condensate,remaining recoverable reserves,37.35,million bbl,37.35,million bbl,2021.0
+field,reserves,L100000321311,Ratna Oil and Gas Field (India),gas,remaining recoverable reserves,21.89,bcf,619.859,million m³,2021.0
+field,reserves,L100000318252,"SSG/SSF Oil and Gas Asset (Rajasthan, India)",gas,probable reserves,1481.0,bcf,41937.477,million m³,2024.0
+field,reserves,L100000321297,Vasistha Gas Field (India),gas,EUR,9.56,bcm,9560.0,million m³,2016.0
+project,production,L100000314030,"Aishwariya Barmer Hill Oil Project (Rajasthan, India)",oil,,,,4.757,million bbl/y,
+project,production,L100000314030,"Aishwariya Barmer Hill Oil Project (Rajasthan, India)",gas,,,,24.91,million m³/y,
+project,production,L100000304953,"Bassein & Satellite Oil and Gas Project (Mumbai, India)",oil,,,,20.4,million bbl/y,
+project,production,L100000304953,"Bassein & Satellite Oil and Gas Project (Mumbai, India)",gas,,,,10220.0,million m³/y,
+project,production,L100000304970,"Greater Chandmari Oil and Gas Project (Assam, India)",gas,,,,535.84,million m³/y,
+project,production,L100000304970,"Greater Chandmari Oil and Gas Project (Assam, India)",oil,,,,4.83,million bbl/y,
+project,production,L100000304969,"Greater Hapjan Oil and Gas Project (Assam, India)",gas,,,,324.89,million m³/y,
+project,production,L100000304969,"Greater Hapjan Oil and Gas Project (Assam, India)",oil,,,,9.72,million bbl/y,
+project,production,L100000304952,"Heera & Neelam Oil and Gas Project (Mumbai, India)",gas,,,,1054.83,million m³/y,
+project,production,L100000304952,"Heera & Neelam Oil and Gas Project (Mumbai, India)",oil,,,,17.743,million bbl/y,
+project,production,L100000324448,KG-D6 Gas Project (India),gas,,,,10220.0,million m³/y,
+project,production,L100000324448,KG-D6 Gas Project (India),oil and condensate,,,,7.665,million bbl/y,
+project,production,L100000313971,KG-DWN-98/2 Oil and Gas Project (India),gas,,,,620.16,million m³/y,
+project,production,L100000304951,"Mumbai High Oil and Gas Project (Mumbai, India)",oil,,,,48.91,million bbl/y,
+project,production,L100000304951,"Mumbai High Oil and Gas Project (Mumbai, India)",gas,,,,13000.0,million m³/y,
+project,production,L100000305033,"Panna-Mukta Oil and Gas Project (Mahrashtra, India)",oil,,,,3.65,million bbl/y,
+project,production,L100000305033,"Panna-Mukta Oil and Gas Project (Mahrashtra, India)",gas,,,,1447.04,million m³/y,
+project,production,L100000305018,"RJ-ON/6 Oil and Gas Project (Rajasthan, India)",gas,,,,411.61,million m³/y,
+project,production,L100000305018,"RJ-ON/6 Oil and Gas Project (Rajasthan, India)",oil,,,,0.029,million bbl/y,
+project,reserves,L100000313971,KG-DWN-98/2 Oil and Gas Project (India),gas,GIIP,,,146990.0,million m³,
+project,reserves,L100000304953,"Bassein & Satellite Oil and Gas Project (Mumbai, India)",gas,remaining reserves,,,111200.859,million m³,
+project,reserves,L100000324448,KG-D6 Gas Project (India),gas,discovered resources,,,84951.0,million m³,
+project,reserves,L100000304951,"Mumbai High Oil and Gas Project (Mumbai, India)",gas,remaining reserves,,,40000.0,million m³,
+project,reserves,L100000313977,GK-28/42 Gas Project (India),gas,remaining reserves,,,14753.157,million m³,
+project,reserves,L100000304970,"Greater Chandmari Oil and Gas Project (Assam, India)",gas,remaining reserves,,,6965.982,million m³,
+project,reserves,L100000304969,"Greater Hapjan Oil and Gas Project (Assam, India)",gas,remaining reserves,,,6739.446,million m³,
+project,reserves,L100000305033,"Panna-Mukta Oil and Gas Project (Mahrashtra, India)",gas,remaining reserves,,,5889.936,million m³,
+project,reserves,L100000305018,"RJ-ON/6 Oil and Gas Project (Rajasthan, India)",gas,2P reserves,,,3870.084,million m³,
+project,reserves,L100000304952,"Heera & Neelam Oil and Gas Project (Mumbai, India)",oil,inital oil in place,,,3034.62,million bbl,
+project,reserves,L100000313971,KG-DWN-98/2 Oil and Gas Project (India),oil,OIIP,,,891.894,million bbl,
+project,reserves,L100000304951,"Mumbai High Oil and Gas Project (Mumbai, India)",oil,remaining reserves,,,610.0,million bbl,
