@@ -73,6 +73,11 @@ const PAGES: Record<string, Info> = {
             hi: 'कौन-सी ख़बरें दिखें, यह हम चुनते हैं: केवल भारत की ख़बरें, और RBI की मुख्य घोषणाएं, रोज़मर्रा की सूचनाएं नहीं।',
           },
           {
+            // business news layer
+            en: 'The map’s “Business news” layer uses these same sources, no others: it shows the economy stories from this list.',
+            hi: 'नक़्शे की “कारोबार की ख़बरें” परत यही स्रोत इस्तेमाल करती है, कोई और नहीं: यह इस सूची की अर्थव्यवस्था वाली ख़बरें दिखाती है।',
+          },
+          {
             en: 'More national and state sources will be added as their terms allow. India Monitor is free and non-commercial.',
             hi: 'जैसे-जैसे शर्तें अनुमति देंगी, और राष्ट्रीय और राज्य स्रोत जोड़े जाएंगे। इंडिया मॉनिटर मुफ़्त है और व्यावसायिक नहीं है।',
           },
