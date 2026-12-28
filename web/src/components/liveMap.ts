@@ -18,7 +18,7 @@ import {
   warnSourceLine, warnTip,
   wxLegend, wxPop, wxSourceLine, wxTip,
 } from './weatherLayer';
-import { PORT_R, PORT_SHOW_AT, loadPortExtras, loadPorts, markPortAlerts, portAlerts, portPop, portSvg, portTip, portsLegend, portsSourceLine, type Port, type PortExtras, type PortsData } from './portsLayer';
+import { PORT_R, PORT_SHOW_AT, PORT_SMALL_R, loadPortExtras, loadPorts, markPortAlerts, portAlerts, portPop, portSvg, portTip, portsLegend, portsSourceLine, type Port, type PortExtras, type PortsData } from './portsLayer';
 import { groupSites, markerLabel, markerRadius, markerSvg as ogMarkerSvg, ogLegend, ogPop, ogSourceLine, ogTip, type OilGasData, type OilGasMarker } from './oilGasLayer';
 import { airShell, createAirLayer } from './airLayer'; // air quality layer
 import { createFiresLayer, firesShell } from './firesLayer'; // fires layer
@@ -938,37 +938,6 @@ export async function mountLiveMap(
     // Earthquake circles keep a fixed screen size; they do not push labels away.
     for (const m of quakeMarks) m.el.setAttribute('transform', `translate(${m.x},${m.y}) ${scale}`);
 
-    // Port markers: like story dots, other labels keep their text off them.
-    // A smaller port waits for more zoom when it would cover a bigger one.
-    const portBoxes = new BoxGrid();
-    const shownPorts: PortMark[] = [];
-    for (const m of portMarks) {
-      let show = layerOn.ports && k >= PORT_SHOW_AT[m.p.kind].mark;
-      if (show) {
-        const [sx, sy] = toScreen(m.x, m.y);
-        const r = PORT_R[m.p.kind] + 1;
-        const inner = m.p.kind === 'major' ? r * 0.5 : r; // major ports may touch each other a little
-        show = sx > -r && sx < viewW + r && sy > -r && sy < viewH + r && !portBoxes.hits(sx - inner, sy - inner, sx + inner, sy + inner);
-        if (show) {
-          portBoxes.add(sx - r, sy - r, sx + r, sy + r);
-          dotBoxes.add(sx - r, sy - r, sx + r, sy + r);
-        }
-      }
-      if (show) {
-        m.el.setAttribute('transform', `translate(${m.x},${m.y}) ${scale}`);
-        m.el.removeAttribute('display');
-        shownPorts.push(m);
-      } else {
-        m.el.setAttribute('display', 'none');
-      }
-    }
-    // Air quality dots (air quality layer): after badges, before labels.
-    air.place({ toScreen, scale, viewW, viewH, taken, dotBoxes, own: new BoxGrid(), k });
-    gas.place({ toScreen, scale, viewW, viewH, dotBoxes }); // gas pipelines & LNG layer: terminal markers
-    biz.place({ toScreen, scale, viewW, viewH, dotBoxes }); // business news layer
-    rail.place({ toScreen, scale, viewW, viewH, k, dotBoxes }); // railways and flights layer: airport and station markers
-    roads.place({ toScreen, scale, viewW, viewH, k }); // roads and highways layer: spurs when zoomed in
-
     // Oil & gas markers: always shown while the layer is on. Other labels keep clear of them,
     // except capitals (base map first), which may sit over a marker if there is no other room.
     const ogBoxes = new BoxGrid();
@@ -986,6 +955,38 @@ export async function mountLiveMap(
         o.el.setAttribute('display', 'none');
       }
     }
+
+    // Port markers (ports layer), first pass: where each port could go. A smaller port waits for more
+    // zoom when it would cover a bigger one, and every port gives way to the oil & gas signs.
+    // Weather badges keep clear of these places. The base map's names and capital markers are placed
+    // later without regard to ports, and the second pass below then hides or shrinks any port that
+    // would cover one of them: names win.
+    const portBoxes = new BoxGrid();
+    // A major port whose full anchor would cover an oil & gas sign may still get a small dot.
+    const portSpots: { m: PortMark; sx: number; sy: number; r: number; fullOk: boolean }[] = [];
+    const majorDots = new BoxGrid(); // where major ports' small dots would go: place names try to leave these free
+    const sd = PORT_SMALL_R + 1;
+    for (const m of portMarks) {
+      if (!layerOn.ports || k < PORT_SHOW_AT[m.p.kind].mark) continue;
+      const [sx, sy] = toScreen(m.x, m.y);
+      const r = PORT_R[m.p.kind] + 1;
+      const major = m.p.kind === 'major';
+      const inner = major ? r * 0.5 : r; // major ports may touch each other a little
+      const inView = sx > -r && sx < viewW + r && sy > -r && sy < viewH + r;
+      if (!inView || portBoxes.hits(sx - inner, sy - inner, sx + inner, sy + inner)) continue;
+      const fullOk = !ogBoxes.hits(sx - r, sy - r, sx + r, sy + r);
+      if (!fullOk && !(major && !ogBoxes.hits(sx - sd, sy - sd, sx + sd, sy + sd))) continue;
+      const b = fullOk ? r : sd;
+      portBoxes.add(sx - b, sy - b, sx + b, sy + b);
+      if (major) majorDots.add(sx - sd, sy - sd, sx + sd, sy + sd);
+      portSpots.push({ m, sx, sy, r, fullOk });
+    }
+    // Air quality dots (air quality layer): after badges, before labels.
+    air.place({ toScreen, scale, viewW, viewH, taken, dotBoxes, own: new BoxGrid(), k });
+    gas.place({ toScreen, scale, viewW, viewH, dotBoxes }); // gas pipelines & LNG layer: terminal markers
+    biz.place({ toScreen, scale, viewW, viewH, dotBoxes }); // business news layer
+    rail.place({ toScreen, scale, viewW, viewH, k, dotBoxes }); // railways and flights layer: airport and station markers
+    roads.place({ toScreen, scale, viewW, viewH, k }); // roads and highways layer: spurs when zoomed in
 
     // Weather badges sit just above their city, after every point marker and before labels:
     // a badge never covers a port, oil & gas sign, gas terminal, internet icon, earthquake circle,
@@ -1047,6 +1048,9 @@ export async function mountLiveMap(
       prices.place({ toScreen, scale, viewW, viewH, taken, dotBoxes, avoid: [ogBoxes, portBoxes, markBoxes, capMarks] });
     };
 
+    const baseBoxes = new BoxGrid(); // the base map's place names with their markers (ports give way to these)
+    const areaBoxes = new BoxGrid(); // state, sea and other area names (a full port anchor keeps off them too)
+    const nameText = new BoxGrid(); // just the text of those place names (a small port dot may touch a marker, never the text)
     for (const l of labels) {
       if (!pricesPlaced && l.priority > 1) placePrices(); // prices layer
       if (!l.el) continue;
@@ -1060,14 +1064,18 @@ export async function mountLiveMap(
           show = false;
         } else if (isCentred(l.kind)) {
           const box: [number, number, number, number] = [sx - w / 2 - 2, sy - h / 2, sx + w / 2 + 2, sy + h / 2];
-          show = free(box) && !ogBoxes.hits(...box) && !capMarks.hits(...box);
+          show = free(box) && !ogBoxes.hits(...box) && !capMarks.hits(...box) && (!l.layer || !portBoxes.hits(...box));
           if (show) taken.add(...box);
+          if (show && !l.layer) areaBoxes.add(...box);
         } else {
           const capital = l.kind === 'cap0' || l.kind === 'cap1';
           // Oil & gas names: their marker is drawn (and reserved) separately, so only the text needs room.
           const box = l.kind === 'og' ? textBox : labelBox;
           const clearOfCaps = (sd: Side) => !capMarks.hits(...textBox(sx, sy, w, h, sd));
-          let side = SIDES.find((sd) => !taken.hits(...box(sx, sy, w, h, sd)) && !dotBoxes.hits(...textBox(sx, sy, w, h, sd)) && !ogBoxes.hits(...box(sx, sy, w, h, sd)) && clearOfCaps(sd));
+          const fits = (sd: Side) => !taken.hits(...box(sx, sy, w, h, sd)) && !dotBoxes.hits(...textBox(sx, sy, w, h, sd)) && !ogBoxes.hits(...box(sx, sy, w, h, sd)) && clearOfCaps(sd)
+            && (!l.layer || !portBoxes.hits(...textBox(sx, sy, w, h, sd)));
+          // A place name first tries the sides where its text leaves a major port's dot free.
+          let side = (l.layer ? undefined : SIDES.find((sd) => fits(sd) && !majorDots.hits(...textBox(sx, sy, w, h, sd)))) ?? SIDES.find(fits);
           // A capital may then sit over story dots, and only its text and its own dot need room.
           const ownDotFree = capital && !taken.hits(sx - 4, sy - 4, sx + 4, sy + 4);
           if (!side && ownDotFree) side = SIDES.find((sd) => !taken.hits(...textBox(sx, sy, w, h, sd)) && clearOfCaps(sd));
@@ -1079,11 +1087,18 @@ export async function mountLiveMap(
             // capital dot standing next to it (Chennai beside Bengaluru at India zoom).
             taken.add(...textBox(sx, sy, w, h, side));
             if (l.kind !== 'og') taken.add(sx - 5, sy - 5, sx + 5, sy + 5);
+            if (!l.layer) {
+              // Ports layer: ports give way to place names and their markers; small port dots only to the text.
+              baseBoxes.add(...textBox(sx, sy, w, h, side));
+              baseBoxes.add(sx - 5, sy - 5, sx + 5, sy + 5);
+              nameText.add(...textBox(sx, sy, w, h, side));
+            }
           } else if (ownDotFree) {
             // No room for the name: a capital still keeps its marker (the name shows on zoom or hover).
             show = true;
             markOnly = true;
             taken.add(sx - 5, sy - 5, sx + 5, sy + 5);
+            if (!l.layer) baseBoxes.add(sx - 5, sy - 5, sx + 5, sy + 5); // ports layer
           }
         }
       }
@@ -1100,6 +1115,44 @@ export async function mountLiveMap(
       }
     }
 
+    // Port markers, second pass: a port that would cover a base map name or capital marker gives way.
+    // A major port then shrinks to a small dot (still tappable) if that misses the place names' text
+    // (it may sit beside a city marker, or on a sea or state name), so it stays
+    // findable at all-India zoom; a smaller port waits for more zoom.
+    const shownPorts: PortMark[] = [];
+    const placed = new Set<PortMark>();
+    // Gas terminals (gas pipelines & LNG layer) often stand at a port: the terminal keeps its place.
+    const termBoxes = new BoxGrid();
+    if (portSpots.length) {
+      svgEl.querySelectorAll('.gr-t__disc').forEach((el) => {
+        if (el.closest('[display="none"]')) return;
+        const b = el.getBoundingClientRect();
+        if (b.width || b.height) termBoxes.add(b.left - rect.left, b.top - rect.top, b.right - rect.left, b.bottom - rect.top);
+      });
+    }
+    for (const { m, sx, sy, r, fullOk } of portSpots) {
+      let small = false;
+      let show = fullOk && !baseBoxes.hits(sx - r, sy - r, sx + r, sy + r) && !areaBoxes.hits(sx - r, sy - r, sx + r, sy + r) && !termBoxes.hits(sx - r, sy - r, sx + r, sy + r);
+      if (!show && m.p.kind === 'major') {
+        const d = PORT_SMALL_R + 1;
+        const t = d + 2; // a little margin: the text boxes are estimates
+        small = show = !nameText.hits(sx - t, sy - t, sx + t, sy + t) && !termBoxes.hits(sx - d, sy - d, sx + d, sy + d);
+      }
+      if (!show) continue;
+      const d = small ? PORT_SMALL_R + 1 : r;
+      dotBoxes.add(sx - d, sy - d, sx + d, sy + d); // later names, badges and fire circles keep off it
+      placed.add(m);
+      m.el.setAttribute('transform', `translate(${m.x},${m.y}) ${scale}`);
+      m.el.removeAttribute('display');
+      if (m.el.classList.contains('pt--small') !== small) {
+        // The ring shrinks to a plain dot; the tap area stays full size.
+        m.el.classList.toggle('pt--small', small);
+        m.el.querySelector('.pt__ring')?.setAttribute('r', String(small ? PORT_SMALL_R : PORT_R[m.p.kind]));
+      }
+      if (small) m.name.setAttribute('display', 'none'); // its name comes back with more zoom
+      else shownPorts.push(m);
+    }
+    for (const m of portMarks) if (!placed.has(m)) m.el.setAttribute('display', 'none');
     if (!pricesPlaced) placePrices(); // prices layer
 
     // Port names last: they appear with zoom and only where no other label, dot or marker is.

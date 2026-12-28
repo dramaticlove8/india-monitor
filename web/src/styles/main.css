@@ -698,6 +698,10 @@ a { color: inherit; }
 .pt--major .pt__ring { stroke-width: 2; }
 .pt--other .pt__ring { fill: #2dd4bf; stroke: #0a0a0a; stroke-width: 1; }
 .pt--light .pt__ring { stroke: #facc15; stroke-width: 1; }
+/* A major port squeezed by names: a plain dot, like a harbour but with a white edge. */
+.pt--small .pt__ring { fill: #2dd4bf; stroke: #f5f5f5; stroke-width: 1; }
+.pt--small .pt__anchor, .pt--small .pt__eye { display: none; }
+.pt--small .pt__warn { transform: translate(2px, -2px); }
 .pt__tower { fill: #e5e5e5; }
 .pt__lamp { fill: #facc15; }
 .pt__anchor, .pt__eye { fill: none; stroke: #5eead4; stroke-width: 1.5; stroke-linecap: round; }

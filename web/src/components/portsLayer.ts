@@ -215,6 +215,9 @@ export const PORT_SHOW_AT: Record<PortKind, { mark: number; name: number }> = {
 /** Marker radius in screen pixels. */
 export const PORT_R: Record<PortKind, number> = { major: 8, minor: 6, other: 3, light: 4 };
 
+/** A major port with no room for its anchor (names and other markers win) shows as a dot this size. */
+export const PORT_SMALL_R = 3;
+
 const KIND_KEY: Record<PortKind, StringKey> = { major: 'portMajor', minor: 'portMinor', other: 'portOther', light: 'portLight' };
 
 /** Our own anchor drawing, centred on 0,0 and about 10 units tall. */
