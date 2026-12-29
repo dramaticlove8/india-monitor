@@ -35,7 +35,7 @@ import { readPdf, pageLines } from './idsp-pdf.mjs';
 const ROOT = new URL('../', import.meta.url);
 const USER_AGENT = 'IndiaMonitor-health/0.1 (+https://github.com/dramaticlove8/india-monitor)';
 const LIST_URL = 'https://idsp.mohfw.gov.in/index4.php?lang=1&level=0&linkid=406&lid=3689';
-const REPORTS = 3; // newest weekly reports kept (each is one week of outbreaks)
+const REPORTS = 8; // newest weekly reports kept (each is one week of outbreaks; IDSP publishes about 10 weeks late)
 
 const SOURCE = {
   name: 'Integrated Disease Surveillance Programme (IDSP), NCDC, Ministry of Health & Family Welfare',
@@ -82,13 +82,29 @@ const IDSP_CODE = { TG: 'TS', UT: 'UK', OR: 'OD', CT: 'CG', DN: 'DH', DD: 'DH' }
 // Official renamings and common other spellings → the name on our map, per state.
 const DISTRICT_ALIAS = {
   MH: { dharashiv: 'Osmanabad', 'chhatrapati sambhajinagar': 'Aurangabad', 'ahilyanagar': 'Ahmednagar', 'ahmadnagar': 'Ahmednagar' },
-  OD: { keonjhar: 'Kendujhar', 'jajpur': 'Jajapur', 'boudh': 'Baudh', 'deogarh': 'Debagarh', sonepur: 'Subarnapur', subarnapur: 'Subarnapur' },
+  OD: { keonjhar: 'Kendujhar', 'jajpur': 'Jajapur', 'deogarh': 'Debagarh', sonepur: 'Subarnapur', subarnapur: 'Subarnapur' },
   BR: { 'purbi champaran': 'East Champaran', 'purba champaran': 'East Champaran', 'pashchim champaran': 'West Champaran', 'paschim champaran': 'West Champaran' },
   GJ: { kachchh: 'Kutch', kachh: 'Kutch' },
   CG: { kawardha: 'Kabeerdham', kabirdham: 'Kabeerdham' },
   KA: { bengaluru: 'Bengaluru Urban', bangalore: 'Bengaluru Urban', 'bengaluru rural': 'Bengaluru Rural', mysore: 'Mysuru', belgaum: 'Belagavi', gulbarga: 'Kalaburagi', 'bijapur': 'Vijayapura' },
   UP: { allahabad: 'Prayagraj', faizabad: 'Ayodhya' },
   WB: { burdwan: 'Purba Bardhaman', 'paschim burdwan': 'Paschim Bardhaman' },
+};
+
+// Districts newer than our map: shown in the district they were formed from, and the card says so.
+// Each line is from the new district's official website (checked 29 Dec 2026).
+const NEW_DISTRICTS = {
+  SK: {
+    pakyong: { parent: 'East Sikkim', year: 2021, source: 'https://pakyongdistrict.nic.in/' },
+    soreng: { parent: 'West Sikkim', year: 2021, source: 'https://soreng.nic.in/history/' },
+  },
+  NL: { noklak: { parent: 'Tuensang', year: 2017, source: 'https://noklak.nic.in/' } },
+  ML: { easternwestkhasihills: { parent: 'West Khasi Hills', year: 2021, source: 'https://easternwestkhasihills.meghalaya.gov.in/' } },
+  AP: {
+    srisathyasai: { parent: 'Anantapur', year: 2022, source: 'https://srisathyasai.ap.gov.in/history/' },
+    // formed from part of West Godavari and 8 mandals of Krishna; Eluru town is in the old West Godavari
+    eluru: { parent: 'West Godavari', year: 2022, source: 'https://eluru.ap.gov.in/about-district/', alsoFrom: 'Krishna' },
+  },
 };
 
 function loadDistricts() {
@@ -120,7 +136,8 @@ function stateCode(name, idCode) {
 function findDistrict(districts, st, name) {
   if (!st || !name) return null;
   const inState = districts.filter((d) => d.st === st);
-  const alias = DISTRICT_ALIAS[st]?.[name.toLowerCase().replace(/\s+/g, ' ').trim()];
+  // compared without spaces, so a name broken across lines ("Sambhajinag" + "ar") still finds its alias
+  const alias = Object.entries(DISTRICT_ALIAS[st] ?? {}).find(([k]) => norm(k) === norm(name))?.[1];
   const key = norm(alias || name);
   if (!key) return null;
   let hit = inState.find((d) => d.key === key);
@@ -160,7 +177,8 @@ function joinCell(parts, column) {
       out = p;
       continue;
     }
-    if (column === 'date' || /[-/]$/.test(out)) {
+    // a place name broken inside a narrow cell: the next line starts in lower case ("Champara" + "n")
+    if (column === 'date' || /[-/]$/.test(out) || (column === 'name' && /^[a-z]/.test(p))) {
       out += p;
       continue;
     }
@@ -322,7 +340,14 @@ function readReport(buf, url) {
     }
   }
   finish();
-  return { report, rows };
+
+  // Self-check: every Unique ID printed anywhere in the report must have become a row.
+  // A layout change that merges rows (week 42 of 2026 hid 32) then stops the job instead
+  // of publishing a short list.
+  const printed = new Set((all.match(/\b[A-Z]{2}\/[A-Z]{2,4}\/\d{4}\/\d{1,2}\/\s*\d+/g) || []).map((s) => s.replace(/\s+/g, '')));
+  const read = new Set(rows.map((r) => r.id));
+  const missing = [...printed].filter((id) => !read.has(id));
+  return { report, rows, missing, printed: printed.size };
 }
 
 function isoDay(d, monthName, y) {
@@ -349,8 +374,17 @@ function count(s) {
 
 function toItem(r, districts) {
   const P = (k, kind) => joinCell(r.parts[k] || [], kind);
-  const stateText = P('state');
-  let distText = P('district');
+  let stateText = P('state');
+  let distText = P('district', 'name');
+  // a state name broken across lines whose end landed in the District column ("Nagalan" + "d Noklak",
+  // "Uttarakh" + "and Nainital"): give the piece back to the state
+  const firstDist = (r.parts.district || [])[0]?.trim().split(' ')[0] ?? '';
+  if (firstDist && /^[a-z]/.test(firstDist) && Object.values(STATE_NAMES).flat().includes(norm(stateText + firstDist) && (stateText + firstDist).toLowerCase())) {
+    stateText = stateText + firstDist;
+    r.parts.district[0] = r.parts.district[0].trim().slice(firstDist.length).trim();
+    if (!r.parts.district[0]) r.parts.district.shift();
+    distText = P('district', 'name');
+  }
   const st = stateCode(stateText, r.idState);
   const comment = P('comments');
   // district left empty in the table: take it from IDSP's own comment ("District: Nashik")
@@ -390,6 +424,12 @@ function toItem(r, districts) {
     url: r.url,
   };
   if (distFrom === 'comment') item.districtFrom = 'comment';
+  // a district newer than our map: the district it was formed from
+  const nd = !hit && st ? NEW_DISTRICTS[st]?.[norm(distText || '')] : null;
+  if (nd) {
+    hit = districts.find((d) => d.st === st && d.name === nd.parent) ?? null;
+    if (hit) item.newDistrict = { parent: nd.parent, year: nd.year, source: nd.source, ...(nd.alsoFrom ? { alsoFrom: nd.alsoFrom } : {}) };
+  }
   if (hit) {
     item.d = hit.i;
     item.lon = hit.lon;
@@ -492,7 +532,13 @@ async function main() {
   const items = [];
   const problems = [];
   for (const inp of inputs) {
-    const { report, rows } = readReport(inp.buf, inp.url);
+    const { report, rows, missing, printed } = readReport(inp.buf, inp.url);
+    if (missing.length) {
+      throw new Error(
+        `${inp.url}: ${missing.length} of ${printed} outbreak IDs printed in the report were not read as rows ` +
+          `(${missing.slice(0, 5).join(', ')}${missing.length > 5 ? ', …' : ''}); the PDF layout may have changed. Keeping the last file.`,
+      );
+    }
     if (inp.wanted) {
       report.week ??= inp.wanted.week;
       report.year ??= inp.wanted.year;

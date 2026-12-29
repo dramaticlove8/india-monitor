@@ -27,12 +27,17 @@ wording.
   the permission does not cover material marked as a third party's copyright. NCDC's own
   copyright page (ncdc.mohfw.gov.in) says the same. Hyperlinking policy: a link is not an
   endorsement. Terms & Conditions: "for reference purposes only". No robots.txt (404).
-- **How we use it:** `pipeline/health.mjs` reads the list page and the newest 3 reports
+- **How we use it:** `pipeline/health.mjs` reads the list page and the newest 8 reports
   (each PDF downloaded once, cached), reads the tables with our own PDF reader
   (`pipeline/idsp-pdf.mjs`), and copies every field as written. Only plain numbers become
   numbers. The district is matched to our own map (a few official renamings such as
-  Dharashiv → Osmanabad); if no match, the cross sits at the middle of the state and the
-  card says so. Runs **once a week on the owner's computer** (see below); the last good
+  Dharashiv → Osmanabad). A district newer than our map (Pakyong, Soreng, Noklak, Eastern
+  West Khasi Hills, Sri Sathya Sai, Eluru) is shown in the district it was formed from, as
+  that district's own official website says, and the card says so with a link to that site.
+  If there is still no match, the cross sits at the middle of the state and the card says so.
+  Self-check: every outbreak ID printed in a report must come out as a row; if not, the run
+  fails and the last good file stays. The 30-minute workflow warns on its run page when
+  health.json is more than 14 days old. Runs **once a week on the owner's computer** (see below); the last good
   file is kept if a run fails.
 - **Why not on GitHub:** IDSP's site refuses servers outside India with HTTP 403 (found
   29 Dec 2026: GitHub's runners in the US, and a test Cloudflare Worker that ran from Paris).
@@ -43,8 +48,7 @@ wording.
   NCDC, Ministry of Health & Family Welfare", in the key's source line, in every card, and
   on the Sources page. Each card links to that week's PDF and to the Weekly Outbreaks page.
 - **No advice:** cards say "As reported by IDSP. India Monitor adds no medical advice of its
-  own." Disease names, status and IDSP's comment are shown in IDSP's English words (Hindi
-  pages say so).
+  own." Disease names, status and IDSP's comment are shown in IDSP's own words.
 
 ## Weekly update on the owner's computer
 

@@ -88,7 +88,7 @@ india monitor/
         │   ├── railLayer.ts ← the Railways and flights layer: lines, stations, airports, card, key (CSS in styles/rail.css)
         │   ├── methaneLayer.ts ← the Methane plumes layer: wisp signs, card, key (CSS in styles/methane.css)
         │   ├── farmingLayer.ts ← the Farming and crops layer: leaf markers, crop price badges, card, key (CSS in styles/farming.css)
-        │   ├── healthLayer.ts ← the Health layer: outbreak crosses, card, key, its own English/Hindi words (CSS in styles/health.css)
+        │   ├── healthLayer.ts ← the Health layer: outbreak crosses, card, key, its own English words (CSS in styles/health.css)
         │   └── floodsLayer.ts ← the Floods and cyclones layer: tracks, cones, flood signs, alert districts, cards, key (CSS in styles/floods.css)
         ├── pages/         ← whole screens (home, state, search, info pages)
         └── styles/        ← CSS
@@ -397,11 +397,14 @@ Switch on **Farming and crops** in the map's Layers panel (group "Economy"). Eac
 
 ## Health layer
 
-Switch on **Health** in the map's Layers panel (group "Politics and society"). It shows disease outbreaks that states reported to India's **Integrated Disease Surveillance Programme (IDSP)**, from IDSP's weekly outbreak reports (the newest 3 weeks).
+Switch on **Health** in the map's Layers panel (group "Politics and society"). It shows disease outbreaks that states reported to India's **Integrated Disease Surveillance Programme (IDSP)**, from IDSP's weekly outbreak reports (the newest 8 weeks; the map starts on the last 4).
 
 - **One green cross per district** (a plus shape, so it is not mistaken for the green story-count circles). Filled = "Under Surveillance", outlined = "Under Control" (IDSP's own status words), faded = an earlier week. A small number means more than one outbreak in that district. Crosses never cover story dots, ports or other crosses: they wait for more zoom, and the source line says how many.
 - **Tap** a cross for the disease, district, cases, deaths, the date the outbreak began and the date it was reported, the status, the IDSP week, IDSP's Unique ID, IDSP's own comment and action taken (opens on tap, unchanged), a link to that week's report (PDF) and the credit. Values are exactly as the report gives them; nothing is worked out by us.
-- **No medical advice:** every card says the facts are as reported by IDSP and India Monitor adds no medical advice. Disease names and IDSP's comments stay in IDSP's English (Hindi pages say so).
+- **Filters under the key:** a disease (the commonest ones in the chosen weeks, named as IDSP writes them) and the weeks shown (newest week, last 4, all 8).
+- **State pages** have a "Disease outbreaks (IDSP)" panel listing that state's outbreaks, newest first, each with its report link.
+- **Newer districts** (Pakyong, Soreng, Noklak, Eastern West Khasi Hills, Sri Sathya Sai, Eluru) are shown in the district they were formed from, and the card says so.
+- **No medical advice:** every card says the facts are as reported by IDSP and India Monitor adds no medical advice. Disease names and IDSP's comments stay in IDSP's own words.
 - **Not live:** IDSP publishes each report some weeks after the week it covers (on 28 Dec 2026 the newest was week 41: 5–11 Oct 2026, 41 outbreaks).
 - Data: `web/public/data/health.json`, written by `pipeline/health.mjs` once a week on the owner's computer (`pipeline/health-local.mjs`, because IDSP refuses servers outside India; the workflow takes it from the `health-data` branch) (each PDF read once, with our own reader `pipeline/idsp-pdf.mjs`). Terms and credit: `docs/health-sources.md`. Health campaigns (MoHFW, PIB) are not shown: both sites block automated readers.
 

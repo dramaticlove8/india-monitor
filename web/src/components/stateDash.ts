@@ -59,6 +59,8 @@ export function stateDashShell(code: string, lang: Lang): string {
       <section class="panel sdash__pp" data-sd-pp hidden aria-labelledby="sd-pp"></section>
       <!-- internet panel: shutdowns and outages, last 12 months, with a one-line SFLC.in history (filled by internetLayer.ts fillNetStateDash) -->
       <section class="panel sdash__net" data-sd-net hidden aria-labelledby="sd-net"></section>
+      <!-- health panel: disease outbreaks reported to IDSP (filled by healthLayer.ts fillHealthStateDash) -->
+      <section class="panel sdash__hl" data-sd-hl hidden aria-labelledby="sd-hl"></section>
       </div>
       <div class="sdash__col sdash__col--r">
       <section class="panel sdash__wx" aria-labelledby="sd-wx">

@@ -220,6 +220,9 @@ jobs:
             cp /tmp/health.json web/public/data/health.json
             echo "Took health.json from the health-data branch"
           fi
+          # the weekly run on the owner's computer may have stopped (computer off, GitHub sign-in expired):
+          # say so on this run's page once the file is more than 14 days old
+          node -e 'const u=JSON.parse(require("fs").readFileSync("web/public/data/health.json","utf8")).updated; const d=(Date.now()-Date.parse(u))/864e5; if(d>14) console.log("::warning title=Health data is old::health.json was last updated "+u+" ("+Math.floor(d)+" days ago). Check the weekly task \"India Monitor health update\" on the owner computer (pipeline/health-local.mjs).")' 2>/dev/null || true
 
       # Floods layer: start from the last saved file, so a failed update keeps the last cyclones and alerts
       # (the site hides ended alerts and marks data older than 2 hours as old).

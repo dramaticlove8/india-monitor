@@ -24,6 +24,13 @@
 .livemap__hl li { display: inline-flex; align-items: center; gap: 0.35rem; }
 .livemap__hl svg { width: 14px; height: 14px; flex: none; overflow: visible; }
 .livemap__hlhead { font-weight: 700; }
+.livemap__hlfilter { flex-basis: 100%; display: flex; flex-wrap: wrap; gap: 0.35rem 1rem; }
+.hl-f__group { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 0.3rem; }
+.hl-f__lab { font-weight: 700; margin-right: 0.15rem; }
+.hl-f { font: inherit; font-size: 0.74rem; padding: 0.15rem 0.5rem; border-radius: 999px; cursor: pointer;
+  background: #1a1a1a; color: #e5e5e5; border: 1px solid #3a3a3a; min-height: 26px; }
+.hl-f[aria-pressed="true"] { background: var(--hl, #4ade80); color: #0a0a0a; border-color: var(--hl, #4ade80); font-weight: 700; }
+.hl-f:focus-visible { outline: 2px solid #ffffff; outline-offset: 2px; }
 .livemap__hlnote { flex-basis: 100%; margin: 0; font-size: 0.78rem; color: #b5b5b5; }
 .livemap__hlsrc { flex-basis: 100%; margin: 0; }
 .livemap__hlsrc a { color: var(--m-dot); text-decoration: none; }
@@ -39,3 +46,13 @@
 .hl-pop__note summary { cursor: pointer; color: var(--m-muted); }
 .hl-pop__note p { margin: 0.35rem 0 0; color: #d4d4d4; line-height: 1.45; }
 .hl-pop__advice { color: #b5b5b5; }
+
+/* Health panel on state pages (fillHealthStateDash). Outside the map box, so it follows the page theme;
+   the crosses keep their colours and get a dark outline that reads on both. */
+.hl-sd__list { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.5rem; max-height: 26rem; overflow-y: auto; }
+.hl-sd__row { display: grid; grid-template-columns: 16px auto 1fr auto; align-items: center; gap: 0.15rem 0.5rem; font-size: 0.88rem; }
+.hl-sd__row svg { width: 16px; height: 16px; grid-row: span 2; overflow: visible; }
+.hl-sd__place { min-width: 0; overflow-wrap: anywhere; color: var(--muted); }
+.hl-sd__facts { grid-column: 2 / 4; color: var(--muted); font-size: 0.8rem; }
+.hl-sd__row a { grid-column: 4; grid-row: 1 / span 2; font-size: 0.8rem; white-space: nowrap; }
+:root[data-theme="light"] .hl-sd__row .hl__x--done { fill: #e5e7eb; stroke: #6b7280; }

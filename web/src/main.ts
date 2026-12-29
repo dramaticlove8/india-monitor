@@ -16,6 +16,7 @@ import { fillPowerStateDash } from './components/powerPlantsLayer'; // power pla
 import { fillFarmingStateDash } from './components/farmingLayer'; // farming panel on state pages
 import { fillQuakeStateDash } from './components/quakeLayer'; // earthquakes panel on state pages
 import { fillNetStateDash } from './components/internetLayer'; // internet panel on state pages
+import { fillHealthStateDash } from './components/healthLayer'; // health layer: panel on state pages
 import { fillFiresStateDash, fillFiresToday } from './components/firesPanels'; // fires panels: state pages, home "Fires today"
 import { fillGovSearch, fillGovStateDash } from './components/governmentLayer'; // government updates: state page panel, search results
 import { topBar } from './components/topBar';
@@ -69,6 +70,7 @@ function render(): void {
   fillPowerStateDash(root, lang); // power plants: power mix panel on state pages
   fillFarmingStateDash(root, lang); // farming panel (mandi crop prices) on state pages
   fillQuakeStateDash(root, lang); // earthquakes panel on state pages
+  fillHealthStateDash(root, lang); // health layer: panel on state pages
   fillFiresStateDash(root, lang); // fires panel on state pages
   fillNetStateDash(root, lang); // internet panel on state pages
   fillFiresToday(root, lang); // fires: home "Fires today" panel
@@ -123,6 +125,13 @@ root.addEventListener('click', (e) => {
   // Government updates panel on a state page (governmentLayer.ts): "Show on the map" → the layer.
   if (target.closest('[data-action="show-government"]')) {
     layerOn.government = true;
+    if (parseRoute().name === 'home') render();
+    else go('/');
+    setTimeout(() => root.querySelector('#india-map')?.scrollIntoView({ behavior: 'smooth', block: 'start' }), 80);
+  }
+  // health layer: "Show on the map" in the state page panel
+  if (target.closest('[data-action="show-health"]')) {
+    layerOn.health = true;
     if (parseRoute().name === 'home') render();
     else go('/');
     setTimeout(() => root.querySelector('#india-map')?.scrollIntoView({ behavior: 'smooth', block: 'start' }), 80);

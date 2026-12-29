@@ -1,7 +1,6 @@
 import type { Lang } from '../data/types';
 import { getState } from '../data/states';
 import { esc, formatDate, formatTime, safeUrl } from '../lib/html';
-import { pick } from '../lib/i18n';
 import { layerOn } from './mapLayers';
 import '../styles/health.css';
 
@@ -52,6 +51,8 @@ export interface Outbreak {
   lat?: number;
   /** District not found on our map: placed at the middle of its state. */
   atState?: boolean;
+  /** A district newer than our map, shown in the district it was formed from (official source). */
+  newDistrict?: { parent: string; year: number; source: string; alsoFrom?: string };
 }
 
 export interface HealthReport {
@@ -97,58 +98,67 @@ function diseaseList(items: Outbreak[]): string {
   return out.join(', ');
 }
 
-// ---------- words (English / Hindi)
+// ---------- words (English only, rule 12)
 
 const W = {
-  layer: { en: 'Health', hi: 'स्वास्थ्य' },
-  name: { en: 'Disease outbreak', hi: 'रोग का प्रकोप' },
-  legend: { en: 'Disease outbreaks reported by states to IDSP:', hi: 'राज्यों द्वारा IDSP को बताए गए रोग प्रकोप:' },
-  surveillance: { en: 'Under surveillance', hi: 'निगरानी में (Under Surveillance)' },
-  control: { en: 'Under control', hi: 'नियंत्रण में (Under Control)' },
-  completed: { en: 'Completed (IDSP)', hi: 'पूरा (IDSP: Completed)' },
-  older: { en: 'Earlier weeks', hi: 'पिछले हफ़्ते' },
-  several: { en: '2 or more in one district', hi: 'एक ज़िले में 2 या ज़्यादा' },
-  hint: {
-    en: 'Official weekly reports; IDSP publishes them some weeks after the outbreak week. Facts as IDSP gives them, not medical advice.',
-    hi: 'आधिकारिक साप्ताहिक रिपोर्ट; IDSP इन्हें प्रकोप वाले हफ़्ते के कुछ हफ़्ते बाद प्रकाशित करता है। जानकारी वैसी ही जैसी IDSP देता है, यह चिकित्सा सलाह नहीं है।',
-  },
-  credit: {
-    en: 'Outbreak reports: Integrated Disease Surveillance Programme (IDSP), NCDC, Ministry of Health & Family Welfare',
-    hi: 'प्रकोप रिपोर्ट: एकीकृत रोग निगरानी कार्यक्रम (IDSP), NCDC, स्वास्थ्य एवं परिवार कल्याण मंत्रालय',
-  },
-  count: { en: 'outbreaks', hi: 'प्रकोप' },
-  countOne: { en: 'outbreak', hi: 'प्रकोप' },
-  none: { en: 'no outbreaks in these reports', hi: 'इन रिपोर्टों में कोई प्रकोप नहीं' },
-  weeks: { en: 'IDSP weeks', hi: 'IDSP हफ़्ते' },
-  week: { en: 'Week', hi: 'हफ़्ता' },
-  hidden: { en: '{n} more: zoom in', hi: '{n} और: ज़ूम करें' },
-  updated: { en: 'checked', hi: 'जांचा गया' },
-  loadError: { en: 'Health: outbreak reports could not be loaded.', hi: 'स्वास्थ्य: प्रकोप रिपोर्ट लोड नहीं हो सकीं।' },
-  old: { en: 'not checked for over 2 days', hi: '2 दिन से ज़्यादा से जांचा नहीं गया' },
-  district: { en: 'District', hi: 'ज़िला' },
-  stateOnly: { en: 'District not found on our map: shown at the middle of the state', hi: 'ज़िला हमारे नक्शे पर नहीं मिला: राज्य के बीच में दिखाया गया' },
-  cases: { en: 'Cases', hi: 'मामले' },
-  deaths: { en: 'Deaths', hi: 'मौतें' },
-  start: { en: 'Outbreak began', hi: 'प्रकोप शुरू' },
-  reported: { en: 'Reported', hi: 'सूचना दी गई' },
-  status: { en: 'Status', hi: 'स्थिति' },
-  reportWeek: { en: 'IDSP report', hi: 'IDSP रिपोर्ट' },
-  late: { en: 'Reported late (earlier week)', hi: 'देर से बताया गया (पिछला हफ़्ता)' },
-  idspNote: { en: 'IDSP comment and action taken', hi: 'IDSP की टिप्पणी और की गई कार्रवाई (अंग्रेज़ी में)' },
-  pdf: { en: 'IDSP weekly report (PDF)', hi: 'IDSP साप्ताहिक रिपोर्ट (PDF)' },
-  list: { en: 'All IDSP weekly reports', hi: 'IDSP की सभी साप्ताहिक रिपोर्ट' },
-  inEnglish: { en: '', hi: 'रोग और स्थिति IDSP के अपने शब्दों में (अंग्रेज़ी)।' },
-  noAdvice: {
-    en: 'As reported by IDSP. India Monitor adds no medical advice of its own.',
-    hi: 'जैसा IDSP ने बताया। India Monitor अपनी ओर से कोई चिकित्सा सलाह नहीं देता।',
-  },
-  idOf: { en: 'IDSP ID', hi: 'IDSP ID' },
-  more: { en: 'outbreaks in this district', hi: 'इस ज़िले में प्रकोप' },
-  ofWeek: { en: 'week {w} of {y}', hi: '{y} का हफ़्ता {w}' },
-  close: { en: 'Close', hi: 'बंद करें' },
+  layer: 'Health',
+  name: 'Disease outbreak',
+  legend: 'Disease outbreaks reported by states to IDSP:',
+  surveillance: 'Under surveillance',
+  control: 'Under control',
+  completed: 'Completed (IDSP)',
+  older: 'Earlier weeks',
+  several: '2 or more in one district',
+  hint: 'Official weekly reports; IDSP publishes them some weeks after the outbreak week. Facts as IDSP gives them, not medical advice.',
+  credit: 'Outbreak reports: Integrated Disease Surveillance Programme (IDSP), NCDC, Ministry of Health & Family Welfare',
+  count: 'outbreaks',
+  countOne: 'outbreak',
+  none: 'no outbreaks in these reports',
+  weeks: 'IDSP weeks',
+  weekOne: 'IDSP week',
+  week: 'Week',
+  hidden: '{n} more: zoom in',
+  updated: 'checked',
+  loadError: 'Health: outbreak reports could not be loaded.',
+  old: 'not checked for over 9 days',
+  district: 'District',
+  stateOnly: 'District not found on our map: shown at the middle of the state',
+  newDistrict: '{d} is a newer district than our map ({y}): shown in {p}, the district it was formed from',
+  newDistrictAlso: '{d} is a newer district than our map ({y}): formed from {p} and part of {a}, shown in {p}',
+  newSource: 'district website',
+  shownIn: 'shown in',
+  cases: 'Cases',
+  deaths: 'Deaths',
+  start: 'Outbreak began',
+  reported: 'Reported',
+  status: 'Status',
+  reportWeek: 'IDSP report',
+  late: 'Reported late (earlier week)',
+  idspNote: 'IDSP comment and action taken',
+  pdf: 'IDSP weekly report (PDF)',
+  list: 'All IDSP weekly reports',
+  noAdvice: 'As reported by IDSP. India Monitor adds no medical advice of its own.',
+  idOf: 'IDSP ID',
+  more: 'outbreaks in this district',
+  ofWeek: 'week {w} of {y}',
+  close: 'Close',
+  sdTitle: 'Disease outbreaks (IDSP)',
+  fDisease: 'Disease',
+  fAll: 'All',
+  fWeeks: 'Weeks',
+  fNewest: 'Newest week',
+  fLast: 'Last {n} weeks',
+  fAllWeeks: 'All {n} weeks',
+  of: 'of',
+  sdNote: 'Outbreaks this state reported to IDSP in the weeks shown, newest first. IDSP publishes each report some weeks after the week it covers.',
+  sdMore: 'Show on the map',
+  sdCases: 'cases',
+  sdCase: 'case',
+  sdDeaths: 'deaths',
+  sdDeath: 'death',
 } as const;
 type WordKey = keyof typeof W;
-const w = (k: WordKey, lang: Lang) => pick(W[k], lang);
+const w = (k: WordKey, _lang?: Lang): string => W[k];
 
 const HOUR = 3600_000;
 /** Marker half-size in screen pixels (the cross is 2R wide). */
@@ -163,15 +173,24 @@ const isControlled = (o: Outbreak) => /control/i.test(o.status ?? '') && !/surve
 const crossClass = (items: Outbreak[]) =>
   items.every(isCompleted) ? ' hl__x--done' : items.every((i) => isControlled(i) || isCompleted(i)) ? ' hl__x--ctl' : '';
 
+function newDistrictText(x: Outbreak): string {
+  const n = x.newDistrict!;
+  return w(n.alsoFrom ? 'newDistrictAlso' : 'newDistrict')
+    .replace('{d}', x.district ?? '')
+    .replace('{y}', String(n.year))
+    .split('{p}').join(n.parent)
+    .replace('{a}', n.alsoFrom ?? '');
+}
+
 /** A plus-shaped path, centred on 0,0, arms `a` wide. */
 function crossPath(r: number, a = r * 0.42): string {
   const f = (n: number) => n.toFixed(2);
   return `M${f(-a)} ${f(-r)}h${f(2 * a)}v${f(r - a)}h${f(r - a)}v${f(2 * a)}h${f(-(r - a))}v${f(r - a)}h${f(-2 * a)}v${f(-(r - a))}h${f(-(r - a))}v${f(-2 * a)}h${f(r - a)}z`;
 }
 
-function stateName(o: Outbreak, lang: Lang): string {
+function stateName(o: Outbreak, _lang?: Lang): string {
   const s = o.st ? getState(o.st) : null;
-  return s ? pick(s.name, lang) : (o.state ?? '');
+  return s ? s.name.en : (o.state ?? '');
 }
 function placeLine(o: Outbreak, lang: Lang): string {
   return [o.district, stateName(o, lang)].filter(Boolean).join(', ');
@@ -180,7 +199,61 @@ function weekText(week: number | null, year: number | null, lang: Lang): string 
   if (week == null || year == null) return '';
   return w('ofWeek', lang).replace('{w}', String(week)).replace('{y}', String(year));
 }
-const num = (v: number | string | null, lang: Lang) => (v == null ? '–' : typeof v === 'number' ? v.toLocaleString(lang === 'hi' ? 'hi-IN' : 'en-IN') : v);
+const num = (v: number | string | null, _lang?: Lang) => (v == null ? '–' : typeof v === 'number' ? v.toLocaleString('en-IN') : v);
+
+let healthPromise: Promise<HealthData> | null = null;
+/** health.json, fetched once per page load (the map layer and the state page panel share it). */
+export function loadHealth(): Promise<HealthData> {
+  healthPromise ??= fetch('./data/health.json')
+    .then((r) => {
+      if (!r.ok) throw new Error(`health.json: ${r.status}`);
+      return r.json() as Promise<HealthData>;
+    })
+    .catch((err) => {
+      healthPromise = null;
+      throw err;
+    });
+  return healthPromise;
+}
+
+/**
+ * Health panel on state pages: this state's outbreaks, newest first.
+ * stateDash.ts gives the empty <section data-sd-hl>; main.ts calls this after each render.
+ */
+export function fillHealthStateDash(root: HTMLElement, lang: Lang): void {
+  const panel = root.querySelector<HTMLElement>('[data-sd-hl]');
+  const code = root.querySelector<HTMLElement>('[data-state-dash]')?.dataset.stateDash;
+  if (!panel || !code) return;
+  loadHealth()
+    .then((d) => {
+      if (!panel.isConnected) return;
+      const list = d.items
+        .filter((x) => x.st === code)
+        .sort((a, b) => (b.reported ?? b.start ?? '').localeCompare(a.reported ?? a.start ?? '') || b.id.localeCompare(a.id));
+      if (!list.length) return; // nothing reported: the panel stays hidden
+      const weeks = [...d.reports]
+        .sort((a, b) => (a.year ?? 0) * 100 + (a.week ?? 0) - ((b.year ?? 0) * 100 + (b.week ?? 0)))
+        .map((r) => (r.week != null ? String(r.week) : '?'))
+        .join(', ');
+      const row = (x: Outbreak) => `<li class="hl-sd__row">
+          <svg viewBox="-8 -8 16 16" aria-hidden="true"><path class="hl__x${crossClass([x])}" d="${crossPath(R)}"/></svg>
+          <b>${esc(x.disease ?? '–')}</b>
+          <span class="hl-sd__place">${esc(x.district ?? '')}${x.atState ? ' *' : ''}${x.newDistrict ? ` (${esc(w('shownIn'))} ${esc(x.newDistrict.parent)})` : ''}</span>
+          <span class="hl-sd__facts">${esc(String(num(x.cases)))} ${esc(w(x.cases === 1 ? 'sdCase' : 'sdCases'))} · ${esc(String(num(x.deaths)))} ${esc(w(x.deaths === 1 ? 'sdDeath' : 'sdDeaths'))}${x.status ? ` · ${esc(x.status)}` : ''} · ${esc(weekText(x.week, x.year, lang))}</span>
+          ${link(x.url, 'PDF', ` aria-label="${esc(w('pdf'))}: ${esc(x.id)}"`)}
+        </li>`;
+      panel.innerHTML = `
+        <header class="panel__head"><h2 id="sd-hl">${esc(w('sdTitle'))}</h2><span class="wpanel__count">${list.length}</span></header>
+        <div class="panel__body hl-sd">
+          <ul class="hl-sd__list">${list.map(row).join('')}</ul>
+          <p class="sdash__note">${esc(w('sdNote'))}${list.some((x) => x.atState) ? ` * ${esc(w('stateOnly'))}.` : ''} ${esc(w('noAdvice'))}</p>
+          <p class="sdash__src">${link(d.source.list, w('credit'))} · ${esc(w('weeks'))} ${esc(weeks)} · ${esc(w('updated'))} ${esc(formatTime(d.updated, lang))}</p>
+          <button type="button" class="wpanel__map" data-action="show-health">${esc(w('sdMore'))} →</button>
+        </div>`;
+      panel.hidden = false;
+    })
+    .catch((err) => console.error(err));
+}
 
 /** Key, note and source line under the map. Filled in once the data has loaded. */
 export function healthShell(lang: Lang): string {
@@ -195,10 +268,17 @@ export function healthShell(lang: Lang): string {
           <li>${mark('hl__x--old')}${esc(w('older', lang))}</li>
           <li><svg viewBox="-8 -8 16 16" aria-hidden="true"><path class="hl__x" d="${crossPath(R)}"/><circle class="hl__nb" cx="6" cy="-6" r="3.6"/></svg>${esc(w('several', lang))}</li>
         </ul>
+        <div class="livemap__hlfilter"></div>
         <p class="livemap__hlnote">${esc(w('hint', lang))}</p>
         <p class="livemap__hlsrc"></p>
       </div>`;
 }
+
+// The reader's choices stay while the page is open (the map is drawn again on every route change).
+let hlDisease: string | null = null; // a disease key (lower case), or null for all
+let hlWeeks = 4; // newest N weekly reports
+const diseaseKey = (o: Outbreak) => (o.disease ?? '').trim().toLowerCase().replace(/\s+/g, ' ');
+const reportOrder = (r: { week: number | null; year: number | null }) => (r.year ?? 0) * 100 + (r.week ?? 0);
 
 export function createHealthLayer(o: {
   section: HTMLElement;
@@ -218,18 +298,68 @@ export function createHealthLayer(o: {
 
   const reportKey = (week: number | null, year: number | null) => `${year}-${week}`;
 
+  /** Reports in the chosen window, newest first. */
+  function windowReports(d: HealthData): HealthReport[] {
+    return [...d.reports].sort((a, b) => reportOrder(b) - reportOrder(a)).slice(0, Math.max(1, hlWeeks));
+  }
+  /** Outbreaks in the chosen weeks (before the disease filter). */
+  function inWindow(d: HealthData): Outbreak[] {
+    const keys = new Set(windowReports(d).map((r) => reportKey(r.week, r.year)));
+    return d.items.filter((x) => keys.has(reportKey(x.week, x.year)));
+  }
+  /** Outbreaks shown: chosen weeks and disease. */
+  function shown(d: HealthData): Outbreak[] {
+    const items = inWindow(d);
+    return hlDisease ? items.filter((x) => diseaseKey(x) === hlDisease) : items;
+  }
+
+  /** Disease and week buttons under the key. The commonest diseases in the chosen weeks, as IDSP spells them. */
+  function filterRow(d: HealthData) {
+    const el = section.querySelector<HTMLElement>('.livemap__hlfilter');
+    if (!el) return;
+    const counts = new Map<string, { n: number; names: Map<string, number> }>();
+    for (const x of inWindow(d)) {
+      const k = diseaseKey(x);
+      if (!k) continue;
+      const c = counts.get(k) ?? { n: 0, names: new Map() };
+      c.n++;
+      c.names.set(x.disease!.trim(), (c.names.get(x.disease!.trim()) ?? 0) + 1);
+      counts.set(k, c);
+    }
+    const top = [...counts.entries()].sort((a, b) => b[1].n - a[1].n || a[0].localeCompare(b[0])).slice(0, 6);
+    if (hlDisease && !counts.has(hlDisease)) hlDisease = null;
+    if (hlDisease && !top.some(([k]) => k === hlDisease)) top.push([hlDisease, counts.get(hlDisease)!]);
+    const label = (c: { names: Map<string, number> }) => [...c.names.entries()].sort((a, b) => b[1] - a[1])[0][0];
+    const btn = (attr: string, value: string, text: string, on: boolean) =>
+      `<button type="button" class="hl-f" ${attr}="${esc(value)}" aria-pressed="${on}">${esc(text)}</button>`;
+    const n = d.reports.length;
+    const weekChoices = [...new Set([1, Math.min(4, n), n])].filter((v) => v >= 1);
+    el.innerHTML = `
+      <span class="hl-f__group" role="group" aria-label="${esc(w('fDisease'))}"><span class="hl-f__lab">${esc(w('fDisease'))}:</span>
+        ${btn('data-hl-dis', '', w('fAll'), !hlDisease)}${top.map(([k, c]) => btn('data-hl-dis', k, `${label(c)} (${c.n})`, hlDisease === k)).join('')}</span>
+      ${n > 1 ? `<span class="hl-f__group" role="group" aria-label="${esc(w('fWeeks'))}"><span class="hl-f__lab">${esc(w('fWeeks'))}:</span>
+        ${weekChoices.map((v) => btn('data-hl-wk', String(v), v === 1 ? w('fNewest') : v === n ? w('fAllWeeks').replace('{n}', String(n)) : w('fLast').replace('{n}', String(v)), Math.min(hlWeeks, n) === v)).join('')}</span>` : ''}`;
+  }
+
+  section.addEventListener('click', (e) => {
+    const b = (e.target as Element).closest<HTMLElement>('[data-hl-dis], [data-hl-wk]');
+    if (!b || !data) return;
+    if (b.dataset.hlWk != null) hlWeeks = Number(b.dataset.hlWk) || 1;
+    else hlDisease = b.dataset.hlDis || null;
+    draw();
+    section.querySelector<HTMLElement>(`[data-hl-${b.dataset.hlWk != null ? 'wk' : 'dis'}="${CSS.escape(b.dataset.hlWk ?? b.dataset.hlDis ?? '')}"]`)?.focus();
+  });
+
   function draw() {
     const d = data;
     if (!d) return;
-    const newest = d.reports.reduce<HealthReport | null>(
-      (a, r) => (!a || (r.year ?? 0) * 100 + (r.week ?? 0) > (a.year ?? 0) * 100 + (a.week ?? 0) ? r : a),
-      null,
-    );
+    const newest = windowReports(d)[0] ?? null;
     newestKey = newest ? reportKey(newest.week, newest.year) : '';
+    filterRow(d);
 
     // one mark per place (district, or state middle when the district is not on our map)
     const groups = new Map<string, Outbreak[]>();
-    for (const it of d.items) {
+    for (const it of shown(d)) {
       if (it.lon == null || it.lat == null) continue;
       const key = it.d != null ? `d${it.d}` : `s${it.st}`;
       groups.set(key, [...(groups.get(key) ?? []), it]);
@@ -274,16 +404,18 @@ export function createHealthLayer(o: {
     const d = data;
     const el = section.querySelector('.livemap__hlsrc');
     if (!d || !el) return;
-    const total = d.items.length;
+    const all = inWindow(d).length;
+    const total = shown(d).length;
     const old = Date.now() - new Date(d.updated).getTime() > 9 * 24 * HOUR; // updated once a week (pipeline/health-local.mjs)
-    const weeks = [...d.reports]
-      .sort((a, b) => (a.year ?? 0) * 100 + (a.week ?? 0) - ((b.year ?? 0) * 100 + (b.week ?? 0)))
-      .map((r) => (r.week != null ? String(r.week) : '?'))
-      .join(', ');
-    const year = d.reports[0]?.year;
+    const win = windowReports(d).sort((a, b) => reportOrder(a) - reportOrder(b));
+    const weeks = win.map((r) => (r.week != null ? String(r.week) : '?')).join(', ');
+    const year = win[win.length - 1]?.year;
+    const countText = total
+      ? `${total.toLocaleString('en-IN')}${hlDisease ? ` ${esc(w('of'))} ${all.toLocaleString('en-IN')}` : ''} ${esc(w(all === 1 ? 'countOne' : 'count', lang))}`
+      : esc(w('none', lang));
     el.innerHTML = [
-      `${esc(w('layer', lang))}: ${total ? `${total.toLocaleString(lang === 'hi' ? 'hi-IN' : 'en-IN')} ${esc(w(total === 1 ? 'countOne' : 'count', lang))}` : esc(w('none', lang))}`,
-      d.reports.length ? `${esc(w('weeks', lang))} ${esc(weeks)}${year ? ` (${year})` : ''}` : '',
+      `${esc(w('layer', lang))}: ${countText}`,
+      win.length ? `${esc(w(win.length === 1 ? 'weekOne' : 'weeks', lang))} ${esc(weeks)}${year ? ` (${year})` : ''}` : '',
       hiddenItems > 0 ? esc(w('hidden', lang).replace('{n}', String(hiddenItems))) : '',
       link(d.source.list, w('credit', lang)),
       `${esc(w('updated', lang))} ${esc(formatTime(d.updated, lang))}${old ? ` · <b class="hl-old">${esc(w('old', lang))}</b>` : ''}`,
@@ -295,11 +427,7 @@ export function createHealthLayer(o: {
   function ensure() {
     if (!layerOn.health || requested) return;
     requested = true;
-    fetch('./data/health.json')
-      .then((r) => {
-        if (!r.ok) throw new Error(`health.json: ${r.status}`);
-        return r.json() as Promise<HealthData>;
-      })
+    loadHealth()
       .then((d) => {
         if (!section.isConnected) return;
         data = d;
@@ -409,6 +537,7 @@ export function createHealthLayer(o: {
       </ul>
       ${x.late ? `<p class="pop__note hl-pop__late">${esc(w('late', lang))}</p>` : ''}
       ${x.atState ? `<p class="pop__note">${esc(w('stateOnly', lang))}</p>` : ''}
+      ${x.newDistrict ? `<p class="pop__note">${esc(newDistrictText(x))} · ${link(x.newDistrict.source, w('newSource'))}</p>` : ''}
       ${x.note ? `<details class="hl-pop__note"><summary>${esc(w('idspNote', lang))}</summary><p lang="en">${esc(x.note)}</p></details>` : ''}
       <div class="pop__meta">${link(x.url, w('pdf', lang))}</div>`;
   }
@@ -417,10 +546,9 @@ export function createHealthLayer(o: {
     const first = m.items[0];
     const many = m.items.length > 1;
     return `<button type="button" class="pop__close" aria-label="${esc(w('close', lang))}">×</button>
-      <div class="pop__chips"><span>${esc(w('layer', lang))}</span><span>${esc(w('name', lang))}</span>${lang === 'hi' ? '<span lang="en">English</span>' : ''}</div>
+      <div class="pop__chips"><span>${esc(w('layer', lang))}</span><span>${esc(w('name', lang))}</span></div>
       ${many ? `<p class="pop__hlplace"><b>${esc(placeLine(first, lang))}</b> · ${m.items.length} ${esc(w('more', lang))}</p>` : ''}
       ${m.items.map((x, i) => `${i ? '<hr class="hl-pop__sep">' : ''}${one(x, d, !many)}`).join('')}
-      ${lang === 'hi' ? `<p class="pop__note">${esc(w('inEnglish', lang))}</p>` : ''}
       <p class="pop__note hl-pop__advice">${esc(w('noAdvice', lang))}</p>
       <div class="pop__meta">${link(d.source.list, w('list', lang))}</div>
       <p class="pop__note">${esc(w('credit', lang))}</p>`;
