@@ -95,10 +95,10 @@ const SOURCES = [
       '&populate[location][fields][0]=name&populate[location][fields][1]=district&populate[location][fields][2]=state' +
       '&populate[localizations][fields][0]=locale&populate[localizations][fields][1]=Title&populate[localizations][fields][2]=Strap' +
       '&populate[localizations][fields][3]=slug&populate[categories][fields][0]=Title' +
-      '&pagination[page]=1&pagination[pageSize]=20&sort[0]=Original_published_date%3Adesc&locale=en',
+      '&pagination[page]=1&pagination[pageSize]=40&sort[0]=Original_published_date%3Adesc&locale=en',
     lang: 'en',
     kind: 'outlet',
-    keepDays: 14,
+    keepDays: 30, // features that name their state and district: most of the map's news dots
     name: 'PARI',
     home: 'https://ruralindiaonline.org/',
     terms: 'https://ruralindiaonline.org/copyrights',
