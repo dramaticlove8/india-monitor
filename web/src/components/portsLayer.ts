@@ -43,6 +43,10 @@ export interface Port {
   /** Lighthouses: range of the light in nautical miles, tower height, first lit (as tagged on OSM). */
   /** Major ports: cargo handled, million tonnes, one value per year in the "bps" source's years. */
   cargoMt?: number[];
+  /** For a non-major port: how its cargo row is listed in the Ministry's state table, and who reported it. */
+  cargoNm?: { listedAs: string; table: number; board: string };
+  /** Containers handled per year (TEUs), Ministry of Ports Basic Port Statistics, years in the 'teu' source. */
+  teu?: number[];
   rangeNm?: number;
   heightM?: number;
   since?: string;
@@ -104,8 +108,11 @@ export interface PortVisitsData {
   complete: boolean;
   generatedAt: string;
   dataUntil: string | null;
+  /** First and last day (India time, YYYY-MM-DD) of each port's perDay counts. */
+  daysFrom?: string | null;
+  daysTo?: string | null;
   source: { name: string; url: string; credit: string; licence: { name: string; url: string } };
-  ports: Record<string, { visits7d: number; latest: { ship: string | null; arrived: string; hours: number | null }[] }>;
+  ports: Record<string, { visits7d: number; perDay?: number[]; latest: { ship: string | null; arrived: string; hours: number | null }[] }>;
 }
 /** What is happening around the ports: each file may be missing (then that part is just not shown). */
 export interface PortExtras {
@@ -212,6 +219,26 @@ export const PORT_SHOW_AT: Record<PortKind, { mark: number; name: number }> = {
   light: { mark: 2.6, name: 6 },
 };
 
+/** Port groups the reader switched off in the map key (kept in this browser only). */
+const OFF_KEY = 'portsOff';
+export const portKindsOff: Set<PortKind> = (() => {
+  try {
+    const v = JSON.parse(localStorage.getItem(OFF_KEY) ?? '[]');
+    return new Set<PortKind>(Array.isArray(v) ? v.filter((k): k is PortKind => k in PORT_SHOW_AT) : []);
+  } catch {
+    return new Set<PortKind>();
+  }
+})();
+export function togglePortKind(kind: PortKind): void {
+  if (portKindsOff.has(kind)) portKindsOff.delete(kind);
+  else portKindsOff.add(kind);
+  try {
+    localStorage.setItem(OFF_KEY, JSON.stringify([...portKindsOff]));
+  } catch {
+    /* private window: the choice lasts until the page is closed */
+  }
+}
+
 /** Marker radius in screen pixels. */
 export const PORT_R: Record<PortKind, number> = { major: 8, minor: 6, other: 3, light: 4 };
 
@@ -243,7 +270,7 @@ const HIT_R = 12;
 
 /** One marker with its (hidden until placed) name. data-pt = index in the ports list. */
 export function portSvg(p: Port, i: number, lang: Lang): string {
-  return `<g class="pt pt--${p.kind}" data-pt="${i}" display="none" tabindex="0" role="button"
+  return `<g class="pt pt--${p.kind}" data-pt="${i}" data-id="${esc(p.id)}" display="none" tabindex="0" role="button"
       aria-label="${esc(portName(p, lang))}, ${esc(t(KIND_KEY[p.kind], lang))}">
       <circle class="pt__hit" r="${HIT_R}"/>
       ${markShape(p.kind)}
@@ -259,6 +286,16 @@ export function portTip(p: Port, lang: Lang, alerts: AnyAlert[] = []): string {
 }
 
 const link = (url: string, text: string) => `<a href="${esc(safeUrl(url))}" target="_blank" rel="noopener noreferrer">${esc(text)} ↗</a>`;
+
+/** Card sections fold on phones (a long card is hard to scroll in a small window); on wider screens they start open. */
+const narrow = () => typeof matchMedia === 'function' && matchMedia('(max-width: 699px)').matches;
+function fold(head: string, teaser: string, body: string, open: boolean): string {
+  return `
+    <details class="pop__ptsec pop__ptfold"${open || !narrow() ? ' open' : ''}>
+      <summary><h4>${head}</h4>${teaser ? `<span class="pop__ptteaser">${esc(teaser)}</span>` : ''}</summary>
+      ${body}
+    </details>`;
+}
 
 function alertsBlock(alerts: AnyAlert[], x: PortExtras, lang: Lang): string {
   if (!x.weather && !x.alerts) return ''; // neither file could be read: say nothing rather than "no alert"
@@ -360,7 +397,10 @@ function seaBlock(p: Port, x: PortExtras, lang: Lang, now: number): string {
         ${s.seaC !== null ? row('portSeaTemp', `${s.seaC} °C`) : ''}
         ${s.max24M !== null && s.max24At ? row('portMax24', `${m(s.max24M)} · ${formatTime(s.max24At, lang)}`) : ''}
       </ul>
-      ${seaCharts(s, lang, now)}
+      ${(() => {
+        const c = seaCharts(s, lang, now);
+        return c ? `<details class="pop__ptfold pop__ptfold--in"${narrow() ? '' : ' open'}><summary>${esc(t('portChartsHead', lang))}</summary>${c}</details>` : '';
+      })()}
       ${old ? `<p class="pop__note pop__note--old">${esc(t('portSeaOld', lang))}</p>` : ''}
       <p class="pop__note">${esc(t('portSeaFor', lang))} ${esc(formatTime(s.at, lang))}. ${esc(t('portSeaNote', lang))}</p>
       <p class="pop__note">${link(x.sea.source.url, x.sea.source.credit)} · ${esc(x.sea.source.models)}</p>
@@ -375,14 +415,40 @@ function visitsBlock(p: Port, x: PortExtras, lang: Lang): string {
   const n = pv?.visits7d ?? 0;
   const ships = (pv?.latest ?? []).map((s) => `
         <li><b>${esc(s.ship || t('portShipNoName', lang))}</b><span>${esc(t('portArrived', lang))} ${esc(day(s.arrived))}${s.hours !== null ? ` · ${esc(s.hours.toLocaleString(lang === 'hi' ? 'hi-IN' : 'en-IN'))} ${esc(t('portHours', lang))}` : ''}</span></li>`).join('');
-  return `
-    <section class="pop__ptsec">
-      <h4>${esc(t('portVisitsHead', lang))}</h4>
-      <p class="pop__ptbig">${esc(t('portVisitsCount', lang).replace('{n}', n.toLocaleString(lang === 'hi' ? 'hi-IN' : 'en-IN')).replace('{date}', day(v.dataUntil)))}</p>
+  const count = t('portVisitsCount', lang).replace('{n}', n.toLocaleString(lang === 'hi' ? 'hi-IN' : 'en-IN')).replace('{date}', day(v.dataUntil));
+  const body = `
+      <p class="pop__ptbig">${esc(count)}</p>
+      ${dayBars(pv?.perDay, v.daysFrom, lang)}
       ${ships ? `<ul class="pop__ptnews pop__ptships">${ships}</ul>` : ''}
       <p class="pop__note">${esc(t('portVisitsNote', lang))}</p>
-      <p class="pop__note">${link(v.source.url, v.source.credit)} (${esc(v.source.licence.name)})</p>
-    </section>`;
+      <p class="pop__note">${link(v.source.url, v.source.credit)} (${esc(v.source.licence.name)})</p>`;
+  return fold(esc(t('portVisitsHead', lang)), t('portVisitsTeaser', lang).replace('{n}', n.toLocaleString(lang === 'hi' ? 'hi-IN' : 'en-IN')), body, false);
+}
+
+/** Our own bar chart of ships arriving on each day (India time). '' when the file has no daily counts. */
+function dayBars(perDay: number[] | undefined, from: string | null | undefined, lang: Lang): string {
+  if (!perDay?.length || !from || !perDay.some((x) => x > 0)) return '';
+  const W = 280, H = 70, T = 12, B = 14;
+  const max = Math.max(...perDay);
+  const slot = W / perDay.length;
+  const bw = Math.min(26, slot * 0.6);
+  const t0 = Date.parse(`${from}T00:00:00+05:30`);
+  const loc = lang === 'hi' ? 'hi-IN' : 'en-IN';
+  const dayName = (i: number) => new Date(t0 + i * 86_400_000).toLocaleDateString(loc, { weekday: 'short', timeZone: 'Asia/Kolkata' });
+  const dayLong = (i: number) => new Date(t0 + i * 86_400_000).toLocaleDateString(loc, { day: 'numeric', month: 'short', timeZone: 'Asia/Kolkata' });
+  const bars = perDay.map((x, i) => {
+    const h = max ? ((H - T - B) * x) / max : 0;
+    const cx = slot * i + slot / 2;
+    return `<rect class="ptc__bar" x="${(cx - bw / 2).toFixed(1)}" y="${(H - B - h).toFixed(1)}" width="${bw.toFixed(1)}" height="${Math.max(h, x ? 1 : 0).toFixed(1)}" rx="1.5"/>` +
+      `<text class="ptc__val" x="${cx.toFixed(1)}" y="${(H - B - h - 3).toFixed(1)}" text-anchor="middle">${esc(x.toLocaleString(loc))}</text>` +
+      `<text class="ptc__lbl" x="${cx.toFixed(1)}" y="${H - 3}" text-anchor="middle">${esc(dayName(i))}</text>`;
+  }).join('');
+  const label = t('portVisitsPerDay', lang).replace('{from}', dayLong(0)).replace('{to}', dayLong(perDay.length - 1));
+  const summary = `${label}: ${perDay.map((x, i) => `${dayName(i)} ${x.toLocaleString(loc)}`).join(', ')}`;
+  return `<figure class="ptc ptc--days">
+      <figcaption>${esc(label)}</figcaption>
+      <svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(summary)}"><line class="ptc__day" x1="0" x2="${W}" y1="${H - B}" y2="${H - B}"/>${bars}</svg>
+    </figure>`;
 }
 
 function cargoBlock(p: Port, data: PortsData, lang: Lang): string {
@@ -396,26 +462,39 @@ function cargoBlock(p: Port, data: PortsData, lang: Lang): string {
   const pct = Math.round(((last - prev) / prev) * 1000) / 10;
   const bars = v.map((x, i) => `
         <li><span>${esc(src.years![i])}</span><i style="--w:${((x / max) * 100).toFixed(1)}%"></i><b>${esc(fmt(x))}</b></li>`).join('');
-  return `
-    <section class="pop__ptsec">
-      <h4>${esc(t('portCargoHead', lang))}</h4>
+  const teaser = `${fmt(last)} Mt · ${src.years[src.years.length - 1]}`;
+  return fold(esc(t('portCargoHead', lang)), teaser, `
       <ul class="pop__ptbars">${bars}</ul>
-      <p class="pop__note">${esc(t('portCargoChange', lang).replace('{pct}', `${pct > 0 ? '+' : ''}${pct.toLocaleString(lang === 'hi' ? 'hi-IN' : 'en-IN')}`).replace('{year}', src.years[src.years.length - 1]))}${p.id === 'way-128551164' ? ` ${esc(t('portCargoSmp', lang))}` : ''}</p>
-      <p class="pop__note">${link(src.url, src.credit)}</p>
-    </section>`;
+      ${prev > 0 ? `<p class="pop__note">${esc(t('portCargoChange', lang).replace('{pct}', `${pct > 0 ? '+' : ''}${pct.toLocaleString(lang === 'hi' ? 'hi-IN' : 'en-IN')}`).replace('{year}', src.years[src.years.length - 1]))}${p.id === 'way-128551164' ? ` ${esc(t('portCargoSmp', lang))}` : ''}</p>` : ''}
+      ${p.cargoNm ? `<p class="pop__note">${esc(t('portCargoNm', lang).replace('{table}', String(p.cargoNm.table)).replace('{board}', p.cargoNm.board).replace('{name}', p.cargoNm.listedAs))}</p>` : ''}
+      <p class="pop__note">${link(src.url, p.cargoNm ? src.credit.replace(/, Table [\d.]+$/, '') : src.credit)}</p>`, false);
+}
+
+function containersBlock(p: Port, data: PortsData, lang: Lang): string {
+  const src = data.sources.find((s) => s.id === 'teu');
+  const v = p.teu;
+  if (!src?.years || !v || v.length !== src.years.length) return '';
+  const loc = lang === 'hi' ? 'hi-IN' : 'en-IN';
+  const max = Math.max(...v, 1);
+  const bars = v.map((x, i) => `
+        <li><span>${esc(src.years![i])}</span><i style="--w:${((x / max) * 100).toFixed(1)}%"></i><b>${esc(x.toLocaleString(loc))}</b></li>`).join('');
+  const last = v[v.length - 1];
+  const teaser = `${last.toLocaleString(loc)} TEU · ${src.years[src.years.length - 1]}`;
+  const note = p.id === 'way-128551164' ? t('portTeuKolkata', lang) : p.id === 'way-340326508' ? t('portTeuHaldia', lang) : '';
+  return fold(esc(t('portTeuHead', lang)), teaser, `
+      <ul class="pop__ptbars pop__ptbars--teu">${bars}</ul>
+      <p class="pop__note">${esc(t('portTeuNote', lang))}${note ? ` ${esc(note)}` : ''}</p>
+      <p class="pop__note">${link(src.url, src.credit)}</p>`, false);
 }
 
 function newsBlock(news: Story[], lang: Lang): string {
   if (!news.length) return '';
-  return `
-    <section class="pop__ptsec">
-      <h4>${esc(t('portNewsHead', lang))}</h4>
+  return fold(esc(t('portNewsHead', lang)), String(news.length), `
       <ul class="pop__ptnews">${news.map((s) => `
         <li><a href="${esc(safeUrl(s.source.url))}" target="_blank" rel="noopener noreferrer"${s.lang ? ` lang="${s.lang}"` : ''}>${esc(pick(s.headline, lang))}</a>
           <span>${link(s.source.url, s.source.name)} · ${esc(formatTime(s.updatedAt, lang))}</span></li>`).join('')}
       </ul>
-      <p class="pop__note">${esc(t('portNewsWhy', lang))}</p>
-    </section>`;
+      <p class="pop__note">${esc(t('portNewsWhy', lang))}</p>`, false);
 }
 
 const osmUrl = (p: Port) => `https://www.openstreetmap.org/${p.osm}`;
@@ -467,6 +546,7 @@ export function portPop(p: Port, data: PortsData, lang: Lang, extras?: PortExtra
     ${extras ? seaBlock(p, extras, lang, now) : ''}
     ${extras ? visitsBlock(p, extras, lang) : ''}
     ${cargoBlock(p, data, lang)}
+    ${containersBlock(p, data, lang)}
     ${p.id === 'way-340326508' ? `<p class="pop__note">${esc(t('portHaldiaCargo', lang))}</p>` : ''}
     ${newsBlock(portNews(p, stories), lang)}
     ${p.kind === 'major' ? `<p class="pop__note">${esc(t('portMajorNote', lang))}</p>` : ''}
@@ -480,8 +560,9 @@ export function portPop(p: Port, data: PortsData, lang: Lang, extras?: PortExtra
 
 /** Key under the map while the layer is on. */
 export function portsLegend(lang: Lang): string {
+  // Each group is a switch: tap to hide or show it on the map.
   const item = (kind: PortKind) =>
-    `<li><svg viewBox="-9 -9 18 18" aria-hidden="true" class="pt pt--${kind}">${markShape(kind)}</svg>${esc(t(KIND_KEY[kind], lang))}</li>`;
+    `<li><button type="button" class="livemap__ptkind" data-ptkind="${kind}" aria-pressed="${!portKindsOff.has(kind)}" title="${esc(t('portsKindToggle', lang))}"><svg viewBox="-9 -9 18 18" aria-hidden="true" class="pt pt--${kind}">${markShape(kind)}</svg>${esc(t(KIND_KEY[kind], lang))}</button></li>`;
   const warn = `<li class="livemap__ptwarnkey" hidden><svg viewBox="-9 -9 18 18" aria-hidden="true" class="pt pt--warn"><g class="pt__warn"><circle r="4"/><path d="M0-2.2V0.6M0 1.9V2"/></g></svg>${esc(t('portWarnKey', lang))} <span class="livemap__ptwarnn"></span></li>`;
   return `<span class="livemap__wxhead">${esc(t('portsLegend', lang))}</span><ul>${item('major')}${item('minor')}${item('other')}${item('light')}${warn}</ul>
     <p class="livemap__wxhint">${esc(t('portsFixed', lang))} ${esc(t('portsZoomHint', lang))}</p>`;
@@ -512,4 +593,56 @@ export function markPortAlerts(layer: Element, legend: Element | null, ports: Po
     key.querySelector('.livemap__ptwarnn')!.textContent = n ? `(${n})` : '';
   }
   return n;
+}
+
+// ---------- Home page: busiest ports this week (from the ship visits file)
+
+export function busiestPortsShell(lang: Lang): string {
+  return `
+    <section class="panel ptpanel" aria-labelledby="ptb-title" data-ports-busiest hidden>
+      <header class="panel__head">
+        <h2 id="ptb-title">${esc(t('portBusiestTitle', lang))}</h2>
+        <span class="wpanel__count"></span>
+      </header>
+      <div class="ptpanel__body"></div>
+    </section>`;
+}
+
+/** Fills the panel: the 5 ports with the most ship visits in the last 7 days of data; else it stays hidden. */
+export function fillBusiestPorts(root: HTMLElement, lang: Lang): void {
+  const panel = root.querySelector<HTMLElement>('[data-ports-busiest]');
+  if (!panel) return;
+  Promise.all([loadPorts(), getOptional<PortVisitsData>('port-visits.json')])
+    .then(([data, v]) => {
+      if (!panel.isConnected || !v?.complete || !v.dataUntil) return;
+      const byId = new Map(data.ports.map((p) => [p.id, p]));
+      const top = Object.entries(v.ports)
+        .map(([id, pv]) => ({ p: byId.get(id), n: pv.visits7d }))
+        .filter((r): r is { p: Port; n: number } => !!r.p && r.p.kind !== 'light' && r.n > 0)
+        .sort((a, b) => b.n - a.n)
+        .slice(0, 5);
+      if (!top.length) return;
+      const loc = lang === 'hi' ? 'hi-IN' : 'en-IN';
+      const max = top[0].n;
+      const rows = top.map(({ p, n }) => {
+        const st = getState(p.st);
+        return `<li><button type="button" class="aqrow ptrow" data-action="show-port" data-port="${esc(p.id)}">
+            <span class="ptrow__n">${esc(n.toLocaleString(loc))}</span>
+            <span class="aqrow__main"><b>${esc(portName(p, lang))}</b>${st ? `<small> · ${esc(pick(st.name, lang))}</small>` : ''}
+              <i class="ptrow__bar" style="--w:${((n / max) * 100).toFixed(1)}%"></i></span>
+          </button></li>`;
+      }).join('');
+      const until = new Date(v.dataUntil).toLocaleDateString(loc, { day: 'numeric', month: 'short', timeZone: 'Asia/Kolkata' });
+      panel.querySelector('.wpanel__count')!.textContent = t('portBusiestUntil', lang).replace('{date}', until);
+      panel.querySelector('.ptpanel__body')!.innerHTML = `
+        <ul class="wpanel__list aqpanel__list">${rows}</ul>
+        <div class="wpanel__foot">
+          <p class="wpanel__src">${esc(t('portBusiestNote', lang))} ${link(v.source.url, v.source.credit)} (${esc(v.source.licence.name)})</p>
+          <button type="button" class="wpanel__map" data-action="show-ports">${esc(t('statusSeeMap', lang))} →</button>
+        </div>`;
+      panel.hidden = false;
+    })
+    .catch(() => {
+      /* no ports or visits file: no panel */
+    });
 }

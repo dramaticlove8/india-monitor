@@ -172,10 +172,24 @@ for (const e of entries) {
 // "Last 7 days" ends at the newest visit in the data (GFW is about 3 days behind).
 const out = {};
 const countFrom = newest - COUNT_DAYS * 86_400_000;
+// Ships arriving each day (India time) for the chart in the card: the 7 whole days (COUNT_DAYS) before the
+// day of the newest visit (that last day is only partly in the data, so it is left out).
+const IST = 5.5 * 3600_000;
+const DAY = 86_400_000;
+const istDay = (t) => Math.floor((t + IST) / DAY); // day number in India time
+const lastDay = newest ? istDay(newest) - 1 : 0;
+const firstDay = lastDay - COUNT_DAYS + 1;
+const dayStr = (d) => new Date(d * DAY).toISOString().slice(0, 10);
 for (const [id, list] of byPort) {
   list.sort((a, b) => b.arrived.localeCompare(a.arrived));
+  const perDay = Array(COUNT_DAYS).fill(0);
+  for (const v of list) {
+    const d = istDay(Date.parse(v.arrived)) - firstDay;
+    if (d >= 0 && d < COUNT_DAYS) perDay[d]++;
+  }
   out[id] = {
     visits7d: list.filter((v) => Date.parse(v.arrived) >= countFrom).length,
+    perDay,
     latest: list.slice(0, LATEST),
   };
 }
@@ -191,6 +205,9 @@ const data = {
   test: testRun || undefined,
   generatedAt: new Date(now.getTime() + 5.5 * 3600_000).toISOString().replace(/\.\d+Z$/, '+05:30'),
   dataUntil: newest ? iso(newest) : null,
+  // perDay[i] = ships that arrived on day i (India time) from daysFrom to daysTo, both included.
+  daysFrom: newest ? dayStr(firstDay) : null,
+  daysTo: newest ? dayStr(lastDay) : null,
   source: SOURCE,
   counts: { asked: total, read: entries.length, startedBefore: older, otherCountries: foreign, notMatched: unmatched },
   ports: out,

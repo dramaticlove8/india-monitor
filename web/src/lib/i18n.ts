@@ -247,6 +247,27 @@ const STRINGS = {
     hi: 'आधिकारिक आँकड़ों में हल्दिया का माल श्यामा प्रसाद मुखर्जी बंदरगाह (कोलकाता) के साथ गिना जाता है: उसे देखने के लिए वह बंदरगाह चुनें।',
   },
   portVisitsHead: { en: 'Ships at this port', hi: 'इस बंदरगाह पर जहाज़' },
+  portCargoNm: {
+    en: 'Non-major port: Table {table} of the same report, figures from {board}, listed there as “{name}”.',
+    hi: 'गैर-प्रमुख बंदरगाह: इसी रिपोर्ट की तालिका {table}, आँकड़े {board} से, वहाँ “{name}” नाम से।',
+  },
+  portTeuHead: { en: 'Containers handled each year (TEU)', hi: 'हर साल संभाले गए कंटेनर (TEU)' },
+  portTeuNote: {
+    en: 'TEU = twenty-foot equivalent unit: one 20-foot container counts 1, a 40-foot container counts 2.',
+    hi: 'TEU = बीस फ़ुट के बराबर इकाई: 20 फ़ुट का एक कंटेनर 1 गिना जाता है, 40 फ़ुट का 2।',
+  },
+  portTeuKolkata: { en: 'Kolkata Dock System only (Haldia is shown separately).', hi: 'केवल कोलकाता डॉक सिस्टम (हल्दिया अलग दिखाया गया है)।' },
+  portTeuHaldia: { en: 'Haldia Dock Complex, part of Syama Prasad Mookerjee Port.', hi: 'हल्दिया डॉक कॉम्प्लेक्स, श्यामा प्रसाद मुखर्जी बंदरगाह का हिस्सा।' },
+  portVisitsTeaser: { en: '{n} in 7 days', hi: '7 दिनों में {n}' },
+  portVisitsPerDay: { en: 'Ships arriving each day, {from} – {to}', hi: 'हर दिन आए जहाज़, {from} – {to}' },
+  portChartsHead: { en: 'Wave and tide charts, next 48 hours', hi: 'लहर और ज्वार के चार्ट, अगले 48 घंटे' },
+  portsKindToggle: { en: 'Tap to show or hide on the map', hi: 'नक्शे पर दिखाने या छिपाने के लिए टैप करें' },
+  portBusiestTitle: { en: 'Busiest ports this week', hi: 'इस हफ़्ते सबसे व्यस्त बंदरगाह' },
+  portBusiestUntil: { en: 'up to {date}', hi: '{date} तक' },
+  portBusiestNote: {
+    en: 'Ship visits in the last 7 days of data (a few days behind), including tugs, ferries and other small boats.',
+    hi: 'आँकड़ों के आख़िरी 7 दिनों में जहाज़ों का आना (कुछ दिन पुराना), टगबोट, फ़ेरी और दूसरी छोटी नावें भी शामिल।',
+  },
   portVisitsCount: { en: '{n} ship visits in the 7 days up to {date}', hi: '{date} तक के 7 दिनों में {n} जहाज़ आए' },
   portVisitsNote: {
     en: 'Worked out by Global Fishing Watch from ships’ position signals (AIS), a few days behind. The count includes tugs, ferries, dredgers and other small boats, not only cargo ships. Ships that do not send signals are missed, and a visit can occasionally be wrong. Matched to this port by India Monitor.',

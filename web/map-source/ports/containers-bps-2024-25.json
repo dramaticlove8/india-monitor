@@ -1,0 +1,26 @@
+{
+  "_note": "Containers handled at each major port, in TEUs (twenty-foot equivalent units), financial years. Copied from the TOTAL row of each port in Table 2.1.5 'Container Traffic Handled at Major Ports - Type-Wise in 2022-23, 2023-24 & 2024-25' (pages 88-93) of Basic Port Statistics of India 2024-25, Ministry of Ports, Shipping and Waterways (the same PDF as the cargo numbers, one-off download OK'd by the user 28 Dec 2026). The 13 rows add up exactly to the table's all-ports total each year (11,424,929 / 12,310,764 / 13,533,963) and agree with Table 9 (page 18, million TEUs, 2 decimals). SMP Kolkata's two docks are given separately: Kolkata Dock System on the Kolkata port, Haldia Dock Complex on Haldia. Used by web/scripts/prepare-ports.mjs.",
+  "source": {
+    "name": "Basic Port Statistics of India 2024-25, Table 2.1.5",
+    "publisher": "Ministry of Ports, Shipping and Waterways, Government of India",
+    "url": "https://www.shipmin.gov.in/sites/default/files/BPS%202024-25_compressed.pdf",
+    "terms": "https://shipmin.gov.in/en/footer/copyrightpolicy"
+  },
+  "years": ["2022-23", "2023-24", "2024-25"],
+  "unit": "TEU",
+  "ports": {
+    "way/770728728": [492072, 468259, 475215],
+    "way/206817484": [20864, 14634, 552],
+    "way/49499133": [6050912, 6430444, 7301509],
+    "way/124351625": [2876, 0, 0],
+    "relation/18821078": [165515, 196424, 184477],
+    "way/97246721": [695230, 754237, 834665],
+    "node/5315518550": [734274, 747362, 795222],
+    "relation/2882852": [1470305, 1589540, 1818017],
+    "relation/14724956": [522119, 672629, 615780],
+    "way/84730819": [11894, 13017, 27475],
+    "way/340326508": [107182, 110607, 180094],
+    "way/128551164": [601535, 642218, 619833],
+    "way/369454724": [550151, 671393, 681124]
+  }
+}

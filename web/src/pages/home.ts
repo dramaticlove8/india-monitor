@@ -7,6 +7,7 @@ import { storyList } from '../components/storyCard';
 import { inPageLanguageFirst } from '../lib/storyOrder';
 import { warningsPanelShell } from '../components/warningsPanel';
 import { airWorstShell } from '../components/airLayer';
+import { busiestPortsShell } from '../components/portsLayer';
 import { esc } from '../lib/html';
 import { t } from '../lib/i18n';
 
@@ -26,6 +27,7 @@ export function homePage(data: AppData, lang: Lang): string {
         </section>
         ${warningsPanelShell(lang)}
         ${airWorstShell(lang) /* air quality: worst cities (airLayer.ts) */}
+        ${busiestPortsShell(lang) /* ports: busiest ports this week (portsLayer.ts) */}
         ${marketPanel(data.market, lang)}
       </div>
     </div>`;

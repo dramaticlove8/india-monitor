@@ -4,6 +4,8 @@
 //        public/data/india-districts.json                           (our district shapes: gives each port's state and district)
 //        map-source/ports/osm-lights-fishing-raw.json               (OpenStreetMap: lighthouses and fishing harbours)
 //        map-source/ports/cargo-bps-2024-25.json                    (yearly cargo per major port, Ministry of Ports)
+//        map-source/ports/containers-bps-2024-25.json               (yearly containers per major port, same source)
+//        map-source/ports/cargo-nonmajor-bps-2024-25.json           (yearly cargo at some non-major ports, same source)
 //   out: public/data/ports.json
 // Run with:  npm run ports
 //
@@ -21,6 +23,9 @@ import { geoBounds, geoContains } from 'd3-geo';
 
 const RAW = ['osm-ports-raw.json', 'osm-ports-raw-2.json'].map((f) => new URL(`../map-source/ports/${f}`, import.meta.url));
 const CARGO = JSON.parse(readFileSync(new URL('../map-source/ports/cargo-bps-2024-25.json', import.meta.url), 'utf8'));
+const CARGO_NM = JSON.parse(readFileSync(new URL('../map-source/ports/cargo-nonmajor-bps-2024-25.json', import.meta.url), 'utf8'));
+if (CARGO_NM.years.join() !== CARGO.years.join()) throw new Error('non-major cargo years differ from major-port years');
+const TEU = JSON.parse(readFileSync(new URL('../map-source/ports/containers-bps-2024-25.json', import.meta.url), 'utf8'));
 const RAW_LIGHTS = new URL('../map-source/ports/osm-lights-fishing-raw.json', import.meta.url);
 const DISTRICTS = new URL('../public/data/india-districts.json', import.meta.url);
 const OUT = new URL('../public/data/ports.json', import.meta.url);
@@ -180,6 +185,12 @@ function add(ref, kind, authority, via) {
   if (via) p.via = true;
   if (NEWS_NAMES[ref]) p.news = NEWS_NAMES[ref];
   if (CARGO.ports[ref]) p.cargoMt = CARGO.ports[ref];
+  else if (CARGO_NM.ports[ref]) {
+    const nm = CARGO_NM.ports[ref];
+    p.cargoMt = nm.mt;
+    p.cargoNm = { listedAs: nm.listedAs, table: nm.table, board: nm.board };
+  }
+  if (TEU.ports[ref]?.some((x) => x > 0)) p.teu = TEU.ports[ref];
   if (!p.en) problems.push(`${ref}: no name`);
   ports.push(p);
 }
@@ -281,6 +292,7 @@ const out = {
     { id: 'osm', name: 'OpenStreetMap', url: 'https://www.openstreetmap.org/copyright', credit: '© OpenStreetMap contributors', dataAsOf: osmTime, lightsAsOf: lightsTime },
     { id: 'mopsw', name: 'Ministry of Ports, Shipping and Waterways', url: MINISTRY_URL, credit: 'Major port names: Ministry of Ports, Shipping and Waterways, Government of India', pageUpdated: '2026-07-10' },
     { id: 'bps', name: CARGO.source.name, url: CARGO.source.url, credit: `Cargo: ${CARGO.source.publisher}, ${CARGO.source.name}`, years: CARGO.years },
+    { id: 'teu', name: TEU.source.name, url: TEU.source.url, credit: `Containers: ${TEU.source.publisher}, ${TEU.source.name}`, years: TEU.years },
     { id: 'pib', name: 'Press Information Bureau (PIB)', url: PIB + '2287144', credit: 'Hindi port names: Press Information Bureau, Government of India' },
   ],
   ports,

@@ -1,0 +1,14 @@
+{
+  "_note": "Cargo handled at some non-major ports, million tonnes, financial years 2020-21 to 2024-25. Copied from the state tables of Basic Port Statistics of India 2024-25, Ministry of Ports, Shipping and Waterways (the same PDF as the major-port cargo, one-off download OK'd by the user 28 Dec 2026): Table 19 Gujarat (source given: Gujarat Maritime Board), Table 21 Andhra Pradesh (Andhra Pradesh Maritime Board), Table 23 Maharashtra (Maharashtra Maritime Board), Table 28 Tamil Nadu (Tamil Nadu Maritime Board), Table 30 Odisha (Directorate of Ports and IWT, Odisha). Only ports whose name in the table clearly matches one of our ports are used; 'listedAs' is the column name in the table. GAPL = Gujarat Adani Port Limited, the operator of Mundra Port. Left out: Kakinada (the table splits Anchorage and Deep Water Port), Mangalore/Malpe/Belekeri (no clear match or no figures), and ports we do not show (Sikka, Magdalla, Jafarabad, Bedi, Mul-Dwarka, Dahej, Pipavav, Rawa, Revdanda, Ulwa-Belapur, Ratnagiri, Nagapattinam, Tirukkadaiyur, Cuddalore, Dhamra). Used by web/scripts/prepare-ports.mjs.",
+  "years": ["2020-21", "2021-22", "2022-23", "2023-24", "2024-25"],
+  "unit": "million tonnes",
+  "ports": {
+    "relation/9087557": { "listedAs": "GAPL (Gujarat Adani Port Limited)", "table": 19, "board": "Gujarat Maritime Board", "mt": [137.65, 144.21, 146.06, 172.50, 199.54] },
+    "way/136146085": { "listedAs": "Krishnapatanam", "table": 21, "board": "Andhra Pradesh Maritime Board", "mt": [38.18, 40.12, 48.25, 59.19, 54.99] },
+    "relation/14718755": { "listedAs": "Gangavaram", "table": 21, "board": "Andhra Pradesh Maritime Board", "mt": [32.82, 30.03, 32.43, 37.24, 26.97] },
+    "way/658557382": { "listedAs": "Dharamatar", "table": 23, "board": "Maharashtra Maritime Board", "mt": [16.64, 20.18, 27.54, 30.02, 28.24] },
+    "way/369458013": { "listedAs": "Ennore", "table": 28, "board": "Tamil Nadu Maritime Board", "mt": [0.04, 0.04, 0.03, 0.04, 0.00] },
+    "way/369458014": { "listedAs": "Kattupali", "table": 28, "board": "Tamil Nadu Maritime Board", "mt": [7.05, 7.44, 9.43, 9.67, 11.48] },
+    "way/684512907": { "listedAs": "Gopalpur", "table": 30, "board": "Directorate of Ports and IWT, Odisha", "mt": [10.65, 8.10, 7.43, 11.44, 6.00] }
+  }
+}

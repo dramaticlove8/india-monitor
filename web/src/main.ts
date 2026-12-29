@@ -9,6 +9,7 @@ import { fillStatusBar } from './components/statusBar';
 import { fillWarningsPanel } from './components/warningsPanel';
 import { fillStateDash } from './components/stateDash';
 import { fillAirStateDash, fillAirWorst } from './components/airLayer';
+import { fillBusiestPorts } from './components/portsLayer';
 import { fillGasStateDash } from './components/gasRoutesLayer'; // gas pipelines & LNG panel on state pages
 import { fillPowerStateDash } from './components/powerPlantsLayer'; // power plants: power mix panel on state pages
 import { fillFarmingStateDash } from './components/farmingLayer'; // farming panel on state pages
@@ -54,6 +55,7 @@ function render(): void {
   fillStatusBar(root, lang);
   fillWarningsPanel(root, lang);
   fillAirWorst(root, lang); // air quality: worst cities panel
+  fillBusiestPorts(root, lang); // ports: busiest ports this week panel
   fillStateDash(root, lang);
   fillAirStateDash(root, lang); // air quality panel on state pages
   fillGasStateDash(root, lang); // gas pipelines & LNG panel on state pages
@@ -116,6 +118,18 @@ root.addEventListener('click', (e) => {
       root.querySelector('#india-map')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
       const badge = [...root.querySelectorAll<SVGGElement>('.aqp')].find((g) => g.dataset.city === aqCity && !g.hasAttribute('display'));
       badge?.dispatchEvent(new MouseEvent('click', { bubbles: true }));
+    }, 900);
+  }
+  // Ports (portsLayer.ts): a port in the "Busiest ports" panel → its card on the map; "See on map" → the layer.
+  const portId = target.closest<HTMLElement>('[data-action="show-port"]')?.dataset.port;
+  if (portId || target.closest('[data-action="show-ports"]')) {
+    layerOn.ports = true;
+    render();
+    setTimeout(() => {
+      root.querySelector('#india-map')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      if (!portId) return;
+      const mark = [...root.querySelectorAll<SVGGElement>('.pt')].find((g) => g.dataset.id === portId);
+      mark?.dispatchEvent(new MouseEvent('click', { bubbles: true }));
     }, 900);
   }
   // Air quality (airLayer.ts): status bar line and state page panel.

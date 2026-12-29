@@ -20,7 +20,7 @@ import {
   warnSourceLine, warnTip,
   wxLegend, wxPop, wxSourceLine, wxTip,
 } from './weatherLayer';
-import { PORT_R, PORT_SHOW_AT, PORT_SMALL_R, loadPortExtras, loadPorts, markPortAlerts, portAlerts, portPop, portSvg, portTip, portsLegend, portsSourceLine, type Port, type PortExtras, type PortsData } from './portsLayer';
+import { PORT_R, PORT_SHOW_AT, PORT_SMALL_R, portKindsOff, togglePortKind, loadPortExtras, loadPorts, markPortAlerts, portAlerts, portPop, portSvg, portTip, portsLegend, portsSourceLine, type Port, type PortExtras, type PortsData } from './portsLayer';
 import { groupSites, markerLabel, markerRadius, markerSvg as ogMarkerSvg, ogLegend, ogPop, ogSourceLine, ogTip, type OilGasData, type OilGasMarker } from './oilGasLayer';
 import { airShell, createAirLayer } from './airLayer'; // air quality layer
 import { createFiresLayer, firesShell } from './firesLayer'; // fires layer
@@ -583,6 +583,13 @@ export async function mountLiveMap(
       windOn = !windOn;
       drawWxViews();
     }
+    // Ports layer: the map key's groups are switches (major ports, other ports, harbours, lighthouses).
+    const pk = el.closest<HTMLElement>('[data-ptkind]');
+    if (pk) {
+      togglePortKind(pk.dataset.ptkind as Port['kind']);
+      pk.setAttribute('aria-pressed', String(!portKindsOff.has(pk.dataset.ptkind as Port['kind'])));
+      scheduleUpdate();
+    }
   });
 
   function ensureWeather() {
@@ -1062,7 +1069,7 @@ export async function mountLiveMap(
     const majorDots = new BoxGrid(); // where major ports' small dots would go: place names try to leave these free
     const sd = PORT_SMALL_R + 1;
     for (const m of portMarks) {
-      if (!layerOn.ports || k < PORT_SHOW_AT[m.p.kind].mark) continue;
+      if (!layerOn.ports || portKindsOff.has(m.p.kind) || k < PORT_SHOW_AT[m.p.kind].mark) continue;
       const [sx, sy] = toScreen(m.x, m.y);
       const r = PORT_R[m.p.kind] + 1;
       const major = m.p.kind === 'major';
