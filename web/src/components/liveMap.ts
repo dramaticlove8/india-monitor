@@ -1216,6 +1216,8 @@ export async function mountLiveMap(
       }
     }
 
+    health.yieldTo(nameText); // health layer: a cross that a place name landed on gives way
+
     // Port markers, second pass: a port that would cover a base map name or capital marker gives way.
     // A major port then shrinks to a small dot (still tappable) if that misses the place names' text
     // (it may sit beside a city marker, or on a sea or state name), so it stays
