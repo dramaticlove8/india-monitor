@@ -57,7 +57,7 @@ export interface CoalMine {
   accuracy?: string;
   buyer?: string;
   /** The main buyer on the power plants layer, where prepare-coal.mjs found it. */
-  plant?: { name: string; mw: number; status: string; lat: number; lon: number; km: number };
+  plant?: { name: string; mw?: number; kind?: string; status: string; lat: number; lon: number; km: number };
   /** Index of its coalfield in CoalData.fields (coalfields of 3 or more mines). */
   f?: number;
   wiki?: string;
@@ -110,7 +110,15 @@ export interface CoalData {
     coalPrev: Record<string, number>;
     coking: Record<string, number>;
     lignite: Record<string, number>;
-    india: { coal: number; coalPrev: number; coking: number; lignite: number };
+    years?: string[];
+    /** Ten years by state (oldest first; null = none that year). */
+    history?: Record<string, (number | null)[]>;
+    ligniteHistory?: Record<string, (number | null)[]>;
+    /** Output by company, keyed by GEM's owner name. */
+    companies?: Record<string, { short: string; mt: number; cil: boolean }>;
+    /** Coal imports: India's total and its ten biggest customs ports (match = terminal port or name). */
+    imports?: { total: number; prev: number; ports: { name: string; mt: number; match: string[]; st: string }[] };
+    india: { coal: number; coalPrev: number; coking: number; lignite: number; cil?: number; history?: number[]; ligniteHistory?: number[] };
   };
 }
 
@@ -167,7 +175,11 @@ const S = {
   sizeKey: 'Size = coal mined a year',
   fieldKey: 'Coalfield (zoomed out): number of mines; zoom in to see each one',
   approxKey: 'Faded = place is approximate',
-  linkKey: 'Tap a mine: a dashed line goes to the power plant it mainly supplies, where the source names one',
+  linkKey: 'Tap a mine: a dashed line goes to the power or steel plant it mainly supplies, where the source names one',
+  find: 'Find a mine, terminal or coalfield',
+  findGo: 'Go',
+  findNone: 'No mine, terminal or coalfield by that name',
+  fieldSuffix: 'coalfield',
   zoomMore: 'more mines and terminals in view are hidden so they do not cover each other or other markers: zoom in to see them. “+12” by a mine = 12 more close by.',
   asOf: 'Data as of: mines {m}, terminals {t}. Global Energy Monitor updates these trackers about once a year.',
   status: 'Status',
@@ -194,6 +206,14 @@ const S = {
   buyer: 'Main buyer',
   plantLine: 'Coal power plant, {mw} MW ({st}), {km} km away: shown by the dashed line on the map.',
   plantFar: 'Coal power plant, {mw} MW ({st}), {km} km away by air: coal goes there by rail.',
+  millLine: '{kind} plant ({st}) on the heavy industry layer, {km} km away: shown by the dashed line on the map.',
+  millFar: '{kind} plant ({st}) on the heavy industry layer, {km} km away by air: coal goes there by rail.',
+  company: 'Company output',
+  companyLine: '{co} mined {mt} Mt in {y}, {p} of India’s coal (official).',
+  importsRow: 'Coal imports (official)',
+  importsLine: '{what} in {y}: {p} of India’s {total} Mt. For the whole port, not only this terminal.',
+  fieldAll: 'Show all {n} mines',
+  fieldAllHint: 'Tap a name to go to the mine.',
   methane: 'Methane seen by satellite',
   methaneLine: '{km} km away ({type}): {seen}; up to {rate} kg an hour.',
   methaneOne: '1 plume on {date}',
@@ -244,6 +264,11 @@ const S = {
   sdFields: 'Coalfields',
   sdTerms: 'Coal import terminals',
   sdTermsLine: '{n} ({cap} million tonnes a year working{more})',
+  sdTrend: '{what} mined each year (official)',
+  sdTrendCoal: 'Coal',
+  sdTrendLig: 'Lignite',
+  sdSince: 'Since {y0}: {chg}.',
+  sdImports: 'Coal imports through the state’s ports, among India’s ten biggest ({y}, official)',
   sdNote: 'Mines, coalfields and terminals as tracked by Global Energy Monitor, with their latest yearly figures; not live. Only mines and terminals of about 1 million tonnes a year or more are tracked.',
 } as const satisfies Record<string, string>;
 type Key = keyof typeof S;
@@ -342,6 +367,13 @@ export function coalShell(_lang: Lang): string {
   return `
       <div class="livemap__cl" hidden>
         <span class="livemap__clhead">${esc(S.layer)}:</span>
+        <form class="pp-find cl-find" role="search">
+          <label class="visually-hidden" for="cl-find-in">${esc(S.find)}</label>
+          <input id="cl-find-in" type="search" list="cl-find-list" autocomplete="off" placeholder="${esc(S.find)}" enterkeyhint="search">
+          <datalist id="cl-find-list"></datalist>
+          <button type="submit">${esc(S.findGo)}</button>
+          <span class="pp-find__msg" role="status"></span>
+        </form>
         <ul>${sw('data-clk="mines"', coalShowKind.mines, mineIco(), 'mines')}${sw('data-clk="terminals"', coalShowKind.terminals, `<g class="cl-t cl-t--operating">${termGlyph()}</g>`, 'terminals')}</ul>
         <ul>${STAGES.map((s) => sw(`data-cls="${s}"`, coalShow[s], mineIco(`cl-m--${s}`), STAGE_KEY[s])).join('')}</ul>
         <ul>${sw('data-clt="surface"', coalShowType.surface, mineIco(), 'surfaceSw')}${sw('data-clt="underground"', coalShowType.underground, mineIco(), 'undergroundSw')}
@@ -365,6 +397,9 @@ export function createCoalLayer(o: {
   lang: Lang;
   /** Called when the layer is drawn or a switch changes, so the map places it. */
   redraw: () => void;
+  /** "Find": centre the map on (x, y) at zoom k, and open a card (same as the power plants finder). */
+  focus?: (x: number, y: number, k: number) => void;
+  openPop?: (html: string, el: Element | null) => void;
 }) {
   const { section, svgEl, project, lang } = o;
   const group = svgEl.querySelector<SVGGElement>('.layer-coal')!;
@@ -406,6 +441,8 @@ export function createCoalLayer(o: {
   let marks: Mark[] = [];
   /** Coalfield badges, with their mines' indexes. */
   let fieldMarks: (Mark & { members: number[] })[] = [];
+  /** The mine or terminal the finder went to: always drawn (it does not give way), so the card points at it. */
+  let forced: Mark | null = null;
 
   keyEl.addEventListener('click', (e) => {
     const b = (e.target as Element).closest<HTMLButtonElement>('.cl-sw');
@@ -419,6 +456,94 @@ export function createCoalLayer(o: {
     else if (b.dataset.clt) flip(coalShowType, b.dataset.clt as keyof typeof coalShowType);
     else if (b.dataset.clo) flip(coalShowOwner, b.dataset.clo as keyof typeof coalShowOwner);
     o.redraw();
+  });
+
+  // ---- "Find a mine, terminal or coalfield"
+  const findForm = keyEl.querySelector<HTMLFormElement>('.cl-find');
+  const findIn = keyEl.querySelector<HTMLInputElement>('#cl-find-in');
+  const findMsg = keyEl.querySelector<HTMLElement>('.cl-find .pp-find__msg');
+  type FindKey = { key: string; kind: 'mine' | 'term' | 'field'; i: number };
+  let findKeys: FindKey[] = [];
+  function fillFind(d: CoalData) {
+    const count = new Map<string, number>();
+    for (const m of d.mines) count.set(m.name, (count.get(m.name) ?? 0) + 1);
+    findKeys = [
+      ...d.mines.map((m, i): FindKey => ({ key: (count.get(m.name) ?? 0) > 1 && m.state ? `${m.name} (${m.state})` : m.name, kind: 'mine', i })),
+      ...d.terminals.map((tm, i): FindKey => ({ key: tm.name, kind: 'term', i })),
+      ...(d.fields ?? []).map((f, i): FindKey => ({ key: `${f.name} ${S.fieldSuffix}`, kind: 'field', i })),
+    ];
+    const list = keyEl.querySelector('#cl-find-list');
+    if (list) list.innerHTML = [...findKeys].sort((a, b) => a.key.localeCompare(b.key)).map((k) => `<option value="${esc(k.key)}"></option>`).join('');
+  }
+  function findOne(q: string): FindKey | null {
+    const n = q.trim().toLowerCase();
+    if (!n) return null;
+    const exact = findKeys.find((k) => k.key.toLowerCase() === n);
+    if (exact) return exact;
+    // Otherwise the first name holding every word typed: coalfields, then terminals, then mines biggest first.
+    const words = n.split(/\s+/);
+    const has = (k: FindKey) => words.every((w) => k.key.toLowerCase().includes(w));
+    return findKeys.find((k) => k.kind === 'field' && has(k)) ?? findKeys.find((k) => k.kind === 'term' && has(k)) ?? findKeys.find((k) => k.kind === 'mine' && has(k)) ?? null;
+  }
+  const FIND_ZOOM = 6;
+  const FIELD_ZOOM = 3.2;
+  /** Switches the key's switches on as needed so the marker can show. */
+  function allowMine(m: CoalMine) {
+    const on = (obj: Record<string, boolean>, k: string, sel: string) => {
+      if (!obj[k]) { obj[k] = true; keyEl.querySelector(sel)?.setAttribute('aria-pressed', 'true'); }
+    };
+    on(coalShowKind, 'mines', '[data-clk="mines"]');
+    on(coalShow, mineStage(m), `[data-cls="${mineStage(m)}"]`);
+    if (m.type === 'surface' || m.type === 'both') on(coalShowType, 'surface', '[data-clt="surface"]');
+    if (m.type === 'underground' || (m.type === 'both' && !coalShowType.surface)) on(coalShowType, 'underground', '[data-clt="underground"]');
+    if (!m.type && !coalShowType.surface && !coalShowType.underground) on(coalShowType, 'surface', '[data-clt="surface"]');
+    on(coalShowOwner, isCil(m) ? 'cil' : 'other', `[data-clo="${isCil(m) ? 'cil' : 'other'}"]`);
+  }
+  function goTo(k: { kind: FindKey['kind']; i: number }) {
+    if (!data || !o.focus || !o.openPop) return;
+    const d = data;
+    if (k.kind === 'field') {
+      const fm = fieldMarks[k.i];
+      if (!fm) return;
+      forced = null;
+      o.focus(fm.x, fm.y, FIELD_ZOOM);
+      o.redraw();
+      o.openPop(fieldCard(fm, d), fm.el);
+      return;
+    }
+    const mk = marks.find((x) => x.kind === k.kind && x.i === k.i);
+    if (!mk) return;
+    if (k.kind === 'mine') allowMine(d.mines[k.i]);
+    else {
+      const tm = d.terminals[k.i];
+      if (!coalShowKind.terminals) { coalShowKind.terminals = true; keyEl.querySelector('[data-clk="terminals"]')?.setAttribute('aria-pressed', 'true'); }
+      if (!coalShow[tm.status]) { coalShow[tm.status] = true; keyEl.querySelector(`[data-cls="${tm.status}"]`)?.setAttribute('aria-pressed', 'true'); }
+    }
+    forced = mk;
+    o.focus(mk.x, mk.y, FIND_ZOOM);
+    o.redraw();
+    o.openPop(k.kind === 'mine' ? mineCard(d.mines[k.i], d) : termCard(d.terminals[k.i], d), mk.el);
+  }
+  findForm?.addEventListener('submit', (e) => {
+    e.preventDefault();
+    if (!findIn || !findMsg) return;
+    const k = findOne(findIn.value);
+    findMsg.textContent = k ? '' : S.findNone;
+    if (k) goTo(k);
+  });
+  // Picking a name from the list fills the box exactly: go there at once.
+  findIn?.addEventListener('input', () => {
+    if (findMsg) findMsg.textContent = '';
+    const v = findIn.value.trim().toLowerCase();
+    const k = v && findKeys.find((x) => x.key.toLowerCase() === v);
+    if (k) goTo(k);
+  });
+  // "Show all mines" in a coalfield card: each name goes to its mine.
+  section.querySelector('.livemap__pop')?.addEventListener('click', (e) => {
+    const b = (e.target as Element).closest<HTMLButtonElement>('[data-clgo]');
+    if (!b || !layerOn.coal) return;
+    e.preventDefault();
+    goTo({ kind: 'mine', i: Number(b.dataset.clgo) });
   });
 
   function draw(d: CoalData) {
@@ -472,6 +597,9 @@ export function createCoalLayer(o: {
     }));
     keyEl.querySelector('.livemap__clsrc')!.innerHTML =
       `${esc(fill(S.asOf, { m: d.source.release, t: d.terminalSource.release }))}<br>${esc(S.layer)}: ${credit(d.source)} · ${credit(d.terminalSource)} · ${d.mines.length} ${esc(S.minesCount)} · ${d.terminals.length} ${esc(S.terminalsCount)}`;
+    forced = null;
+    if (o.focus && o.openPop) fillFind(d);
+    else findForm?.setAttribute('hidden', '');
     o.redraw();
   }
 
@@ -504,12 +632,13 @@ export function createCoalLayer(o: {
   /**
    * Screen boxes of markers that are not in the shared grids (earthquake circles, internet icons, oil & gas signs),
    * and the tap circles of port markers: the port's own box in dotBoxes is only its ring, but a coal sign inside
-   * its bigger tap circle would crowd the port and catch taps meant for it.
+   * its bigger tap circle would crowd the port and catch taps meant for it. Also the pulse ring around each story dot
+   * (the dot's box covers only its core).
    */
   function otherMarkers(): Box[] {
     const rect = svgEl.getBoundingClientRect();
     const out: Box[] = [];
-    svgEl.querySelectorAll('.layer-earthquakes .eq__c, .net-ic, .layer-oilgas .og, .layer-ports .pt__hit').forEach((el) => {
+    svgEl.querySelectorAll('.layer-earthquakes .eq__c, .net-ic, .layer-oilgas .og, .layer-ports .pt__hit, .dots .dot__ring').forEach((el) => {
       if (el.closest('[display="none"]')) return;
       const r = el.getBoundingClientRect();
       if (r.width || r.height) out.push([r.left - rect.left, r.top - rect.top, r.right - rect.left, r.bottom - rect.top]);
@@ -559,6 +688,21 @@ export function createCoalLayer(o: {
         m.name.setAttribute('display', 'none');
       }
     };
+    /** The finder's marker: drawn at its place whatever is there (it is what the open card is about). */
+    let forcedAt: [number, number] | null = null;
+    // Once its card is closed (the marker is no longer active), the found marker gives way again like the rest.
+    if (forced && !forced.el.classList.contains('is-active')) forced = null;
+    if (on && forced) {
+      const m = forced;
+      [m.sx, m.sy] = p.toScreen(m.x, m.y);
+      if (m.sx > -m.r && m.sx < p.viewW + m.r && m.sy > -m.r && m.sy < p.viewH + m.r) {
+        const R = m.r + 1;
+        const b: Box = [m.sx - R, m.sy - R, m.sx + R, m.sy + R];
+        p.own.add(...b);
+        placed.push(b);
+        forcedAt = [0, 0];
+      }
+    }
     /** Tries the marker's place (and, for terminals, a few places beside it); reserves its room if one is clear. */
     const tryPlace = (m: Mark): [number, number] | null => {
       [m.sx, m.sy] = p.toScreen(m.x, m.y);
@@ -606,7 +750,7 @@ export function createCoalLayer(o: {
           show(fm, null);
           continue;
         }
-        for (const j of fm.members) inField.add(j);
+        for (const j of fm.members) if (!(forced?.kind === 'mine' && forced.i === j)) inField.add(j);
         let at: [number, number] | null = null;
         if (shownMembers.length) {
           fm.r = fieldR(mt);
@@ -629,7 +773,10 @@ export function createCoalLayer(o: {
       m.more = 0;
       let at: [number, number] | null = null;
       const allowed = on && (m.kind === 'mine' ? mineAllowed(data!.mines[m.i]) && !inField.has(m.i) : coalShowKind.terminals && coalShow[m.stage]);
-      if (allowed) {
+      if (allowed && m === forced) {
+        at = forcedAt;
+        [m.sx, m.sy] = p.toScreen(m.x, m.y);
+      } else if (allowed) {
         at = tryPlace(m);
         if (!at && m.sx > -m.r && m.sx < p.viewW + m.r && m.sy > -m.r && m.sy < p.viewH + m.r) {
           hidden++;
@@ -797,8 +944,15 @@ export function createCoalLayer(o: {
     const coal = [m.coal, m.grade].filter(Boolean).join(', ');
     const placeLine = [m.district, m.state].filter(Boolean).join(', ');
     const mk = marks.find((x) => x.kind === 'mine' && d.mines[x.i] === m);
-    const plant = m.plant
-      ? `<br><small>${esc(fill(m.plant.km <= 250 ? S.plantLine : S.plantFar, { mw: nf0.format(m.plant.mw), st: (S[STAGE_KEY[(m.plant.status === 'construction' ? 'construction' : m.plant.status === 'operating' ? 'operating' : 'proposed') as CoalStage]]).toLowerCase(), km: nf0.format(m.plant.km) }))}</small>`
+    const pst = m.plant ? (S[STAGE_KEY[(m.plant.status === 'construction' ? 'construction' : m.plant.status === 'operating' ? 'operating' : 'proposed') as CoalStage]]).toLowerCase() : '';
+    const plant = !m.plant ? ''
+      : m.plant.kind
+        ? `<br><small>${esc(fill(m.plant.km <= 250 ? S.millLine : S.millFar, { kind: m.plant.kind === 'cement' ? 'Cement' : 'Steel', st: pst, km: nf0.format(m.plant.km) }))}</small>`
+        : `<br><small>${esc(fill(m.plant.km <= 250 ? S.plantLine : S.plantFar, { mw: nf0.format(m.plant.mw ?? 0), st: pst, km: nf0.format(m.plant.km) }))}</small>`;
+    const off = d.official;
+    const co = m.owner ? off?.companies?.[m.owner] : undefined;
+    const company = co && off
+      ? `<li><span>${esc(S.company)}</span><b>${esc(fill(S.companyLine, { co: co.short, mt: nf.format(Math.round(co.mt * 10) / 10), y: off.year, p: `${((co.mt / off.india.coal) * 100).toFixed(1)}%` }))} <small>${link(off.source.url, off.source.dataset)}</small></b></li>`
       : '';
     return `${top()}
       <h3>${esc(m.name)}</h3>
@@ -818,6 +972,7 @@ export function createCoalLayer(o: {
         ${row('workforce', m.workforce != null ? nf.format(m.workforce) : undefined)}
         ${row('reserves', amount(m.reserves, 'mt'))}
         ${row('buyer', m.buyer, plant)}
+        ${company}
         ${methaneNear(m)}
       </ul>
       ${accLine(m.accuracy, !!mk && !!(mk.dx || mk.dy))}
@@ -833,6 +988,18 @@ export function createCoalLayer(o: {
     const mk = marks.find((x) => x.kind === 'term' && d.terminals[x.i] === tm);
     const cargo = tm.cargo ? (/^coal$/i.test(tm.cargo) ? S.cargoCoal : S.cargoAll) : undefined;
     const trade = tm.trade ? (/export/i.test(tm.trade) ? S.exports : S.imports) : undefined;
+    const off = d.official;
+    const ports = off?.imports?.ports.filter((pt) => pt.match.includes(tm.port ?? '') || pt.match.includes(tm.name)) ?? [];
+    const imp = off?.imports && ports.length
+      ? (() => {
+        const sum = ports.reduce((a, pt) => a + pt.mt, 0);
+        const r1 = (v: number) => nf.format(Math.round(v * 10) / 10);
+        const what = ports.length > 1
+          ? `${ports.map((pt) => `${pt.name} ${r1(pt.mt)} Mt`).join(' + ')} = ${r1(sum)} Mt`
+          : `Customs point “${ports[0].name}”: ${r1(sum)} Mt`;
+        return `<li><span>${esc(S.importsRow)}</span><b>${esc(fill(S.importsLine, { what, y: off.year, p: `${((sum / off.imports!.total) * 100).toFixed(1)}%`, total: r1(off.imports!.total) }))} <small>${link(off.source.url, off.source.dataset)}</small></b></li>`;
+      })()
+      : '';
     return `${top()}
       <h3>${esc(tm.name)}</h3>
       <p class="pop__place"><span class="cl-st cl-st--${tm.status}">${esc(S[STAGE_KEY[tm.status]])}</span> · ${esc(trade ?? S.terminal)}${tm.place ? ` · <span>${esc([tm.place, tm.state].filter(Boolean).join(', '))}</span>` : ''}</p>
@@ -844,6 +1011,7 @@ export function createCoalLayer(o: {
         ${row('capConstruction', amount(tm.capConstruction, 'mtpa'))}
         ${row('capProposed', amount(tm.capProposed, 'mtpa'))}
         ${row('coalFrom', tm.from)}
+        ${imp}
       </ul>
       ${parts}
       ${accLine(tm.accuracy, !!mk && !!(mk.dx || mk.dy))}
@@ -864,6 +1032,15 @@ export function createCoalLayer(o: {
       </ul>
       ${biggest.length ? `<p class="cl-partshead">${esc(S.fieldBiggest)}</p><ul class="cl-parts">${biggest
         .map((m) => `<li><b>${esc(mineShort(m.name))}</b> · ${esc(`${nf.format(minedOf(m))} Mt`)}${m.owner ? ` · ${esc(m.owner)}` : ''}</li>`).join('')}</ul>` : ''}
+      ${o.focus && o.openPop && s.ms.length > biggest.length ? `<details class="cl-all"><summary>${esc(fill(S.fieldAll, { n: String(s.ms.length) }))}</summary>
+        <p class="pop__note">${esc(S.fieldAllHint)}</p><ul class="cl-parts">${fm.members
+          .filter((j) => mineAllowed(d.mines[j]))
+          .sort((a, b) => sizeOf(d.mines[b]) - sizeOf(d.mines[a]))
+          .map((j) => {
+            const m = d.mines[j];
+            const fig = m.status === 'operating' ? `${nf.format(minedOf(m))} Mt` : S[STAGE_KEY[mineStage(m)]];
+            return `<li><button type="button" class="cl-go" data-clgo="${j}">${esc(mineShort(m.name))}</button> · ${esc(fig)}</li>`;
+          }).join('')}</ul></details>` : ''}
       <p class="pop__note"><b>${esc(S.fieldZoom)}</b> ${esc(S.fieldNote)}</p>
       <div class="pop__meta">${credit(d.source)}</div>`;
   }
@@ -884,6 +1061,28 @@ export function createCoalLayer(o: {
 }
 
 // ---------- State page panel: the state's coal (filled into [data-sd-coal]) ----------
+
+/** Ten years of official coal (or lignite) output for a state, as small bars. */
+function trendHtml(d: CoalData, code: string): string {
+  const off = d.official;
+  const coal = off?.history?.[code];
+  const lig = off?.ligniteHistory?.[code];
+  const series = coal && coal.some((v) => (v ?? 0) >= 0.5) ? coal : lig && lig.some((v) => (v ?? 0) >= 0.5) ? lig : null;
+  if (!off || !off.years || !series) return '';
+  const what = series === coal ? S.sdTrendCoal : S.sdTrendLig;
+  const max = Math.max(...series.map((v) => v ?? 0)) || 1;
+  const r1 = (v: number) => nf.format(Math.round(v * 10) / 10);
+  const bars = series.map((v, i) => `<i style="height:${(((v ?? 0) / max) * 100).toFixed(1)}%" title="${esc(`${off.years![i]}: ${v == null ? 'none' : `${r1(v)} Mt`}`)}"></i>`).join('');
+  const label = series.map((v, i) => `${off.years![i]} ${v == null ? 'none' : `${r1(v)} Mt`}`).join(', ');
+  const first = series.findIndex((v) => v != null && v > 0);
+  const a = series[first] ?? 0;
+  const b = series[series.length - 1] ?? 0;
+  const chg = a > 0 ? (b >= a ? `up ${Math.round(((b - a) / a) * 100)}%` : `down ${Math.round(((a - b) / a) * 100)}%`) + ` (${r1(a)} to ${r1(b)} Mt)` : '';
+  return `<h3 class="clsd__h">${esc(fill(S.sdTrend, { what }))}</h3>
+      <div class="clsd__trend" role="img" aria-label="${esc(label)}">${bars}</div>
+      <p class="clsd__years"><span>${esc(off.years[0])}</span><span>${esc(off.years[off.years.length - 1])}</span></p>
+      ${chg && first >= 0 ? `<p class="sdash__note">${esc(fill(S.sdSince, { y0: off.years[first], chg }))}</p>` : ''}`;
+}
 
 /** The coal panel for one state, or '' when the source lists no mine or terminal there. */
 export function coalStatePanelHtml(d: CoalData, code: string): string {
@@ -921,16 +1120,21 @@ export function coalStatePanelHtml(d: CoalData, code: string): string {
         ? mined >= 0.5 ? `<p class="sdash__note">${esc(fill(S.sdGem, { mt: nf0.format(mined) }))} ${esc(S.sdGemWhy)}</p>` : ''
         : mined ? `<p class="clsd__hero"><b>${esc(nf0.format(mined))} Mt</b> <span>${esc(S.sdMined)}</span></p>
       <p class="sdash__note">${esc(fill(S.sdShare, { p: pct((mined / india) * 100) }))}</p>` : mines.length ? `<p class="sdash__note">${esc(S.sdNoneWorking)}</p>` : ''}
+      ${trendHtml(d, code)}
       ${counts ? `<p class="clsd__counts">${esc(S.mines)}: ${esc(counts)}</p>` : ''}
       ${biggest.length ? `<h3 class="clsd__h">${esc(S.sdBiggest)}</h3><ul class="clsd__rows">${biggest
         .map((m) => `<li class="clsd__row"><span class="clsd__name">${esc(mineShort(m.name))}</span><b class="clsd__mt">${esc(nf.format(minedOf(m)))} Mt</b>
           <span class="clsd__bar"><i style="width:${((minedOf(m) / max) * 100).toFixed(1)}%"></i></span>
           ${m.owner ? `<small class="clsd__extra">${esc(m.owner)}${m.coalfield ? ` · ${esc(m.coalfield)}` : ''}</small>` : ''}</li>`).join('')}</ul>` : ''}
       ${fields.length ? `<p class="clsd__line"><span>${esc(S.sdFields)}:</span> ${esc(fields.join(', '))}</p>` : ''}
+      ${(() => {
+        const ports = off?.imports?.ports.filter((pt) => pt.st === code) ?? [];
+        return off && ports.length ? `<p class="clsd__line"><span>${esc(fill(S.sdImports, { y: off.year }))}:</span> ${esc(ports.map((pt) => `${pt.name} ${nf.format(Math.round(pt.mt * 10) / 10)} Mt`).join(', '))}</p>` : '';
+      })()}
       ${terms.length ? `<p class="clsd__line"><span>${esc(S.sdTerms)}:</span> ${esc(fill(S.sdTermsLine, { n: String(terms.length), cap: nf0.format(capOp), more: notWorking ? `; ${notWorking} being built or planned` : '' }))}</p>` : ''}
       <p class="sdash__note">${esc(S.sdNote)}</p>
       <p class="sdash__src">${[
-        off && (offCoal != null || offLig != null) ? `Official figures: ${link(off.source.url, `${off.source.name}, ${off.source.dataset}`)}` : '',
+        off && (offCoal != null || offLig != null || off.imports?.ports.some((pt) => pt.st === code)) ? `Official figures: ${link(off.source.url, `${off.source.name}, ${off.source.dataset}`)}` : '',
         mines.length ? credit(d.source) : '', terms.length ? credit(d.terminalSource) : ''].filter(Boolean).join(' · ')}</p>
     </div>`;
 }

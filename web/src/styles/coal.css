@@ -105,3 +105,17 @@
 .clsd__extra { grid-column: 1 / 3; font-size: 0.74rem; color: var(--muted); }
 .clsd__line { margin: 0 0 0.5rem; font-size: 0.85rem; }
 .clsd__line span { color: var(--muted); }
+
+/* Finder (shares the power plants finder's look, .pp-find) */
+.cl-find { margin-bottom: 0.3rem; }
+/* "Show all mines" in a coalfield card */
+.cl-all { margin: 0.35rem 0 0.5rem; }
+.cl-all summary { cursor: pointer; color: #22d3ee; font-size: 0.85rem; min-height: 32px; display: flex; align-items: center; }
+.cl-all .cl-parts { max-height: 14rem; overflow-y: auto; }
+.cl-go { padding: 0.2rem 0; min-height: 28px; border: 0; background: none; color: inherit; font: inherit; font-weight: 700; text-decoration: underline dotted; text-underline-offset: 2px; cursor: pointer; }
+.cl-go:hover, .cl-go:focus-visible { color: #22d3ee; outline: none; }
+/* State panel: ten years of official output */
+.clsd__trend { display: flex; align-items: flex-end; gap: 3px; height: 52px; margin: 0.2rem 0 0.1rem; }
+.clsd__trend i { flex: 1; min-height: 1px; background: #a8a29e; border-radius: 2px 2px 0 0; }
+.clsd__trend i:last-child { background: var(--ink); }
+.clsd__years { display: flex; justify-content: space-between; margin: 0 0 0.3rem; font-size: 0.72rem; color: var(--muted); }

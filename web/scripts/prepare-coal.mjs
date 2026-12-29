@@ -325,6 +325,15 @@ for (const g of groups.values()) {
 // starts with the other and the plant is within 300 km of the mine.
 
 const PLANTS_FILE = new URL('../public/data/powerplants.json', import.meta.url);
+const INDUSTRY_FILE = new URL('../public/data/industry.json', import.meta.url);
+/** GEM buyer names that are spelt differently on our layers (checked by hand, 30 Dec 2026). */
+const BUYER_ALIAS = {
+  'Darlipalli Super Thermal Power Station': { layer: 'power', name: 'Darlipali power station' },
+  'Tanda-II': { layer: 'power', name: 'Tanda power station' },
+  'JSPL Chhattisgarh steel plant': { layer: 'industry', name: 'Jindal Steel Raigarh steel plant' },
+  'Sunflag Iron and Steel plant': { layer: 'industry', name: 'Sunflag Iron and Steel plant' },
+  'NMDC Nagarnar steel plant': { layer: 'industry', name: 'NMDC Nagarnar steel plant' },
+};
 const plantKey = (s) => s.toLowerCase().replace(/\(.*?\)/g, '')
   .replace(/super thermal|thermal|power station|power project|power plant|ultra mega|integrated|\bstation\b|\bstage\b.*$/g, ' ')
   .replace(/[^a-z ]/g, ' ').replace(/\s+/g, ' ').trim();
@@ -332,8 +341,20 @@ let buyersFound = 0;
 const buyersMissed = [];
 if (existsSync(PLANTS_FILE)) {
   const plants = JSON.parse(readFileSync(PLANTS_FILE, 'utf8')).plants.filter((p) => p.fuel === 'coal');
+  const industry = existsSync(INDUSTRY_FILE) ? JSON.parse(readFileSync(INDUSTRY_FILE, 'utf8')).plants : [];
   for (const m of mines) {
     if (!m.buyer) continue;
+    const alias = BUYER_ALIAS[m.buyer];
+    if (alias) {
+      const hit = alias.layer === 'power' ? plants.find((x) => x.name === alias.name) : industry.find((x) => x.name === alias.name);
+      if (!hit) throw new Error(`BUYER_ALIAS: "${alias.name}" is no longer on the ${alias.layer} layer`);
+      buyersFound++;
+      const km = Math.round(kmBetween(m.lat, m.lon, hit.lat, hit.lon));
+      m.plant = alias.layer === 'power'
+        ? { name: hit.name, mw: hit.mw, status: hit.status, lat: hit.lat, lon: hit.lon, km }
+        : { name: hit.name, kind: hit.sector, status: hit.status, lat: hit.lat, lon: hit.lon, km };
+      continue;
+    }
     const b = plantKey(m.buyer);
     const near = (p) => kmBetween(m.lat, m.lon, p.lat, p.lon) < 300;
     const p = plants.find((x) => plantKey(x.name) === b)
@@ -360,8 +381,22 @@ if (existsSync(CCO_FILE)) {
   for (const [k, total] of [['coal', c.india.coal], ['coalPrev', c.india.coalPrev], ['coking', c.india.coking], ['lignite', c.india.lignite]]) {
     if (Math.abs(sum(c[k]) - total) > 0.01) throw new Error(`state-production.json: ${k} states add up to ${sum(c[k]).toFixed(3)}, not ${total}`);
   }
+  // Ten years by state (coal and lignite): each year must add up too, and the last two years must match coal / coalPrev.
+  for (const [k, totals] of [['history', c.india.history], ['ligniteHistory', c.india.ligniteHistory]]) {
+    totals.forEach((total, y) => {
+      const s = Object.values(c[k]).reduce((a, v) => a + (v[y] ?? 0), 0);
+      if (Math.abs(s - total) > 0.01) throw new Error(`state-production.json: ${k} ${c.years[y]} adds up to ${s.toFixed(3)}, not ${total}`);
+    });
+  }
+  for (const [st, v] of Object.entries(c.coal)) {
+    if (c.history[st]?.at(-1) !== v || c.history[st]?.at(-2) !== c.coalPrev[st]) throw new Error(`state-production.json: history for ${st} does not end with coalPrev, coal`);
+  }
+  const { _match, ...companies } = c.companies;
+  const cil = Object.values(companies).filter((x) => x.cil).reduce((a, x) => a + x.mt, 0);
+  if (Math.abs(cil - c.india.cil) > 0.01) throw new Error(`state-production.json: Coal India companies add up to ${cil.toFixed(3)}, not ${c.india.cil}`);
+  for (const name of Object.keys(companies)) if (!mines.some((m) => m.owner === name)) throw new Error(`state-production.json: no mine has owner "${name}"`);
   const { _note, ...rest } = c;
-  official = rest;
+  official = { ...rest, companies };
 } else {
   console.warn('  map-source/cco/state-production.json not found: no official state figures');
 }
@@ -450,6 +485,12 @@ console.log(`  main buyer linked to a power plant: ${buyersFound}; not found: ${
 console.log(`  terminals ${terminals.length}: ${TERM_SHOWN.map((s) => `${s} ${count(terminals, s)}`).join(', ')}`);
 for (const m of mines) if (!m.st) console.log(`  no state code for mine: ${m.name}`);
 for (const t of terminals) if (!t.st) console.log(`  no state code for terminal: ${t.name}`);
+// Official coal imports by customs port (ten biggest, Coal Directory): each must match a terminal's port or name.
+if (official?.imports) {
+  for (const pt of official.imports.ports) {
+    if (!terminals.some((t) => pt.match.includes(t.port) || pt.match.includes(t.name))) throw new Error(`state-production.json: import port "${pt.name}" matches no terminal`);
+  }
+}
 const states = {};
 for (const m of mines) states[m.st] = (states[m.st] ?? 0) + 1;
 console.log(`  mines by state: ${Object.entries(states).sort((a, b) => b[1] - a[1]).map(([s, n]) => `${s} ${n}`).join(', ')}`);

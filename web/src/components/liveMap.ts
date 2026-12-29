@@ -748,7 +748,18 @@ export async function mountLiveMap(
     openPop: (html, el) => { hideTip(); clearActive(); pop.innerHTML = html; pop.hidden = false; pop.querySelector<HTMLButtonElement>('.pop__close')!.focus(); el?.classList.add('is-active'); },
   });
   // ---- coal mines & terminals layer (coalLayer.ts): markers that give way to everything but fires
-  const coal = createCoalLayer({ section, svgEl, project, lang, redraw: () => scheduleUpdate() });
+  const coal = createCoalLayer({
+    section, svgEl, project, lang, redraw: () => scheduleUpdate(),
+    // coal: "Find a mine" centres the map like the power plants finder and opens the card
+    focus: (x, y, k) => {
+      const r = svgEl.getBoundingClientRect();
+      const s = Math.min(r.width / W, r.height / H) || 1;
+      const visW = r.width / s;
+      const cx = r.width > 560 ? (W - visW) / 2 + visW * 0.72 : W / 2;
+      zb.transform(svg, zoomIdentity.translate(cx - x * k, H / 2 - y * k).scale(k));
+    },
+    openPop: (html, el) => { hideTip(); clearActive(); pop.innerHTML = html; pop.hidden = false; pop.querySelector<HTMLButtonElement>('.pop__close')!.focus(); el?.classList.add('is-active'); },
+  });
   // railways and flights layer: the finder centres the map on a station or airport (same as "Air near me")
   const rail = createRailLayer({
     section, svgEl, project, lang, redraw: () => scheduleUpdate(),

@@ -389,6 +389,14 @@ jobs:
         run: |
           if [ "$(date -u +%d%H)" = "0100" ]; then node web/scripts/check-gem-release.mjs; else echo "Not the 1st at 00 UTC: skipped"; fi
 
+      # Coal mines & terminals layer: same monthly run; warns when GEM names newer coal tracker releases, or when
+      # a new Coal Directory of India is probably out. One GET per GEM page; changes no files, downloads nothing.
+      - name: Coal data release check (coal mines & terminals)
+        if: steps.what.outputs.job == 'forecast' || steps.what.outputs.job == 'both'
+        continue-on-error: true # only prints a warning
+        run: |
+          if [ "$(date -u +%d%H)" = "0100" ]; then node web/scripts/check-coal-releases.mjs; else echo "Not the 1st at 00 UTC: skipped"; fi
+
       - name: Save the data on the data branch
         run: |
           tmp=$(mktemp -d)

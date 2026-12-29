@@ -1,5 +1,5 @@
 {
- "_note": "Typed in from the Coal Directory of India 2024-25 (Coal Controller's Organisation, Ministry of Coal, dated 13 Nov 2025): coal = Statement 3.2 'Raw Coal Production in India by State' (PDF page 71) for 2024-25 and Table 3.9 'State Wise Raw Coal Production in last Ten Years' (PDF page 83) for 2023-24; lignite = Table 3.10 'State Wise Lignite Production in last Ten Years' (PDF page 85). Million tonnes (MT). prepare-coal.mjs checks that the states add up to the all-India totals.",
+ "_note": "Typed in from the Coal Directory of India 2024-25 (Coal Controller's Organisation, Ministry of Coal, dated 13 Nov 2025). coal/coking = Statement 3.2 (PDF page 71); coalPrev and history = Table 3.9 'State Wise Raw Coal Production in last Ten Years' (PDF pages 83-84); lignite and ligniteHistory = Table 3.10 (PDF page 85); companies = Statement 3.1 'Raw Coal Production in India by Company' (PDF page 71); ports and imports = Section 8 summary, 'mainly imported through ports such as ...' (PDF page 266; Table 8.5 itself has no text layer). Million tonnes (MT). Meghalaya produced none after 2017-18 in this table (null). prepare-coal.mjs checks that states add up to the all-India totals for every year.",
  "source": {
   "name": "Coal Controller's Organisation, Ministry of Coal",
   "dataset": "Coal Directory of India 2024-25",
@@ -9,6 +9,18 @@
  },
  "year": "2024-25",
  "prevYear": "2023-24",
+ "years": [
+  "2015-16",
+  "2016-17",
+  "2017-18",
+  "2018-19",
+  "2019-20",
+  "2020-21",
+  "2021-22",
+  "2022-23",
+  "2023-24",
+  "2024-25"
+ ],
  "coal": {
   "AS": 0.2,
   "CG": 204.953,
@@ -43,10 +55,341 @@
   "GJ": 13.299,
   "RJ": 9.875
  },
+ "history": {
+  "AS": [
+   0.487,
+   0.6,
+   0.781,
+   0.784,
+   0.517,
+   0.036,
+   0.028,
+   0.2,
+   0.2,
+   0.2
+  ],
+  "CG": [
+   130.605,
+   138.525,
+   142.546,
+   161.893,
+   157.745,
+   158.41,
+   154.12,
+   184.895,
+   207.255,
+   204.953
+  ],
+  "JK": [
+   0.013,
+   0.01,
+   0.014,
+   0.013,
+   0.014,
+   0.01,
+   0.011,
+   0.01,
+   0.008,
+   0.01
+  ],
+  "JH": [
+   121.067,
+   126.435,
+   123.297,
+   134.666,
+   131.763,
+   123.428,
+   130.104,
+   156.483,
+   191.158,
+   206.192
+  ],
+  "MP": [
+   107.714,
+   105.013,
+   112.127,
+   118.661,
+   125.726,
+   132.531,
+   137.975,
+   146.029,
+   159.228,
+   167.571
+  ],
+  "MH": [
+   38.351,
+   40.559,
+   42.219,
+   49.818,
+   54.746,
+   47.435,
+   56.528,
+   63.62,
+   69.282,
+   70.781
+  ],
+  "ML": [
+   3.712,
+   2.308,
+   1.529,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null
+  ],
+  "OD": [
+   138.461,
+   139.359,
+   143.328,
+   144.312,
+   143.016,
+   154.151,
+   185.069,
+   218.981,
+   239.402,
+   269.363
+  ],
+  "TS": [
+   60.38,
+   61.336,
+   62.01,
+   65.16,
+   65.703,
+   52.603,
+   67.233,
+   69.637,
+   72.521,
+   71.506
+  ],
+  "UP": [
+   12.689,
+   16.056,
+   18.309,
+   20.275,
+   18.03,
+   17.016,
+   18.073,
+   20.54,
+   21.51,
+   20.856
+  ],
+  "WB": [
+   25.751,
+   27.667,
+   29.24,
+   33.136,
+   33.614,
+   30.463,
+   29.069,
+   32.796,
+   37.262,
+   36.089
+  ]
+ },
+ "ligniteHistory": {
+  "TN": [
+   24.227,
+   26.204,
+   23.569,
+   23.041,
+   23.516,
+   18.026,
+   23.635,
+   21.519,
+   21.58,
+   21.96
+  ],
+  "GJ": [
+   10.123,
+   10.546,
+   13.781,
+   12.566,
+   10.357,
+   10.813,
+   13.331,
+   12.313,
+   11.326,
+   13.299
+  ],
+  "RJ": [
+   9.492,
+   8.48,
+   9.294,
+   8.676,
+   8.223,
+   9.056,
+   10.526,
+   10.197,
+   10.015,
+   9.875
+  ]
+ },
+ "companies": {
+  "_match": "GEM owner names, matched exactly by prepare-coal.mjs",
+  "Mahanadi Coalfields Ltd": {
+   "short": "MCL",
+   "mt": 225.174,
+   "cil": true
+  },
+  "South Eastern Coalfields Ltd": {
+   "short": "SECL",
+   "mt": 167.487,
+   "cil": true
+  },
+  "Northern Coalfields Ltd": {
+   "short": "NCL",
+   "mt": 139.0,
+   "cil": true
+  },
+  "Central Coalfields Ltd": {
+   "short": "CCL",
+   "mt": 87.537,
+   "cil": true
+  },
+  "Western Coalfields Ltd": {
+   "short": "WCL",
+   "mt": 69.121,
+   "cil": true
+  },
+  "Eastern Coalfields Ltd": {
+   "short": "ECL",
+   "mt": 52.035,
+   "cil": true
+  },
+  "Bharat Coking Coal Ltd": {
+   "short": "BCCL",
+   "mt": 40.502,
+   "cil": true
+  },
+  "North Eastern Coalfields Ltd": {
+   "short": "NEC",
+   "mt": 0.2,
+   "cil": true
+  },
+  "The Singareni Collieries Co Ltd": {
+   "short": "SCCL",
+   "mt": 69.006,
+   "cil": false
+  }
+ },
+ "imports": {
+  "total": 243.622,
+  "prev": 264.531,
+  "ports": [
+   {
+    "name": "Paradip Sea",
+    "mt": 20.818,
+    "match": [
+     "Paradip Port"
+    ],
+    "st": "OD"
+   },
+   {
+    "name": "Dhamra (Chandbali)",
+    "mt": 20.135,
+    "match": [
+     "Dhamra Port"
+    ],
+    "st": "OD"
+   },
+   {
+    "name": "Krishnapatnam",
+    "mt": 19.217,
+    "match": [
+     "Krishnapatnam Port"
+    ],
+    "st": "AP"
+   },
+   {
+    "name": "SEZ Mundra",
+    "mt": 16.09,
+    "match": [
+     "Mundra Port"
+    ],
+    "st": "GJ"
+   },
+   {
+    "name": "Visakhapatnam Sea",
+    "mt": 15.14,
+    "match": [
+     "Visakhapatnam Port"
+    ],
+    "st": "AP"
+   },
+   {
+    "name": "Mundra",
+    "mt": 14.109,
+    "match": [
+     "Mundra Port"
+    ],
+    "st": "GJ"
+   },
+   {
+    "name": "Kolkata Sea",
+    "mt": 12.226,
+    "match": [
+     "Kolkata Dock System Coal Terminal"
+    ],
+    "st": "WB"
+   },
+   {
+    "name": "Kandla Sea",
+    "mt": 12.129,
+    "match": [
+     "Tuna Tekra Port"
+    ],
+    "st": "GJ"
+   },
+   {
+    "name": "Gangavaram Port",
+    "mt": 11.037,
+    "match": [
+     "Gangavaram Port"
+    ],
+    "st": "AP"
+   },
+   {
+    "name": "Jaigad",
+    "mt": 10.989,
+    "match": [
+     "Jaigarh Port"
+    ],
+    "st": "MH"
+   }
+  ]
+ },
  "india": {
   "coal": 1047.523,
   "coalPrev": 997.826,
   "coking": 66.47,
-  "lignite": 45.133
+  "lignite": 45.133,
+  "history": [
+   639.23,
+   657.868,
+   675.4,
+   728.718,
+   730.874,
+   716.083,
+   778.21,
+   893.191,
+   997.826,
+   1047.523
+  ],
+  "ligniteHistory": [
+   43.842,
+   45.23,
+   46.644,
+   44.283,
+   42.096,
+   37.895,
+   47.492,
+   44.029,
+   42.921,
+   45.133
+  ],
+  "cil": 781.056
  }
 }
