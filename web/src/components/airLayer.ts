@@ -46,6 +46,52 @@ export function aqTrend(s: AqStation): { from: number; at: string; diff: number 
   return { from: old[1], at: new Date(old[0] * 1000).toISOString(), diff: s.aqi - old[1] };
 }
 
+/**
+ * Our own 24-hour average (not CPCB's official figure): only when the saved readings
+ * cover at least 20 of the last 24 hours with at least 16 readings, so it is a real day.
+ */
+export function aqDayAvg(s: AqStation): number | null {
+  const h = s.hist;
+  if (!h || h.length < 16) return null;
+  const now = h[h.length - 1][0];
+  const day = h.filter(([t]) => now - t < 24 * 3600);
+  if (day.length < 16 || now - day[0][0] < 20 * 3600) return null;
+  return Math.round(day.reduce((n, [, v]) => n + v, 0) / day.length);
+}
+
+/** Small line chart of the saved readings (up to 24 hours), each point in its CPCB colour. */
+function sparkHtml(s: AqStation, lang: Lang): string {
+  const h = s.hist;
+  if (!h || h.length < 3) return '';
+  const W = 220;
+  const H = 40;
+  const t0 = h[0][0];
+  const t1 = h[h.length - 1][0];
+  const vals = h.map(([, v]) => v);
+  const lo = Math.min(...vals);
+  const hi = Math.max(...vals);
+  const x = (t: number) => (t1 === t0 ? W : ((t - t0) / (t1 - t0)) * (W - 8) + 4);
+  const y = (v: number) => (hi === lo ? H / 2 : H - 5 - ((v - lo) / (hi - lo)) * (H - 10));
+  const line = h.map(([t, v]) => `${x(t).toFixed(1)},${y(v).toFixed(1)}`).join(' ');
+  const pts = h
+    .map(([t, v]) => `<circle class="aq-spark__p aq--${aqCategory(v)}" cx="${x(t).toFixed(1)}" cy="${y(v).toFixed(1)}" r="2.2"/>`)
+    .join('');
+  const hours = Math.max(1, Math.round((t1 - t0) / 3600));
+  return `<div class="aq-spark">
+      <p class="pop__note">${esc(t('aqSparkTitle', lang).replace('{h}', String(hours)))} · ${esc(t('aqSparkRange', lang))} ${lo}–${hi}</p>
+      <svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-label="${esc(`AQI ${vals.join(', ')}`)}">
+        <polyline class="aq-spark__l" points="${line}"/>${pts}
+      </svg>
+    </div>`;
+}
+
+function dayAvgHtml(s: AqStation, lang: Lang): string {
+  const avg = aqDayAvg(s);
+  if (avg == null) return '';
+  const cat = aqCategory(avg);
+  return `<p class="pop__note"><span class="aq-mini aq--${cat}">${avg}</span> ${esc(t('aqDayAvg', lang))} · ${esc(catName(cat, lang))}</p>`;
+}
+
 function trendHtml(s: AqStation, lang: Lang): string {
   const tr = aqTrend(s);
   if (!tr) return '';
@@ -146,7 +192,12 @@ export function airShell(lang: Lang): string {
       <div class="livemap__aq" hidden>
         <span class="livemap__aqhead">${esc(t('aqLegend', lang))}</span>
         <ul>${sw}</ul>
-        <p class="livemap__aqhint">${esc(t('aqCityHint', lang))} ${esc(t('aqHint', lang))}</p>
+        <p class="livemap__aqhint">${esc(t('aqHintShort', lang))}</p>
+        <div class="aq-near">
+          <button type="button" class="aq-near__btn" data-aq-near>${esc(t('aqNearBtn', lang))}</button>
+          <span class="aq-near__note">${esc(t('aqNearNote', lang))}</span>
+          <p class="aq-near__msg" aria-live="polite" hidden></p>
+        </div>
         <p class="livemap__aqsrc"></p>
       </div>`;
 }
@@ -237,6 +288,8 @@ function cardHtml(s: AqStation, d: AirQualityData, lang: Lang): string {
     <p class="pop__note">${esc(t('aqByPollutant', lang))}: ${subs}</p>
     <p class="pop__note">${esc(t('aqReadingAt', lang))}: ${esc(formatTime(s.readingAt, lang))}</p>
     ${trendHtml(s, lang)}
+    ${dayAvgHtml(s, lang)}
+    ${sparkHtml(s, lang)}
     ${isOld(s) ? `<p class="pop__warn">${esc(t('aqOld', lang))}</p>` : ''}
     <p class="pop__note">${esc(t('aqMethod', lang))} ${esc(t('aqLiveNote', lang))}</p>
     <div class="pop__meta">
@@ -262,6 +315,18 @@ interface Boxes {
   add(x0: number, y0: number, x1: number, y1: number): void;
 }
 
+/** Further than this from every station, "Air near me" says there is none near. */
+const NEAR_MAX_KM = 150;
+
+/** Great-circle distance in km. */
+function kmBetween(lat1: number, lon1: number, lat2: number, lon2: number): number {
+  const r = Math.PI / 180;
+  const a =
+    Math.sin(((lat2 - lat1) * r) / 2) ** 2 +
+    Math.cos(lat1 * r) * Math.cos(lat2 * r) * Math.sin(((lon2 - lon1) * r) / 2) ** 2;
+  return 6371 * 2 * Math.asin(Math.sqrt(a));
+}
+
 export function createAirLayer(o: {
   section: HTMLElement;
   svgEl: SVGSVGElement;
@@ -271,6 +336,8 @@ export function createAirLayer(o: {
   redraw: () => void;
   /** The map's path generator, for district shapes. */
   path: (f: Feature<Geometry>) => string | null;
+  /** Zoom the map to a projected point (for "Air near me"). */
+  focus: (x: number, y: number, k: number) => void;
 }) {
   const { section, svgEl, project, lang } = o;
 
@@ -335,6 +402,53 @@ export function createAirLayer(o: {
         section.querySelector('.livemap__aqsrc')!.textContent = t('aqLoadError', lang);
       });
   }
+
+  // ---- Air near me: the location is used only here, on this device; it is never sent or saved.
+  const nearMsg = section.querySelector<HTMLElement>('.aq-near__msg');
+  const nearBtn = section.querySelector<HTMLButtonElement>('[data-aq-near]');
+  function sayNear(text: string) {
+    if (!nearMsg) return;
+    nearMsg.textContent = text;
+    nearMsg.hidden = !text;
+  }
+  nearBtn?.addEventListener('click', () => {
+    if (!('geolocation' in navigator)) return sayNear(t('aqNearNoSupport', lang));
+    if (!data || !dots.length) return sayNear(t('aqNearWait', lang));
+    nearBtn.disabled = true;
+    sayNear(t('aqNearFinding', lang));
+    navigator.geolocation.getCurrentPosition(
+      (pos) => {
+        nearBtn.disabled = false;
+        const { latitude: lat, longitude: lon } = pos.coords;
+        const now = Date.now();
+        const fresh = dots.filter((d) => !isOld(d.s, now));
+        const pool = fresh.length ? fresh : dots;
+        let best = pool[0];
+        let bestKm = Infinity;
+        for (const d of pool) {
+          const km = kmBetween(lat, lon, d.s.lat, d.s.lon);
+          if (km < bestKm) [best, bestKm] = [d, km];
+        }
+        if (bestKm > NEAR_MAX_KM) return sayNear(t('aqNearNone', lang).replace('{km}', String(NEAR_MAX_KM)));
+        const km = bestKm < 10 ? bestKm.toFixed(1) : String(Math.round(bestKm));
+        sayNear(
+          `${t('aqNearFound', lang)}: ${best.s.station} · ${km} km · AQI ${best.s.aqi} (${catName(best.s.category, lang)})`,
+        );
+        o.focus(best.x, best.y, 6);
+        // Open its card once the map has zoomed and placed the dots.
+        setTimeout(() => {
+          if (!section.isConnected) return;
+          best.el.removeAttribute('display');
+          best.el.dispatchEvent(new MouseEvent('click', { bubbles: true }));
+        }, 700);
+      },
+      (err) => {
+        nearBtn.disabled = false;
+        sayNear(t(err.code === err.PERMISSION_DENIED ? 'aqNearDenied' : 'aqNearFail', lang));
+      },
+      { enableHighAccuracy: false, timeout: 15000, maximumAge: 5 * 60 * 1000 },
+    );
+  });
 
   /**
    * District colours: each district with stations is filled, lightly, in the CPCB colour of

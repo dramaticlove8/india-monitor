@@ -81,3 +81,25 @@
 .aqrow__main { flex: 1; min-width: 0; font-size: 0.88rem; }
 .aqrow__main small { color: var(--muted); font-size: 0.78rem; }
 .aqrow__cat { color: var(--ink-soft); font-size: 0.78rem; white-space: nowrap; }
+
+/* Severe stands out: white ring around Severe dots and badges (colours stay CPCB's) */
+.aq.aq--severe .aq__c { stroke: #ffffff; stroke-width: 2; }
+.aqp.aq--severe .aqp__box { stroke: #ffffff; stroke-width: 2; }
+
+/* 24-hour chart in the station card */
+.aq-spark { margin: 0.2rem 0 0.4rem; }
+.aq-spark svg { display: block; max-width: 100%; height: auto; }
+.aq-spark__l { fill: none; stroke: var(--m-muted, #8a8a8a); stroke-width: 1.2; }
+.aq-spark__p { fill: var(--aq); stroke: #0a0a0a; stroke-width: 0.6; }
+
+/* Air near me */
+.aq-near { display: flex; flex-wrap: wrap; align-items: center; gap: 0.3rem 0.6rem; margin: 0.4rem 0; }
+.aq-near__btn {
+  font: inherit; font-size: 0.85rem; font-weight: 700; cursor: pointer;
+  padding: 0.35rem 0.8rem; border-radius: 999px;
+  border: 1px solid var(--accent, #22c55e); background: transparent; color: var(--accent, #22c55e);
+}
+.aq-near__btn:hover, .aq-near__btn:focus-visible { background: var(--accent, #22c55e); color: var(--bg, #111); }
+.aq-near__btn:disabled { opacity: 0.6; cursor: progress; }
+.aq-near__note { font-size: 0.75rem; color: var(--muted, #9a9a9a); }
+.aq-near__msg { flex-basis: 100%; margin: 0; font-size: 0.85rem; }
