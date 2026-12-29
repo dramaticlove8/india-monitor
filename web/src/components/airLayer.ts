@@ -193,6 +193,11 @@ export function airShell(lang: Lang): string {
         <span class="livemap__aqhead">${esc(t('aqLegend', lang))}</span>
         <ul>${sw}</ul>
         <p class="livemap__aqhint">${esc(t('aqHintShort', lang))}</p>
+        <div class="aq-near">
+          <button type="button" class="aq-near__btn" data-aq-near>${esc(t('aqNearBtn', lang))}</button>
+          <span class="aq-near__note">${esc(t('aqNearNote', lang))}</span>
+          <p class="aq-near__msg" aria-live="polite" hidden></p>
+        </div>
         <p class="livemap__aqsrc"></p>
       </div>`;
 }
@@ -310,6 +315,18 @@ interface Boxes {
   add(x0: number, y0: number, x1: number, y1: number): void;
 }
 
+/** Further than this from every station, "Air near me" says there is none near. */
+const NEAR_MAX_KM = 150;
+
+/** Great-circle distance in km. */
+function kmBetween(lat1: number, lon1: number, lat2: number, lon2: number): number {
+  const r = Math.PI / 180;
+  const a =
+    Math.sin(((lat2 - lat1) * r) / 2) ** 2 +
+    Math.cos(lat1 * r) * Math.cos(lat2 * r) * Math.sin(((lon2 - lon1) * r) / 2) ** 2;
+  return 6371 * 2 * Math.asin(Math.sqrt(a));
+}
+
 export function createAirLayer(o: {
   section: HTMLElement;
   svgEl: SVGSVGElement;
@@ -319,6 +336,8 @@ export function createAirLayer(o: {
   redraw: () => void;
   /** The map's path generator, for district shapes. */
   path: (f: Feature<Geometry>) => string | null;
+  /** Zoom the map to a projected point (for "Air near me"). */
+  focus: (x: number, y: number, k: number) => void;
 }) {
   const { section, svgEl, project, lang } = o;
 
@@ -383,6 +402,53 @@ export function createAirLayer(o: {
         section.querySelector('.livemap__aqsrc')!.textContent = t('aqLoadError', lang);
       });
   }
+
+  // ---- Air near me: the location is used only here, on this device; it is never sent or saved.
+  const nearMsg = section.querySelector<HTMLElement>('.aq-near__msg');
+  const nearBtn = section.querySelector<HTMLButtonElement>('[data-aq-near]');
+  function sayNear(text: string) {
+    if (!nearMsg) return;
+    nearMsg.textContent = text;
+    nearMsg.hidden = !text;
+  }
+  nearBtn?.addEventListener('click', () => {
+    if (!('geolocation' in navigator)) return sayNear(t('aqNearNoSupport', lang));
+    if (!data || !dots.length) return sayNear(t('aqNearWait', lang));
+    nearBtn.disabled = true;
+    sayNear(t('aqNearFinding', lang));
+    navigator.geolocation.getCurrentPosition(
+      (pos) => {
+        nearBtn.disabled = false;
+        const { latitude: lat, longitude: lon } = pos.coords;
+        const now = Date.now();
+        const fresh = dots.filter((d) => !isOld(d.s, now));
+        const pool = fresh.length ? fresh : dots;
+        let best = pool[0];
+        let bestKm = Infinity;
+        for (const d of pool) {
+          const km = kmBetween(lat, lon, d.s.lat, d.s.lon);
+          if (km < bestKm) [best, bestKm] = [d, km];
+        }
+        if (bestKm > NEAR_MAX_KM) return sayNear(t('aqNearNone', lang).replace('{km}', String(NEAR_MAX_KM)));
+        const km = bestKm < 10 ? bestKm.toFixed(1) : String(Math.round(bestKm));
+        sayNear(
+          `${t('aqNearFound', lang)}: ${best.s.station} · ${km} km · AQI ${best.s.aqi} (${catName(best.s.category, lang)})`,
+        );
+        o.focus(best.x, best.y, 6);
+        // Open its card once the map has zoomed and placed the dots.
+        setTimeout(() => {
+          if (!section.isConnected) return;
+          best.el.removeAttribute('display');
+          best.el.dispatchEvent(new MouseEvent('click', { bubbles: true }));
+        }, 700);
+      },
+      (err) => {
+        nearBtn.disabled = false;
+        sayNear(t(err.code === err.PERMISSION_DENIED ? 'aqNearDenied' : 'aqNearFail', lang));
+      },
+      { enableHighAccuracy: false, timeout: 15000, maximumAge: 5 * 60 * 1000 },
+    );
+  });
 
   /**
    * District colours: each district with stations is filled, lightly, in the CPCB colour of

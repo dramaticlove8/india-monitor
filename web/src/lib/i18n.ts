@@ -385,6 +385,21 @@ const STRINGS = {
   },
   aqSparkTitle: { en: 'Last {h} h (readings our job saved)', hi: 'पिछले {h} घंटे (हमारे जॉब की सहेजी रीडिंग)' },
   aqSparkRange: { en: 'range', hi: 'दायरा' },
+  aqNearBtn: { en: 'Air near me', hi: 'मेरे पास की हवा' },
+  aqNearNote: {
+    en: 'Uses your location only on this device; it is not sent or saved.',
+    hi: 'आपकी लोकेशन सिर्फ़ इसी डिवाइस पर इस्तेमाल होती है; न भेजी जाती है, न सहेजी जाती है।',
+  },
+  aqNearFinding: { en: 'Finding your location…', hi: 'आपकी लोकेशन ढूंढ रहे हैं…' },
+  aqNearFound: { en: 'Nearest station', hi: 'सबसे पास का स्टेशन' },
+  aqNearNone: { en: 'No monitoring station within {km} km of you.', hi: 'आपसे {km} किमी के अंदर कोई निगरानी स्टेशन नहीं।' },
+  aqNearDenied: {
+    en: 'Location not allowed. You can allow it in your browser’s settings for this site.',
+    hi: 'लोकेशन की अनुमति नहीं मिली। ब्राउज़र की सेटिंग में इस साइट के लिए अनुमति दे सकते हैं।',
+  },
+  aqNearFail: { en: 'Your location could not be found. Try again.', hi: 'आपकी लोकेशन नहीं मिल सकी। फिर कोशिश करें।' },
+  aqNearNoSupport: { en: 'This browser cannot share a location.', hi: 'यह ब्राउज़र लोकेशन नहीं बता सकता।' },
+  aqNearWait: { en: 'Air quality is still loading. Try again in a moment.', hi: 'हवा की गुणवत्ता अभी लोड हो रही है। थोड़ी देर में फिर कोशिश करें।' },
   aqDayAvg: {
     en: '24-hour average, worked out by India Monitor (not CPCB’s official figure)',
     hi: '24 घंटे का औसत, इंडिया मॉनिटर ने निकाला (CPCB का आधिकारिक आंकड़ा नहीं)',
