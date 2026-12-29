@@ -14,7 +14,7 @@ import { internetLayer } from './internetLayer';
 import { governmentLayer, governmentShell } from './governmentLayer'; // government updates layer
 import { MAP_LAYERS, bindLayersControl, layerOn, layersControl } from './mapLayers';
 import {
-  BADGE, activeWarnings, badgeSvg, badgeWidth, isStale, levelRank, loadWeather, rainBand, rainControl, topLevel, warnLegend, warnPop,
+  BADGE, activeWarnings, badgeSvg, badgeWidth, isStale, levelRank, loadWeather, mapControl, rainBand, tempStep, topLevel, windArrow, windBand, type WxView, warnLegend, warnPop,
   warnSourceLine, warnTip,
   wxLegend, wxPop, wxSourceLine, wxTip,
 } from './weatherLayer';
@@ -517,13 +517,13 @@ export async function mountLiveMap(
     const index = new Map(dist.labels.map(([name, st], i) => [`${st}|${name}`, i]));
     const items: CityWeather[] = [];
     const shapes: { f: Feature<Geometry>; c: CityWeather }[] = [];
-    for (const [st, name, tempC, minC, maxC, condition, rainMm, humidity, windKph, windDir, rain24Mm, days] of d.districts) {
+    for (const [st, name, tempC, minC, maxC, condition, rainMm, humidity, windKph, windDir, rain24Mm, days, feelsC, hourly, windDeg] of d.districts) {
       const i = index.get(`${st}|${name}`);
       if (i === undefined) continue;
       const [, , lon, lat] = dist.labels[i];
       const state = getState(st);
       const c: CityWeather = {
-        name: { en: name, hi: name }, lat, lon, tier: 3, tempC, minC, maxC, condition, rainMm, humidity, windKph, windDir, rain24Mm, days,
+        name: { en: name, hi: name }, lat, lon, tier: 3, tempC, minC, maxC, condition, rainMm, humidity, windKph, windDir, rain24Mm, days, feelsC, hourly, windDeg,
         place: `${t('wxDistrictOf', lang)} · ${state ? pick(state.name, lang) : st}`,
       };
       items.push(c);
@@ -532,27 +532,54 @@ export async function mountLiveMap(
     return { items, shapes };
   }
 
-  // ---- rain map: districts coloured by rain expected in the next 24 hours (off until switched on)
-  let rainOn = false;
-  function drawRain() {
+  // ---- weather map views (off until switched on): one colour view at a time (rain, highs, lows),
+  // and wind arrows on their own. All from the same MET Norway forecast as the badges.
+  let wxView: WxView = 'off';
+  let windOn = false;
+  type WindMark = { el: SVGGElement; x: number; y: number; rot: number };
+  let windMarks: WindMark[] = [];
+  function drawWxViews() {
     const box = section.querySelector<HTMLElement>('.livemap__wxrain')!;
-    const hasRain = wxDistricts.some((x) => x.c.rain24Mm != null);
-    box.hidden = !hasRain;
-    if (hasRain) box.innerHTML = rainControl(rainOn, lang);
+    const has = wxDistricts.some((x) => x.c.rain24Mm != null);
+    box.hidden = !has;
+    if (has) box.innerHTML = mapControl(wxView, windOn, lang);
     const g = svgEl.querySelector<SVGGElement>('.layer-weather .wxr');
-    if (!g) return;
-    g.innerHTML = rainOn
-      ? wxDistricts
-        .map(({ f, c }) => ({ f, band: rainBand(c.rain24Mm ?? 0) }))
-        .filter(({ band }) => band !== 'none')
-        .map(({ f, band }) => `<path class="wxr-d wxr-d--${band}" d="${path(f) ?? ''}"></path>`)
-        .join('')
-      : '';
+    if (g) {
+      if (wxView === 'rain') {
+        g.innerHTML = wxDistricts
+          .map(({ f, c }) => ({ f, band: rainBand(c.rain24Mm ?? 0) }))
+          .filter(({ band }) => band !== 'none')
+          .map(({ f, band }) => `<path class="wxr-d wxr-d--${band}" d="${path(f) ?? ''}"></path>`)
+          .join('');
+      } else if (wxView === 'high' || wxView === 'low') {
+        g.innerHTML = wxDistricts
+          .map(({ f, c }) => `<path class="wxt-d wxt-d--${tempStep(wxView === 'high' ? c.maxC : c.minC)}" d="${path(f) ?? ''}"></path>`)
+          .join('');
+      } else g.innerHTML = '';
+    }
+    const a = svgEl.querySelector<SVGGElement>('.layer-weather .wxa');
+    if (a) {
+      const list = windOn ? wxDistricts.filter(({ c }) => c.windDeg != null && c.windKph != null) : [];
+      a.innerHTML = list.map(({ c }) => `<g class="wxa__a wxa__a--${windBand(c.windKph!)}" display="none">${windArrow(windBand(c.windKph!))}</g>`).join('');
+      const els = a.querySelectorAll<SVGGElement>('.wxa__a');
+      windMarks = list.map(({ c }, n) => {
+        const [x, y] = project(c.lon, c.lat);
+        return { el: els[n], x, y, rot: (c.windDeg! + 180) % 360 };
+      });
+    }
+    scheduleUpdate();
   }
   section.addEventListener('click', (e) => {
-    if (!(e.target as HTMLElement).closest('[data-wxrain]')) return;
-    rainOn = !rainOn;
-    drawRain();
+    const el = e.target as HTMLElement;
+    const v = el.closest<HTMLElement>('[data-wxview]');
+    if (v) {
+      const next = v.dataset.wxview as WxView;
+      wxView = wxView === next ? 'off' : next;
+      drawWxViews();
+    } else if (el.closest('[data-wxwind]')) {
+      windOn = !windOn;
+      drawWxViews();
+    }
   });
 
   function ensureWeather() {
@@ -573,7 +600,7 @@ export async function mountLiveMap(
         const items = wxItems.map((c, i) => ({ c, i, w: badgeWidth(c), xy: project(c.lon, c.lat) }));
         const layerG = svgEl.querySelector<SVGGElement>('.layer-weather')!;
         // Warned districts first (underneath), badges on top.
-        layerG.innerHTML = `<g class="wxr"></g><g class="wxw"></g><g class="wxb">${items.map(({ c, i, w }) => badgeSvg(c, i, w, stale, lang)).join('')}</g>`;
+        layerG.innerHTML = `<g class="wxr"></g><g class="wxw"></g><g class="wxa"></g><g class="wxb">${items.map(({ c, i, w }) => badgeSvg(c, i, w, stale, lang)).join('')}</g>`;
         const els = layerG.querySelectorAll<SVGGElement>('.wx');
         badges = items
           .map(({ c, w, xy: [x, y] }, n) => ({
@@ -582,7 +609,7 @@ export async function mountLiveMap(
           }))
           .sort((a, b) => a.c.tier - b.c.tier); // capitals get room first
         section.querySelector('.livemap__wxsrc')!.innerHTML = wxSourceLine(d, lang);
-        drawRain();
+        drawWxViews();
         drawWarnings();
         scheduleUpdate();
       })
@@ -1064,6 +1091,22 @@ export async function mountLiveMap(
       svgEl.querySelectorAll('.net-ic').forEach(addEl);
       if (layerOn.rail) svgEl.querySelectorAll('.layer-rail :is(.rl-a__disc, .rl-s__sq)').forEach(addEl); // railways and flights layer
     }
+    // Wind arrows: a fixed screen size, at least 20 px apart, under the badges.
+    const windGrid = new BoxGrid();
+    for (const m of windMarks) {
+      let show = layerOn.weather && windOn;
+      if (show) {
+        const [sx, sy] = toScreen(m.x, m.y);
+        const box: [number, number, number, number] = [sx - 10, sy - 10, sx + 10, sy + 10];
+        show = box[2] > 0 && box[0] < viewW && box[3] > 0 && box[1] < viewH && !windGrid.hits(...box);
+        if (show) windGrid.add(...box);
+      }
+      if (show) {
+        m.el.setAttribute('transform', `translate(${m.x},${m.y}) ${scale} rotate(${m.rot})`);
+        m.el.removeAttribute('display');
+      } else m.el.setAttribute('display', 'none');
+    }
+
     for (const b of badges) {
       let show = layerOn.weather && k >= b.minK;
       if (show) {

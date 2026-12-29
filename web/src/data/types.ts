@@ -131,6 +131,12 @@ export interface CityWeather {
   windDir?: string;
   /** Rain expected in the next 24 hours, mm (worked out by us from MET Norway's forecast). */
   rain24Mm?: number;
+  /** "Feels like" °C: heat index when hot and humid, wind chill when cold and windy (worked out by us). */
+  feelsC?: number;
+  /** Next 24 hours in 3-hour steps (worked out by us). */
+  hourly?: HourStep[];
+  /** Where the wind comes from, degrees (0 = north). */
+  windDeg?: number;
   /** 3-day outlook for WeatherData.outlookDays (null where the forecast has no hours for that day). */
   days?: (DayOutlook | null)[];
 }
@@ -139,7 +145,10 @@ export interface CityWeather {
 export type DayOutlook = [minC: number, maxC: number, rainMm: number, condition: WeatherCondition];
 
 /** One district's weather: [state code, district name as in india-districts.json, tempC, minC, maxC, condition, rainMm (next 6 h), humidity, windKph, windDir]. */
-export type DistrictWeatherRow = [st: string, district: string, tempC: number, minC: number, maxC: number, condition: WeatherCondition, rainMm: number, humidity: number, windKph: number, windDir: string, rain24Mm?: number, days?: (DayOutlook | null)[]];
+export type DistrictWeatherRow = [st: string, district: string, tempC: number, minC: number, maxC: number, condition: WeatherCondition, rainMm: number, humidity: number, windKph: number, windDir: string, rain24Mm?: number, days?: (DayOutlook | null)[], feelsC?: number, hourly?: HourStep[], windDeg?: number];
+
+/** [IST hour 0–23, temperature °C, rain in the 3 hours from then, mm] */
+export type HourStep = [hour: number, tempC: number, rainMm: number];
 
 /** public/data/weather.json */
 export interface WeatherData {

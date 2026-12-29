@@ -994,3 +994,45 @@ a { color: inherit; }
 .wx3 li { display: grid; grid-template-columns: 6rem 16px 1fr auto; align-items: center; gap: 0.5rem; font-size: 0.85rem; }
 .wx3 svg { width: 16px; height: 16px; }
 .wx3__rain { color: #7dd3fc; min-width: 3.6rem; text-align: right; }
+
+/* ---- weather map views: temperature (5° steps), wind arrows, 24-hour chart in cards */
+.wxt-d { stroke: none; pointer-events: none; }
+.wxt-d--0 { fill: rgb(165 180 252 / 55%); }
+.wxt-d--1 { fill: rgb(96 165 250 / 50%); }
+.wxt-d--2 { fill: rgb(56 189 248 / 45%); }
+.wxt-d--3 { fill: rgb(45 212 191 / 40%); }
+.wxt-d--4 { fill: rgb(74 222 128 / 38%); }
+.wxt-d--5 { fill: rgb(190 242 100 / 38%); }
+.wxt-d--6 { fill: rgb(250 204 21 / 42%); }
+.wxt-d--7 { fill: rgb(251 146 60 / 48%); }
+.wxt-d--8 { fill: rgb(239 68 68 / 52%); }
+.wxt-d--9 { fill: rgb(190 18 60 / 60%); }
+.wxt-d--10 { fill: rgb(136 19 55 / 70%); }
+.livemap__wxtemps { gap: 0.25rem 0.7rem; }
+.wxa { pointer-events: none; }
+.wxa__a { stroke-width: 1.6; stroke-linecap: round; fill: none; }
+.wxa__a .wxa__head, .wxa__a circle { stroke: none; }
+.wxa__a--0 { stroke: #9ca3af; } .wxa__a--0 circle { fill: #9ca3af; }
+.wxa__a--1 { stroke: #e5e7eb; } .wxa__a--1 .wxa__head { fill: #e5e7eb; }
+.wxa__a--2 { stroke: #7dd3fc; } .wxa__a--2 .wxa__head { fill: #7dd3fc; }
+.wxa__a--3 { stroke: #fbbf24; } .wxa__a--3 .wxa__head { fill: #fbbf24; }
+.wxa__a--4 { stroke: #f87171; } .wxa__a--4 .wxa__head { fill: #f87171; }
+:root[data-theme="light"] .wxa__a--1 { stroke: #374151; } :root[data-theme="light"] .wxa__a--1 .wxa__head { fill: #374151; }
+:root[data-theme="light"] .wxa__a--2 { stroke: #0369a1; } :root[data-theme="light"] .wxa__a--2 .wxa__head { fill: #0369a1; }
+:root[data-theme="light"] .wxa__a--3 { stroke: #b45309; } :root[data-theme="light"] .wxa__a--3 .wxa__head { fill: #b45309; }
+:root[data-theme="light"] .wxa__a--4 { stroke: #b91c1c; } :root[data-theme="light"] .wxa__a--4 .wxa__head { fill: #b91c1c; }
+.livemap__wxrain svg[viewBox="-9 -14 18 28"] { width: 12px; height: 18px; }
+.wxh { display: block; width: 100%; height: auto; max-width: 340px; }
+.wxh text { font-size: 9.5px; text-anchor: middle; fill: currentColor; }
+.wxh__h { fill: #9a9a9a !important; font-size: 8.5px !important; }
+.wxh__mm { fill: #7dd3fc !important; font-size: 8px !important; }
+.wxh__line { fill: none; stroke: #f59e0b; stroke-width: 1.6; stroke-linejoin: round; }
+.wxh__dot { fill: #f59e0b; }
+.wxh__bar { fill: #38bdf8; }
+.wxh__base { stroke: #3a3a3a; stroke-width: 1; }
+.wxh__note { margin: 0.1rem 0 0; font-size: 0.75rem; color: #9a9a9a; }
+:root[data-theme="light"] .wxh__mm { fill: #0369a1 !important; }
+:root[data-theme="light"] .wxh__h, :root[data-theme="light"] .wxh__note { color: #555555; fill: #555555 !important; }
+:root[data-theme="light"] .wxh__base { stroke: #cccccc; }
+:root[data-theme="light"] .livemap__wxrainbtn:not([aria-pressed="true"]) { background: #f3f4f6; border-color: #d1d5db; color: #111111; }
+:root[data-theme="light"] .livemap__wxrainbtn:focus-visible { outline-color: #111111; }

@@ -134,6 +134,44 @@ function outlook(series, fromMs, days) {
   });
 }
 
+/**
+ * "Feels like" temperature, °C. Hot and humid: the US National Weather Service heat index
+ * (Rothfusz regression with its published adjustments). Cold and windy: the wind chill index
+ * used by the NWS and Environment Canada. Otherwise the air temperature.
+ */
+function feelsLike(tC, rh, windKph) {
+  if (tC >= 27 && rh >= 40) {
+    const T = tC * 9 / 5 + 32;
+    let hi = 0.5 * (T + 61 + (T - 68) * 1.2 + rh * 0.094);
+    if ((hi + T) / 2 >= 80) {
+      hi = -42.379 + 2.04901523 * T + 10.14333127 * rh - 0.22475541 * T * rh - 0.00683783 * T * T
+        - 0.05481717 * rh * rh + 0.00122874 * T * T * rh + 0.00085282 * T * rh * rh - 0.00000199 * T * T * rh * rh;
+      if (rh < 13 && T >= 80 && T <= 112) hi -= ((13 - rh) / 4) * Math.sqrt((17 - Math.abs(T - 95)) / 17);
+      else if (rh > 85 && T >= 80 && T <= 87) hi += ((rh - 85) / 10) * ((87 - T) / 5);
+    }
+    return Math.max(tC, (hi - 32) * 5 / 9);
+  }
+  if (tC <= 10 && windKph > 4.8) {
+    const v = windKph ** 0.16;
+    return Math.min(tC, 13.12 + 0.6215 * tC - 11.37 * v + 0.3965 * tC * v);
+  }
+  return tC;
+}
+
+/** Next 24 hours in 3-hour steps: [IST hour, temperature °C, rain in those 3 hours mm]. */
+function hourly(series, fromMs) {
+  const steps = rainSteps(series).filter((x) => x.h === 1);
+  const out = [];
+  for (let n = 0; n < 8; n++) {
+    const t = fromMs + n * 3 * 3600e3;
+    const e = series.find((x) => Date.parse(x.time) === t);
+    if (!e) break;
+    const rain = steps.filter((x) => x.t >= t && x.t < t + 3 * 3600e3).reduce((a, x) => a + x.mm, 0);
+    out.push([new Date(t + IST_MS).getUTCHours(), Math.round(e.data.instant.details.air_temperature), r1(rain)]);
+  }
+  return out;
+}
+
 /** Which 3 days the outlook covers: today unless less than 3 hours of it are left. */
 function outlookDays(now) {
   const today = istDay(now);
@@ -166,6 +204,9 @@ function summarise(body) {
     windDir: compass(d.wind_from_direction),
     rain24Mm: r1(rainSteps(series).filter((s) => s.t >= Date.parse(cur.time) && s.t + s.h * 3600e3 <= Date.parse(cur.time) + 24 * 3600e3 + 1).reduce((a, s) => a + s.mm, 0)),
     days: outlook(series, Date.parse(cur.time), DAYS),
+    feelsC: Math.round(feelsLike(d.air_temperature, d.relative_humidity, d.wind_speed * 3.6)),
+    hourly: hourly(series, Date.parse(cur.time)),
+    windDeg: Math.round(d.wind_from_direction),
   };
 }
 let DAYS = outlookDays(NOW);
@@ -200,7 +241,7 @@ for (const c of data.cities) {
 const rows = [];
 for (const [name, st, lon, lat] of districts.labels) {
   const w = await get(lat, lon, `${name}, ${st}`);
-  if (w) rows.push([st, name, w.tempC, w.minC, w.maxC, w.condition, w.rainMm, w.humidity, w.windKph, w.windDir, w.rain24Mm, w.days]);
+  if (w) rows.push([st, name, w.tempC, w.minC, w.maxC, w.condition, w.rainMm, w.humidity, w.windKph, w.windDir, w.rain24Mm, w.days, w.feelsC, w.hourly, w.windDeg]);
 }
 
 if (cities.length === 0 && rows.length === 0) {
@@ -229,14 +270,15 @@ data.sample = false;
 data.generatedAt = ist;
 data.source = { name: 'MET Norway', url: 'https://api.met.no/' };
 data.credit = 'Data from MET Norway (CC BY 4.0)';
-data.highLowNote = 'High and low, 24-hour rain and the 3-day outlook: worked out by India Monitor from MET Norway\'s forecast (not the responsibility of MET Norway).';
+data.highLowNote = 'High and low, 24-hour rain, "feels like", the 24-hour chart and the 3-day outlook: worked out by India Monitor from MET Norway\'s forecast (not the responsibility of MET Norway).';
 data.outlookDays = DAYS;
 data.cities = cities;
 data.districts = rows;
 data._note = 'Weather for city badges and every map district, from MET Norway (pipeline/weather-forecast.mjs); do not edit by hand. '
   + 'cities: tempC now, minC/maxC = next 24 h low/high (worked out by us), condition (clear | partly | cloudy | haze | fog | rain | thunder | snow), rainMm = rain expected in the next 6 hours, humidity %, windKph, windDir (where the wind comes from). '
   + 'rain24Mm = rain expected in the next 24 hours; days = 3-day outlook for the dates in outlookDays (IST), each [minC, maxC, rainMm, condition] or null (worked out by us). '
-  + 'districts: [state, district, tempC, minC, maxC, condition, rainMm, humidity, windKph, windDir, rain24Mm, days]. '
+  + 'feelsC = feels-like °C (NWS heat index when hot and humid, wind chill when cold and windy, else tempC; worked out by us); hourly = next 24 h in 3-hour steps, each [IST hour, tempC, rain mm in those 3 h]; windDeg = where the wind comes from, degrees. '
+  + 'districts: [state, district, tempC, minC, maxC, condition, rainMm, humidity, windKph, windDir, rain24Mm, days, feelsC, hourly, windDeg]. '
   + 'warnings: official weather warnings copied exactly as issued (pipeline/weather-warnings.mjs); warningsSample says whether they are SAMPLE.';
 
 const { districts: dRows, ...rest } = data;

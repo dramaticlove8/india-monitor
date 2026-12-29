@@ -1,4 +1,4 @@
-import type { CityWeather, DayOutlook, IssuedText, Lang, WarningLevel, WeatherCondition, WeatherData, WeatherWarning } from '../data/types';
+import type { CityWeather, DayOutlook, HourStep, IssuedText, Lang, WarningLevel, WeatherCondition, WeatherData, WeatherWarning } from '../data/types';
 import { esc, formatTime, safeUrl } from '../lib/html';
 import { pick, t, type StringKey } from '../lib/i18n';
 
@@ -143,6 +143,39 @@ function outlookHtml(days: (DayOutlook | null)[], dates: string[], lang: Lang): 
   return rows ? `<h4 class="wx3__head">${esc(t('wxOutlook', lang))}</h4><ul class="wx3">${rows}</ul>` : '';
 }
 
+/** An IST hour as "9 pm" / "रात 9 बजे" style text. */
+function hourName(h: number, lang: Lang): string {
+  return new Intl.DateTimeFormat(lang === 'hi' ? 'hi-IN' : 'en-IN', { hour: 'numeric', hour12: true, timeZone: 'UTC' })
+    .format(new Date(Date.UTC(2000, 0, 1, h)));
+}
+
+/** Next 24 hours: temperature line with values, rain bars under it, hours along the bottom. */
+function hourlyHtml(steps: HourStep[], lang: Lang): string {
+  if (steps.length < 2) return '';
+  const colW = 280 / steps.length;
+  const temps = steps.map((s) => s[1]);
+  const lo = Math.min(...temps);
+  const span = Math.max(Math.max(...temps) - lo, 4);
+  const y = (tC: number) => 40 - ((tC - lo) / span) * 24;
+  const x = (i: number) => colW * i + colW / 2;
+  const pts = steps.map((s, i) => `${x(i).toFixed(1)},${y(s[1]).toFixed(1)}`).join(' ');
+  const maxRain = Math.max(5, ...steps.map((s) => s[2]));
+  const cols = steps.map((s, i) => {
+    const bh = s[2] > 0 ? Math.max(2, (s[2] / maxRain) * 16) : 0;
+    return `<text class="wxh__t" x="${x(i)}" y="${y(s[1]) - 5}">${deg(s[1])}</text>
+      <circle class="wxh__dot" cx="${x(i)}" cy="${y(s[1])}" r="2.2"/>
+      ${bh ? `<rect class="wxh__bar" x="${x(i) - 7}" y="${66 - bh}" width="14" height="${bh}" rx="1.5"/><text class="wxh__mm" x="${x(i)}" y="${64 - bh}">${s[2] < 1 ? s[2].toFixed(1) : Math.round(s[2])}</text>` : ''}
+      <text class="wxh__h" x="${x(i)}" y="80">${esc(hourName(s[0], lang))}</text>`;
+  }).join('');
+  const label = steps.map((s) => `${hourName(s[0], lang)} ${deg(s[1])}${s[2] > 0 ? `, ${s[2]} mm` : ''}`).join('; ');
+  return `<h4 class="wx3__head">${esc(t('wxNext24', lang))}</h4>
+    <svg class="wxh" viewBox="0 0 280 84" role="img" aria-label="${esc(label)}">
+      <line class="wxh__base" x1="0" y1="66.5" x2="280" y2="66.5"/>
+      <polyline class="wxh__line" points="${pts}"/>${cols}
+    </svg>
+    <p class="wxh__note">${esc(t('wxChartNote', lang))}</p>`;
+}
+
 /** The card that opens when a badge is tapped. Always shows the source and time. */
 export function wxPop(c: CityWeather, data: WeatherData, lang: Lang): string {
   return `
@@ -157,12 +190,14 @@ export function wxPop(c: CityWeather, data: WeatherData, lang: Lang): string {
     </h3>
     ${c.place ? `<p class="pop__place">${esc(c.place)}</p>` : ''}
     <ul class="pop__wx">
+      ${c.feelsC != null && c.feelsC !== c.tempC ? `<li><span>${esc(t('wxFeels', lang))}</span><b>${deg(c.feelsC)}</b></li>` : ''}
       <li><span>${esc(t('wxHighLow', lang))}</span><b>${deg(c.maxC)} / ${deg(c.minC)}</b></li>
       <li><span>${esc(t('wxRain6h', lang))}</span><b>${esc(rainText(c.rainMm, lang))}</b></li>
       ${c.rain24Mm != null ? `<li><span>${esc(t('wxRain24h', lang))}</span><b>${esc(rainText(c.rain24Mm, lang))}</b></li>` : ''}
       <li><span>${esc(t('wxHumidity', lang))}</span><b>${Math.round(c.humidity)}%</b></li>
       ${c.windKph != null ? `<li><span>${esc(t('wxWind', lang))}</span><b>${Math.round(c.windKph)} ${esc(t('wxKmh', lang))}${c.windDir ? ` · ${esc(t('wxFrom', lang))} ${esc(windDirName(c.windDir, lang))}` : ''}</b></li>` : ''}
     </ul>
+    ${c.hourly?.length ? hourlyHtml(c.hourly, lang) : ''}
     ${c.days?.length && data.outlookDays ? outlookHtml(c.days, data.outlookDays, lang) : ''}
     ${isStale(data) ? `<p class="pop__warn">${esc(t('wxOld', lang))}</p>` : ''}
     ${data.highLowNote ? `<p class="pop__note">${esc(data.highLowNote)}</p>` : ''}
@@ -193,14 +228,56 @@ export function rainBand(mm: number): RainBand {
   return band;
 }
 
-/** The rain map switch and its colour key (key shown only while the rain map is on). */
-export function rainControl(on: boolean, lang: Lang): string {
-  const sw = (b: RainBand, key: StringKey, range: string) =>
-    `<li><svg viewBox="-8 -8 16 16" aria-hidden="true"><rect class="wxr-d wxr-d--${b}" x="-7" y="-5" width="14" height="10" rx="2"/></svg>${esc(t(key, lang))} <span class="livemap__wxrange">${range}</span></li>`;
-  const ranges = ['0.1–2.4', '2.5–15.5', '15.6–64.4', '64.5–115.5', '115.6–204.4', '≥ 204.5'];
-  return `<button type="button" class="livemap__wxrainbtn" data-wxrain aria-pressed="${on}">${esc(t('wxRainMap', lang))}</button>
-    ${on ? `<ul>${RAIN_BANDS.map(([b, , key], i) => sw(b, key, `${ranges[i]} mm`)).join('')}</ul>
-    <p class="livemap__wxhint">${esc(t('wxRainMapNote', lang))}</p>` : ''}`;
+// ---- temperature map: districts coloured by the next 24 hours' high or low, in 5° steps
+export const TEMP_STEPS = [0, 5, 10, 15, 20, 25, 30, 35, 40, 45];
+/** 0 = below 0°, 1 = 0–4°, … 10 = 45° and above. */
+export function tempStep(tC: number): number {
+  let n = 0;
+  for (const from of TEMP_STEPS) if (tC >= from) n++;
+  return n;
+}
+
+// ---- wind arrows: size and colour by speed
+export function windBand(kph: number): 0 | 1 | 2 | 3 | 4 {
+  if (kph < 5) return 0;
+  if (kph < 15) return 1;
+  if (kph < 30) return 2;
+  if (kph < 50) return 3;
+  return 4;
+}
+/** One arrow pointing up (north), centred on (0,0); rotate it to where the wind blows to. */
+export function windArrow(band: number): string {
+  const L = [0, 7, 9, 11, 13][band];
+  return band === 0
+    ? '<circle r="1.6"/>'
+    : `<path d="M0,${L} L0,${-L + 3}"/><path class="wxa__head" d="M0,${-L} L-3.2,${-L + 4.5} L3.2,${-L + 4.5} Z"/>`;
+}
+
+export type WxView = 'off' | 'rain' | 'high' | 'low';
+
+/** The map view switches (rain / highs / lows, one at a time; wind on its own) and the active key. */
+export function mapControl(view: WxView, wind: boolean, lang: Lang): string {
+  const btn = (v: WxView, key: StringKey) =>
+    `<button type="button" class="livemap__wxrainbtn" data-wxview="${v}" aria-pressed="${view === v}">${esc(t(key, lang))}</button>`;
+  let key = '';
+  if (view === 'rain') {
+    const ranges = ['0.1–2.4', '2.5–15.5', '15.6–64.4', '64.5–115.5', '115.6–204.4', '≥ 204.5'];
+    key = `<ul>${RAIN_BANDS.map(([b, , k], i) => `<li><svg viewBox="-8 -8 16 16" aria-hidden="true"><rect class="wxr-d wxr-d--${b}" x="-7" y="-5" width="14" height="10" rx="2"/></svg>${esc(t(k, lang))} <span class="livemap__wxrange">${ranges[i]} mm</span></li>`).join('')}</ul>
+      <p class="livemap__wxhint">${esc(t('wxRainMapNote', lang))}</p>`;
+  } else if (view === 'high' || view === 'low') {
+    const label = (n: number) => (n === 0 ? `< 0°` : n === TEMP_STEPS.length ? `≥ ${TEMP_STEPS[n - 1]}°` : `${TEMP_STEPS[n - 1]}–${TEMP_STEPS[n] - 1}°`);
+    key = `<ul class="livemap__wxtemps">${TEMP_STEPS.concat(99).map((_, n) => `<li><svg viewBox="-8 -8 16 16" aria-hidden="true"><rect class="wxt-d wxt-d--${n}" x="-7" y="-5" width="14" height="10" rx="2"/></svg>${label(n)}</li>`).join('')}</ul>
+      <p class="livemap__wxhint">${esc(t(view === 'high' ? 'wxHighMapNote' : 'wxLowMapNote', lang))}</p>`;
+  }
+  if (wind) {
+    const keys: [number, StringKey, string][] = [[1, 'wxWindLight', '5–14'], [2, 'wxWindModerate', '15–29'], [3, 'wxWindStrong', '30–49'], [4, 'wxWindVStrong', '≥ 50']];
+    key += `<ul>${keys.map(([b, k, r]) => `<li><svg viewBox="-9 -14 18 28" aria-hidden="true"><g class="wxa__a wxa__a--${b}">${windArrow(b)}</g></svg>${esc(t(k, lang))} <span class="livemap__wxrange">${r} ${esc(t('wxKmh', lang))}</span></li>`).join('')}</ul>
+      <p class="livemap__wxhint">${esc(t('wxWindNote', lang))}</p>`;
+  }
+  return `<span class="livemap__wxhead">${esc(t('wxMapShows', lang))}</span>
+    ${btn('rain', 'wxViewRain')}${btn('high', 'wxViewHigh')}${btn('low', 'wxViewLow')}
+    <button type="button" class="livemap__wxrainbtn" data-wxwind aria-pressed="${wind}">${esc(t('wxViewWind', lang))}</button>
+    ${key}`;
 }
 
 export function wxSourceLine(data: WeatherData, lang: Lang): string {
