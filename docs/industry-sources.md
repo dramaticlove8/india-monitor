@@ -34,5 +34,6 @@ GEM's trackers already give positions, capacity, owner and status under CC BY 4.
 Owner's choices on 28 December 2026: **steel, cement and chemicals** (iron ore mines left out); **operating, under construction and announced** plants (cancelled, retired and mothballed left out).
 
 - Shown: 566 plants. Steel 107 (77 working, 6 being built, 24 planned; 6 cancelled left out). Cement 330 (313 working, 8 being built, 9 planned; 10 mothballed, 2 retired, 1 cancelled left out). Chemicals 129 (52 working, 11 being built, 66 planned; 1 retired left out).
+- Added by India Monitor (29 Dec 2026), from our own files, not from GEM: power plants within 3 km (from `powerplants.json`, GEM's power trackers) and, in the card, satellite heat within 1.5 km in the last 48 hours (from `fires.json`, NASA FIRMS). Both are labelled with their source.
 - How the file is made: `npm run industry` (`web/scripts/prepare-industry.mjs`) writes `web/public/data/industry.json`. Details are in `web/map-source/gem/SOURCE.md`.
 - Credit shown under the map (all three trackers) and in every card (the plant's own tracker): GEM, tracker name and release, linked, plus "CC BY 4.0". The Sources page lists all three.

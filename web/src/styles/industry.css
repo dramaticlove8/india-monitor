@@ -52,3 +52,55 @@
 .ind-sub { margin: 0.2rem 0 0.15rem; font-size: 0.78rem; color: var(--m-muted); }
 .ind-list { list-style: none; margin: 0 0 0.35rem; padding: 0; display: grid; gap: 0.15rem; font-size: 0.78rem; }
 .ind-list b { color: var(--m-text); font-weight: 600; }
+
+/* Approximate place: a faint dotted outer ring around the sign */
+.ind__approx { fill: none; stroke: var(--ind-c); stroke-width: 1; stroke-dasharray: 1.5 2; stroke-opacity: 0.6; vector-effect: non-scaling-stroke; }
+.ind-keyitem { display: inline-flex; align-items: center; gap: 0.35rem; }
+.ind-keyitem svg { width: 18px; height: 18px; flex: none; overflow: visible; }
+.ind-keyitem svg[viewBox^="-12"] { width: 24px; }
+
+/* Zoomed out: one badge per state (works sign + number of plants) */
+.ind-st { cursor: pointer; outline: none; }
+.ind-st__box { fill: #141414; stroke: var(--ind-steel); stroke-width: 1.3; vector-effect: non-scaling-stroke; }
+.ind-st__sign { fill: var(--ind-steel); }
+.ind-st__n { font-size: 10px; font-weight: 700; fill: #ead7c3; }
+.ind-st:hover .ind-st__box, .ind-st:focus-visible .ind-st__box, .ind-st.is-active .ind-st__box { fill: #262626; stroke: #ffffff; }
+
+/* Filters: biggest only, planned only, find by owner or name */
+.livemap__ind .ind-filters { align-items: center; }
+.ind-find { display: inline-flex; align-items: center; gap: 0.4rem; }
+.ind-q {
+  font: inherit; font-size: 0.78rem; color: var(--m-text); background: #0a0a0a; border: 1px solid var(--m-line);
+  border-radius: 999px; padding: 0.25rem 0.7rem; min-height: 28px; width: 15rem; max-width: 60vw;
+}
+.ind-q:focus-visible { outline: 2px solid var(--ind-steel); outline-offset: 1px; }
+.ind-qn { color: var(--m-muted); }
+
+/* Card extras */
+.ind-src { list-style: none; margin: 0 0 0.35rem; padding: 0; display: grid; gap: 0.25rem; font-size: 0.78rem; }
+.ind-src span { display: block; color: var(--m-muted); }
+.ind-src b { color: var(--m-text); font-weight: 500; }
+.ind-heat { margin: 0 0 0.3rem; font-size: 0.78rem; color: var(--m-muted); }
+.ind-heat--yes { color: #fdba74; }
+.ind-heat b { color: var(--m-text); }
+
+/* State summary rows (badge card and state page panel) */
+.ind-sum { list-style: none; margin: 0 0 0.45rem; padding: 0; display: grid; gap: 0.3rem; font-size: 0.82rem; }
+.ind-sum li { display: grid; grid-template-columns: 16px auto 1fr; align-items: center; gap: 0.1rem 0.4rem; }
+.ind-sum svg { width: 16px; height: 16px; }
+.ind-sum small { grid-column: 2 / -1; color: var(--m-muted); }
+
+/* State page panel (page colours follow the theme; the signs keep the map colours) */
+.indsd h3 { margin: 0.2rem 0 0.3rem; font-size: 0.82rem; color: var(--muted); font-weight: 600; }
+.indsd .ind-sum { --m-muted: var(--muted); font-size: 0.88rem; }
+.indsd .ind-sum b { color: var(--ink); }
+.indsd .ind-list { font-size: 0.85rem; margin-bottom: 0.6rem; }
+.indsd .ind-list b { color: var(--ink); }
+.indsd .ind-list small { color: var(--muted); }
+.indsd details summary { cursor: pointer; font-size: 0.82rem; color: var(--accent); margin: 0 0 0.4rem; }
+.indsd { --ind-steel: #d4a373; --ind-cement: #b9c3cf; --ind-chem: #a3c585; }
+.indsd .ind__disc { fill: #141414; }
+@media (max-width: 899px) { .sdash__ind { order: 6; } }
+
+/* "In the news" block in the plant card (story line markup from businessLayer.ts / business.css) */
+.livemap__pop .ind-sub + .biz-list--card { margin-top: 0; }

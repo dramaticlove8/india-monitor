@@ -96,7 +96,7 @@ Used by the **Heavy industry** map layer. Full source check: `docs/industry-sour
 - `gcct-india.csv` (343 rows): India rows of the cement file's "Final data" sheet.
 - `gct-india-plants.csv` (130 rows) and `gct-india-capacities.csv` (207 rows): India rows of the chemicals file's "Plant Data" sheet, and the "Chemical Capacities" rows of those plants.
 - All CSVs keep some columns only, values unchanged. Made by `npm run industry`.
-- `npm run industry` (`scripts/prepare-industry.mjs`) writes `public/data/industry.json` (about 290 KB, fetched only when the layer is switched on). It reads the xlsx files if they are in `industry/`, otherwise the five CSVs.
+- `npm run industry` (`scripts/prepare-industry.mjs`) writes `public/data/industry.json` (about 280 KB, fetched when the layer is switched on or a state page opens; it also adds power plants within 3 km from `public/data/powerplants.json`, so run `npm run powerplants` first after a power refresh). It reads the xlsx files if they are in `industry/`, otherwise the five CSVs.
 
 What is shown (owner's choice, 28 Dec 2026): operating, under construction and announced plants. That is 566: steel 107, cement 330, chemicals 129. Left out: 6 cancelled steel plants; 10 mothballed, 2 retired and 1 cancelled cement plants; 1 retired chemical plant.
 

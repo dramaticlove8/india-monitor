@@ -716,7 +716,7 @@ export async function mountLiveMap(
     open: (el) => activate(el), // oil & gas pipelines layer
   });
   // ---- heavy industry layer (industryLayer.ts): steel, cement and chemical plants
-  const industry = createIndustryLayer({ section, svgEl, project, lang, redraw: () => scheduleUpdate() });
+  const industry = createIndustryLayer({ section, svgEl, project, lang, stories: data.stories, sample: !!data.storiesSample, redraw: () => scheduleUpdate() });
   // ---- business news layer (businessLayer.ts): tiles on states, read from stories.json
   const biz = createBusinessLayer({ section, svgEl, project, centreOf: (c) => centres.get(c), stories: data.stories, sample: !!data.storiesSample, lang });
   // ---- power plants layer (powerPlantsLayer.ts): plant markers by fuel, placed after every other marker and name

@@ -27,6 +27,7 @@ const GEM_DIR = new URL('../map-source/gem/', import.meta.url);
 const DL_DIR = new URL('industry/', GEM_DIR);
 const STATES = new URL('../public/data/india-states.topo.json', import.meta.url);
 const OUT = new URL('../public/data/industry.json', import.meta.url);
+const POWER = new URL('../public/data/powerplants.json', import.meta.url);
 
 const LICENCE = { licence: 'CC BY 4.0', licenceUrl: 'https://creativecommons.org/licenses/by/4.0/' };
 const SOURCES = {
@@ -53,7 +54,7 @@ const FILES = {
     csv: 'gist-india-plants.csv', file: /^Plant-level data - Global Iron and Steel Tracker.*\.xlsx$/i, sheet: 'Plant data', country: 'Country/area',
     cols: ['GEM plant ID', 'Plant name (English)', 'Other plant names (English)', 'Owner', 'Parent (English)', 'SOE status', 'Municipality',
       'Subnational unit', 'Country/area', 'Coordinates', 'Coordinate accuracy', 'GEM wiki page', 'Start date', 'Category steel product',
-      'Steel products', 'Workforce size', 'Main production equipment'],
+      'Steel products', 'Workforce size', 'Main production equipment', 'Power source', 'Iron ore source', 'Met coal source'],
   },
   gistCaps: {
     csv: 'gist-india-capacities.csv', file: /^Plant-level data - Global Iron and Steel Tracker.*\.xlsx$/i, sheet: 'Plant capacities and status', country: 'Country/area',
@@ -329,6 +330,9 @@ for (const r of T.gistPlants) {
   p.started = yearOf(r['Start date']);
   p.products = val(r['Steel products']) ?? val(r['Category steel product']);
   p.workforce = num(r['Workforce size']);
+  p.powerSource = val(r['Power source']);
+  p.oreSource = val(r['Iron ore source']);
+  p.coalSource = val(r['Met coal source']);
   if (val(r['SOE status']) && !/^(no|n\/a)$/i.test(r['SOE status'])) p.soe = val(r['SOE status']);
   p.units = units.sort((a, b) => ['operating', 'construction', 'announced'].indexOf(a.status) - ['operating', 'construction', 'announced'].indexOf(b.status));
   // Size on the map: operating steel capacity, else what is being built or planned.
@@ -391,14 +395,46 @@ for (const r of T.gctPlants) {
   plants.push(p);
 }
 
-// ---------- 7. write ----------
+// ---------- 7. power plants within 3 km (from the Power plants layer's file, also GEM CC BY 4.0) ----------
+
+const NEAR_KM = 3;
+if (existsSync(POWER)) {
+  const pp = JSON.parse(readFileSync(POWER, 'utf8')).plants ?? [];
+  const km = (a, b) => Math.hypot((a.lat - b.lat) * 111.2, (a.lon - b.lon) * 111.2 * Math.cos((a.lat * Math.PI) / 180));
+  let linked = 0;
+  // Only plants GEM places exactly: an approximate point can be kilometres off.
+  for (const p of plants.filter((x) => x.accuracy === 'exact')) {
+    const near = pp
+      .filter((q) => Number.isFinite(q.lat) && Math.abs(q.lat - p.lat) < 0.05 && km(p, q) <= NEAR_KM)
+      .map((q) => ({ name: q.name, fuel: q.fuel, mw: q.mw, status: q.status, km: Math.round(km(p, q) * 10) / 10 }))
+      .sort((a, b) => a.km - b.km)
+      .slice(0, 4);
+    if (near.length) {
+      p.nearPower = near;
+      linked++;
+    }
+  }
+  console.log(`Power plants within ${NEAR_KM} km: ${linked} plants have one or more`);
+} else {
+  console.log('public/data/powerplants.json not found: no nearby power plants');
+}
+
+// ---------- 8. smaller file: GEM.wiki links without their common start, no repeated state name ----------
+
+for (const p of plants) {
+  if (p.wiki?.startsWith('https://www.gem.wiki/')) p.wiki = p.wiki.slice('https://www.gem.wiki/'.length);
+  if (p.st) delete p.stateName;
+  delete p.id;
+}
+
+// ---------- 9. write ----------
 
 for (const p of plants) for (const k of Object.keys(p)) if (p[k] === undefined || (typeof p[k] === 'object' && p[k] && !Array.isArray(p[k]) && !Object.keys(p[k]).length)) delete p[k];
 for (const p of plants) for (const u of [...(p.units ?? []), ...(p.capacities ?? [])]) for (const k of Object.keys(u)) if (u[k] === undefined) delete u[k];
 plants.sort((a, b) => b.size - a.size);
 
 const out = {
-  _note: 'Made by web/scripts/prepare-industry.mjs from GEM GIST, GCCT and GCT (CC BY 4.0). Fixed plant locations, not live output. sector: steel | cement | chem. status: the plant\'s most advanced status (steel: from its capacity rows; GEM "operating pre-retirement" counts as operating; chemicals "developing" capacity counts as announced). Shown: operating, construction, announced. steelMt/ironMt: million tonnes a year by status; cementMt/clinkerMt/productionMt: million tonnes; capacities[].kt: thousand tonnes a year. size: million tonnes a year used for the marker size. st: our state code from the position. accuracy: exact | approximate as GEM gives it.',
+  _note: 'Made by web/scripts/prepare-industry.mjs from GEM GIST, GCCT and GCT (CC BY 4.0). Fixed plant locations, not live output. sector: steel | cement | chem. status: the plant\'s most advanced status (steel: from its capacity rows; GEM "operating pre-retirement" counts as operating; chemicals "developing" capacity counts as announced). Shown: operating, construction, announced. steelMt/ironMt: million tonnes a year by status; cementMt/clinkerMt/productionMt: million tonnes; capacities[].kt: thousand tonnes a year. size: million tonnes a year used for the marker size. st: our state code from the position (stateName = GEM\'s state, kept only when st is missing). accuracy: exact | approximate as GEM gives it. wiki: page name on https://www.gem.wiki/. powerSource/oreSource/coalSource: GEM\'s own words (steel). nearPower: power plants within 3 km in powerplants.json (km = distance), worked out by India Monitor.',
   sources: SOURCES,
   generatedAt: new Date().toISOString(),
   plants,

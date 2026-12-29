@@ -139,7 +139,9 @@ Follows the build plan in the project draft. Tick items as they are done.
   - [x] Sources checked (`docs/industry-sources.md`): GEM's steel, cement and chemicals trackers, CC BY 4.0 (from the GEM bundle already downloaded; no new download)
   - [x] `npm run industry` makes `industry.json`: 566 plants (steel 107, cement 330, chemicals 129)
   - [x] Map layer: factory signs per sector (tan steel, stone-blue cement, olive chemicals), ring style by status, size by capacity, plants give way to names and all other markers, names on zoom, tap card with owner, capacity, status, accuracy and credit, key with sector and status switches, English and Hindi
-  - [ ] Later: state page panel; iron ore mines (GEM, CC BY 4.0) in a mining layer if wanted; refresh when GEM publishes new releases
+  - [x] Improvements (29 Dec 2026): state page panel "Heavy industry"; one badge per state at full-India view; filters (biggest only, planned only, find by owner or name); faint ring for approximate places; English only (rule 12); steel cards show own power, iron ore and coking coal sources; power plants within 3 km; satellite heat at the plant in the last 48 h (NASA FIRMS, from fires.json); "In the news": business stories naming the owner (helpers from the Business news layer); smaller file
+  - [ ] Refresh due: check GEM for new releases around **July 2027** (steel December 2026, cement July 2026, chemicals November 2026 releases in use); then rerun `npm run industry`
+  - [ ] Later, only if the owner wants it: iron ore mines (GEM, CC BY 4.0) in a mining layer; aluminium and other industries and per-plant emissions need a new source check
 - [ ] Power plants layer (own session; owner's decisions 28 Dec 2026)
   - [x] Sources checked (`docs/power-plant-sources.md`): seven GEM trackers (CC BY 4.0) from the bundle already downloaded; solar's TransitionZero rows are CC BY-NC (kept by owner's choice, but all under 20 MW so none shown); CEA terms unreadable, data.gov.in blocked
   - [x] `npm run powerplants` makes `powerplants.json`: 2,093 plants of 50 MW or more (working, being built, planned)
