@@ -149,6 +149,9 @@ a { color: inherit; }
 /* The quake line flows as text, so on phones it wraps as words instead of squeezed columns. */
 .stat--quake .stat__btn { display: inline; text-align: start; line-height: 1.6; }
 .stat--quake .stat__eq { margin-right: 0.3rem; }
+.stat__tsu { min-width: 0; max-width: 100%; }
+.stat__tsu summary { cursor: pointer; overflow-wrap: anywhere; line-height: 1.6; }
+.stat__tsu p { margin: 0.3rem 0 0; overflow-wrap: anywhere; }
 .stat--quake .stat__go { margin-left: 0.4rem; white-space: nowrap; }
 /* Phones: keep the bar to about two lines. The weather time is also under the map. */
 @media (max-width: 700px) {
@@ -864,6 +867,9 @@ a { color: inherit; }
 .livemap__eqkey { display: contents; }
 .livemap__eq .livemap__eqkey svg { width: auto; height: auto; }
 .eq-old { color: #f59e0b; }
+.eq-tsu { flex-basis: 100%; }
+.eq-tsu--alert { color: #fecdd3; }
+.eq-tsu--alert b { color: #f43f5e; }
 .eq--older .eq__c, .lg-eq--older { fill: none; stroke: rgb(251 113 133 / 45%); stroke-dasharray: 1.2 1.8; }
 .livemap__eqper { flex-basis: 100%; display: flex; flex-wrap: wrap; align-items: center; gap: 0.35rem; margin: 0.15rem 0; }
 .livemap__eqbtn {

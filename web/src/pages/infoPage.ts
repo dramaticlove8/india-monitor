@@ -255,6 +255,15 @@ const PAGES: Record<string, Info> = {
               hi: 'Earthquakes in and around India from the last 30 days (visitors pick 1, 3, 7, 15 or 30): M3+ inside India, M4.5+ around it. Public domain.',
             },
           },
+          {
+            name: 'Indian National Centre for Ocean Information Services (INCOIS)',
+            url: 'https://tsunami.incois.gov.in/TEWS/',
+            terms: 'https://incois.gov.in/site/disclaimer.jsp',
+            what: {
+              en: 'Tsunami bulletins from India’s tsunami warning centre, shown word for word. Its disclaimer says reproducing its material for commercial purposes needs its permission; India Monitor is non-commercial.',
+              hi: 'Tsunami bulletins from India’s tsunami warning centre, shown word for word. Its disclaimer says reproducing its material for commercial purposes needs its permission; India Monitor is non-commercial.',
+            },
+          },
         ],
         paragraphs: [
           {

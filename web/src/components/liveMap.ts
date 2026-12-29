@@ -754,7 +754,7 @@ export async function mountLiveMap(
     });
     // The key is rewritten only when it changes, so a focused period button keeps its focus.
     const keyEl = section.querySelector<HTMLElement>('.livemap__eqkey')!;
-    const keyHtml = quakesLegend(lang, quakes.minMag, quakes.days);
+    const keyHtml = quakesLegend(lang, quakes.minMag, quakes.days, quakes.tsunami);
     if (keyEl.dataset.html !== keyHtml) {
       keyEl.innerHTML = keyHtml;
       keyEl.dataset.html = keyHtml;

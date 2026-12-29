@@ -2,7 +2,7 @@ import type { Lang } from '../data/types';
 import { esc, formatTime } from '../lib/html';
 import { t } from '../lib/i18n';
 import { activeWarnings, isStale, loadWeather } from './weatherLayer';
-import { bigQuakes, loadQuakes, quakeStatus } from './quakeLayer';
+import { bigQuakes, loadQuakes, quakeStatus, tsunamiAlerts, tsunamiStatus } from './quakeLayer';
 import { fillAirStatus } from './airLayer';
 
 // Thin bar under the top bar, World Monitor style: what is live right now,
@@ -15,6 +15,7 @@ export function statusBar(lang: Lang, sample: boolean): string {
       <div class="statusbar__in">
         <span class="stat" data-stat="warn" hidden></span>
         <span class="stat stat--quake" data-stat="eq" hidden></span>
+        <span class="stat stat--quake" data-stat="tsunami" hidden></span>
         <span class="stat stat--air" data-stat="aq" hidden></span>
         <span class="stat stat--muted" data-stat="wx" hidden></span>
         ${
@@ -57,11 +58,18 @@ export function fillStatusBar(root: HTMLElement, lang: Lang): void {
     });
 
   // Earthquakes (quakeLayer.ts): one line only for a real M5+ quake inside India in the last 24 hours.
+  // Tsunami (INCOIS): one line only for a fresh bulletin that is not plain "no threat for India", in INCOIS's words.
   const eqEl = root.querySelector<HTMLElement>('[data-stat="eq"]');
+  const tsuEl = root.querySelector<HTMLElement>('[data-stat="tsunami"]');
   if (eqEl) {
     loadQuakes()
       .then((d) => {
         if (!eqEl.isConnected) return;
+        const alert = tsunamiAlerts(d)[0];
+        if (tsuEl && alert && d.tsunami) {
+          tsuEl.innerHTML = tsunamiStatus(alert, d.tsunami, lang);
+          tsuEl.hidden = false;
+        }
         const big = bigQuakes(d);
         if (!big.length) return;
         eqEl.innerHTML = `<button type="button" class="stat__btn" data-action="show-quakes">

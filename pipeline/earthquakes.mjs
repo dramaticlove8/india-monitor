@@ -10,6 +10,11 @@
 //     information are considered to be in the U.S. Public Domain"; USGS asks for credit
 //     (usgs.gov/information-policies-and-instructions/copyrights-and-credits).
 //     USGS says automated applications should use these feeds rather than its search API.
+//   - INCOIS (Indian National Centre for Ocean Information Services), India's tsunami warning
+//     centre: its "API/RSS Feeds" file of quakes it assessed in the last 90 days, and the
+//     newest bulletin for recent ones. INCOIS's disclaimer forbids only commercial
+//     reproduction; bulletins are copied exactly as issued, with credit. If INCOIS cannot be
+//     read, the tsunami part of the last earthquakes.json is kept and the quakes still update.
 //   - India's National Center for Seismology is NOT used: its terms disagree with each other
 //     and it has no feed. We only link to its page.
 //
@@ -23,7 +28,9 @@
 //      the official USGS event page, and (when USGS has them) the number of "Did You Feel It?"
 //      reports and the shaking level, reported (cdi) or estimated by ShakeMap (mmi);
 //      nothing is changed or invented. Newest first.
-//   6. If the feed cannot be read, the file from the last run is kept and the job fails.
+//   6. INCOIS: reads the 90-day list, then the bulletin of the newest event and of any event
+//      from the last 3 days (at most 5 bulletins). Bulletin text is copied word for word.
+//   7. If the USGS feed cannot be read, the file from the last run is kept and the job fails.
 // Uses only Node 20+ built-ins: no packages.
 
 import { readFileSync, writeFileSync } from 'node:fs';
@@ -43,6 +50,16 @@ const SOURCE = {
 };
 const CREDIT = 'Earthquake data: U.S. Geological Survey (public domain)';
 
+const INCOIS = {
+  name: 'Indian National Centre for Ocean Information Services (INCOIS), Ministry of Earth Sciences',
+  home: 'https://tsunami.incois.gov.in/TEWS/',
+  feed: 'https://tsunami.incois.gov.in/itews/DSSProducts/OPR/past90days.json',
+  terms: 'https://incois.gov.in/site/disclaimer.jsp',
+};
+const INCOIS_CREDIT = 'Tsunami bulletins: INCOIS, Ministry of Earth Sciences (shown as issued)';
+const INCOIS_RECENT_DAYS = 3;
+const INCOIS_MAX_BULLETINS = 5;
+
 // ---------- command line
 
 const args = process.argv.slice(2);
@@ -52,6 +69,8 @@ const opt = (name) => {
 };
 const toUrl = (p) => new URL(`file:///${p.replace(/\\/g, '/').replace(/^\/+/, '')}`);
 const offlineFile = opt('--offline');
+// --incois-offline <list file>: bulletins are read from the same folder, by their file names.
+const incoisOffline = opt('--incois-offline');
 const outFile = opt('--out') ? toUrl(opt('--out')) : new URL('web/public/data/earthquakes.json', ROOT);
 const now = opt('--now') ? new Date(opt('--now')) : new Date();
 
@@ -106,6 +125,100 @@ async function readFeed() {
   const res = await fetch(FEED_URL, { headers: { 'User-Agent': USER_AGENT, Accept: 'application/geo+json, application/json' } });
   if (!res.ok) throw new Error(`USGS feed answered ${res.status} ${res.statusText}`);
   return res.json();
+}
+
+// ---------- INCOIS tsunami bulletins
+
+const MONTHS = { January: 1, February: 2, March: 3, April: 4, May: 5, June: 6, July: 7, August: 8, September: 9, October: 10, November: 11, December: 12 };
+const pad = (n) => String(n).padStart(2, '0');
+/** "2026-12-18 18:24:00" (IST, as INCOIS writes it) → ISO time. */
+function istToIso(s) {
+  const m = /^(\d{4})-(\d{2})-(\d{2})[ T](\d{2}):(\d{2})(?::(\d{2}))?$/.exec(String(s ?? '').trim());
+  return m ? new Date(`${m[1]}-${m[2]}-${m[3]}T${m[4]}:${m[5]}:${m[6] ?? '00'}+05:30`).toISOString() : null;
+}
+/** "1836 IST Friday 18 December 2026" → ISO time. */
+function issueToIso(s) {
+  const m = /^(\d{2})(\d{2})\s*IST\s+\w+\s+(\d{1,2})\s+(\w+)\s+(\d{4})/.exec(String(s ?? '').trim());
+  if (!m || !MONTHS[m[4]]) return null;
+  return new Date(`${m[5]}-${pad(MONTHS[m[4]])}-${pad(m[3])}T${m[1]}:${m[2]}:00+05:30`).toISOString();
+}
+const text = (v) => (typeof v === 'string' && v.trim() ? v.trim() : null);
+
+async function readIncois(url) {
+  if (incoisOffline) {
+    const dir = toUrl(incoisOffline);
+    const file = url === INCOIS.feed ? dir : new URL(url.split('/').pop(), dir);
+    return JSON.parse(readFileSync(file, 'utf8'));
+  }
+  const res = await fetch(url, { headers: { 'User-Agent': USER_AGENT, Accept: 'application/json' } });
+  if (!res.ok) throw new Error(`INCOIS answered ${res.status} ${res.statusText} for ${url}`);
+  return res.json();
+}
+
+/** The tsunami part of earthquakes.json, or null if INCOIS could not be read. */
+async function readTsunami() {
+  const list = await readIncois(INCOIS.feed);
+  if (!Array.isArray(list?.datasets)) throw new Error('INCOIS list had no "datasets"');
+  const events = list.datasets
+    .map((e) => ({
+      eventId: text(e.EVID),
+      time: istToIso(e.ORIGINTIME),
+      mag: typeof e.MAGNITUDE === 'number' ? e.MAGNITUDE : Number(e.MAGNITUDE) || null,
+      depthKm: typeof e.DEPTH === 'number' ? e.DEPTH : Number(e.DEPTH) || null,
+      lat: Number(e.LATITUDE),
+      lon: Number(e.LONGITUDE),
+      region: text(e.REGIONNAME),
+      bulletinNumber: Number(e.BULNO) || null,
+      detail: text(e.detail),
+    }))
+    .filter((e) => e.eventId && e.time)
+    .sort((a, b) => b.time.localeCompare(a.time));
+  const since = now.getTime() - INCOIS_RECENT_DAYS * 24 * 3600 * 1000;
+  const wanted = events.filter((e, i) => e.detail?.startsWith('https://tsunami.incois.gov.in/') && (i === 0 || new Date(e.time).getTime() >= since)).slice(0, INCOIS_MAX_BULLETINS);
+  const bulletins = [];
+  for (const e of wanted) {
+    try {
+      const doc = await readIncois(e.detail);
+      const b = (Array.isArray(doc) ? doc[0] : doc)?.event_info?.[0];
+      if (!b) continue;
+      bulletins.push({
+        eventId: e.eventId,
+        region: text(b.Location) ?? e.region,
+        mag: e.mag,
+        depthKm: e.depthKm,
+        lat: e.lat,
+        lon: e.lon,
+        time: e.time,
+        number: Number(b.bulletinNumber) || e.bulletinNumber,
+        type: text(b.bulletinType), // "I" = information; anything else is shown as an alert
+        title: text(b.bulletinTitle),
+        issued: issueToIso(b.bulletinIssueTime),
+        evaluation: text(b.evaluation), // word for word, never re-worded
+        advice: text(b.advice),
+        updates: text(b.updates),
+        url: e.detail,
+      });
+    } catch (err) {
+      console.error(`Could not read INCOIS bulletin ${e.eventId}: ${err.message}`);
+    }
+  }
+  return {
+    readAt: now.toISOString(),
+    source: INCOIS,
+    credit: INCOIS_CREDIT,
+    listGeneratedAt: num(list.metadata?.generated) !== null ? new Date(list.metadata.generated).toISOString() : null,
+    eventsIn90Days: events.length,
+    bulletins,
+  };
+}
+
+/** Last run's tsunami part, kept when INCOIS cannot be read. */
+function previousTsunami() {
+  try {
+    return JSON.parse(readFileSync(outFile, 'utf8')).tsunami ?? null;
+  } catch {
+    return null;
+  }
 }
 
 // ---------- main
@@ -163,6 +276,15 @@ async function main() {
   }
   quakes.sort((a, b) => b.time.localeCompare(a.time));
 
+  let tsunami;
+  try {
+    tsunami = await readTsunami();
+    console.log(`INCOIS: ${tsunami.eventsIn90Days} events in 90 days; ${tsunami.bulletins.length} bulletin(s) read.`);
+  } catch (err) {
+    tsunami = previousTsunami();
+    console.error(`Could not read INCOIS: ${err.message}. ${tsunami ? 'The last tsunami part is kept.' : 'No tsunami part.'}`);
+  }
+
   const out = {
     generatedAt: now.toISOString(),
     sample: false,
@@ -173,6 +295,7 @@ async function main() {
     minMag: MIN_MAG,
     days: KEEP_DAYS,
     quakes,
+    tsunami,
   };
   writeFileSync(outFile, JSON.stringify(out, null, 1) + '\n');
   const inside = quakes.filter((q) => q.inIndia).length;

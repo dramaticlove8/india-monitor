@@ -188,7 +188,8 @@ Follows the build plan in the project draft. Tick items as they are done.
   - [x] "Earthquakes, last 30 days" panel on state pages (29 Dec 2026)
   - [x] English only (rule 12): earthquake texts no longer have Hindi
   - [x] INCOIS tsunami terms checked: usable non-commercially with credit; it offers `past90days.json` (`docs/earthquake-sources.md`)
-  - [ ] Later: INCOIS tsunami bulletins on the map (needs a test read with the user's OK); NCS permission email (draft in `docs/ncs-permission-email.md`, the user decides whether to send)
+  - [x] INCOIS tsunami bulletins: newest verdict in the key, word for word; status-bar line for any bulletin that is not plain "no threat for India" (29 Dec 2026)
+  - [ ] Later: NCS permission email (draft in `docs/ncs-permission-email.md`, the user decides whether to send)
 - [x] Forest and farm fires layer (NASA FIRMS; terms in `docs/fire-sources.md`)
   - [x] Terms read: NASA full and open sharing, credit "NASA FIRMS" + LANCE acknowledgement, "as is", not for local decisions
   - [x] `pipeline/fires.mjs` → `fires.json` on every run: VIIRS NOAA-20/21 + MODIS Aqua, last 48 h, inside India by our own district map, key only from the `FIRMS_MAP_KEY` secret. First live run 28 Dec 2026: 1,939 detections, 289 districts, 91 KB

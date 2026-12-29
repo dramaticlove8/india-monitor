@@ -510,6 +510,13 @@ const STRINGS = {
   eqPeriodDays: { en: '{n} days', hi: '{n} days' },
   eqSdTitle: { en: 'Earthquakes, last 30 days', hi: 'Earthquakes, last 30 days' },
   eqSdNote: { en: 'Quakes of magnitude {india} and up recorded by USGS inside this state. USGS may miss some small quakes that India’s own network records.', hi: 'Quakes of magnitude {india} and up recorded by USGS inside this state. USGS may miss some small quakes that India’s own network records.' },
+  eqTsuHead: { en: 'Tsunami (INCOIS):', hi: 'Tsunami (INCOIS):' },
+  eqTsuLatest: { en: 'latest bulletin', hi: 'latest bulletin' },
+  eqTsuNone: { en: 'no bulletin in the last 90 days', hi: 'no bulletin in the last 90 days' },
+  eqTsuPage: { en: 'INCOIS tsunami page', hi: 'INCOIS tsunami page' },
+  eqTsuStatus: { en: 'Tsunami bulletin (INCOIS)', hi: 'Tsunami bulletin (INCOIS)' },
+  eqTsuIssued: { en: 'issued', hi: 'issued' },
+  eqTsuCredit: { en: 'Source: INCOIS (shown as issued)', hi: 'Source: INCOIS (shown as issued)' },
   eqSdMore: { en: 'See on the map', hi: 'See on the map' },
   eqLoadError: { en: 'Could not load the earthquakes. Please try again.', hi: 'Could not load the earthquakes. Please try again.' },
 

@@ -213,7 +213,8 @@ node pipeline/earthquakes.mjs
 4. Keeps **magnitude 3 and up inside India, 4.5 and up around it** (agreed with the user, 28 Dec 2026).
 5. Copies magnitude, depth, place text exactly as USGS gives it, time (UTC), position, review status and the link to the official USGS event page. When USGS has them, it also copies the number of "Did You Feel It?" reports (`felt`), the shaking those people reported (`cdi`) and the shaking estimated by USGS ShakeMap (`mmi`), both on the Modified Mercalli scale. Nothing is changed or invented. Newest first.
 6. Keeps the last 30 days; the map lets visitors pick 1, 3, 7, 15 or 30 days.
-7. If the feed cannot be read, the job stops with an error and the last `earthquakes.json` is kept.
+7. Reads INCOIS's tsunami list (`past90days.json`) and the newest bulletin, plus any from the last 3 days (at most 5), into a `tsunami` part, word for word. If INCOIS cannot be read, last run's `tsunami` part is kept and the quakes still update. Offline test: `--incois-offline C:\path\to\past90days.json` (bulletins read from the same folder by file name).
+8. If the USGS feed cannot be read, the job stops with an error and the last `earthquakes.json` is kept.
 
 Runs on every workflow run (every 30 minutes). India's National Center for Seismology is not used: its terms disagree with each other and it has no feed.
 

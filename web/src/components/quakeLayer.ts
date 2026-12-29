@@ -47,6 +47,37 @@ export interface QuakesData {
   minMag: { india: number; around: number };
   days: number;
   quakes: Quake[];
+  /** INCOIS tsunami bulletins (older files: missing). */
+  tsunami?: TsunamiData | null;
+}
+
+/** One INCOIS bulletin, copied word for word (times turned from IST into ISO). */
+export interface TsunamiBulletin {
+  eventId: string;
+  region: string | null;
+  mag: number | null;
+  depthKm: number | null;
+  lat: number;
+  lon: number;
+  time: string;
+  number: number | null;
+  /** "I" = information bulletin; any other type is treated as an alert. */
+  type: string | null;
+  title: string | null;
+  issued: string | null;
+  evaluation: string | null;
+  advice: string | null;
+  updates: string | null;
+  url: string;
+}
+
+export interface TsunamiData {
+  readAt: string;
+  source: { name: string; home: string; feed: string; terms: string };
+  credit: string;
+  listGeneratedAt: string | null;
+  eventsIn90Days: number;
+  bulletins: TsunamiBulletin[];
 }
 
 /** India's own earthquake list (National Center for Seismology). Linked only: its terms don't allow copying. */
@@ -184,6 +215,52 @@ export function quakePop(q: Quake, data: QuakesData, lang: Lang): string {
     <p class="pop__note">${esc(credit(data, lang))}</p>`;
 }
 
+/**
+ * A bulletin that is not a plain "no threat for India" information bulletin.
+ * We never judge the threat ourselves: anything else is shown, in INCOIS's own words.
+ */
+export function isTsunamiAlert(b: TsunamiBulletin): boolean {
+  return b.type !== 'I' || !/threat does not exist for india/i.test(b.evaluation ?? '');
+}
+
+/**
+ * Alert bulletins for the status bar, newest first. Only bulletins under 24 hours old by
+ * INCOIS's own issue time, and only when the tsunami part itself is fresh (read within
+ * 3 hours), so an old threat is never shown as current. Never SAMPLE data.
+ */
+export function tsunamiAlerts(d: QuakesData, now = Date.now()): TsunamiBulletin[] {
+  const ts = d.tsunami;
+  if (d.sample || !ts || now - new Date(ts.readAt).getTime() > 3 * HOUR) return [];
+  return ts.bulletins
+    .filter((b) => b.issued && isTsunamiAlert(b) && now - new Date(b.issued).getTime() < 24 * HOUR)
+    .sort((a, b) => b.issued!.localeCompare(a.issued!));
+}
+
+/**
+ * Status-bar line for an alert bulletin: INCOIS's own title and evaluation, word for word,
+ * its issue time in IST, a link to INCOIS's page and the credit. Our only words are the label.
+ */
+export function tsunamiStatus(b: TsunamiBulletin, ts: TsunamiData, lang: Lang): string {
+  const link = `<a href="${esc(safeUrl(ts.source.home))}" target="_blank" rel="noopener noreferrer">${esc(t('eqTsuPage', lang))} ↗</a>`;
+  return `<details class="stat__tsu">
+      <summary><span class="stat__eq" aria-hidden="true">⚠</span><b>${esc(t('eqTsuStatus', lang))}</b> · <span lang="en">${esc(b.title ?? '')}${b.region ? ` · ${esc(b.region)}` : ''}</span> · ${esc(t('eqTsuIssued', lang))} ${esc(formatTime(b.issued!, lang))}</summary>
+      <p lang="en">${esc(b.evaluation ?? '')}</p>
+      ${b.advice ? `<p lang="en">${esc(b.advice)}</p>` : ''}
+      <p>${link} · ${esc(t('eqTsuCredit', lang))}</p>
+    </details>`;
+}
+
+/** The INCOIS line in the earthquake key: the newest bulletin's verdict, word for word. */
+function tsunamiLine(ts: TsunamiData | null | undefined, lang: Lang): string {
+  if (!ts) return '';
+  const link = (url: string, label: string) => `<a href="${esc(safeUrl(url))}" target="_blank" rel="noopener noreferrer">${esc(label)} ↗</a>`;
+  const b = ts.bulletins[0];
+  const head = `<b>${esc(t('eqTsuHead', lang))}</b>`;
+  if (!b) return `<p class="livemap__wxhint eq-tsu">${head} ${esc(t('eqTsuNone', lang))} · ${link(ts.source.home, 'INCOIS')}</p>`;
+  const when = formatTime(b.issued ?? b.time, lang);
+  return `<p class="livemap__wxhint eq-tsu${isTsunamiAlert(b) ? ' eq-tsu--alert' : ''}">${head} ${esc(t('eqTsuLatest', lang))} ${esc(when)}: <span lang="en">${esc(b.region ?? '')}${b.mag != null ? ` M${mag1(b.mag)}` : ''}</span> · “<span lang="en">${esc(b.evaluation ?? '')}</span>” · ${link(ts.source.home, t('eqTsuPage', lang))} · ${esc(ts.credit)}</p>`;
+}
+
 /** Period buttons in the key: 1, 3, 7, 15, 30 days. Periods longer than the file holds are disabled. */
 function periodButtons(lang: Lang, maxDays: number): string {
   const label = (n: number) => (n === 1 ? t('eqPeriodDay', lang) : t('eqPeriodDays', lang).replace('{n}', String(n)));
@@ -194,7 +271,7 @@ function periodButtons(lang: Lang, maxDays: number): string {
 }
 
 /** Key under the map while the layer is on. */
-export function quakesLegend(lang: Lang, minMag = { india: 3, around: 4.5 }, maxDays = 7): string {
+export function quakesLegend(lang: Lang, minMag = { india: 3, around: 4.5 }, maxDays = 7, tsunami?: TsunamiData | null): string {
   const size = (m: number) => {
     const r = quakeR(m);
     const box = Math.ceil(r + 2);
@@ -208,7 +285,8 @@ export function quakesLegend(lang: Lang, minMag = { india: 3, around: 4.5 }, max
     ${periodButtons(lang, maxDays)}
     <ul>${age('hour')}${age('day')}${days > 1 ? age('week') : ''}${days > 7 ? age('older') : ''}</ul>
     <ul>${size(3)}${size(5)}${size(7)}</ul>
-    <p class="livemap__wxhint">${esc(hint)}</p>`;
+    <p class="livemap__wxhint">${esc(hint)}</p>
+    ${tsunamiLine(tsunami, lang)}`;
 }
 
 export function quakesSourceLine(data: QuakesData, shown: number, lang: Lang): string {
