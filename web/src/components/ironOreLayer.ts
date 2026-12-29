@@ -86,6 +86,8 @@ const fmt = (n: number) => n.toLocaleString('en-IN', { maximumFractionDigits: 2 
 const shortName = (n: string) => n.replace(/\s+(iron ore\s+)?mines?$/i, '');
 const stateNameOf = (m: OreMine) => (m.st ? getState(m.st)?.name.en : undefined) ?? m.stateName;
 const where = (m: OreMine) => [m.place, stateNameOf(m)].filter(Boolean).join(', ');
+/** GEM writes "natural person(s)" for mines owned by private individuals. */
+const ownerText = (s?: string) => s?.replace(/\bnatural person\(s\)/gi, 'private individual(s)');
 const outputText = (m: OreMine) => (m.output ? `${fmt(m.output[1])} million tonnes (${m.output[0]})` : undefined);
 const headline = (m: OreMine) => (m.capMt ? `${fmt(m.capMt)} Mt/yr capacity` : m.output ? `${fmt(m.output[1])} Mt mined in ${m.output[0]}` : undefined);
 
@@ -155,7 +157,7 @@ function sumHtml(s: Sum, india?: Sum): string {
   </ul>`;
 }
 const mineRow = (m: OreMine) =>
-  `<li><b>${esc(shortName(m.name))}</b> · ${STATUS_NAME[m.status].toLowerCase()}${headline(m) ? ` · ${esc(headline(m)!)}` : ''}${m.owner ? ` · <small>${esc(m.owner)}</small>` : ''}${m.offMap ? ' · <small>not on the map (GEM\'s point is outside this state)</small>' : ''}</li>`;
+  `<li><b>${esc(shortName(m.name))}</b> · ${STATUS_NAME[m.status].toLowerCase()}${headline(m) ? ` · ${esc(headline(m)!)}` : ''}${m.owner ? ` · <small>${esc(ownerText(m.owner)!)}</small>` : ''}${m.offMap ? ' · <small>not on the map (GEM\'s point is outside this state)</small>' : ''}</li>`;
 
 // ---------- key ----------
 
@@ -185,6 +187,8 @@ export function createIronOreLayer(o: {
   lang: Lang;
   stories?: Story[];
   sample?: boolean;
+  /** The state's centre on the map: a fallback spot for its badge when the mines' own area is crowded. */
+  centreOf?: (code: string) => [number, number] | undefined;
   redraw: () => void;
 }) {
   const { section, svgEl, project } = o;
@@ -240,7 +244,9 @@ export function createIronOreLayer(o: {
       const w8 = (mk: Mark) => Math.max(mk.m.size, 0.3);
       const ws = ms.reduce((a, mk) => a + w8(mk), 0);
       const mid: [number, number] = [ms.reduce((a, mk) => a + mk.x * w8(mk), 0) / ws, ms.reduce((a, mk) => a + mk.y * w8(mk), 0) / ws];
-      return { st, el: null as unknown as SVGGElement, cands: [mid, ...ms.slice(0, 8).map((mk): [number, number] => [mk.x, mk.y])], w: 22 + textWidth(String(ms.length), 700) };
+      const centre = o.centreOf?.(st);
+      const cands: [number, number][] = [mid, ...ms.slice(0, 4).map((mk): [number, number] => [mk.x, mk.y]), ...(centre ? [centre] : [])];
+      return { st, el: null as unknown as SVGGElement, cands, w: 22 + textWidth(String(ms.length), 700) };
     });
     badgesG.innerHTML = badges
       .map((b) => {
@@ -429,8 +435,8 @@ export function createIronOreLayer(o: {
       <p class="pop__place">Iron ore mine${where(m) ? ` · ${esc(where(m))}` : ''}</p>
       <ul class="pop__og">
         ${row('Status', STATUS_NAME[m.status])}
-        ${row('Owner', m.owner)}
-        ${row('Parent company', m.parent)}
+        ${row('Owner', ownerText(m.owner))}
+        ${row('Parent company', m.parent === m.owner ? undefined : ownerText(m.parent))}
         ${row(m.status === 'operating' ? 'Started' : 'Planned start', m.started)}
         ${row('Iron ore mined', outputText(m))}
         ${row('Design capacity', m.capMt ? `${fmt(m.capMt)} million tonnes a year` : undefined)}

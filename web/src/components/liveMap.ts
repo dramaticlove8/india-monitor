@@ -730,7 +730,7 @@ export async function mountLiveMap(
   // ---- heavy industry layer (industryLayer.ts): steel, cement and chemical plants
   const industry = createIndustryLayer({ section, svgEl, project, lang, stories: data.stories, sample: !!data.storiesSample, redraw: () => scheduleUpdate() });
   // ---- iron ore mines layer (ironOreLayer.ts): mines that give way to everything, placed after heavy industry
-  const ironore = createIronOreLayer({ section, svgEl, project, lang, stories: data.stories, sample: !!data.storiesSample, redraw: () => scheduleUpdate() });
+  const ironore = createIronOreLayer({ section, svgEl, project, lang, stories: data.stories, sample: !!data.storiesSample, centreOf: (c) => centres.get(c), redraw: () => scheduleUpdate() });
   // ---- business news layer (businessLayer.ts): tiles on states, read from stories.json
   const biz = createBusinessLayer({ section, svgEl, project, centreOf: (c) => centres.get(c), stories: data.stories, sample: !!data.storiesSample, lang, features, path, redraw: () => scheduleUpdate() });
   // ---- power plants layer (powerPlantsLayer.ts): plant markers by fuel, placed after every other marker and name
