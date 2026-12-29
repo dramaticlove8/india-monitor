@@ -7,6 +7,7 @@ export function marketPanel(market: MarketData, lang: Lang): string {
     <section class="panel market" aria-labelledby="market-title">
       <header class="panel__head"><h2 id="market-title">${esc(t('marketTitle', lang))}</h2>${market.sample ? '<span class="badge-sample">SAMPLE</span>' : ''}</header>
       <div class="panel__body">
+      <div class="fm-today" data-fm-today hidden></div><!-- farming: crop prices today (real data, filled by farmingLayer.ts fillFarmingToday) -->
       <h3 class="subhead">${esc(t('marketWhy', lang))}</h3>
       <ol class="market__why">
         ${market.why.map((line) => `<li>${esc(pick(line, lang))}</li>`).join('')}

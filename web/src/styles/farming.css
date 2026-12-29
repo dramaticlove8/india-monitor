@@ -65,3 +65,66 @@
 .fm-sd .fm-list { margin-top: 0; }
 .fm-sd .fm-row summary { min-height: 44px; }
 .fm-sd__none { margin: 0 0 0.5rem; color: var(--muted); }
+
+/* Marks on a crop row: against MSP, change in a week, few mandis */
+.fm-row__kg { display: block; font-size: 0.68rem; font-weight: 500; color: var(--m-muted); text-align: right; }
+.fm-row__marks { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 0.25rem; margin: 0.1rem 0; }
+.fm-mk { font-size: 0.7rem; padding: 0 0.4rem; border-radius: 999px; border: 1px solid var(--m-line); color: var(--m-text); white-space: nowrap; }
+.fm-msp--above { border-color: #65a30d; color: #bef264; }
+.fm-msp--below { border-color: #d97706; color: #fbbf24; }
+.fm-msp--at { color: var(--m-muted); }
+.fm-few { border-style: dashed; color: var(--m-muted); }
+.fm-wk { color: var(--m-muted); }
+.fm-var a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
+.fm-spark { margin: 0.1rem 0 0.35rem 0.9rem; display: flex; align-items: center; gap: 0.5rem; font-size: 0.72rem; color: var(--m-muted); }
+.fm-spark svg { flex: none; overflow: visible; }
+.fm-spark path { fill: none; stroke: var(--fm-line, #84cc16); stroke-width: 1.5; stroke-linejoin: round; }
+.fm-spark circle { fill: var(--fm-light, #d9f99d); }
+
+/* State shading with a crop picked: against the all-India middle price
+   (blue = lower, grey = about the same, orange = higher; it says nothing about good or bad). */
+.fm-shades { pointer-events: none; }
+.fm-sh, .fm-shb { stroke: none; }
+.fm-shb { fill: #141414; fill-opacity: 0.88; }
+.fm-sh--0 { fill: #38bdf8; fill-opacity: 0.5; }
+.fm-sh--1 { fill: #38bdf8; fill-opacity: 0.26; }
+.fm-sh--2 { fill: #e5e5e5; fill-opacity: 0.14; }
+.fm-sh--3 { fill: #fb923c; fill-opacity: 0.26; }
+.fm-sh--4 { fill: #fb923c; fill-opacity: 0.5; }
+.livemap__fmshade { flex-basis: 100%; display: flex; flex-wrap: wrap; gap: 0.2rem 0.9rem; align-items: center; }
+.livemap__fmshade[hidden] { display: none; }
+.fm-shkey { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 0.2rem 0.7rem; }
+.fm-shkey > span { display: inline-flex; align-items: center; gap: 0.15rem; }
+.fm-sw0 { fill: none; display: inline-block; width: 12px; height: 12px; border-radius: 2px; border: 1px solid var(--m-line); }
+i.fm-sh--0 { background: rgba(56, 189, 248, 0.6); }
+i.fm-sh--1 { background: rgba(56, 189, 248, 0.32); }
+i.fm-sh--2 { background: rgba(229, 229, 229, 0.18); }
+i.fm-sh--3 { background: rgba(251, 146, 60, 0.32); }
+i.fm-sh--4 { background: rgba(251, 146, 60, 0.6); }
+.fm-nat { color: var(--m-text); }
+.livemap__fmshade a { color: var(--m-dot); }
+
+/* District price badges (zoomed in, a crop picked) */
+.fm-d__bg { fill: #0a1204; stroke-width: 1; }
+
+/* State page (page theme): marks readable in light mode */
+:root[data-theme="light"] .sdash__farm .fm-msp--above { border-color: #4d7c0f; color: #3f6212; }
+:root[data-theme="light"] .sdash__farm .fm-msp--below { border-color: #b45309; color: #92400e; }
+.fm-dshades .fm-shb { pointer-events: none; }
+.fm-dsh { cursor: pointer; }
+.fm-dsh:hover, .fm-dsh.is-active { stroke: #ffffff; stroke-width: 1; vector-effect: non-scaling-stroke; }
+
+/* farming: crop prices today (home page market panel, page theme) */
+.fm-today { --m-line: var(--line); --m-text: var(--ink); --m-muted: var(--muted); margin-bottom: 0.9rem; padding-bottom: 0.6rem; border-bottom: 1px solid var(--line); }
+.fm-today[hidden] { display: none; }
+.fm-today__what { margin: 0 0 0.4rem; font-size: 0.78rem; color: var(--muted); }
+.fm-today__list { list-style: none; margin: 0 0 0.4rem; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 0.35rem 0.8rem; }
+.fm-today__list li { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 0.35rem; }
+.fm-today__name { font-weight: 600; }
+.fm-today__price { font-variant-numeric: tabular-nums; color: #a3e635; }
+.fm-today__list small { flex-basis: 100%; font-size: 0.72rem; color: var(--muted); }
+.fm-today .fine a { color: inherit; }
+:root[data-theme="light"] .fm-today__price { color: #3f6212; }
+:root[data-theme="light"] .fm-today .fm-msp--above { border-color: #4d7c0f; color: #3f6212; }
+:root[data-theme="light"] .fm-today .fm-msp--below { border-color: #b45309; color: #92400e; }
+:root[data-theme="light"] .fm-today .fm-old { color: #b45309; }

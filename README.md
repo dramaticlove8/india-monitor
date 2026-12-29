@@ -20,7 +20,7 @@ india monitor/
 │   ├── port-visits.mjs    ← recent ship visits at each port, from Global Fishing Watch
 │   ├── fires.mjs          ← satellite fire detections over India, from NASA FIRMS
 │   ├── methane.mjs        ← methane plumes seen by satellites, from UNEP IMEO (Eye on Methane)
-│   ├── farming.mjs        ← crop prices in the mandis (Agmarknet), from data.gov.in
+│   ├── farming.mjs        ← crop prices in the mandis (Agmarknet), from data.gov.in; MSP in farming-msp.json; test: farming-test.mjs
 │   ├── health.mjs         ← disease outbreaks from IDSP's weekly reports (health layer)
 │   ├── idsp-pdf.mjs       ← our own small PDF text reader for IDSP reports (used by health.mjs)
 │   ├── health-local.mjs   ← weekly health update on the owner's computer (IDSP blocks servers abroad)
@@ -88,7 +88,7 @@ india monitor/
         │   ├── firesLayer.ts ← the Forest and farm fires layer: district circles, dots, card, key (CSS in styles/fires.css)
         │   ├── railLayer.ts ← the Railways and flights layer: lines, stations, airports, card, key (CSS in styles/rail.css)
         │   ├── methaneLayer.ts ← the Methane plumes layer: wisp signs, card, key (CSS in styles/methane.css)
-        │   ├── farmingLayer.ts ← the Farming and crops layer: leaf markers, crop price badges, card, key (CSS in styles/farming.css)
+        │   ├── farmingLayer.ts ← the Farming and crops layer: leaf markers, crop price badges, state and district shading, card, key, state page panel (CSS in styles/farming.css)
         │   ├── healthLayer.ts ← the Health layer: outbreak crosses, card, key, its own English words (CSS in styles/health.css)
         │   └── floodsLayer.ts ← the Floods and cyclones layer: tracks, cones, flood signs, alert districts, cards, key (CSS in styles/floods.css)
         ├── pages/         ← whole screens (home, state, search, info pages)
@@ -406,13 +406,17 @@ Switch on **Methane plumes** in the map's Layers panel (group "Weather and envir
 - Data: `web/public/data/methane.json` (about 77 KB, fetched only when the layer is switched on or a state page opens): 66 sources (30 waste, 32 oil and gas, 3 steel, 1 coal) with 409 plumes from 2022 to 2026, plus 530 coarse plumes (file of 28 Dec 2026). Written by `pipeline/methane.mjs` from IMEO's public "Sources and plumes (CSV)" file, every 3 hours, downloading only when the file has changed. Licence **CC BY-NC-SA 4.0** (no commercial use), so `methane.json` is under the same licence. Credit: UNEP IMEO, Eye on Methane, with a link. Sources checked: `docs/methane-sources.md` (Global Energy Monitor's methane tracker and Carbon Mapper were also checked).
 ## Farming and crops layer
 
-Switch on **Farming and crops** in the map's Layers panel (group "Economy"). Each state with recent mandi prices gets a lime **leaf** marker; tap it for the state's crops: the state price (₹ per quintal), the range, how many mandis reported, the newest date, and (tap a crop) the latest mandis. **Pick a crop in the key** (wheat, paddy, rice, maize, bajra, jowar, gram, tur, mustard, soybean, groundnut, cotton) and each state shows that crop's price as a small badge instead. Markers only go where there is room after place names and other layers' markers; zoom in to see more states. Prices whose newest date is more than 3 days old are marked old.
+Switch on **Farming and crops** in the map's Layers panel (group "Economy"). Each state with recent mandi prices gets a lime **leaf** marker; tap it for the state's crops. Each crop shows the state price (₹ per quintal and ₹ per kg), how far it is from the government's **MSP** ("12% above MSP"), the change in a week, the range, how many mandis reported and the newest date; "few mandis" marks prices from only one or two mandis. Tap a crop for grades priced far apart (e.g. basmati and common paddy, each with its own MSP), the last 30 days as a small line, the MSP and the government release it comes from, the usual season, and mandis near the state price. **Pick a crop in the key** and each state shows that crop's price as a badge, states are **shaded against the all-India middle price** (blue lower, orange higher), and the key shows the all-India price against MSP; zoomed in, **districts** are shaded by their own price (tap one for its price). Markers only go where there is room after place names and other layers' markers. Prices whose newest date is more than 3 days old are marked old.
 
 - Data: `web/public/data/farming.json`, written by `pipeline/farming.mjs` from Agmarknet's "Current Daily Price of Various Commodities from Various Markets (Mandi)" on data.gov.in, under the Government Open Data License – India. Terms and the credit we show: `docs/farming-sources.md`.
-- The state price is the **median of the state's mandis' modal prices** (last 7 days, each mandi once, varieties together), worked out by India Monitor. These are wholesale prices, **not MSP and not shop prices**; the key and card say so.
-- Gentle on data.gov.in: at most one read every 6 hours, one small filtered request per commodity. Needs the `DATA_GOV_IN_KEY` secret (local test: `node pipeline/farming.mjs --key-file .env --force`).
+- The state price is the **median of the state's mandis' modal prices** (last 7 days, each mandi once), worked out by India Monitor. Grades are split out when the grades sold in at least a tenth of the state's mandis differ by 40% or more. Prices more than 3 times above or below the crop's all-India middle are left out as typing slips. These are wholesale prices, **not shop prices**; the key and card say so.
+- **MSP** figures are typed in by hand from the Press Information Bureau's releases into `pipeline/farming-msp.json` (kharif and rabi marketing seasons, with dates and links). Add each new season when it is announced (kharif around May–June, rabi around September–October).
+- **History**: the file keeps each state's daily middle price per crop for 60 days (`history`), carried from run to run on the data branch with the file itself. The week change and the 30-day line come from it, so they appear once the job has run for a week.
+- Gentle on data.gov.in: at most one read every 6 hours, one small filtered request per commodity. Needs the `DATA_GOV_IN_KEY` secret (local test: `node pipeline/farming.mjs --key-file .env --force`). If data.gov.in renames the fields the job needs, it stops without writing and the last file stays.
+- **Test**: `node pipeline/farming-test.mjs` runs the job offline on 28 real records (`pipeline/fixtures/mandi-sample.json`) and checks MSP, grades, typing slips, history and districts. Run it before pushing a change to the job.
 - **Shared with the prices layer**: the same read also covers onion, potato and tomato, and the raw records are saved to `pipeline/.cache/mandi-records.json`. The "Fuel and food prices" job reads that file first and only makes its own small mandi requests when the file is older than 7 hours or those vegetables failed. So this job's step runs before the prices step.
-- **State pages** have a "Farming and crops: mandi prices" panel: the state's crops with price, range, mandis and date (tap a crop for mandis near the state price), the note and the credit. A state with no recent prices says so. On desktop it sits under the districts map.
+- **State pages** have a "Farming and crops: mandi prices" panel with the same crop rows as the card. A state with no recent prices says so.
+- **Home page**: the market panel starts with "Crop prices today": the all-India middle price of wheat, paddy, gram, mustard and tur, each with its date and MSP mark, credited to Agmarknet and PIB. It is real data (the rest of the market panel is still a sample) and stays hidden while `farming.json` is missing, a sample, or from before these improvements.
 - Sowing progress is not shown yet: no reuse terms found for the Agriculture Ministry's sowing figures.
 
 ## Health layer

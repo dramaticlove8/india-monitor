@@ -756,7 +756,14 @@ export async function mountLiveMap(
     open: (el) => activate(el),
   }); // methane plumes layer
   // ---- farming layer (farmingLayer.ts): a leaf (or a crop's price) per state, placed after all names
-  const farming = createFarmingLayer({ section, svgEl, centres, lang, redraw: () => scheduleUpdate() });
+  const farming = createFarmingLayer({
+    section, svgEl, centres, project, lang, redraw: () => scheduleUpdate(),
+    // district shapes, for shading districts by price when zoomed in
+    districts: () => getJson<DistrictsFile>('india-districts.json').then((d) => {
+      const fs = (feature(d.topo, d.topo.objects.districts) as FeatureCollection<Geometry, { st: string }>).features;
+      return { labels: d.labels, path: (i: number) => path(fs[i]) ?? '' };
+    }),
+  });
   // ---- health layer (healthLayer.ts): IDSP outbreak crosses, one per district
   const health = createHealthLayer({ section, svgEl, project, lang, redraw: () => scheduleUpdate() });
   // ---- floods layer (floodsLayer.ts): cyclone tracks/cones, flood signs, striped flood-alert districts
@@ -1395,7 +1402,7 @@ export async function mountLiveMap(
     power.place({ toScreen, scale, viewW, viewH, taken, dotBoxes }); // power cuts layer: badges, only in free room
     // Methane sources (methane plumes layer): give way to names, markers and plants; before fires.
     methane.place({ toScreen, scale, viewW, viewH, k, taken, dotBoxes, own: new BoxGrid() });
-    farming.place({ toScreen, scale, viewW, viewH, taken, dotBoxes }); // farming layer: state markers, only in free room
+    farming.place({ toScreen, scale, viewW, viewH, k, taken, dotBoxes }); // farming layer: state markers (district prices when zoomed in), only in free room
 
     floods.place({ toScreen, scale, viewW, viewH, k, taken, dotBoxes }); // floods layer: after all names, gives way
     // Fire circles (fires layer): last of all, so names and every other marker win the room.

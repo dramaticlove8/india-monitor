@@ -1,0 +1,58 @@
+{
+  "about": "Minimum Support Prices (MSP), Rs per quintal, typed in by hand from the Government of India's press releases (Press Information Bureau). PIB allows free reproduction with credit. Check each new release and add its season here: kharif MSPs come out around May-June, rabi MSPs around September-October. A kharif marketing season (KMS) runs October to September, a rabi marketing season (RMS) April to March, as the government labels them. Crop keys are the farming layer's crop ids; a crop with grades gives one price per grade, and `main` is the grade compared with a state price that mixes grades.",
+  "seasons": [
+    {
+      "id": "KMS 2025-26",
+      "from": "2025-10-01",
+      "to": "2026-09-30",
+      "source": { "title": "Cabinet approves Minimum Support Prices (MSP) for Kharif Crops for Marketing Season 2026-27 (column MSP 2025-26)", "posted": "2026-05-13", "url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2260618" },
+      "msp": {
+        "paddy": { "main": "common", "grades": { "common": 2369, "gradeA": 2389 } },
+        "jowar": { "main": "hybrid", "grades": { "hybrid": 3699, "maldandi": 3749 } },
+        "bajra": 2775,
+        "maize": 2400,
+        "tur": 8000,
+        "groundnut": 7263,
+        "soybean": { "main": "yellow", "grades": { "yellow": 5328 } },
+        "cotton": { "main": "medium", "grades": { "medium": 7710, "long": 8110 } }
+      }
+    },
+    {
+      "id": "KMS 2026-27",
+      "from": "2026-10-01",
+      "to": "2027-09-30",
+      "source": { "title": "Cabinet approves Minimum Support Prices (MSP) for Kharif Crops for Marketing Season 2026-27", "posted": "2026-05-13", "url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2260618" },
+      "msp": {
+        "paddy": { "main": "common", "grades": { "common": 2441, "gradeA": 2461 } },
+        "jowar": { "main": "hybrid", "grades": { "hybrid": 4023, "maldandi": 4073 } },
+        "bajra": 2900,
+        "maize": 2410,
+        "tur": 8450,
+        "groundnut": 7517,
+        "soybean": { "main": "yellow", "grades": { "yellow": 5708 } },
+        "cotton": { "main": "medium", "grades": { "medium": 8267, "long": 8667 } }
+      }
+    },
+    {
+      "id": "RMS 2025-26",
+      "from": "2025-04-01",
+      "to": "2026-03-31",
+      "source": { "title": "Cabinet approves Minimum Support Prices (MSP) for Rabi Crops for Marketing Season 2026-27 (column MSP RMS 2025-26)", "posted": "2025-10-01", "url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2173566" },
+      "msp": { "wheat": 2425, "gram": 5650, "mustard": 5950 }
+    },
+    {
+      "id": "RMS 2026-27",
+      "from": "2026-04-01",
+      "to": "2027-03-31",
+      "source": { "title": "Cabinet approves Minimum Support Prices (MSP) for Rabi Crops for Marketing Season 2026-27", "posted": "2025-10-01", "url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2173566" },
+      "msp": { "wheat": 2585, "gram": 5875, "mustard": 6200 }
+    },
+    {
+      "id": "RMS 2027-28",
+      "from": "2027-04-01",
+      "to": "2028-03-31",
+      "source": { "title": "Cabinet approves Minimum Support Prices (MSP) for Rabi Crops for Marketing Season 2027-28", "posted": "2026-09-30", "url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2316941" },
+      "msp": { "wheat": 2610, "gram": 5958, "mustard": 6613 }
+    }
+  ]
+}
