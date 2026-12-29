@@ -2,7 +2,7 @@ import type { Lang } from '../data/types';
 import { getState } from '../data/states';
 import { esc, formatDate, formatTime, safeUrl } from '../lib/html';
 import { t } from '../lib/i18n';
-import { layerOn } from './mapLayers';
+import { areaOwner, layerOn } from './mapLayers';
 import '../styles/farming.css';
 
 // The "Farming and crops" map layer: crop prices in the mandis (wholesale markets),
@@ -13,8 +13,10 @@ import '../styles/farming.css';
 // Each crop row also shows: the government's MSP (minimum support price, typed in from
 // PIB's releases: pipeline/farming-msp.json) and how far the price is from it, the change
 // in a week and the last 30 days (from the job's own daily history), grades priced far
-// apart, and a "few mandis" mark. With a crop picked, states are shaded against the
-// all-India middle price, and from DIST_K zoom districts show their own prices.
+// apart, and a "few mandis" mark. States are shaded against the all-India middle price of
+// the picked crop (wheat, or the first crop with a price, until one is picked: farming is an
+// area-colour layer, so it must always show a colour while it owns them); from DIST_K zoom
+// districts are shaded instead, and with a crop picked they also show their prices.
 // The file is fetched only when the visitor first switches the layer on.
 // liveMap.ts calls place() after all other names (state names and other markers win the
 // room), and tip()/card() for hover and tap.
@@ -94,7 +96,7 @@ const S = {
   chip: 'Mandi prices',
   all: 'All crops',
   keyMarker: 'State with mandi prices',
-  keyHint: 'Pick a crop to see its price in each state, shaded against the all-India price. Zoom in for district prices. Markers give way to place names.',
+  keyHint: 'States are shaded by a crop’s price against the all-India price (wheat until you pick a crop). Pick a crop to see its price on each state. Zoom in for districts. Markers give way to place names.',
   note: 'Wholesale prices in ₹ per quintal (100 kg), as the mandis report them to Agmarknet. The state price is the middle (median) of its mandis’ most common prices. Not shop prices.',
   perQ: '/quintal',
   perKg: '/kg',
@@ -126,7 +128,8 @@ const S = {
   sampleNote: 'SAMPLE: made-up prices for testing the look, not real.',
   tapRow: 'Tap a crop for more: mandis, grades, the last 30 days and its MSP.',
   national: 'All-India middle',
-  shadeHead: 'State price against the all-India middle',
+  shadeHead: 'Map shaded by price against the all-India middle',
+  shadeDefault: 'pick a crop to change it',
   shadeLow: 'much lower',
   shadeMid: 'about the same',
   shadeHigh: 'much higher',
@@ -409,6 +412,13 @@ export function createFarmingLayer(o: {
   /** Crops of a state still within the data's age limit. */
   const cropsOf = (code: string): [CropId, CropPrice][] => (data ? cropsIn(data, code) : []);
   const pickedPrice = (code: string) => (picked ? cropsOf(code).find(([id]) => id === picked)?.[1] : undefined);
+  /** The crop the map is shaded by: the picked one, else the first crop with an all-India price (wheat when it has one),
+   *  so farming always shows a colour while it owns the map's area colours. */
+  const shadeCrop = (): CropId | '' => picked || (CROPS.find((c) => data?.national?.[c.id])?.id ?? '');
+  const shadePrice = (code: string) => {
+    const id = shadeCrop();
+    return id ? cropsOf(code).find(([c]) => c === id)?.[1] : undefined;
+  };
 
   section.querySelector('.livemap__fm')?.addEventListener('click', (e) => {
     const b = (e.target as Element).closest<HTMLButtonElement>('.fm-sw');
@@ -440,13 +450,14 @@ export function createFarmingLayer(o: {
       m.rect.setAttribute('width', String(m.w));
       m.badge.classList.toggle('fm-b--old', !!p && daysOld(p.date) > OLD_DAYS);
     }
-    // States shaded against the all-India middle (only with a crop picked).
-    const mid = picked ? data?.national?.[picked]?.modal : undefined;
+    // States shaded against the all-India middle, by the picked crop (or the default one).
+    const sc = shadeCrop();
+    const mid = sc ? data?.national?.[sc]?.modal : undefined;
     const shades = group.querySelector<SVGGElement>('.fm-shades')!;
     shades.innerHTML = mid
       ? marks
         .map((m) => {
-          const p = pickedPrice(m.code);
+          const p = shadePrice(m.code);
           const shape = svgEl.querySelector<SVGPathElement>(`.st[data-code="${m.code}"]`);
           // A dark backing first, so the base map's own shading does not mix into the colour.
           const dd = shape?.getAttribute('d') ?? '';
@@ -455,21 +466,23 @@ export function createFarmingLayer(o: {
         .join('')
       : '';
     const key = section.querySelector<HTMLElement>('.livemap__fmshade')!;
-    const nat = picked ? data?.national?.[picked] : undefined;
-    key.hidden = !nat;
-    if (nat && picked) {
+    const nat = sc ? data?.national?.[sc] : undefined;
+    key.dataset.has = nat ? '1' : '';
+    // One area colour at a time: the shading key shows only while farming owns the area colours.
+    key.hidden = !nat || areaOwner() !== 'farming';
+    if (nat && sc) {
       const cmp = nat.msp ? mspCompare(nat.modal, nat.msp) : null;
-      key.innerHTML = `<span class="fm-shkey"><b>${esc(S.shadeHead)}</b>`
+      key.innerHTML = `<span class="fm-shkey"><b>${esc(`${S.shadeHead}: ${crop(sc).name}`)}</b>${picked ? '' : ` <span>(${esc(S.shadeDefault)})</span>`}`
         + `<span><i class="fm-sw0 fm-sh--0"></i><i class="fm-sw0 fm-sh--1"></i> ${esc(S.shadeLow)}</span>`
         + `<span><i class="fm-sw0 fm-sh--2"></i> ${esc(S.shadeMid)}</span>`
         + `<span><i class="fm-sw0 fm-sh--3"></i><i class="fm-sw0 fm-sh--4"></i> ${esc(S.shadeHigh)}</span></span>`
-        + `<span class="fm-nat">${esc(`${S.national}: ${crop(picked).name} ${rupees(nat.modal, lang)}${S.perQ} (${perKg(nat.modal)}) from ${nat.markets} ${S.markets} in ${nat.states} ${S.states}`)}`
+        + `<span class="fm-nat">${esc(`${S.national}: ${crop(sc).name} ${rupees(nat.modal, lang)}${S.perQ} (${perKg(nat.modal)}) from ${nat.markets} ${S.markets} in ${nat.states} ${S.states}`)}`
         + `${nat.msp && cmp ? ` · ${mspLine(data!, nat.msp, lang)}, <span class="fm-mk ${cmp.cls}">${esc(cmp.text)}</span>` : ''}</span>`;
     }
     // District price badges (shown only when zoomed in).
     const dg = group.querySelector<SVGGElement>('.fm-dists')!;
     const items: { code: string; i: number; d: [string, number, number, number, number] }[] = [];
-    if (picked) for (const m of marks) pickedPrice(m.code)?.dist?.forEach((d, i) => items.push({ code: m.code, i, d }));
+    if (sc) for (const m of marks) shadePrice(m.code)?.dist?.forEach((d, i) => items.push({ code: m.code, i, d }));
     dg.innerHTML = items
       .map(({ code, i, d }) => {
         const text = rupees(d[1], lang);
@@ -571,11 +584,15 @@ export function createFarmingLayer(o: {
   /** After all other names: a marker (or badge) per state, only in free room; zoomed in, district badges. */
   function place(p: { toScreen: (x: number, y: number) => [number, number]; scale: string; viewW: number; viewH: number; k: number; taken: Boxes; dotBoxes: Boxes }) {
     const on = !!layerOn.farming;
+    // The shading key follows the area-colour owner (another area layer may have been switched on since).
+    const key = section.querySelector<HTMLElement>('.livemap__fmshade');
+    if (key) key.hidden = !key.dataset.has || areaOwner() !== 'farming';
     const badge = !!picked;
-    // Zoomed in with a crop picked: districts shaded (and labelled where there is room) instead of whole states.
-    const districts = on && badge && p.k >= DIST_K;
-    group.querySelector<SVGGElement>('.fm-shades')?.setAttribute('display', on && !districts ? 'inline' : 'none');
-    group.querySelector<SVGGElement>('.fm-dshades')?.setAttribute('display', districts ? 'inline' : 'none');
+    // Zoomed in: districts shaded instead of whole states; with a crop picked, also labelled where there is room.
+    const distShade = on && p.k >= DIST_K;
+    const districts = distShade && badge;
+    group.querySelector<SVGGElement>('.fm-shades')?.setAttribute('display', on && !distShade ? 'inline' : 'none');
+    group.querySelector<SVGGElement>('.fm-dshades')?.setAttribute('display', distShade ? 'inline' : 'none');
     // Map units per screen pixel (from the marker scale), to test spots against the state's shape.
     const unit = Number(/scale\(([^)]+)\)/.exec(p.scale)?.[1]) || 0;
     // District badges first; a state badge only where none of its districts has a price.
@@ -635,9 +652,10 @@ export function createFarmingLayer(o: {
     const st = getState(code);
     const stName = st ? st.name.en : code;
     const di = target.closest('[data-fmd]')?.getAttribute('data-fmd');
-    if (di != null && picked) {
-      const d = pickedPrice(code)?.dist?.[Number(di)];
-      if (d) return `<strong>${esc(`${d[0]} ${S.district}, ${stName}`)}</strong><span>${esc(`${crop(picked).name} ${rupees(d[1], lang)}${S.perQ} · ${d[2]} ${d[2] === 1 ? S.market : S.markets}`)}</span>`;
+    const sc = shadeCrop();
+    if (di != null && sc) {
+      const d = shadePrice(code)?.dist?.[Number(di)];
+      if (d) return `<strong>${esc(`${d[0]} ${S.district}, ${stName}`)}</strong><span>${esc(`${crop(sc).name} ${rupees(d[1], lang)}${S.perQ} · ${d[2]} ${d[2] === 1 ? S.market : S.markets}`)}</span>`;
     }
     const list = cropsOf(code);
     const p = picked ? list.find(([id]) => id === picked) : list[0];
@@ -655,11 +673,12 @@ export function createFarmingLayer(o: {
     const list = cropsOf(code);
     if (picked) list.sort(([a], [b]) => (a === picked ? -1 : b === picked ? 1 : 0));
     const di = target.closest('[data-fmd]')?.getAttribute('data-fmd');
-    const d = di != null ? pickedPrice(code)?.dist?.[Number(di)] : undefined;
+    const sc = shadeCrop();
+    const d = di != null ? shadePrice(code)?.dist?.[Number(di)] : undefined;
     const html = `<button type="button" class="pop__close" aria-label="${esc(t('close', lang))}">×</button>
       <div class="pop__chips">${data.sample ? '<span class="badge-sample">SAMPLE</span>' : ''}<span>${esc(S.layer)}</span><span>${esc(S.chip)}</span></div>
       <h3>${esc(st ? st.name.en : code)}</h3>
-      ${d && picked ? `<p class="pop__place">${esc(`${d[0]} ${S.district}: ${crop(picked).name} ${rupees(d[1], lang)}${S.perQ} from ${d[2]} ${d[2] === 1 ? S.market : S.markets}`)}</p>` : ''}
+      ${d && sc ? `<p class="pop__place">${esc(`${d[0]} ${S.district}: ${crop(sc).name} ${rupees(d[1], lang)}${S.perQ} from ${d[2]} ${d[2] === 1 ? S.market : S.markets}`)}</p>` : ''}
       <p class="pop__place">₹${esc(S.perQ)} · ${list.length} ${esc(list.length === 1 ? S.crop : S.crops)}</p>
       ${list.length ? `<ul class="fm-list">${list.map((c) => cropRow(data!, code, c, lang)).join('')}</ul>` : `<p>${esc(S.noData)}</p>`}
       <p class="pop__note">${data.sample ? `${esc(S.sampleNote)} ` : ''}${esc(noteText(data))}</p>

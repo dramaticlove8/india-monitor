@@ -159,7 +159,7 @@ export function activeLayerCount(): number {
  * switched on last), so the fills never stack into a muddy patchwork; the others keep their
  * markers, cards and keys. Official warning areas (weather, floods, alerts) always show.
  */
-export const AREA_LAYERS = ['density', 'air', 'elections', 'power', 'internet', 'business']; // business news layer: its RBI state shading joins the one-area-colour rule
+export const AREA_LAYERS = ['density', 'air', 'elections', 'power', 'internet', 'business', 'farming']; // business news layer: its RBI state shading joins the one-area-colour rule; farming: crop price shading
 const areaOrder: string[] = AREA_LAYERS.filter((id) => layerOn[id]);
 
 /** The area-colour layer that shows its colours now, or null. */
