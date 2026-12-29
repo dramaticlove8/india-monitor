@@ -251,8 +251,8 @@ const PAGES: Record<string, Info> = {
             url: 'https://earthquake.usgs.gov/earthquakes/',
             terms: 'https://www.usgs.gov/information-policies-and-instructions/copyrights-and-credits',
             what: {
-              en: 'Earthquakes in and around India from the last 7 days: M3+ inside India, M4.5+ around it. Public domain.',
-              hi: 'भारत और आसपास पिछले 7 दिनों के भूकंप: भारत के अंदर तीव्रता 3 या ज़्यादा, आसपास 4.5 या ज़्यादा। पब्लिक डोमेन।',
+              en: 'Earthquakes in and around India from the last 30 days (visitors pick 1, 3, 7, 15 or 30): M3+ inside India, M4.5+ around it. Public domain.',
+              hi: 'Earthquakes in and around India from the last 30 days (visitors pick 1, 3, 7, 15 or 30): M3+ inside India, M4.5+ around it. Public domain.',
             },
           },
         ],

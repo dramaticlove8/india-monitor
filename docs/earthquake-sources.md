@@ -12,12 +12,12 @@ Last checked: 28 December 2026.
 
 Notes on USGS:
 - The feed page says GeoJSON "is intended to be used as a programatic interface for applications": https://earthquake.usgs.gov/earthquakes/feed/v1.0/geojson.php
-- USGS also has a search API (FDSN event service, https://earthquake.usgs.gov/fdsnws/event/1/) that can ask for a box around India. Its own page says automated applications should use the real-time GeoJSON feeds whenever possible. So the job reads the ready-made week feeds and cuts the box out itself.
+- USGS also has a search API (FDSN event service, https://earthquake.usgs.gov/fdsnws/event/1/) that can ask for a box around India. Its own page says automated applications should use the real-time GeoJSON feeds whenever possible. So the job reads a ready-made feed and cuts the box out itself. Since 29 Dec 2026 it reads the 30-day feed (`2.5_month.geojson`, about 1.7 MB; test read with the user's OK: 2,440 quakes worldwide, 41 in the box, 21 kept).
 - Each quake has fields `mag`, `place`, `time`, `url` (the official event page), `net` (the network that reported it) and the position as [longitude, latitude, depth in km].
 - The feed page links to a "Feed Life Cycle Policy" (`/earthquakes/feed/policy.php`), but that page returns "404 Not Found" today. No rule on how often to read was found. Reading once every 30 minutes is far slower than the feeds change (every minute).
 - No user sign-up, no key.
 - Times in the feed are UTC; the site shows them in IST.
-- Small quakes inside India: the `2.5_week` feed lists quakes of magnitude 2.5 and up, but USGS records fewer small quakes in India than India's own network does. So some small Indian quakes may be missing. The legend will say "Source: USGS".
+- Small quakes inside India: the `2.5_week` and `2.5_month` feeds list quakes of magnitude 2.5 and up, but USGS records fewer small quakes in India than India's own network does. So some small Indian quakes may be missing. The legend will say "Source: USGS".
 
 ## Not usable without permission
 
@@ -27,7 +27,15 @@ Notes on USGS:
 
 What we can do with NCS:
 - **Link to it.** Its linking policy allows links without prior permission, but asks us to tell NCS about the link, and its pages must open in a new window, never inside a frame on our site. (Its Hyperlink Policy page also says "prior permission is required" for hyperlinks, so it disagrees with itself here too.)
-- **Ask by email.** The website's contact is the web information manager named at the bottom of seismo.gov.in. If NCS agrees in writing, NCS becomes the first source for quakes inside India (rule 6: official first). This is the user's decision; nothing has been sent.
+- **Ask by email.** The website's contact is the web information manager named at the bottom of seismo.gov.in. A draft is in `docs/ncs-permission-email.md` (not sent). If NCS agrees in writing, NCS becomes the first source for quakes inside India (rule 6: official first). This is the user's decision; nothing has been sent.
+
+## Tsunami information: INCOIS (checked 29 December 2026)
+
+| Source | What it offers | Terms found |
+|---|---|---|
+| **INCOIS** (Indian National Centre for Ocean Information Services, Ministry of Earth Sciences), Indian Tsunami Early Warning System, https://tsunami.incois.gov.in/TEWS/ | India's official tsunami warning centre. The page shows "Tsunami Updates" (on 29 Dec 2026: "No Tsunami.") and links to an "API/RSS Feeds" file: `https://tsunami.incois.gov.in/itews/DSSProducts/OPR/past90days.json` (quakes INCOIS assessed in the last 90 days, with its tsunami bulletins). | INCOIS's Disclaimer page (https://incois.gov.in/site/disclaimer.jsp): "Reproducing the material published in this website for commercial purpose is not permitted, unless and otherwise permission is obtained from the competent authority." It also says INCOIS is not responsible for losses from using the information. The TEWS page footer says "Copyright Reserved INCOIS@2018". No other terms page was found; tsunami.incois.gov.in has no robots.txt (404). |
+
+Verdict: **usable for a non-commercial site with credit**, like our other non-commercial sources (BBC, Cloudflare Radar). INCOIS offers the file itself as an "API/RSS Feeds" link. If India Monitor ever becomes commercial, INCOIS's written permission is needed. Bulletins must be shown exactly as issued, never re-worded, because they are official warnings. Nothing has been downloaded yet: a test read needs the user's OK.
 
 ## Not checked
 

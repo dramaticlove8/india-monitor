@@ -62,17 +62,31 @@ export function loadQuakes(): Promise<QuakesData> {
   return quakesFile;
 }
 
-export type QuakeAge = 'hour' | 'day' | 'week';
+export type QuakeAge = 'hour' | 'day' | 'week' | 'older';
 const HOUR = 3600_000;
 
 export function quakeAge(q: Quake, now = Date.now()): QuakeAge {
   const ms = now - new Date(q.time).getTime();
-  return ms < HOUR ? 'hour' : ms < 24 * HOUR ? 'day' : 'week';
+  return ms < HOUR ? 'hour' : ms < 24 * HOUR ? 'day' : ms < 7 * 24 * HOUR ? 'week' : 'older';
 }
 
-/** Quakes still inside the file's window (the site may be opened long after the job ran). */
-export function currentQuakes(d: QuakesData, now = Date.now()): Quake[] {
-  const since = now - d.days * 24 * HOUR;
+/** The periods a visitor can pick in the map key, in days. 7 is the default. */
+export const QUAKE_PERIODS = [1, 3, 7, 15, 30] as const;
+let period = 7;
+/** The period picked in the map key (kept while the page is open). */
+export function quakePeriod(): number {
+  return period;
+}
+export function setQuakePeriod(days: number): void {
+  if ((QUAKE_PERIODS as readonly number[]).includes(days)) period = days;
+}
+
+/**
+ * Quakes inside the chosen period and the file's own window (the site may be opened
+ * long after the job ran; older files hold only 7 days).
+ */
+export function currentQuakes(d: QuakesData, now = Date.now(), days = period): Quake[] {
+  const since = now - Math.min(days, d.days) * 24 * HOUR;
   return d.quakes.filter((q) => new Date(q.time).getTime() >= since);
 }
 
@@ -81,7 +95,7 @@ export function quakeR(mag: number): number {
   return Math.max(2.5, 2 + 2.4 * (mag - 2.5));
 }
 
-const AGE_KEY: Record<QuakeAge, StringKey> = { hour: 'eqAgeHour', day: 'eqAgeDay', week: 'eqAgeWeek' };
+const AGE_KEY: Record<QuakeAge, StringKey> = { hour: 'eqAgeHour', day: 'eqAgeDay', week: 'eqAgeWeek', older: 'eqAgeOlder' };
 
 const mag1 = (m: number) => m.toFixed(1);
 
@@ -120,11 +134,12 @@ export function quakeStatus(list: Quake[], lang: Lang): string {
 /** "25 min ago" / "3 h ago" / "2 days ago". */
 function ago(iso: string, lang: Lang, now = Date.now()): string {
   const mins = Math.max(1, Math.round((now - new Date(iso).getTime()) / 60000));
-  if (mins < 60) return lang === 'hi' ? `${mins} मिनट पहले` : `${mins} min ago`;
+  void lang; // English only (rule 12)
+  if (mins < 60) return `${mins} min ago`;
   const h = Math.floor(mins / 60);
-  if (h < 24) return lang === 'hi' ? `${h} घंटे पहले` : `${h} h ago`;
+  if (h < 24) return `${h} h ago`;
   const d = Math.floor(h / 24);
-  return lang === 'hi' ? `${d} दिन पहले` : `${d} day${d === 1 ? '' : 's'} ago`;
+  return `${d} day${d === 1 ? '' : 's'} ago`;
 }
 
 /** One quake circle. data-eq = index in the list given to liveMap. */
@@ -169,17 +184,29 @@ export function quakePop(q: Quake, data: QuakesData, lang: Lang): string {
     <p class="pop__note">${esc(credit(data, lang))}</p>`;
 }
 
+/** Period buttons in the key: 1, 3, 7, 15, 30 days. Periods longer than the file holds are disabled. */
+function periodButtons(lang: Lang, maxDays: number): string {
+  const label = (n: number) => (n === 1 ? t('eqPeriodDay', lang) : t('eqPeriodDays', lang).replace('{n}', String(n)));
+  return `<div class="livemap__eqper" role="group" aria-label="${esc(t('eqPeriodLabel', lang))}">
+    <span class="livemap__wxrange">${esc(t('eqPeriodLabel', lang))}</span>
+    ${QUAKE_PERIODS.map((n) => `<button type="button" class="livemap__eqbtn" data-eq-days="${n}" aria-pressed="${n === period}"${n > maxDays ? ' disabled' : ''}>${esc(label(n))}</button>`).join('')}
+  </div>`;
+}
+
 /** Key under the map while the layer is on. */
-export function quakesLegend(lang: Lang, minMag = { india: 3, around: 4.5 }): string {
+export function quakesLegend(lang: Lang, minMag = { india: 3, around: 4.5 }, maxDays = 7): string {
   const size = (m: number) => {
     const r = quakeR(m);
     const box = Math.ceil(r + 2);
     return `<li><svg viewBox="${-box} ${-box} ${box * 2} ${box * 2}" style="width:${box * 2}px;height:${box * 2}px" aria-hidden="true"><circle class="lg-eq lg-eq--day" r="${r.toFixed(1)}"/><circle class="eq__dot" r="1.3"/></svg>${esc(t('eqMagShort', lang))} ${m}</li>`;
   };
   const age = (a: QuakeAge) => `<li><svg viewBox="-9 -9 18 18" style="width:16px;height:16px" aria-hidden="true"><circle class="lg-eq lg-eq--${a}" r="6"/><circle class="eq__dot" r="1.3"/></svg>${esc(t(AGE_KEY[a], lang))}</li>`;
-  const hint = t('eqHint', lang).replace('{india}', String(minMag.india)).replace('{around}', String(minMag.around));
+  const days = Math.min(period, maxDays);
+  const span = days === 1 ? t('eqAgeDay', lang) : t('eqLastDays', lang).replace('{n}', String(days));
+  const hint = `${span}: ${t('eqHint', lang).replace('{india}', String(minMag.india)).replace('{around}', String(minMag.around))}`;
   return `<span class="livemap__wxhead">${esc(t('eqLegend', lang))}</span>
-    <ul>${age('hour')}${age('day')}${age('week')}</ul>
+    ${periodButtons(lang, maxDays)}
+    <ul>${age('hour')}${age('day')}${days > 1 ? age('week') : ''}${days > 7 ? age('older') : ''}</ul>
     <ul>${size(3)}${size(5)}${size(7)}</ul>
     <p class="livemap__wxhint">${esc(hint)}</p>`;
 }
@@ -189,4 +216,43 @@ export function quakesSourceLine(data: QuakesData, shown: number, lang: Lang): s
   const old = Date.now() - new Date(data.generatedAt).getTime() > 3 * HOUR && !data.sample;
   const count = shown ? `${shown} ${t(shown === 1 ? 'eqCountOne' : 'eqCount', lang)}` : t('eqNone', lang);
   return `${data.sample ? '<span class="badge-sample">SAMPLE</span> ' : ''}${esc(t('eqLayer', lang))}: ${esc(count)} · ${link(data.source.home, credit(data, lang))} · ${esc(t('updated', lang))} ${esc(formatTime(data.generatedAt, lang))}${old ? ` · <b class="eq-old">${esc(t('eqOld', lang))}</b>` : ''} · ${link(NCS_URL, t('eqNcsList', lang))}`;
+}
+
+/**
+ * Earthquakes panel on a state page: quakes inside this state in the last 30 days
+ * (or as many days as the file holds), newest first. Stays hidden when there were none.
+ * stateDash.ts gives the empty <section data-sd-eq>; main.ts calls this after each render.
+ */
+export function fillQuakeStateDash(root: HTMLElement, lang: Lang): void {
+  const panel = root.querySelector<HTMLElement>('[data-sd-eq]');
+  const code = root.querySelector<HTMLElement>('[data-state-dash]')?.dataset.stateDash;
+  if (!panel || !code) return;
+  loadQuakes()
+    .then((d) => {
+      if (!panel.isConnected) return;
+      const days = Math.min(30, d.days);
+      const list = currentQuakes(d, Date.now(), days).filter((q) => q.state === code);
+      if (!list.length) return; // nothing to show: the panel stays hidden
+      const title = days === 30 ? t('eqSdTitle', lang) : `${t('eqLayer', lang)}, ${t('eqLastDays', lang).replace('{n}', String(days)).toLowerCase()}`;
+      const row = (q: Quake) => `<li class="eq-sd__row">
+          <svg viewBox="-10 -10 20 20" aria-hidden="true"><circle class="lg-eq lg-eq--${quakeAge(q)}" r="${Math.min(9, quakeR(q.mag)).toFixed(1)}"/><circle class="eq__dot" r="1.3"/></svg>
+          <b>${esc(t('eqMagShort', lang))} ${mag1(q.mag)}</b>
+          <span class="eq-sd__place" lang="en">${esc(q.place ?? '')}</span>
+          <span class="eq-sd__when">${esc(formatTime(q.time, lang))} · ${esc(ago(q.time, lang))}${q.felt ? ` · ${esc(t('eqFelt', lang).toLowerCase())}: ${q.felt}` : ''}</span>
+          ${q.url ? `<a href="${esc(safeUrl(q.url))}" target="_blank" rel="noopener noreferrer" aria-label="${esc(t('eqUsgsPage', lang))}">USGS ↗</a>` : ''}
+        </li>`;
+      panel.innerHTML = `
+        <header class="panel__head"><h2 id="sd-eq">${esc(title)}</h2>
+          <span class="wpanel__count">${d.sample ? '<span class="badge-sample">SAMPLE</span> ' : ''}${list.length}</span></header>
+        <div class="panel__body eq-sd">
+          <ul class="eq-sd__list">${list.map(row).join('')}</ul>
+          <p class="sdash__note">${esc(t('eqSdNote', lang).replace('{india}', String(d.minMag.india)))}</p>
+          <p class="sdash__src">${esc(credit(d, lang))} · ${esc(t('updated', lang))} ${esc(formatTime(d.generatedAt, lang))} · <a href="${esc(safeUrl(NCS_URL))}" target="_blank" rel="noopener noreferrer">${esc(t('eqNcsList', lang))} ↗</a></p>
+          <button type="button" class="wpanel__map" data-action="show-quakes" data-eq-period="${days}">${esc(t('eqSdMore', lang))} →</button>
+        </div>`;
+      // Open the map on the same period as the panel (main.ts then switches the layer on).
+      panel.querySelector('[data-eq-period]')!.addEventListener('click', () => setQuakePeriod(days));
+      panel.hidden = false;
+    })
+    .catch((err) => console.error(err));
 }

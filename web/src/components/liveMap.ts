@@ -38,7 +38,7 @@ import { createFarmingLayer, farmingShell } from './farmingLayer'; // farming la
 import { createHealthLayer, healthShell } from './healthLayer'; // health layer
 import { createFloodsLayer, floodsShell } from './floodsLayer'; // floods layer
 import { electionsShell, createElectionsLayer } from './electionsLayer'; // elections layer
-import { currentQuakes, loadQuakes, quakePop, quakeSvg, quakeTip, quakesLegend, quakesSourceLine, type Quake, type QuakesData } from './quakeLayer';
+import { currentQuakes, loadQuakes, quakePop, quakeSvg, quakeTip, quakesLegend, quakesSourceLine, setQuakePeriod, type Quake, type QuakesData } from './quakeLayer';
 
 // Interactive dark map of India, in the spirit of World Monitor.
 //  - clear state borders and a bold national outline
@@ -736,7 +736,7 @@ export async function mountLiveMap(
 
   // ---- earthquakes (quakeLayer.ts): earthquakes.json is fetched the first time the layer is switched on.
   // Older quakes are drawn first, so the newest sit on top. Redrawn every minute, so
-  // the age shading moves on and quakes older than 7 days drop off while the page stays open.
+  // the age shading moves on and quakes older than the chosen period drop off while the page stays open.
   let quakes: QuakesData | null = null;
   let quakeList: Quake[] = [];
   let quakeMarks: { el: SVGGElement; x: number; y: number }[] = [];
@@ -752,7 +752,13 @@ export async function mountLiveMap(
       const [x, y] = project(q.lon, q.lat);
       return { el: els[i], x, y };
     });
-    section.querySelector('.livemap__eqkey')!.innerHTML = quakesLegend(lang, quakes.minMag);
+    // The key is rewritten only when it changes, so a focused period button keeps its focus.
+    const keyEl = section.querySelector<HTMLElement>('.livemap__eqkey')!;
+    const keyHtml = quakesLegend(lang, quakes.minMag, quakes.days);
+    if (keyEl.dataset.html !== keyHtml) {
+      keyEl.innerHTML = keyHtml;
+      keyEl.dataset.html = keyHtml;
+    }
     section.querySelector('.livemap__eqsrc')!.innerHTML = quakesSourceLine(quakes, quakeList.length, lang);
     scheduleUpdate();
   }
@@ -771,6 +777,15 @@ export async function mountLiveMap(
         section.querySelector('.livemap__eqsrc')!.textContent = t('eqLoadError', lang);
       });
   }
+  // Period buttons in the key (1, 3, 7, 15, 30 days).
+  section.querySelector('.livemap__eqkey')!.addEventListener('click', (e) => {
+    const btn = (e.target as Element).closest<HTMLButtonElement>('[data-eq-days]');
+    if (!btn || btn.disabled) return;
+    setQuakePeriod(Number(btn.dataset.eqDays));
+    clearActive();
+    drawQuakes();
+    section.querySelector<HTMLButtonElement>(`.livemap__eqkey [data-eq-days="${btn.dataset.eqDays}"]`)?.focus();
+  });
   const quakeTimer = window.setInterval(() => {
     if (!section.isConnected) return window.clearInterval(quakeTimer);
     drawQuakes();

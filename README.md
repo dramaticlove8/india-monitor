@@ -309,13 +309,14 @@ Switch on **Air quality** in the map's Layers panel. Each CPCB monitoring statio
 
 ## Earthquakes layer
 
-Switch on **Earthquakes** in the map's Layers panel (group "Weather and environment"). Circles show quakes from the **last 7 days**: magnitude 3 and up inside India, 4.5 and up in the box around it (0–42° N, 60–100° E: neighbours and seas).
+Switch on **Earthquakes** in the map's Layers panel (group "Weather and environment"). Circles show quakes from the **last 7 days** by default; buttons in the key switch to 1, 3, 15 or 30 days. Magnitude 3 and up inside India, 4.5 and up in the box around it (0–42° N, 60–100° E: neighbours and seas).
 
-- **Bigger circle = stronger quake.** Colour shows age: bright and pulsing = last hour, half-filled = last 24 hours, faint with a dashed edge = last 7 days. The map redraws every minute, so the shading moves on while the page stays open.
+- **Bigger circle = stronger quake.** Colour shows age: bright and pulsing = last hour, half-filled = last 24 hours, faint with a dashed edge = 1 to 7 days ago, outline only = 8 to 30 days ago. The map redraws every minute, so the shading moves on while the page stays open.
 - **Tap a circle** for magnitude, the state from our own map (or "Outside India"), the place exactly as USGS words it, time in IST, depth, whether USGS has reviewed it, how many people sent USGS a "Did You Feel It?" report and the shaking level (when USGS has them), and links to the official USGS event page and India's own NCS list.
 - "Inside India" is decided by our own India outline (`india-states.topo.json`), never by the USGS place text, which may name another country for areas on India's official map. The card shows both, labelled.
+- **State pages:** a state that had quakes in the last 30 days gets an "Earthquakes, last 30 days" panel (magnitude, USGS place, time, felt reports, USGS link, and a button that opens the map on 30 days).
 - **Status bar:** a real quake of magnitude 5 or more inside India in the last 24 hours also shows as one line under the top bar ("M5.0 earthquake · Himachal Pradesh · 3 h ago · See on map →"). SAMPLE data never shows there.
-- Data: `web/public/data/earthquakes.json`, written by `pipeline/earthquakes.mjs` from the USGS `2.5_week.geojson` feed (public domain). First live run: 28 Dec 2026, 6 quakes kept. India's National Center for Seismology is only linked: its terms disagree with each other and it has no feed (`docs/earthquake-sources.md`).
+- Data: `web/public/data/earthquakes.json`, written by `pipeline/earthquakes.mjs` from the USGS `2.5_month.geojson` feed (public domain; the 7-day feed until 29 Dec 2026). First live run: 28 Dec 2026, 6 quakes kept. India's National Center for Seismology is only linked: its terms disagree with each other and it has no feed (`docs/earthquake-sources.md`; a draft permission email is in `docs/ncs-permission-email.md`, not sent). INCOIS tsunami bulletins: terms checked, not used yet.
 
 ## Forest and farm fires layer
 

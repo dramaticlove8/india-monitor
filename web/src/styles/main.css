@@ -494,7 +494,7 @@ a { color: inherit; }
 /* State page block: capital weather, districts map, the state's warnings */
 .sdash { display: grid; gap: 1rem; margin: 0 0 1.25rem; }
 @media (min-width: 900px) {
-  .sdash { grid-template-columns: 1fr 1fr; grid-template-areas: "map wx" "map warn" "farm air" "farm gas" "farm og" "farm pp" "farm ."; grid-template-rows: auto auto auto auto auto auto 1fr; align-items: start; } /* "pp": power mix panel; "farm": farming panel, left column under the districts map */
+  .sdash { grid-template-columns: 1fr 1fr; grid-template-areas: "map wx" "map warn" "farm air" "farm gas" "farm og" "farm pp" "farm eq"; grid-template-rows: auto auto auto auto auto auto 1fr; align-items: start; } /* "pp": power mix panel; "farm": farming panel, left column under the districts map */
   .sdash__map { grid-area: map; }
   .sdash__wx { grid-area: wx; }
   .sdash__warn { grid-area: warn; }
@@ -503,8 +503,9 @@ a { color: inherit; }
   .sdash__og { grid-area: og; } /* oil & gas fields panel */
   .sdash__pp { grid-area: pp; } /* power plants: power mix panel */
   .sdash__farm { grid-area: farm; } /* farming panel: left column, under the districts map */
+  .sdash__eq { grid-area: eq; } /* earthquakes panel (quakeLayer.ts) */
 }
-@media (max-width: 899px) { .sdash--calm .sdash__warn { order: 3; } .sdash__air { order: 4; } .sdash__gas { order: 5; } .sdash__og { order: 5; } .sdash__pp { order: 6; } .sdash__farm { order: 7; } }
+@media (max-width: 899px) { .sdash--calm .sdash__warn { order: 3; } .sdash__air { order: 4; } .sdash__gas { order: 5; } .sdash__og { order: 5; } .sdash__pp { order: 6; } .sdash__farm { order: 7; } .sdash__eq { order: 8; } }
 .sdwx { display: flex; align-items: center; gap: 0.75rem; margin-bottom: 0.75rem; }
 .sdwx__icon { width: 40px; height: 40px; flex: none; }
 .sdwx__city { margin: 0; font-weight: 700; }
@@ -863,6 +864,26 @@ a { color: inherit; }
 .livemap__eqkey { display: contents; }
 .livemap__eq .livemap__eqkey svg { width: auto; height: auto; }
 .eq-old { color: #f59e0b; }
+.eq--older .eq__c, .lg-eq--older { fill: none; stroke: rgb(251 113 133 / 45%); stroke-dasharray: 1.2 1.8; }
+.livemap__eqper { flex-basis: 100%; display: flex; flex-wrap: wrap; align-items: center; gap: 0.35rem; margin: 0.15rem 0; }
+.livemap__eqbtn {
+  font: inherit; font-size: 0.8rem; font-weight: 600; color: #e5e5e5; background: #1c1c1c;
+  border: 1px solid #3a3a3a; border-radius: 999px; padding: 0.3rem 0.7rem; min-height: 32px; cursor: pointer;
+}
+.livemap__eqbtn[aria-pressed="true"] { background: #881337; border-color: #f43f5e; color: #ffffff; }
+.livemap__eqbtn:disabled { opacity: 0.4; cursor: not-allowed; }
+.livemap__eqbtn:focus-visible { outline: 2px solid #ffffff; outline-offset: 2px; }
+:root[data-theme="light"] .livemap__eqbtn:not([aria-pressed="true"]) { background: #f3f4f6; border-color: #d1d5db; color: #111111; }
+:root[data-theme="light"] .livemap__eqbtn:focus-visible { outline-color: #111111; }
+/* Earthquakes panel on state pages (quakeLayer.ts fillQuakeStateDash) */
+.eq-sd__list { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.45rem; }
+.eq-sd__row { display: grid; grid-template-columns: 20px auto 1fr auto; align-items: center; gap: 0.2rem 0.5rem; font-size: 0.88rem; }
+.eq-sd__row svg { width: 20px; height: 20px; grid-row: span 2; }
+.eq-sd__row b { color: var(--quake); }
+.eq-sd__place { min-width: 0; overflow-wrap: anywhere; }
+.eq-sd__when { grid-column: 2 / 4; color: var(--muted); font-size: 0.8rem; }
+:root[data-theme="light"] .eq-sd__row .lg-eq { stroke: var(--quake); }
+.eq-sd__row a { grid-column: 4; grid-row: 1 / span 2; font-size: 0.8rem; white-space: nowrap; }
 @media (prefers-reduced-motion: reduce) { .eq__pulse { animation: none; opacity: 0.6; } }
 .livemap__wxwarn { flex-basis: 100%; display: flex; flex-wrap: wrap; align-items: center; gap: 0.3rem 1rem; }
 .livemap__wxwarn[hidden] { display: none; }

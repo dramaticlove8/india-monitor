@@ -6,7 +6,7 @@
 //
 // Source (terms checked on its own pages, 28 Dec 2026; full notes in docs/earthquake-sources.md):
 //   - U.S. Geological Survey (USGS) real-time GeoJSON feed, quakes of magnitude 2.5 and up
-//     in the last 7 days, updated every minute. "USGS-authored or produced data and
+//     in the last 30 days, updated every minute. "USGS-authored or produced data and
 //     information are considered to be in the U.S. Public Domain"; USGS asks for credit
 //     (usgs.gov/information-policies-and-instructions/copyrights-and-credits).
 //     USGS says automated applications should use these feeds rather than its search API.
@@ -14,7 +14,7 @@
 //     and it has no feed. We only link to its page.
 //
 // What it does, step by step:
-//   1. Reads the one week feed (one request, with a User-Agent that names this project).
+//   1. Reads the one 30-day feed (one request, with a User-Agent that names this project).
 //   2. Keeps quakes inside the box 0–42° N, 60–100° E (India and its neighbours and seas).
 //   3. Decides "inside India" with the site's own India outline (india-states.topo.json,
 //      India's official boundaries), not with the feed's place text, and notes the state.
@@ -30,10 +30,10 @@ import { readFileSync, writeFileSync } from 'node:fs';
 
 const ROOT = new URL('../', import.meta.url);
 const USER_AGENT = 'IndiaMonitor-earthquakes/0.1 (+https://github.com/dramaticlove8/india-monitor)';
-const FEED_URL = 'https://earthquake.usgs.gov/earthquakes/feed/v1.0/summary/2.5_week.geojson';
+const FEED_URL = 'https://earthquake.usgs.gov/earthquakes/feed/v1.0/summary/2.5_month.geojson';
 const BOX = { west: 60, south: 0, east: 100, north: 42 };
 const MIN_MAG = { india: 3, around: 4.5 };
-const KEEP_DAYS = 7;
+const KEEP_DAYS = 30; // the map lets visitors pick 1, 3, 7, 15 or 30 days
 
 const SOURCE = {
   name: 'U.S. Geological Survey',

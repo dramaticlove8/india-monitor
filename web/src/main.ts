@@ -14,6 +14,7 @@ import { fillGasStateDash } from './components/gasRoutesLayer'; // gas pipelines
 import { fillOilGasStateDash } from './components/oilGasLayer'; // oil & gas fields panel on state pages
 import { fillPowerStateDash } from './components/powerPlantsLayer'; // power plants: power mix panel on state pages
 import { fillFarmingStateDash } from './components/farmingLayer'; // farming panel on state pages
+import { fillQuakeStateDash } from './components/quakeLayer'; // earthquakes panel on state pages
 import { topBar } from './components/topBar';
 import { loadData } from './data/load';
 import { esc } from './lib/html';
@@ -63,6 +64,7 @@ function render(): void {
   fillOilGasStateDash(root, lang); // oil & gas fields panel on state pages
   fillPowerStateDash(root, lang); // power plants: power mix panel on state pages
   fillFarmingStateDash(root, lang); // farming panel (mandi crop prices) on state pages
+  fillQuakeStateDash(root, lang); // earthquakes panel on state pages
 
   const mapEl = root.querySelector<HTMLElement>('#india-map');
   if (mapEl) {
