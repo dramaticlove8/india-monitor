@@ -1,4 +1,5 @@
-// Fuel and food prices in the four metro cities (Delhi, Mumbai, Kolkata, Chennai).
+// Fuel and food prices: petrol and diesel in the four metro cities (Delhi, Mumbai, Kolkata,
+// Chennai); onion, tomato and potato there and in 11 more big cities.
 //
 //  - Petrol and diesel: PPAC (Petroleum Planning & Analysis Cell, Ministry of Petroleum
 //    and Natural Gas), "Retail Selling Price (RSP) of Petrol and Diesel in Metro Cities".
@@ -12,7 +13,7 @@
 // Terms and credit: docs/price-sources.md
 //
 //   node pipeline/prices.mjs [--key-file <file>] [--out <file>] [--force]
-//   node pipeline/prices.mjs --offline-pdf <metro.pdf> [--offline-mandi <dir> | --shared <mandi-records.json>] [--out <file>]
+//   node pipeline/prices.mjs --offline-pdf <metro.pdf> [--offline-mandi <dir> | --shared <mandi-records.json> [--any-age]] [--out <file>]
 //
 // The data.gov.in key comes ONLY from the DATA_GOV_IN_KEY environment variable (a GitHub
 // Actions secret) or from a --key-file holding a line DATA_GOV_IN_KEY=... (keep it out of git).
@@ -26,6 +27,15 @@
 //    three: one filtered request per city district (state + district, at most 200 rows), a city's
 //    next district only while a vegetable is still missing (4-7 requests).
 // If one source fails, its last values are kept (with their own dates) and the other is still updated.
+//
+// Also written, from the same data (no extra requests):
+//  - fuel.history: each metro's petrol and diesel price on each day it changed (plus the first and
+//    newest day), from the same PPAC PDF (it lists about the last four months, every day), joined
+//    with last run's history so it keeps growing;
+//  - food.history: each city's modal price per vegetable per day, kept HISTORY_DAYS days, built up
+//    run by run (Agmarknet's dataset only holds the latest days);
+//  - food.india: the all-India typical price (median of all reporting mandis' modal prices) per
+//    vegetable, from the farming job's shared rows (all states), with its own history.
 
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { pdfRows, pdfText } from './pdf-text.mjs';
@@ -56,18 +66,43 @@ const offlineMandi = opt('--offline-mandi');
 const force = args.includes('--force') || !!offlinePdf;
 const now = Date.now();
 
-/** The four metros, in PPAC's column order. `markets`: the main wholesale mandis, best first. */
+/**
+ * The four metros (metro: true, in PPAC's column order) and 11 more big cities with vegetable prices
+ * only. `markets`: the main wholesale mandis, best first. `strict`: only those markets (never another
+ * market of the district, which may be a far-off town). The other cities' markets were chosen from
+ * the rows of 28 Dec 2026 (docs/price-sources.md). Lucknow, Patna, Thiruvananthapuram, Bhubaneswar
+ * and Chandigarh had no main-market rows that day, so they are not listed. Kochi is left out: its
+ * Ernakulam markets reported prices several times the wholesale level (potato ₹66 a kg against an
+ * all-India ₹14), so they look like retail markets, not mandis.
+ */
 const CITIES = [
-  { id: 'delhi', st: 'DL', name: { en: 'Delhi', hi: 'दिल्ली' }, lat: 28.6139, lon: 77.209, state: 'NCT of Delhi', districts: ['Delhi'], markets: [/azadpur/i, /keshopur/i, /gazipur|shahdara/i] },
-  { id: 'mumbai', st: 'MH', name: { en: 'Mumbai', hi: 'मुंबई' }, lat: 19.076, lon: 72.8777, state: 'Maharashtra', districts: ['Mumbai', 'Thane'], markets: [/vashi|mumbai/i] },
+  { id: 'delhi', metro: true, st: 'DL', name: { en: 'Delhi', hi: 'Delhi' }, lat: 28.6139, lon: 77.209, state: 'NCT of Delhi', districts: ['Delhi'], markets: [/azadpur/i, /keshopur/i, /gazipur|shahdara/i] },
+  { id: 'mumbai', metro: true, st: 'MH', name: { en: 'Mumbai', hi: 'Mumbai' }, lat: 19.076, lon: 72.8777, state: 'Maharashtra', districts: ['Mumbai', 'Thane'], markets: [/vashi|mumbai/i] },
   // Chennai's wholesale market (Koyambedu) does not report to Agmarknet (checked 28 Dec 2026), so
   // Chennai uses farmers' markets (Uzhavar Sandhai) INSIDE the city only (strict: no other market in
   // those districts): Ambattur (Thiruvallur district), then Pallavaram, Nanganallur, Medavakkam,
   // Jameenrayapettai (Chengalpet district). The card says these are farmers' markets, not mandis.
-  { id: 'chennai', st: 'TN', name: { en: 'Chennai', hi: 'चेन्नई' }, lat: 13.0827, lon: 80.2707, state: 'Tamil Nadu', districts: ['Chennai', 'Thiruvallur', 'Chengalpet'], strict: true,
+  { id: 'chennai', metro: true, st: 'TN', name: { en: 'Chennai', hi: 'Chennai' }, lat: 13.0827, lon: 80.2707, state: 'Tamil Nadu', districts: ['Chennai', 'Thiruvallur', 'Chengalpet'], strict: true,
     markets: [/koyambedu/i, /^chennai/i, /ambattur/i, /pallavaram/i, /nanganallur/i, /medavakkam/i, /jameenrayapettai/i] },
-  { id: 'kolkata', st: 'WB', name: { en: 'Kolkata', hi: 'कोलकाता' }, lat: 22.5726, lon: 88.3639, state: 'West Bengal', districts: ['Kolkata'], markets: [/bara bazar|posta/i, /sealdah|koley/i] },
+  { id: 'kolkata', metro: true, st: 'WB', name: { en: 'Kolkata', hi: 'Kolkata' }, lat: 22.5726, lon: 88.3639, state: 'West Bengal', districts: ['Kolkata'], markets: [/bara bazar|posta/i, /sealdah|koley/i] },
+  // Vegetables only (PPAC's daily table covers the four metros).
+  { id: 'bengaluru', st: 'KA', name: { en: 'Bengaluru', hi: 'Bengaluru' }, lat: 12.9716, lon: 77.5946, state: 'Karnataka', districts: ['Bengaluru'], strict: true, markets: [/^bengaluru apmc/i, /binny mill/i] },
+  { id: 'hyderabad', st: 'TG', name: { en: 'Hyderabad', hi: 'Hyderabad' }, lat: 17.385, lon: 78.4867, state: 'Telangana', districts: ['Hyderabad'], strict: true, markets: [/bowenpally/i, /gudimalkapur/i, /mahboob manison/i] },
+  { id: 'ahmedabad', st: 'GJ', name: { en: 'Ahmedabad', hi: 'Ahmedabad' }, lat: 23.0225, lon: 72.5714, state: 'Gujarat', districts: ['Ahmedabad'], strict: true, markets: [/^ahmedabad\(chimanbhai/i, /^ahmedabad/i] },
+  { id: 'pune', st: 'MH', name: { en: 'Pune', hi: 'Pune' }, lat: 18.5204, lon: 73.8567, state: 'Maharashtra', districts: ['Pune'], strict: true, markets: [/^pune\(manjri/i, /^pune\(/i] },
+  { id: 'nagpur', st: 'MH', name: { en: 'Nagpur', hi: 'Nagpur' }, lat: 21.1458, lon: 79.0882, state: 'Maharashtra', districts: ['Nagpur'], strict: true, markets: [/^apmc nagpur/i] },
+  { id: 'jaipur', st: 'RJ', name: { en: 'Jaipur', hi: 'Jaipur' }, lat: 26.9124, lon: 75.7873, state: 'Rajasthan', districts: ['Jaipur'], strict: true, markets: [/^jaipur \(f&v\)/i] },
+  { id: 'indore', st: 'MP', name: { en: 'Indore', hi: 'Indore' }, lat: 22.7196, lon: 75.8577, state: 'Madhya Pradesh', districts: ['Indore'], strict: true, markets: [/^indore/i] },
+  { id: 'bhopal', st: 'MP', name: { en: 'Bhopal', hi: 'Bhopal' }, lat: 23.2599, lon: 77.4126, state: 'Madhya Pradesh', districts: ['Bhopal'], strict: true, markets: [/^bhopal/i] },
+  { id: 'guwahati', st: 'AS', name: { en: 'Guwahati', hi: 'Guwahati' }, lat: 26.1445, lon: 91.7362, state: 'Assam', districts: ['Kamrup', 'Kamrup Metro'], strict: true, markets: [/pamohi|garchuk/i] },
+  { id: 'dehradun', st: 'UK', name: { en: 'Dehradun', hi: 'Dehradun' }, lat: 30.3165, lon: 78.0322, state: 'Uttarakhand', districts: ['Dehradoon', 'Dehradun'], strict: true, markets: [/^dehra?doo?n apmc/i] },
+  { id: 'jammu', st: 'JK', name: { en: 'Jammu', hi: 'Jammu' }, lat: 32.7266, lon: 74.857, state: 'Jammu and Kashmir', districts: ['Jammu'], strict: true, markets: [/narwal/i] },
 ];
+const METROS = CITIES.filter((c) => c.metro);
+/** Days of vegetable price history kept in prices.json. */
+const HISTORY_DAYS = 60;
+/** All-India typical price: only when at least this many mandis reported that day. */
+const INDIA_MIN_MARKETS = 20;
 /** Commodities, as Agmarknet names them exactly ("Onion Green" is a different one). */
 const FOODS = [
   ['onion', 'Onion'],
@@ -100,6 +135,27 @@ const price = (s) => {
   return Number.isFinite(n) && n > 30 && n < 300 ? n : null; // rupees per litre; anything else is a misread
 };
 
+/** [date, petrol, diesel] points, oldest first → the first, the last, and each day either price changed. */
+function squeeze(pts) {
+  const out = [];
+  pts.forEach((p, k) => {
+    const q = out.at(-1);
+    if (!q || k === pts.length - 1 || q[1] !== p[1] || q[2] !== p[2]) out.push(p);
+  });
+  return out;
+}
+/** Joins last run's fuel history with this PDF's: the PDF covers about four months, the file keeps all. */
+function mergeFuelHistory(fuel, prev) {
+  if (!fuel?.history) return fuel;
+  for (const h of fuel.history) {
+    const before = prev?.history?.find((x) => x.id === h.id)?.points ?? [];
+    const first = h.points[0]?.[0] ?? '9999';
+    h.points = squeeze([...before.filter(([d]) => d < first), ...h.points]);
+  }
+  fuel.since = fuel.history.map((h) => h.points[0]?.[0]).filter(Boolean).sort()[0] ?? fuel.since;
+  return fuel;
+}
+
 /** Reads PPAC's metro table: the newest day, and for each city the day the price last changed. */
 export function readMetroPdf(buf) {
   const pages = pdfText(buf);
@@ -125,7 +181,10 @@ export function readMetroPdf(buf) {
   const last = days[0];
   const notes = pages.at(-1).map((x) => x.s).join(' ');
   const forIoc = /RSP of Petrol\/Diesel is for IOC/i.test(notes);
-  const cities = CITIES.map((c, i) => {
+  // Each metro's price history, oldest first: the first day, every day a price changed, the newest day.
+  const asc = [...days].reverse();
+  const history = METROS.map((c, i) => ({ id: c.id, points: squeeze(asc.map((d) => [d.date, d.petrol[i], d.diesel[i]])) }));
+  const cities = METROS.map((c, i) => {
     // The first older day with another price: the price "changed on" the day after it.
     const since = (kind) => {
       const k = days.findIndex((d) => d[kind][i] !== last[kind][i]);
@@ -133,7 +192,7 @@ export function readMetroPdf(buf) {
     };
     return { id: c.id, petrol: last.petrol[i], diesel: last.diesel[i], petrolChange: since('petrol'), dieselChange: since('diesel') };
   });
-  return { date: last.date, posted, forIoc, cities };
+  return { date: last.date, posted, forIoc, cities, history, since: asc[0].date };
 }
 
 async function get(url, as = 'text') {
@@ -143,7 +202,7 @@ async function get(url, as = 'text') {
 }
 
 async function readFuel() {
-  if (offlinePdf) return { ...readMetroPdf(readFileSync(offlinePdf)), pdfUrl: null, readAt: new Date(now).toISOString() };
+  if (offlinePdf) return mergeFuelHistory({ ...readMetroPdf(readFileSync(offlinePdf)), pdfUrl: null, readAt: new Date(now).toISOString() }, old?.fuel);
   const html = await get(PPAC_PAGE);
   const m = /href="(https:\/\/ppac\.gov\.in\/uploads\/page-images\/[\w.-]*DailyPriceMSHSD_Metro[\w.-]*\.pdf)"/i.exec(html);
   if (!m) throw new Error('PPAC: link to the daily metro PDF not found on the page');
@@ -155,7 +214,7 @@ async function readFuel() {
   }
   const buf = await get(pdfUrl, 'buffer');
   console.log(`PPAC: read ${pdfUrl} (${Math.round(buf.length / 1024)} KB)`);
-  return { ...readMetroPdf(buf), pdfUrl, readAt: new Date(now).toISOString() };
+  return mergeFuelHistory({ ...readMetroPdf(buf), pdfUrl, readAt: new Date(now).toISOString() }, old?.fuel);
 }
 
 // ---------- food (Agmarknet on data.gov.in)
@@ -180,6 +239,41 @@ const rupees = (v) => {
   return Number.isFinite(n) && n > 0 && n < 100000 ? n : null; // per quintal
 };
 
+const median = (a) => {
+  const v = [...a].sort((x, y) => x - y);
+  const m = v.length >> 1;
+  return v.length % 2 ? v[m] : (v[m - 1] + v[m]) / 2;
+};
+
+/**
+ * All-India typical price per vegetable: on the newest day with at least INDIA_MIN_MARKETS mandis,
+ * the median of the mandis' modal prices (a mandi with several varieties counts once, with its own
+ * middle value). Only from the shared rows, which cover every state.
+ */
+function indiaTypical(records) {
+  const out = {};
+  for (const [id, name] of FOODS) {
+    const byDay = new Map();
+    for (const r of records) {
+      if (String(r.commodity).trim() !== name) continue;
+      const date = mandiDate(r.arrival_date);
+      const modal = rupees(r.modal_price);
+      if (!date || !modal) continue;
+      const key = `${String(r.state).trim()}|${String(r.district).trim()}|${String(r.market).trim()}`;
+      if (!byDay.has(date)) byDay.set(date, new Map());
+      const m = byDay.get(date);
+      if (!m.has(key)) m.set(key, []);
+      m.get(key).push(modal);
+    }
+    const dates = [...byDay.keys()].sort().reverse();
+    const date = dates.find((d) => byDay.get(d).size >= INDIA_MIN_MARKETS);
+    if (!date) continue;
+    const perMarket = [...byDay.get(date).values()].map(median);
+    out[id] = { date, modal: Math.round(median(perMarket)), markets: perMarket.length, states: new Set([...byDay.get(date).keys()].map((k) => k.split('|')[0])).size };
+  }
+  return out;
+}
+
 /** Picks, for one city, each food's record at its main mandi (else another mandi in the city). */
 function pickFoods(city, records) {
   const out = {};
@@ -197,15 +291,22 @@ function pickFoods(city, records) {
     if (!rows.length) continue;
     rows.sort((a, b) => b.date.localeCompare(a.date) || rank(a) - rank(b));
     const best = rows.filter((x) => x.date === rows[0].date).sort((a, b) => rank(a) - rank(b))[0];
+    // A market can report several varieties the same day: one price for the market, the middle
+    // of their modal prices, with the lowest min and highest max.
+    const same = rows.filter((x) => x.date === best.date && String(x.r.market).trim() === String(best.r.market).trim());
+    const varieties = [...new Set(same.map((x) => String(x.r.variety ?? '').trim()).filter(Boolean))];
+    const mins = same.map((x) => x.min).filter((v) => v != null);
+    const maxs = same.map((x) => x.max).filter((v) => v != null);
     out[id] = {
       market: String(best.r.market).trim(),
       district: String(best.r.district).trim(),
-      variety: String(best.r.variety ?? '').trim() || undefined,
-      grade: String(best.r.grade ?? '').trim() || undefined,
+      variety: varieties.length === 1 ? varieties[0] : undefined,
+      varieties: varieties.length > 1 ? varieties.length : undefined,
+      grade: same.length === 1 ? String(best.r.grade ?? '').trim() || undefined : undefined,
       date: best.date,
-      min: best.min,
-      max: best.max,
-      modal: best.modal,
+      min: mins.length ? Math.min(...mins) : null,
+      max: maxs.length ? Math.max(...maxs) : null,
+      modal: Math.round(median(same.map((x) => x.modal))),
       mainMandi: rank(best) < city.markets.length,
       // Uzhavar Sandhai: Tamil Nadu's farmers' markets (farmers sell direct), not wholesale mandis.
       farmersMarket: /uzhavar\s*sandhai/i.test(best.r.market) || undefined,
@@ -233,7 +334,8 @@ function sharedRows() {
     return null;
   }
   const hours = (now - Date.parse(d.readAt)) / 3600e3;
-  if (!(hours >= 0 && hours < SHARED_MAX_HOURS)) {
+  // --any-age: tests with an older saved file (its real read time is still shown).
+  if (!args.includes('--any-age') && !(hours >= 0 && hours < SHARED_MAX_HOURS)) {
     console.log(`Shared mandi rows are ${hours.toFixed(1)} h old: asking data.gov.in.`);
     return null;
   }
@@ -254,13 +356,14 @@ async function readFood() {
       const rows = shared.records.filter((r) => String(r.state).trim() === c.state);
       return { id: c.id, items: pickFoods(c, rows) };
     });
-    return { cities, readAt: shared.readAt, from: 'shared' };
+    return { cities, india: indiaTypical(shared.records), readAt: shared.readAt, from: 'shared' };
   }
-  // 2. Our own small filtered requests.
+  // 2. Our own small filtered requests: the four metros only (the other cities keep their last
+  //    values for up to MANDI_MAX_DAYS days, and come back with the next shared rows).
   const key = offlineMandi ? null : apiKey();
   if (!offlineMandi && !key) throw new Error('DATA_GOV_IN_KEY is not set: food prices not read');
   const cities = [];
-  for (const c of CITIES) {
+  for (const c of METROS) {
     let records = [];
     for (const district of c.districts) {
       let d;
@@ -286,9 +389,14 @@ async function readFood() {
   return { cities, readAt: new Date(now).toISOString(), from: offlineMandi ? 'offline' : 'own' };
 }
 
-/** Keeps last run's food item when a mandi did not report today (and it is not too old). */
+/**
+ * Keeps last run's food item when a mandi did not report today (and it is not too old), the last
+ * all-India price when this run could not work one out, and adds today's prices to the history.
+ */
 function mergeFood(food, prev) {
-  const cutoff = new Date(now - MANDI_MAX_DAYS * 86400e3).toISOString().slice(0, 10);
+  const isoDay = (ms) => new Date(ms + 5.5 * 3600e3).toISOString().slice(0, 10);
+  const cutoff = isoDay(now - MANDI_MAX_DAYS * 86400e3);
+  food.cities = CITIES.map((c) => food.cities.find((x) => x.id === c.id) ?? { id: c.id, items: {} });
   for (const c of food.cities) {
     const p = prev?.cities?.find((x) => x.id === c.id);
     for (const [id] of FOODS) {
@@ -297,6 +405,30 @@ function mergeFood(food, prev) {
       if (c.items[id] && c.items[id].date < cutoff) delete c.items[id];
     }
   }
+  food.india ??= {};
+  for (const [id] of FOODS) {
+    const keep = prev?.india?.[id];
+    if (!food.india[id] && keep && keep.date >= cutoff) food.india[id] = keep;
+  }
+  // History: { cityId | 'india': { onion: [[date, modal], ...] } }, one value per day, oldest first.
+  const histCut = isoDay(now - HISTORY_DAYS * 86400e3);
+  const history = structuredClone(prev?.history ?? {});
+  const put = (key, id, it) => {
+    if (!it) return;
+    history[key] ??= {};
+    const list = (history[key][id] ??= []);
+    const i = list.findIndex(([d]) => d === it.date);
+    if (i >= 0) list[i] = [it.date, it.modal];
+    else list.push([it.date, it.modal]);
+    list.sort((a, b) => a[0].localeCompare(b[0]));
+  };
+  for (const c of food.cities) for (const [id] of FOODS) put(c.id, id, c.items[id]);
+  for (const [id] of FOODS) put('india', id, food.india[id]);
+  for (const key of Object.keys(history)) {
+    if (key !== 'india' && !CITIES.some((c) => c.id === key)) delete history[key];
+    else for (const id of Object.keys(history[key] ?? {})) history[key][id] = history[key][id].filter(([d]) => d >= histCut);
+  }
+  food.history = history;
   return food;
 }
 
@@ -346,7 +478,7 @@ const result = {
   sample: false,
   generatedAt: new Date(now).toISOString(),
   sources: SOURCES,
-  cities: CITIES.map(({ id, st, name, lat, lon }) => ({ id, st, name, lat, lon })),
+  cities: CITIES.map(({ id, st, name, lat, lon, metro }) => ({ id, st, name, lat, lon, metro: !!metro })),
   fuel,
   food,
 };

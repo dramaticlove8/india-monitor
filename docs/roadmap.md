@@ -153,10 +153,12 @@ Follows the build plan in the project draft. Tick items as they are done.
 - [x] Fuel and food prices layer (PPAC; Agmarknet on data.gov.in, GODL; terms in `docs/price-sources.md`)
   - [x] Sources checked: PPAC metro table (free reproduction with credit; prices at IOCL outlets), Agmarknet daily mandi prices (GODL); DoCA Price Monitoring Cell not used (needs emailed permission)
   - [x] Job `pipeline/prices.mjs` with our own PDF reader `pipeline/pdf-text.mjs`: 4-metro petrol/diesel + onion, tomato, potato at the main mandis; skips when read under 6 h ago; first live run 28 Dec 2026
-  - [x] Map: orange price tags (P / D in ₹ a litre) at the 4 metros, small ₹ tag where crowded, tap card with vegetables in ₹ a kg, key, credits, English and Hindi
+  - [x] Map: orange price tags (P / D in ₹ a litre) at the 4 metros, small ₹ tag where crowded, tap card with vegetables in ₹ a kg, key, credits (English only since 29 Dec 2026)
   - [x] Chennai: Koyambedu is not in the Agmarknet data; Chennai uses farmers' markets (Uzhavar Sandhai) inside the city (Ambattur, then Pallavaram, Nanganallur, Medavakkam, Jameenrayapettai), clearly labelled (owner's choice, 28 Dec 2026)
   - [x] Vegetables read from the farming job's shared raw rows (`pipeline/.cache/mandi-records.json`), own requests only as a fallback, so data.gov.in is not asked twice (owner's choice, 28 Dec 2026)
-  - [ ] Later: more cities; DoCA retail prices only with emailed permission
+  - [x] Improvements (29 Dec 2026, no new requests): price history (fuel from PPAC's PDF, vegetables built up run by run) with small charts and the change over a week; 11 more cities with vegetable prices; all-India typical price; red tag for a jump of 30%+ in a week; one price per market across varieties; "no report that day" notes; when and how the prices were read; English-only text (rule 12)
+  - [ ] LPG cylinder and CNG prices (PPAC; needs the owner's OK to download)
+  - [ ] Retail food prices: DoCA's Price Monitoring Cell only with emailed permission (the owner's decision)
 - [x] Elections layer (28 Dec 2026)
   - [x] Sources checked (`docs/election-sources.md`): ECI (facts with credit and link; no reuse policy beyond its app terms), PIB (free with credit, for checking dates only); data.gov.in has no assembly results; TCPD/Lok Dhaba unreachable, not used
   - [x] `pipeline/elections.mjs` (every 3 hours): assembly terms, announced poll schedules and bye-elections from ECI's own data feed

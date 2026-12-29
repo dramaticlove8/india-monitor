@@ -1,6 +1,6 @@
 {
  "sample": false,
- "generatedAt": "2026-12-28T16:26:26.627Z",
+ "generatedAt": "2026-12-29T16:48:55.318Z",
  "sources": {
   "fuel": {
    "name": "Petroleum Planning & Analysis Cell (PPAC), Ministry of Petroleum and Natural Gas, Government of India",
@@ -28,7 +28,8 @@
     "hi": "दिल्ली"
    },
    "lat": 28.6139,
-   "lon": 77.209
+   "lon": 77.209,
+   "metro": true
   },
   {
    "id": "mumbai",
@@ -38,7 +39,8 @@
     "hi": "मुंबई"
    },
    "lat": 19.076,
-   "lon": 72.8777
+   "lon": 72.8777,
+   "metro": true
   },
   {
    "id": "chennai",
@@ -48,7 +50,8 @@
     "hi": "चेन्नई"
    },
    "lat": 13.0827,
-   "lon": 80.2707
+   "lon": 80.2707,
+   "metro": true
   },
   {
    "id": "kolkata",
@@ -58,7 +61,129 @@
     "hi": "कोलकाता"
    },
    "lat": 22.5726,
-   "lon": 88.3639
+   "lon": 88.3639,
+   "metro": true
+  },
+  {
+   "id": "bengaluru",
+   "st": "KA",
+   "name": {
+    "en": "Bengaluru",
+    "hi": "Bengaluru"
+   },
+   "lat": 12.9716,
+   "lon": 77.5946,
+   "metro": false
+  },
+  {
+   "id": "hyderabad",
+   "st": "TG",
+   "name": {
+    "en": "Hyderabad",
+    "hi": "Hyderabad"
+   },
+   "lat": 17.385,
+   "lon": 78.4867,
+   "metro": false
+  },
+  {
+   "id": "ahmedabad",
+   "st": "GJ",
+   "name": {
+    "en": "Ahmedabad",
+    "hi": "Ahmedabad"
+   },
+   "lat": 23.0225,
+   "lon": 72.5714,
+   "metro": false
+  },
+  {
+   "id": "pune",
+   "st": "MH",
+   "name": {
+    "en": "Pune",
+    "hi": "Pune"
+   },
+   "lat": 18.5204,
+   "lon": 73.8567,
+   "metro": false
+  },
+  {
+   "id": "nagpur",
+   "st": "MH",
+   "name": {
+    "en": "Nagpur",
+    "hi": "Nagpur"
+   },
+   "lat": 21.1458,
+   "lon": 79.0882,
+   "metro": false
+  },
+  {
+   "id": "jaipur",
+   "st": "RJ",
+   "name": {
+    "en": "Jaipur",
+    "hi": "Jaipur"
+   },
+   "lat": 26.9124,
+   "lon": 75.7873,
+   "metro": false
+  },
+  {
+   "id": "indore",
+   "st": "MP",
+   "name": {
+    "en": "Indore",
+    "hi": "Indore"
+   },
+   "lat": 22.7196,
+   "lon": 75.8577,
+   "metro": false
+  },
+  {
+   "id": "bhopal",
+   "st": "MP",
+   "name": {
+    "en": "Bhopal",
+    "hi": "Bhopal"
+   },
+   "lat": 23.2599,
+   "lon": 77.4126,
+   "metro": false
+  },
+  {
+   "id": "guwahati",
+   "st": "AS",
+   "name": {
+    "en": "Guwahati",
+    "hi": "Guwahati"
+   },
+   "lat": 26.1445,
+   "lon": 91.7362,
+   "metro": false
+  },
+  {
+   "id": "dehradun",
+   "st": "UK",
+   "name": {
+    "en": "Dehradun",
+    "hi": "Dehradun"
+   },
+   "lat": 30.3165,
+   "lon": 78.0322,
+   "metro": false
+  },
+  {
+   "id": "jammu",
+   "st": "JK",
+   "name": {
+    "en": "Jammu",
+    "hi": "Jammu"
+   },
+   "lat": 32.7266,
+   "lon": 74.857,
+   "metro": false
   }
  ],
  "fuel": {
@@ -111,8 +236,71 @@
     }
    }
   ],
+  "history": [
+   {
+    "id": "delhi",
+    "points": [
+     [
+      "2026-08-19",
+      102.12,
+      95.2
+     ],
+     [
+      "2026-12-28",
+      102.12,
+      95.2
+     ]
+    ]
+   },
+   {
+    "id": "mumbai",
+    "points": [
+     [
+      "2026-08-19",
+      111.21,
+      97.83
+     ],
+     [
+      "2026-12-28",
+      111.21,
+      97.83
+     ]
+    ]
+   },
+   {
+    "id": "chennai",
+    "points": [
+     [
+      "2026-08-19",
+      107.77,
+      99.55
+     ],
+     [
+      "2026-12-28",
+      107.77,
+      99.55
+     ]
+    ]
+   },
+   {
+    "id": "kolkata",
+    "points": [
+     [
+      "2026-08-19",
+      113.51,
+      99.82
+     ],
+     [
+      "2026-12-28",
+      113.51,
+      99.82
+     ]
+    ]
+   }
+  ],
+  "since": "2026-08-19",
   "pdfUrl": null,
-  "readAt": "2026-12-28T16:26:26.627Z"
+  "readAt": "2026-12-29T16:48:55.318Z"
  },
  "food": {
   "cities": [
@@ -261,18 +449,715 @@
      "potato": {
       "market": "Bara Bazar (Posta Bazar) APMC",
       "district": "Kolkata",
-      "variety": "Jyoti",
-      "grade": "FAQ",
+      "varieties": 2,
       "date": "2026-12-28",
       "min": 1200,
-      "max": 1280,
-      "modal": 1250,
+      "max": 1400,
+      "modal": 1305,
+      "mainMandi": true
+     }
+    }
+   },
+   {
+    "id": "bengaluru",
+    "items": {
+     "onion": {
+      "market": "Bengaluru APMC",
+      "district": "Bengaluru",
+      "varieties": 4,
+      "date": "2026-12-28",
+      "min": 800,
+      "max": 3000,
+      "modal": 2000,
+      "mainMandi": true
+     },
+     "tomato": {
+      "market": "Binny Mill (FF&V) Bengaluru APMC",
+      "district": "Bengaluru",
+      "variety": "Tomato",
+      "grade": "Local",
+      "date": "2026-12-28",
+      "min": 1900,
+      "max": 2300,
+      "modal": 2100,
+      "mainMandi": true
+     },
+     "potato": {
+      "market": "Bengaluru APMC",
+      "district": "Bengaluru",
+      "varieties": 2,
+      "date": "2026-12-28",
+      "min": 1600,
+      "max": 3400,
+      "modal": 2400,
+      "mainMandi": true
+     }
+    }
+   },
+   {
+    "id": "hyderabad",
+    "items": {
+     "onion": {
+      "market": "Gudimalkapur APMC",
+      "district": "Hyderabad",
+      "variety": "Onion",
+      "grade": "Grade B",
+      "date": "2026-12-28",
+      "min": 500,
+      "max": 2500,
+      "modal": 1200,
+      "mainMandi": true
+     },
+     "tomato": {
+      "market": "Bowenpally APMC",
+      "district": "Hyderabad",
+      "variety": "Deshi",
+      "grade": "FAQ",
+      "date": "2026-12-28",
+      "min": 400,
+      "max": 1200,
+      "modal": 1000,
+      "mainMandi": true
+     },
+     "potato": {
+      "market": "Bowenpally APMC",
+      "district": "Hyderabad",
+      "varieties": 2,
+      "date": "2026-12-28",
+      "min": 500,
+      "max": 1800,
+      "modal": 1200,
+      "mainMandi": true
+     }
+    }
+   },
+   {
+    "id": "ahmedabad",
+    "items": {
+     "onion": {
+      "market": "Ahmedabad(Chimanbhai Patal Market Vasana) APMC",
+      "district": "Ahmedabad",
+      "varieties": 2,
+      "date": "2026-12-28",
+      "min": 1200,
+      "max": 2500,
+      "modal": 2025,
+      "mainMandi": true
+     },
+     "tomato": {
+      "market": "Ahmedabad APMC",
+      "district": "Ahmedabad",
+      "variety": "Other",
+      "grade": "FAQ",
+      "date": "2026-12-28",
+      "min": 500,
+      "max": 1500,
+      "modal": 1300,
+      "mainMandi": true
+     },
+     "potato": {
+      "market": "Ahmedabad(Chimanbhai Patal Market Vasana) APMC",
+      "district": "Ahmedabad",
+      "varieties": 4,
+      "date": "2026-12-28",
+      "min": 400,
+      "max": 2000,
+      "modal": 1400,
+      "mainMandi": true
+     }
+    }
+   },
+   {
+    "id": "pune",
+    "items": {
+     "onion": {
+      "market": "Pune(Manjri)",
+      "district": "Pune",
+      "variety": "Local",
+      "grade": "Local",
+      "date": "2026-12-28",
+      "min": 1500,
+      "max": 3000,
+      "modal": 2000,
+      "mainMandi": true
+     },
+     "tomato": {
+      "market": "Pune(Manjri)",
+      "district": "Pune",
+      "variety": "Other",
+      "grade": "Local",
+      "date": "2026-12-28",
+      "min": 1000,
+      "max": 2500,
+      "modal": 2000,
+      "mainMandi": true
+     },
+     "potato": {
+      "market": "Pune(Manjri)",
+      "district": "Pune",
+      "variety": "Other",
+      "grade": "Local",
+      "date": "2026-12-28",
+      "min": 1400,
+      "max": 1700,
+      "modal": 1600,
+      "mainMandi": true
+     }
+    }
+   },
+   {
+    "id": "nagpur",
+    "items": {
+     "onion": {
+      "market": "APMC Nagpur",
+      "district": "Nagpur",
+      "varieties": 2,
+      "date": "2026-12-28",
+      "min": 1500,
+      "max": 3000,
+      "modal": 2500,
+      "mainMandi": true
+     },
+     "tomato": {
+      "market": "APMC Nagpur",
+      "district": "Nagpur",
+      "varieties": 2,
+      "date": "2026-12-28",
+      "min": 400,
+      "max": 1800,
+      "modal": 1325,
+      "mainMandi": true
+     },
+     "potato": {
+      "market": "APMC Nagpur",
+      "district": "Nagpur",
+      "variety": "Local",
+      "grade": "Local",
+      "date": "2026-12-28",
+      "min": 700,
+      "max": 1000,
+      "modal": 925,
+      "mainMandi": true
+     }
+    }
+   },
+   {
+    "id": "jaipur",
+    "items": {
+     "onion": {
+      "market": "Jaipur (F&V) APMC",
+      "district": "Jaipur",
+      "variety": "Other",
+      "grade": "FAQ",
+      "date": "2026-12-28",
+      "min": 1000,
+      "max": 1800,
+      "modal": 1400,
+      "mainMandi": true
+     },
+     "tomato": {
+      "market": "Jaipur (F&V) APMC",
+      "district": "Jaipur",
+      "variety": "Other",
+      "grade": "FAQ",
+      "date": "2026-12-28",
+      "min": 400,
+      "max": 1200,
+      "modal": 800,
+      "mainMandi": true
+     },
+     "potato": {
+      "market": "Jaipur (F&V) APMC",
+      "district": "Jaipur",
+      "variety": "Other",
+      "grade": "FAQ",
+      "date": "2026-12-28",
+      "min": 200,
+      "max": 1100,
+      "modal": 650,
+      "mainMandi": true
+     }
+    }
+   },
+   {
+    "id": "indore",
+    "items": {
+     "onion": {
+      "market": "Indore APMC",
+      "district": "Indore",
+      "varieties": 2,
+      "date": "2026-12-28",
+      "min": 564,
+      "max": 1965,
+      "modal": 1559,
+      "mainMandi": true
+     },
+     "tomato": {
+      "market": "Indore(F&V) APMC",
+      "district": "Indore",
+      "variety": "Tomato",
+      "grade": "Local",
+      "date": "2026-12-28",
+      "min": 400,
+      "max": 1400,
+      "modal": 1000,
+      "mainMandi": true
+     },
+     "potato": {
+      "market": "Indore APMC",
+      "district": "Indore",
+      "variety": "Local",
+      "date": "2026-12-28",
+      "min": 468,
+      "max": 1395,
+      "modal": 1245,
+      "mainMandi": true
+     }
+    }
+   },
+   {
+    "id": "bhopal",
+    "items": {
+     "onion": {
+      "market": "Bhopal APMC",
+      "district": "Bhopal",
+      "variety": "Onion",
+      "grade": "FAQ",
+      "date": "2026-12-28",
+      "min": 300,
+      "max": 3100,
+      "modal": 800,
+      "mainMandi": true
+     }
+    }
+   },
+   {
+    "id": "guwahati",
+    "items": {
+     "onion": {
+      "market": "Pamohi(Garchuk) APMC",
+      "district": "Kamrup",
+      "varieties": 2,
+      "date": "2026-12-28",
+      "min": 2800,
+      "max": 3600,
+      "modal": 2950,
+      "mainMandi": true
+     },
+     "tomato": {
+      "market": "Pamohi(Garchuk) APMC",
+      "district": "Kamrup",
+      "variety": "Local",
+      "grade": "FAQ",
+      "date": "2026-12-28",
+      "min": 1600,
+      "max": 2500,
+      "modal": 1800,
+      "mainMandi": true
+     },
+     "potato": {
+      "market": "Pamohi(Garchuk) APMC",
+      "district": "Kamrup",
+      "varieties": 4,
+      "date": "2026-12-28",
+      "min": 900,
+      "max": 2200,
+      "modal": 1400,
+      "mainMandi": true
+     }
+    }
+   },
+   {
+    "id": "dehradun",
+    "items": {
+     "onion": {
+      "market": "Dehradoon APMC",
+      "district": "Dehradoon",
+      "variety": "Nasik",
+      "grade": "FAQ",
+      "date": "2026-12-28",
+      "min": 1150,
+      "max": 1800,
+      "modal": 1500,
+      "mainMandi": true
+     },
+     "potato": {
+      "market": "Dehradoon APMC",
+      "district": "Dehradoon",
+      "variety": "Other",
+      "grade": "Grade B",
+      "date": "2026-12-28",
+      "min": 450,
+      "max": 800,
+      "modal": 600,
+      "mainMandi": true
+     }
+    }
+   },
+   {
+    "id": "jammu",
+    "items": {
+     "onion": {
+      "market": "MAC F&V Market Narwal Jammu",
+      "district": "Jammu",
+      "variety": "Onion",
+      "grade": "FAQ",
+      "date": "2026-12-28",
+      "min": 2400,
+      "max": 2600,
+      "modal": 2500,
+      "mainMandi": true
+     },
+     "tomato": {
+      "market": "MAC F&V Market Narwal Jammu",
+      "district": "Jammu",
+      "variety": "Tomato",
+      "grade": "FAQ",
+      "date": "2026-12-28",
+      "min": 1800,
+      "max": 2200,
+      "modal": 2000,
+      "mainMandi": true
+     },
+     "potato": {
+      "market": "MAC F&V Market Narwal Jammu",
+      "district": "Jammu",
+      "variety": "Potato",
+      "grade": "FAQ",
+      "date": "2026-12-28",
+      "min": 800,
+      "max": 1200,
+      "modal": 1000,
       "mainMandi": true
      }
     }
    }
   ],
+  "india": {
+   "onion": {
+    "date": "2026-12-28",
+    "modal": 3000,
+    "markets": 491,
+    "states": 24
+   },
+   "tomato": {
+    "date": "2026-12-28",
+    "modal": 1800,
+    "markets": 533,
+    "states": 22
+   },
+   "potato": {
+    "date": "2026-12-28",
+    "modal": 1400,
+    "markets": 482,
+    "states": 24
+   }
+  },
   "readAt": "2026-12-28T15:44:02.645Z",
-  "from": "shared"
+  "from": "shared",
+  "history": {
+   "delhi": {
+    "onion": [
+     [
+      "2026-12-28",
+      1844
+     ]
+    ],
+    "tomato": [
+     [
+      "2026-12-28",
+      1750
+     ]
+    ],
+    "potato": [
+     [
+      "2026-12-28",
+      700
+     ]
+    ]
+   },
+   "mumbai": {
+    "onion": [
+     [
+      "2026-12-28",
+      1650
+     ]
+    ],
+    "tomato": [
+     [
+      "2026-12-28",
+      1800
+     ]
+    ],
+    "potato": [
+     [
+      "2026-12-28",
+      1050
+     ]
+    ]
+   },
+   "chennai": {
+    "onion": [
+     [
+      "2026-12-28",
+      5000
+     ]
+    ],
+    "tomato": [
+     [
+      "2026-12-28",
+      3000
+     ]
+    ],
+    "potato": [
+     [
+      "2026-12-28",
+      4000
+     ]
+    ]
+   },
+   "kolkata": {
+    "onion": [
+     [
+      "2026-12-28",
+      2250
+     ]
+    ],
+    "tomato": [
+     [
+      "2026-12-28",
+      2800
+     ]
+    ],
+    "potato": [
+     [
+      "2026-12-28",
+      1305
+     ]
+    ]
+   },
+   "bengaluru": {
+    "onion": [
+     [
+      "2026-12-28",
+      2000
+     ]
+    ],
+    "tomato": [
+     [
+      "2026-12-28",
+      2100
+     ]
+    ],
+    "potato": [
+     [
+      "2026-12-28",
+      2400
+     ]
+    ]
+   },
+   "hyderabad": {
+    "onion": [
+     [
+      "2026-12-28",
+      1200
+     ]
+    ],
+    "tomato": [
+     [
+      "2026-12-28",
+      1000
+     ]
+    ],
+    "potato": [
+     [
+      "2026-12-28",
+      1200
+     ]
+    ]
+   },
+   "ahmedabad": {
+    "onion": [
+     [
+      "2026-12-28",
+      2025
+     ]
+    ],
+    "tomato": [
+     [
+      "2026-12-28",
+      1300
+     ]
+    ],
+    "potato": [
+     [
+      "2026-12-28",
+      1400
+     ]
+    ]
+   },
+   "pune": {
+    "onion": [
+     [
+      "2026-12-28",
+      2000
+     ]
+    ],
+    "tomato": [
+     [
+      "2026-12-28",
+      2000
+     ]
+    ],
+    "potato": [
+     [
+      "2026-12-28",
+      1600
+     ]
+    ]
+   },
+   "nagpur": {
+    "onion": [
+     [
+      "2026-12-28",
+      2500
+     ]
+    ],
+    "tomato": [
+     [
+      "2026-12-28",
+      1325
+     ]
+    ],
+    "potato": [
+     [
+      "2026-12-28",
+      925
+     ]
+    ]
+   },
+   "jaipur": {
+    "onion": [
+     [
+      "2026-12-28",
+      1400
+     ]
+    ],
+    "tomato": [
+     [
+      "2026-12-28",
+      800
+     ]
+    ],
+    "potato": [
+     [
+      "2026-12-28",
+      650
+     ]
+    ]
+   },
+   "indore": {
+    "onion": [
+     [
+      "2026-12-28",
+      1559
+     ]
+    ],
+    "tomato": [
+     [
+      "2026-12-28",
+      1000
+     ]
+    ],
+    "potato": [
+     [
+      "2026-12-28",
+      1245
+     ]
+    ]
+   },
+   "bhopal": {
+    "onion": [
+     [
+      "2026-12-28",
+      800
+     ]
+    ]
+   },
+   "guwahati": {
+    "onion": [
+     [
+      "2026-12-28",
+      2950
+     ]
+    ],
+    "tomato": [
+     [
+      "2026-12-28",
+      1800
+     ]
+    ],
+    "potato": [
+     [
+      "2026-12-28",
+      1400
+     ]
+    ]
+   },
+   "dehradun": {
+    "onion": [
+     [
+      "2026-12-28",
+      1500
+     ]
+    ],
+    "potato": [
+     [
+      "2026-12-28",
+      600
+     ]
+    ]
+   },
+   "jammu": {
+    "onion": [
+     [
+      "2026-12-28",
+      2500
+     ]
+    ],
+    "tomato": [
+     [
+      "2026-12-28",
+      2000
+     ]
+    ],
+    "potato": [
+     [
+      "2026-12-28",
+      1000
+     ]
+    ]
+   },
+   "india": {
+    "onion": [
+     [
+      "2026-12-28",
+      3000
+     ]
+    ],
+    "tomato": [
+     [
+      "2026-12-28",
+      1800
+     ]
+    ],
+    "potato": [
+     [
+      "2026-12-28",
+      1400
+     ]
+    ]
+   }
+  }
  }
 }

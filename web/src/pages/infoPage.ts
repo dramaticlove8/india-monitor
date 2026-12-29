@@ -125,7 +125,7 @@ const PAGES: Record<string, Info> = {
       },
       // ---- Fuel and food prices layer (PPAC; Agmarknet on data.gov.in, GODL credit)
       {
-        heading: { en: 'Fuel and food prices', hi: 'ईंधन और खाने के दाम' },
+        heading: { en: 'Fuel and food prices', hi: 'Fuel and food prices' },
         items: [
           {
             name: 'Petroleum Planning & Analysis Cell (PPAC), Ministry of Petroleum and Natural Gas',
@@ -133,7 +133,7 @@ const PAGES: Record<string, Info> = {
             terms: 'https://ppac.gov.in/terms-conditions',
             what: {
               en: 'Petrol and diesel prices in Delhi, Mumbai, Chennai and Kolkata from PPAC’s daily table “Retail Selling Price (RSP) of Petrol and Diesel in Metro Cities”, read at most every 6 hours. The prices are those at Indian Oil (IOCL) outlets, as PPAC’s table says; other companies’ pumps may differ a little. Reproduced free of charge with credit, as PPAC’s terms allow.',
-              hi: 'दिल्ली, मुंबई, चेन्नई और कोलकाता में पेट्रोल और डीज़ल के दाम, PPAC की रोज़ की तालिका “Retail Selling Price (RSP) of Petrol and Diesel in Metro Cities” से, अधिकतम हर 6 घंटे में पढ़े जाते हैं। ये इंडियन ऑयल (IOCL) के पंपों के दाम हैं, जैसा PPAC की तालिका में लिखा है; दूसरी कंपनियों के पंपों पर दाम थोड़ा अलग हो सकता है। PPAC की शर्तों के अनुसार श्रेय के साथ मुफ़्त में दिखाए जाते हैं।',
+              hi: 'Petrol and diesel prices in Delhi, Mumbai, Chennai and Kolkata from PPAC’s daily table “Retail Selling Price (RSP) of Petrol and Diesel in Metro Cities”, read at most every 6 hours. The prices are those at Indian Oil (IOCL) outlets, as PPAC’s table says; other companies’ pumps may differ a little. Reproduced free of charge with credit, as PPAC’s terms allow.',
             },
           },
           {
@@ -141,8 +141,8 @@ const PAGES: Record<string, Info> = {
             url: 'https://www.data.gov.in/resource/current-daily-price-various-commodities-various-markets-mandi',
             terms: 'https://www.data.gov.in/Godl',
             what: {
-              en: 'Onion, tomato and potato prices at the main wholesale mandi of each metro city; for Chennai, whose wholesale market is not in the data, at farmers’ markets (Uzhavar Sandhai) inside the city, labelled as such. Credit: Agmarknet, Directorate of Marketing & Inspection, Ministry of Agriculture and Farmers Welfare, Current Daily Price of Various Commodities from Various Markets (Mandi), Open Government Data Platform India, https://www.data.gov.in/resource/current-daily-price-various-commodities-various-markets-mandi. Published under the Government Open Data License – India: https://www.data.gov.in/Godl. Wholesale prices, not shop prices; given per quintal and shown per kg by India Monitor. Agmarknet and data.gov.in do not endorse India Monitor. DoCA’s retail price data (Price Monitoring Cell) is not used: it needs permission asked by email.',
-              hi: 'हर महानगर की मुख्य थोक मंडी में प्याज़, टमाटर और आलू के दाम; चेन्नई का थोक बाज़ार डेटा में नहीं है, इसलिए वहां शहर के अंदर के किसान बाज़ारों (Uzhavar Sandhai) के दाम, साफ़ लिखकर। श्रेय: Agmarknet, Directorate of Marketing & Inspection, Ministry of Agriculture and Farmers Welfare, Current Daily Price of Various Commodities from Various Markets (Mandi), Open Government Data Platform India, https://www.data.gov.in/resource/current-daily-price-various-commodities-various-markets-mandi। Government Open Data License – India के तहत प्रकाशित: https://www.data.gov.in/Godl। ये थोक दाम हैं, दुकान के नहीं; प्रति क्विंटल दिए जाते हैं और इंडिया मॉनिटर इन्हें प्रति किलो दिखाता है। Agmarknet और data.gov.in इंडिया मॉनिटर का समर्थन नहीं करते। DoCA के खुदरा दाम (Price Monitoring Cell) इस्तेमाल नहीं होते: उनके लिए ईमेल से अनुमति लेनी होती है।',
+              en: 'Onion, tomato and potato prices at the main wholesale mandi of the four metros and 11 more big cities (Bengaluru, Hyderabad, Ahmedabad, Pune, Nagpur, Jaipur, Indore, Bhopal, Guwahati, Dehradun, Jammu), with the change over about a week and an all-India typical price (the middle of all reporting mandis’ modal prices, worked out by India Monitor); for Chennai, whose wholesale market is not in the data, at farmers’ markets (Uzhavar Sandhai) inside the city, labelled as such. Credit: Agmarknet, Directorate of Marketing & Inspection, Ministry of Agriculture and Farmers Welfare, Current Daily Price of Various Commodities from Various Markets (Mandi), Open Government Data Platform India, https://www.data.gov.in/resource/current-daily-price-various-commodities-various-markets-mandi. Published under the Government Open Data License – India: https://www.data.gov.in/Godl. Wholesale prices, not shop prices; given per quintal and shown per kg by India Monitor. Agmarknet and data.gov.in do not endorse India Monitor. DoCA’s retail price data (Price Monitoring Cell) is not used: it needs permission asked by email.',
+              hi: 'Onion, tomato and potato prices at the main wholesale mandi of the four metros and 11 more big cities (Bengaluru, Hyderabad, Ahmedabad, Pune, Nagpur, Jaipur, Indore, Bhopal, Guwahati, Dehradun, Jammu), with the change over about a week and an all-India typical price (the middle of all reporting mandis’ modal prices, worked out by India Monitor); for Chennai, whose wholesale market is not in the data, at farmers’ markets (Uzhavar Sandhai) inside the city, labelled as such. Credit: Agmarknet, Directorate of Marketing & Inspection, Ministry of Agriculture and Farmers Welfare, Current Daily Price of Various Commodities from Various Markets (Mandi), Open Government Data Platform India, https://www.data.gov.in/resource/current-daily-price-various-commodities-various-markets-mandi. Published under the Government Open Data License – India: https://www.data.gov.in/Godl. Wholesale prices, not shop prices; given per quintal and shown per kg by India Monitor. Agmarknet and data.gov.in do not endorse India Monitor. DoCA’s retail price data (Price Monitoring Cell) is not used: it needs permission asked by email.',
             },
           },
         ],
@@ -604,7 +604,7 @@ const PAGES: Record<string, Info> = {
           {
             name: 'Price sources: terms and credit',
             url: `${REPO}/blob/main/docs/price-sources.md`,
-            what: { en: 'PPAC and Agmarknet terms, the credit they ask for, and why DoCA’s retail prices are not used.', hi: 'PPAC और Agmarknet की शर्तें, वे जो श्रेय मांगते हैं, और DoCA के खुदरा दाम क्यों इस्तेमाल नहीं होते (अंग्रेज़ी में)।' },
+            what: { en: 'PPAC and Agmarknet terms, the credit they ask for, and why DoCA’s retail prices are not used.', hi: 'PPAC and Agmarknet terms, the credit they ask for, and why DoCA’s retail prices are not used.' },
           },
           // methane plumes layer
           {

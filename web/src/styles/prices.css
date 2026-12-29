@@ -12,6 +12,11 @@
 .pr--old .pr__tag { stroke-dasharray: 3 2; fill-opacity: 0.75; }
 .pr--old .pr__tag--small { fill-opacity: 0.5; }
 .pr:hover .pr__tag, .pr:focus-visible .pr__tag, .pr.is-active .pr__tag { stroke: #ffffff; stroke-width: 2; }
+/* Vegetable prices only (no fuel table): a hollow ₹ tag. A vegetable up a lot in a week: red. */
+.pr--veg .pr__tag--small { fill: #1d140c; stroke: var(--pr); }
+.pr--veg .pr__rs { fill: var(--pr); }
+.pr--up { --pr: #ef4444; }
+.pr--up .pr__k { fill: #fca5a5; }
 
 /* Key and source under the map (inside the always-dark map box) */
 .livemap__pr {
@@ -48,5 +53,22 @@
 .pr-list li.pr-none small { grid-column: auto; }
 .pr-oldrow { opacity: 0.65; }
 .pr-num { font-size: 1rem; font-weight: 800; color: var(--m-text, #e5e5e5); font-variant-numeric: tabular-nums; }
-.pr-when { margin: 0 0 0.2rem; font-size: 0.78rem; color: #9a9a9a; }
+.pr-when, .livemap__pop .pr-card .pr-when { margin: 0 0 0.2rem; font-size: 0.76rem; color: #9a9a9a; }
 .pr-when--old { color: #fdba74; }
+
+/* Trend, small charts and notes in the card */
+.pr-spark { vertical-align: middle; margin-left: 0.35rem; }
+.pr-spark polyline { fill: none; stroke: #fb923c; stroke-width: 1.4; stroke-linejoin: round; stroke-linecap: round; }
+.pr-spark circle { fill: #fb923c; }
+.pr-charts { margin: 0 0 0.2rem; display: flex; flex-wrap: wrap; align-items: center; gap: 0.2rem 0.4rem; }
+.pr-charts .pr-spark { margin-left: 0; }
+.pr-charts small { color: #9a9a9a; font-size: 0.72rem; }
+.pr-trend { font-weight: 700; color: #d4d4d4; }
+.pr-trend--up { color: #f87171; }
+.pr-trend--down { color: #4ade80; }
+.pr-gap { font-style: normal; color: #fdba74; }
+.pr-tipup { display: block; color: #f87171; font-weight: 700; }
+.livemap__pr li.pr--up svg { --pr: #ef4444; }
+.livemap__pr li.pr--veg .pr__tag--small { fill: #1d140c; stroke: #fb923c; }
+.livemap__pr li.pr--veg .pr__rs { fill: #fb923c; }
+.livemap__pr li.pr--up .pr__tag--small { fill: #ef4444; }

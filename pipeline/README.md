@@ -195,7 +195,7 @@ node pipeline/fires.mjs --offline C:\path\to\csv-folder --out C:\path\to\copy.js
 
 ## prices.mjs
 
-Petrol and diesel in the four metros, and onion, tomato and potato at their main mandis → `web/public/data/prices.json`. Sources and terms: [docs/price-sources.md](../docs/price-sources.md).
+Petrol and diesel in the four metros, and onion, tomato and potato at the main mandis of the four metros and 11 more big cities → `web/public/data/prices.json`, with price history and an all-India typical price. Sources and terms: [docs/price-sources.md](../docs/price-sources.md).
 
 ```powershell
 node pipeline/prices.mjs --key-file C:\path\to\.env
@@ -204,13 +204,17 @@ node pipeline/prices.mjs --key-file C:\path\to\.env
 1. Skips the run when both sources were read less than 6 hours ago (`--force` reads anyway).
 2. **PPAC:** reads the metro price page, finds the "Current" daily PDF, and downloads it only when the link has changed. `pdf-text.mjs` (our own small PDF text reader, no libraries) rebuilds page 1's table; the job checks the headings and that each price is between ₹30 and ₹300, takes the newest day and the day each city's price last changed. The PDF's note "RSP of Petrol/Diesel is for IOC" is kept as `forIoc`.
 3. **Agmarknet (data.gov.in):** first the farming job's shared raw rows, `pipeline/.cache/mandi-records.json` (written by `farming.mjs`, which runs just before; used when under 7 hours old and onion, tomato and potato were all read; `--shared <file>` for tests). Otherwise one filtered request per city (`filters[state.keyword]` + `filters[district]`, `limit=200`; a city's next district is read only while a vegetable is missing: Mumbai → Thane, Chennai → Thiruvallur → Chengalpet). Chennai is `strict`: only the listed farmers' markets inside the city (Koyambedu is not in the data), marked `farmersMarket: true`. Needs `DATA_GOV_IN_KEY` (environment, or a `--key-file` line). For each vegetable: the newest day at the main mandi, else another mandi in the district (`mainMandi: false`). Prices stay in ₹ a quintal in the file; the site divides by 100. A missing item keeps last run's value for up to 7 days.
-4. If one source fails, its last values stay and the other is still updated; if both fail and there is no old file, nothing is written.
+4. **History and comparison, no extra requests:** `fuel.history` keeps each metro's prices on the first day, each change day and the newest day, joined with last run's file so it grows past the PDF's four months. `food.history` keeps each city's (and India's) modal price per day for 60 days, built up run by run (the dataset only holds the latest days). `food.india` is the middle of the modal prices of every reporting mandi in the shared rows (a mandi with several varieties counts once), only on a day with at least 20 mandis. A market reporting several varieties gets one price: the middle of their modal prices, lowest min, highest max (`varieties`). The 11 non-metro cities are `strict` to their main markets and come only from the shared rows (the fallback requests cover the metros).
+5. If one source fails, its last values stay and the other is still updated; if both fail and there is no old file, nothing is written.
 
 Test on files already on disk (a saved PPAC PDF, and saved API answers named `<city>-<District>.json`):
 
 ```powershell
 node pipeline/prices.mjs --offline-pdf C:\path\to\metro.pdf --offline-mandi C:\path\to\answers --out C:\path\to\copy.json
+node pipeline/prices.mjs --offline-pdf C:\path\to\metro.pdf --shared C:\path\to\mandi-records.json --any-age --out C:\path\to\copy.json
 ```
+
+`--any-age` accepts a shared file older than 7 hours (tests only); its real read time is still written.
 
 ## earthquakes.mjs
 
