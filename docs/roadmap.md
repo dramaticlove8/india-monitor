@@ -163,6 +163,8 @@ Follows the build plan in the project draft. Tick items as they are done.
   - [x] Trend: the job keeps each station's readings of the last 24 hours; card shows the change since about 3 hours ago
   - [x] Station card: 24-hour chart of saved readings, and our own 24-hour average once a full day is saved (labelled not official)
   - [x] Severe dots and badges get a white ring (colours stay CPCB's); one-line map key text
+  - [x] Districts without a station hatched ("no live reading, not clean air")
+  - [x] Estimates switch (off by default): CAMS model via Open-Meteo for districts without a station, CPCB method, paler and labelled not a measurement (`pipeline/air-estimate.mjs`, every 3 hours)
   - [x] "Air near me": nearest fresh station to the browser's location (used on the device only, never sent or saved), map zooms there and opens its card
   - [x] Status bar line "Air: 6 stations Severe · See on map →", only for fresh real Very Poor / Severe stations (never SAMPLE)
   - [x] District colours: districts with stations filled in the CPCB colour of their average (job finds each station's district; display only, taps still open the state)

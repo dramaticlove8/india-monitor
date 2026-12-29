@@ -61,6 +61,22 @@ node pipeline/air-quality.mjs --key-file C:\path\to\.env
 - **Credit (GODL):** CPCB, the dataset, the year and date, data.gov.in, the dataset's URL, and the licence with its URL. Shown under the map, in every card and on the Sources page.
 - **Test without the internet:** `--save raw.json` keeps the raw records of a live run; `--offline raw.json --out copy.json --now 2026-12-28T01:00:00+05:30` reruns on them.
 
+
+## air-estimate.mjs
+
+Estimated AQI for every district of our map, for districts without a CPCB station (model, not measurement). Writes `web/public/data/air-estimate.json`. Runs every 3 hours with the forecast jobs; no key.
+
+```
+node pipeline/air-estimate.mjs
+node pipeline/air-estimate.mjs --save C:\path\raw.json          # also keep the raw answers
+node pipeline/air-estimate.mjs --offline C:\path\raw.json --now 2026-12-29T06:30:00Z
+```
+
+- **Source:** Open-Meteo Air Quality API (CC BY 4.0, free non-commercial use), CAMS global forecasts behind it (CC-BY; attribution sentence and DOI in the credit). Terms: `docs/air-quality-sources.md`.
+- **Points:** one point inside each district (the centre of its biggest part, moved inside if the shape is odd). About 726 points in batches of 100, 12 seconds apart (under 600 calls a minute; about 5,800 a day).
+- **Method:** last 24 hours up to now; CPCB breakpoints: PM2.5, PM10, NO₂, SO₂ 24-hour averages, O₃ and CO 8-hour averages (CO in mg/m³). Needs 3 pollutants including PM2.5 or PM10 and at least 75% of the hours. AQI = highest sub-index. Nothing is adjusted.
+- **Failure:** the job fails and the workflow keeps the last saved file.
+
 ## news.mjs
 
 Real news stories → `web/public/data/stories.json`. Sources and why: [docs/news-sources.md](../docs/news-sources.md).

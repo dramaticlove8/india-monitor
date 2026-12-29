@@ -50,6 +50,21 @@ Read on 28 December 2026: https://docs.openaq.org/about/terms , https://docs.ope
 - Scraping the website is forbidden; use the API only.
 - Why not used: it adds a middle step and a second credit, and CPCB's own feed is allowed.
 
+## Estimates for districts without a station: Open-Meteo Air Quality API, CAMS global (allowed, used)
+
+| Page read (29 Dec 2026) | What it says |
+| --- | --- |
+| https://open-meteo.com/en/terms | Free for non-commercial use: "Private or non-profit websites or apps that do not have subscriptions or advertising". Fewer than 10,000 calls a day, 5,000 an hour, 600 a minute; no key. Data under CC BY 4.0. |
+| https://open-meteo.com/en/licence | CC BY 4.0: give credit, link the licence, say if changes were made, and put a link to Open-Meteo next to where the data is shown. |
+| https://open-meteo.com/en/docs/air-quality-api | For India the source is the CAMS global atmospheric composition forecasts, 0.4° (about 45 km), updated every 12 hours. Hourly PM2.5, PM10, NO₂, SO₂, O₃, CO in µg/m³. Several points per request. |
+| https://ads.atmosphere.copernicus.eu/datasets/cams-global-atmospheric-composition-forecasts | "This dataset is released for use under the CC-BY licence." Users must cite the catalogue entry (DOI 10.24381/04a0b097) and show the attribution "Generated using Copernicus Atmosphere Monitoring Service information [year]. Neither the European Commission nor ECMWF is responsible for any use that may be made of the Copernicus information or data it contains." |
+
+Credit shown under the switch in the map key: "Estimates by Open-Meteo.com" (link) with the CC BY 4.0 link, the CAMS attribution sentence above with the year, and a link to the CAMS dataset with its DOI.
+
+How we use it (`pipeline/air-estimate.mjs`, every 3 hours): one point inside each of our map's districts, the last 24 hours of model values, and an **estimated AQI worked out by India Monitor** with CPCB's breakpoints (PM2.5, PM10, NO₂, SO₂ as 24-hour averages; O₃ and CO as 8-hour averages; the AQI is the highest sub-index; at least 3 pollutants including PM2.5 or PM10). Values are not adjusted. The map shows it only when the reader switches it on, only for districts **without** a station, paler than measured districts and always under the "no station" hatch, labelled "computer model, not a measurement".
+
+How good it is (first check, 29 Dec 2026, 224 districts that have both): same CPCB category as the stations' average 47% of the time, within one category 92%; the estimate ran a little higher on average (140 vs 123; the stations were hourly readings, the estimate a 24-hour average). The key says "Often off by one category; trust stations first."
+
 ## CPCB's own websites (not used)
 
 | Site | Status |
@@ -67,4 +82,5 @@ Read on 28 December 2026: https://docs.openaq.org/about/terms , https://docs.ope
 - **District colour** (map): each district with at least one station is lightly filled in the CPCB colour of its stations' average AQI. Stations are matched to districts by the job, with our own map's district shapes. Districts without a station stay uncoloured; nothing is guessed for them.
 - **Trend** (station card, state page): the change from the newest earlier reading of the same station at least 2.5 hours older, from readings our own job saved in the last 24 hours. Nothing is invented: a station's history starts with the first run that saw it, and no arrow shows until there are two readings far enough apart.
 - **24-hour chart** (station card): the station's readings our job saved (up to 24 hours), each point in the CPCB colour of that reading. Only real saved readings; gaps are not filled in.
+- **No-station hatch** (map): districts of our map with no CPCB station get a light hatch and the key says "no live reading (not clean air)". Nothing is filled in for them unless the reader switches on the estimates (see above).
 - **24-hour average** (station card): the plain average of the station's saved readings over the last 24 hours, shown only when they cover at least 20 hours with at least 16 readings. Labelled "worked out by India Monitor (not CPCB's official figure)": CPCB's own 24-hour AQI is computed differently, pollutant by pollutant.

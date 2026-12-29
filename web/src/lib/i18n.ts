@@ -393,6 +393,21 @@ const STRINGS = {
   },
   aqSparkTitle: { en: 'Last {h} h (readings our job saved)', hi: 'पिछले {h} घंटे (हमारे जॉब की सहेजी रीडिंग)' },
   aqSparkRange: { en: 'range', hi: 'दायरा' },
+  aqNoStation: {
+    en: 'Hatched: no monitoring station in this district, so no live reading (not clean air)',
+    hi: 'धारीदार: इस ज़िले में कोई निगरानी स्टेशन नहीं, इसलिए कोई सीधी रीडिंग नहीं (इसका मतलब साफ़ हवा नहीं)',
+  },
+  aqEstToggle: {
+    en: 'Show estimates where there is no station (computer model, not a measurement)',
+    hi: 'जहां स्टेशन नहीं, वहां अनुमान दिखाएं (कंप्यूटर मॉडल, माप नहीं)',
+  },
+  aqEstNote: {
+    en: 'Pale colours on hatched districts: estimated AQI from the CAMS model, worked out by India Monitor with CPCB’s method. Often off by one category; trust stations first.',
+    hi: 'धारीदार ज़िलों पर हल्के रंग: CAMS मॉडल से अनुमानित AQI, इंडिया मॉनिटर ने CPCB के तरीक़े से निकाला। अक्सर एक श्रेणी ऊपर-नीचे; पहले स्टेशन पर भरोसा करें।',
+  },
+  aqEstModelHour: { en: 'model hour', hi: 'मॉडल का समय' },
+  aqEstBy: { en: 'Estimates by', hi: 'अनुमान:' },
+  aqEstLoadError: { en: 'Estimates could not be loaded.', hi: 'अनुमान लोड नहीं हो सके।' },
   aqNearBtn: { en: 'Air near me', hi: 'मेरे पास की हवा' },
   aqNearNote: {
     en: 'Uses your location only on this device; it is not sent or saved.',

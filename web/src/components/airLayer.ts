@@ -192,7 +192,10 @@ export function airShell(lang: Lang): string {
       <div class="livemap__aq" hidden>
         <span class="livemap__aqhead">${esc(t('aqLegend', lang))}</span>
         <ul>${sw}</ul>
+        <p class="aq-nostation"><svg viewBox="0 0 16 12" aria-hidden="true"><rect class="aqd--none-key" width="16" height="12" rx="2"/></svg>${esc(t('aqNoStation', lang))}</p>
         <p class="livemap__aqhint">${esc(t('aqHintShort', lang))}</p>
+        <label class="aq-est"><input type="checkbox" data-aq-est /> ${esc(t('aqEstToggle', lang))}</label>
+        <p class="aq-est__src" hidden></p>
         <div class="aq-near">
           <button type="button" class="aq-near__btn" data-aq-near>${esc(t('aqNearBtn', lang))}</button>
           <span class="aq-near__note">${esc(t('aqNearNote', lang))}</span>
@@ -313,6 +316,29 @@ class Grid {
 interface Boxes {
   hits(x0: number, y0: number, x1: number, y1: number): boolean;
   add(x0: number, y0: number, x1: number, y1: number): void;
+}
+
+/** Model estimate per district (pipeline/air-estimate.mjs): CAMS via Open-Meteo, CPCB method. */
+export interface AirEstimateData {
+  sample: boolean;
+  estimate: true;
+  generatedAt: string;
+  modelHour: string | null;
+  source: { name: string; url: string; docs: string; licence: { name: string; url: string }; model: string; modelUrl: string; modelDoi: string };
+  districts: { d: number; aqi: number; category: AqCategory; main: string; pm25: number | null; pm10: number | null }[];
+}
+
+/** Credit for the estimates: Open-Meteo (CC BY 4.0, link next to the data) and the CAMS attribution. */
+function estimateSourceLine(e: AirEstimateData, lang: Lang): string {
+  const year = (e.modelHour ?? e.generatedAt).slice(0, 4);
+  const when = e.modelHour ? ` · ${esc(t('aqEstModelHour', lang))} ${esc(formatTime(e.modelHour, lang))}` : '';
+  return (
+    `${esc(t('aqEstNote', lang))}${when}<br>` +
+    `<a href="${esc(safeUrl(e.source.url))}" target="_blank" rel="noopener">${esc(t('aqEstBy', lang))} Open-Meteo.com</a> ` +
+    `(<a href="${esc(safeUrl(e.source.licence.url))}" target="_blank" rel="noopener">${esc(e.source.licence.name)}</a>) · ` +
+    `${esc(`Generated using Copernicus Atmosphere Monitoring Service information ${year}. Neither the European Commission nor ECMWF is responsible for any use that may be made of the Copernicus information or data it contains.`)} ` +
+    `<a href="${esc(safeUrl(e.source.modelUrl))}" target="_blank" rel="noopener">CAMS, DOI ${esc(e.source.modelDoi)}</a>`
+  );
 }
 
 /** Further than this from every station, "Air near me" says there is none near. */
@@ -454,6 +480,19 @@ export function createAirLayer(o: {
    * District colours: each district with stations is filled, lightly, in the CPCB colour of
    * its stations' average AQI. Drawn under the district borders and every marker.
    */
+  // District shapes and the stations in each, kept so the estimate switch can redraw.
+  let distFc: FeatureCollection<Geometry> | null = null;
+  let distBy = new Map<number, AqStation[]>();
+  let distNow = 0;
+  let est: AirEstimateData | null = null;
+  let estOn = (() => {
+    try {
+      return localStorage.getItem('aqEst') === '1';
+    } catch {
+      return false;
+    }
+  })();
+
   function drawDistricts(d: AirQualityData, now: number) {
     if (!d.stations.some((s) => s.district != null)) return;
     fetch('./data/india-districts.json')
@@ -463,31 +502,105 @@ export function createAirLayer(o: {
       })
       .then((dist) => {
         if (!section.isConnected) return;
-        const fc = feature(dist.topo, dist.topo.objects.districts) as FeatureCollection<Geometry>;
-        const by = new Map<number, AqStation[]>();
-        for (const s of d.stations) if (s.district != null) by.set(s.district, [...(by.get(s.district) ?? []), s]);
-        // Display only: taps go through to the state underneath (opens the state page);
-        // the numbers are in the city badges, station dots and state pages.
-        const shapes: string[] = [];
-        for (const [i, list] of by) {
-          const f = fc.features[i];
-          const dd = f && o.path(f);
-          if (!dd) continue;
-          const avg = Math.round(list.reduce((n, s) => n + s.aqi, 0) / list.length);
-          const old = list.every((s) => isOld(s, now));
-          shapes.push(`<path class="aqd aq--${aqCategory(avg)}${old ? ' aq--old' : ''}" d="${dd}" aria-hidden="true"/>`);
-        }
-        let g = svgEl.querySelector<SVGGElement>('.aqd-g');
-        if (!g) {
-          g = document.createElementNS('http://www.w3.org/2000/svg', 'g');
-          g.setAttribute('class', 'aqd-g');
-          svgEl.querySelector('.states')?.after(g);
-        }
-        g.innerHTML = shapes.join('');
-        if (!layerOn.air) g.setAttribute('display', 'none');
+        distFc = feature(dist.topo, dist.topo.objects.districts) as FeatureCollection<Geometry>;
+        distBy = new Map<number, AqStation[]>();
+        for (const s of d.stations) if (s.district != null) distBy.set(s.district, [...(distBy.get(s.district) ?? []), s]);
+        distNow = now;
+        renderDistricts();
+        if (estOn) ensureEstimate();
       })
       .catch((err) => console.error(err));
   }
+
+  function renderDistricts() {
+    const fc = distFc;
+    if (!fc) return;
+    const by = distBy;
+    // Display only: taps go through to the state underneath (opens the state page);
+    // the numbers are in the city badges, station dots and state pages.
+    const shapes: string[] = [];
+    for (const [i, list] of by) {
+      const f = fc.features[i];
+      const dd = f && o.path(f);
+      if (!dd) continue;
+      const avg = Math.round(list.reduce((n, s) => n + s.aqi, 0) / list.length);
+      const old = list.every((s) => isOld(s, distNow));
+      shapes.push(`<path class="aqd aq--${aqCategory(avg)}${old ? ' aq--old' : ''}" d="${dd}" aria-hidden="true"/>`);
+    }
+    // Districts with no station: with the estimate switch on, a pale fill in the colour of the
+    // model estimate (never as strong as a measured district). Always a light hatch on top, so an
+    // area without a station reads as "no measurement", never as clean air.
+    const estBy = new Map<number, AqCategory>();
+    if (estOn && est) for (const e of est.districts) estBy.set(e.d, e.category);
+    const none: string[] = [];
+    const estPaths = new Map<AqCategory, string[]>();
+    fc.features.forEach((f, i) => {
+      if (by.has(i)) return;
+      const dd = o.path(f);
+      if (!dd) return;
+      none.push(dd);
+      const c = estBy.get(i);
+      if (c) estPaths.set(c, [...(estPaths.get(c) ?? []), dd]);
+    });
+    const estShapes = [...estPaths].map(([c, list]) => `<path class="aqd aqd--est aq--${c}" d="${list.join('')}" aria-hidden="true"/>`);
+    const hatch = none.length ? `<path class="aqd aqd--none" d="${none.join('')}" aria-hidden="true"/>` : '';
+    let g = svgEl.querySelector<SVGGElement>('.aqd-g');
+    if (!g) {
+      g = document.createElementNS('http://www.w3.org/2000/svg', 'g');
+      g.setAttribute('class', 'aqd-g');
+      svgEl.querySelector('.states')?.after(g);
+    }
+    g.innerHTML =
+      `<defs><pattern id="aq-hatch" patternUnits="userSpaceOnUse" width="7" height="7" patternTransform="rotate(45)">` +
+      `<line class="aq-hatch__l" x1="0" y1="0" x2="0" y2="7"/></pattern></defs>` +
+      estShapes.join('') +
+      shapes.join('') +
+      hatch;
+    if (!layerOn.air) g.setAttribute('display', 'none');
+  }
+
+  // ---- Estimate switch (model values for districts without a station)
+  const estBox = section.querySelector<HTMLInputElement>('[data-aq-est]');
+  const estSrc = section.querySelector<HTMLElement>('.aq-est__src');
+  if (estBox) estBox.checked = estOn;
+  let estRequested = false;
+  function ensureEstimate() {
+    if (estRequested) return;
+    estRequested = true;
+    fetch('./data/air-estimate.json')
+      .then((r) => {
+        if (!r.ok) throw new Error(`air-estimate.json: ${r.status}`);
+        return r.json() as Promise<AirEstimateData>;
+      })
+      .then((e) => {
+        if (!section.isConnected) return;
+        est = e;
+        if (estSrc) {
+          estSrc.innerHTML = estimateSourceLine(e, lang);
+          estSrc.hidden = !estOn;
+        }
+        renderDistricts();
+      })
+      .catch((err) => {
+        console.error(err);
+        estRequested = false;
+        if (estSrc) {
+          estSrc.textContent = t('aqEstLoadError', lang);
+          estSrc.hidden = false;
+        }
+      });
+  }
+  estBox?.addEventListener('change', () => {
+    estOn = estBox.checked;
+    try {
+      localStorage.setItem('aqEst', estOn ? '1' : '0');
+    } catch {
+      /* private mode: the choice lasts for this page only */
+    }
+    if (estSrc) estSrc.hidden = !estOn || !est;
+    if (estOn) ensureEstimate();
+    renderDistricts();
+  });
 
   /** Show or hide the legend with the layer switch. */
   function sync() {

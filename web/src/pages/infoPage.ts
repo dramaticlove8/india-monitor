@@ -118,6 +118,15 @@ const PAGES: Record<string, Info> = {
               hi: 'CPCB निगरानी स्टेशनों पर AQI, हर घंटे की रीडिंग, हर 30 मिनट में जांची जाती है। श्रेय: केंद्रीय प्रदूषण नियंत्रण बोर्ड (CPCB), Real time Air Quality Index from various locations, Open Government Data Platform India, https://www.data.gov.in/resource/real-time-air-quality-index-various-locations। Government Open Data License – India के तहत प्रकाशित: https://www.data.gov.in/Godl। किसी स्टेशन का AQI उसका सबसे ऊंचा प्रदूषक उप-सूचकांक है (CPCB का तरीक़ा), जो इंडिया मॉनिटर डेटासेट से निकालता है। शहर के बैज और ज़िलों के रंग (शहर या ज़िले के स्टेशनों का औसत) रुझान (लगभग 3 घंटे पहले से बदलाव), 24 घंटे का चार्ट और 24 घंटे का औसत (हमारे जॉब की सहेजी रीडिंग से) भी इंडिया मॉनिटर निकालता है; ये CPCB के आधिकारिक आंकड़े नहीं हैं। “मेरे पास की हवा” सबसे पास का स्टेशन ढूंढने के लिए आपकी लोकेशन सिर्फ़ आपके डिवाइस पर इस्तेमाल करता है; वह न भेजी जाती है, न सहेजी जाती है। रीडिंग सीधे उपकरणों से आती हैं और उनमें गलती हो सकती है। CPCB इंडिया मॉनिटर का समर्थन नहीं करता।',
             },
           },
+          {
+            name: 'Open-Meteo Air Quality API · CAMS (Copernicus)',
+            url: 'https://open-meteo.com/en/docs/air-quality-api',
+            terms: 'https://open-meteo.com/en/terms',
+            what: {
+              en: 'Estimated AQI for districts without a CPCB station, shown only when the reader switches it on, every 3 hours. Worked out by India Monitor with CPCB’s method from model values of the CAMS global atmospheric composition forecasts (about 45 km grid), fetched from Open-Meteo.com (CC BY 4.0). Generated using Copernicus Atmosphere Monitoring Service information; dataset DOI 10.24381/04a0b097 (CC-BY). Neither the European Commission nor ECMWF is responsible for any use that may be made of the Copernicus information or data it contains. A computer model, not a measurement: in our first check it matched the stations’ category about half the time and was within one category 9 times in 10.',
+              hi: 'जिन ज़िलों में CPCB स्टेशन नहीं, उनके लिए अनुमानित AQI, सिर्फ़ तब दिखता है जब पाठक इसे चालू करे, हर 3 घंटे में। इंडिया मॉनिटर ने CPCB के तरीक़े से CAMS ग्लोबल वायुमंडलीय संरचना पूर्वानुमान (लगभग 45 किमी ग्रिड) के मॉडल मानों से निकाला, जो Open-Meteo.com (CC BY 4.0) से लिए गए। Generated using Copernicus Atmosphere Monitoring Service information; डेटासेट DOI 10.24381/04a0b097 (CC-BY)। यूरोपीय आयोग या ECMWF Copernicus जानकारी के किसी भी इस्तेमाल के लिए ज़िम्मेदार नहीं। यह कंप्यूटर मॉडल है, माप नहीं: हमारी पहली जांच में यह लगभग आधे समय स्टेशनों की श्रेणी से मिला और 10 में से 9 बार एक श्रेणी के अंदर रहा।',
+            },
+          },
         ],
       },
       // ---- Fuel and food prices layer (PPAC; Agmarknet on data.gov.in, GODL credit)

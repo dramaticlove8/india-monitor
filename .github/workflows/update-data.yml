@@ -134,6 +134,10 @@ jobs:
             cp /tmp/air-quality.json web/public/data/air-quality.json
             echo "Restored air-quality.json from the data branch"
           fi
+          if git show FETCH_HEAD:air-estimate.json > /tmp/air-estimate.json 2>/dev/null; then # air quality estimates
+            cp /tmp/air-estimate.json web/public/data/air-estimate.json
+            echo "Restored air-estimate.json from the data branch"
+          fi
 
       # Government updates layer: start from the last saved file, so releases that moved off the
       # sources' first page, and a failed source's last releases, are kept (runs every 3 hours).
@@ -257,6 +261,12 @@ jobs:
           DATA_GOV_IN_KEY: ${{ secrets.DATA_GOV_IN_KEY }}
         run: node pipeline/air-quality.mjs
 
+      # Air quality estimates for districts without a station (CAMS model via Open-Meteo, every 3 hours)
+      - name: Air quality estimates (Open-Meteo, CAMS)
+        if: steps.what.outputs.job == 'forecast' || steps.what.outputs.job == 'both'
+        continue-on-error: true # an Open-Meteo outage keeps the last air-estimate.json
+        run: node pipeline/air-estimate.mjs
+
       - name: Farming, mandi crop prices (Agmarknet, data.gov.in)
         continue-on-error: true # a data.gov.in outage keeps the last farming.json
         env:
@@ -332,6 +342,7 @@ jobs:
           cp web/public/data/weather.json web/public/data/stories.json "$tmp/"
           cp web/public/data/outages.json "$tmp/" # internet layer
           cp web/public/data/air-quality.json "$tmp/" 2>/dev/null || true # air quality
+          cp web/public/data/air-estimate.json "$tmp/" 2>/dev/null || true # air quality estimates
           cp web/public/data/earthquakes.json "$tmp/"
           cp web/public/data/fires.json "$tmp/" # fires layer
           cp web/public/data/port-alerts.json web/public/data/port-sea.json "$tmp/" 2>/dev/null || true # ports layer
@@ -351,6 +362,7 @@ jobs:
           git add weather.json stories.json
           git add outages.json # internet layer
           if [ -f air-quality.json ]; then git add air-quality.json; fi # air quality
+          if [ -f air-estimate.json ]; then git add air-estimate.json; fi # air quality estimates
           git add earthquakes.json
           git add fires.json # fires layer
           for f in port-alerts.json port-sea.json port-visits.json; do if [ -f $f ]; then git add $f; fi; done # ports layer
