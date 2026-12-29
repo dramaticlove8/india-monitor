@@ -1,0 +1,52 @@
+{
+ "_note": "Typed in from the Coal Directory of India 2024-25 (Coal Controller's Organisation, Ministry of Coal, dated 13 Nov 2025): coal = Statement 3.2 'Raw Coal Production in India by State' (PDF page 71) for 2024-25 and Table 3.9 'State Wise Raw Coal Production in last Ten Years' (PDF page 83) for 2023-24; lignite = Table 3.10 'State Wise Lignite Production in last Ten Years' (PDF page 85). Million tonnes (MT). prepare-coal.mjs checks that the states add up to the all-India totals.",
+ "source": {
+  "name": "Coal Controller's Organisation, Ministry of Coal",
+  "dataset": "Coal Directory of India 2024-25",
+  "year": "2024-25",
+  "url": "https://www.coalcontroller.gov.in/files/annual_coal_directories_document/28-11-2025a-stc.pdf",
+  "terms": "https://coalcontroller.gov.in/website-policy"
+ },
+ "year": "2024-25",
+ "prevYear": "2023-24",
+ "coal": {
+  "AS": 0.2,
+  "CG": 204.953,
+  "JK": 0.01,
+  "JH": 206.192,
+  "MP": 167.571,
+  "MH": 70.781,
+  "OD": 269.363,
+  "TS": 71.506,
+  "UP": 20.856,
+  "WB": 36.089
+ },
+ "coalPrev": {
+  "AS": 0.2,
+  "CG": 207.255,
+  "JK": 0.008,
+  "JH": 191.158,
+  "MP": 159.228,
+  "MH": 69.282,
+  "OD": 239.402,
+  "TS": 72.521,
+  "UP": 21.51,
+  "WB": 37.262
+ },
+ "coking": {
+  "CG": 0.223,
+  "JH": 66.117,
+  "WB": 0.13
+ },
+ "lignite": {
+  "TN": 21.96,
+  "GJ": 13.299,
+  "RJ": 9.875
+ },
+ "india": {
+  "coal": 1047.523,
+  "coalPrev": 997.826,
+  "coking": 66.47,
+  "lignite": 45.133
+ }
+}

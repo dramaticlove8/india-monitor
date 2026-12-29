@@ -30,6 +30,9 @@ web/map-source/gem/industry/
 web/map-source/gem/power/
 # GEM coal trackers (copied from the owner's gem-data.zip; India rows are kept in web/map-source/gem/gcmt-india.csv and gctt-india.csv)
 web/map-source/gem/coal/
+# Coal Controller's Organisation: Coal Directory of India PDF (14 MB, downloaded with the owner's OK 29 Dec 2026) and its text; the figures we use are in web/map-source/cco/state-production.json
+web/map-source/cco/*.pdf
+web/map-source/cco/*.txt
 # Railways and flights: raw OpenStreetMap and OurAirports downloads (about 80 MB; only web/public/data/rail.json is kept)
 web/map-source/rail/raw/
 # OpenStreetMap road download (about 130 MB; only the light web/public/data/roads.json is kept)

@@ -101,6 +101,17 @@ export interface CoalData {
   mines: CoalMine[];
   terminals: CoalTerminal[];
   fields?: CoalField[];
+  /** Official production by state code (Coal Controller's Organisation, Coal Directory of India), million tonnes. */
+  official?: {
+    source: { name: string; dataset: string; year: string; url: string; terms: string };
+    year: string;
+    prevYear: string;
+    coal: Record<string, number>;
+    coalPrev: Record<string, number>;
+    coking: Record<string, number>;
+    lignite: Record<string, number>;
+    india: { coal: number; coalPrev: number; coking: number; lignite: number };
+  };
 }
 
 /** methane.json (methane plumes layer): only what the mine card uses. */
@@ -143,6 +154,8 @@ const S = {
   field: 'Coalfield',
   minesCount: 'mines',
   terminalsCount: 'terminals',
+  mineOne: 'mine',
+  terminalOne: 'terminal',
   stOperating: 'Working',
   stConstruction: 'Being built',
   stProposed: 'Planned',
@@ -216,6 +229,14 @@ const S = {
   fieldNote: 'Coal mined is the sum of the latest yearly figure for each working mine the source lists (years may differ a little); it is not live. Mines are grouped by the coalfield the source names; a few without one join the nearest coalfield.',
   loadError: 'Coal data could not be loaded.',
   // state page panel
+  sdOfficial: 'coal mined in {y} (official)',
+  sdOfficialLine: '{p} of India’s {india} Mt{growth}{coking}.',
+  sdUp: '; up {g} on {py}',
+  sdDown: '; down {g} on {py}',
+  sdCoking: '; {c} Mt of it coking coal (used for steel)',
+  sdLignite: 'Lignite (brown coal) mined in {y}: {mt} Mt, {p} of India’s {india} Mt.',
+  sdGem: 'Mines tracked by Global Energy Monitor: {mt} Mt a year, adding up each working mine’s latest figure.',
+  sdGemWhy: 'The official figure counts every mine for one year; the tracker adds each mine’s latest reported year (or its capacity where output is not given), so the two differ.',
   sdMined: 'coal mined a year in this state',
   sdShare: '{p} of the coal mined in India, in these figures.',
   sdNoneWorking: 'No working coal mine listed here; the source lists mines being built or planned, or coal terminals.',
@@ -223,7 +244,7 @@ const S = {
   sdFields: 'Coalfields',
   sdTerms: 'Coal import terminals',
   sdTermsLine: '{n} ({cap} million tonnes a year working{more})',
-  sdNote: 'Latest yearly figures as given by Global Energy Monitor; not live. Only mines and terminals of about 1 million tonnes a year or more are tracked.',
+  sdNote: 'Mines, coalfields and terminals as tracked by Global Energy Monitor, with their latest yearly figures; not live. Only mines and terminals of about 1 million tonnes a year or more are tracked.',
 } as const satisfies Record<string, string>;
 type Key = keyof typeof S;
 const STAGE_KEY: Record<CoalStage, Key> = { operating: 'stOperating', construction: 'stConstruction', proposed: 'stProposed' };
@@ -868,7 +889,10 @@ export function createCoalLayer(o: {
 export function coalStatePanelHtml(d: CoalData, code: string): string {
   const mines = d.mines.filter((m) => m.st === code);
   const terms = d.terminals.filter((tm) => tm.st === code);
-  if (!mines.length && !terms.length) return '';
+  const off = d.official;
+  const offCoal = off?.coal[code];
+  const offLig = off?.lignite[code];
+  if (!mines.length && !terms.length && offCoal == null && offLig == null) return '';
   const mined = mines.reduce((s, m) => s + minedOf(m), 0);
   const india = d.mines.reduce((s, m) => s + minedOf(m), 0);
   const by = (s: CoalStage) => mines.filter((m) => mineStage(m) === s).length;
@@ -881,9 +905,21 @@ export function coalStatePanelHtml(d: CoalData, code: string): string {
   const counts = [by('operating') ? `${by('operating')} working` : '', by('construction') ? `${by('construction')} being built` : '', by('proposed') ? `${by('proposed')} planned` : ''].filter(Boolean).join(' · ');
   return `
     <header class="panel__head"><h2 id="sd-coal">${esc(S.layer)}</h2>
-      <span class="wpanel__count">${mines.length ? `${mines.length} ${esc(S.minesCount)}` : `${terms.length} ${esc(S.terminalsCount)}`}</span></header>
+      <span class="wpanel__count">${mines.length ? `${mines.length} ${esc(mines.length === 1 ? S.mineOne : S.minesCount)}` : terms.length ? `${terms.length} ${esc(terms.length === 1 ? S.terminalOne : S.terminalsCount)}` : ''}</span></header>
     <div class="panel__body clsd">
-      ${mined ? `<p class="clsd__hero"><b>${esc(nf0.format(mined))} Mt</b> <span>${esc(S.sdMined)}</span></p>
+      ${off && offCoal != null ? (() => {
+        const prev = off.coalPrev[code];
+        const g = prev ? ((offCoal - prev) / prev) * 100 : 0;
+        const growth = prev && Math.abs(g) >= 0.05 ? fill(g > 0 ? S.sdUp : S.sdDown, { g: `${Math.abs(g).toFixed(1)}%`, py: off.prevYear }) : '';
+        const coking = off.coking[code] && off.coking[code] >= 0.5 ? fill(S.sdCoking, { c: nf.format(Math.round(off.coking[code] * 10) / 10) }) : '';
+        const big = offCoal >= 1 ? nf.format(Math.round(offCoal * 10) / 10) : nf.format(offCoal);
+        return `<p class="clsd__hero"><b>${esc(big)} Mt</b> <span>${esc(fill(S.sdOfficial, { y: off.year }))}</span></p>
+      <p class="sdash__note">${esc(fill(S.sdOfficialLine, { p: pct((offCoal / off.india.coal) * 100), india: nf.format(Math.round(off.india.coal * 10) / 10), growth, coking }))}</p>`;
+      })() : ''}
+      ${off && offLig != null ? `<p class="clsd__line">${esc(fill(S.sdLignite, { y: off.year, mt: nf.format(offLig), p: pct((offLig / off.india.lignite) * 100), india: nf.format(Math.round(off.india.lignite * 10) / 10) }))}</p>` : ''}
+      ${off && (offCoal != null || offLig != null)
+        ? mined >= 0.5 ? `<p class="sdash__note">${esc(fill(S.sdGem, { mt: nf0.format(mined) }))} ${esc(S.sdGemWhy)}</p>` : ''
+        : mined ? `<p class="clsd__hero"><b>${esc(nf0.format(mined))} Mt</b> <span>${esc(S.sdMined)}</span></p>
       <p class="sdash__note">${esc(fill(S.sdShare, { p: pct((mined / india) * 100) }))}</p>` : mines.length ? `<p class="sdash__note">${esc(S.sdNoneWorking)}</p>` : ''}
       ${counts ? `<p class="clsd__counts">${esc(S.mines)}: ${esc(counts)}</p>` : ''}
       ${biggest.length ? `<h3 class="clsd__h">${esc(S.sdBiggest)}</h3><ul class="clsd__rows">${biggest
@@ -893,7 +929,9 @@ export function coalStatePanelHtml(d: CoalData, code: string): string {
       ${fields.length ? `<p class="clsd__line"><span>${esc(S.sdFields)}:</span> ${esc(fields.join(', '))}</p>` : ''}
       ${terms.length ? `<p class="clsd__line"><span>${esc(S.sdTerms)}:</span> ${esc(fill(S.sdTermsLine, { n: String(terms.length), cap: nf0.format(capOp), more: notWorking ? `; ${notWorking} being built or planned` : '' }))}</p>` : ''}
       <p class="sdash__note">${esc(S.sdNote)}</p>
-      <p class="sdash__src">${[mines.length ? credit(d.source) : '', terms.length ? credit(d.terminalSource) : ''].filter(Boolean).join(' · ')}</p>
+      <p class="sdash__src">${[
+        off && (offCoal != null || offLig != null) ? `Official figures: ${link(off.source.url, `${off.source.name}, ${off.source.dataset}`)}` : '',
+        mines.length ? credit(d.source) : '', terms.length ? credit(d.terminalSource) : ''].filter(Boolean).join(' · ')}</p>
     </div>`;
 }
 

@@ -348,6 +348,24 @@ if (existsSync(PLANTS_FILE)) {
 
 for (const m of mines) for (const k of Object.keys(m)) if (m[k] === undefined) delete m[k];
 
+// ---------- 1d. official state production (Coal Controller's Organisation), for the state page panel ----------
+// map-source/cco/state-production.json holds the figures typed in from the Coal Directory of India
+// (the PDF itself is not in git). The states must add up to the all-India totals (to 0.01 MT, for rounding).
+
+const CCO_FILE = new URL('../map-source/cco/state-production.json', import.meta.url);
+let official;
+if (existsSync(CCO_FILE)) {
+  const c = JSON.parse(readFileSync(CCO_FILE, 'utf8'));
+  const sum = (o) => Object.values(o).reduce((a, b) => a + b, 0);
+  for (const [k, total] of [['coal', c.india.coal], ['coalPrev', c.india.coalPrev], ['coking', c.india.coking], ['lignite', c.india.lignite]]) {
+    if (Math.abs(sum(c[k]) - total) > 0.01) throw new Error(`state-production.json: ${k} states add up to ${sum(c[k]).toFixed(3)}, not ${total}`);
+  }
+  const { _note, ...rest } = c;
+  official = rest;
+} else {
+  console.warn('  map-source/cco/state-production.json not found: no official state figures');
+}
+
 // ---------- 2. terminals: GEM lists parts (phases, expansions); group them by terminal ----------
 
 const TERM_SHOWN = ['operating', 'construction', 'proposed'];
@@ -416,6 +434,8 @@ const out = {
   terminals,
   /** Coalfields of 3 or more mines (each mine's `f` is its coalfield's index here), for the all-India view. */
   fields,
+  /** Official coal and lignite production by state (Coal Controller's Organisation), million tonnes. */
+  official,
 };
 writeFileSync(OUT, JSON.stringify(out) + '\n');
 
@@ -424,6 +444,7 @@ console.log(`Wrote public/data/coal.json (${Math.round(JSON.stringify(out).lengt
 console.log(`  mines ${mines.length}: ${MINE_SHOWN.map((s) => `${s} ${count(mines, s)}`).join(', ')}; exact ${mines.filter((m) => m.accuracy === 'exact').length}`);
 console.log(`  mines left out: ${Object.entries(leftOut).map(([s, n]) => `${s} ${n}`).join(', ')}`);
 if (noPlaceMines.length) console.log(`  left out (no coordinates): ${noPlaceMines.join('; ')}`);
+if (official) console.log(`  official state production ${official.year}: ${Object.keys(official.coal).length} coal states, ${Object.keys(official.lignite).length} lignite states`);
 console.log(`  coalfields with a badge: ${fields.length}; mines in them ${mines.filter((m) => m.f != null).length}`);
 console.log(`  main buyer linked to a power plant: ${buyersFound}; not found: ${buyersMissed.length}${buyersMissed.length ? ` (${[...new Set(buyersMissed)].join('; ')})` : ''}`);
 console.log(`  terminals ${terminals.length}: ${TERM_SHOWN.map((s) => `${s} ${count(terminals, s)}`).join(', ')}`);
