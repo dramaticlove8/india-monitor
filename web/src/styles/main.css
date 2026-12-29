@@ -263,6 +263,37 @@ a { color: inherit; }
     grid-template-areas: "warn" "news" "air" "market";
     grid-template-rows: none;
   }
+  /* Clean desk view (ideas from World Monitor's dashboard, our own CSS): the right column scrolls on its
+     own beside the map, so the page fits one screen; the Layers button sits in the map's title row;
+     news rows are tight (one-line summary, smaller type) and panels sit closer together. */
+  .dash { gap: 0.75rem; }
+  .dash__grid {
+    position: sticky; top: calc(var(--top) + 0.5rem); gap: 0.75rem;
+    max-height: calc(100vh - var(--top) - 1rem);
+    overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; padding-right: 2px;
+  }
+  .dash > .livemap { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-content: start; }
+  .dash > .livemap > * { grid-column: 1 / -1; }
+  .dash > .livemap > .livemap__head { grid-column: 1; grid-row: 1; border-bottom: 0; }
+  .dash > .livemap > .livemap__layers {
+    grid-column: 2; grid-row: 1; padding: 0.35rem 0.6rem; background: #111;
+    display: flex; align-items: center;
+  }
+  .dash > .livemap > .livemap__stage { border-top: 1px solid var(--m-line); }
+  .dash .livemap__layers .layers__btn { min-height: 32px; padding: 0.2rem 0.7rem; font-size: 0.8rem; }
+  .dash .livemap__layers .layers__panel { left: auto; right: 0.6rem; top: calc(100% + 0.2rem); max-height: min(75vh, 640px); }
+  .dash .livemap__stage { height: calc(100vh - var(--top) - 6.5rem); }
+  .dash .panel--news .story-list { gap: 0; }
+  .dash .panel--news .story {
+    border: 0; border-bottom: 1px solid var(--line); border-radius: 0; background: none;
+    padding: 0.6rem 0.2rem; gap: 0.6rem;
+  }
+  .dash .panel--news .story:last-child { border-bottom: 0; }
+  .dash .panel--news .story__rank { width: 1.35rem; height: 1.35rem; font-size: 0.72rem; }
+  .dash .panel--news .story__headline { font-size: 0.92rem; line-height: 1.3; margin-bottom: 0.15rem; }
+  .dash .panel--news .story__summary { font-size: 0.8rem; line-height: 1.4; margin-bottom: 0.3rem; -webkit-line-clamp: 1; line-clamp: 1; }
+  .dash .panel--news .story__summary.is-open { -webkit-line-clamp: unset; line-clamp: unset; }
+  .dash .panel--news .story__meta { font-size: 0.72rem; }
 }
 /* Very wide: two columns of panels beside the map */
 @media (min-width: 1700px) {
