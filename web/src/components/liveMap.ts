@@ -726,6 +726,7 @@ export async function mountLiveMap(
       zb.transform(svg, zoomIdentity.translate(cx - ((x0 + x1) / 2) * k, H / 2 - ((y0 + y1) / 2) * k).scale(k));
     },
     open: (el) => activate(el), // oil & gas pipelines layer
+    stories: data.stories, sample: !!data.storiesSample, // oil & gas pipelines layer: news naming a pipeline, terminal or refinery
   });
   // ---- heavy industry layer (industryLayer.ts): steel, cement and chemical plants
   const industry = createIndustryLayer({ section, svgEl, project, lang, stories: data.stories, sample: !!data.storiesSample, redraw: () => scheduleUpdate() });

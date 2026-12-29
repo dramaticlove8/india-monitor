@@ -1,8 +1,10 @@
-import type { Lang } from '../data/types';
+import type { Lang, Story } from '../data/types';
 import { getState } from '../data/states';
 import { esc, safeUrl } from '../lib/html';
 import { t } from '../lib/i18n';
 import { layerOn } from './mapLayers';
+import { businessStoriesNaming, businessStoryLine } from './businessLayer'; // read only: news naming a pipeline, terminal or refinery
+import { loadPowerPlants, type PowerPlantsData } from './powerPlantsLayer'; // read only: gas power plants near a gas pipeline
 import '../styles/gas.css';
 
 // The "Oil & gas pipelines" map layer: India's gas, crude oil and LPG pipelines
@@ -245,6 +247,11 @@ const TX = {
   refNote: 'Capacity is the most crude oil the refinery can process in a year, not what it processes today. Figures are the newest in the ministry\'s open data (2021); some refineries have grown since.',
   refGemNote: 'Not in the ministry\'s 2021 table. From Global Energy Monitor\'s Global Chemicals Tracker.',
   refsHead: 'Oil refineries',
+  newsHead: "In the news (named in today's business stories)",
+  plantsHead: 'Gas power plants near this pipeline',
+  plantsApprox: 'approximate place',
+  plantsMore: (n: number) => `and ${n} more`,
+  plantsNote: 'Gas-fired plants of 50 MW or more within about 10 km of the mapped route, worked out by India Monitor; a plant near the line is not necessarily supplied by it.',
   refsCount: (n: number) => `${n} refiner${n === 1 ? 'y' : 'ies'}`,
   yearRefs: (n: number) => (n ? `, and ${n} refiner${n === 1 ? 'y' : 'ies'}` : ''),
 };
@@ -316,6 +323,21 @@ function widthClass(p: GasPipeline): number {
 }
 
 /** Great-circle distance in km. */
+const PLANT_KM = 10;
+/** Shortest distance (km) from a point to a mapped route part, on a flat local projection (fine at 10 km). */
+function distToLine([lon, lat]: [number, number], line: [number, number][]): number {
+  const kx = 111.32 * Math.cos((lat * Math.PI) / 180), ky = 110.57;
+  let best = Infinity;
+  for (let i = 0; i < line.length; i++) {
+    const ax = (line[i][0] - lon) * kx, ay = (line[i][1] - lat) * ky;
+    if (i === 0) { best = Math.min(best, Math.hypot(ax, ay)); continue; }
+    const bx = (line[i - 1][0] - lon) * kx, by = (line[i - 1][1] - lat) * ky;
+    const dx = ax - bx, dy = ay - by, len = dx * dx + dy * dy;
+    const t = len ? Math.max(0, Math.min(1, -(bx * dx + by * dy) / len)) : 0;
+    best = Math.min(best, Math.hypot(bx + t * dx, by + t * dy));
+  }
+  return best;
+}
 function kmBetween([lon1, lat1]: [number, number], [lon2, lat2]: [number, number]): number {
   const r = Math.PI / 180;
   const a = Math.sin(((lat2 - lat1) * r) / 2) ** 2 + Math.cos(lat1 * r) * Math.cos(lat2 * r) * Math.sin(((lon2 - lon1) * r) / 2) ** 2;
@@ -326,6 +348,23 @@ function kmBetween([lon1, lat1]: [number, number], [lon2, lat2]: [number, number
 const shortName = (n: string) => n.replace(/\s+LNG Terminal$/i, ' LNG');
 /** Refinery name on the map: "IOCL Koyali, Vadodara refinery" → "Koyali refinery". */
 const refShort = (r: Refinery) => `${r.town.replace(/\s*\((?:Noonmati|Mahul)\)/, '').replace(/,.*$/, '').replace(' (SEZ)', ' SEZ')} refinery`;
+
+/** Names a headline would use for a pipeline: its name without "Pipeline", and short forms in brackets
+ *  ("HVJ", "PHBPL"). Owners (GAIL, IOCL…) are never used: they would match unrelated news. */
+function pipeNewsNames(p: GasPipeline): string[] {
+  const base = p.name.replace(/\s*\(India\)/, '').replace(/\s*\([^)]*\)/g, '').replace(/\s+(Natural\s+)?(Gas|Oil|Crude Oil|Crude|LPG)?\s*Pipeline.*$/i, '').trim();
+  const out: string[] = [];
+  // "Salaya-Mathura", "Hazira–Vijaipur–Jagdishpur" in either dash; a short name without one ("East West",
+  // "KG Basin") only with "pipeline" after it, as headlines write it.
+  if (/[-–]/.test(base)) out.push(base.replace(/\s*[-–]\s*/g, '-'), base.replace(/\s*[-–]\s*/g, '–'));
+  else if (base.split(/\s+/).length >= 3) out.push(base);
+  else if (base) out.push(`${base} pipeline`, `${base} gas pipeline`);
+  // Short forms in brackets ("HVJ", "PHBPL"); "HUT"/"MUT" are ordinary words, so never.
+  for (const m of p.name.matchAll(/\(([A-Z][A-Z0-9-]{2,})\)/g)) if (!/^(HUT|MUT)$/.test(m[1])) out.push(m[1]);
+  return [...new Set(out)];
+}
+/** "Panipat refinery", "Jamnagar refinery". */
+const refNewsNames = (r: Refinery): string[] => [refShort(r), refShort(r).replace(' SEZ', '')];
 
 /** Crude oil pipelines that bring crude to a refinery, from GEM's place names (route directions in the
  *  source are not reliable): the refinery's town is the pipeline's end place, or a later stop in its name
@@ -431,6 +470,10 @@ export function createGasLayer(o: {
   focus?: (x0: number, y0: number, x1: number, y1: number) => void;
   /** Open the card of a map element, as a tap would. */
   open?: (el: Element) => void;
+  /** Today's stories (stories.json): business stories naming a pipeline, terminal or refinery go in its card. */
+  stories?: Story[];
+  /** True when the stories are sample data: then no news block. */
+  sample?: boolean;
 }) {
   const { section, svgEl, project, lang } = o;
   const group = svgEl.querySelector<SVGGElement>('.layer-gasroutes')!;
@@ -711,6 +754,24 @@ export function createGasLayer(o: {
     if (el && o.open) setTimeout(() => o.open!(el), 350);
   }
 
+  let plants: PowerPlantsData | null = null;
+
+  /** Gas-fired power plants (GEM's gas plant tracker, 50 MW and up) within PLANT_KM of the mapped route. */
+  function plantsNear(p: GasPipeline): string {
+    if (!plants || fuelOf(p) !== 'gas') return '';
+    const near = plants.plants
+      .filter((x) => x.fuel === 'gas' && /gas/i.test(x.fuelText ?? 'gas'))
+      .filter((x) => p.lines.some((l) => distToLine([x.lon, x.lat], l) <= PLANT_KM))
+      .sort((a, b) => b.mw - a.mw);
+    if (!near.length) return '';
+    const shown = near.slice(0, 8);
+    const src = plants.sources.gas;
+    return `<p class="gr-unitshead">${esc(TX.plantsHead)}</p>
+      <ul class="gr-units">${shown.map((x) => `<li><b>${esc(x.name)}</b> · ${esc(tr(STATUS_KEY[x.status]))} · ${Math.round(x.mw).toLocaleString('en-IN')} MW${x.approx ? ` · ${esc(TX.plantsApprox)}` : ''}</li>`).join('')}</ul>
+      ${near.length > shown.length ? `<p class="gr-capsrc">${esc(TX.plantsMore(near.length - shown.length))}</p>` : ''}
+      <p class="gr-capsrc">${esc(TX.plantsNote)} Source: ${link(src.url, `${src.name}, ${src.dataset} (${src.release})`)}, ${link(src.licenceUrl, src.licence)}.</p>`;
+  }
+
   function ensure() {
     if (!layerOn.gasroutes || requested) return;
     requested = true;
@@ -723,6 +784,8 @@ export function createGasLayer(o: {
         if (!section.isConnected) return;
         data = d;
         draw(d);
+        // Gas power plants for the pipeline cards (power plants layer's file, fetched once); cards just skip them until it arrives.
+        loadPowerPlants().then((pp) => (plants = pp)).catch(() => {});
       })
       .catch((err) => {
         console.error(err);
@@ -910,6 +973,8 @@ export function createGasLayer(o: {
       </ul>
       ${capacityText(p) ? `<p class="gr-capsrc">${esc(TX.source)}: ${esc(capacityText(p)!.source)}</p>` : ''}
       <p class="og-acc${rough ? ' og-acc--approx' : ''}">${esc(tr('grRouteAcc'))}: ${esc(acc ? (ACC_KEY[acc] ? tr(ACC_KEY[acc]) : acc) : tr('grAccNone'))}</p>
+      ${plantsNear(p)}
+      ${news(pipeNewsNames(p))}
       ${end(d, p.wiki, 'grPipeNote', fuelOf(p) === 'gas' ? 'gas' : 'oil')}`;
   }
 
@@ -954,7 +1019,16 @@ export function createGasLayer(o: {
           .join('')}</ul><p class="gr-small">${esc(TX.connectedNote)}</p>`;
       })()}
       <p class="og-acc${approx ? ' og-acc--approx' : ''}">${esc(tr(approx ? 'grApprox' : tm.accuracy === 'exact' ? 'grExact' : 'grNoAcc'))}</p>
+      ${news([shortName(tm.name), tm.name])}
       ${end(d, tm.wiki, 'grTermNote', 'gas')}`;
+  }
+
+  /** "In the news": today's business stories that name this pipeline, terminal or refinery (whole words). */
+  function news(names: string[]): string {
+    if (o.sample || !o.stories?.length) return '';
+    const found = businessStoriesNaming(o.stories, names, 3);
+    if (!found.length) return '';
+    return `<p class="gr-unitshead">${esc(TX.newsHead)}</p>${found.map((x) => businessStoryLine(x, lang)).join('')}`;
   }
 
   function refCard(r: Refinery, d: GasRoutesData): string {
@@ -976,6 +1050,7 @@ export function createGasLayer(o: {
         .map((p) => `<li><i class="gr-fdot gr-fdot--${fuelOf(p)}" aria-hidden="true"></i><b>${esc(pipeShort(p))}</b> · ${esc(tr(STATUS_KEY[p.status]))}</li>`)
         .join('')}</ul><p class="gr-small">${esc(TX.refPipesNote)}</p>` : ''}
       <p class="og-acc${r.accuracy === 'exact' ? '' : ' og-acc--approx'}">${esc(TX.refPlace)}: ${esc(r.accuracy === 'exact' ? TX.refExact : TX.refApprox)} (${esc(r.place)})</p>
+      ${news(refNewsNames(r))}
       <p class="pop__note">${esc(r.fromGem ? TX.refGemNote : TX.refNote)}</p>
       <div class="pop__meta">${r.fromGem ? credit(d, 'gas').replace(/Global Gas Infrastructure Tracker \([^)]*\)/, 'Global Chemicals Tracker') : src ? refCredit(src) : ''}</div>`;
   }

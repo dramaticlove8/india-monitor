@@ -146,6 +146,8 @@ Follows the build plan in the project draft. Tick items as they are done.
   - [x] Improvements (29 Dec 2026): plain-language capacity, line width by capacity, names along the line, list of all pipelines (find, sort, show on map), terminal cards with their gas pipelines, state route lengths per fuel, search results, data check and GEM release check
   - [x] Network by year slider and state km by status (29 Dec 2026)
   - [x] Refineries (29 Dec 2026): 25 refineries from the ministry's data.gov.in tables (2021 capacity) and GEM's chemicals tracker
+  - [x] News naming a pipeline, terminal or refinery on its card; gas power plants near gas pipelines (29 Dec 2026)
+  - [ ] Later: PNGRB/PPAC data if the owner gets written permission (drafts: docs/permission-email-drafts.md)
   - [ ] Later: newer refinery capacities if the ministry publishes them openly (PPAC's list needs permission)
   - [ ] Later: refresh when GEM publishes a new release (`node web/scripts/check-gem-release.mjs` tells)
 - [x] Heavy industry layer (owner's choices 28 Dec 2026: steel, cement and chemicals; working, being built and planned)
