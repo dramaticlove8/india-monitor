@@ -24,7 +24,7 @@ const AIRPORTS = [
   ['VOMM', 'Chennai', 'चेन्नई'], ['VOHS', 'Hyderabad', 'हैदराबाद'], ['VAAH', 'Ahmedabad', 'अहमदाबाद'], ['VAPO', 'Pune', 'पुणे'],
   ['VOCI', 'Kochi', 'कोच्चि'], ['VOTV', 'Thiruvananthapuram', 'तिरुवनंतपुरम'], ['VOGA', 'Goa (Mopa)', 'गोवा (मोपा)'], ['VILK', 'Lucknow', 'लखनऊ'],
   ['VIJP', 'Jaipur', 'जयपुर'], ['VIAR', 'Amritsar', 'अमृतसर'], ['VICG', 'Chandigarh', 'चंडीगढ़'], ['VIDN', 'Dehradun', 'देहरादून'],
-  ['VISR', 'Srinagar', 'श्रीनगर'], ['VIBN', 'Varanasi', 'वाराणसी'], ['VEPT', 'Patna', 'पटना'], ['VERC', 'Ranchi', 'रांची'],
+  ['VISR', 'Srinagar', 'श्रीनगर'], ['VEBN', 'Varanasi', 'वाराणसी'], ['VEPT', 'Patna', 'पटना'], ['VERC', 'Ranchi', 'रांची'],
   ['VEBS', 'Bhubaneswar', 'भुवनेश्वर'], ['VEGT', 'Guwahati', 'गुवाहाटी'], ['VEBD', 'Bagdogra', 'बागडोगरा'], ['VAID', 'Indore', 'इंदौर'],
   ['VANP', 'Nagpur', 'नागपुर'], ['VABP', 'Bhopal', 'भोपाल'], ['VIGR', 'Gwalior', 'ग्वालियर'], ['VEIM', 'Imphal', 'इंफाल'],
 ];
