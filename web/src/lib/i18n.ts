@@ -497,6 +497,12 @@ const STRINGS = {
   eqCountOne: { en: 'quake', hi: 'भूकंप' },
   eqNone: { en: 'No quakes of these sizes in the last 7 days', hi: 'पिछले 7 दिनों में इतनी तीव्रता का कोई भूकंप नहीं' },
   eqOld: { en: 'old data', hi: 'पुराना डेटा' },
+  eqFelt: { en: 'Felt reports', hi: 'Felt reports' },
+  eqPerson: { en: 'person', hi: 'person' },
+  eqPeople: { en: 'people', hi: 'people' },
+  eqShakeFelt: { en: 'Shaking reported', hi: 'Shaking reported' },
+  eqShakeEst: { en: 'Shaking (USGS estimate)', hi: 'Shaking (USGS estimate)' },
+  eqFeltNote: { en: 'Felt reports: people who chose to tell USGS (“Did You Feel It?”), not everyone who felt it. Shaking: Modified Mercalli scale, I–X.', hi: 'Felt reports: people who chose to tell USGS (“Did You Feel It?”), not everyone who felt it. Shaking: Modified Mercalli scale, I–X.' },
   eqLoadError: { en: 'Could not load the earthquakes. Please try again.', hi: 'भूकंप की जानकारी लोड नहीं हो सकी। कृपया फिर कोशिश करें।' },
 
   // ---- Forest and farm fires layer (firesLayer.ts)
