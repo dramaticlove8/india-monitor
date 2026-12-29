@@ -431,15 +431,16 @@ a { color: inherit; }
 /* State page block: capital weather, districts map, the state's warnings */
 .sdash { display: grid; gap: 1rem; margin: 0 0 1.25rem; }
 @media (min-width: 900px) {
-  .sdash { grid-template-columns: 1fr 1fr; grid-template-areas: "map wx" "map warn" "map air" "map gas" "map pp"; align-items: start; } /* "map pp": power mix panel */
+  .sdash { grid-template-columns: 1fr 1fr; grid-template-areas: "map wx" "map warn" "farm air" "farm gas" "farm pp" "farm ."; grid-template-rows: auto auto auto auto auto 1fr; align-items: start; } /* "pp": power mix panel; "farm": farming panel, left column under the districts map */
   .sdash__map { grid-area: map; }
   .sdash__wx { grid-area: wx; }
   .sdash__warn { grid-area: warn; }
   .sdash__air { grid-area: air; } /* air quality panel */
   .sdash__gas { grid-area: gas; } /* gas pipelines & LNG panel */
   .sdash__pp { grid-area: pp; } /* power plants: power mix panel */
+  .sdash__farm { grid-area: farm; } /* farming panel: left column, under the districts map */
 }
-@media (max-width: 899px) { .sdash--calm .sdash__warn { order: 3; } .sdash__air { order: 4; } .sdash__gas { order: 5; } .sdash__pp { order: 6; } }
+@media (max-width: 899px) { .sdash--calm .sdash__warn { order: 3; } .sdash__air { order: 4; } .sdash__gas { order: 5; } .sdash__pp { order: 6; } .sdash__farm { order: 7; } }
 .sdwx { display: flex; align-items: center; gap: 0.75rem; margin-bottom: 0.75rem; }
 .sdwx__icon { width: 40px; height: 40px; flex: none; }
 .sdwx__city { margin: 0; font-weight: 700; }

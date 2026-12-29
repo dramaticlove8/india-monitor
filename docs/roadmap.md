@@ -181,7 +181,8 @@ Follows the build plan in the project draft. Tick items as they are done.
   - [x] `pipeline/farming.mjs` → `farming.json`: 12 crops by state (median of mandis' modal prices, range, mandis, date), at most every 6 h, one filtered request per commodity; raw records shared with the prices layer via `pipeline/.cache/mandi-records.json`
   - [x] Map: lime leaf per state (only in free room), crop switches in the key turn markers into price badges, tap card with crops and latest mandis, credit, English and Hindi
   - [x] First real read 28 Dec 2026 (user OK): 15 requests, 6,044 records, 20 states, 114 state-crop prices. The filter is a loose word match, so the job keeps only exact commodity names (e.g. "Paddy(Common)", "Red gram/Arhar/Tur(whole)") and drops duplicates
-  - [ ] Later: state page panel; sowing progress once its terms allow reuse
+  - [x] State page panel (29 Dec 2026): the state's crops with price, range, mandis and date (tap a crop for mandis near the state price), note and credit; under the districts map on desktop. Same file as the map, fetched once
+  - [ ] Later: sowing progress once its terms allow reuse
 - [x] Health layer (IDSP weekly outbreak reports; terms in `docs/health-sources.md`)
   - [x] Sources checked: IDSP (copyright policy: reproduce with prominent credit) used; WHO DON (licence covers publications only), MoHFW and PIB (block automated readers), data.gov.in (not checked yet) not used
   - [x] `pipeline/health.mjs` + own PDF reader `pipeline/idsp-pdf.mjs` → `health.json` every 3 hours: newest 3 weekly reports, every field as written, district matched to our map

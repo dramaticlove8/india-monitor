@@ -62,6 +62,8 @@ export function stateDashShell(code: string, lang: Lang): string {
       <section class="panel sdash__gas" data-sd-gas hidden aria-labelledby="sd-gas"></section>
       <!-- power plants panel: the state's power mix (filled by powerPlantsLayer.ts fillPowerStateDash) -->
       <section class="panel sdash__pp" data-sd-pp hidden aria-labelledby="sd-pp"></section>
+      <!-- farming panel: mandi crop prices (filled by farmingLayer.ts fillFarmingStateDash) -->
+      <section class="panel sdash__farm" data-sd-farm hidden aria-labelledby="sd-farm"></section>
     </div>`;
 }
 

@@ -352,7 +352,8 @@ Switch on **Farming and crops** in the map's Layers panel (group "Economy"). Eac
 - Data: `web/public/data/farming.json`, written by `pipeline/farming.mjs` from Agmarknet's "Current Daily Price of Various Commodities from Various Markets (Mandi)" on data.gov.in, under the Government Open Data License – India. Terms and the credit we show: `docs/farming-sources.md`.
 - The state price is the **median of the state's mandis' modal prices** (last 7 days, each mandi once, varieties together), worked out by India Monitor. These are wholesale prices, **not MSP and not shop prices**; the key and card say so.
 - Gentle on data.gov.in: at most one read every 6 hours, one small filtered request per commodity. Needs the `DATA_GOV_IN_KEY` secret (local test: `node pipeline/farming.mjs --key-file .env --force`).
-- **Ready to share**: the same read also covers onion, potato and tomato, and the raw records are saved to `pipeline/.cache/mandi-records.json`, so the "Fuel and food prices" layer could use them instead of its own small mandi requests (its owner decides; for now it keeps its own).
+- **Shared with the prices layer**: the same read also covers onion, potato and tomato, and the raw records are saved to `pipeline/.cache/mandi-records.json`. The "Fuel and food prices" job reads that file first and only makes its own small mandi requests when the file is older than 7 hours or those vegetables failed. So this job's step runs before the prices step.
+- **State pages** have a "Farming and crops: mandi prices" panel: the state's crops with price, range, mandis and date (tap a crop for mandis near the state price), the note and the credit. A state with no recent prices says so. On desktop it sits under the districts map.
 - Sowing progress is not shown yet: no reuse terms found for the Agriculture Ministry's sowing figures.
 
 ## Health layer
