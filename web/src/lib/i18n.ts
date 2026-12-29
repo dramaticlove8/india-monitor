@@ -815,6 +815,19 @@ const STRINGS = {
     hi: 'Global Energy Monitor के ट्रैकरों में दर्ज हर बिजली घर की अधिकतम क्षमता (आज का उत्पादन नहीं), नक़्शे पर न दिखने वाले छोटे बिजली घर भी। हर ट्रैकर की एक न्यूनतम सीमा है (कोयला और जल 30 मेगावाट, गैस 50 मेगावाट, पवन और जैव ऊर्जा 10 मेगावाट, सौर 1 मेगावाट) और छतों का सौर शामिल नहीं, इसलिए कुल आंकड़े सरकारी आंकड़ों से कम हैं।',
   },
   ppSdTz: { en: 'includes {mw} of working solar from', hi: 'इसमें {mw} चालू सौर क्षमता इस स्रोत से' },
+  // English in both slots (rule 12, English only): data age, CO2 (Climate TRACE), search, official totals link
+  ppAsOf: { en: 'Data as of {date} ({dataset} release). Not updated live.', hi: 'Data as of {date} ({dataset} release). Not updated live.' },
+  ppCo2: { en: 'CO₂ in {y} (estimate)', hi: 'CO₂ in {y} (estimate)' },
+  ppAbout: { en: 'about', hi: 'about' },
+  ppMt: { en: '{n} million tonnes', hi: '{n} million tonnes' },
+  ppTonnes: { en: '{n} tonnes', hi: '{n} tonnes' },
+  ppCo2Note: { en: 'The CO₂ figure is a Climate TRACE model estimate (all greenhouse gases as CO₂ equivalent), not a measurement.', hi: 'The CO₂ figure is a Climate TRACE model estimate (all greenhouse gases as CO₂ equivalent), not a measurement.' },
+  ppFind: { en: 'Find a power plant', hi: 'Find a power plant' },
+  ppFindGo: { en: 'Find', hi: 'Find' },
+  ppFindNone: { en: 'No plant with that name on the map.', hi: 'No plant with that name on the map.' },
+  ppSdCo2: { en: 'CO₂ equivalent from power plants here in {y}: {p} of India’s power sector (Climate TRACE estimate; all fossil and biomass plants it lists, captive plants included).', hi: 'CO₂ equivalent from power plants here in {y}: {p} of India’s power sector (Climate TRACE estimate; all fossil and biomass plants it lists, captive plants included).' },
+  ppSdOfficial: { en: 'Official totals, including rooftop solar and small plants, are in the Central Electricity Authority’s monthly report:', hi: 'Official totals, including rooftop solar and small plants, are in the Central Electricity Authority’s monthly report:' },
+  ppSdOfficialLink: { en: 'CEA installed capacity', hi: 'CEA installed capacity' },
 } satisfies Record<string, Bilingual>;
 
 export type StringKey = keyof typeof STRINGS;

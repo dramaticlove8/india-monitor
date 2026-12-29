@@ -61,3 +61,20 @@
 .ppsd__bar { grid-column: 2 / 4; height: 6px; border-radius: 3px; background: color-mix(in srgb, var(--muted) 18%, transparent); overflow: hidden; }
 .ppsd__bar i { display: block; height: 100%; min-width: 0; border-radius: 0 3px 3px 0; background: var(--ppsd); }
 .ppsd__extra { grid-column: 2 / 4; font-size: 0.74rem; color: var(--muted); }
+
+/* "Find a power plant" box in the key (the key sits on the always-dark map area) */
+.pp-find { flex-basis: 100%; display: flex; flex-wrap: wrap; align-items: center; gap: 0.35rem; margin: 0.1rem 0 0.2rem; }
+.pp-find input { flex: 1 1 12rem; max-width: 20rem; min-height: 36px; padding: 0.3rem 0.55rem; border: 1px solid #3a3a3a; border-radius: 6px; background: #121212; color: #ececec; font: inherit; font-size: 1rem; } /* 16px: phones do not zoom in on focus */
+.pp-find input::placeholder { color: #9a9a9a; }
+.pp-find input:focus-visible, .pp-find button:focus-visible { outline: 2px solid #22d3ee; outline-offset: 1px; }
+.pp-find button { min-height: 36px; padding: 0.3rem 0.8rem; border: 1px solid #3a3a3a; border-radius: 6px; background: #1d1d1d; color: #ececec; font: inherit; font-size: 0.85rem; cursor: pointer; }
+.pp-find button:hover { background: #262626; }
+.pp-find__msg { font-size: 0.78rem; color: #b5b5b5; }
+.pp-find__msg:empty { display: none; }
+
+/* Card: how old the tracker data is */
+.pp-asof { margin: 0.35rem 0 0; font-size: 0.76rem; color: var(--muted); }
+
+/* State panel: CO2 line */
+.ppsd__co2 { margin: 0.5rem 0 0.25rem; font-size: 0.85rem; color: var(--muted); }
+.ppsd__co2 b { color: var(--ink); font-weight: 700; }

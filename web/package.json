@@ -17,6 +17,7 @@
     "checkgas": "node scripts/check-gas-routes.mjs",
     "industry": "node scripts/prepare-industry.mjs",
     "powerplants": "node scripts/prepare-power-plants.mjs",
+    "powerplants:check": "node scripts/check-power-releases.mjs",
     "coal": "node scripts/prepare-coal.mjs",
     "rail": "node scripts/prepare-rail.mjs",
     "roads": "node scripts/prepare-roads.mjs"

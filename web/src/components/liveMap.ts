@@ -720,7 +720,18 @@ export async function mountLiveMap(
   // ---- business news layer (businessLayer.ts): tiles on states, read from stories.json
   const biz = createBusinessLayer({ section, svgEl, project, centreOf: (c) => centres.get(c), stories: data.stories, sample: !!data.storiesSample, lang });
   // ---- power plants layer (powerPlantsLayer.ts): plant markers by fuel, placed after every other marker and name
-  const plants = createPowerPlantsLayer({ section, svgEl, project, lang, redraw: () => scheduleUpdate() });
+  const plants = createPowerPlantsLayer({
+    section, svgEl, project, lang, redraw: () => scheduleUpdate(),
+    // power plants: "Find a plant" centres the map on it at zoom k and opens its card (same placement as "Air near me")
+    focus: (x, y, k) => {
+      const r = svgEl.getBoundingClientRect();
+      const s = Math.min(r.width / W, r.height / H) || 1;
+      const visW = r.width / s;
+      const cx = r.width > 560 ? (W - visW) / 2 + visW * 0.72 : W / 2;
+      zb.transform(svg, zoomIdentity.translate(cx - x * k, H / 2 - y * k).scale(k));
+    },
+    openPop: (html, el) => { hideTip(); clearActive(); pop.innerHTML = html; pop.hidden = false; pop.querySelector<HTMLButtonElement>('.pop__close')!.focus(); el?.classList.add('is-active'); },
+  });
   // ---- coal mines & terminals layer (coalLayer.ts): markers that give way to everything but fires
   const coal = createCoalLayer({ section, svgEl, project, lang, redraw: () => scheduleUpdate() });
   const rail = createRailLayer({ section, svgEl, project, lang, redraw: () => scheduleUpdate() }); // railways and flights layer

@@ -2,7 +2,10 @@
 //   in:  map-source/gem/power/*.xlsx              (seven GEM trackers, copied from GEM's data bundle; not in git)
 //        or, when those are missing, map-source/gem/power-india.csv (India rows only, made from them by this script)
 //        public/data/india-states.topo.json        (to find the state each plant is in)
+//        map-source/climatetrace/raw/DATA/power/electricity-generation_emissions_sources_v*.csv (Climate TRACE, not in git)
+//        or, when missing, map-source/climatetrace/power-india-co2.csv (its India plants with their 2025 total)
 //   out: map-source/gem/power-india.csv            India unit rows of the plants shown, kept columns, values unchanged
+//        map-source/climatetrace/power-india-co2.csv  (when the Climate TRACE file is there)
 //        public/data/powerplants.json              { _note, sources, generatedAt, plants: [...] }
 // Run with:  npm run powerplants
 //
@@ -406,15 +409,117 @@ if (fromXlsx) {
   writeFileSync(CSV, [COL_NAMES, ...kept.map((u) => COL_NAMES.map((c) => u[c]))].map((r) => r.map(csvCell).join(',')).join('\n') + '\n');
   console.log(`Wrote map-source/gem/power-india.csv (${kept.length} India unit rows of the plants shown)`);
 }
+// ---------- 3c. CO2 per plant: Climate TRACE estimates for 2025 (CC BY 4.0) ----------
+// Climate TRACE lists India's fossil and biomass power plants with monthly emissions (tonnes CO2e,
+// 100-year warming potential). We add up the 12 months of 2025 for each, then match each Climate TRACE
+// plant to one of ours: same fuel, a similar working capacity (0.6 to 1.5 times), and either a similar
+// name within 15 km or a place within 1.5 km. Plants nearby that are something else (a cement or steel works'
+// own plant) do not match, so a plant with no match simply shows no CO2 figure.
+const CT_RAW = new URL('../map-source/climatetrace/raw/DATA/power/', import.meta.url);
+const CT_CSV = new URL('../map-source/climatetrace/power-india-co2.csv', import.meta.url);
+const CT_YEAR = '2025';
+const CT_SOURCE = {
+  name: 'Climate TRACE', dataset: 'Emissions Inventory, power sector (electricity generation)', release: 'v5.10.0, August 2026',
+  citation: 'Climate TRACE (2026), Climate TRACE Emissions Inventory v5.10.0, https://climatetrace.org',
+  url: 'https://climatetrace.org/', year: Number(CT_YEAR),
+  // Date of the IND.zip file on Climate TRACE's server when it was downloaded (Last-Modified); check-power-releases.mjs compares it.
+  fileDate: '2026-08-26',
+  changes: 'monthly estimates added up to one year; matched to GEM plants by name, place and capacity',
+  ...CC_BY,
+};
+let ctSources = []; // { id, name, type, lat, lon, cap, t }
+const ctFile = existsSync(CT_RAW) && readdirSync(CT_RAW).find((f) => /^electricity-generation_emissions_sources_v[\d_]+\.csv$/.test(f));
+if (ctFile) {
+  const [head, ...body] = parseCsv(readFileSync(new URL(ctFile, CT_RAW), 'utf8')).filter((r) => r.length > 1);
+  const ix = Object.fromEntries(head.map((k, i) => [k, i]));
+  const byId = new Map();
+  for (const r of body) {
+    if (r[ix.iso3_country] !== 'IND' || !r[ix.start_time].startsWith(CT_YEAR) || r[ix.gas] !== 'co2e_100yr') continue;
+    const s = byId.get(r[ix.source_id]) ?? { id: r[ix.source_id], name: r[ix.source_name], type: r[ix.source_type], lat: Number(r[ix.lat]), lon: Number(r[ix.lon]), cap: 0, t: 0, months: 0 };
+    s.t += Number(r[ix.emissions_quantity]) || 0;
+    s.cap = Math.max(s.cap, Number(r[ix.capacity]) || 0);
+    s.months++;
+    byId.set(s.id, s);
+  }
+  ctSources = [...byId.values()].filter((s) => s.months === 12 && Number.isFinite(s.lat) && Number.isFinite(s.lon));
+  const rows = [['source_id', 'source_name', 'source_type', 'lat', 'lon', 'capacity_mw', `co2e_t_${CT_YEAR}`],
+    ...ctSources.map((s) => [s.id, s.name, s.type, s.lat, s.lon, round1(s.cap), Math.round(s.t)])];
+  writeFileSync(CT_CSV, rows.map((r) => r.map((v) => csvCell(String(v))).join(',')).join('\n') + '\n');
+  console.log(`Wrote map-source/climatetrace/power-india-co2.csv (${ctSources.length} Climate TRACE plants, ${CT_YEAR})`);
+} else if (existsSync(CT_CSV)) {
+  const [, ...body] = parseCsv(readFileSync(CT_CSV, 'utf8')).filter((r) => r.length > 1);
+  ctSources = body.map(([id, name, type, lat, lon, cap, t]) => ({ id, name, type, lat: Number(lat), lon: Number(lon), cap: Number(cap), t: Number(t) }));
+}
+
+const ctFuel = (type) => (/coal/.test(type) ? 'coal' : /biomass/.test(type) ? 'bio' : 'gas');
+const STOP = new Set(['power', 'station', 'plant', 'thermal', 'project', 'super', 'energy', 'ltd', 'limited', 'captive', 'unit', 'the', 'and', 'combined', 'cycle', 'gas', 'coal', 'based', 'ultra', 'mega', 'stps', 'tps', 'phase', 'phases', 'works', 'mill']);
+const words = (s) => new Set(s.toLowerCase().replace(/\(.*?\)/g, ' ').split(/[^a-z]+/).filter((w) => w.length > 2 && !STOP.has(w)));
+function nameSim(a, b) {
+  const A = words(a), B = words(b);
+  let n = 0;
+  for (const w of A) if (B.has(w)) n++;
+  return n / Math.max(1, Math.min(A.size, B.size));
+}
+const kmBetween = (lat1, lon1, lat2, lon2) => geoDistance([lon1, lat1], [lon2, lat2]) * 6371;
+const capOk = (r) => r >= 0.6 && r <= 1.5;
+const capOff = (a, b) => Math.abs(1 - a / b);
+
+const ctByPlant = new Map(); // plant index -> [{ s, sim }]
+for (const s of ctSources) {
+  const fuel = ctFuel(s.type);
+  let best = null;
+  for (let i = 0; i < plants.length; i++) {
+    const p = plants[i];
+    if (p.fuel !== fuel || !p.mwOperating) continue;
+    const km = kmBetween(s.lat, s.lon, p.lat, p.lon);
+    if (km > 15) continue;
+    const sim = nameSim(s.name, p.name);
+    // Capacities must roughly agree too: one Climate TRACE entry can cover a whole complex that GEM splits up.
+    if (s.cap > 0 && !capOk(s.cap / p.mwOperating)) continue;
+    if (!(sim >= 0.6 || km <= 1.5)) continue;
+    const c = { i, s, sim, km, off: capOff(s.cap || 0, p.mwOperating) };
+    if (!best || (c.sim >= 0.6) > (best.sim >= 0.6) || ((c.sim >= 0.6) === (best.sim >= 0.6) && (c.off < best.off || (c.off === best.off && c.km < best.km)))) best = c;
+  }
+  if (best) ctByPlant.set(best.i, [...(ctByPlant.get(best.i) ?? []), best]);
+}
+let ctMatched = 0, ctTrimmed = 0;
+for (const [i, list] of ctByPlant) {
+  const p = plants[i];
+  let keep = list;
+  // Several Climate TRACE plants on one of ours: only if together they add up to about its size.
+  if (list.length > 1 && !capOk(list.reduce((a, c) => a + c.s.cap, 0) / p.mwOperating)) {
+    keep = [...list].sort((a, b) => a.off - b.off).slice(0, 1).filter((c) => c.sim >= 0.6 || capOk(c.s.cap / p.mwOperating));
+    ctTrimmed++;
+  }
+  if (!keep.length) continue;
+  const t = keep.reduce((a, c) => a + c.s.t, 0);
+  if (t <= 0) continue;
+  p.co2 = Math.round(t / 1000) * 1000; // tonnes CO2e in CT_YEAR, to the nearest 1,000 t
+  ctMatched += keep.length;
+}
+// State totals: every Climate TRACE plant in the state, matched or not (tonnes CO2e in CT_YEAR).
+const co2Totals = {};
+for (const s of ctSources) {
+  const code = stateIn(s.lon, s.lat) ?? nearestState(s.lon, s.lat);
+  for (const k of ['IN', code].filter(Boolean)) co2Totals[k] = (co2Totals[k] ?? 0) + s.t;
+}
+const statesCo2 = Object.fromEntries(Object.entries(co2Totals).sort(([a], [b]) => a.localeCompare(b)).map(([c, v]) => [c, Math.round(v / 1000) * 1000]));
+if (ctSources.length) {
+  const all = ctSources.reduce((a, s) => a + s.t, 0);
+  const used = plants.reduce((a, p) => a + (p.co2 ?? 0), 0);
+  console.log(`Climate TRACE: ${ctMatched} of ${ctSources.length} plants matched to ${plants.filter((p) => p.co2).length} of ours (${Math.round((used / all) * 100)}% of the ${(all / 1e6).toFixed(0)} Mt CO2e); ${ctTrimmed} plants kept one match only`);
+}
+
 plants.sort((a, b) => b.mw - a.mw);
 
 const sources = Object.fromEntries(Object.entries(TRACKERS).map(([fuel, tr]) => [fuel, {
   name: 'Global Energy Monitor', dataset: tr.dataset, release: tr.release, citation: tr.citation, url: tr.url, ...CC_BY,
 }]));
 sources.solarTz = TZ_SOURCE;
+if (ctSources.length) sources.co2 = CT_SOURCE;
 
 const out = {
-  _note: 'Made by web/scripts/prepare-power-plants.mjs from seven Global Energy Monitor trackers (CC BY 4.0; solar rows flagged tz come from TransitionZero, CC BY-NC 4.0). Fixed places with nameplate capacity in MW, not live output. Units grouped into plants by GEM location ID. Shown: operating, construction, proposed; plants of 50 MW or more (all nuclear).',
+  _note: 'Made by web/scripts/prepare-power-plants.mjs from seven Global Energy Monitor trackers (CC BY 4.0; solar rows flagged tz come from TransitionZero, CC BY-NC 4.0). Fixed places with nameplate capacity in MW, not live output. Units grouped into plants by GEM location ID. Shown: operating, construction, proposed; plants of 50 MW or more (all nuclear). co2 and statesCo2: Climate TRACE estimates for sources.co2.year (CC BY 4.0), tonnes CO2e.',
   sources,
   generatedAt: new Date().toISOString(),
   minMw: MIN_MW,
@@ -423,6 +528,8 @@ const out = {
   // Every plant the trackers list, of any size they cover (not only the map's 50 MW plants).
   states,
   statesTz,
+  // Climate TRACE estimate, tonnes CO2e in sources.co2.year, all its fossil and biomass power plants in the state.
+  ...(ctSources.length ? { statesCo2 } : {}),
 };
 writeFileSync(OUT, JSON.stringify(out));
 

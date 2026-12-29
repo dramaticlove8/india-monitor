@@ -56,11 +56,15 @@ export interface PowerPlant {
   tz?: boolean;
   /** GEM.wiki page name (after https://www.gem.wiki/). */
   wiki?: string;
+  /** Climate TRACE estimate: tonnes CO2e emitted in sources.co2.year (to the nearest 1,000 t). Only where a match was sure. */
+  co2?: number;
 }
 
 type Source = { name: string; dataset: string; release: string; citation: string; url: string; licence: string; licenceUrl: string };
+/** Climate TRACE (CC BY 4.0): the year its CO2 figures are for, and what we changed. */
+type Co2Source = Source & { year: number; changes: string };
 export interface PowerPlantsData {
-  sources: Record<PlantFuel | 'solarTz', Source>;
+  sources: Record<PlantFuel | 'solarTz', Source> & { co2?: Co2Source };
   generatedAt: string;
   minMw: number;
   plants: PowerPlant[];
@@ -68,6 +72,8 @@ export interface PowerPlantsData {
   states?: Record<string, Partial<Record<PlantFuel, [number, number, number, number]>>>;
   /** Working solar MW from TransitionZero rows (CC BY-NC 4.0), per state code. */
   statesTz?: Record<string, number>;
+  /** Climate TRACE estimate per state code (IN = all India): tonnes CO2e in sources.co2.year, every fossil and biomass plant it lists. */
+  statesCo2?: Record<string, number>;
 }
 
 let plantsPromise: Promise<PowerPlantsData> | null = null;
@@ -156,6 +162,16 @@ const licence = (s: Source) =>
 
 const mwText = (n: number, lang: Lang) => `${Math.round(n).toLocaleString(lang === 'hi' ? 'hi-IN' : 'en-IN')} ${t('ppMW', lang)}`;
 
+/** Tonnes as "33.4 million tonnes" or "740,000 tonnes". */
+function tonnesText(tn: number, lang: Lang): string {
+  const loc = lang === 'hi' ? 'hi-IN' : 'en-IN';
+  if (tn >= 1e6) return t('ppMt', lang).replace('{n}', (tn / 1e6).toLocaleString(loc, { maximumFractionDigits: tn >= 1e7 ? 0 : 1 }));
+  return t('ppTonnes', lang).replace('{n}', (Math.round(tn / 1000) * 1000).toLocaleString(loc));
+}
+
+/** The official national figures (CEA, Ministry of Power). Linked only: CEA asks for permission before its numbers are reused. */
+const CEA_URL = 'https://cea.nic.in/reports/dashboardView?headingId=107&subHeadingId=1003&subSubHeadingId=10014&title=Installed%20Capacity&lang=en';
+
 let measureCtx: CanvasRenderingContext2D | null = null;
 function textWidth(s: string): number {
   measureCtx ??= document.createElement('canvas').getContext('2d');
@@ -178,6 +194,13 @@ export function powerPlantsShell(lang: Lang): string {
   return `
       <div class="livemap__pp" hidden>
         <span class="livemap__pphead">${esc(t('ppLayer', lang))}:</span>
+        <form class="pp-find" role="search">
+          <label class="visually-hidden" for="pp-find-in">${esc(t('ppFind', lang))}</label>
+          <input id="pp-find-in" type="search" list="pp-find-list" autocomplete="off" placeholder="${esc(t('ppFind', lang))}" enterkeyhint="search">
+          <datalist id="pp-find-list"></datalist>
+          <button type="submit">${esc(t('ppFindGo', lang))}</button>
+          <span class="pp-find__msg" role="status"></span>
+        </form>
         <ul>${FUELS.map(fuel).join('')}</ul>
         <ul>${STATUSES.map(status).join('')}
           <li class="pp-size">${size}<span>${esc(t('ppSizeKey', lang))}</span></li>
@@ -195,6 +218,11 @@ function credit(d: PowerPlantsData, p: PowerPlant): string {
     tz ? ` · ${link(tz.url, `${tz.name}, ${tz.dataset} (${tz.release})`, ' lang="en"')} ${licence(tz)}` : ''}`;
 }
 
+/** Climate TRACE's credit: linked, with the version, licence and what we changed (CC BY asks for that). */
+function co2Credit(s: Co2Source): string {
+  return `CO₂: ${link(s.url, `${s.name}, ${s.release}`, ' lang="en"')} ${licence(s)} <span lang="en">(${esc(s.changes)})</span>`;
+}
+
 /** Under the map: every tracker used, linked, and the licences. */
 function sourceLine(d: PowerPlantsData, shown: number, lang: Lang): string {
   const gem = FUELS.map((f) => link(d.sources[f].url, `${t(FUEL_KEY[f], lang)} (${d.sources[f].release})`)).join(', ');
@@ -203,6 +231,7 @@ function sourceLine(d: PowerPlantsData, shown: number, lang: Lang): string {
   const total = d.plants.length.toLocaleString(lang === 'hi' ? 'hi-IN' : 'en-IN');
   return `${esc(t('ppLayer', lang))}: <span lang="en">Global Energy Monitor</span> ${esc(t('ppTrackers', lang))}: ${gem} ${licence(d.sources.coal)}
     ${tz ? `· ${esc(t('ppSomeSolar', lang))}: ${link(tz.url, `${tz.name}, ${tz.dataset}`, ' lang="en"')} ${licence(tz)}` : ''}
+    ${d.sources.co2 ? `· ${co2Credit(d.sources.co2)}` : ''}
     · ${esc(t('ppCount', lang).replace('{n}', String(shown)).replace('{total}', total))}`.replace(/\s+/g, ' ');
 }
 
@@ -213,6 +242,10 @@ export function createPowerPlantsLayer(o: {
   lang: Lang;
   /** Called when the layer is drawn or a switch flips, so the map places it again. */
   redraw: () => void;
+  /** Centre the map on a point (map units) at zoom k. */
+  focus: (x: number, y: number, k: number) => void;
+  /** Show a card in the map's pop-up and mark the element active. */
+  openPop: (html: string, el: Element | null) => void;
 }) {
   const { section, svgEl, project, lang } = o;
   const group = svgEl.querySelector<SVGGElement>('.layer-powerplants')!;
@@ -235,6 +268,60 @@ export function createPowerPlantsLayer(o: {
       b.setAttribute('aria-pressed', String(ppShow[s]));
     }
     o.redraw();
+  });
+
+  // ---- "Find a plant": pick a name, the map zooms to it and opens its card
+  const findForm = section.querySelector<HTMLFormElement>('.pp-find');
+  const findIn = section.querySelector<HTMLInputElement>('#pp-find-in');
+  const findMsg = section.querySelector<HTMLElement>('.pp-find__msg');
+  let findKeys: { key: string; i: number }[] = [];
+  /** Search list: plant names; a name used twice gets its state added so each option is one plant. */
+  function fillFind(d: PowerPlantsData) {
+    const count = new Map<string, number>();
+    for (const p of d.plants) count.set(p.name, (count.get(p.name) ?? 0) + 1);
+    findKeys = d.plants.map((p, i) => {
+      const st = p.st ? getState(p.st) : undefined;
+      const key = (count.get(p.name) ?? 0) > 1 ? `${p.name} (${[st ? pick(st.name, lang) : '', t(FUEL_KEY[p.fuel], lang)].filter(Boolean).join(', ')})` : p.name;
+      return { key, i };
+    });
+    const list = section.querySelector('#pp-find-list');
+    if (list) list.innerHTML = [...findKeys].sort((a, b) => a.key.localeCompare(b.key)).map((k) => `<option value="${esc(k.key)}"></option>`).join('');
+  }
+  function findPlant(q: string): number | null {
+    const n = q.trim().toLowerCase();
+    if (!n) return null;
+    const exact = findKeys.find((k) => k.key.toLowerCase() === n);
+    if (exact) return exact.i;
+    // Otherwise the biggest plant whose name contains every word typed (plants are sorted biggest first).
+    const words = n.split(/\s+/);
+    const hit = findKeys.find((k) => words.every((w) => k.key.toLowerCase().includes(w)));
+    return hit ? hit.i : null;
+  }
+  const FIND_ZOOM = 6; // close enough that every plant size shows
+  function goTo(i: number) {
+    if (!data) return;
+    const p = data.plants[i];
+    // Make sure its fuel and status are switched on, or the marker would stay hidden.
+    if (!ppShowFuel[p.fuel]) { ppShowFuel[p.fuel] = true; section.querySelector(`.pp-sw[data-ppf="${p.fuel}"]`)?.setAttribute('aria-pressed', 'true'); }
+    if (!ppShow[p.status]) { ppShow[p.status] = true; section.querySelector(`.pp-sw[data-pps="${p.status}"]`)?.setAttribute('aria-pressed', 'true'); }
+    const [x, y] = project(p.lon, p.lat);
+    o.focus(x, y, FIND_ZOOM);
+    o.redraw();
+    o.openPop(plantCard(p, data), group.querySelector(`.pp[data-pp="${i}"]`));
+  }
+  findForm?.addEventListener('submit', (e) => {
+    e.preventDefault();
+    if (!findIn || !findMsg) return;
+    const i = findPlant(findIn.value);
+    findMsg.textContent = i == null ? t('ppFindNone', lang) : '';
+    if (i != null) goTo(i);
+  });
+  // Picking a name from the list fills the box exactly: go there at once.
+  findIn?.addEventListener('input', () => {
+    if (findMsg) findMsg.textContent = '';
+    const v = findIn.value.trim().toLowerCase();
+    const k = v && findKeys.find((x) => x.key.toLowerCase() === v);
+    if (k) goTo(k.i);
   });
 
   function draw(d: PowerPlantsData) {
@@ -267,6 +354,7 @@ export function createPowerPlantsLayer(o: {
       .then((d) => {
         if (!section.isConnected) return;
         data = d;
+        fillFind(d);
         draw(d);
       })
       .catch((err) => {
@@ -405,11 +493,13 @@ export function createPowerPlantsLayer(o: {
         ${row('ppFuelText', p.fuelText, ' lang="en"')}
         ${row('ppRiver', p.river, ' lang="en"')}
         ${row('ppShared', p.shared, ' lang="en"')}
+        ${p.co2 && d.sources.co2 ? row('ppCo2', `${t('ppAbout', lang)} ${tonnesText(p.co2, lang)}`).replace('{y}', String(d.sources.co2.year)) : ''}
       </ul>
       <p class="og-acc${p.approx ? ' og-acc--approx' : ''}">${esc(t(p.approx ? 'ppApprox' : 'ppExact', lang))}</p>
       ${p.wiki ? `<p>${link(`https://www.gem.wiki/${p.wiki}`, t('ppMore', lang), ' class="og-wiki"')}</p>` : ''}
-      <p class="pop__note">${esc(t('ppCardNote', lang))}</p>
-      <div class="pop__meta">${credit(d, p)}</div>`;
+      <p class="pop__note">${esc(t('ppCardNote', lang))}${p.co2 && d.sources.co2 ? ` ${esc(t('ppCo2Note', lang))}` : ''}</p>
+      <p class="pp-asof">${esc(t('ppAsOf', lang).replace('{date}', d.sources[p.fuel].release).replace('{dataset}', d.sources[p.fuel].dataset))}</p>
+      <div class="pop__meta">${credit(d, p)}${p.co2 && d.sources.co2 ? ` · ${co2Credit(d.sources.co2)}` : ''}</div>`;
   }
 
   /** Tap on a plant: the card, and the element to mark active. */
@@ -457,6 +547,11 @@ export function powerStatePanelHtml(d: PowerPlantsData, code: string, lang: Lang
   };
   const gem = FUELS.map((f) => link(d.sources[f].url, `${t(FUEL_KEY[f], lang)} (${d.sources[f].release})`)).join(', ');
   const tzMw = d.statesTz?.[code] ?? 0;
+  const co2 = d.statesCo2?.[code];
+  const co2In = d.statesCo2?.IN;
+  const co2Line = co2 && co2In && d.sources.co2
+    ? `<p class="ppsd__co2"><b>${esc(t('ppAbout', lang))} ${esc(tonnesText(co2, lang))}</b> ${esc(t('ppSdCo2', lang).replace('{y}', String(d.sources.co2.year)).replace('{p}', pct((co2 / co2In) * 100)))}</p>`
+    : '';
   const tz = tzMw ? d.sources.solarTz : null;
   return `
     <header class="panel__head"><h2 id="sd-pp">${esc(t('ppLayer', lang))}</h2>
@@ -465,9 +560,11 @@ export function powerStatePanelHtml(d: PowerPlantsData, code: string, lang: Lang
       ${working ? `<p class="ppsd__hero"><b>${pct((nonFossil / working) * 100)}</b> <span>${esc(t('ppSdNonFossil', lang))}</span></p>
       <p class="sdash__note">${esc(t('ppSdShare', lang).replace('{p}', pct((working / indiaWorking) * 100)))}</p>` : `<p class="sdash__note">${esc(t('ppSdNoneWorking', lang))}</p>`}
       <ul class="ppsd__rows">${rows.map(row).join('')}</ul>
+      ${co2Line}
       <p class="sdash__note">${esc(t('ppSdNote', lang))}</p>
+      <p class="sdash__note">${esc(t('ppSdOfficial', lang))} ${link(CEA_URL, t('ppSdOfficialLink', lang))}</p>
       <p class="sdash__src"><span lang="en">Global Energy Monitor</span> ${esc(t('ppTrackers', lang))}: ${gem} ${licence(d.sources.coal)}${
-        tz ? ` · ${esc(t('ppSdTz', lang).replace('{mw}', mwText(tzMw, lang)))}: ${link(tz.url, `${tz.name}, ${tz.dataset} (${tz.release})`, ' lang="en"')} ${licence(tz)}` : ''}</p>
+        tz ? ` · ${esc(t('ppSdTz', lang).replace('{mw}', mwText(tzMw, lang)))}: ${link(tz.url, `${tz.name}, ${tz.dataset} (${tz.release})`, ' lang="en"')} ${licence(tz)}` : ''}${co2Line ? ` · ${co2Credit(d.sources.co2!)}` : ''}</p>
     </div>`;
 }
 

@@ -36,3 +36,5 @@ web/map-source/rail/raw/
 web/map-source/roads/raw/
 # Fires layer: raw OpenStreetMap parks, refineries and kilns (about 18 MB; only pipeline/data/fire-places.json is kept)
 web/map-source/fires/raw/
+# Climate TRACE India package (154 MB, downloaded with the owner's OK; India power plant rows are kept in web/map-source/climatetrace/power-india-co2.csv)
+web/map-source/climatetrace/raw/

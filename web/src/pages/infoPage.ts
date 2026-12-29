@@ -532,6 +532,16 @@ const PAGES: Record<string, Info> = {
               hi: 'बिजली घर परत: भारत के 50 मेगावाट या उससे बड़े बिजली घर (चालू, निर्माणाधीन और प्रस्तावित), GEM के सात ट्रैकरों से: Global Coal Plant Tracker (जुलाई 2026), Global Oil and Gas Plant Tracker (अगस्त 2026), Global Hydropower Tracker (मार्च 2026), Global Nuclear Power Tracker (अगस्त 2026), Global Solar Power Tracker (फ़रवरी 2026), Global Wind Power Tracker (फ़रवरी 2026) और Global Bioenergy Power Tracker (सितंबर 2026), सभी CC BY 4.0। इकाइयों को बिजली घरों में India Monitor ने जोड़ा है। दर्ज क्षमता, लाइव उत्पादन नहीं। सौर ट्रैकर की TransitionZero वाली पंक्तियां (CC BY-NC 4.0) सभी 20 मेगावाट से छोटी हैं, इसलिए कोई नहीं दिखाई गई।',
             },
           },
+          // power plants layer: CO2 estimates
+          {
+            name: 'Climate TRACE (power plant CO₂)',
+            url: 'https://climatetrace.org/',
+            terms: 'https://climatetrace.org/terms',
+            what: {
+              en: 'Power plants layer and state pages: estimated CO₂ equivalent emitted in 2025 by India’s coal, gas and biomass power plants, from the Climate TRACE Emissions Inventory v5.10.0 (August 2026), CC BY 4.0. India Monitor adds up the monthly estimates to one year and matches them to GEM plants by name, place and capacity; a plant with no sure match shows no figure. Model estimates, not measurements.',
+              hi: 'Power plants layer and state pages: estimated CO₂ equivalent emitted in 2025 by India’s coal, gas and biomass power plants, from the Climate TRACE Emissions Inventory v5.10.0 (August 2026), CC BY 4.0. India Monitor adds up the monthly estimates to one year and matches them to GEM plants by name, place and capacity; a plant with no sure match shows no figure. Model estimates, not measurements.',
+            },
+          },
           // coal mines & terminals layer
           {
             name: 'Global Energy Monitor (coal mines)',

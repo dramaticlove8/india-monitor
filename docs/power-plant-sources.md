@@ -4,7 +4,7 @@ Which sources the **Power plants** map layer may use for India's power stations 
 
 The layer shows **fixed places with their listed capacity**, not live output. There is no free, open, live feed of what each Indian plant is generating.
 
-Last checked: 28 December 2026.
+Last checked: 29 December 2026.
 
 ## Can be used
 
@@ -17,6 +17,8 @@ Last checked: 28 December 2026.
 | **GEM**, Global Solar Power Tracker, February 2026 release | Solar farm phases of 1 MW or more, technology, owner, operator, status. India: 4,467 phase rows. | "About" sheet: CC BY 4.0, **except** rows marked with a "TZ" ID, which came partly or fully from TransitionZero's Solar Asset Mapper (August 2025) and are **CC BY-NC 4.0** (non-commercial only). India has 2,575 such rows. 926 rows have a "WKSL" ID (partly from wiki-solar.org's April 2023 dataset); GEM distributes them in this file under its own CC BY 4.0 notice. | "Global Energy Monitor, Global Solar Power Tracker, February 2026 release", and for TZ rows also "TransitionZero, Solar Asset Mapper, August 2025" with CC BY-NC 4.0. |
 | **GEM**, Global Wind Power Tracker, February 2026 release | Wind farm phases of 10 MW or more, onshore/offshore, owner, status. India: 967 rows. | "About" sheet: CC BY 4.0. | "Global Energy Monitor, Global Wind Power Tracker, February 2026 release." |
 | **GEM**, Global Bioenergy Power Tracker, September 2026 release (v4) | Bioenergy units (mostly bagasse at sugar mills), 10 MW or more. India: 233 rows. | "About" sheet: CC BY 4.0. | "Global Energy Monitor, Global Bioenergy Power Tracker, September 2026 release." |
+
+| **Climate TRACE**, Emissions Inventory v5.10.0 (August 2026), power sector: electricity generation | Monthly emission estimates (tonnes CO₂ equivalent, 100-year) for 612 Indian fossil and biomass power plants, with name, position and capacity. Full months for 2021 to 2025. | Its terms (climatetrace.org/terms) and the "Data Licensing, Schema, and Citation Guide" in the package: all data CC BY 4.0 "unless otherwise noted"; the exceptions are other sectors' country totals (EDGAR, FAOSTAT, CEDS and others), not power plants. Attribute to Climate TRACE and say what was changed. "Climate TRACE" is a registered trademark of WattTime: we use the name only to credit it. | "Climate TRACE (2026), Climate TRACE Emissions Inventory v5.10.0, https://climatetrace.org", CC BY 4.0, and our change: monthly figures added up to one year, matched to GEM plants. |
 
 GEM's Geothermal Power Tracker (March 2026, CC BY 4.0) has no plant in India.
 
@@ -34,7 +36,7 @@ CC BY 4.0 asks us to credit the source, link to the licence, and say if we chang
 
 | Source | Reason |
 |---|---|
-| **Central Electricity Authority (CEA)**, cea.nic.in | Footer says "All Rights Reserved". Its Terms and Conditions page has no reuse permission. The Copyright Policy is a PDF (cea.nic.in/api/websitepolicy/pdf/view/hi/2) whose text could not be read by our tools. Its plant lists are dashboards without coordinates. Not used until the copyright policy is read by hand; we may **link** to CEA. |
+| **Central Electricity Authority (CEA)**, cea.nic.in | Copyright Policy (read 29 Dec 2026, cea.nic.in/api/websitepolicy/pdf/view/en/2): content may be reproduced free of charge, but users "must obtain prior permission by sending an email request" to CEA, must not change its meaning, and must credit CEA. Its Hyperlinking Policy lets other sites link without approval, opening in a new window. Owner's choice (29 Dec 2026): **link only, no email**. The state panel links to CEA's monthly "Installed Capacity" report for official totals (rooftop solar and small plants included). Its numbers are not copied. Live plant-wise generation (CEA's National Power Portal) is under the same policy, so there is no live output either. |
 | **data.gov.in** (Government Open Data License - India) | The licence page returned HTTP 403 to our tools, so its terms could not be read. Not used; could be checked by hand later. |
 | Live generation data (grid operators' plant-wise output) | Not published openly as reusable data for India. |
 
@@ -47,4 +49,6 @@ GEM's seven trackers above (owner's choice, 28 Dec 2026: include the TransitionZ
 - How the file is made: `npm run powerplants` (`web/scripts/prepare-power-plants.mjs`) writes `web/public/data/powerplants.json`. Details are in `web/map-source/gem/SOURCE.md`.
 - What is in it (28 Dec 2026): 2,093 plants: coal 294, gas & oil 76, hydro 330, nuclear 15, solar 889, wind 481, bioenergy 8. Of these, 1,197 are working, 492 being built and 404 planned.
 - State page panel (29 Dec 2026): per-state totals of every plant the trackers list, of any size (`states` in the JSON, from `web/map-source/gem/power-india-states.csv`). Solar totals here do include TransitionZero rows (all India: 15,558 MW working), so the panel adds the TransitionZero credit and CC BY-NC 4.0 wherever a state has any, as the owner agreed.
+- CO₂ (29 Dec 2026): Climate TRACE's India package (`IND.zip`, 154 MB, file of 26 Aug 2026, v5.10.0), downloaded with the owner's OK into `web/map-source/climatetrace/raw/` (not in git). The script keeps the 612 power plants with their 2025 total in `web/map-source/climatetrace/power-india-co2.csv` and matches them to GEM plants (same fuel; capacity 0.6 to 1.5 times; similar name within 15 km or place within 1.5 km). Cards show the figure only where a match is sure (294 plants, 93% of India's power plant CO₂); state panels add up every Climate TRACE plant in the state. Credited on each card that shows a figure, under the map, in the state panel and on the Sources page.
+- Release check: `npm run powerplants:check` and a weekly GitHub job (`.github/workflows/power-releases.yml`) compare each GEM tracker page's "most recent release" and the date of Climate TRACE's India file with what we use. GEM's robots.txt allows its /projects/ pages; Climate TRACE gets one HEAD request.
 - Credit shown under the map and in every card: the GEM tracker for that fuel, linked, plus "CC BY 4.0" (and TransitionZero, CC BY-NC 4.0, on any solar card that uses its rows; none today). The Sources page lists all of them.
