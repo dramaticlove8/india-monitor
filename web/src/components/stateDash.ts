@@ -47,7 +47,7 @@ export function stateDashShell(code: string, lang: Lang): string {
     <div class="sdash" data-state-dash="${esc(code)}" hidden>
       <!-- Two columns on wide screens, each stacking its own panels, so a short panel never leaves a gap
            beside a long one. On phones the columns dissolve (display: contents) and CSS "order" sets the sequence.
-           Left: districts map, farming, power plants. Right: everything else. -->
+           Left: districts map, farming, power plants. Right: everything else. Fires: full width below both. -->
       <div class="sdash__col sdash__col--l">
       <section class="panel sdash__map" aria-labelledby="sd-map">
         <header class="panel__head"><h2 id="sd-map">${esc(t('sdMapTitle', lang))}</h2></header>
@@ -72,11 +72,11 @@ export function stateDashShell(code: string, lang: Lang): string {
       <section class="panel sdash__gas" data-sd-gas hidden aria-labelledby="sd-gas"></section>
       <!-- oil & gas fields panel (filled by oilGasLayer.ts fillOilGasStateDash) -->
       <section class="panel sdash__og" data-sd-og hidden aria-labelledby="sd-og"></section>
-      <!-- fires panel: satellite fire detections, last 48 hours (filled by firesLayer.ts fillFiresStateDash) -->
-      <section class="panel sdash__fi" data-sd-fi hidden aria-labelledby="sd-fi"></section>
       <!-- earthquakes panel: quakes in this state, last 30 days (filled by quakeLayer.ts fillQuakeStateDash) -->
       <section class="panel sdash__eq" data-sd-eq hidden aria-labelledby="sd-eq"></section>
       </div>
+      <!-- fires panel: full width below both columns on wide screens (its charts are tall) -->
+      <section class="panel sdash__fi" data-sd-fi hidden aria-labelledby="sd-fi"></section>
     </div>`;
 }
 
