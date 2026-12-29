@@ -498,8 +498,8 @@ a { color: inherit; }
 .sdash { display: grid; gap: 1rem; margin: 0 0 1.25rem; }
 @media (min-width: 900px) {
   /* Two columns that each stack their own panels (stateDash.ts sdash__col), so a short panel never leaves a gap
-     beside a long one. Left: districts map, farming, power plants, earthquakes. Right: weather, warnings, air,
-     gas pipelines, oil & gas fields, fires. */
+     beside a long one. Left: districts map, farming, power plants. Right: weather, warnings, air, gas pipelines,
+     oil & gas fields, fires, earthquakes. */
   .sdash { grid-template-columns: 1fr 1fr; align-items: start; }
   .sdash__col { display: flex; flex-direction: column; gap: 1rem; min-width: 0; }
   .sdash__col > .panel { margin: 0; }

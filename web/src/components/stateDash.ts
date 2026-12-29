@@ -47,7 +47,7 @@ export function stateDashShell(code: string, lang: Lang): string {
     <div class="sdash" data-state-dash="${esc(code)}" hidden>
       <!-- Two columns on wide screens, each stacking its own panels, so a short panel never leaves a gap
            beside a long one. On phones the columns dissolve (display: contents) and CSS "order" sets the sequence.
-           Left: districts map, farming, power plants, earthquakes. Right: everything else. -->
+           Left: districts map, farming, power plants. Right: everything else. -->
       <div class="sdash__col sdash__col--l">
       <section class="panel sdash__map" aria-labelledby="sd-map">
         <header class="panel__head"><h2 id="sd-map">${esc(t('sdMapTitle', lang))}</h2></header>
@@ -57,8 +57,6 @@ export function stateDashShell(code: string, lang: Lang): string {
       <section class="panel sdash__farm" data-sd-farm hidden aria-labelledby="sd-farm"></section>
       <!-- power plants panel: the state's power mix (filled by powerPlantsLayer.ts fillPowerStateDash) -->
       <section class="panel sdash__pp" data-sd-pp hidden aria-labelledby="sd-pp"></section>
-      <!-- earthquakes panel: quakes in this state, last 30 days (filled by quakeLayer.ts fillQuakeStateDash) -->
-      <section class="panel sdash__eq" data-sd-eq hidden aria-labelledby="sd-eq"></section>
       </div>
       <div class="sdash__col sdash__col--r">
       <section class="panel sdash__wx" aria-labelledby="sd-wx">
@@ -76,6 +74,8 @@ export function stateDashShell(code: string, lang: Lang): string {
       <section class="panel sdash__og" data-sd-og hidden aria-labelledby="sd-og"></section>
       <!-- fires panel: satellite fire detections, last 48 hours (filled by firesLayer.ts fillFiresStateDash) -->
       <section class="panel sdash__fi" data-sd-fi hidden aria-labelledby="sd-fi"></section>
+      <!-- earthquakes panel: quakes in this state, last 30 days (filled by quakeLayer.ts fillQuakeStateDash) -->
+      <section class="panel sdash__eq" data-sd-eq hidden aria-labelledby="sd-eq"></section>
       </div>
     </div>`;
 }
