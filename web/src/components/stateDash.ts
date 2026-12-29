@@ -47,7 +47,7 @@ export function stateDashShell(code: string, lang: Lang): string {
     <div class="sdash" data-state-dash="${esc(code)}" hidden>
       <!-- Two columns on wide screens, each stacking its own panels, so a short panel never leaves a gap
            beside a long one. On phones the columns dissolve (display: contents) and CSS "order" sets the sequence.
-           Left: districts map, farming, power plants. Right: everything else. Fires: full width below both. -->
+           Left: districts map, farming, power plants, coal, internet. Right: everything else. Fires: full width below both. -->
       <div class="sdash__col sdash__col--l">
       <section class="panel sdash__map" aria-labelledby="sd-map">
         <header class="panel__head"><h2 id="sd-map">${esc(t('sdMapTitle', lang))}</h2></header>
@@ -57,6 +57,8 @@ export function stateDashShell(code: string, lang: Lang): string {
       <section class="panel sdash__farm" data-sd-farm hidden aria-labelledby="sd-farm"></section>
       <!-- power plants panel: the state's power mix (filled by powerPlantsLayer.ts fillPowerStateDash) -->
       <section class="panel sdash__pp" data-sd-pp hidden aria-labelledby="sd-pp"></section>
+      <!-- coal mines & terminals panel (filled by coalLayer.ts fillCoalStateDash) -->
+      <section class="panel sdash__coal" data-sd-coal hidden aria-labelledby="sd-coal"></section>
       <!-- internet panel: shutdowns and outages, last 12 months, with a one-line SFLC.in history (filled by internetLayer.ts fillNetStateDash) -->
       <section class="panel sdash__net" data-sd-net hidden aria-labelledby="sd-net"></section>
       <!-- health panel: disease outbreaks reported to IDSP (filled by healthLayer.ts fillHealthStateDash) -->

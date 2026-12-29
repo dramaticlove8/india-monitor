@@ -267,6 +267,85 @@ for (const v of mineRows) {
 // Biggest first (production, else capacity): the map places mines in this order.
 const size = (m) => m.production ?? m.capacity ?? 0;
 mines.sort((a, b) => MINE_SHOWN.indexOf(a.status) - MINE_SHOWN.indexOf(b.status) || size(b) - size(a) || a.name.localeCompare(b.name));
+// ---------- 1b. coalfields: mines grouped for the all-India view (one badge per coalfield) ----------
+// GEM spells some coalfields in more than one way ("Mand Raigarh" / "Mand-Raigarh", "Johila" / "Johilla"):
+// names are compared without spaces, dashes and words like "Valley", and a few known variants are joined.
+// A mine without a coalfield joins the nearest coalfield within 25 km. Only coalfields of 3 or more mines get a badge.
+
+const FIELD_ALIAS = {
+  aurangar: 'auranga', bisharampur: 'bisrampur', godavarai: 'godavari', jhilimli: 'jhilimili', johila: 'johilla',
+  ranigan: 'raniganj', ranjganj: 'raniganj', sendurgar: 'sendurgarh', westbakaro: 'westbokaro', penchakanhan: 'penchkanhan',
+  chupperbitarajmahal: 'rajmahal', umrernandbander: 'umrer', dhanbad: 'jharia', jamadoba: 'jharia', ib: 'ibvalley',
+};
+const fieldKey = (name) => {
+  if (!name) return null;
+  const k = name.toLowerCase().replace(/\(.*?\)/g, '').replace(/\b(basin|valley|areas?)\b/g, '').replace(/[^a-z]/g, '');
+  return FIELD_ALIAS[k] ?? k;
+};
+const kmBetween = (la1, lo1, la2, lo2) => {
+  const r = Math.PI / 180;
+  return 6371 * Math.hypot((lo2 - lo1) * r * Math.cos(((la1 + la2) / 2) * r), (la2 - la1) * r);
+};
+const groups = new Map();
+mines.forEach((m, i) => {
+  const k = fieldKey(m.coalfield);
+  if (!k) return;
+  if (!groups.has(k)) groups.set(k, { names: {}, members: [] });
+  const g = groups.get(k);
+  g.names[m.coalfield] = (g.names[m.coalfield] ?? 0) + 1;
+  g.members.push(i);
+});
+const centre = (idx) => [idx.reduce((s, i) => s + mines[i].lat, 0) / idx.length, idx.reduce((s, i) => s + mines[i].lon, 0) / idx.length];
+for (const g of groups.values()) g.c = centre(g.members);
+mines.forEach((m, i) => {
+  if (fieldKey(m.coalfield)) return;
+  let best = null;
+  let bestKm = 25;
+  for (const g of groups.values()) {
+    const km = kmBetween(m.lat, m.lon, g.c[0], g.c[1]);
+    if (km < bestKm) { bestKm = km; best = g; }
+  }
+  if (best) best.members.push(i);
+});
+const fields = [];
+for (const g of groups.values()) {
+  if (g.members.length < 3) continue;
+  // The spelling used for most of its mines, without a trailing "Valley" GEM adds only sometimes.
+  const name = Object.entries(g.names).sort((a, b) => b[1] - a[1] || a[0].length - b[0].length)[0][0].replace(/\s*\(.*?\)\s*/g, '').trim();
+  const [lat, lon] = centre(g.members);
+  const sts = [...new Set(g.members.map((i) => mines[i].st).filter(Boolean))];
+  const f = fields.length;
+  for (const i of g.members) mines[i].f = f;
+  fields.push({ name, lat: r4(lat), lon: r4(lon), st: sts });
+}
+
+// ---------- 1c. main buyer: the power plant on the power plants layer, where GEM names one we can find ----------
+// powerplants.json is made by `npm run powerplants`. A name matches when it is the same without words like
+// "Super Thermal Power Station" (coal often goes by rail to plants far away, so any distance), or when one name
+// starts with the other and the plant is within 300 km of the mine.
+
+const PLANTS_FILE = new URL('../public/data/powerplants.json', import.meta.url);
+const plantKey = (s) => s.toLowerCase().replace(/\(.*?\)/g, '')
+  .replace(/super thermal|thermal|power station|power project|power plant|ultra mega|integrated|\bstation\b|\bstage\b.*$/g, ' ')
+  .replace(/[^a-z ]/g, ' ').replace(/\s+/g, ' ').trim();
+let buyersFound = 0;
+const buyersMissed = [];
+if (existsSync(PLANTS_FILE)) {
+  const plants = JSON.parse(readFileSync(PLANTS_FILE, 'utf8')).plants.filter((p) => p.fuel === 'coal');
+  for (const m of mines) {
+    if (!m.buyer) continue;
+    const b = plantKey(m.buyer);
+    const near = (p) => kmBetween(m.lat, m.lon, p.lat, p.lon) < 300;
+    const p = plants.find((x) => plantKey(x.name) === b)
+      ?? (b.length >= 6 ? plants.find((x) => { const k = plantKey(x.name); return (k.startsWith(b) || b.startsWith(k)) && k.length >= 6 && near(x); }) : undefined);
+    if (!p) { buyersMissed.push(m.buyer); continue; }
+    buyersFound++;
+    m.plant = { name: p.name, mw: p.mw, status: p.status, lat: p.lat, lon: p.lon, km: Math.round(kmBetween(m.lat, m.lon, p.lat, p.lon)) };
+  }
+} else {
+  console.warn('  powerplants.json not found: main buyers are not linked to power plants (run `npm run powerplants` first)');
+}
+
 for (const m of mines) for (const k of Object.keys(m)) if (m[k] === undefined) delete m[k];
 
 // ---------- 2. terminals: GEM lists parts (phases, expansions); group them by terminal ----------
@@ -335,6 +414,8 @@ const out = {
   generatedAt: new Date().toISOString(),
   mines,
   terminals,
+  /** Coalfields of 3 or more mines (each mine's `f` is its coalfield's index here), for the all-India view. */
+  fields,
 };
 writeFileSync(OUT, JSON.stringify(out) + '\n');
 
@@ -343,6 +424,8 @@ console.log(`Wrote public/data/coal.json (${Math.round(JSON.stringify(out).lengt
 console.log(`  mines ${mines.length}: ${MINE_SHOWN.map((s) => `${s} ${count(mines, s)}`).join(', ')}; exact ${mines.filter((m) => m.accuracy === 'exact').length}`);
 console.log(`  mines left out: ${Object.entries(leftOut).map(([s, n]) => `${s} ${n}`).join(', ')}`);
 if (noPlaceMines.length) console.log(`  left out (no coordinates): ${noPlaceMines.join('; ')}`);
+console.log(`  coalfields with a badge: ${fields.length}; mines in them ${mines.filter((m) => m.f != null).length}`);
+console.log(`  main buyer linked to a power plant: ${buyersFound}; not found: ${buyersMissed.length}${buyersMissed.length ? ` (${[...new Set(buyersMissed)].join('; ')})` : ''}`);
 console.log(`  terminals ${terminals.length}: ${TERM_SHOWN.map((s) => `${s} ${count(terminals, s)}`).join(', ')}`);
 for (const m of mines) if (!m.st) console.log(`  no state code for mine: ${m.name}`);
 for (const t of terminals) if (!t.st) console.log(`  no state code for terminal: ${t.name}`);

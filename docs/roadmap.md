@@ -150,8 +150,10 @@ Follows the build plan in the project draft. Tick items as they are done.
 - [x] Coal mines & terminals layer (28 Dec 2026)
   - [x] Sources checked (`docs/coal-sources.md`): GEM's Global Coal Mine Tracker and Global Coal Terminals Tracker (CC BY 4.0) chosen; Ministry of Coal and Coal India need permission; data.gov.in blocked our tools
   - [x] `npm run coal` makes `coal.json`: 489 mines and 39 terminals (working, being built, planned)
-  - [x] Map layer: stone hexagons sized by output, terminal squares, "+N" for hidden mines nearby, gives way to every other label and marker, tap cards with owner, output, capacity, accuracy and credit, key switches, English and Hindi
-  - [ ] Later: state page panel (the state's mines and output); refresh when GEM publishes new releases
+  - [x] Map layer: stone hexagons sized by output, terminal squares, "+N" for hidden mines nearby, gives way to every other label and marker, tap cards with owner, output, capacity, accuracy and credit, key switches
+  - [x] Improvements (29 Dec 2026): coalfield badges when zoomed out (40 coalfields), state page panel, English only, more card rows (other names, mining method), switches for open-cast/underground and Coal India group/other owners, faded approximate places, dashed line to the power plant a mine supplies (39 mines), methane plumes seen within 5 km (UNEP IMEO data of the methane layer), "data as of" line in the key
+  - [ ] Official state production figures from the Coal Controller's Organisation (reuse allowed with credit; only in the Coal Directory of India 2024-25 PDF, 14.3 MB): needs the owner's OK to download
+  - [ ] Refresh when GEM publishes new releases: Global Coal Mine Tracker (now August 2026) and especially the Global Coal Terminals Tracker (now December 2024); rerun `npm run powerplants` first, then `npm run coal`, so mines stay linked to plants
 - [x] Railways and flights layer (28 Dec 2026): sources checked (`docs/rail-flight-sources.md`; no source allows live trains or flights), main/branch lines and freight corridors + big stations from OpenStreetMap (ODbL), airports with scheduled flights from OurAirports (public domain); track-style lines, station squares, plane signs, tap cards, key switches, credit; English and Hindi
   - [ ] Later: live train running or flights only if a source allows it in writing; airport passenger numbers if data.gov.in / AAI can be read normally
 - [x] Roads and highways layer (28 Dec 2026)

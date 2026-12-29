@@ -1827,7 +1827,7 @@ export async function mountLiveMap(
     el?.classList.add('is-active');
   }
   function clearActive() {
-    svgEl.querySelectorAll('.dot.is-active, .wx.is-active, .wxw-d.is-active, .pt.is-active, .net-st.is-active, .og.is-active, .aq.is-active, .aqp.is-active, .eq.is-active, .fi-b.is-active, .fi-sel.is-active, .gr-t.is-active, .gr-sel.is-active, .ind.is-active, .biz.is-active, .pp.is-active, .cl-m.is-active, .cl-t.is-active, .rl-a.is-active, .rl-s.is-active, .rd-sel.is-active, .mth.is-active, .fm.is-active, .hl.is-active, [data-fl].is-active, .el-st.is-active, .el-tag.is-active' /* methane plumes layer, health layer; elections layer */).forEach((d) => d.classList.remove('is-active'));
+    svgEl.querySelectorAll('.dot.is-active, .wx.is-active, .wxw-d.is-active, .pt.is-active, .net-st.is-active, .og.is-active, .aq.is-active, .aqp.is-active, .eq.is-active, .fi-b.is-active, .fi-sel.is-active, .gr-t.is-active, .gr-sel.is-active, .ind.is-active, .biz.is-active, .pp.is-active, .cl-m.is-active, .cl-t.is-active, .cl-f.is-active, .rl-a.is-active, .rl-s.is-active, .rd-sel.is-active, .mth.is-active, .fm.is-active, .hl.is-active, [data-fl].is-active, .el-st.is-active, .el-tag.is-active' /* methane plumes layer, health layer; elections layer */).forEach((d) => d.classList.remove('is-active'));
   }
 
   pop.addEventListener('click', (e) => {

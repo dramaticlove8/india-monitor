@@ -5,7 +5,7 @@
 
 /* Mines: a solid stone hexagon with a dark lump of coal inside. Being built = dark with a dashed outline and a stone lump,
    planned = dark with a dotted outline and a hollow lump. */
-.cl-m, .cl-t { cursor: pointer; outline: none; }
+.cl-m, .cl-t, .cl-f { cursor: pointer; outline: none; }
 /* A slightly bigger invisible circle, so small markers are easy to tap */
 .cl-hit { fill: transparent; }
 .livemap__cl .cl-hit { display: none; }
@@ -16,6 +16,23 @@
 .cl-m--construction .cl-m__lump { fill: var(--cl-line, #a8a29e); }
 .cl-m--proposed .cl-m__hex { stroke-dasharray: 0.9 1.6; stroke-linecap: round; stroke: var(--cl-line, #a8a29e); }
 .cl-m--proposed .cl-m__lump { fill: none; stroke: var(--cl-line, #a8a29e); stroke-width: 0.9; }
+/* Approximate place (the source gives only a rough location): drawn faded */
+.cl-m--approx .cl-body { opacity: 0.55; }
+.cl-m--approx:hover .cl-body, .cl-m--approx.is-active .cl-body, .cl-m--approx:focus-visible .cl-body { opacity: 1; }
+
+/* Coalfield badge (zoomed out): two stacked stone hexagons, the number of mines on the front one */
+.cl-f__back { fill: #8a847f; stroke: #0a0a0a; stroke-width: 1.2; stroke-linejoin: round; }
+.cl-f__hex { fill: #cfcac5; stroke: #0a0a0a; stroke-width: 1.3; stroke-linejoin: round; }
+.cl-f__n { font-size: 8.5px; font-weight: 800; fill: #1c1917; text-anchor: middle; pointer-events: none; }
+.cl-f:hover .cl-f__hex, .cl-f:focus-visible .cl-f__hex, .cl-f.is-active .cl-f__hex { fill: #ffffff; stroke: #ffffff; }
+.cl-f .cl-name { font-weight: 700; }
+
+/* The mine's main buyer: a dashed line to the power plant (cyan, the power plants layer's colour), shown while the mine's card is open */
+.cl-m .cl-link, .cl-m .cl-plant { display: none; }
+.cl-m.is-active .cl-link, .cl-m.is-active .cl-plant { display: inline; }
+.cl-link { fill: none; stroke: #22d3ee; stroke-width: 1.6; stroke-dasharray: 4 3; pointer-events: none; }
+.cl-plant { fill: rgba(34, 211, 238, 0.25); stroke: #22d3ee; stroke-width: 1.6; pointer-events: none; }
+
 /* How many more mines are hidden close by (zoom in to see them) */
 .cl-cnt { font-size: 9px; font-weight: 700; fill: var(--cl-light, #e7e5e4); paint-order: stroke; stroke: #0a0a0a; stroke-width: 2.5px; stroke-linejoin: round; pointer-events: none; }
 
@@ -46,6 +63,9 @@
 .livemap__cl li svg { width: 16px; height: 16px; flex: none; overflow: visible; }
 .livemap__cl .cl-size svg { width: 40px; }
 .livemap__cl .cl-size small { color: var(--m-muted); }
+.livemap__cl .cl-keys { gap: 0.3rem 1rem; }
+.livemap__cl .cl-keys li svg { width: 22px; }
+.livemap__cl .cl-keys .cl-size svg { width: 40px; }
 .livemap__clhead { font-weight: 700; }
 .livemap__clmore { flex-basis: 100%; margin: 0; color: var(--cl-light, #e7e5e4); }
 .livemap__clmore[hidden] { display: none; }
@@ -67,3 +87,21 @@
 .cl-partshead { margin: 0.2rem 0 0.15rem; font-size: 0.78rem; color: var(--m-muted); }
 .cl-parts { list-style: none; margin: 0 0 0.35rem; padding: 0; display: grid; gap: 0.15rem; font-size: 0.78rem; }
 .cl-parts b { color: var(--m-text); font-weight: 600; }
+
+/* State page panel (outside the map: follows the page theme) */
+.clsd { --clsd: #a8a29e; }
+:root[data-theme="light"] .clsd { --clsd: #57534e; }
+.clsd__hero { display: flex; align-items: baseline; gap: 0.5rem; margin: 0 0 0.35rem; }
+.clsd__hero b { font-size: 1.6rem; font-weight: 800; line-height: 1; color: var(--ink); }
+.clsd__hero span { font-size: 0.85rem; color: var(--muted); }
+.clsd__counts { margin: 0 0 0.5rem; font-size: 0.85rem; }
+.clsd__h { margin: 0.6rem 0 0.4rem; font-size: 0.85rem; font-weight: 700; }
+.clsd__rows { list-style: none; margin: 0 0 0.75rem; padding: 0; display: grid; gap: 0.5rem; }
+.clsd__row { display: grid; grid-template-columns: 1fr auto; row-gap: 0.15rem; column-gap: 0.5rem; align-items: center; }
+.clsd__name { font-size: 0.88rem; font-weight: 600; }
+.clsd__mt { font-size: 0.88rem; font-variant-numeric: tabular-nums; }
+.clsd__bar { grid-column: 1 / 3; height: 6px; border-radius: 3px; background: color-mix(in srgb, var(--muted) 18%, transparent); overflow: hidden; }
+.clsd__bar i { display: block; height: 100%; border-radius: 0 3px 3px 0; background: var(--clsd); }
+.clsd__extra { grid-column: 1 / 3; font-size: 0.74rem; color: var(--muted); }
+.clsd__line { margin: 0 0 0.5rem; font-size: 0.85rem; }
+.clsd__line span { color: var(--muted); }

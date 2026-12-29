@@ -126,3 +126,5 @@ What is shown (same rule as the pipelines layer, owner's choice 28 Dec 2026): op
 Limits: only mines and terminals of about 1 million tonnes a year or more. 345 of the 489 mine positions are "exact", the rest "approximate". Production is GEM's figure for the year it gives (mostly 2024). The terminals release is from December 2024. GEM's values are kept even where they look odd (for example "Kakinada Coal Terminal" is placed at Paradip Port, as in GEM's file).
 
 To refresh: download the new releases from the same pages into `coal/` and run `npm run coal`. Update the release names in the script's SOURCE and here.
+
+Since 29 Dec 2026 `prepare-coal.mjs` also writes `fields` (coalfields of 3 or more mines, for the badges when zoomed out; each mine's `f` points to its coalfield) and `plant` on mines whose main buyer matches a coal plant in `public/data/powerplants.json` (run `npm run powerplants` first).
