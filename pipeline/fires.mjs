@@ -4,7 +4,7 @@
 //   node pipeline/fires.mjs                 (needs the FIRMS_MAP_KEY environment variable)
 //   node pipeline/fires.mjs --offline <dir> [--sample] [--out <file>] [--now <iso>]
 //
-// 1. Asks FIRMS for the last 2 days of near-real-time detections inside India's bounding
+// 1. Asks FIRMS for the last 3 days (UTC) of near-real-time detections inside India's bounding
 //    box, once per satellite source (3 requests; the limit is 5000 per 10 minutes).
 //    FIRMS's "by country" request is not available, so step 2 does the India part.
 // 2. Keeps only points inside one of our map's districts (web/public/data/india-districts.json),
@@ -34,7 +34,10 @@ const SOURCES = [
   { id: 'VIIRS_NOAA21_NRT', sat: 'NOAA-21', inst: 'VIIRS' },
   { id: 'MODIS_NRT', sat: 'Aqua', inst: 'MODIS' },
 ];
-const DAYS = 2;
+// FIRMS counts DAY_RANGE in UTC calendar days (today and the days before), so 2 days start at
+// 00:00 UTC yesterday and miss the night pass early on the IST morning. 3 days cover the whole
+// of yesterday in IST (for fires-history.json); the map keeps only the last 48 hours.
+const DAYS = 3;
 const KEEP_MS = 48 * 3600_000;
 const MAX_POINTS = 8000; // keeps the file small in the crop-burning season; counts still cover all
 const USER_AGENT = 'IndiaMonitor-fires/0.1 https://github.com/dramaticlove8/india-monitor';
@@ -79,6 +82,7 @@ const sites = loadSites();
 const siteNear = siteFinder(sites);
 const usedSites = new Map(); // site index → index in the output list
 const points = [];
+const histDets = [];
 const failed = [];
 let outside = 0;
 let old = 0;
@@ -97,13 +101,16 @@ for (const [si, src] of SOURCES.entries()) {
     const lon = Number(r.longitude);
     const t = acqTime(r.acq_date, r.acq_time);
     if (!Number.isFinite(lat) || !Number.isFinite(lon) || !Number.isFinite(t)) continue;
-    if (now - t > KEEP_MS || t > now + 3600_000) {
-      old++;
-      continue;
-    }
+    if (t > now + 3600_000) continue;
     const d = districtOf(lon, lat);
     if (!d) {
       outside++;
+      continue;
+    }
+    const site = siteNear(lat, lon);
+    histDets.push({ t, st: d.st, ind: site >= 0 }); // every detection of the fetch counts in the history
+    if (now - t > KEEP_MS) {
+      old++;
       continue;
     }
     const frp = Number(r.frp);
@@ -116,7 +123,7 @@ for (const [si, src] of SOURCES.entries()) {
       frp: Number.isFinite(frp) ? Math.round(frp * 10) / 10 : null,
       night: (r.daynight ?? '').toUpperCase() === 'N',
       d: d.i,
-      site: siteNear(lat, lon),
+      site,
     });
     kept++;
   }
@@ -174,13 +181,15 @@ const out = {
 // Each site: [name, kind, state code]; kinds: steel, cement, chem, coal, gas, bio (power plants), mine, oilgas.
 out.sites = [...usedSites.keys()].map((i) => [sites[i].name, sites[i].kind, sites[i].st]);
 
-// Daily counts per state (fires-history.json), from every detection of this run, not only those written.
+// Daily counts per state (fires-history.json), from every detection fetched (3 UTC days), not only
+// those written. The fetch starts at 00:00 UTC two days ago, so yesterday (IST) is always whole.
+const fetchFrom = Date.parse(`${new Date(now - (DAYS - 1) * 86400_000).toISOString().slice(0, 10)}T00:00:00Z`);
 const failedAll = failed.length > 0;
 if (!failedAll || sample) {
   const hist = mergeHistory(
     readHistory(),
-    points.map((p) => ({ t: p.t, st: shapes[p.d].st, ind: p.site >= 0 })),
-    now - 48 * 3600_000,
+    histDets,
+    fetchFrom,
     now,
   );
   if (!offline || sample) writeHistory(hist, out.generatedAt, out.credit, sample);

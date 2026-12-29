@@ -200,7 +200,7 @@ Follows the build plan in the project draft. Tick items as they are done.
   - [x] Likely industrial heat spots: grey, near GEM plants, power plants, coal mines and oil & gas fields (FIRMS's own mask is experimental with no download) (29 Dec 2026)
   - [x] Map filters: 24/48 h, day/night, low confidence, likely industrial (29 Dec 2026)
   - [x] Home "Fires seen today" panel; daily history file; 7-day charts; stubble-season chart for Punjab and Haryana (29 Dec 2026)
-  - [ ] Run `pipeline/fires-backfill.mjs` once (needs the user's key and OK) so the charts have past days
+  - [x] History filled from 1 Sep 2025 by `pipeline/fires-backfill.mjs` (run by the user, 29 Dec 2026): 477 days, 1.63 million detections; MODIS had no data for 31 Oct–4 Nov 2026, so those 6 days are gaps
   - [ ] FSI yearly forest-fire counts by state (data.gov.in, GODL) on state pages: needs a download, with the user's OK. Live FSI alerts have no public feed.
 - [x] Business news layer (reads `stories.json`; topic economy/business; done 28 Dec 2026)
   - [x] Tiles with counts on states, "Across India" list under the map, tap card with each headline and its source link, English and Hindi

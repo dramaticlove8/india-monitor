@@ -90,6 +90,8 @@ interface Bar {
   day: string;
   open: number;
   ind: number;
+  /** No (whole) day of satellite data: drawn as a gap, not as zero. */
+  none?: boolean;
 }
 
 function barChart(bars: Bar[], label: string, opts: { tall?: boolean; ticks?: number } = {}): string {
@@ -104,6 +106,8 @@ function barChart(bars: Bar[], label: string, opts: { tall?: boolean; ticks?: nu
       const x = (i * step + (step - bw) / 2).toFixed(1);
       const hOpen = y(b.open);
       const hInd = y(b.ind);
+      if (b.none)
+        return `<g><title>${esc(`${shortDate(b.day)}: no full satellite data`)}</title><rect class="fi-ch__none" x="${x}" y="${H - 6}" width="${bw.toFixed(1)}" height="6"/></g>`;
       const tip = `${shortDate(b.day)}: ${fmt(b.open)}${b.ind ? ` + ${fmt(b.ind)} industrial` : ''}`;
       return `<g><title>${esc(tip)}</title>
         ${b.ind ? `<rect class="fi-ch__ind" x="${x}" y="${(H - hInd).toFixed(1)}" width="${bw.toFixed(1)}" height="${hInd.toFixed(1)}"/>` : ''}
@@ -126,7 +130,11 @@ function daysFor(h: FiresHistory, states: string[] | null, from: string, to: str
   let missing = 0;
   for (let day = from; day <= to; day = addDays(day, 1)) {
     const rec = h.days[day];
-    if (!rec?.done) missing++;
+    if (!rec?.done) {
+      missing++;
+      bars.push({ day, open: 0, ind: 0, none: true });
+      continue;
+    }
     let all = 0;
     let ind = 0;
     for (const [st, c] of Object.entries(rec?.st ?? {})) {
@@ -166,12 +174,15 @@ function seasonBlock(h: FiresHistory, lang: Lang): string {
   const sum = (b: Bar[]) => b.reduce((s, x) => s + x.open, 0);
   const total = sum(cur.bars);
   const prev = daysFor(h, SEASON.states, `${seasonYear - 1}-${SEASON.from}`, `${seasonYear - 1}-${to.slice(5)}`); // same dates, a year before
-  const prevOk = prev.missing <= prev.bars.length / 10;
-  const prevTotal = sum(prev.bars);
+  // Compare only days both seasons have, so a gap in one does not tilt the comparison.
+  const both = (i: number) => !cur.bars[i]?.none && !prev.bars[i]?.none;
+  const prevOk = prev.bars.length === cur.bars.length && prev.missing <= prev.bars.length / 10;
+  const prevTotal = prev.bars.reduce((s, b, i) => s + (both(i) ? b.open : 0), 0);
+  const curSame = cur.bars.reduce((s, b, i) => s + (both(i) ? b.open : 0), 0);
   const running = to < end;
   const peak = cur.bars.reduce((a, b) => (b.open > a.open ? b : a), cur.bars[0]);
   const compare = prevOk && prevTotal
-    ? `${esc(t('fiSeasonVs', lang).replace('{n}', fmt(prevTotal)).replace('{year}', String(seasonYear - 1)))} ${total >= prevTotal ? '↑' : '↓'} ${Math.round((Math.abs(total - prevTotal) / prevTotal) * 100)} %`
+    ? `${esc(t('fiSeasonVs', lang).replace('{n}', fmt(prevTotal)).replace('{year}', String(seasonYear - 1)))} ${curSame >= prevTotal ? '↑' : '↓'} ${Math.round((Math.abs(curSame - prevTotal) / prevTotal) * 100)} %${cur.missing ? ` ${t('fiSeasonSameDays', lang)}` : ''}`
     : '';
   return `<div class="fi-season">
       <h3 class="fi-season__title">${h.sample ? '<span class="badge-sample">SAMPLE</span> ' : ''}${esc(t('fiSeasonTitle', lang).replace('{year}', String(seasonYear)))}</h3>

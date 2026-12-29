@@ -67,7 +67,7 @@ On 29 Dec 2026 this marked 581 of 3,184 detections (most at coal mines, steel an
 
 ## Daily history (fires-history.json)
 
-Each run also adds its counts to `fires-history.json`: detections per state per day (IST), `[all, likely industrial]`, and `done` once a run's 48-hour window covered the whole day. Kept 800 days (two stubble seasons). It lives on the `data` branch like `fires.json`. `pipeline/fires-backfill.mjs` fills past days once by hand from the same FIRMS area API (`/DAY_RANGE/DATE`, standard "SP" data where FIRMS has it, else NRT; same satellites, same district map, MODIS rows kept only for Aqua). Same terms and credit as above.
+Each run also adds its counts to `fires-history.json`: detections per state per day (IST), `[all, likely industrial]`, and `done` once a run's 48-hour window covered the whole day. Kept 800 days (two stubble seasons). It lives on the `data` branch like `fires.json`. `pipeline/fires-backfill.mjs` fills past days once by hand from the same FIRMS area API (`/DAY_RANGE/DATE`, standard "SP" data where FIRMS has it, else NRT; same satellites, same district map, MODIS rows kept only for Aqua). Same terms and credit as above. First fill: 29 Dec 2026, 1 Sep 2025 to 27 Dec 2026, 477 days, 1.63 million detections; NASA had no MODIS data for 31 Oct–4 Nov 2026, so those days are left out (grey gaps in the charts, and left out of both seasons when comparing). The live job asks for 3 UTC days, because FIRMS counts days in UTC and 2 days miss the early-morning (IST) night pass.
 
 ## Forest Survey of India (FSI) fire alerts (checked 29 Dec 2026)
 

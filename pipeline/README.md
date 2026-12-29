@@ -175,7 +175,7 @@ node pipeline/fires.mjs
 ```
 
 1. Needs the free NASA FIRMS key in the environment variable `FIRMS_MAP_KEY` (on GitHub: the Actions secret of the same name). The key is never written to a file or printed.
-2. Asks the FIRMS area API for the last 2 days inside our map's bounding box, once each for `VIIRS_NOAA20_NRT`, `VIIRS_NOAA21_NRT` and `MODIS_NRT` (3 requests; FIRMS allows 5000 per 10 minutes). FIRMS's "by country" request is not available.
+2. Asks the FIRMS area API for the last 3 days (UTC calendar days, so yesterday in IST is whole for the history) inside our map's bounding box, once each for `VIIRS_NOAA20_NRT`, `VIIRS_NOAA21_NRT` and `MODIS_NRT` (3 requests; FIRMS allows 5000 per 10 minutes). FIRMS's "by country" request is not available.
 3. Keeps only points inside one of our map's districts (`india-districts.json`), detected in the last 48 hours, and notes the state and district.
 4. Writes one short row per point (position rounded to 3 decimals, minutes after `timeBase`, satellite, confidence as given, FRP, day/night, district), a count per district, the source, NASA's credit and the time. At most 8000 points, newest first (`truncated` says if more were found); the district counts always cover every point.
 5. If one satellite fails, the others are still used and `satellites[].ok` says which failed. If all fail, the old file is kept.
