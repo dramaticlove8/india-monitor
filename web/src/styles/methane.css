@@ -7,6 +7,8 @@
 
 .mth { cursor: pointer; outline: none; }
 .mth__wisp { fill: var(--mth); fill-opacity: 0.55; stroke: var(--mth); stroke-opacity: 0.9; stroke-width: 1; stroke-dasharray: 2 1.6; vector-effect: non-scaling-stroke; }
+/* Thin line back to the real place when the sign had to move off it (a name or marker was there) */
+.mth__lead { stroke: var(--mth); stroke-width: 1; stroke-opacity: 0.8; vector-effect: non-scaling-stroke; }
 .mth__core { fill: var(--mth-core); stroke: #500724; stroke-width: 1.1; vector-effect: non-scaling-stroke; }
 .mth--oilgas .mth__core { fill: var(--mth); }
 .mth--coal .mth__core, .mth--steel .mth__core { fill: #f5d0e6; }
