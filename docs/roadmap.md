@@ -112,7 +112,7 @@ Follows the build plan in the project draft. Tick items as they are done.
   - [x] Map layer: yellow dot screens by peak shortage %, badges in free room, tap card, key with All India figures and biggest shortages, credit, English and Hindi
   - [x] First live runs checked (29 Dec 2026): every run failed with `fetch failed` on the first request from GitHub; the same request from India worked, so the site refuses requests from outside India
   - [x] Daily run on the owner's computer: `pipeline/power-local.mjs` → `power-data` branch; the workflow takes `power.json` from there (setup in `docs/power-cut-sources.md`)
-  - [ ] Owner sets up the clone and the daily scheduled task; first push to `power-data` checked on the site
+  - [x] Clone and daily scheduled task set up on the owner's computer (29 Dec 2026); first push to `power-data` (19d1017) checked on the live site
   - [x] Last 30 days kept in `power.json` (`history`): bars in the tap card, the key (All India) and the state page; missing days shown as gaps
   - [x] Figures more than 2 days old are faded and marked "Old"
   - [x] Shade by shortage at peak or energy over the day (switch in the key)
