@@ -64,6 +64,23 @@ export interface PowerPlantsData {
   generatedAt: string;
   minMw: number;
   plants: PowerPlant[];
+  /** State page panel: per state code (IN = all India), per fuel: [MW working, MW being built, MW planned, working plants], every size the trackers list. */
+  states?: Record<string, Partial<Record<PlantFuel, [number, number, number, number]>>>;
+  /** Working solar MW from TransitionZero rows (CC BY-NC 4.0), per state code. */
+  statesTz?: Record<string, number>;
+}
+
+let plantsPromise: Promise<PowerPlantsData> | null = null;
+/** powerplants.json, fetched once for the map layer and the state page panel. */
+export function loadPowerPlants(): Promise<PowerPlantsData> {
+  if (!plantsPromise) {
+    plantsPromise = fetch('./data/powerplants.json').then((r) => {
+      if (!r.ok) throw new Error(`powerplants.json: ${r.status}`);
+      return r.json() as Promise<PowerPlantsData>;
+    });
+    plantsPromise.catch(() => (plantsPromise = null));
+  }
+  return plantsPromise;
 }
 
 type Box = [number, number, number, number];
@@ -246,11 +263,7 @@ export function createPowerPlantsLayer(o: {
   function ensure() {
     if (!layerOn.powerplants || requested) return;
     requested = true;
-    fetch('./data/powerplants.json')
-      .then((r) => {
-        if (!r.ok) throw new Error(`powerplants.json: ${r.status}`);
-        return r.json() as Promise<PowerPlantsData>;
-      })
+    loadPowerPlants()
       .then((d) => {
         if (!section.isConnected) return;
         data = d;
@@ -407,4 +420,68 @@ export function createPowerPlantsLayer(o: {
   }
 
   return { sync, place, tip, card };
+}
+
+// ---------- State page panel: the state's power mix (filled into [data-sd-pp]) ----------
+
+const NON_FOSSIL: PlantFuel[] = ['hydro', 'nuclear', 'solar', 'wind', 'bio'];
+
+/** The power mix panel for one state, or '' when the trackers list no plant there. */
+export function powerStatePanelHtml(d: PowerPlantsData, code: string, lang: Lang): string {
+  const mine = d.states?.[code];
+  const india = d.states?.IN;
+  if (!mine || !india) return '';
+  const loc = lang === 'hi' ? 'hi-IN' : 'en-IN';
+  const n = (v: number) => Math.round(v).toLocaleString(loc);
+  const pct = (v: number) => (v > 0 && v < 0.1 ? '<0.1%' : `${v < 10 && v > 0 ? v.toFixed(1) : Math.round(v)}%`);
+  const rows = FUELS.map((f) => ({ f, r: mine[f] ?? [0, 0, 0, 0] }))
+    .filter(({ r }) => r[0] + r[1] + r[2] > 0)
+    .sort((a, b) => b.r[0] - a.r[0] || b.r[1] + b.r[2] - (a.r[1] + a.r[2]));
+  const working = rows.reduce((s, { r }) => s + r[0], 0);
+  const indiaWorking = FUELS.reduce((s, f) => s + (india[f]?.[0] ?? 0), 0);
+  const nonFossil = rows.filter(({ f }) => NON_FOSSIL.includes(f)).reduce((s, { r }) => s + r[0], 0);
+  const max = Math.max(1, ...rows.map(({ r }) => r[0]));
+  const row = ({ f, r }: { f: PlantFuel; r: [number, number, number, number] }) => {
+    const extra = [
+      r[3] ? t(r[3] === 1 ? 'ppSdPlant' : 'ppSdPlants', lang).replace('{n}', n(r[3])) : '',
+      r[1] ? `${mwText(r[1], lang)} ${t('ppSdBuilding', lang)}` : '',
+      r[2] ? `${mwText(r[2], lang)} ${t('ppSdPlanned', lang)}` : '',
+    ].filter(Boolean).join(' · ');
+    return `<li class="ppsd__row">
+        <svg class="ppsd__ico pp" viewBox="-7 -7 14 14" aria-hidden="true">${shape(f, 5)}</svg>
+        <span class="ppsd__fuel">${esc(t(FUEL_KEY[f], lang))}</span>
+        <b class="ppsd__mw">${r[0] ? esc(mwText(r[0], lang)) : '–'}</b>
+        <span class="ppsd__bar" title="${esc(`${t(FUEL_KEY[f], lang)}: ${mwText(r[0], lang)} ${t('ppSdWorkingWord', lang)}`)}"><i style="width:${((r[0] / max) * 100).toFixed(1)}%"></i></span>
+        ${extra ? `<small class="ppsd__extra">${esc(extra)}</small>` : ''}
+      </li>`;
+  };
+  const gem = FUELS.map((f) => link(d.sources[f].url, `${t(FUEL_KEY[f], lang)} (${d.sources[f].release})`)).join(', ');
+  const tzMw = d.statesTz?.[code] ?? 0;
+  const tz = tzMw ? d.sources.solarTz : null;
+  return `
+    <header class="panel__head"><h2 id="sd-pp">${esc(t('ppLayer', lang))}</h2>
+      <span class="wpanel__count">${esc(mwText(working, lang))} ${esc(t('ppSdWorkingWord', lang))}</span></header>
+    <div class="panel__body ppsd">
+      ${working ? `<p class="ppsd__hero"><b>${pct((nonFossil / working) * 100)}</b> <span>${esc(t('ppSdNonFossil', lang))}</span></p>
+      <p class="sdash__note">${esc(t('ppSdShare', lang).replace('{p}', pct((working / indiaWorking) * 100)))}</p>` : `<p class="sdash__note">${esc(t('ppSdNoneWorking', lang))}</p>`}
+      <ul class="ppsd__rows">${rows.map(row).join('')}</ul>
+      <p class="sdash__note">${esc(t('ppSdNote', lang))}</p>
+      <p class="sdash__src"><span lang="en">Global Energy Monitor</span> ${esc(t('ppTrackers', lang))}: ${gem} ${licence(d.sources.coal)}${
+        tz ? ` · ${esc(t('ppSdTz', lang).replace('{mw}', mwText(tzMw, lang)))}: ${link(tz.url, `${tz.name}, ${tz.dataset} (${tz.release})`, ' lang="en"')} ${licence(tz)}` : ''}</p>
+    </div>`;
+}
+
+/** Fills the power mix panel on a state page (`[data-sd-pp]`). Safe to call after every render. */
+export function fillPowerStateDash(root: HTMLElement, lang: Lang): void {
+  const panel = root.querySelector<HTMLElement>('[data-sd-pp]');
+  const code = root.querySelector<HTMLElement>('[data-state-dash]')?.dataset.stateDash;
+  if (!panel || !code) return;
+  loadPowerPlants()
+    .then((d) => {
+      if (!panel.isConnected) return;
+      const html = powerStatePanelHtml(d, code, lang);
+      panel.innerHTML = html;
+      panel.hidden = !html;
+    })
+    .catch((err) => console.error(err));
 }

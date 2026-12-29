@@ -44,3 +44,20 @@
 .pp-chip svg { width: 12px; height: 12px; }
 .pp-st { font-weight: 700; color: var(--pp-light, #a5f3fc); }
 .pp-st--proposed { color: #c4c4c4; }
+
+/* ---- state page: power mix panel (powerPlantsLayer.ts powerStatePanelHtml) ---- */
+.ppsd { --ppsd: #22d3ee; }
+:root[data-theme="light"] .ppsd { --ppsd: #0e7490; }
+.ppsd__hero { display: flex; align-items: baseline; gap: 0.5rem; margin: 0 0 0.35rem; }
+.ppsd__hero b { font-size: 1.6rem; font-weight: 800; line-height: 1; color: var(--ink); }
+.ppsd__hero span { font-size: 0.85rem; color: var(--muted); }
+.ppsd__rows { list-style: none; margin: 0.6rem 0 0.75rem; padding: 0; display: grid; gap: 0.55rem; }
+.ppsd__row { display: grid; grid-template-columns: 16px 1fr auto; grid-template-rows: auto auto auto; column-gap: 0.5rem; row-gap: 0.15rem; align-items: center; }
+.ppsd__ico { width: 16px; height: 16px; }
+.ppsd__ico .pp__s { stroke: var(--ppsd); fill: color-mix(in srgb, var(--ppsd) 25%, transparent); stroke-width: 1.2; }
+.ppsd__ico .pp__core { fill: var(--ppsd); }
+.ppsd__fuel { font-size: 0.88rem; font-weight: 600; }
+.ppsd__mw { font-size: 0.88rem; font-variant-numeric: tabular-nums; }
+.ppsd__bar { grid-column: 2 / 4; height: 6px; border-radius: 3px; background: color-mix(in srgb, var(--muted) 18%, transparent); overflow: hidden; }
+.ppsd__bar i { display: block; height: 100%; min-width: 0; border-radius: 0 3px 3px 0; background: var(--ppsd); }
+.ppsd__extra { grid-column: 2 / 4; font-size: 0.74rem; color: var(--muted); }

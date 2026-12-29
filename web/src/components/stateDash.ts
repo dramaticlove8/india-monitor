@@ -60,6 +60,8 @@ export function stateDashShell(code: string, lang: Lang): string {
       <section class="panel sdash__air" data-sd-air hidden aria-labelledby="sd-aq"></section>
       <!-- gas pipelines & LNG panel (filled by gasRoutesLayer.ts fillGasStateDash) -->
       <section class="panel sdash__gas" data-sd-gas hidden aria-labelledby="sd-gas"></section>
+      <!-- power plants panel: the state's power mix (filled by powerPlantsLayer.ts fillPowerStateDash) -->
+      <section class="panel sdash__pp" data-sd-pp hidden aria-labelledby="sd-pp"></section>
     </div>`;
 }
 

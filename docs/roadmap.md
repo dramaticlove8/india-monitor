@@ -116,8 +116,9 @@ Follows the build plan in the project draft. Tick items as they are done.
   - [x] Sources checked (`docs/power-plant-sources.md`): seven GEM trackers (CC BY 4.0) from the bundle already downloaded; solar's TransitionZero rows are CC BY-NC (kept by owner's choice, but all under 20 MW so none shown); CEA terms unreadable, data.gov.in blocked
   - [x] `npm run powerplants` makes `powerplants.json`: 2,093 plants of 50 MW or more (working, being built, planned)
   - [x] Map layer: cyan markers, shape per fuel, size by capacity, filled/dashed/dotted by status; gives way to all names and markers; only 1,000 MW+ at all-India view; names on zoom; tap card with capacity, owner, status, accuracy, credit; key with fuel and status switches; English and Hindi
-  - [ ] Live check on india-monitor.pages.dev
-  - [ ] Later: state page panel (plants in the state, capacity by fuel); refresh when GEM publishes new releases
+  - [x] Live check on india-monitor.pages.dev (28 Dec 2026: desktop with all layers, phone 375 px, Hindi)
+  - [x] State page panel "Power plants" (29 Dec 2026): working capacity by fuel (one bar per fuel), share that is non-fossil, share of India, MW being built and planned; every plant the trackers list, of any size; English and Hindi
+  - [ ] Later: refresh when GEM publishes new releases
 - [x] Coal mines & terminals layer (28 Dec 2026)
   - [x] Sources checked (`docs/coal-sources.md`): GEM's Global Coal Mine Tracker and Global Coal Terminals Tracker (CC BY 4.0) chosen; Ministry of Coal and Coal India need permission; data.gov.in blocked our tools
   - [x] `npm run coal` makes `coal.json`: 489 mines and 39 terminals (working, being built, planned)

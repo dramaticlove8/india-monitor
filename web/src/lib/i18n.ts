@@ -698,6 +698,20 @@ const STRINGS = {
   ppCount: { en: '{n} of {total} plants on the map now', hi: '{total} में से {n} बिजली घर अभी नक़्शे पर' },
   ppSwitchHint: { en: 'Tap to hide or show', hi: 'छिपाने या दिखाने के लिए टैप करें' },
   ppLoadError: { en: 'Power plant data could not be loaded.', hi: 'बिजली घरों का डेटा लोड नहीं हो सका।' },
+  // power mix panel on state pages
+  ppSdWorkingWord: { en: 'working', hi: 'चालू' },
+  ppSdNonFossil: { en: 'of working capacity is non-fossil: hydro, nuclear, solar, wind and bioenergy (the rest is coal, gas and oil).', hi: 'चालू क्षमता गैर-जीवाश्म है: जल, परमाणु, सौर, पवन और जैव ऊर्जा (बाक़ी कोयला, गैस और तेल)।' },
+  ppSdShare: { en: '{p} of India\u2019s working capacity in these trackers.', hi: 'इन ट्रैकरों में भारत की चालू क्षमता का {p}।' },
+  ppSdNoneWorking: { en: 'No working plant listed yet; plants below are being built or planned.', hi: 'अभी कोई चालू बिजली घर दर्ज नहीं; नीचे वाले निर्माणाधीन या प्रस्तावित हैं।' },
+  ppSdPlant: { en: '{n} working plant', hi: '{n} चालू बिजली घर' },
+  ppSdPlants: { en: '{n} working plants', hi: '{n} चालू बिजली घर' },
+  ppSdBuilding: { en: 'being built', hi: 'निर्माणाधीन' },
+  ppSdPlanned: { en: 'planned', hi: 'प्रस्तावित' },
+  ppSdNote: {
+    en: 'Nameplate capacity (the most plants can produce, not today\u2019s output) of every plant in Global Energy Monitor\u2019s trackers, including small ones not drawn on the map. Each tracker has a lower size limit (coal and hydro 30 MW, gas 50 MW, wind and bioenergy 10 MW, solar 1 MW) and rooftop solar is not included, so totals are lower than official government figures.',
+    hi: 'Global Energy Monitor के ट्रैकरों में दर्ज हर बिजली घर की अधिकतम क्षमता (आज का उत्पादन नहीं), नक़्शे पर न दिखने वाले छोटे बिजली घर भी। हर ट्रैकर की एक न्यूनतम सीमा है (कोयला और जल 30 मेगावाट, गैस 50 मेगावाट, पवन और जैव ऊर्जा 10 मेगावाट, सौर 1 मेगावाट) और छतों का सौर शामिल नहीं, इसलिए कुल आंकड़े सरकारी आंकड़ों से कम हैं।',
+  },
+  ppSdTz: { en: 'includes {mw} of working solar from', hi: 'इसमें {mw} चालू सौर क्षमता इस स्रोत से' },
 } satisfies Record<string, Bilingual>;
 
 export type StringKey = keyof typeof STRINGS;
