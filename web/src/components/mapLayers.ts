@@ -150,6 +150,23 @@ export function activeLayerCount(): number {
   return MAP_LAYERS.filter((l) => l.ready && layerOn[l.id]).length;
 }
 
+/**
+ * Layers that colour whole states or districts. Only one shows its colours at a time (the one
+ * switched on last), so the fills never stack into a muddy patchwork; the others keep their
+ * markers, cards and keys. Official warning areas (weather, floods, alerts) always show.
+ */
+export const AREA_LAYERS = ['density', 'air', 'elections', 'power', 'internet'];
+const areaOrder: string[] = AREA_LAYERS.filter((id) => layerOn[id]);
+
+/** The area-colour layer that shows its colours now, or null. */
+export function areaOwner(): string | null {
+  for (let i = areaOrder.length - 1; i >= 0; i--) if (layerOn[areaOrder[i]]) return areaOrder[i];
+  return null;
+}
+
+/** More layers than this on: the panel says the map may be crowded. */
+const CROWDED_AT = 6;
+
 /** The Layers button and its panel (hidden until opened). */
 export function layersControl(lang: Lang): string {
   const groups = (Object.keys(LAYER_GROUPS) as LayerGroup[])
@@ -186,14 +203,28 @@ export function layersControl(lang: Lang): string {
           <strong>${esc(t('layersTitle', lang))}</strong>
           <button type="button" class="layers__close" aria-label="${esc(t('close', lang))}">×</button>
         </div>
+        <div class="layers__hints">${layersHints(lang)}</div>
         <ul class="lyr-groups">${groups}</ul>
         <p class="layers__note">${esc(t('layersNote', lang))}</p>
       </div>
     </div>`;
 }
 
+/** The crowded-map hint and which layer colours the areas, when either applies. */
+function layersHints(lang: Lang): string {
+  const out: string[] = [];
+  if (activeLayerCount() > CROWDED_AT) out.push(`<p class="layers__hint">${esc(t('layersCrowded', lang))}</p>`);
+  const areasOn = AREA_LAYERS.filter((id) => layerOn[id]);
+  const owner = areaOwner();
+  if (areasOn.length > 1 && owner) {
+    const name = pick(MAP_LAYERS.find((l) => l.id === owner)!.name, lang);
+    out.push(`<p class="layers__hint">${esc(t('layersAreaOwner', lang).replace('{name}', name))}</p>`);
+  }
+  return out.join('');
+}
+
 /** Opens/closes the panel and flips switches. onChange runs after a switch flips. */
-export function bindLayersControl(root: HTMLElement, onChange: () => void): void {
+export function bindLayersControl(root: HTMLElement, lang: Lang, onChange: () => void): void {
   const btn = root.querySelector<HTMLButtonElement>('.layers__btn')!;
   const panel = root.querySelector<HTMLElement>('.layers__panel')!;
   const count = root.querySelector<HTMLElement>('.layers__count')!;
@@ -228,7 +259,14 @@ export function bindLayersControl(root: HTMLElement, onChange: () => void): void
     const id = b.dataset.layer!;
     layerOn[id] = !layerOn[id];
     b.setAttribute('aria-checked', String(layerOn[id]));
+    if (layerOn[id] && AREA_LAYERS.includes(id)) {
+      // the layer switched on last colours the areas
+      const at = areaOrder.indexOf(id);
+      if (at >= 0) areaOrder.splice(at, 1);
+      areaOrder.push(id);
+    }
     count.textContent = String(activeLayerCount());
+    root.querySelector<HTMLElement>('.layers__hints')!.innerHTML = layersHints(lang);
     onChange();
   });
 }

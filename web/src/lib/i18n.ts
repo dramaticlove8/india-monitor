@@ -69,6 +69,14 @@ const STRINGS = {
     en: 'Layers marked "Soon" are being prepared and will be added to the map.',
     hi: '"जल्द" वाली परतें तैयार की जा रही हैं और नक्शे में जोड़ी जाएंगी।',
   },
+  layersCrowded: {
+    en: 'Many layers are on: the map may be crowded. Icons that would sit on each other show as you zoom in.',
+    hi: 'कई परतें चालू हैं: नक्शा भरा-भरा लग सकता है। एक-दूसरे पर आने वाले निशान ज़ूम करने पर दिखते हैं।',
+  },
+  layersAreaOwner: {
+    en: 'Only one layer colours states and districts at a time: now {name}, the last one you switched on.',
+    hi: 'राज्यों और ज़िलों को एक बार में एक ही परत रंगती है: अभी {name}, जो आपने सबसे आख़िर में चालू की।',
+  },
   legendNeighbour: { en: 'Neighbouring country', hi: 'पड़ोसी देश' },
   mapSourceNeighbours: {
     en: 'Neighbouring countries: Natural Earth. Areas inside districts: GeoNames (CC BY 4.0).',

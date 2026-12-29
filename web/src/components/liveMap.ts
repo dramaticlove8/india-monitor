@@ -14,7 +14,7 @@ import { credit } from './storyCard'; // news: writer + licence line
 import { onePerTwin } from '../lib/storyOrder'; // news: one story per twin pair
 import { internetLayer } from './internetLayer';
 import { governmentLayer, governmentShell } from './governmentLayer'; // government updates layer
-import { MAP_LAYERS, bindLayersControl, layerOn, layersControl } from './mapLayers';
+import { MAP_LAYERS, areaOwner, bindLayersControl, layerOn, layersControl } from './mapLayers';
 import {
   BADGE, activeWarnings, badgeSvg, badgeWidth, isStale, levelRank, loadWeather, airportsHtml, mapControl, rainBand, tempStep, topLevel, windArrow, windBand, type WxView, warnLegend, warnPop,
   warnSourceLine, warnTip,
@@ -1316,7 +1316,42 @@ export async function mountLiveMap(
     fires.place({ toScreen, scale, viewW, viewH, k, taken, dotBoxes, own: new BoxGrid() });
 
     svgEl.classList.toggle('show-districts', k >= SHOW_AT.districtLines);
+    svgEl.classList.toggle('is-far', k < FAR_BELOW); // smaller station signs at the all-India view (main.css)
     levelEl.textContent = zoomLevelText(k, lang);
+    scheduleUnstack();
+  }
+
+  // ---- no stacking: after every layer has placed its icons, an icon that still lands on another
+  // layer's icon gives way, in UNSTACK_ORDER. It is hidden by a class (main.css .is-crowded), so each
+  // layer's own show/hide stays as it was, and it shows again when zooming in makes room.
+  // Runs once the map is still, not on every zoom frame.
+  let unstackTimer = 0;
+  function scheduleUnstack() {
+    clearTimeout(unstackTimer);
+    unstackTimer = window.setTimeout(unstack, 120);
+  }
+  function unstack() {
+    svgEl.querySelectorAll('.is-crowded').forEach((e) => e.classList.remove('is-crowded'));
+    const box = svgEl.getBoundingClientRect();
+    const kept = new BoxGrid();
+    for (const id of UNSTACK_ORDER) {
+      if (!layerOn[id]) continue;
+      const layerG = svgEl.querySelector(`.layer-${id}`);
+      if (!layerG) continue;
+      // a layer spaces its own icons; here it only gives way to the layers before it
+      const mine: [number, number, number, number][] = [];
+      for (const el of layerG.querySelectorAll<SVGGraphicsElement>(UNSTACK_UNIT)) {
+        if (!shownIn(el, layerG)) continue;
+        const r = el.getBoundingClientRect();
+        if (!r.width || r.right < box.left || r.left > box.right || r.bottom < box.top || r.top > box.bottom) continue;
+        // 1.5 px leeway: icons that only graze each other both stay
+        const b: [number, number, number, number] = [r.left - box.left + 1.5, r.top - box.top + 1.5, r.right - box.left - 1.5, r.bottom - box.top - 1.5];
+        if (b[2] <= b[0] || b[3] <= b[1]) continue;
+        if (kept.hits(...b)) el.classList.add('is-crowded');
+        else mine.push(b);
+      }
+      for (const b of mine) kept.add(...b);
+    }
   }
 
   // ---- zoom and pan
@@ -1378,7 +1413,7 @@ export async function mountLiveMap(
   floods.sync(); // floods layer
   elections.sync(); // elections layer
   ensureQuakes();
-  bindLayersControl(section, () => {
+  bindLayersControl(section, lang, () => {
     ensureWeather();
     ensurePorts();
     ensureOilGas();
@@ -1752,6 +1787,30 @@ function zoomLevelText(k: number, lang: Lang): string {
 }
 
 /** Simple spatial grid of rectangles, to test label overlaps quickly. */
+/** Below this zoom the map is at (or near) the all-India view: station signs draw smaller. */
+const FAR_BELOW = 1.6;
+
+/**
+ * No-stacking order: earlier layers keep their icons when two would sit on each other.
+ * Official warnings and safety first, then live events, then places and facilities.
+ */
+const UNSTACK_ORDER = [
+  'floods', 'earthquakes', 'weather', 'internet', 'power', 'government', 'health', 'air', 'fires',
+  'elections', 'methane', 'oilgas', 'gasroutes', 'ports', 'rail', 'roads', 'coal', 'powerplants',
+  'industry', 'farming', 'prices', 'business',
+];
+/** What counts as one icon: a tappable marker group, a road number sign, a weather or air badge. */
+const UNSTACK_UNIT = 'g[role="button"], g.rd-sign, g.wx, g.aqp';
+
+/** True when el is drawn: neither it nor a parent inside its layer is hidden, and it is not inside another icon. */
+function shownIn(el: Element, layerG: Element): boolean {
+  if (el.parentElement?.closest(UNSTACK_UNIT) && layerG.contains(el.parentElement.closest(UNSTACK_UNIT))) return false;
+  for (let n: Element | null = el; n && n !== layerG; n = n.parentElement) {
+    if (n.getAttribute('display') === 'none' || n.classList.contains('is-crowded')) return false;
+  }
+  return true;
+}
+
 class BoxGrid {
   private cells = new Map<string, number[][]>();
   private static SIZE = 64;
@@ -1793,7 +1852,11 @@ function applyLayers(section: HTMLElement) {
   const svg = section.querySelector('.livemap__svg')!;
   svg.classList.toggle('hide-news', !layerOn.news);
   svg.classList.toggle('hide-alerts', !layerOn.alerts);
-  svg.classList.toggle('hide-density', !layerOn.density);
+  // Only one layer colours states and districts at a time (mapLayers.ts AREA_LAYERS); main.css hides
+  // the other area layers' fills by this attribute. Their markers and cards stay.
+  const owner = areaOwner();
+  svg.setAttribute('data-area', owner ?? 'none');
+  svg.classList.toggle('hide-density', !layerOn.density || owner !== 'density');
   // Every other layer draws into its own group, shown only while switched on.
   for (const l of MAP_LAYERS) {
     if (CORE_LAYERS.has(l.id)) continue;

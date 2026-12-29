@@ -567,6 +567,15 @@ a { color: inherit; }
 .st.l3 { fill: var(--m-l3); }
 .st.l4 { fill: var(--m-l4); }
 .hide-density .st { fill: var(--m-l0); }
+/* One area-colour layer at a time (mapLayers.ts AREA_LAYERS, liveMap.ts sets data-area): the others' fills hide */
+.livemap__svg:not([data-area="air"]) .aqd,
+.livemap__svg:not([data-area="elections"]) .el-st,
+.livemap__svg:not([data-area="power"]) .pw-st,
+.livemap__svg:not([data-area="internet"]) .net-st { display: none; }
+/* No stacking (liveMap.ts unstack): an icon that would sit on another layer's icon waits for zoom */
+.livemap__svg .is-crowded { display: none; }
+/* All-India view: station and terminal signs of the line layers draw smaller */
+.livemap__svg.is-far :is(.gr-t, .rl-a, .rl-s, .rd-sign) > * { scale: 0.75; }
 .st:hover, .st:focus-visible { fill: #2f4a36; outline: none; }
 
 /* Borders: drawn once from the shared outline, so every border is crisp */
@@ -957,6 +966,7 @@ a { color: inherit; }
   border: 1px solid #5a4d2c; border-radius: 999px; padding: 0.05rem 0.45rem;
 }
 .layers__note { margin: 0.6rem 0.3rem 0; font-size: 0.72rem; color: var(--m-muted); }
+.layers__hint { margin: 0 0.3rem 0.5rem; padding: 0.4rem 0.55rem; font-size: 0.74rem; line-height: 1.35; color: #fde68a; background: rgb(250 204 21 / 8%); border: 1px solid rgb(250 204 21 / 25%); border-radius: 6px; }
 
 /* ---- Internet layer (components/internetLayer.ts). Part of the map, so dark in both themes. */
 .net-st { stroke: #e879f9; stroke-width: 1.6; vector-effect: non-scaling-stroke; cursor: pointer; outline: none; }
