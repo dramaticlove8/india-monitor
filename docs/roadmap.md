@@ -46,7 +46,7 @@ Follows the build plan in the project draft. Tick items as they are done.
 ## Later map layers (from the draft)
 
 - [ ] Fill in the "Soon" layers one by one, each with its own data file
-- [ ] Weather layer
+- [x] Weather layer: done for now (29 Dec 2026). Open items below are for later.
   - [x] Step 1: city badges (sky icon + temperature) at capitals, big cities when zoomed in; tap for details with source and time; cold/warm/hot badge edge. SAMPLE data in `weather.json`.
   - [ ] Real city data from a credited source (IMD city API after IP whitelisting, or MET Norway), written by the scheduled job
   - [x] Step 2: official district warnings on the map (yellow/orange/red shading, tap for exact text, issuer, validity, official link; expired ones never shown). SAMPLE warnings in `weather.json`.
@@ -67,7 +67,7 @@ Follows the build plan in the project draft. Tick items as they are done.
   - [ ] Before launch or sharing: check map boundaries against Survey of India, more news sources, then remove noindex
   - [ ] Confirm from an official IMD/NDMA source how CAP severity words match IMD colours (until then show the word as issued)
   - [ ] Parent districts for the 52 districts created after 2011 (from an official source), or a newer district map
-  - [ ] Later: rain by district, fog, cyclone track, monsoon line, forecast slider
+  - [ ] Later: Hindi names in district weather cards (from the LGD list), rain that already fell in the last 24 hours (NASA IMERG, free), forecast slider. (Fog done via airports; cyclone tracks are in the floods layer.)
 - [ ] Ports layer
   - [x] Sources checked (`docs/ports-sources.md`): Ministry of Ports (official major port names, free reuse with credit), OpenStreetMap (positions, ODbL). NGA World Port Index site was down, not used.
   - [x] `ports.json`: 12 major ports, 25 other seaports, 21 harbours, from two saved OSM downloads (`npm run ports`)
