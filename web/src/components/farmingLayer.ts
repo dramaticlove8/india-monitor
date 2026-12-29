@@ -287,7 +287,11 @@ function cropRow(d: FarmingData, code: string, [id, p]: [CropId, CropPrice], lan
           <small class="fm-row__sub${old ? ' fm-old' : ''}">${esc(`${S.range} ${rupees(p.min, lang)}–${rupees(p.max, lang)} · ${p.markets} ${p.markets === 1 ? S.market : S.markets} · ${formatDate(p.date, lang)}`)}</small></summary>
         ${grades}
         ${sparkline(d, code, id, lang)}
-        <p class="fm-var">${msp ? mspLine(d, msp, lang) : esc(S.noMsp)}${few ? ` · ${esc(S.fewNote)}` : ''}</p>
+        ${(() => {
+          // "No MSP" only when the file has MSP figures at all (a file from before them says nothing).
+          const parts = [msp ? mspLine(d, msp, lang) : d.msp ? esc(S.noMsp) : '', few ? esc(S.fewNote) : ''].filter(Boolean);
+          return parts.length ? `<p class="fm-var">${parts.join(' · ')}</p>` : '';
+        })()}
         <p class="fm-var">${esc(`${S.season}: ${crop(id).season}`)}</p>
         <p class="fm-tophead">${esc(S.top)}</p>
         <ul class="fm-tops">${tops}</ul>
