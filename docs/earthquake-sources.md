@@ -39,6 +39,8 @@ Verdict: **usable for a non-commercial site with credit**, like our other non-co
 
 Used since 29 Dec 2026: `pipeline/earthquakes.mjs` reads the list and the newest bulletin (plus any from the last 3 days, at most 5) at every run. The map key shows the newest bulletin's evaluation word for word. A bulletin that is not a plain "Tsunami Threat does not exist for India" information bulletin is treated as an alert and shown in INCOIS's own words; we never judge the threat ourselves. Only information bulletins have been seen so far, so real warning bulletins may use other fields or wording.
 
+Certificate note (29 Dec 2026): tsunami.incois.gov.in sends only its own certificate, not the "GlobalSign RSA OV SSL CA 2018" intermediate, so GitHub's runner could not connect ("fetch failed", `UNABLE_TO_VERIFY_LEAF_SIGNATURE`); browsers fetch the missing piece themselves. The job now ships GlobalSign's public intermediate (downloaded from the address in INCOIS's certificate, `http://secure.globalsign.com/cacert/gsrsaovsslca2018.crt`, SHA-256 B6:76:FF:A3:…:76:4A, valid until 21 Nov 2028) and uses it for INCOIS requests only. Verification stays on. If INCOIS changes certificates, this may need updating.
+
 ## Not checked
 
 | Source | Why |

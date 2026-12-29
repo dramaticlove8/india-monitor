@@ -34,6 +34,8 @@
 // Uses only Node 20+ built-ins: no packages.
 
 import { readFileSync, writeFileSync } from 'node:fs';
+import { get as httpsGet } from 'node:https';
+import { rootCertificates } from 'node:tls';
 
 const ROOT = new URL('../', import.meta.url);
 const USER_AGENT = 'IndiaMonitor-earthquakes/0.1 (+https://github.com/dramaticlove8/india-monitor)';
@@ -150,9 +152,30 @@ async function readIncois(url) {
     const file = url === INCOIS.feed ? dir : new URL(url.split('/').pop(), dir);
     return JSON.parse(readFileSync(file, 'utf8'));
   }
-  const res = await fetch(url, { headers: { 'User-Agent': USER_AGENT, Accept: 'application/json' } });
-  if (!res.ok) throw new Error(`INCOIS answered ${res.status} ${res.statusText} for ${url}`);
-  return res.json();
+  return JSON.parse(await httpsText(url));
+}
+
+// tsunami.incois.gov.in sends only its own certificate, not GlobalSign's intermediate one, so
+// Node cannot build the chain ("unable to verify the first certificate"); browsers fetch the
+// missing piece themselves. We supply GlobalSign's public intermediate (pipeline/certs/) for
+// INCOIS requests only. The chain is still fully checked against the trusted GlobalSign root.
+const INCOIS_CA = [...rootCertificates, readFileSync(new URL('pipeline/certs/globalsign-rsa-ov-ssl-ca-2018.pem', ROOT), 'utf8')];
+
+function httpsText(url) {
+  return new Promise((resolve, reject) => {
+    const req = httpsGet(url, { ca: INCOIS_CA, headers: { 'User-Agent': USER_AGENT, Accept: 'application/json' }, timeout: 20000 }, (res) => {
+      if (res.statusCode !== 200) {
+        res.resume();
+        return reject(new Error(`INCOIS answered ${res.statusCode} for ${url}`));
+      }
+      res.setEncoding('utf8');
+      let body = '';
+      res.on('data', (c) => (body += c));
+      res.on('end', () => resolve(body));
+    });
+    req.on('timeout', () => req.destroy(new Error('timed out')));
+    req.on('error', reject);
+  });
 }
 
 /** The tsunami part of earthquakes.json, or null if INCOIS could not be read. */
