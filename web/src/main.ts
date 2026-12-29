@@ -19,6 +19,7 @@ import { fillFarmingStateDash } from './components/farmingLayer'; // farming pan
 import { fillQuakeStateDash } from './components/quakeLayer'; // earthquakes panel on state pages
 import { fillNetStateDash } from './components/internetLayer'; // internet panel on state pages
 import { fillHealthStateDash } from './components/healthLayer'; // health layer: panel on state pages
+import { fillMethaneStateDash } from './components/methaneLayer'; // methane plumes panel on state pages
 import { fillFiresStateDash, fillFiresToday } from './components/firesPanels'; // fires panels: state pages, home "Fires today"
 import { fillGovSearch, fillGovStateDash } from './components/governmentLayer'; // government updates: state page panel, search results
 import { fillFloodsStateDash } from './components/floodsLayer'; // floods panel on state pages
@@ -76,6 +77,7 @@ function render(): void {
   fillFarmingStateDash(root, lang); // farming panel (mandi crop prices) on state pages
   fillQuakeStateDash(root, lang); // earthquakes panel on state pages
   fillHealthStateDash(root, lang); // health layer: panel on state pages
+  fillMethaneStateDash(root, lang); // methane plumes panel on state pages
   fillFiresStateDash(root, lang); // fires panel on state pages
   fillNetStateDash(root, lang); // internet panel on state pages
   fillFiresToday(root, lang); // fires: home "Fires today" panel
@@ -145,6 +147,13 @@ root.addEventListener('click', (e) => {
   // Floods panel on a state page and the status-bar line (floodsLayer.ts): → the floods layer.
   if (target.closest('[data-action="show-floods"]')) {
     layerOn.floods = true;
+    if (parseRoute().name === 'home') render();
+    else go('/');
+    setTimeout(() => root.querySelector('#india-map')?.scrollIntoView({ behavior: 'smooth', block: 'start' }), 80);
+  }
+  // Methane plumes panel on a state page (methaneLayer.ts): "See on the map" → the methane layer.
+  if (target.closest('[data-action="show-methane"]')) {
+    layerOn.methane = true;
     if (parseRoute().name === 'home') render();
     else go('/');
     setTimeout(() => root.querySelector('#india-map')?.scrollIntoView({ behavior: 'smooth', block: 'start' }), 80);

@@ -11,10 +11,13 @@
 //    but only when it has changed: the request carries the Last-Modified time of the copy we
 //    used last time (kept in methane.json), so an unchanged file costs one tiny 304 answer.
 // 2. Unzips it with Node's own zlib (no packages) and reads the plumes and sources tables.
-// 3. Keeps sources in India and the plumes tied to them. Only the sharp satellites (EMIT,
-//    EnMAP, PRISMA, Landsat, Sentinel-2) tie a plume to a source; coarse Sentinel-5P/TROPOMI
-//    plumes have no source and only approximate positions, so they are left out (owner's
-//    choice, 28 Dec 2026).
+// 3. Checks the tables still have every column we read (a format change fails the step,
+//    keeping the last methane.json), then keeps sources in India and the plumes tied to them
+//    (sharp satellites: EMIT, EnMAP, PRISMA, Landsat, Sentinel-2). Coarse Sentinel-5P/TROPOMI
+//    plumes have no source and only approximate positions; they go in their own list
+//    ("coarse"), shown only on the layer's "rough areas" switch (owner's choice, 29 Dec 2026).
+//    Each source gets the nearest known site (coal mine, steel plant, oil or gas field) from
+//    our other layers' GEM data when one is close (methane-lib.mjs NAME_KM).
 // 4. Gives each source its state and district on our map (point-in-polygon on
 //    web/public/data/india-districts.json; offshore sources get the nearest district and
 //    the distance).
@@ -25,7 +28,7 @@
 // methane.json is therefore also CC BY-NC-SA 4.0.
 
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
-import { inflateRawSync } from 'node:zlib';
+import { buildMethane, checkColumns, iso, km, parseCsv, PLUME_COLUMNS, SOURCE_COLUMNS, unzip } from './methane-lib.mjs';
 
 const ZIP_URL = 'https://unepazeconomyadlsstorage.blob.core.windows.net/public/unep_methanedata_detected_plumes_csv.zip';
 const PLUMES = 'unep_methanedata_detected_plumes.csv';
@@ -44,7 +47,6 @@ const opt = (name) => {
 const zipFile = opt('--zip');
 const now = opt('--now') ? Date.parse(opt('--now')) : Date.now();
 const outFile = opt('--out') ?? new URL('web/public/data/methane.json', ROOT);
-const iso = (ms) => new Date(ms).toISOString().replace(/\.\d{3}Z$/, 'Z');
 
 // ---------- get the zip (only when it changed) ----------
 
@@ -62,7 +64,8 @@ if (zipFile) {
   if (opt('--file-time')) lastModified = iso(Date.parse(opt('--file-time')));
 } else {
   const headers = { 'User-Agent': USER_AGENT };
-  if (previous?.sourceFileTime && previous.sources?.length) headers['If-Modified-Since'] = new Date(previous.sourceFileTime).toUTCString();
+  // A file from before the coarse list was added is read again in full, so it gets one.
+  if (previous?.sourceFileTime && previous.sources?.length && Array.isArray(previous.coarse)) headers['If-Modified-Since'] = new Date(previous.sourceFileTime).toUTCString();
   const res = await fetch(ZIP_URL, { headers });
   if (res.status === 304) {
     console.log(`IMEO file unchanged since ${previous.sourceFileTime}; methane.json left as it is.`);
@@ -76,76 +79,6 @@ if (zipFile) {
   const lm = res.headers.get('last-modified');
   lastModified = lm ? iso(Date.parse(lm)) : null;
   console.log(`Downloaded IMEO zip: ${(zip.length / 1e6).toFixed(1)} MB, last changed ${lastModified ?? 'unknown'}.`);
-}
-
-// ---------- unzip (central directory → local header → raw deflate) ----------
-
-function unzip(buf, wanted) {
-  let eocd = -1;
-  for (let i = buf.length - 22; i >= Math.max(0, buf.length - 65557); i--) {
-    if (buf.readUInt32LE(i) === 0x06054b50) {
-      eocd = i;
-      break;
-    }
-  }
-  if (eocd < 0) throw new Error('Not a zip file');
-  const count = buf.readUInt16LE(eocd + 10);
-  let p = buf.readUInt32LE(eocd + 16);
-  for (let n = 0; n < count; n++) {
-    if (buf.readUInt32LE(p) !== 0x02014b50) throw new Error('Bad zip directory');
-    const method = buf.readUInt16LE(p + 10);
-    const size = buf.readUInt32LE(p + 20);
-    const nameLen = buf.readUInt16LE(p + 28);
-    const extraLen = buf.readUInt16LE(p + 30);
-    const commentLen = buf.readUInt16LE(p + 32);
-    const local = buf.readUInt32LE(p + 42);
-    const name = buf.toString('utf8', p + 46, p + 46 + nameLen);
-    p += 46 + nameLen + extraLen + commentLen;
-    if (name !== wanted) continue;
-    const start = local + 30 + buf.readUInt16LE(local + 26) + buf.readUInt16LE(local + 28);
-    const data = buf.subarray(start, start + size);
-    if (method === 0) return data.toString('utf8');
-    if (method === 8) return inflateRawSync(data).toString('utf8');
-    throw new Error(`Zip method ${method} not supported`);
-  }
-  throw new Error(`${wanted} not found in the zip`);
-}
-
-// ---------- CSV (quoted fields, commas and new lines inside quotes) ----------
-
-function parseCsv(text) {
-  if (text.charCodeAt(0) === 0xfeff) text = text.slice(1);
-  const rows = [];
-  let row = [];
-  let field = '';
-  let quoted = false;
-  for (let i = 0; i < text.length; i++) {
-    const c = text[i];
-    if (quoted) {
-      if (c === '"') {
-        if (text[i + 1] === '"') {
-          field += '"';
-          i++;
-        } else quoted = false;
-      } else field += c;
-    } else if (c === '"') quoted = true;
-    else if (c === ',') {
-      row.push(field);
-      field = '';
-    } else if (c === '\n' || c === '\r') {
-      if (c === '\r' && text[i + 1] === '\n') i++;
-      row.push(field);
-      rows.push(row);
-      row = [];
-      field = '';
-    } else field += c;
-  }
-  if (field || row.length) {
-    row.push(field);
-    rows.push(row);
-  }
-  const head = rows.shift();
-  return rows.filter((r) => r.length > 1).map((r) => Object.fromEntries(head.map((h, k) => [h.trim(), (r[k] ?? '').trim()])));
 }
 
 // ---------- districts: decode the TopoJSON once, then point-in-polygon ----------
@@ -190,11 +123,6 @@ function inRings(rings, x, y) {
   }
   return inside;
 }
-const km = (lon1, lat1, lon2, lat2) => {
-  const r = Math.PI / 180;
-  const a = Math.sin(((lat2 - lat1) * r) / 2) ** 2 + Math.cos(lat1 * r) * Math.cos(lat2 * r) * Math.sin(((lon2 - lon1) * r) / 2) ** 2;
-  return 12742 * Math.asin(Math.sqrt(a));
-};
 /** The district the point is in, or the nearest one (by border point) with the distance in km. */
 function districtOf(lon, lat) {
   for (const s of shapes) {
@@ -210,83 +138,39 @@ function districtOf(lon, lat) {
   return best;
 }
 
-// ---------- read and filter ----------
+// ---------- named sites from our other layers (GEM trackers, CC BY 4.0) ----------
+
+const readJson = (name) => {
+  try {
+    return JSON.parse(readFileSync(new URL(`web/public/data/${name}`, ROOT), 'utf8'));
+  } catch {
+    return null;
+  }
+};
+const coalData = readJson('coal.json');
+const industryData = readJson('industry.json');
+const oilGasData = readJson('oil-gas.json');
+const sites = {
+  coal: coalData?.mines ?? [],
+  steel: (industryData?.plants ?? []).filter((p) => p.sector === 'steel'),
+  oilgas: oilGasData?.sites ?? [],
+};
+
+// ---------- read, check and filter ----------
 
 const plumes = parseCsv(unzip(zip, PLUMES));
 const sources = parseCsv(unzip(zip, SOURCES));
+checkColumns(plumes, PLUME_COLUMNS, 'plumes');
+checkColumns(sources, SOURCE_COLUMNS, 'sources');
 console.log(`IMEO: ${plumes.length} plumes, ${sources.length} sources worldwide.`);
 
-const SECTOR = { 'Oil and Gas': 'oilgas', Waste: 'waste', Steel: 'steel', 'Met Coal': 'coal', 'Thermal Coal': 'coal', 'Thermal and Met Coal': 'coal', Coal: 'coal' };
-const sectorOf = (v) => SECTOR[v] ?? 'other';
-const num = (v) => (v === '' || v == null || Number.isNaN(Number(v)) ? null : Number(v));
-const yesNo = (v) => (/^(yes|true)$/i.test(v) ? 1 : 0);
-
-const bySource = new Map();
-for (const p of plumes) {
-  if (p.country !== COUNTRY || !p.source_id) continue;
-  if (!bySource.has(p.source_id)) bySource.set(p.source_id, []);
-  bySource.get(p.source_id).push(p);
-}
-
-const satellites = [];
-const satIndex = (name) => {
-  let i = satellites.indexOf(name);
-  if (i < 0) i = satellites.push(name) - 1;
-  return i;
-};
-
-let outside = 0;
-const out = [];
-for (const s of sources) {
-  if (s.country !== COUNTRY) continue;
-  const lat = num(s.lat);
-  const lon = num(s.lon);
-  if (lat == null || lon == null) continue;
-  const where = districtOf(lon, lat);
-  if (!where || where.km > OFFSHORE_KM) {
-    outside++;
-    continue;
-  }
-  const list = (bySource.get(s.source_id) ?? [])
-    .map((p) => ({ t: Date.parse(p.plume_date_utc + (/[zZ]|[+-]\d\d:?\d\d$/.test(p.plume_date_utc) ? '' : 'Z')), p }))
-    .filter((x) => !Number.isNaN(x.t))
-    .sort((a, b) => b.t - a.t);
-  if (!list.length) continue;
-  const rates = list.map((x) => num(x.p.ch4_fluxrate)).filter((v) => v != null);
-  out.push({
-    id: s.source_id,
-    lat: Math.round(lat * 1e5) / 1e5,
-    lon: Math.round(lon * 1e5) / 1e5,
-    st: where.s.st,
-    district: where.s.name,
-    ...(where.km ? { offshoreKm: Math.round(where.km) } : {}),
-    sector: sectorOf(s.sector),
-    type: s.source_type || null,
-    persistency: num(s.persistency),
-    persistencyCat: s.persistency_category ? s.persistency_category.toLowerCase() : null,
-    status: s.emission_status || null,
-    notified: s.notified || null,
-    feedback: s.feedback || null,
-    n: list.length,
-    maxRate: rates.length ? Math.max(...rates) : null,
-    // Each plume: [time UTC, satellite index, kg/h, kg/h uncertainty (1 standard deviation), wind east m/s, wind north m/s, 1 = notified]
-    plumes: list.map(({ t, p }) => [
-      iso(t),
-      satIndex(p.satellite),
-      num(p.ch4_fluxrate) == null ? null : Math.round(num(p.ch4_fluxrate)),
-      num(p.ch4_fluxrate_std) == null ? null : Math.round(num(p.ch4_fluxrate_std)),
-      num(p.wind_u),
-      num(p.wind_v),
-      yesNo(p.notified),
-    ]),
-  });
-}
+const built = buildMethane({ plumes, sources, country: COUNTRY, districtOf, offshoreKm: OFFSHORE_KM, sites });
+const out = built.sources;
+const outside = built.outside;
 if (!out.length) {
   console.error('No India sources found; methane.json left unchanged.');
   process.exit(1);
 }
-// Biggest first: they get the room on the map first.
-out.sort((a, b) => (b.maxRate ?? 0) - (a.maxRate ?? 0));
 
 const result = {
   generatedAt: iso(now),
@@ -302,10 +186,15 @@ const result = {
     licenceUrl: 'https://creativecommons.org/licenses/by-nc-sa/4.0/',
   },
   changes:
-    'Changed by India Monitor: only sources in India and the plumes tied to them (sharp satellites; Sentinel-5P/TROPOMI plumes left out), our state and district added, fields shortened.',
-  satellites,
+    'Changed by India Monitor: only India; sources with the plumes tied to them (sharp satellites) and, separately, coarse Sentinel-5P/TROPOMI plumes; our state and district added; nearest known site from our other layers (GEM trackers) where one is close; fields shortened.',
+  satellites: built.satellites,
   plumeColumns: ['time', 'satellite', 'kgPerHour', 'kgPerHourSd', 'windEast', 'windNorth', 'notified'],
   sources: out,
+  sitesSource: 'Nearest known sites: Global Energy Monitor trackers (coal mines, steel plants, oil and gas fields), CC BY 4.0, as used by India Monitor\'s coal, industry and oil and gas layers.',
+  coarseColumns: ['time', 'lat', 'lon', 'kgPerHour', 'sector', 'state', 'detectedBy'],
+  coarseSectors: built.coarseSectors,
+  coarseInstitutions: built.institutions,
+  coarse: built.coarse,
 };
 
 // One source per line block, one plume per line: readable, small diffs.
@@ -314,5 +203,6 @@ writeFileSync(outFile, text + '\n');
 const bySector = out.reduce((m, s) => ((m[s.sector] = (m[s.sector] ?? 0) + 1), m), {});
 console.log(
   `methane.json: ${out.length} sources (${Object.entries(bySector).map(([k, v]) => `${k} ${v}`).join(', ')}), ` +
-    `${out.reduce((n, s) => n + s.n, 0)} plumes; ${outside} India sources too far outside our map.`,
+    `${out.reduce((n, s) => n + s.n, 0)} plumes, ${out.filter((s) => s.site).length} with a nearest known site; ` +
+    `${built.coarse.length} coarse TROPOMI plumes; ${outside} sources and ${built.coarseOutside} coarse plumes too far outside our map.`,
 );

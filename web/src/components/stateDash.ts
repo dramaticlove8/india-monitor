@@ -61,6 +61,8 @@ export function stateDashShell(code: string, lang: Lang): string {
       <section class="panel sdash__coal" data-sd-coal hidden aria-labelledby="sd-coal"></section>
       <!-- heavy industry panel: steel, cement and chemical plants (filled by industryLayer.ts fillIndustryStateDash) -->
       <section class="panel sdash__ind" data-sd-ind hidden aria-labelledby="sd-ind"></section>
+      <!-- methane plumes panel: satellite-seen methane sources in this state (filled by methaneLayer.ts fillMethaneStateDash) -->
+      <section class="panel sdash__mth" data-sd-mth hidden aria-labelledby="sd-mth"></section>
       <!-- internet panel: shutdowns and outages, last 12 months, with a one-line SFLC.in history (filled by internetLayer.ts fillNetStateDash) -->
       <section class="panel sdash__net" data-sd-net hidden aria-labelledby="sd-net"></section>
       <!-- health panel: disease outbreaks reported to IDSP (filled by healthLayer.ts fillHealthStateDash) -->

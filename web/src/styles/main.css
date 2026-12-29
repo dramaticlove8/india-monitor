@@ -507,8 +507,8 @@ a { color: inherit; }
   .sdash > .sdash__fi { grid-column: 1 / -1; margin: 0; }
 }
 /* Phones: the columns dissolve and "order" sets the sequence (weather, map, warnings, air, gas, oil & gas, power,
-   coal, heavy industry, farming, fires, earthquakes, internet, government, health). */
-@media (max-width: 899px) { .sdash__col { display: contents; } .sdash__wx { order: 1; } .sdash__map { order: 2; } .sdash__warn { order: 2; } .sdash--calm .sdash__warn { order: 3; } .sdash__fl { order: 3; } .sdash__air { order: 4; } .sdash__gas { order: 5; } .sdash__og { order: 5; } .sdash__pp { order: 6; } .sdash__coal { order: 6; } .sdash__ind { order: 6; } .sdash__farm { order: 7; } .sdash__fi { order: 8; } .sdash__eq { order: 9; } .sdash__net { order: 10; } .sdash__gov { order: 11; } /* government updates */ .sdash__hl { order: 12; } }
+   coal, heavy industry, methane, farming, fires, earthquakes, internet, government, health). */
+@media (max-width: 899px) { .sdash__col { display: contents; } .sdash__wx { order: 1; } .sdash__map { order: 2; } .sdash__warn { order: 2; } .sdash--calm .sdash__warn { order: 3; } .sdash__fl { order: 3; } .sdash__air { order: 4; } .sdash__gas { order: 5; } .sdash__og { order: 5; } .sdash__pp { order: 6; } .sdash__coal { order: 6; } .sdash__ind { order: 6; } .sdash__mth { order: 6; } /* methane plumes */ .sdash__farm { order: 7; } .sdash__fi { order: 8; } .sdash__eq { order: 9; } .sdash__net { order: 10; } .sdash__gov { order: 11; } /* government updates */ .sdash__hl { order: 12; } }
 .sdwx { display: flex; align-items: center; gap: 0.75rem; margin-bottom: 0.75rem; }
 .sdwx__icon { width: 40px; height: 40px; flex: none; }
 .sdwx__city { margin: 0; font-weight: 700; }

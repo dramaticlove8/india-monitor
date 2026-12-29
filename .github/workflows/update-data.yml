@@ -340,7 +340,7 @@ jobs:
       - name: Methane plumes (UNEP IMEO)
         if: steps.what.outputs.job == 'forecast' || steps.what.outputs.job == 'both'
         continue-on-error: true # an IMEO outage keeps the last methane.json
-        run: node pipeline/methane.mjs
+        run: node --test pipeline/test/methane.test.mjs && node pipeline/methane.mjs # tests first: a broken job keeps the last methane.json
 
       - name: Floods and cyclones (GDACS, SACHET)
         continue-on-error: true # a GDACS or SACHET outage keeps that part of the last floods.json

@@ -51,4 +51,11 @@ Verdict: usable in principle, but a revocable custom licence plus an account/API
 - The zip also holds `LICENSE-CC-BY-NC-SA.txt`, confirming CC BY-NC-SA 4.0.
 - `pipeline/methane.mjs` (schedule: every 3 hours, only downloads a changed file) → `web/public/data/methane.json`.
 - Credit on the site (under the map and in every card): "Data: UNEP IMEO, Eye on Methane (MARS)" linked to https://methanedata.unep.org/ , the licence linked, and "Filtered to India and shortened by India Monitor". The Sources page carries the UN map disclaimer.
-- Not used now: GEM's 23 plumes (most are Carbon Mapper's, with GEM's facility names), Carbon Mapper directly, Sentinel-5P plumes.
+- Not used now: GEM's 23 plumes (most are Carbon Mapper's, with GEM's facility names), Carbon Mapper directly.
+
+## Added 29 Dec 2026 (owner: "do all 11")
+
+- **Coarse Sentinel-5P/TROPOMI plumes, as "rough areas":** the 530 India rows already in the same IMEO zip (no new download), on their own switch in the key, off by default. Drawn as faint dashed rings grouped in 0.2° cells, true size about 7 km (one TROPOMI pixel), never under 5 px on screen; each card says the position is only rough. Detected by the institutions IMEO names (CAMS/ECMWF, SRON, Kayrros). Credit: the Copernicus Sentinel data licence asks for "Contains modified Copernicus Sentinel data [year]", shown with the years in the card, the key and the state panel.
+- **Nearest named site:** IMEO has no site names. A source gets "near X" only when a named site of the same kind from our own GEM-based files lies close: steel plants (`industry.json`, within 2 km), coal mines (`coal.json`, within 2 km), oil and gas fields (`oil-gas.json`, within 5 km of the field's centre point). GEM trackers are CC BY 4.0, credited in the card. On 28 Dec 2026 data: 7 of 66 sources get a name. GEM's methane tracker (GMET) was not used: only 4 of its 22 India rows carry names.
+- **CO₂-equivalent:** the card shows "≈ a–b t CO₂e per hour" from the rate, using the US EPA page "Understanding Global Warming Potentials" (checked 29 Dec 2026, citing IPCC AR6): methane has a GWP of 27 to 30 over 100 years. Shown as a range, with a note that it is a one-moment estimate.
+- **Pipeline test:** `pipeline/test/methane.test.mjs` (Node's own test runner) runs before the job in the workflow; if IMEO's columns change, the job stops and the last `methane.json` stays.

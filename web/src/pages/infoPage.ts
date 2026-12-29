@@ -322,8 +322,8 @@ const PAGES: Record<string, Info> = {
             url: 'https://methanedata.unep.org/',
             terms: 'https://methanedata.unep.org/terms-of-use',
             what: {
-              en: 'Places in India where satellites saw big methane plumes, from the Methane Alert and Response System (MARS) “Sources and plumes” data (CC BY-NC-SA 4.0, no commercial use). Changed by us: only India, only plumes tied to a source, our state and district added.',
-              hi: 'Places in India where satellites saw big methane plumes, from the Methane Alert and Response System (MARS) “Sources and plumes” data (CC BY-NC-SA 4.0, no commercial use). Changed by us: only India, only plumes tied to a source, our state and district added.',
+              en: 'Places in India where satellites saw big methane plumes, from the Methane Alert and Response System (MARS) “Sources and plumes” data (CC BY-NC-SA 4.0, no commercial use). Sharp-satellite plumes are tied to a source; coarse Sentinel-5P plumes are shown only as rough areas (contains modified Copernicus Sentinel data). Changed by us: only India, our state and district added, the nearest named site from Global Energy Monitor’s trackers (CC BY 4.0) where one is close, and a CO₂-equivalent using the US EPA’s figure of 27–30 for methane over 100 years (IPCC AR6).',
+              hi: 'Places in India where satellites saw big methane plumes, from the Methane Alert and Response System (MARS) “Sources and plumes” data (CC BY-NC-SA 4.0, no commercial use). Sharp-satellite plumes are tied to a source; coarse Sentinel-5P plumes are shown only as rough areas (contains modified Copernicus Sentinel data). Changed by us: only India, our state and district added, the nearest named site from Global Energy Monitor’s trackers (CC BY 4.0) where one is close, and a CO₂-equivalent using the US EPA’s figure of 27–30 for methane over 100 years (IPCC AR6).',
             },
           },
         ],

@@ -233,7 +233,8 @@ Follows the build plan in the project draft. Tick items as they are done.
   - [x] Sources checked: UNEP IMEO Eye on Methane (used), GEM Global Methane Emitters Tracker (23 India plumes, CC BY-NC-SA + Carbon Mapper terms), Carbon Mapper (own revocable terms)
   - [x] `pipeline/methane.mjs` → `methane.json` every 3 hours, only when IMEO's file changed: 66 India sources, 409 plumes (sharp satellites only)
   - [x] Map: pink wisps leaning with the wind, core shape by sector, size by biggest plume, pale when old; sector switches, tap card, credit and licence; English and Hindi
-  - [ ] Later: GEM's Carbon Mapper plumes (named facilities) if the owner wants them; coarse Sentinel-5P plumes as a separate switch
+  - [x] Improvements (29 Dec 2026): "showing N of 66" hint, Biggest sources list, state page panel, nearest named site (GEM-based layers), CO₂-equivalent (GWP 27–30), plume timeline, coarse Sentinel-5P "rough areas" switch (Copernicus credit), true-spot dot for moved signs, stale-file warning, faster placing (cached marker boxes, live per-layer lists), pipeline test run before the job
+  - [ ] Later: GEM's Carbon Mapper plumes (named facilities) if the owner wants them
 - [ ] Farming and crops layer (Agmarknet mandi prices on data.gov.in, GODL; terms in `docs/farming-sources.md`)
   - [x] Licence read (GODL on the dataset's API tab); sowing data: no reuse terms found, not used
   - [x] `pipeline/farming.mjs` → `farming.json`: 12 crops by state (median of mandis' modal prices, range, mandis, date), at most every 6 h, one filtered request per commodity; raw records shared with the prices layer via `pipeline/.cache/mandi-records.json`

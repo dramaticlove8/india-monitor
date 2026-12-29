@@ -49,3 +49,49 @@
 .mth-sub { margin: 0.2rem 0 0.15rem; font-size: 0.78rem; color: var(--m-muted); }
 .mth-list { list-style: none; margin: 0 0 0.35rem; padding: 0; display: grid; gap: 0.15rem; font-size: 0.78rem; }
 .mth-list b { color: var(--m-text); font-weight: 600; }
+
+/* Small dot on the true place when the sign had to move off it */
+.mth__true { fill: var(--mth); stroke: #500724; stroke-width: 0.8; vector-effect: non-scaling-stroke; }
+
+/* Rough areas (coarse Sentinel-5P plumes): faint dashed rings the size of a satellite pixel,
+   under the sharp signs; they scale with the map. Off until the key's switch is on. */
+.mth-coarse[hidden] { display: none; }
+.mth-coarse__cell { cursor: pointer; outline: none; }
+.mth-coarse__ring { fill: var(--mth); fill-opacity: 0.08; stroke: var(--mth); stroke-opacity: 0.55; stroke-width: 1; stroke-dasharray: 3 2; vector-effect: non-scaling-stroke; }
+.mth-coarse__cell:hover .mth-coarse__ring, .mth-coarse__cell:focus-visible .mth-coarse__ring, .mth-coarse__cell.is-active .mth-coarse__ring { fill-opacity: 0.2; stroke: #ffffff; stroke-opacity: 1; stroke-dasharray: none; }
+.mth-sw--coarse .mth-coarse__ring { fill-opacity: 0.15; }
+
+/* "Showing N of M", old-file warning, "Biggest sources" list */
+.livemap__mthshow { flex-basis: 100%; margin: 0; color: var(--m-text); }
+.livemap__mthshow:empty { display: none; }
+.livemap__mthstale { flex-basis: 100%; margin: 0; color: #fbbf24; }
+.livemap__mthstale[hidden] { display: none; }
+.livemap__mthtop { flex-basis: 100%; }
+.livemap__mthtop summary { cursor: pointer; color: var(--m-text); font-weight: 600; min-height: 28px; display: flex; align-items: center; }
+.livemap__mthtop summary:focus-visible { outline: 2px solid var(--mth); outline-offset: 2px; }
+.livemap__mthtop p { margin: 0.1rem 0 0.25rem; }
+.livemap__mth .livemap__mthtop ol { margin: 0; padding: 0 0 0 1.4rem; display: grid; gap: 0.15rem; list-style: decimal; }
+.livemap__mthtop button {
+  font: inherit; color: var(--m-text); background: transparent; border: 0; padding: 0.2rem 0; min-height: 28px;
+  text-align: left; cursor: pointer; vertical-align: top; /* number lines up with the first line when a name wraps */
+}
+.livemap__mthtop button b { color: var(--mth); font-weight: 600; }
+.livemap__mthtop button:hover { text-decoration: underline; }
+.livemap__mthtop button:focus-visible { outline: 2px solid var(--mth); outline-offset: 2px; }
+
+/* Card: plumes over time */
+.mth-tl { display: block; width: 100%; max-width: 300px; height: auto; margin: 0 0 0.3rem; overflow: visible; }
+.mth-tl__axis, .mth-tl__tick { stroke: var(--m-line, #3a3a3a); stroke-width: 1; vector-effect: non-scaling-stroke; }
+.mth-tl__year { fill: var(--m-muted, #9a9a9a); font-size: 8px; }
+.mth-tl__dot { fill: var(--mth); fill-opacity: 0.75; stroke: #500724; stroke-width: 0.6; }
+.mth-tl__dot--norate { fill-opacity: 0.25; }
+
+/* Methane plumes panel on state pages (fillMethaneStateDash); outside the map box, so it
+   follows the page theme (pink text darkens in light mode). */
+.mth-sd__list { list-style: none; margin: 0 0 0.5rem; padding: 0; display: grid; gap: 0.45rem; }
+.mth-sd__row { display: grid; grid-template-columns: 30px minmax(0, 1fr); column-gap: 0.5rem; align-items: center; }
+.mth-sd__row svg { grid-row: span 2; width: 30px; height: 20px; overflow: visible; --mth: #f9a8d4; --mth-core: #fce7f3; }
+.mth-sd__row b { font-weight: 600; }
+.mth-sd__row span { font-size: 0.82rem; color: var(--muted, #9a9a9a); }
+.mth-sd .sdash__src a { color: #f472b6; }
+:root[data-theme="light"] .mth-sd .sdash__src a { color: #be185d; }
