@@ -158,7 +158,9 @@ Follows the build plan in the project draft. Tick items as they are done.
   - [x] Map: one dot per station in CPCB's official colours and categories, worst reading wins where crowded, key, tap card (AQI, category, main pollutant, each sub-index, time, credit, licence), old readings (over 3 h) marked; English and Hindi
   - [x] Runs on every scheduled data job; file kept on the `data` branch
   - [x] City badges at full-India view (average of a city's stations, worked out by us and labelled so); station dots from zoom 2.2
-  - [x] Trend: the job keeps each station's readings of the last 12 hours; card shows the change since about 3 hours ago
+  - [x] Trend: the job keeps each station's readings of the last 24 hours; card shows the change since about 3 hours ago
+  - [x] Station card: 24-hour chart of saved readings, and our own 24-hour average once a full day is saved (labelled not official)
+  - [x] Severe dots and badges get a white ring (colours stay CPCB's); one-line map key text
   - [x] Status bar line "Air: 6 stations Severe · See on map →", only for fresh real Very Poor / Severe stations (never SAMPLE)
   - [x] District colours: districts with stations filled in the CPCB colour of their average (job finds each station's district; display only, taps still open the state)
   - [x] Home page: "Worst air now" panel (5 cities by average AQI, fresh real data only; tap a row to open the city on the map)

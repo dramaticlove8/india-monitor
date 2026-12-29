@@ -379,6 +379,16 @@ const STRINGS = {
     hi: 'पूरे भारत के नक्शे पर हर बैज एक शहर का औसत AQI है, और स्टेशन वाले ज़िलों का रंग उनके स्टेशनों के औसत से है (दोनों इंडिया मॉनिटर ने निकाले; बिना स्टेशन वाले ज़िलों में रंग नहीं)।',
   },
   aqStation1: { en: 'station', hi: 'स्टेशन' },
+  aqHintShort: {
+    en: 'India view: city averages and district colours (ours). Zoom in for each station; tap for details.',
+    hi: 'पूरे भारत पर: शहर का औसत और ज़िलों के रंग (हमारे निकाले)। हर स्टेशन के लिए ज़ूम करें; जानकारी के लिए टैप करें।',
+  },
+  aqSparkTitle: { en: 'Last {h} h (readings our job saved)', hi: 'पिछले {h} घंटे (हमारे जॉब की सहेजी रीडिंग)' },
+  aqSparkRange: { en: 'range', hi: 'दायरा' },
+  aqDayAvg: {
+    en: '24-hour average, worked out by India Monitor (not CPCB’s official figure)',
+    hi: '24 घंटे का औसत, इंडिया मॉनिटर ने निकाला (CPCB का आधिकारिक आंकड़ा नहीं)',
+  },
   aqCityAvg: { en: 'Average of', hi: 'औसत,' },
   aqOneStation: { en: 'One monitoring station', hi: 'एक निगरानी स्टेशन' },
   aqMoreStations: { en: 'more stations: zoom in to see them', hi: 'और स्टेशन: देखने के लिए ज़ूम करें' },

@@ -46,6 +46,52 @@ export function aqTrend(s: AqStation): { from: number; at: string; diff: number 
   return { from: old[1], at: new Date(old[0] * 1000).toISOString(), diff: s.aqi - old[1] };
 }
 
+/**
+ * Our own 24-hour average (not CPCB's official figure): only when the saved readings
+ * cover at least 20 of the last 24 hours with at least 16 readings, so it is a real day.
+ */
+export function aqDayAvg(s: AqStation): number | null {
+  const h = s.hist;
+  if (!h || h.length < 16) return null;
+  const now = h[h.length - 1][0];
+  const day = h.filter(([t]) => now - t < 24 * 3600);
+  if (day.length < 16 || now - day[0][0] < 20 * 3600) return null;
+  return Math.round(day.reduce((n, [, v]) => n + v, 0) / day.length);
+}
+
+/** Small line chart of the saved readings (up to 24 hours), each point in its CPCB colour. */
+function sparkHtml(s: AqStation, lang: Lang): string {
+  const h = s.hist;
+  if (!h || h.length < 3) return '';
+  const W = 220;
+  const H = 40;
+  const t0 = h[0][0];
+  const t1 = h[h.length - 1][0];
+  const vals = h.map(([, v]) => v);
+  const lo = Math.min(...vals);
+  const hi = Math.max(...vals);
+  const x = (t: number) => (t1 === t0 ? W : ((t - t0) / (t1 - t0)) * (W - 8) + 4);
+  const y = (v: number) => (hi === lo ? H / 2 : H - 5 - ((v - lo) / (hi - lo)) * (H - 10));
+  const line = h.map(([t, v]) => `${x(t).toFixed(1)},${y(v).toFixed(1)}`).join(' ');
+  const pts = h
+    .map(([t, v]) => `<circle class="aq-spark__p aq--${aqCategory(v)}" cx="${x(t).toFixed(1)}" cy="${y(v).toFixed(1)}" r="2.2"/>`)
+    .join('');
+  const hours = Math.max(1, Math.round((t1 - t0) / 3600));
+  return `<div class="aq-spark">
+      <p class="pop__note">${esc(t('aqSparkTitle', lang).replace('{h}', String(hours)))} · ${esc(t('aqSparkRange', lang))} ${lo}–${hi}</p>
+      <svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-label="${esc(`AQI ${vals.join(', ')}`)}">
+        <polyline class="aq-spark__l" points="${line}"/>${pts}
+      </svg>
+    </div>`;
+}
+
+function dayAvgHtml(s: AqStation, lang: Lang): string {
+  const avg = aqDayAvg(s);
+  if (avg == null) return '';
+  const cat = aqCategory(avg);
+  return `<p class="pop__note"><span class="aq-mini aq--${cat}">${avg}</span> ${esc(t('aqDayAvg', lang))} · ${esc(catName(cat, lang))}</p>`;
+}
+
 function trendHtml(s: AqStation, lang: Lang): string {
   const tr = aqTrend(s);
   if (!tr) return '';
@@ -146,7 +192,7 @@ export function airShell(lang: Lang): string {
       <div class="livemap__aq" hidden>
         <span class="livemap__aqhead">${esc(t('aqLegend', lang))}</span>
         <ul>${sw}</ul>
-        <p class="livemap__aqhint">${esc(t('aqCityHint', lang))} ${esc(t('aqHint', lang))}</p>
+        <p class="livemap__aqhint">${esc(t('aqHintShort', lang))}</p>
         <p class="livemap__aqsrc"></p>
       </div>`;
 }
@@ -237,6 +283,8 @@ function cardHtml(s: AqStation, d: AirQualityData, lang: Lang): string {
     <p class="pop__note">${esc(t('aqByPollutant', lang))}: ${subs}</p>
     <p class="pop__note">${esc(t('aqReadingAt', lang))}: ${esc(formatTime(s.readingAt, lang))}</p>
     ${trendHtml(s, lang)}
+    ${dayAvgHtml(s, lang)}
+    ${sparkHtml(s, lang)}
     ${isOld(s) ? `<p class="pop__warn">${esc(t('aqOld', lang))}</p>` : ''}
     <p class="pop__note">${esc(t('aqMethod', lang))} ${esc(t('aqLiveNote', lang))}</p>
     <div class="pop__meta">
