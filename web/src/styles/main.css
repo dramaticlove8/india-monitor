@@ -1163,6 +1163,7 @@ a { color: inherit; }
 .livemap__wxair ul { list-style: none; margin: 0.3rem 0; padding: 0; display: grid; gap: 0.15rem; }
 .livemap__wxair li { display: grid; grid-template-columns: minmax(0, 1fr) 3.6rem 4.4rem 3.9rem; gap: 0.4rem; font-size: 0.82rem; align-items: baseline; }
 .livemap__wxair li b { text-align: right; }
+.livemap__wxair li > span:first-child { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .livemap__wxair li.is-fog b, .livemap__wxair li.is-fog .livemap__airwx { color: #fbbf24; }
 .livemap__airwx { color: #c4c4c4; }
 .livemap__airtime { color: #9a9a9a; font-size: 0.75rem; text-align: right; }

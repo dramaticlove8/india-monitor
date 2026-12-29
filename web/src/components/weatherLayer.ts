@@ -334,7 +334,7 @@ export function airportsHtml(data: WeatherData, lang: Lang): string {
   if (!list.length || !data.airportsSource) return '';
   const fog = list.filter((a) => a.visM < 1000);
   const row = (a: AirportReport) => `<li class="${a.visM < 1000 ? 'is-fog' : ''}" title="${esc(a.raw)}">
-      <span>${esc(pick(a.name, lang))}</span><b>${esc(visText(a.visM))}</b><span class="livemap__airwx">${esc(t(AIR_WX[a.wx], lang))}</span>
+      <span title="${esc(pick(a.name, lang))}">${esc(pick(a.name, lang))}</span><b>${esc(visText(a.visM))}</b><span class="livemap__airwx">${esc(t(AIR_WX[a.wx], lang))}</span>
       <span class="livemap__airtime">${esc(clock(Date.parse(a.obs), lang))}</span></li>`;
   return `<details class="livemap__wxair">
     <summary>${esc(t('wxAirports', lang))}${fog.length ? ` · <span class="livemap__airfog">${esc(t('wxAirportsFog', lang))} ${fog.map((a) => esc(pick(a.name, lang))).join(', ')}</span>` : ''}</summary>
