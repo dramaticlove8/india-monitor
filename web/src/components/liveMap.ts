@@ -736,7 +736,15 @@ export async function mountLiveMap(
   const coal = createCoalLayer({ section, svgEl, project, lang, redraw: () => scheduleUpdate() });
   const rail = createRailLayer({ section, svgEl, project, lang, redraw: () => scheduleUpdate() }); // railways and flights layer
   // ---- roads and highways layer (roadsLayer.ts): highway lines under everything, pipelines included
-  const roads = createRoadsLayer({ section, svgEl, project, lang, redraw: () => scheduleUpdate() });
+  const roads = createRoadsLayer({
+    section, svgEl, project, lang, redraw: () => scheduleUpdate(),
+    // "Find a road": fit the road's box in the view (zb is set up further down), at least zoom minK
+    focusBox: (x0, y0, x1, y1, minK) => {
+      const k = Math.min(MAX_ZOOM, Math.max(minK, 0.8 * Math.min(W / Math.max(x1 - x0, 1), H / Math.max(y1 - y0, 1))));
+      zb.transform(svg, zoomIdentity.translate(W / 2 - ((x0 + x1) / 2) * k, H / 2 - ((y0 + y1) / 2) * k).scale(k));
+    },
+    openPop: (html, el) => { hideTip(); clearActive(); pop.innerHTML = html; pop.hidden = false; pop.querySelector<HTMLButtonElement>('.pop__close')!.focus(); el?.classList.add('is-active'); },
+  }); // roads and highways layer
   // ---- power cuts layer (powerCutsLayer.ts): states shaded by yesterday's shortage, badges where there is room
   const power = createPowerLayer({ section, svgEl, features, path, lang, redraw: () => scheduleUpdate(), openPop: (html, el) => { hideTip(); clearActive(); pop.innerHTML = html; pop.hidden = false; pop.querySelector<HTMLButtonElement>('.pop__close')!.focus(); el?.classList.add('is-active'); } }); // power cuts layer
 

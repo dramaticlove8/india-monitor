@@ -125,7 +125,7 @@ export const MAP_LAYERS: MapLayer[] = [
   // roads and highways layer (roadsLayer.ts)
   { id: 'roads', group: 'infrastructure', ready: true, colour: '#94a3b8',
     name: { en: 'Roads and highways', hi: 'सड़कें और राजमार्ग' },
-    about: { en: 'National highways and expressways (mapped roads, not live traffic)', hi: 'राष्ट्रीय राजमार्ग और एक्सप्रेसवे (नक़्शे पर सड़कें, लाइव यातायात नहीं)' } },
+    about: { en: 'National highways, expressways and roads being built (mapped roads, not live traffic)', hi: 'National highways, expressways and roads being built (mapped roads, not live traffic)' } },
   // railways and flights layer (railLayer.ts)
   { id: 'rail', group: 'infrastructure', ready: true, colour: '#e2e8f0',
     name: { en: 'Railways and flights', hi: 'रेल और उड़ानें' },

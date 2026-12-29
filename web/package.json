@@ -20,7 +20,8 @@
     "powerplants:check": "node scripts/check-power-releases.mjs",
     "coal": "node scripts/prepare-coal.mjs",
     "rail": "node scripts/prepare-rail.mjs",
-    "roads": "node scripts/prepare-roads.mjs"
+    "roads": "node scripts/prepare-roads.mjs",
+    "nh-length": "node scripts/prepare-nh-length.mjs"
   },
   "devDependencies": {
     "@types/d3-geo": "^3.1.1",

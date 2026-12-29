@@ -165,8 +165,9 @@ Follows the build plan in the project draft. Tick items as they are done.
 - [x] Roads and highways layer (28 Dec 2026)
   - [x] Sources checked (`docs/road-sources.md`): OpenStreetMap (ODbL, credit + share-alike) chosen; Natural Earth has no Indian NH numbers; NHAI needs permission; data.gov.in has only tables; no open source for closures or works found
   - [x] `npm run roads` makes `roads.json` (expressways + main NHs, ~135 KB) and `roads-spurs.json` (NH spurs, ~180 KB, loaded on zoom) from a one-off OSM download, snapped to ~1 km and simplified
-  - [x] Map layer: slate lines under everything (expressways hollow double line, main NHs solid, spurs thin from 2×), number signs on zoom, key switches, tap card (number, name, length, states, credit), English and Hindi
-  - [ ] Later: road closures or works, if an open official source appears; a state page panel (NH length by state from data.gov.in, GODL)
+  - [x] Map layer: slate lines under everything (expressways hollow double line, main NHs solid, spurs thin from 2×), number signs on zoom, key switches, tap card (number, name, length, states, credit)
+  - [x] Round 2 (29 Dec 2026): NH routes with bare numbers read (all 78 main NH routes in OSM on the map); roads being built (OSM `highway=construction`, dashed, opening date as mapped); card shows start/end towns, map data date and a link to openstreetmap.org; "Find a road" box; state page panel (official NH length from data.gov.in, GODL, plus NHs, expressways and roads being built from the map); refresh steps written down; English only
+  - [ ] Later: road closures or works, if an open official source appears; refresh the OSM data every few months (owner's OK each time)
 - [x] Fuel and food prices layer (PPAC; Agmarknet on data.gov.in, GODL; terms in `docs/price-sources.md`)
   - [x] Sources checked: PPAC metro table (free reproduction with credit; prices at IOCL outlets), Agmarknet daily mandi prices (GODL); DoCA Price Monitoring Cell not used (needs emailed permission)
   - [x] Job `pipeline/prices.mjs` with our own PDF reader `pipeline/pdf-text.mjs`: 4-metro petrol/diesel + onion, tomato, potato at the main mandis; skips when read under 6 h ago; first live run 28 Dec 2026

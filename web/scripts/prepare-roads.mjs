@@ -51,10 +51,31 @@ for (const f of readdirSync(RAW).filter((n) => /^ways-\d+\.json$/.test(n)).sort(
     const coords = g?.type === 'LineString' ? g.coordinates : g?.type === 'MultiLineString' ? g.coordinates.flat() : null;
     if (!coords || coords.length < 2) continue;
     const t = e.tags ?? {};
-    ways.set(e.id, { id: e.id, highway: t.highway, ref: t.ref || '', name: t.name || '', nameHi: t['name:hi'] || '', coords });
+    ways.set(e.id, { id: e.id, highway: t.highway, ref: t.ref || '', name: t.name || '', coords });
   }
 }
 console.log(`OSM ways read: ${ways.size} (OSM data as of ${osmBase})`);
+
+// Expressways and highways being built: OSM highway=construction with construction=motorway|trunk
+// (raw/construction.json, one extra query). Roads open to traffic but with works on them
+// (highway=motorway + construction=...) stay normal roads.
+const ucFile = new URL('construction.json', RAW);
+let ucBase = '';
+let ucCount = 0;
+if (existsSync(ucFile)) {
+  const j = JSON.parse(readFileSync(ucFile, 'utf8'));
+  ucBase = j.osm3s?.timestamp_osm_base ?? '';
+  for (const e of j.elements) {
+    const t = e.tags ?? {};
+    if (t.highway !== 'construction' || ways.has(e.id)) continue;
+    const g = e.geometry;
+    const coords = g?.type === 'LineString' ? g.coordinates : g?.type === 'MultiLineString' ? g.coordinates.flat() : null;
+    if (!coords || coords.length < 2) continue;
+    ways.set(e.id, { id: e.id, highway: 'construction', builds: t.construction, ref: t.ref || '', name: t.name || '', opening: t.opening_date || '', coords });
+    ucCount++;
+  }
+  console.log(`Under construction: ${ucCount} OSM ways (OSM data as of ${ucBase})`);
+}
 
 /** "NH44", "NH-44", "NH 148N;AH1" → ["NH 44"], ["NH 148N"]; "NE-4" → ["NE 4"]. */
 function nhRefs(s) {
@@ -66,16 +87,35 @@ function nhRefs(s) {
   return out;
 }
 
+const cleanEnd = (s) => String(s).replace(/\s+/g, ' ').trim().slice(0, 60);
+
 // NH routes: way id → the NH numbers of the routes it belongs to.
+// Most NH routes in OSM have a bare number as ref ("44", "148N"), with network=IN:NH
+// saying it is a national highway; some have "NH44". State highways (ref "SH-…") and
+// old-numbering routes (ref:old only, no ref) are left out.
 const relRefs = new Map();
+/** NH number → the route's own from/to tags (start and end towns), where OSM has them. */
+const relEnds = new Map();
+/** NH number → OSM route relation id. */
+const relIds = new Map();
 const relFile = new URL('nh-relations.json', RAW);
+const routeRefs = (t) => {
+  const ref = String(t.ref ?? '').trim();
+  if (!/^IN:NH\b/.test(t.network ?? '') || !ref || /^SH/i.test(ref)) return nhRefs(ref);
+  return ref.split(/\s*[;,/]\s*/).flatMap((x) => (/^\d{1,3}[A-Z]{0,2}$/i.test(x) ? [`NH ${x.toUpperCase()}`] : nhRefs(x)));
+};
 if (existsSync(relFile)) {
   const j = JSON.parse(readFileSync(relFile, 'utf8'));
   let n = 0;
   for (const r of j.elements) {
-    const refs = nhRefs(r.tags?.ref ?? '');
+    const refs = routeRefs(r.tags ?? {});
     if (!refs.length) continue;
     n++;
+    const { from, to } = r.tags;
+    if (from && to && refs.length === 1 && !relEnds.has(refs[0])) relEnds.set(refs[0], { from: cleanEnd(from), to: cleanEnd(to) });
+    // The biggest route per number, for the card's "see it on OpenStreetMap" link.
+    const size = (r.members ?? []).length;
+    for (const x of refs) if (!relIds.has(x) || relIds.get(x).size < size) relIds.set(x, { id: r.id, size });
     for (const m of r.members ?? []) {
       if (m.type !== 'way') continue;
       const list = relRefs.get(m.ref) ?? [];
@@ -122,18 +162,25 @@ for (const w of ways.values()) {
     kind = 'nh';
     const nh = refs.find((r) => r.startsWith('NH'));
     if (nh) key = `nh:${nh}`;
+  } else if (w.highway === 'construction') {
+    // Grouped by expressway name, else by number. Unnamed, unnumbered pieces are left out.
+    kind = 'uc';
+    const name = cleanName(w.name).replace(/\s*\(?(under construction|proposed)\)?\s*$/i, '');
+    if (name && !/^[\u0900-\u097F\s-]+$/.test(name) && !nhRefs(name).length) key = `uc:${name}`;
+    else if (refs.length) key = `uc:${refs[0]}`;
   }
   if (!key) { unnumbered++; continue; }
   const mid = w.coords[Math.floor(w.coords.length / 2)];
   const st = stateIn(mid[0], mid[1]);
   if (!st) { outside++; continue; }
   let g = groups.get(key);
-  if (!g) groups.set(key, (g = { key, kind, refs: new Set(), names: new Map(), namesHi: new Map(), ways: [] }));
+  if (!g) groups.set(key, (g = { key, kind, refs: new Set(), names: new Map(), opening: new Map(), builds: {}, ways: [] }));
+  if (w.builds) g.builds[w.builds] = (g.builds[w.builds] ?? 0) + w.coords.length;
+  if (w.opening) g.opening.set(w.opening, (g.opening.get(w.opening) ?? 0) + w.coords.length);
   for (const r of own) g.refs.add(r);
   for (const r of refs) g.refs.add(r);
   const len = w.coords.length;
   if (w.name) g.names.set(cleanName(w.name), (g.names.get(cleanName(w.name)) ?? 0) + len);
-  if (w.nameHi) g.namesHi.set(cleanName(w.nameHi), (g.namesHi.get(cleanName(w.nameHi)) ?? 0) + len);
   g.ways.push(w.coords);
 }
 console.log(`Left out: ${unnumbered} trunk/motorway pieces without an NH number or name, ${outside} outside our India outline`);
@@ -251,7 +298,7 @@ for (const g of groups.values()) {
   const joined = joinLines(g.ways);
   // An expressway known only by its name ("Outer Ring Road") can be several roads in
   // different cities: split it where its pieces are far apart. An NH stays one road.
-  const byName = g.kind === 'ex' && !nhRefs(g.key.slice(3)).length;
+  const byName = g.kind !== 'nh' && !nhRefs(g.key.slice(3)).length;
   const parts = byName ? clusters(joined.lines) : [joined.lines];
   for (const lines of parts) {
   const km = byName ? lines.reduce((n, l) => n + lineKm(l), 0) : joined.km;
@@ -274,22 +321,28 @@ for (const g of groups.values()) {
   const total = [...g.names.values()].reduce((a, b) => a + b, 0) || 1;
   const top = (m, n) => [...m.entries()].filter(([, v]) => v / total >= 0.2).sort((a, b) => b[1] - a[1]).slice(0, n).map(([s]) => s);
   const refs = [...g.refs].sort((a, b) => parseInt(a.slice(3)) - parseInt(b.slice(3)));
-  // "Bundelkhand Expressway बुंदेलखंड एक्सप्रेसवे": English and Hindi in one OSM name.
+  // "Bundelkhand Expressway बुंदेलखंड एक्सप्रेसवे": English and Hindi in one OSM name; the site is English only.
   const both = g.key.slice(3).match(/^([^\u0900-\u097F]+?)\s+([\u0900-\u097F][\u0900-\u097F\s-]*)$/);
   const label = both ? both[1] : g.key.slice(3);
+  const nameOnly = g.kind !== 'nh' && !nhRefs(label).length;
   const ref = g.kind === 'nh' ? label : refs.find((r) => r.startsWith('NE')) ?? refs[0];
   const digits = parseInt((ref ?? '').replace(/^\D+/, ''), 10);
   const road = {
     kind: g.kind,
     // Expressways and the main NHs (one or two digits) at every zoom; NH spurs (three digits) when zoomed in.
     // Short expressway pieces (city flyovers, links under 30 km) also wait for zoom.
-    tier: (g.kind === 'ex' ? km >= 30 : digits < 100) ? 1 : 2,
+    tier: (g.kind !== 'nh' ? km >= 30 : digits < 100) ? 1 : 2,
     ref: ref || undefined,
-    name: g.kind === 'ex' && !nhRefs(label).length ? label : undefined,
+    name: nameOnly ? label : undefined,
     // Most-used local names along the road (OSM name tags), by mapped length.
     alsoNames: top(g.names, 3).filter((n) => n !== label && !nhRefs(n).length).slice(0, 2),
-    // Hindi name only for expressways (NH cards say "राष्ट्रीय राजमार्ग 44"); local name:hi tags on NHs are often a bypass.
-    nameHi: g.kind === 'ex' && !nhRefs(label).length ? (both ? both[2].trim() : [...g.namesHi.entries()].sort((a, b) => b[1] - a[1])[0]?.[0]) : undefined,
+    // Start and end towns of the NH route, as OSM's route has them (from/to tags).
+    ...(g.kind === 'nh' && relEnds.get(ref) ? relEnds.get(ref) : {}),
+    // OSM route id, for a "see it on OpenStreetMap" link (NHs only; other roads link to the map view).
+    osmRel: g.kind === 'nh' ? relIds.get(ref)?.id : undefined,
+    // Under construction: what it will be, and OSM's opening_date where mapped (as tagged, e.g. "2027" or "2026-06").
+    builds: g.kind === 'uc' ? (nameOnly && isExName(label)) || ((g.builds.motorway ?? 0) >= (g.builds.trunk ?? 0)) ? 'ex' : 'nh' : undefined,
+    opening: g.kind === 'uc' ? [...g.opening.entries()].sort((a, b) => b[1] - a[1])[0]?.[0] : undefined,
     km: Math.round(km / (g.kind === 'ex' ? 5 : 10)) * (g.kind === 'ex' ? 5 : 10) || Math.round(km),
     states,
     // Each line: [x0, y0, dx1, dy1, dx2, dy2, ...] in grid steps (x = lon×100, y = lat×100).
@@ -316,6 +369,8 @@ const head = {
     licence: 'ODbL 1.0',
     licenceUrl: 'https://opendatacommons.org/licenses/odbl/1-0/',
     osmBase,
+    // OSM data date of the under-construction roads (one extra query, a day later).
+    ucBase: ucBase || undefined,
   },
   generatedAt: new Date().toISOString(),
   grid: GRID,
@@ -333,5 +388,6 @@ const mainKb = write(OUT, roads.filter((r) => r.tier === 1), 'main');
 const spurKb = write(OUT_SPURS, roads.filter((r) => r.tier === 2), 'spurs');
 console.log(
   `roads.json ${mainKb} KB (${count('ex', 1)} expressways, ${count('nh', 1)} main NHs), ` +
-  `roads-spurs.json ${spurKb} KB (${count('nh', 2)} NH spurs, ${count('ex', 2)} short expressway pieces), ${points} points`,
+  `roads-spurs.json ${spurKb} KB (${count('nh', 2)} NH spurs, ${count('ex', 2)} short expressway pieces), ` +
+  `${count('uc', 1)} + ${count('uc', 2)} roads being built, ${points} points`,
 );

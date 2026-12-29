@@ -67,6 +67,8 @@ export function stateDashShell(code: string, lang: Lang): string {
       <section class="panel sdash__net" data-sd-net hidden aria-labelledby="sd-net"></section>
       <!-- health panel: disease outbreaks reported to IDSP (filled by healthLayer.ts fillHealthStateDash) -->
       <section class="panel sdash__hl" data-sd-hl hidden aria-labelledby="sd-hl"></section>
+      <!-- roads and highways panel: official NH length, NHs and expressways on the map (filled by roadsLayer.ts fillRoadsStateDash) -->
+      <section class="panel sdash__rd" data-sd-rd hidden aria-labelledby="sd-rd"></section>
       </div>
       <div class="sdash__col sdash__col--r">
       <section class="panel sdash__wx" aria-labelledby="sd-wx">

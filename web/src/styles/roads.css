@@ -20,11 +20,14 @@
 .rd-sel { fill: none; stroke: #ffffff; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; vector-effect: non-scaling-stroke; pointer-events: none; display: none; }
 .rd-sel.is-active { display: inline; }
 
-/* Spurs only when zoomed in */
-.layer-roads:not(.rd-zoomed) .rd-c-spur { display: none; }
+/* Roads being built: a dashed amber-grey line, under the open roads */
+.rd-l--uc { stroke: #d6b98c; stroke-width: 1.3; stroke-opacity: 0.8; stroke-dasharray: 4 3; }
+
+/* Spurs and other short pieces (tier 2) only when zoomed in */
+.layer-roads:not(.rd-zoomed) .rd-c-spur, .layer-roads:not(.rd-zoomed) .rd-t2 { display: none; }
 
 /* Switches in the key: a switched-off kind is hidden (lines, tap lines, signs) */
-.rd-hide-ex .rd-c-ex, .rd-hide-nh .rd-c-nh, .rd-hide-spur .rd-c-spur { display: none; }
+.rd-hide-ex .rd-c-ex, .rd-hide-nh .rd-c-nh, .rd-hide-spur .rd-c-spur, .rd-hide-uc .rd-c-uc { display: none; }
 
 /* Road number signs ("NH 44") and expressway names */
 .rd-sign { pointer-events: none; }
@@ -33,6 +36,8 @@
 .rd-sign--ex rect { stroke: var(--rd-light, #cbd5e1); }
 .rd-sign--spur rect { stroke: var(--rd-dim, #64748b); }
 .rd-sign--spur text { fill: #94a3b8; }
+.rd-sign--uc rect { stroke: #d6b98c; stroke-dasharray: 3 2; }
+.rd-sign--uc text { fill: #e7d3b0; }
 
 /* Key, note and source under the map (inside the always-dark map box) */
 .livemap__rd {
@@ -58,3 +63,36 @@
 .rd-st { font-weight: 700; color: var(--rd-light, #cbd5e1); }
 .rd-states { margin: 0 0 0.3rem; font-size: 0.8rem; color: var(--m-text); }
 .rd-states span { color: var(--m-muted); }
+
+.rd-st--uc { color: #e7d3b0; }
+.rd-osm { margin: 0 0 0.3rem; font-size: 0.8rem; }
+.rd-osm a { color: var(--m-dot); text-decoration: none; }
+
+/* Find a road (in the key) */
+.rd-find { flex-basis: 100%; display: flex; flex-wrap: wrap; align-items: center; gap: 0.35rem 0.5rem; margin: 0.15rem 0 0; }
+.rd-find__label { font-weight: 700; color: var(--m-text); }
+.rd-find__q {
+  flex: 1 1 12rem; max-width: 22rem; min-height: 32px; padding: 0.2rem 0.55rem; font: inherit; font-size: 0.85rem;
+  color: var(--m-text); background: #0a0a0a; border: 1px solid var(--m-line); border-radius: 6px;
+}
+.rd-find__q:focus-visible, .rd-find__go:focus-visible { outline: 2px solid var(--rd-line, #94a3b8); outline-offset: 1px; }
+.rd-find__go {
+  min-height: 32px; padding: 0.2rem 0.8rem; font: inherit; font-weight: 700; color: #0a0a0a;
+  background: var(--rd-light, #cbd5e1); border: 0; border-radius: 6px; cursor: pointer;
+}
+.rd-find__msg { flex-basis: 100%; color: #b5b5b5; }
+.rd-find__msg:empty { display: none; }
+
+/* "Roads and highways" panel on state pages (page colours, follows the theme) */
+.rd-sd__big { margin: 0 0 0.6rem; }
+.rd-sd__big b { font-size: 1.25rem; }
+.rd-sd__big span { display: block; font-size: 0.8rem; color: var(--muted); }
+.rd-sd__h { margin: 0.6rem 0 0.3rem; font-size: 0.78rem; font-weight: 700; color: var(--muted); }
+.rd-sd__line { margin: 0.4rem 0; font-size: 0.85rem; }
+.rd-sd__chips { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0.3rem; }
+.rd-sd__chip {
+  min-height: 28px; padding: 0.15rem 0.55rem; font: inherit; font-size: 0.8rem; font-weight: 600;
+  color: var(--ink); background: transparent; border: 1px solid var(--line); border-radius: 4px; cursor: pointer; text-align: left;
+}
+.rd-sd__chip:hover, .rd-sd__chip:focus-visible { border-color: var(--accent, #22c55e); }
+.rd-sd__chips--uc .rd-sd__chip { border-style: dashed; border-color: var(--muted); font-weight: 500; }

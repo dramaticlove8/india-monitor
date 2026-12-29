@@ -421,8 +421,17 @@ const PAGES: Record<string, Info> = {
             url: 'https://www.openstreetmap.org/copyright',
             terms: 'https://opendatacommons.org/licenses/odbl/1-0/',
             what: {
-              en: 'Roads and highways layer: national highways and expressways as mapped by OpenStreetMap volunteers, simplified to about 1 km (© OpenStreetMap contributors, ODbL). Our road files are shared under the same licence. Mapped roads only, not live traffic or closures.',
-              hi: 'सड़कें और राजमार्ग परत: OpenStreetMap स्वयंसेवकों के बनाए नक़्शे से राष्ट्रीय राजमार्ग और एक्सप्रेसवे, लगभग 1 किमी तक सरल किए गए (© OpenStreetMap contributors, ODbL)। हमारी सड़क फ़ाइलें भी इसी लाइसेंस के तहत हैं। सिर्फ़ नक़्शे पर सड़कें, लाइव यातायात या बंद रास्ते नहीं।',
+              en: 'Roads and highways layer: national highways, expressways and roads being built, as mapped by OpenStreetMap volunteers, simplified to about 1 km (© OpenStreetMap contributors, ODbL). Our road files are shared under the same licence. Mapped roads only, not live traffic or closures.',
+              hi: 'Roads and highways layer: national highways, expressways and roads being built, as mapped by OpenStreetMap volunteers, simplified to about 1 km (© OpenStreetMap contributors, ODbL). Our road files are shared under the same licence. Mapped roads only, not live traffic or closures.',
+            },
+          },
+          {
+            name: 'Ministry of Road Transport and Highways, via data.gov.in (national highway length)',
+            url: 'https://www.data.gov.in/resource/stateut-wise-details-length-national-highways-nhs-country-30-06-2024',
+            terms: 'https://www.data.gov.in/Godl',
+            what: {
+              en: 'State pages, Roads and highways panel: official national highway length by state as on 30 June 2024 (Rajya Sabha unstarred question 271, 24 July 2024). Ministry of Road Transport and Highways, 2024, Open Government Data Platform India, published 09/09. Published under the Government Open Data License – India.',
+              hi: 'State pages, Roads and highways panel: official national highway length by state as on 30 June 2024 (Rajya Sabha unstarred question 271, 24 July 2024). Ministry of Road Transport and Highways, 2024, Open Government Data Platform India, published 09/09. Published under the Government Open Data License – India.',
             },
           },
           {

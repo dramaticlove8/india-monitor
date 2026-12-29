@@ -20,6 +20,7 @@ import { fillQuakeStateDash } from './components/quakeLayer'; // earthquakes pan
 import { fillNetStateDash } from './components/internetLayer'; // internet panel on state pages
 import { fillHealthStateDash } from './components/healthLayer'; // health layer: panel on state pages
 import { fillMethaneStateDash } from './components/methaneLayer'; // methane plumes panel on state pages
+import { fillRoadsStateDash, findRoadOnMap } from './components/roadsLayer'; // roads panel on state pages
 import { fillFiresStateDash, fillFiresToday } from './components/firesPanels'; // fires panels: state pages, home "Fires today"
 import { fillGovSearch, fillGovStateDash } from './components/governmentLayer'; // government updates: state page panel, search results
 import { fillFloodsStateDash } from './components/floodsLayer'; // floods panel on state pages
@@ -78,6 +79,7 @@ function render(): void {
   fillQuakeStateDash(root, lang); // earthquakes panel on state pages
   fillHealthStateDash(root, lang); // health layer: panel on state pages
   fillMethaneStateDash(root, lang); // methane plumes panel on state pages
+  fillRoadsStateDash(root, lang); // roads and highways panel on state pages
   fillFiresStateDash(root, lang); // fires panel on state pages
   fillNetStateDash(root, lang); // internet panel on state pages
   fillFiresToday(root, lang); // fires: home "Fires today" panel
@@ -154,6 +156,15 @@ root.addEventListener('click', (e) => {
   // Methane plumes panel on a state page (methaneLayer.ts): "See on the map" → the methane layer.
   if (target.closest('[data-action="show-methane"]')) {
     layerOn.methane = true;
+    if (parseRoute().name === 'home') render();
+    else go('/');
+    setTimeout(() => root.querySelector('#india-map')?.scrollIntoView({ behavior: 'smooth', block: 'start' }), 80);
+  }
+  // Roads and highways: the state panel's "show on the map" button, or one road ("NH 44") to find on the map.
+  const showRoads = target.closest<HTMLElement>('[data-action="show-roads"]');
+  if (showRoads) {
+    layerOn.roads = true;
+    if (showRoads.dataset.roadQ) findRoadOnMap(showRoads.dataset.roadQ);
     if (parseRoute().name === 'home') render();
     else go('/');
     setTimeout(() => root.querySelector('#india-map')?.scrollIntoView({ behavior: 'smooth', block: 'start' }), 80);
