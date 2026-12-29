@@ -174,7 +174,23 @@ def points(tlat, tlon, thr, flat, flon, peak, peak_i):
     pts = sorted(best.values(), key=lambda p: (-p["level"], -p["_r"]))[:MAX_POINTS]
     for p in pts:
         del p["_r"]
-    stats = {"riverCells": int(big.sum()), "cellsOver2y": int(over.sum())}
+    # Check numbers, so a run with no points can be told apart from a grid or unit mismatch.
+    with_fc = big & np.isfinite(peak)
+    ratio = np.where(with_fc, peak / np.where(big, rl["2.0"], np.nan), np.nan)
+    vals = ratio[np.isfinite(ratio)]
+    stats = {
+        "riverCells": int(big.sum()),
+        "riverCellsWithForecast": int(with_fc.sum()),
+        "cellsOver2y": int(over.sum()),
+        "ratioMedian": round(float(np.median(vals)), 3) if vals.size else None,
+        "ratioP99": round(float(np.percentile(vals, 99)), 3) if vals.size else None,
+        "ratioMax": round(float(vals.max()), 3) if vals.size else None,
+    }
+    if vals.size:
+        k = np.nanargmax(ratio)
+        i, j = np.unravel_index(k, ratio.shape)
+        stats["highest"] = {"lat": round(float(flat[i]), 3), "lon": round(float(flon[j]), 3),
+                            "q": round(float(peak[i, j])), "rl2": round(float(rl["2.0"][i, j]))}
     return pts, stats
 
 
