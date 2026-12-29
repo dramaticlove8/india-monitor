@@ -27,6 +27,8 @@ export type Topic =
   | 'health'
   | 'culture'
   | 'politics'
+  /** Checks of claims spreading online, from fact checkers (Factly, Alt News, BOOM). */
+  | 'factcheck'
   /** Real stories whose topic is not clear from the words. */
   | 'general';
 

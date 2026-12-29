@@ -11,9 +11,12 @@ Last checked: 29 December 2026.
 | **BBC News** (India page, English) | https://feeds.bbci.co.uk/news/world/asia/india/rss.xml | Headline and summary exactly as in the feed, credited "BBC News" with a link | A person's non-business website may show the BBC News RSS feed if it is not changed and BBC is credited with a link nearby: https://www.bbc.co.uk/usingthebbc/terms/can-i-use-bbc-content/ . Business use needs BBC's permission. |
 | **BBC News हिंदी** | https://feeds.bbci.co.uk/hindi/rss.xml | Same | Same |
 | **Reserve Bank of India** press releases (official) | https://rbi.org.in/pressreleases_rss.xml | Title and the first sentences of the release, word for word, credited to RBI | "may be reproduced accurately and without modification, subject to appropriate acknowledgement of the RBI as the source": https://www.rbi.org.in/Scripts/Disclaimer.aspx |
-| **PARI**, People's Archive of Rural India (added 29 Dec 2026) | No RSS. The job reads the same public list PARI's own pages load: `https://ruralindiaonline.org/api-proxy/api/articles?…&locale=en` (20 newest, one request). PARI's robots.txt allows all reading. | Title and the strapline exactly as PARI wrote them, in English and in PARI's own Hindi version when there is one; the writers' names as PARI lists them; "PARI" with a link to the story; "CC BY-NC-ND 4.0" with a link to the licence. The state and district come from PARI. | PARI's own stories are under Creative Commons Attribution-NonCommercial-NoDerivatives 4.0: anyone may share them unchanged, not for business, crediting the writers and PARI: https://ruralindiaonline.org/copyrights |
+| **PARI**, People's Archive of Rural India (added 29 Dec 2026) | No RSS. The job reads the same public list PARI's own pages load: `https://ruralindiaonline.org/api-proxy/api/articles?…&locale=en` (20 newest, one request). PARI's robots.txt allows all reading. | Title and the strapline exactly as PARI wrote them, in English and in PARI's own Hindi version when there is one; the writers' names as PARI lists them; "PARI" with a link to the story; "CC BY-NC-ND 4.0" with a link to the licence. The state and district come from PARI. | PARI's own stories are under Creative Commons Attribution-NonCommercial-NoDerivatives 4.0: anyone may share them unchanged, not for business, crediting the writers and PARI: https://ruralindiaonline.org/copyrights || **Factly** (fact checks, data stories; added 29 Dec 2026) | https://factly.in/feed/ | Headline and summary from the feed (WordPress's "The post … appeared first on Factly" footer removed), writer, "Factly" with a link, "CC BY 4.0" with a link. Telugu items are skipped. | Site footer: "Except for videos, content on this site is licensed under a Creative Commons Attribution 4.0 International License": https://factly.in/ |
+| **Alt News** and **Alt News हिंदी** (fact checks) | https://www.altnews.in/feed/ , https://hindi.altnews.in/feed/ | Same, "CC BY 3.0" | Site footer: "Content licensed under CC BY 3.0": https://www.altnews.in/terms-and-conditions/ (the Hindi site was down on 29 Dec 2026; the job keeps trying) |
+| **BOOM** and **BOOM हिंदी** (fact checks) | https://www.boomlive.in/feed , https://hindi.boomlive.in/feed | Headline and summary exactly as in the feed, writer, "BOOM" with a link, "CC BY-ND" with a link to BOOM's guidelines | "BOOM is making available this content under a Creative Commons — Attribution/No derivatives license": no edits, writer credited, BOOM credited with a link: https://www.boomlive.in/republishing-guidelines . (Its logo and separate-image rules are for republishing whole articles; we show only the headline and summary.) |
 
 Notes:
+- **Fact checks** get the topic "Fact check", no state and no map dot (the places in a fact check are often the false claim's), and at most 12 are kept so they do not crowd out the news. Factly's data stories keep their normal topic.
 - Stories are shown in the language the source wrote them in. We never translate or rewrite them. In English mode a Hindi story carries an "In Hindi" label, and the other way round.
 - BBC's India and Hindi feeds also carry stories about other countries. The job keeps only India stories.
 - **BBC News Business** (https://feeds.bbci.co.uk/news/business/rss.xml) was tested on 28 Dec 2026: 50 stories over six months, none about India. Not used. Business news comes from the India and Hindi feeds, as topic "business".
@@ -30,6 +33,7 @@ Notes:
 | Bihar, Delhi portals | Free reuse, but no news page with releases (rechecked 29 Dec 2026). |
 | West Bengal portal | Free reuse, but its press release list stops at October 2025. |
 | Jharkhand portal (jharkhand.gov.in) | Free reuse, but its "News Updates" are few and undated. The press office's own site (prdjharkhand.in/iprd) has daily dated releases but says "All Rights Reserved", and the portal's policy does not cover it: needs permission. |
+| PRS Legislative Research | CC BY 4.0 (site footer), but no RSS feed found. |
 | Global Voices (India feed) | CC BY 3.0, free to republish with the writer named. Not added: about 2 India items a month, several about other countries, and some partner pieces are under other terms. |
 
 ## Need permission by email first
@@ -52,6 +56,10 @@ No copyright policy found (so permission is needed): Madhya Pradesh (has Hindi a
 | Tamil Nadu DIPR | Press releases are images of paper. |
 | Down To Earth, Gaon Connection, Mongabay India (and Hindi), Citizen Matters | Personal, non-commercial use only, or permission needed first (checked 29 Dec 2026). |
 | IndiaSpend (now ISignal) | Paid subscription; no reuse terms. |
+| UN News | Allowed only if the UN is told each time ("the United Nations is advised"). |
+| The Better India | Personal use only; blocks automated visitors. |
+| Newschecker | "All Rights Reserved". |
+| Fact Crescendo, Behanbox, Article 14, NewsMeter, Newsclick | No licence on their sites, so all rights reserved. |
 | Dialogue Earth, Khabar Lahariya | Blocks automated visitors (Cloudflare) / all rights reserved. |
 | Supreme Court | Blocks automated reading. |
 | Times of India, Navbharat Times, Imphal Free Press, Nagaland Post | Not checked (site not reachable from our tools). |

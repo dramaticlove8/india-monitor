@@ -20,6 +20,9 @@
 //     with a link. Its robots.txt allows all reading. PARI has no RSS feed, so we read the
 //     same public list its own pages load (/api-proxy/api/articles), one request per run.
 //     Each story comes with its village/district/state, and often PARI's own Hindi version.
+//   - Fact checkers Factly (CC BY 4.0), Alt News and Alt News Hindi (CC BY 3.0), BOOM and
+//     BOOM Hindi (CC BY-ND; no edits, writer and BOOM credited with a link), checked 29 Dec 2026
+//     on each one's own site. Shown under the topic "factcheck", with writer and licence.
 // Most other Indian outlets allow personal use only, or block automated reading, so they
 // are not used. See docs/news-sources.md for the full list and what each one says.
 //
@@ -44,7 +47,7 @@ import { createHash } from 'node:crypto';
 const ROOT = new URL('../', import.meta.url);
 const USER_AGENT = 'IndiaMonitor-news/0.1 (+https://github.com/dramaticlove8/india-monitor)';
 const KEEP_DAYS = 7;
-const MAX_STORIES = 40;
+const MAX_STORIES = 60;
 
 const SOURCES = [
   {
@@ -95,6 +98,69 @@ const SOURCES = [
     terms: 'https://ruralindiaonline.org/copyrights',
     licence: { name: 'CC BY-NC-ND 4.0', url: 'https://creativecommons.org/licenses/by-nc-nd/4.0/' },
   },
+  // Fact checkers (checked 29 Dec 2026). Each one's own site puts its stories under a Creative
+  // Commons licence, so no permission is needed: headline and summary as in the feed, the
+  // writer, the outlet with a link, and the licence with a link. Topic: "factcheck".
+  {
+    id: 'factly',
+    file: 'factly.xml',
+    url: 'https://factly.in/feed/',
+    lang: 'en',
+    kind: 'outlet',
+    factCheck: true,
+    name: 'Factly',
+    home: 'https://factly.in/',
+    terms: 'https://factly.in/', // site footer: "Except for videos, content on this site is licensed under CC BY 4.0"
+    licence: { name: 'CC BY 4.0', url: 'https://creativecommons.org/licenses/by/4.0/' },
+  },
+  {
+    id: 'altnews',
+    file: 'altnews.xml',
+    url: 'https://www.altnews.in/feed/',
+    lang: 'en',
+    kind: 'outlet',
+    factCheck: true,
+    name: 'Alt News',
+    home: 'https://www.altnews.in/',
+    terms: 'https://www.altnews.in/terms-and-conditions/', // footer: "Content licensed under CC BY 3.0"
+    licence: { name: 'CC BY 3.0', url: 'https://creativecommons.org/licenses/by/3.0/' },
+  },
+  {
+    id: 'altnews-hi',
+    file: 'altnews-hi.xml',
+    url: 'https://hindi.altnews.in/feed/',
+    lang: 'hi',
+    kind: 'outlet',
+    factCheck: true,
+    name: 'Alt News हिंदी',
+    home: 'https://hindi.altnews.in/',
+    terms: 'https://www.altnews.in/terms-and-conditions/',
+    licence: { name: 'CC BY 3.0', url: 'https://creativecommons.org/licenses/by/3.0/' },
+  },
+  {
+    id: 'boom',
+    file: 'boom.xml',
+    url: 'https://www.boomlive.in/feed',
+    lang: 'en',
+    kind: 'outlet',
+    factCheck: true,
+    name: 'BOOM',
+    home: 'https://www.boomlive.in/',
+    terms: 'https://www.boomlive.in/republishing-guidelines',
+    licence: { name: 'CC BY-ND', url: 'https://www.boomlive.in/republishing-guidelines' },
+  },
+  {
+    id: 'boom-hi',
+    file: 'boom-hi.xml',
+    url: 'https://hindi.boomlive.in/feed',
+    lang: 'hi',
+    kind: 'outlet',
+    factCheck: true,
+    name: 'BOOM हिंदी',
+    home: 'https://hindi.boomlive.in/',
+    terms: 'https://www.boomlive.in/republishing-guidelines',
+    licence: { name: 'CC BY-ND', url: 'https://www.boomlive.in/republishing-guidelines' },
+  },
 ];
 
 // ---------- command line
@@ -136,6 +202,7 @@ function readItems(xml) {
       description: tag(raw, 'description'),
       link: tag(raw, 'link').replace(/\?at_medium=RSS.*$/, ''),
       pubDate: tag(raw, 'pubDate'),
+      byline: tag(raw, 'dc:creator'),
     }))
     .filter((i) => i.title && i.link);
 }
@@ -246,7 +313,16 @@ const TOPICS = [
   ['politics', /election|minister|government|parliament|party|bjp|congress|vote|court|police|चुनाव|मंत्री|सरकार|संसद|पार्टी|भाजपा|कांग्रेस|वोट|अदालत|कोर्ट|पुलिस/i],
   ['culture', /film|movie|music|festival|temple|art|book|culture|meme|फ़िल्म|फिल्म|संगीत|त्योहार|मंदिर|कला|किताब|संस्कृति/i],
 ];
-const topicOf = (text, source) => (source.id === 'rbi' ? 'economy' : TOPICS.find(([, re]) => re.test(text))?.[0] ?? 'general');
+/** Factly also writes data stories ("Gold loans increased…"): only real checks of a claim are "factcheck". */
+const CHECK = /\b(fact.?check|false(ly)?|fake|misleading|morphed|edited|doctored|ai[- ]generated|not (show|shows|related|true)|does not|did not|has not|isn'?t|unrelated|old (video|photo|image|clip)|viral|claim(s|ed)?)\b/i;
+const topicOf = (text, source) =>
+  source.id === 'rbi' ? 'economy'
+  : source.factCheck && (source.id !== 'factly' || CHECK.test(text)) ? 'factcheck'
+  : TOPICS.find(([, re]) => re.test(text))?.[0] ?? 'general';
+/** At most this many fact checks in the file (newest first), so they do not crowd out the news. */
+const MAX_FACT_CHECKS = 12;
+/** WordPress adds "The post … appeared first on Factly." to each summary: that is the feed's footer, not the story. */
+const WP_FOOTER = /\s*The post .{1,400}? appeared first on [^.]{1,60}\.\s*$/;
 
 // ---------- RBI: keep notable releases, show the first sentences word for word
 
@@ -349,19 +425,27 @@ for (const source of SOURCES) {
       dropped.routine++;
       continue;
     }
-    const summary = source.id === 'rbi' ? firstSentences(it.description) : it.description;
-    const text = `${it.title} ${summary}`;
-    const pari = source.type === 'pari'; // PARI is about rural India only, and names the state itself
-    const st = source.id === 'rbi' ? [] : pari ? (it.state ? [it.state] : []) : findStates(text, places);
-    let spot = pari ? it.spot : source.id === 'rbi' ? null : findStates.where;
-    // "Jammu" inside "Jammu and Kashmir" / "जम्मू-कश्मीर", or "Delhi": that names the state, not a place in it.
-    const stateOf = spot && states.find((x) => x.code === spot.code);
-    if (stateOf && [stateOf.en, stateOf.hi].some((n) => n.toLowerCase().includes(spot.en.toLowerCase()) || n.includes(spot.hi))) spot = null;
-    if (!pari && source.id !== 'rbi' && !INDIA.test(text) && st.length === 0) {
+    // Factly's feed also carries its Telugu fact checks; the site is English and Hindi.
+    if (source.id === 'factly' && /[\u0C00-\u0C7F]/.test(it.title)) {
       dropped.abroad++;
       continue;
     }
-    if (!pari && source.id !== 'rbi' && ABROAD.test(it.title) && !INDIA.test(it.title) && st.length === 0) {
+    const summary = source.id === 'rbi' ? firstSentences(it.description) : it.description.replace(WP_FOOTER, '');
+    const text = `${it.title} ${summary}`;
+    const pari = source.type === 'pari'; // PARI is about rural India only, and names the state itself
+    // Fact checks: no state and no map dot. The places in them are often the false claim's
+    // ("video from Tamil Nadu falsely shared as Bangladesh"), so a pin could mislead.
+    const st = source.id === 'rbi' || source.factCheck ? [] : pari ? (it.state ? [it.state] : []) : findStates(text, places);
+    let spot = pari ? it.spot : source.id === 'rbi' || source.factCheck ? null : findStates.where;
+    // "Jammu" inside "Jammu and Kashmir" / "जम्मू-कश्मीर", or "Delhi": that names the state, not a place in it.
+    const stateOf = spot && states.find((x) => x.code === spot.code);
+    if (stateOf && [stateOf.en, stateOf.hi].some((n) => n.toLowerCase().includes(spot.en.toLowerCase()) || n.includes(spot.hi))) spot = null;
+    // Indian fact checkers check claims spread in India, even when the claim is about Bangladesh: no India filter.
+    if (!pari && !source.factCheck && source.id !== 'rbi' && !INDIA.test(text) && st.length === 0) {
+      dropped.abroad++;
+      continue;
+    }
+    if (!pari && !source.factCheck && source.id !== 'rbi' && ABROAD.test(it.title) && !INDIA.test(it.title) && st.length === 0) {
       dropped.abroad++;
       continue;
     }
@@ -399,7 +483,11 @@ for (const s of stories) if (s.twin && enTopic.has(s.twin)) s.topic = enTopic.ge
 
 stories.sort((a, b) => b.updatedAt.localeCompare(a.updatedAt));
 const seen = new Set();
-const final = stories.filter((s) => !seen.has(s.source.url) && seen.add(s.source.url)).slice(0, MAX_STORIES);
+let checks = 0;
+const final = stories
+  .filter((s) => !seen.has(s.source.url) && seen.add(s.source.url))
+  .filter((s) => s.topic !== 'factcheck' || ++checks <= MAX_FACT_CHECKS)
+  .slice(0, MAX_STORIES);
 final.forEach((s, i) => (s.rank = i + 1));
 
 const out = {

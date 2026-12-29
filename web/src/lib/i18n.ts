@@ -756,6 +756,7 @@ const TOPICS: Record<Topic, Bilingual> = {
   weather: { en: 'Weather', hi: 'मौसम' },
   economy: { en: 'Economy', hi: 'अर्थव्यवस्था' },
   business: { en: 'Business', hi: 'कारोबार' },
+  factcheck: { en: 'Fact check', hi: 'फ़ैक्ट चेक' },
   education: { en: 'Education', hi: 'शिक्षा' },
   transport: { en: 'Transport', hi: 'परिवहन' },
   technology: { en: 'Technology', hi: 'टेक्नोलॉजी' },

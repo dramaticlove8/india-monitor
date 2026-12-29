@@ -37,6 +37,7 @@ Follows the build plan in the project draft. Tick items as they are done.
 - [x] Real news, live (27 Dec 2026): `pipeline/news.mjs` reads BBC News (India), BBC News Hindi and RBI press releases every 30 minutes; headlines and summaries exactly as the source wrote them, credited with a link; each story in its own language with an "In Hindi"/"In English" label. Every source checked: `docs/news-sources.md`
 - [x] PARI added (29 Dec 2026): rural stories from every state under CC BY-NC-ND 4.0, with state and district (map dot at the district), writers and licence on the card, and PARI's own Hindi version shown in Hindi mode (one story, not two)
 - [x] Map dots at the city or district a story names, not only the state centre (29 Dec 2026)
+- [x] Fact checks (29 Dec 2026): Factly (CC BY 4.0), Alt News + Hindi (CC BY 3.0), BOOM + Hindi (CC BY-ND); topic "Fact check", no state or map dot, at most 12
 - [ ] PIB: terms allow reuse but its website blocks automated reading (parked by the owner; still blocked 29 Dec 2026)
 - [ ] More sources: most private outlets allow personal use only. State offices that need a permission email first: MP (has Hindi + English feeds), Rajasthan, UP, Uttarakhand, Gujarat, Odisha, Assam, Karnataka, J&K, NDMA, MEA
 - [ ] Remove duplicates and group reports of the same event (needs more than one source per event). BBC News and BBC Hindi write their own different stories, so they cannot be matched without translating (not allowed); PARI's two versions are already shown as one
