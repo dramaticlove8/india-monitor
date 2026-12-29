@@ -70,8 +70,15 @@ site with credit, and that we read honestly (no getting around blocks).
   - **Copernicus EMS mapping** (flood extent maps, https://mapping.emergency.copernicus.eu/terms-and-conditions/):
     free access, with rights to reproduce, distribute and adapt, and recipients must be told the source per
     its citation guidelines (that page returned 404 on 29 Dec 2026). Some products need registration. The
-    activations list loads by script; an RSS feed exists at /latest/feed/. Not downloaded yet (needs the
-    user's OK).
+    activations list loads by script; an RSS feed exists at /latest/feed/.
+    Test read (29 Dec 2026, with the user's OK): `https://mapping.emergency.copernicus.eu/latest/feed/`
+    (10.7 KB, RSS 2.0): the 10 newest news items worldwide (19 Oct to 26 Dec 2026), each with title,
+    activation code (EMSR/EMSN), a summary paragraph and a picture. No India activation; one neighbour
+    (EMSR940, flood in the Maldives, 12 Dec 2026). No map shapes in the feed: flood extents would need the
+    per-activation product files (the rapid mapping API wants an activation code). India seldom asks Copernicus
+    for maps (its own agencies, NRSC/ISRO, map Indian floods), so this would rarely show anything for India.
+    Verdict: not added for now; worth a "Copernicus mapped this" link on a matching GDACS flood in a
+    neighbouring country at most.
 
 ## Not usable now
 
