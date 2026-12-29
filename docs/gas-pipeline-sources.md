@@ -55,3 +55,11 @@ Allowed? Checked on globalenergymonitor.org:
 - `robots.txt` (`User-agent: *`) disallows only admin, search, user, core/profiles folders and README files. `/projects/` is not disallowed.
 - GEM has no terms-of-use page (`/terms-of-use/`, `/terms/` and `/about/terms-of-use/` answer 404). The privacy policy covers data GEM collects from visitors and says nothing against automated reading. The site's content licence page is the CC BY 4.0 public licence.
 - So one request per page per month is fine. If GEM later publishes terms that forbid it, remove the workflow step.
+
+## Refineries (source check, 29 Dec 2026; nothing built yet)
+
+Refineries are not in GEM's GGIT or GOIT files. Checked:
+- **data.gov.in** (Government Open Data License – India, already used by this project for CPCB and Agmarknet): Ministry of Petroleum and Natural Gas tables "Refining Capacity of the Refineries in the Country" (Rajya Sabha answer, 24 March 2021), "Refinery-wise Crude Oil Processed from 2014-15 to 2020-21" and "Refinery-wise Production of Petroleum Products from 2014-15 to 2020-21". Official and usable with attribution, but the newest refinery-wise figures are from 2020-21, and the tables have no locations. Reading them through the data.gov.in API needs the project's API key.
+- **Wikidata** (CC0): 19 Indian refineries, 15 with coordinates, no capacities; some are missing (e.g. Koyali/Gujarat, Mangalore MRPL, Chennai CPCL). Usable for locations only, checked by hand.
+- **PPAC** (current refinery capacity list): needs written permission (see above). Not used.
+- So a refineries layer could use data.gov.in for names and capacity (as of 2021, stated on the card) and Wikidata or the refinery town for the position (marked approximate).

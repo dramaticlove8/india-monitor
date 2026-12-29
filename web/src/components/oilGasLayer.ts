@@ -2,6 +2,7 @@ import type { Lang } from '../data/types';
 import { getState } from '../data/states';
 import { esc, safeUrl } from '../lib/html';
 import { pick, t, type StringKey } from '../lib/i18n';
+import { gasFuelName } from './gasRoutesLayer'; // oil & gas pipelines: fuel names
 
 // The "Oil & gas" map layer: India's oil and gas fields as fixed markers,
 // from public/data/oil-gas.json (made by `npm run oilgas` from Global Energy
@@ -179,14 +180,14 @@ function figureRows(list: OilGasFigure[] | undefined, perYear: boolean, lang: La
   }).join('');
 }
 
-const PIPE_FUEL: Record<'gas' | 'oil' | 'ngl', StringKey> = { gas: 'grFuelGas', oil: 'grFuelOil', ngl: 'grFuelNgl' };
+const PIPE_FUEL = gasFuelName; // oil & gas pipelines: fuel names from that layer
 
 /** "Nearest mapped pipeline: …, gas, about 3 km away", with the "not necessarily connected" note. */
 function pipeLine(s: OilGasSite, lang: Lang): string {
   const p = s.nearPipe;
   if (!p) return '';
   const km = p.km < 1 ? t('ogUnder1Km', lang) : t('ogAboutKm', lang).replace('{n}', String(p.km));
-  return `<p class="og-near"><span>${esc(t('ogNearPipe', lang))}</span> <b>${esc(p.name)}</b> · ${esc(t(PIPE_FUEL[p.fuel], lang))} · ${esc(km)}<br><small>${esc(t('ogNearPipeNote', lang))}</small></p>`;
+  return `<p class="og-near"><span>${esc(t('ogNearPipe', lang))}</span> <b>${esc(p.name)}</b> · ${esc(PIPE_FUEL(p.fuel))} · ${esc(km)}<br><small>${esc(t('ogNearPipeNote', lang))}</small></p>`;
 }
 
 /** Production and reserves, when GEM gives them. */

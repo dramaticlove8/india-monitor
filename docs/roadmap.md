@@ -134,6 +134,8 @@ Follows the build plan in the project draft. Tick items as they are done.
   - [x] Live check on india-monitor.pages.dev (28 Dec 2026)
   - [x] Oil and LPG pipelines from GEM's Global Oil Infrastructure Tracker (June 2026, CC BY 4.0): 11 crude oil and 11 LPG lines in the same layer, renamed "Oil & gas pipelines"; colours gas violet, oil orange, LPG yellow; fuel switches in the key
   - [x] Improvements (29 Dec 2026): plain-language capacity, line width by capacity, names along the line, list of all pipelines (find, sort, show on map), terminal cards with their gas pipelines, state route lengths per fuel, search results, data check and GEM release check
+  - [x] Network by year slider and state km by status (29 Dec 2026)
+  - [ ] Refineries: source checked (docs/gas-pipeline-sources.md, "Refineries"); waiting for the owner's choice
   - [ ] Later: refresh when GEM publishes a new release (`node web/scripts/check-gem-release.mjs` tells)
 - [x] Heavy industry layer (owner's choices 28 Dec 2026: steel, cement and chemicals; working, being built and planned)
   - [x] Sources checked (`docs/industry-sources.md`): GEM's steel, cement and chemicals trackers, CC BY 4.0 (from the GEM bundle already downloaded; no new download)
