@@ -1,6 +1,6 @@
 {
  "sample": false,
- "generatedAt": "2026-12-28T16:09:10.152Z",
+ "generatedAt": "2026-12-28T16:26:26.627Z",
  "sources": {
   "fuel": {
    "name": "Petroleum Planning & Analysis Cell (PPAC), Ministry of Petroleum and Natural Gas, Government of India",
@@ -112,7 +112,7 @@
    }
   ],
   "pdfUrl": null,
-  "readAt": "2026-12-28T16:09:10.152Z"
+  "readAt": "2026-12-28T16:26:26.627Z"
  },
  "food": {
   "cities": [
@@ -272,6 +272,7 @@
     }
    }
   ],
-  "readAt": "2026-12-28T16:09:10.152Z"
+  "readAt": "2026-12-28T15:44:02.645Z",
+  "from": "shared"
  }
 }

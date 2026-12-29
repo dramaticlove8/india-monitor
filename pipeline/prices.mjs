@@ -12,7 +12,7 @@
 // Terms and credit: docs/price-sources.md
 //
 //   node pipeline/prices.mjs [--key-file <file>] [--out <file>] [--force]
-//   node pipeline/prices.mjs --offline-pdf <metro.pdf> [--offline-mandi <dir>] [--out <file>]
+//   node pipeline/prices.mjs --offline-pdf <metro.pdf> [--offline-mandi <dir> | --shared <mandi-records.json>] [--out <file>]
 //
 // The data.gov.in key comes ONLY from the DATA_GOV_IN_KEY environment variable (a GitHub
 // Actions secret) or from a --key-file holding a line DATA_GOV_IN_KEY=... (keep it out of git).
@@ -20,8 +20,11 @@
 // Requests are kept small, as the sites ask:
 //  - The run is skipped when the last file was made less than MIN_HOURS ago (unless --force).
 //  - PPAC: one page read; the PDF (about 3 MB) is downloaded only when its link has changed.
-//  - data.gov.in: one filtered request per city district (state + district, at most 200 rows);
-//    a city's next district is read only while a vegetable is still missing (4-7 requests).
+//  - data.gov.in: first the farming job's shared raw rows (pipeline/.cache/mandi-records.json,
+//    written by pipeline/farming.mjs just before this job, onion/tomato/potato included): no
+//    request of our own. Only when that file is missing, older than 7 hours, or lacks one of the
+//    three: one filtered request per city district (state + district, at most 200 rows), a city's
+//    next district only while a vegetable is still missing (4-7 requests).
 // If one source fails, its last values are kept (with their own dates) and the other is still updated.
 
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
@@ -37,6 +40,10 @@ const RESOURCE = '9ef84268-d588-465a-a308-a864a43d0070';
 const API = `https://api.data.gov.in/resource/${RESOURCE}`;
 const USER_AGENT = 'IndiaMonitor-prices/0.1 (+https://github.com/dramaticlove8/india-monitor)';
 const GAP_MS = 1500;
+/** The farming job's saved raw rows of the same dataset (see sharedRows). */
+const SHARED_FILE = new URL('pipeline/.cache/mandi-records.json', ROOT);
+/** Shared rows older than this are not used (the farming job reads every 6 hours). */
+const SHARED_MAX_HOURS = 7;
 
 const args = process.argv.slice(2);
 const opt = (name) => {
@@ -207,7 +214,49 @@ function pickFoods(city, records) {
   return out;
 }
 
+/**
+ * The farming job's shared raw rows (pipeline/farming.mjs writes pipeline/.cache/mandi-records.json
+ * just before this job runs, from the same dataset, onion, tomato and potato included). Used when it
+ * is fresh and onion, tomato and potato were all read; otherwise null and we ask data.gov.in ourselves.
+ */
+function sharedRows() {
+  const f = opt('--shared') ?? SHARED_FILE;
+  let d;
+  try {
+    d = readJson(f);
+  } catch (err) {
+    console.log(`Shared mandi rows unreadable (${err.message}): asking data.gov.in.`);
+    return null;
+  }
+  if (!d || !Array.isArray(d.records) || !d.readAt) {
+    console.log('No shared mandi rows from the farming job: asking data.gov.in.');
+    return null;
+  }
+  const hours = (now - Date.parse(d.readAt)) / 3600e3;
+  if (!(hours >= 0 && hours < SHARED_MAX_HOURS)) {
+    console.log(`Shared mandi rows are ${hours.toFixed(1)} h old: asking data.gov.in.`);
+    return null;
+  }
+  const missed = FOODS.filter(([id]) => (d.failed ?? []).includes(id)).map(([id]) => id);
+  if (missed.length) {
+    console.log(`The farming job could not read ${missed.join(', ')}: asking data.gov.in.`);
+    return null;
+  }
+  console.log(`Using the farming job's shared mandi rows (${d.records.length} rows, read ${d.readAt}).`);
+  return d;
+}
+
 async function readFood() {
+  // 1. The farming job's shared rows: no request of our own.
+  const shared = offlineMandi ? null : sharedRows();
+  if (shared) {
+    const cities = CITIES.map((c) => {
+      const rows = shared.records.filter((r) => String(r.state).trim() === c.state);
+      return { id: c.id, items: pickFoods(c, rows) };
+    });
+    return { cities, readAt: shared.readAt, from: 'shared' };
+  }
+  // 2. Our own small filtered requests.
   const key = offlineMandi ? null : apiKey();
   if (!offlineMandi && !key) throw new Error('DATA_GOV_IN_KEY is not set: food prices not read');
   const cities = [];
@@ -234,7 +283,7 @@ async function readFood() {
     }
     cities.push({ id: c.id, items: pickFoods(c, records) });
   }
-  return { cities, readAt: new Date(now).toISOString() };
+  return { cities, readAt: new Date(now).toISOString(), from: offlineMandi ? 'offline' : 'own' };
 }
 
 /** Keeps last run's food item when a mandi did not report today (and it is not too old). */
