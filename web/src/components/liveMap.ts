@@ -14,7 +14,7 @@ import { internetLayer } from './internetLayer';
 import { governmentLayer, governmentShell } from './governmentLayer'; // government updates layer
 import { MAP_LAYERS, bindLayersControl, layerOn, layersControl } from './mapLayers';
 import {
-  BADGE, activeWarnings, badgeSvg, badgeWidth, isStale, levelRank, loadWeather, mapControl, rainBand, tempStep, topLevel, windArrow, windBand, type WxView, warnLegend, warnPop,
+  BADGE, activeWarnings, badgeSvg, badgeWidth, isStale, levelRank, loadWeather, airportsHtml, mapControl, rainBand, tempStep, topLevel, windArrow, windBand, type WxView, warnLegend, warnPop,
   warnSourceLine, warnTip,
   wxLegend, wxPop, wxSourceLine, wxTip,
 } from './weatherLayer';
@@ -154,6 +154,7 @@ export function liveMapShell(data: AppData, lang: Lang): string {
         <div class="livemap__wxwarn" hidden></div>
         ${wxLegend(lang)}
         <div class="livemap__wxrain" hidden></div>
+        <div class="livemap__wxairbox"></div>
         <p class="livemap__wxsrc"></p>
       </div>
       <div class="livemap__wx livemap__ports" hidden>
@@ -517,13 +518,13 @@ export async function mountLiveMap(
     const index = new Map(dist.labels.map(([name, st], i) => [`${st}|${name}`, i]));
     const items: CityWeather[] = [];
     const shapes: { f: Feature<Geometry>; c: CityWeather }[] = [];
-    for (const [st, name, tempC, minC, maxC, condition, rainMm, humidity, windKph, windDir, rain24Mm, days, feelsC, hourly, windDeg] of d.districts) {
+    for (const [st, name, tempC, minC, maxC, condition, rainMm, humidity, windKph, windDir, rain24Mm, days, feelsC, hourly, windDeg, uv] of d.districts) {
       const i = index.get(`${st}|${name}`);
       if (i === undefined) continue;
       const [, , lon, lat] = dist.labels[i];
       const state = getState(st);
       const c: CityWeather = {
-        name: { en: name, hi: name }, lat, lon, tier: 3, tempC, minC, maxC, condition, rainMm, humidity, windKph, windDir, rain24Mm, days, feelsC, hourly, windDeg,
+        name: { en: name, hi: name }, lat, lon, tier: 3, tempC, minC, maxC, condition, rainMm, humidity, windKph, windDir, rain24Mm, days, feelsC, hourly, windDeg, uv,
         place: `${t('wxDistrictOf', lang)} · ${state ? pick(state.name, lang) : st}`,
       };
       items.push(c);
@@ -609,6 +610,7 @@ export async function mountLiveMap(
           }))
           .sort((a, b) => a.c.tier - b.c.tier); // capitals get room first
         section.querySelector('.livemap__wxsrc')!.innerHTML = wxSourceLine(d, lang);
+        section.querySelector('.livemap__wxairbox')!.innerHTML = airportsHtml(d, lang);
         drawWxViews();
         drawWarnings();
         scheduleUpdate();

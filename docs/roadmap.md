@@ -60,6 +60,8 @@ Follows the build plan in the project draft. Tick items as they are done.
   - [x] Public GitHub repo created (github.com/dramaticlove8/india-monitor, AGPL-3.0) and first live MET Norway run (27 Dec 2026, 9:43 pm IST): city and district weather is real, SAMPLE removed
   - [x] 3-day outlook in every city and district card (today, tomorrow, day after: high/low, total rain, sky) and a rain map switch (districts coloured by rain expected in the next 24 hours, in IMD's rainfall categories); both worked out by us from the same MET Norway forecast, no new source
   - [x] "Feels like" (NWS heat index / wind chill), 24-hour chart in cards, temperature map (highs / lows) and wind arrows; same MET Norway forecast, no new source
+  - [x] Sunrise / sunset (NOAA formulas), peak UV index (MET Norway complete forecast) and airport visibility (METAR, NOAA Aviation Weather Center)
+  - [ ] Blocked: IMD district rainfall vs normal, monsoon line and lightning nowcasts need IMD API approval (registration + IP whitelisting; GitHub runners have no fixed IP); satellite cloud pictures need MOSDAC (SAC/ISRO) to confirm reuse
   - [x] Free schedule on GitHub Actions: warnings every 30 min, weather every 3 h, data kept on the `data` branch
   - [x] Live test site, public by the owner's choice: https://india-monitor.pages.dev (redeployed after every scheduled run). Safety for the test phase: SAMPLE alerts never shown, a "Test version" strip, and search engines asked not to list it (noindex meta + `_headers`)
   - [ ] Before launch or sharing: check map boundaries against Survey of India, more news sources, then remove noindex

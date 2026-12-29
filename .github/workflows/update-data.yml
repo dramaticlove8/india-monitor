@@ -1,5 +1,7 @@
 # Keeps the site's data fresh, for free, on GitHub's servers.
 #   - Official weather warnings (SACHET):  every 30 minutes
+#   - Airport visibility (METAR via NOAA's Aviation Weather Center, US Government data):
+#     with the warnings, every 30 minutes; one request for all airports
 #   - City and district weather (MET Norway): every 3 hours (MET Norway updates India
 #     forecasts every 6 hours and asks for no repeat request within 3 hours)
 #   - News (BBC News, BBC News Hindi, RBI press releases): on every run, so every
@@ -227,6 +229,11 @@ jobs:
         if: steps.what.outputs.job == 'warnings' || steps.what.outputs.job == 'both'
         continue-on-error: true # a SACHET outage must not stop the weather update or the site
         run: node pipeline/weather-warnings.mjs
+
+      - name: Airport visibility (METAR, NOAA Aviation Weather Center)
+        if: steps.what.outputs.job == 'warnings' || steps.what.outputs.job == 'both'
+        continue-on-error: true # an outage must not stop the rest; the last airport list stays
+        run: node pipeline/airport-weather.mjs
 
       - name: City and district weather (MET Norway)
         if: steps.what.outputs.job == 'forecast' || steps.what.outputs.job == 'both'

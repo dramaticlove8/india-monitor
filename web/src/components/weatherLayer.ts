@@ -1,4 +1,4 @@
-import type { CityWeather, DayOutlook, HourStep, IssuedText, Lang, WarningLevel, WeatherCondition, WeatherData, WeatherWarning } from '../data/types';
+import type { AirportReport, AirportWx, CityWeather, DayOutlook, HourStep, IssuedText, Lang, WarningLevel, WeatherCondition, WeatherData, WeatherWarning } from '../data/types';
 import { esc, formatTime, safeUrl } from '../lib/html';
 import { pick, t, type StringKey } from '../lib/i18n';
 
@@ -143,6 +143,45 @@ function outlookHtml(days: (DayOutlook | null)[], dates: string[], lang: Lang): 
   return rows ? `<h4 class="wx3__head">${esc(t('wxOutlook', lang))}</h4><ul class="wx3">${rows}</ul>` : '';
 }
 
+/**
+ * Sunrise and sunset (ms, UTC) for a date and place, with NOAA's solar calculator formulas
+ * (sun's centre 0.833° below the horizon, for refraction and the sun's radius). null near the poles.
+ */
+export function sunTimes(lat: number, lon: number, dayIst: string): { rise: number; set: number } | null {
+  const rad = Math.PI / 180;
+  const noonUtc = Date.parse(`${dayIst}T12:00:00Z`);
+  const jc = (noonUtc / 86400e3 + 2440587.5 - 2451545) / 36525;
+  const L0 = (280.46646 + jc * (36000.76983 + jc * 0.0003032)) % 360;
+  const M = 357.52911 + jc * (35999.05029 - 0.0001537 * jc);
+  const e = 0.016708634 - jc * (0.000042037 + 0.0000001267 * jc);
+  const C = Math.sin(M * rad) * (1.914602 - jc * (0.004817 + 0.000014 * jc)) + Math.sin(2 * M * rad) * (0.019993 - 0.000101 * jc) + Math.sin(3 * M * rad) * 0.000289;
+  const lambda = L0 + C - 0.00569 - 0.00478 * Math.sin((125.04 - 1934.136 * jc) * rad);
+  const eps0 = 23 + (26 + (21.448 - jc * (46.815 + jc * (0.00059 - jc * 0.001813))) / 60) / 60;
+  const eps = eps0 + 0.00256 * Math.cos((125.04 - 1934.136 * jc) * rad);
+  const decl = Math.asin(Math.sin(eps * rad) * Math.sin(lambda * rad));
+  const y = Math.tan((eps / 2) * rad) ** 2;
+  const eqTime = 4 / rad * (y * Math.sin(2 * L0 * rad) - 2 * e * Math.sin(M * rad) + 4 * e * y * Math.sin(M * rad) * Math.cos(2 * L0 * rad)
+    - 0.5 * y * y * Math.sin(4 * L0 * rad) - 1.25 * e * e * Math.sin(2 * M * rad));
+  const cosH = (Math.cos(90.833 * rad) - Math.sin(lat * rad) * Math.sin(decl)) / (Math.cos(lat * rad) * Math.cos(decl));
+  if (cosH < -1 || cosH > 1) return null;
+  const ha = Math.acos(cosH) / rad;
+  const noonMin = 720 - 4 * lon - eqTime; // solar noon, minutes after 00:00 UTC
+  const day0 = Date.parse(`${dayIst}T00:00:00Z`);
+  return { rise: day0 + (noonMin - 4 * ha) * 60e3, set: day0 + (noonMin + 4 * ha) * 60e3 };
+}
+
+const clock = (ms: number, lang: Lang) =>
+  new Intl.DateTimeFormat(lang === 'hi' ? 'hi-IN' : 'en-IN', { hour: 'numeric', minute: '2-digit', hour12: true, timeZone: 'Asia/Kolkata' }).format(new Date(ms));
+
+/** WHO UV index categories. */
+function uvWord(uv: number): StringKey {
+  if (uv < 3) return 'wxUvLow';
+  if (uv < 6) return 'wxUvModerate';
+  if (uv < 8) return 'wxUvHigh';
+  if (uv < 11) return 'wxUvVHigh';
+  return 'wxUvExtreme';
+}
+
 /** An IST hour as "9 pm" / "रात 9 बजे" style text. */
 function hourName(h: number, lang: Lang): string {
   return new Intl.DateTimeFormat(lang === 'hi' ? 'hi-IN' : 'en-IN', { hour: 'numeric', hour12: true, timeZone: 'UTC' })
@@ -192,6 +231,8 @@ export function wxPop(c: CityWeather, data: WeatherData, lang: Lang): string {
     <ul class="pop__wx">
       ${c.feelsC != null && c.feelsC !== c.tempC ? `<li><span>${esc(t('wxFeels', lang))}</span><b>${deg(c.feelsC)}</b></li>` : ''}
       <li><span>${esc(t('wxHighLow', lang))}</span><b>${deg(c.maxC)} / ${deg(c.minC)}</b></li>
+      ${(() => { const s = sunTimes(c.lat, c.lon, istDay(Date.now())); return s ? `<li><span>${esc(t('wxSun', lang))}</span><b>${esc(clock(s.rise, lang))} / ${esc(clock(s.set, lang))}</b></li>` : ''; })()}
+      ${c.uv != null ? `<li><span>${esc(t('wxUv', lang))}</span><b>${c.uv < 1 ? c.uv : Math.round(c.uv)} · ${esc(t(uvWord(c.uv), lang))}</b></li>` : ''}
       <li><span>${esc(t('wxRain6h', lang))}</span><b>${esc(rainText(c.rainMm, lang))}</b></li>
       ${c.rain24Mm != null ? `<li><span>${esc(t('wxRain24h', lang))}</span><b>${esc(rainText(c.rain24Mm, lang))}</b></li>` : ''}
       <li><span>${esc(t('wxHumidity', lang))}</span><b>${Math.round(c.humidity)}%</b></li>
@@ -201,6 +242,7 @@ export function wxPop(c: CityWeather, data: WeatherData, lang: Lang): string {
     ${c.days?.length && data.outlookDays ? outlookHtml(c.days, data.outlookDays, lang) : ''}
     ${isStale(data) ? `<p class="pop__warn">${esc(t('wxOld', lang))}</p>` : ''}
     ${data.highLowNote ? `<p class="pop__note">${esc(data.highLowNote)}</p>` : ''}
+    <p class="pop__note">${esc(t('wxSunNote', lang))}</p>
     <div class="pop__meta">
       <a href="${esc(safeUrl(data.source.url))}" target="_blank" rel="noopener noreferrer">${esc(data.credit ?? data.source.name)} ↗</a>
       <span>${esc(t('updated', lang))} ${esc(formatTime(data.generatedAt, lang))}</span>
@@ -278,6 +320,28 @@ export function mapControl(view: WxView, wind: boolean, lang: Lang): string {
     ${btn('rain', 'wxViewRain')}${btn('high', 'wxViewHigh')}${btn('low', 'wxViewLow')}
     <button type="button" class="livemap__wxrainbtn" data-wxwind aria-pressed="${wind}">${esc(t('wxViewWind', lang))}</button>
     ${key}`;
+}
+
+// ---- airports: visibility now, worst first
+const AIR_WX: Record<AirportWx, StringKey> = {
+  fog: 'wxAirFog', mist: 'wxAirMist', haze: 'wxAirHaze', smoke: 'wxAirSmoke', dust: 'wxAirDust', rain: 'wxAirRain', thunder: 'wxAirThunder', none: 'wxAirClear',
+};
+const visText = (m: number) => (m >= 9999 ? '10+ km' : m >= 1000 ? `${(m / 1000).toFixed(m % 1000 ? 1 : 0)} km` : `${m} m`);
+
+/** A closed list under the map; its summary names the fogged airports (under 1,000 m). */
+export function airportsHtml(data: WeatherData, lang: Lang): string {
+  const list = [...(data.airports ?? [])].sort((a, b) => a.visM - b.visM);
+  if (!list.length || !data.airportsSource) return '';
+  const fog = list.filter((a) => a.visM < 1000);
+  const row = (a: AirportReport) => `<li class="${a.visM < 1000 ? 'is-fog' : ''}" title="${esc(a.raw)}">
+      <span>${esc(pick(a.name, lang))}</span><b>${esc(visText(a.visM))}</b><span class="livemap__airwx">${esc(t(AIR_WX[a.wx], lang))}</span>
+      <span class="livemap__airtime">${esc(clock(Date.parse(a.obs), lang))}</span></li>`;
+  return `<details class="livemap__wxair">
+    <summary>${esc(t('wxAirports', lang))}${fog.length ? ` · <span class="livemap__airfog">${esc(t('wxAirportsFog', lang))} ${fog.map((a) => esc(pick(a.name, lang))).join(', ')}</span>` : ''}</summary>
+    <ul>${list.map(row).join('')}</ul>
+    <p class="livemap__wxhint">${esc(t('wxAirportsNote', lang))}</p>
+    <p class="livemap__wxhint"><a href="${esc(safeUrl(data.airportsSource.url))}" target="_blank" rel="noopener noreferrer">${esc(data.airportsSource.name)} ↗</a>${data.airportsUpdatedAt ? ` · ${esc(t('updated', lang))} ${esc(formatTime(data.airportsUpdatedAt, lang))}` : ''}</p>
+  </details>`;
 }
 
 export function wxSourceLine(data: WeatherData, lang: Lang): string {

@@ -137,6 +137,8 @@ export interface CityWeather {
   hourly?: HourStep[];
   /** Where the wind comes from, degrees (0 = north). */
   windDeg?: number;
+  /** Highest clear-sky UV index in the next 24 hours (MET Norway; not adjusted for cloud). */
+  uv?: number | null;
   /** 3-day outlook for WeatherData.outlookDays (null where the forecast has no hours for that day). */
   days?: (DayOutlook | null)[];
 }
@@ -145,7 +147,7 @@ export interface CityWeather {
 export type DayOutlook = [minC: number, maxC: number, rainMm: number, condition: WeatherCondition];
 
 /** One district's weather: [state code, district name as in india-districts.json, tempC, minC, maxC, condition, rainMm (next 6 h), humidity, windKph, windDir]. */
-export type DistrictWeatherRow = [st: string, district: string, tempC: number, minC: number, maxC: number, condition: WeatherCondition, rainMm: number, humidity: number, windKph: number, windDir: string, rain24Mm?: number, days?: (DayOutlook | null)[], feelsC?: number, hourly?: HourStep[], windDeg?: number];
+export type DistrictWeatherRow = [st: string, district: string, tempC: number, minC: number, maxC: number, condition: WeatherCondition, rainMm: number, humidity: number, windKph: number, windDir: string, rain24Mm?: number, days?: (DayOutlook | null)[], feelsC?: number, hourly?: HourStep[], windDeg?: number, uv?: number | null];
 
 /** [IST hour 0–23, temperature °C, rain in the 3 hours from then, mm] */
 export type HourStep = [hour: number, tempC: number, rainMm: number];
@@ -171,6 +173,25 @@ export interface WeatherData {
   outlookDays?: string[];
   /** Weather for every map district (same source and time as the cities). */
   districts?: DistrictWeatherRow[];
+  /** Visibility now at main airports, from METAR reports (a different source and time). */
+  airports?: AirportReport[];
+  airportsSource?: { name: string; url: string };
+  airportsUpdatedAt?: string;
+}
+
+export type AirportWx = 'fog' | 'mist' | 'haze' | 'smoke' | 'dust' | 'rain' | 'thunder' | 'none';
+export interface AirportReport {
+  id: string;
+  name: Bilingual;
+  /** Visibility, metres (9999 = 10 km or more). */
+  visM: number;
+  wx: AirportWx;
+  /** The METAR weather code as reported, e.g. "BCFG BR". */
+  wxCode: string;
+  /** Time of the report (ISO, UTC). */
+  obs: string;
+  /** The raw METAR. */
+  raw: string;
 }
 
 /** IMD colour code: yellow = be aware, orange = be prepared, red = take action. */

@@ -28,9 +28,10 @@
 
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 
-const API = 'https://api.met.no/weatherapi/locationforecast/2.0/compact';
+// "complete" (not "compact"): same terms, and it carries the clear-sky UV index for the first ~60 hours.
+const API = 'https://api.met.no/weatherapi/locationforecast/2.0/complete';
 const ROOT = new URL('..', import.meta.url);
-const CACHE = new URL('pipeline/.cache/met/', ROOT);
+const CACHE = new URL('pipeline/.cache/met-complete/', ROOT); // own folder: older compact answers lack UV
 const DISTRICTS = new URL('web/public/data/india-districts.json', ROOT);
 const GAP_MS = 250; // at most 4 requests a second
 
@@ -172,6 +173,13 @@ function hourly(series, fromMs) {
   return out;
 }
 
+/** Highest clear-sky UV index in the next 24 hours (complete forecast only), or undefined. */
+function uvPeak(series, fromMs) {
+  const v = series.filter((e) => Date.parse(e.time) >= fromMs && Date.parse(e.time) < fromMs + 24 * 3600e3)
+    .map((e) => e.data.instant.details.ultraviolet_index_clear_sky).filter((x) => typeof x === 'number');
+  return v.length ? r1(Math.max(...v)) : undefined;
+}
+
 /** Which 3 days the outlook covers: today unless less than 3 hours of it are left. */
 function outlookDays(now) {
   const today = istDay(now);
@@ -207,6 +215,7 @@ function summarise(body) {
     feelsC: Math.round(feelsLike(d.air_temperature, d.relative_humidity, d.wind_speed * 3.6)),
     hourly: hourly(series, Date.parse(cur.time)),
     windDeg: Math.round(d.wind_from_direction),
+    uv: uvPeak(series, Date.parse(cur.time)),
   };
 }
 let DAYS = outlookDays(NOW);
@@ -241,7 +250,7 @@ for (const c of data.cities) {
 const rows = [];
 for (const [name, st, lon, lat] of districts.labels) {
   const w = await get(lat, lon, `${name}, ${st}`);
-  if (w) rows.push([st, name, w.tempC, w.minC, w.maxC, w.condition, w.rainMm, w.humidity, w.windKph, w.windDir, w.rain24Mm, w.days, w.feelsC, w.hourly, w.windDeg]);
+  if (w) rows.push([st, name, w.tempC, w.minC, w.maxC, w.condition, w.rainMm, w.humidity, w.windKph, w.windDir, w.rain24Mm, w.days, w.feelsC, w.hourly, w.windDeg, w.uv ?? null]);
 }
 
 if (cities.length === 0 && rows.length === 0) {
@@ -277,8 +286,8 @@ data.districts = rows;
 data._note = 'Weather for city badges and every map district, from MET Norway (pipeline/weather-forecast.mjs); do not edit by hand. '
   + 'cities: tempC now, minC/maxC = next 24 h low/high (worked out by us), condition (clear | partly | cloudy | haze | fog | rain | thunder | snow), rainMm = rain expected in the next 6 hours, humidity %, windKph, windDir (where the wind comes from). '
   + 'rain24Mm = rain expected in the next 24 hours; days = 3-day outlook for the dates in outlookDays (IST), each [minC, maxC, rainMm, condition] or null (worked out by us). '
-  + 'feelsC = feels-like °C (NWS heat index when hot and humid, wind chill when cold and windy, else tempC; worked out by us); hourly = next 24 h in 3-hour steps, each [IST hour, tempC, rain mm in those 3 h]; windDeg = where the wind comes from, degrees. '
-  + 'districts: [state, district, tempC, minC, maxC, condition, rainMm, humidity, windKph, windDir, rain24Mm, days, feelsC, hourly, windDeg]. '
+  + 'feelsC = feels-like °C (NWS heat index when hot and humid, wind chill when cold and windy, else tempC; worked out by us); hourly = next 24 h in 3-hour steps, each [IST hour, tempC, rain mm in those 3 h]; windDeg = where the wind comes from, degrees; uv = highest clear-sky UV index in the next 24 hours (MET Norway; not adjusted for cloud). '
+  + 'districts: [state, district, tempC, minC, maxC, condition, rainMm, humidity, windKph, windDir, rain24Mm, days, feelsC, hourly, windDeg, uv]. '
   + 'warnings: official weather warnings copied exactly as issued (pipeline/weather-warnings.mjs); warningsSample says whether they are SAMPLE.';
 
 const { districts: dRows, ...rest } = data;
