@@ -297,6 +297,8 @@ export function createPricesLayer(o: {
       })
       .then((d) => {
         if (!section.isConnected) return;
+        // Files made before 29 Dec 2026 have no `metro` flag: a city with fuel prices is a metro.
+        for (const c of d.cities) c.metro ??= !!d.fuel?.cities.some((f) => f.id === c.id);
         data = d;
         draw(d);
       })

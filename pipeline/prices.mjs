@@ -116,7 +116,9 @@ const readJson = (f) => (existsSync(f) ? JSON.parse(readFileSync(f, 'utf8')) : n
 const old = readJson(outFile);
 // Skipped only when BOTH sources were read in the last MIN_HOURS (a failed source is tried again next run).
 const fresh = (at) => !!at && now - Date.parse(at) < MIN_HOURS * 3600e3;
-if (!force && !old?.sample && fresh(old?.fuel?.readAt) && fresh(old?.food?.readAt)) {
+// A file in an older layout (other cities, no history) is always rewritten.
+const sameLayout = old?.cities?.length === CITIES.length && !!old?.food?.history;
+if (!force && sameLayout && !old?.sample && fresh(old?.fuel?.readAt) && fresh(old?.food?.readAt)) {
   console.log(`prices.json: both sources read under ${MIN_HOURS} hours ago: nothing to do.`);
   process.exit(0);
 }
