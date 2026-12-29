@@ -154,7 +154,7 @@ Follows the build plan in the project draft. Tick items as they are done.
   - [x] `pipeline/election-results.mjs` (by hand, after each election): seats won by party from ECI's statistical reports, all 31 assemblies
   - [x] Map layer: states shaded by status in one neutral pink (polling, announced, result declared, term ends within 6 months), tags with next poll date or last election year, card with schedule and seats won, table of all assemblies, English and Hindi; no party colours, no "won the state"
   - [ ] Later: re-run `election-results.mjs` after each new assembly result; state page panel
-- [x] Air quality layer (CPCB on data.gov.in, GODL; terms in `docs/air-quality-sources.md`)
+- [x] Air quality layer: done for now (29 Dec 2026). CPCB on data.gov.in, GODL; estimates from CAMS via Open-Meteo; terms in `docs/air-quality-sources.md`. The one open item below (CPCB health statements and bulletin) waits on CPCB's permission.
   - [x] Licence and terms read (GODL: any lawful use, credit required, no endorsement)
   - [x] Job `pipeline/air-quality.mjs`: all stations, AQI = highest pollutant sub-index (needs 3 pollutants incl. PM2.5 or PM10), readings over 6 h dropped; key only from the `DATA_GOV_IN_KEY` secret. First live run 28 Dec 2026 (00:00 IST readings): 547 stations, 525 shown
   - [x] Map: one dot per station in CPCB's official colours and categories, worst reading wins where crowded, key, tap card (AQI, category, main pollutant, each sub-index, time, credit, licence), old readings (over 3 h) marked; English and Hindi
