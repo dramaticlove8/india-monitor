@@ -2,7 +2,7 @@
 
 Which news sources India Monitor uses, and why. Every source's terms were read on its own website (rule 6). A source is used only if its terms allow a free website to show its headlines and links, and only if it allows an automated job to read it. We never get around a block.
 
-Last checked: 27 December 2026.
+Last checked: 29 December 2026.
 
 ## Used now (`pipeline/news.mjs`)
 
@@ -11,13 +11,15 @@ Last checked: 27 December 2026.
 | **BBC News** (India page, English) | https://feeds.bbci.co.uk/news/world/asia/india/rss.xml | Headline and summary exactly as in the feed, credited "BBC News" with a link | A person's non-business website may show the BBC News RSS feed if it is not changed and BBC is credited with a link nearby: https://www.bbc.co.uk/usingthebbc/terms/can-i-use-bbc-content/ . Business use needs BBC's permission. |
 | **BBC News हिंदी** | https://feeds.bbci.co.uk/hindi/rss.xml | Same | Same |
 | **Reserve Bank of India** press releases (official) | https://rbi.org.in/pressreleases_rss.xml | Title and the first sentences of the release, word for word, credited to RBI | "may be reproduced accurately and without modification, subject to appropriate acknowledgement of the RBI as the source": https://www.rbi.org.in/Scripts/Disclaimer.aspx |
+| **PARI**, People's Archive of Rural India (added 29 Dec 2026) | No RSS. The job reads the same public list PARI's own pages load: `https://ruralindiaonline.org/api-proxy/api/articles?…&locale=en` (20 newest, one request). PARI's robots.txt allows all reading. | Title and the strapline exactly as PARI wrote them, in English and in PARI's own Hindi version when there is one; the writers' names as PARI lists them; "PARI" with a link to the story; "CC BY-NC-ND 4.0" with a link to the licence. The state and district come from PARI. | PARI's own stories are under Creative Commons Attribution-NonCommercial-NoDerivatives 4.0: anyone may share them unchanged, not for business, crediting the writers and PARI: https://ruralindiaonline.org/copyrights |
 
 Notes:
 - Stories are shown in the language the source wrote them in. We never translate or rewrite them. In English mode a Hindi story carries an "In Hindi" label, and the other way round.
 - BBC's India and Hindi feeds also carry stories about other countries. The job keeps only India stories.
 - **BBC News Business** (https://feeds.bbci.co.uk/news/business/rss.xml) was tested on 28 Dec 2026: 50 stories over six months, none about India. Not used. Business news comes from the India and Hindi feeds, as topic "business".
 - Most RBI releases are routine (auctions, weekly figures, penalties). The job keeps the notable ones.
-- **If India Monitor ever becomes a business** (for example the paid daily brief in the project draft), BBC's permission is needed first.
+- PARI posts a few stories a week, so its stories are kept for 14 days (the others: 7). Year-end round-ups and pieces PARI files under its Mumbai office get no state or map dot. When PARI has a Hindi version, Hindi mode shows that and English mode the English one: one story, never two.
+- **If India Monitor ever becomes a business** (for example the paid daily brief in the project draft), BBC's permission is needed first, and PARI's too (its licence is non-commercial).
 
 ## Allowed, but not used yet
 
@@ -25,7 +27,10 @@ Notes:
 |---|---|
 | ISRO press releases | No feed and no dates; the newest item was from 2025. |
 | Kerala PRD | Free reuse, but the releases are Malayalam PDFs. |
-| Bihar, Delhi, Jharkhand, West Bengal portals | Free reuse, but no news page found yet. |
+| Bihar, Delhi portals | Free reuse, but no news page with releases (rechecked 29 Dec 2026). |
+| West Bengal portal | Free reuse, but its press release list stops at October 2025. |
+| Jharkhand portal (jharkhand.gov.in) | Free reuse, but its "News Updates" are few and undated. The press office's own site (prdjharkhand.in/iprd) has daily dated releases but says "All Rights Reserved", and the portal's policy does not cover it: needs permission. |
+| Global Voices (India feed) | CC BY 3.0, free to republish with the writer named. Not added: about 2 India items a month, several about other countries, and some partner pieces are under other terms. |
 
 ## Need permission by email first
 
@@ -38,12 +43,15 @@ No copyright policy found (so permission is needed): Madhya Pradesh (has Hindi a
 
 | Source | Reason |
 |---|---|
-| PIB | Its website blocks automated reading (Akamai "Access Denied"). Its feed has only titles and links. |
+| PIB | Its website blocks automated reading (Akamai "Access Denied", rechecked 29 Dec 2026). Its feed has only titles and links. |
 | The Hindu, Indian Express, Hindustan Times (and Live Hindustan, Mint), NDTV, Scroll, The Telegraph, Dainik Bhaskar, Amar Ujala, Dainik Jagran, Onmanorama, OdishaTV | Terms allow personal, non-commercial use only, and most ban automated reading. |
 | Deccan Herald, The Sentinel, ThePrint, Free Press Journal | Block automated visitors (Cloudflare check). |
 | The Tribune, New Indian Express, Assam Tribune, Arunachal Times, Shillong Times, Navhind Times, Greater Kashmir, Deccan Chronicle, The Statesman | No terms of use found, so all rights reserved. Would need permission. |
 | X (Twitter) | No free plan: about $0.005 per post read; its terms forbid other ways of reading. |
 | MyGov | Terms ban bots. |
 | Tamil Nadu DIPR | Press releases are images of paper. |
+| Down To Earth, Gaon Connection, Mongabay India (and Hindi), Citizen Matters | Personal, non-commercial use only, or permission needed first (checked 29 Dec 2026). |
+| IndiaSpend (now ISignal) | Paid subscription; no reuse terms. |
+| Dialogue Earth, Khabar Lahariya | Blocks automated visitors (Cloudflare) / all rights reserved. |
 | Supreme Court | Blocks automated reading. |
 | Times of India, Navbharat Times, Imphal Free Press, Nagaland Post | Not checked (site not reachable from our tools). |

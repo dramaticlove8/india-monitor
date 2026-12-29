@@ -10,6 +10,8 @@ import { getState } from '../data/states';
 import { esc, formatTime, safeUrl } from '../lib/html';
 import { pick, t, topicName } from '../lib/i18n';
 import { countByState } from './indiaMap';
+import { credit } from './storyCard'; // news: writer + licence line
+import { onePerTwin } from '../lib/storyOrder'; // news: one story per twin pair
 import { internetLayer } from './internetLayer';
 import { governmentLayer, governmentShell } from './governmentLayer'; // government updates layer
 import { MAP_LAYERS, bindLayersControl, layerOn, layersControl } from './mapLayers';
@@ -379,7 +381,7 @@ export async function mountLiveMap(
   const path = geoPath(projection);
   const project = (lon: number, lat: number) => projection([lon, lat]) ?? [0, 0];
 
-  const counts = countByState(data.stories);
+  const counts = countByState(onePerTwin(data.stories, lang)); // news: a story in both languages counts once
   const max = Math.max(0, ...counts.values());
   const alerts = activeAlerts(data.alerts);
   const alertStates = new Set(alerts.flatMap((a) => a.states));
@@ -409,7 +411,7 @@ export async function mountLiveMap(
   // Story dots: at the story's place, or the state centre if it has none
   const centres = new Map<string, [number, number]>();
   for (const f of features) centres.set(f.properties.code, path.centroid(f));
-  const dotItems = data.stories
+  const dotItems = onePerTwin(data.stories, lang) // news: one dot for a story in both languages
     .filter((s) => s.place || centres.has(s.state))
     .map((s) => ({ s, xy: s.place ? project(s.place.lon, s.place.lat) : centres.get(s.state)! }));
   // Real stories have no exact place yet, so several in one state share the state centre:
@@ -1709,6 +1711,7 @@ export async function mountLiveMap(
       ${s.confirmed ? '' : `<p class="pop__warn">${esc(t('unconfirmed', lang))}</p>`}
       <div class="pop__meta">
         <a href="${esc(safeUrl(s.source.url))}" target="_blank" rel="noopener noreferrer">${esc(s.source.name)} ↗</a>
+        ${credit(s)}
         <span>${esc(formatTime(s.updatedAt, lang))}</span>
       </div>
       ${st ? `<a class="pop__state" href="#/state/${esc(s.state)}">${esc(t('openState', lang))}: ${esc(pick(st.name, lang))} →</a>` : ''}`;

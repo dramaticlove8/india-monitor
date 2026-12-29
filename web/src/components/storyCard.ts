@@ -37,6 +37,13 @@ const WHATSAPP_ICON =
 
 // Compact row: headline, summary cut to two lines (tap to read all),
 // then one line of state, topic, language, source, time and a WhatsApp icon.
+/** Writers and licence, when the source asks for them to be shown (PARI: CC BY-NC-ND 4.0). */
+export function credit(story: Story): string {
+  const by = story.byline ? `<span class="story__byline"${story.lang ? ` lang="${story.lang}"` : ''}>${esc(story.byline)}</span>` : '';
+  const lic = story.licence ? `<a class="story__licence" href="${esc(safeUrl(story.licence.url))}" target="_blank" rel="noopener noreferrer license" lang="en">${esc(story.licence.name)}</a>` : '';
+  return by + lic;
+}
+
 export function storyCard(story: Story, lang: Lang, opts: { showRank?: boolean; sample?: boolean } = {}): string {
   const url = safeUrl(story.source.url);
   // `lang` on the text so screen readers and fonts use the story's own language.
@@ -55,6 +62,7 @@ export function storyCard(story: Story, lang: Lang, opts: { showRank?: boolean; 
           ${otherLang}
           ${opts.sample ? '<span class="chip chip--sample">SAMPLE</span>' : ''}
           <a class="story__source" href="${esc(url)}" target="_blank" rel="noopener noreferrer">${esc(story.source.name)} ↗</a>
+          ${credit(story)}
           <time datetime="${esc(story.updatedAt)}" title="${esc(t('updated', lang))} ${esc(formatTime(story.updatedAt, lang))}">${esc(shortTime(story.updatedAt, lang))}</time>
           ${story.outlets > 1 ? `<span>${story.outlets} ${esc(t('outlets', lang))}</span>` : ''}
           <a class="share" href="${esc(whatsappLink(story, lang))}" target="_blank" rel="noopener noreferrer" aria-label="${esc(t('share', lang))}" title="${esc(t('share', lang))}">${WHATSAPP_ICON}</a>

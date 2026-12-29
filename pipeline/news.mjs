@@ -3,7 +3,7 @@
 //   node pipeline/news.mjs                      fetch the feeds live and write the file
 //   node pipeline/news.mjs --offline <dir> [--out <file>] [--now <ISO time>]
 //                                               test on feed files already on disk
-//                                               (<dir> holds bbc-india.xml, bbc-hindi.xml, rbi-press.xml)
+//                                               (<dir> holds bbc-india.xml, bbc-hindi.xml, rbi-press.xml, pari.json)
 //
 // Sources (terms checked on each source's own pages, 27 Dec 2026):
 //   - BBC News, India page (English) and BBC News Hindi. BBC lets a non-business website
@@ -14,6 +14,12 @@
 //     "reproduced accurately and without modification" with RBI credited
 //     (rbi.org.in/Scripts/Disclaimer.aspx). We show the title and the first sentences
 //     of the release, word for word.
+//   - PARI, People's Archive of Rural India (checked 29 Dec 2026). PARI's own stories are
+//     under Creative Commons BY-NC-ND 4.0 (ruralindiaonline.org/copyrights): a non-business
+//     site may share them unchanged, crediting the writers and PARI and naming the licence
+//     with a link. Its robots.txt allows all reading. PARI has no RSS feed, so we read the
+//     same public list its own pages load (/api-proxy/api/articles), one request per run.
+//     Each story comes with its village/district/state, and often PARI's own Hindi version.
 // Most other Indian outlets allow personal use only, or block automated reading, so they
 // are not used. See docs/news-sources.md for the full list and what each one says.
 //
@@ -24,8 +30,11 @@
 //      statistics, penalties…).
 //   3. Finds the state from place names in the headline and summary (state names, big
 //      cities, district names). One state → that state; none or several → "national".
+//      When a city or district is named, the map dot goes there instead of the state centre.
+//      PARI gives the state and district itself.
 //   4. Picks a topic from simple word lists.
-//   5. Keeps the last 7 days, newest first, at most 40 stories, and writes stories.json.
+//   5. Keeps the last 7 days (PARI, which posts a few stories a week: 14), newest first,
+//      at most 40 stories, and writes stories.json.
 //      If a feed fails, that source's stories from the last run are kept.
 // Uses only Node 20+ built-ins: no packages.
 
@@ -67,6 +76,24 @@ const SOURCES = [
     name: 'Reserve Bank of India',
     home: 'https://www.rbi.org.in/',
     terms: 'https://www.rbi.org.in/Scripts/Disclaimer.aspx',
+  },
+  {
+    id: 'pari',
+    type: 'pari', // JSON, not RSS; gives the English story and PARI's Hindi version (lang per story)
+    file: 'pari.json',
+    url:
+      'https://ruralindiaonline.org/api-proxy/api/articles?populate[Authors][populate][author_name][fields][0]=Name' +
+      '&populate[location][fields][0]=name&populate[location][fields][1]=district&populate[location][fields][2]=state' +
+      '&populate[localizations][fields][0]=locale&populate[localizations][fields][1]=Title&populate[localizations][fields][2]=Strap' +
+      '&populate[localizations][fields][3]=slug&populate[categories][fields][0]=Title' +
+      '&pagination[page]=1&pagination[pageSize]=20&sort[0]=Original_published_date%3Adesc&locale=en',
+    lang: 'en',
+    kind: 'outlet',
+    keepDays: 14,
+    name: 'PARI',
+    home: 'https://ruralindiaonline.org/',
+    terms: 'https://ruralindiaonline.org/copyrights',
+    licence: { name: 'CC BY-NC-ND 4.0', url: 'https://creativecommons.org/licenses/by-nc-nd/4.0/' },
   },
 ];
 
@@ -134,13 +161,15 @@ function buildPlaces(states) {
   const places = JSON.parse(readFileSync(new URL('web/public/data/places.json', ROOT), 'utf8'));
   const districts = JSON.parse(readFileSync(new URL('web/public/data/india-districts.json', ROOT), 'utf8')).labels; // [name, state, lon, lat]
   const byName = new Map(); // lower-case name → Set of state codes
+  const where = new Map(); // lower-case name → { lat, lon, en, hi } for cities and districts (the map dot goes there)
   // Place names that are also everyday words ("Surat" = face, "Sagar" = sea, "Kota" = quota…).
   const COMMON_WORDS = new Set(['सूरत', 'सागर', 'कोटा', 'मंडी', 'बस्ती', 'धार', 'गया', 'मऊ', 'देश', 'बीड']);
-  const add = (name, code) => {
+  const add = (name, code, spot) => {
     if (!name || name.length < 4 || COMMON_WORDS.has(name.toLowerCase())) return;
     const k = name.toLowerCase();
     if (!byName.has(k)) byName.set(k, new Set());
     byName.get(k).add(code);
+    if (spot && !where.has(k)) where.set(k, { ...spot, code });
   };
   for (const s of states) {
     add(s.en, s.code);
@@ -158,12 +187,13 @@ function buildPlaces(states) {
   };
   for (const [en, hi, lat, lon] of places.cities) {
     const st = nearestState(lat, lon);
-    add(en, st);
-    add(hi, st);
+    add(en, st, { lat, lon, en, hi });
+    add(hi, st, { lat, lon, en, hi });
   }
   // District names: English only, and only names that are not also common words.
   const SKIP = new Set(['mumbai suburban', 'north', 'south', 'east', 'west', 'central', 'city', 'rural', 'urban', 'nicobar']);
-  for (const [name, st] of districts) if (!SKIP.has(name.toLowerCase())) add(name, st);
+  // District names have no Hindi spelling in the file, so the map label stays in English.
+  for (const [name, st, lon, lat] of districts) if (!SKIP.has(name.toLowerCase())) add(name, st, { lat, lon, en: name, hi: name });
   // Common other names.
   const ALIASES = { Bombay: 'MH', Bangalore: 'KA', Calcutta: 'WB', Madras: 'TN', Gurugram: 'HR', Gurgaon: 'HR', Noida: 'UP', 'Greater Noida': 'UP', Ghaziabad: 'UP', Kashmir: 'JK', Manipur: 'MN', Ladakh: 'LA', 'J&K': 'JK', 'बेंगलुरु': 'KA', 'बेंगलुरू': 'KA', 'कश्मीर': 'JK', 'नोएडा': 'UP', 'गुरुग्राम': 'HR', 'यूपी': 'UP', 'एमपी': 'MP', 'बिहार': 'BR' };
   for (const [n, c] of Object.entries(ALIASES)) add(n, c);
@@ -171,6 +201,7 @@ function buildPlaces(states) {
   const list = [...byName.entries()].map(([name, set]) => ({
     name,
     codes: [...set],
+    where: set.size === 1 ? where.get(name) : undefined,
     re: new RegExp(`(^|[^\\p{L}\\p{M}])${escapeRe(name)}(?=$|[^\\p{L}\\p{M}])`, 'iu'),
   }));
   return list.sort((a, b) => b.name.length - a.name.length);
@@ -184,6 +215,7 @@ const ABROAD = /\b(bangladesh|pakistan|nepal|sri lanka|bhutan|myanmar|afghanista
 function findStates(text, places) {
   const hits = new Set();
   findStates.matched = [];
+  findStates.where = null; // the longest city or district name found, if any
   let rest = text;
   for (const p of places) {
     if (!p.re.test(rest)) continue;
@@ -191,6 +223,7 @@ function findStates(text, places) {
     findStates.matched.push(`${p.name}→${p.codes.join('/')}`);
     // A name found in more than one state (Aurangabad, Bilaspur, Hamirpur…) is not used.
     if (p.codes.length === 1) hits.add(p.codes[0]);
+    if (p.where && !findStates.where) findStates.where = p.where;
   }
   return [...hits];
 }
@@ -209,7 +242,7 @@ const TOPICS = [
   ['health', /health|hospital|doctor|disease|virus|medicine|पैथ|स्वास्थ्य|अस्पताल|डॉक्टर|बीमारी|वायरस|दवा/i],
   ['environment', /pollution|air quality|climate|forest|wildlife|tiger|प्रदूषण|जलवायु|जंगल|वन्यजीव|बाघ/i],
   ['agriculture', /farmer|farm|crop|agricultur|किसान|खेती|फ़सल|फसल|कृषि/i],
-  ['energy', /power|electricity|energy|coal|solar|petrol|diesel|fuel|बिजली|ऊर्जा|कोयला|सौर|पेट्रोल|डीज़ल/i],
+  ['energy', /\b(power (cut|plant|supply|station|grid)s?|electricity|energy|coal|solar|petrol|diesel|fuels?)\b|बिजली|ऊर्जा|कोयला|सौर|पेट्रोल|डीज़ल/i],
   ['politics', /election|minister|government|parliament|party|bjp|congress|vote|court|police|चुनाव|मंत्री|सरकार|संसद|पार्टी|भाजपा|कांग्रेस|वोट|अदालत|कोर्ट|पुलिस/i],
   ['culture', /film|movie|music|festival|temple|art|book|culture|meme|फ़िल्म|फिल्म|संगीत|त्योहार|मंदिर|कला|किताब|संस्कृति/i],
 ];
@@ -233,25 +266,71 @@ async function getFeed(source) {
     const f = new URL(source.file, toUrl(offlineDir.endsWith('/') || offlineDir.endsWith('\\') ? offlineDir : `${offlineDir}/`));
     return readFileSync(f, 'utf8');
   }
-  const res = await fetch(source.url, { headers: { 'User-Agent': USER_AGENT, Accept: 'application/rss+xml, application/xml, text/xml' }, signal: AbortSignal.timeout(30000) });
+  const accept = source.type === 'pari' ? 'application/json' : 'application/rss+xml, application/xml, text/xml';
+  const res = await fetch(source.url, { headers: { 'User-Agent': USER_AGENT, Accept: accept }, signal: AbortSignal.timeout(30000) });
   if (!res.ok) throw new Error(`HTTP ${res.status}`);
   return res.text();
+}
+
+// ---------- PARI (JSON list of articles, Strapi format)
+
+const norm = (s) => String(s ?? '').toLowerCase().replace(/&/g, ' and ').replace(/[^a-z]/g, '');
+/** PARI's state name → our code ("Jharkand", "National Capital Territory of Delhi"… included). */
+function pariStateCode(name, states) {
+  const ALIAS = { jharkand: 'JH', nationalcapitalterritoryofdelhi: 'DL', nctofdelhi: 'DL', newdelhi: 'DL', orissa: 'OD', pondicherry: 'PY', jammukashmir: 'JK', andamanandnicobar: 'AN', dadraandnagarhaveli: 'DH', damananddiu: 'DH' };
+  const n = norm(name);
+  return states.find((s) => norm(s.en) === n)?.code ?? ALIAS[n] ?? null;
+}
+/** District (or village name, if it is a known city) → spot for the map dot, inside that state only. */
+function pariSpot(loc, code, places) {
+  for (const name of [loc?.district, loc?.name]) {
+    const p = name && places.find((x) => x.where && x.codes.length === 1 && x.codes[0] === code && norm(x.name) === norm(name));
+    if (p) return p.where;
+  }
+  return null;
+}
+/** Year-end round-ups ("In 2026: …") are tagged with PARI's Mumbai office, not where the stories are. */
+const ROUNDUP = /^(in \d{4}\b|साल \d{4})/i;
+
+function pariItems(json, states, places) {
+  const out = [];
+  for (const row of json?.data ?? []) {
+    const a = row.attributes ?? row;
+    if (!a?.Title || !a.slug) continue;
+    const loc = a.location?.data?.attributes ?? null;
+    // PARI files pieces written at its Mumbai office (round-ups, notes) under Mumbai: no pin for those.
+    const roundup = ROUNDUP.test(a.Title) || (norm(loc?.name) === 'mumbai' && norm(loc?.district) === 'mumbai');
+    const code = roundup ? null : pariStateCode(loc?.state, states);
+    const spot = code ? pariSpot(loc, code, places) : null;
+    // Each person once, in PARI's order (the same name can be listed for several roles).
+    const names = [...new Set((a.Authors ?? []).map((x) => x.author_name?.data?.attributes?.Name?.trim()).filter(Boolean))];
+    const istDay = a.publishedAt ? new Date(new Date(a.publishedAt).getTime() + 5.5 * 36e5).toISOString().slice(0, 10) : '';
+    const date = a.publishedAt && istDay === a.Original_published_date ? a.publishedAt : `${a.Original_published_date}T00:00:00+05:30`;
+    const cats = (a.categories?.data ?? []).map((c) => c.attributes?.Title ?? '').join(' ');
+    const base = { pubDate: date, state: code, spot, byline: names.join(', '), twin: `pari-${row.id}`, cats };
+    out.push({ ...base, lang: 'en', title: a.Title.trim(), description: (a.Strap ?? '').trim(), link: `https://ruralindiaonline.org/article/${a.slug}` });
+    const hi = (a.localizations?.data ?? []).map((l) => l.attributes ?? l).find((l) => l.locale === 'hi');
+    if (hi?.Title && hi.slug) out.push({ ...base, lang: 'hi', title: hi.Title.trim(), description: (hi.Strap ?? '').trim(), link: `https://ruralindiaonline.org/article/${hi.slug}` });
+  }
+  return out;
 }
 
 // ---------- main
 
 const states = loadStates();
 const places = buildPlaces(states);
-const cutoff = now.getTime() - KEEP_DAYS * 864e5;
+const cutoffFor = (source) => now.getTime() - (source.keepDays ?? KEEP_DAYS) * 864e5;
 const old = existsSync(outFile) ? JSON.parse(readFileSync(outFile, 'utf8')) : null;
 const oldReal = old && !old.sample ? old.stories ?? [] : [];
 
 const stories = [];
 const report = [];
 for (const source of SOURCES) {
+  const cutoff = cutoffFor(source);
   let items;
   try {
-    items = readItems(await getFeed(source));
+    const body = await getFeed(source);
+    items = source.type === 'pari' ? pariItems(JSON.parse(body), states, places) : readItems(body);
   } catch (e) {
     const kept = oldReal.filter((s) => s.sourceId === source.id && new Date(s.updatedAt).getTime() >= cutoff);
     stories.push(...kept);
@@ -272,36 +351,51 @@ for (const source of SOURCES) {
     }
     const summary = source.id === 'rbi' ? firstSentences(it.description) : it.description;
     const text = `${it.title} ${summary}`;
-    const st = source.id === 'rbi' ? [] : findStates(text, places);
-    if (source.id !== 'rbi' && !INDIA.test(text) && st.length === 0) {
+    const pari = source.type === 'pari'; // PARI is about rural India only, and names the state itself
+    const st = source.id === 'rbi' ? [] : pari ? (it.state ? [it.state] : []) : findStates(text, places);
+    let spot = pari ? it.spot : source.id === 'rbi' ? null : findStates.where;
+    // "Jammu" inside "Jammu and Kashmir" / "जम्मू-कश्मीर", or "Delhi": that names the state, not a place in it.
+    const stateOf = spot && states.find((x) => x.code === spot.code);
+    if (stateOf && [stateOf.en, stateOf.hi].some((n) => n.toLowerCase().includes(spot.en.toLowerCase()) || n.includes(spot.hi))) spot = null;
+    if (!pari && source.id !== 'rbi' && !INDIA.test(text) && st.length === 0) {
       dropped.abroad++;
       continue;
     }
-    if (source.id !== 'rbi' && ABROAD.test(it.title) && !INDIA.test(it.title) && st.length === 0) {
+    if (!pari && source.id !== 'rbi' && ABROAD.test(it.title) && !INDIA.test(it.title) && st.length === 0) {
       dropped.abroad++;
       continue;
     }
+    const lang = it.lang ?? source.lang;
     const one = (s) => ({ en: s, hi: s }); // one language only: the same text in both slots, `lang` says which
     stories.push({
       id: `${source.id}-${createHash('sha1').update(it.link).digest('hex').slice(0, 10)}`,
       rank: 0,
       state: st.length === 1 ? st[0] : 'national',
-      topic: topicOf(text, source),
+      topic: topicOf(pari ? `${text} ${it.cats}` : text, source),
       headline: one(it.title),
       summary: one(summary),
-      lang: source.lang,
+      lang,
       source: { name: source.name, url: it.link },
+      // Map dot at the city or district, if the story names one in its (single) state.
+      ...(st.length === 1 && spot && spot.code === st[0] ? { place: { name: { en: spot.en, hi: spot.hi }, lat: spot.lat, lon: spot.lon } } : {}),
+      ...(it.twin ? { twin: it.twin } : {}),
+      ...(it.byline ? { byline: it.byline } : {}),
+      ...(source.licence ? { licence: source.licence } : {}),
       sourceId: source.id,
       sourceKind: source.kind,
-      ...(args.includes("--debug") && source.id !== "rbi" ? { _matched: findStates.matched } : {}),
+      ...(args.includes("--debug") && source.id !== "rbi" && !pari ? { _matched: findStates.matched } : {}),
       outlets: 1,
       confirmed: true,
       updatedAt: date.toISOString(),
     });
     kept++;
   }
-  report.push(`${source.id}: ${items.length} in feed, kept ${kept} (dropped: ${dropped.old} older than ${KEEP_DAYS} days, ${dropped.abroad} not India, ${dropped.routine} routine)`);
+  report.push(`${source.id}: ${items.length} in feed, kept ${kept} (dropped: ${dropped.old} older than ${source.keepDays ?? KEEP_DAYS} days, ${dropped.abroad} not India, ${dropped.routine} routine)`);
 }
+
+// Both versions of one PARI story get the English version's topic, so they always match.
+const enTopic = new Map(stories.filter((s) => s.twin && s.lang === 'en').map((s) => [s.twin, s.topic]));
+for (const s of stories) if (s.twin && enTopic.has(s.twin)) s.topic = enTopic.get(s.twin);
 
 stories.sort((a, b) => b.updatedAt.localeCompare(a.updatedAt));
 const seen = new Set();
@@ -311,7 +405,7 @@ final.forEach((s, i) => (s.rank = i + 1));
 const out = {
   sample: false,
   generatedAt: now.toISOString(),
-  sources: SOURCES.map(({ id, name, home, terms, kind, lang }) => ({ id, name, url: home, terms, kind, lang })),
+  sources: SOURCES.map(({ id, name, home, terms, kind, lang, licence }) => ({ id, name, url: home, terms, kind, lang, ...(licence ? { licence } : {}) })),
   stories: final,
 };
 writeFileSync(outFile, `${JSON.stringify(out, null, 1)}\n`);

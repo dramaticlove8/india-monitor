@@ -57,6 +57,16 @@ export interface Story {
   sourceKind?: 'official' | 'outlet';
   /** Which feed it came from (see `sources` in stories.json). */
   sourceId?: string;
+  /**
+   * Same key on the English and Hindi versions of one story, both written by the source
+   * itself (PARI publishes its own translations). Pages show only the version in the
+   * page's language when both are there (lib/storyOrder.ts `onePerTwin`).
+   */
+  twin?: string;
+  /** Who wrote it, exactly as the source credits them (PARI's licence asks for this). */
+  byline?: string;
+  /** The licence the source shares it under, shown with a link (e.g. CC BY-NC-ND 4.0). */
+  licence?: { name: string; url: string };
 }
 
 /** A news source listed in stories.json, with the page where its terms were checked. */
@@ -67,6 +77,8 @@ export interface NewsSource {
   terms: string;
   kind: 'official' | 'outlet';
   lang: Lang;
+  /** Set when the source shares its stories under a licence that must be named (PARI). */
+  licence?: { name: string; url: string };
 }
 
 export interface Alert {

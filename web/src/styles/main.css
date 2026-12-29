@@ -372,6 +372,10 @@ a { color: inherit; }
 .story__topic { color: var(--ink-soft); }
 .story__source { color: var(--accent); font-weight: 600; text-decoration: none; }
 .story__source:hover { text-decoration: underline; }
+/* news: writer names and licence, when the source asks for them (PARI) */
+.story__byline { color: var(--muted); }
+.story__licence { color: var(--muted); text-decoration: underline; text-underline-offset: 2px; }
+.pop__meta .story__byline, .pop__meta .story__licence { font-size: inherit; }
 .share {
   margin-left: auto; flex: none; width: 32px; height: 32px; border-radius: 50%;
   display: inline-grid; place-items: center;
