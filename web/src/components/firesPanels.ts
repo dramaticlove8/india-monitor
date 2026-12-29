@@ -6,7 +6,7 @@
 import type { Lang } from '../data/types';
 import { esc, formatTime } from '../lib/html';
 import { t } from '../lib/i18n';
-import { HOUR, STRENGTH_KEY, ago, link, loadFires, stateName, strength, type FiresData } from './firesLayer';
+import { HOUR, STRENGTH_KEY, ago, link, loadFires, parkName, stateName, strength, type FiresData } from './firesLayer';
 
 interface FiresHistory {
   sample?: boolean;
@@ -22,6 +22,38 @@ function loadHistory(): Promise<FiresHistory | null> {
     .then((r) => (r.ok ? (r.json() as Promise<FiresHistory>) : null))
     .catch(() => null);
   return historyPromise;
+}
+
+interface FsiCounts {
+  source: { name: string; url: string };
+  seasons: string[];
+  /** state code → detections per season (null = not given) */
+  states: Record<string, (number | null)[]>;
+}
+let fsiPromise: Promise<FsiCounts | null> | null = null;
+/** Forest Survey of India yearly counts (fires-fsi.json, from two Rajya Sabha answers). */
+function loadFsi(): Promise<FsiCounts | null> {
+  fsiPromise ??= fetch('./data/fires-fsi.json')
+    .then((r) => (r.ok ? (r.json() as Promise<FsiCounts>) : null))
+    .catch(() => null);
+  return fsiPromise;
+}
+
+/** Forest fires per fire season (Nov–June) for one state, as small bars; '' when the state has none. */
+function fsiBlock(f: FsiCounts | null, code: string, lang: Lang): string {
+  const v = f?.states[code];
+  if (!f || !v || !v.some((x) => (x ?? 0) > 0)) return '';
+  const rows = f.seasons.map((s, i) => [s, v[i]] as const).filter(([, n]) => n != null) as [string, number][];
+  const max = Math.max(...rows.map(([, n]) => n), 1);
+  return `<div class="fi-fsi">
+      <p class="fi-ch__title">${esc(t('fiFsiTitle', lang))}</p>
+      <ul class="fi-fsi__list">${rows
+        .map(
+          ([s, n]) => `<li><span>${esc(s)}</span><span class="fi-sd__bar" aria-hidden="true"><i style="width:${Math.max(2, Math.round((n / max) * 100))}%"></i></span><b>${fmt(n)}</b></li>`,
+        )
+        .join('')}</ul>
+      <p class="sdash__note">${esc(t('fiFsiNote', lang))} ${link(f.source.url, t('fiFsiCredit', lang))}</p>
+    </div>`;
 }
 
 const DAY = 86400_000;
@@ -274,14 +306,25 @@ export function fillFiresStateDash(root: HTMLElement, lang: Lang): void {
   const panel = root.querySelector<HTMLElement>('[data-sd-fi]');
   const code = root.querySelector<HTMLElement>('[data-state-dash]')?.dataset.stateDash;
   if (!panel || !code) return;
-  Promise.all([loadFires(), loadHistory()])
-    .then(([d, h]) => {
+  Promise.all([loadFires(), loadHistory(), loadFsi()])
+    .then(([d, h, fsi]) => {
       if (!panel.isConnected) return;
       const mine = new Map(d.districts.filter((r) => r[0] === code).map((r) => [r[2], r]));
+      const fsiHtml = fsiBlock(fsi, code, lang);
+      // Fires inside parks in this state (last 48 h), busiest first.
+      const inPark = new Map<number, number>();
+      for (const p of d.points) if (p[10] === 1 && p[9] != null && p[9] >= 0 && mine.has(p[7])) inPark.set(p[9], (inPark.get(p[9]) ?? 0) + 1);
+      const parksHtml = inPark.size && d.parks
+        ? `<p class="sdash__note fi-sd__parks"><b>${esc(t('fiSdParks', lang))}:</b> ${[...inPark]
+            .sort((a, b) => b[1] - a[1])
+            .slice(0, 4)
+            .map(([i, n]) => `${esc(parkName(d.parks![i][0], d.parks![i][1], lang))} ${fmt(n)}`)
+            .join(' · ')}</p>`
+        : '';
       const week = h ? lastWeek(h, [code]) : null;
       const weekAny = week?.some((b) => b.open + b.ind > 0);
       const season = h && SEASON_PAGES.has(code) ? seasonBlock(h, lang) : '';
-      if (!mine.size && !weekAny && !season) return; // nothing to show: the panel stays hidden
+      if (!mine.size && !weekAny && !season && !fsiHtml) return; // nothing to show: the panel stays hidden
       const { byState, byDistrict } = countFires(d);
       const c = byState.get(code);
       const top = [...mine.values()].sort((a, b) => b[3] - a[3] || b[4] - a[4]).slice(0, 6);
@@ -301,6 +344,7 @@ export function fillFiresStateDash(root: HTMLElement, lang: Lang): void {
       const now48 = mine.size
         ? `<p class="fi-sd__trend"><span>${esc(t('fiSdLast24', lang))}: <b>${fmt(c?.recent ?? 0)}</b></span><span>${esc(t('fiSdBefore', lang))}: <b>${fmt(c?.before ?? 0)}</b></span>${trendHtml(c?.recent ?? 0, c?.before ?? 0, lang)}</p>
           ${c?.totalInd ? `<p class="sdash__note">${esc(t('fiSdInd', lang).replace('{n}', fmt(c.totalInd)))}</p>` : ''}
+          ${parksHtml}
           <ul class="fi-sd__list">${top.map(row).join('')}</ul>
           ${rest > 0 ? `<p class="sdash__note">${esc(t('fiSdRest', lang).replace('{n}', String(rest)))}</p>` : ''}`
         : `<p class="sdash__note">${esc(t('fiNone', lang))}</p>`;
@@ -308,14 +352,87 @@ export function fillFiresStateDash(root: HTMLElement, lang: Lang): void {
         <header class="panel__head"><h2 id="sd-fi">${esc(t('fiSdTitle', lang))}</h2>
           <span class="wpanel__count">${d.sample ? '<span class="badge-sample">SAMPLE</span> ' : ''}${fmt(total)}</span></header>
         <div class="panel__body fi-sd">
-          ${now48}
-          ${weekAny ? `<p class="fi-ch__title">${esc(t('fiWeekState', lang))}</p>${barChart(week!, t('fiWeekState', lang))}${chartKey(lang, !!h?.sample)}` : ''}
-          ${season}
+          <div class="fi-sd__a">${now48}</div>
+          <div class="fi-sd__b">
+            ${weekAny ? `<p class="fi-ch__title">${esc(t('fiWeekState', lang))}</p>${barChart(week!, t('fiWeekState', lang))}${chartKey(lang, !!h?.sample)}` : ''}
+            ${season}
+            ${fsiHtml}
+          </div>
           <p class="sdash__note">${esc(t('fiSdNote', lang))}</p>
           <p class="sdash__src">${link(d.source.url, t('fiCredit', lang))} · ${esc(t('updated', lang))} ${esc(formatTime(d.generatedAt, lang))}</p>
-          <button type="button" class="wpanel__map" data-action="show-fires">${esc(t('fiSdMap', lang))} →</button>
+          <button type="button" class="wpanel__map" data-action="show-fires" data-state="${esc(code ?? '')}">${esc(t('fiSdMap', lang))} →</button>
         </div>`;
       panel.hidden = false;
     })
     .catch((err) => console.error(err));
+}
+
+// ---------- status bar: "big fire" ----------
+//
+// One line in the status bar only when many strong fires burn in one place: at least BIG_STRONG
+// VIIRS detections of 20 MW or more, not likely industrial, inside one 0.1° square (about 11 km)
+// in the last 24 hours, from fresh real data. Set from busy past days with
+// pipeline/fires-cluster-check.mjs (29 Dec 2026): on 21 Apr 2026 this marked 3 places (Dhalai,
+// Tripura; Dima Hasao, Assam, twice), on 12 Mar 2026 one (Saiha, Mizoram), on 12 Nov 2025 none.
+// Crop-stubble burning stays far below it (at most 16 strong in a square), although a plain count
+// of all spots would have marked 37 squares on 21 Apr.
+const BIG_STRONG = 30;
+const STRONG_MW = 20;
+const CELL = 0.1;
+
+interface BigFire {
+  strong: number;
+  n: number;
+  st: string;
+  district: string;
+  park?: string;
+}
+export function bigFires(d: FiresData): BigFire[] {
+  if (d.sample || Date.now() - new Date(d.generatedAt).getTime() > 12 * HOUR) return [];
+  const base = new Date(d.timeBase).getTime();
+  const end = new Date(d.generatedAt).getTime();
+  const dist = new Map(d.districts.map((r) => [r[2], r]));
+  const cells = new Map<string, { n: number; strong: number; d: number; parks: Map<number, number> }>();
+  for (const p of d.points) {
+    if (end - (base + p[2] * 60000) > 24 * HOUR || (p[8] ?? -1) >= 0) continue;
+    const k = `${Math.floor(p[0] / CELL)},${Math.floor(p[1] / CELL)}`;
+    const c = cells.get(k) ?? { n: 0, strong: 0, d: p[7], parks: new Map() };
+    c.n++;
+    // VIIRS only: the rule was set on VIIRS data (MODIS pixels are larger, so their FRP is not comparable)
+    if ((p[5] ?? 0) >= STRONG_MW && d.satellites[p[3]]?.instrument === 'VIIRS') c.strong++;
+    if (p[10] === 1 && p[9] != null && p[9] >= 0) c.parks.set(p[9], (c.parks.get(p[9]) ?? 0) + 1);
+    cells.set(k, c);
+  }
+  return [...cells.values()]
+    .filter((c) => c.strong >= BIG_STRONG)
+    .sort((a, b) => b.strong - a.strong)
+    .map((c) => {
+      const r = dist.get(c.d);
+      const top = [...c.parks].sort((a, b) => b[1] - a[1])[0];
+      const park = top && top[1] * 2 >= c.n && d.parks ? d.parks[top[0]] : undefined;
+      return { strong: c.strong, n: c.n, st: r?.[0] ?? '', district: r?.[1] ?? '', park: park ? park[0] : undefined };
+    });
+}
+
+export function fillFiresStatus(root: HTMLElement, lang: Lang): void {
+  const el = root.querySelector<HTMLElement>('[data-stat="fire"]');
+  if (!el) return;
+  loadFires()
+    .then((d) => {
+      if (!el.isConnected) return;
+      const big = bigFires(d);
+      if (!big.length) return;
+      const b = big[0];
+      const where = `${b.park ? `${b.park}, ` : ''}${b.district} (${stateName(b.st, lang)})`;
+      const more = big.length > 1 ? ` ${t('fiBigMore', lang).replace('{n}', String(big.length - 1))}` : '';
+      el.innerHTML = `<button type="button" class="stat__btn" data-action="show-fires" data-state="${esc(b.st)}">
+          <span class="stat__eq stat__fire" aria-hidden="true">●</span>
+          <b>${esc(t('fiBigLine', lang).replace('{n}', fmt(b.strong)))}</b> · <span lang="en">${esc(where)}</span> · ${esc(t('fiBigUntil', lang).replace('{time}', formatTime(d.generatedAt, lang)))}${esc(more)}
+          <span class="stat__go">${esc(t('statusSeeMap', lang))} →</span>
+        </button>`;
+      el.hidden = false;
+    })
+    .catch(() => {
+      /* no fires file: no fire line */
+    });
 }

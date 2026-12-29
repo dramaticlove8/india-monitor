@@ -32,15 +32,19 @@ export interface FiresData {
   total: number;
   truncated: boolean;
   timeBase: string;
-  /** [lat, lon, minutes after timeBase, satellite index, confidence (l/n/h or %), FRP MW or null, 1 = night, district index, site index or -1 (older files: none)] */
-  points: [number, number, number, number, string | number | null, number | null, 0 | 1, number, number?][];
-  /** Known industrial sites next to some points: [name, kind, state code]. Older files: none. */
+  /** [lat, lon, minutes after timeBase, satellite index, confidence (l/n/h or %), FRP MW or null, 1 = night, district index,
+   *  site index or -1, park index or -1, 1 = inside the park (0 = within 2 km)]; older files stop earlier. */
+  points: [number, number, number, number, string | number | null, number | null, 0 | 1, number, number?, number?, (0 | 1)?][];
+  /** Known industrial sites next to some points: [name (may be empty for a kiln), kind, state code]. Older files: none. */
   sites?: [string, SiteKind, string][];
+  /** Parks some points are in or near: [name, kind], from OpenStreetMap. Older files: none. */
+  parks?: [string, ParkKind][];
   /** [state code, district name, district index, detections, highest FRP, latest detection] */
   districts: [string, string, number, number, number, string][];
 }
 
-export type SiteKind = 'steel' | 'cement' | 'chem' | 'coal' | 'gas' | 'bio' | 'mine' | 'oilgas';
+export type SiteKind = 'steel' | 'cement' | 'chem' | 'coal' | 'gas' | 'bio' | 'mine' | 'oilgas' | 'refinery' | 'kiln';
+export type ParkKind = 'np' | 'ws' | 'tr' | 'cr';
 
 interface Fire {
   lat: number;
@@ -53,6 +57,9 @@ interface Fire {
   d: number;
   /** Index in data.sites, or -1. */
   site: number;
+  /** Index in data.parks, or -1; inPark = inside it (else within 2 km). */
+  park: number;
+  inPark: boolean;
   x: number;
   y: number;
 }
@@ -88,7 +95,15 @@ const filtered = () => filt.hours !== 48 || filt.when !== 'all' || !filt.low || 
 export const SITE_KEY: Record<SiteKind, StringKey> = {
   steel: 'fiSiteSteel', cement: 'fiSiteCement', chem: 'fiSiteChem', coal: 'fiSiteCoal',
   gas: 'fiSiteGas', bio: 'fiSiteBio', mine: 'fiSiteMine', oilgas: 'fiSiteOilGas',
+  refinery: 'fiSiteRefinery', kiln: 'fiSiteKiln',
 };
+const OSM_SITES = new Set<SiteKind>(['refinery', 'kiln']);
+export const PARK_KEY: Record<ParkKind, StringKey> = { np: 'fiParkNp', ws: 'fiParkWs', tr: 'fiParkTr', cr: 'fiParkCr' };
+/** "Kanha National Park", or "Pakhal WLS (wildlife sanctuary)" when the name does not say what it is. */
+export function parkName(name: string, kind: ParkKind, lang: Lang): string {
+  const said = /national park|sanctuary|tiger reserve|reserve|wls|\bnp\b/i.test(name);
+  return said ? name : `${name} (${t(PARK_KEY[kind], lang)})`;
+}
 type Strength = 'weak' | 'mid' | 'strong';
 const STRENGTHS: Strength[] = ['weak', 'mid', 'strong'];
 export const STRENGTH_KEY: Record<Strength, StringKey> = { weak: 'fiWeak', mid: 'fiMedium', strong: 'fiStrong' };
@@ -207,9 +222,9 @@ export function createFiresLayer(o: {
     const base = new Date(d.timeBase).getTime();
     const since = now - Math.min(d.windowHours, filt.hours) * HOUR;
     fires = d.points
-      .map(([lat, lon, min, sat, conf, frp, night, di, site]) => {
+      .map(([lat, lon, min, sat, conf, frp, night, di, site, park, inPark]) => {
         const [x, y] = project(lon, lat);
-        return { lat, lon, t: base + min * 60000, sat, conf, frp, night: night === 1, d: di, site: site ?? -1, x, y };
+        return { lat, lon, t: base + min * 60000, sat, conf, frp, night: night === 1, d: di, site: site ?? -1, park: park ?? -1, inPark: inPark === 1, x, y };
       })
       .filter(
         (f) =>
@@ -441,6 +456,7 @@ export function createFiresLayer(o: {
         ${row('fiStrength', f.frp != null ? `${f.frp} ${t('fiMW', lang)} · ${t(STRENGTH_KEY[s], lang)}` : '–')}
         ${row('fiPosition', `${f.lat.toFixed(3)}, ${f.lon.toFixed(3)}`)}
       </ul>
+      ${parkLine(f, d)}
       ${siteLine(f, d)}
       ${list.length > 1 ? `<p class="pop__note">${esc(t('fiNearby', lang).replace('{n}', String(list.length - 1)))}</p>` : ''}
       ${cardEnd(d)}`;
@@ -449,7 +465,16 @@ export function createFiresLayer(o: {
   function siteLine(f: Fire, d: FiresData): string {
     const s = f.site >= 0 ? d.sites?.[f.site] : undefined;
     if (!s) return '';
-    return `<p class="pop__note fi-pop__site"><b>${esc(t('fiLikelyInd', lang))}</b> ${esc(t('fiNextTo', lang).replace('{name}', s[0]).replace('{kind}', t(SITE_KEY[s[1]], lang)))}</p>`;
+    const src = OSM_SITES.has(s[1]) ? 'OpenStreetMap' : 'Global Energy Monitor';
+    const name = s[0] || t('fiUnnamedSite', lang);
+    return `<p class="pop__note fi-pop__site"><b>${esc(t('fiLikelyInd', lang))}</b> ${esc(t('fiNextTo', lang).replace('{name}', name).replace('{kind}', t(SITE_KEY[s[1]], lang)).replace('{src}', src))}</p>`;
+  }
+
+  function parkLine(f: Fire, d: FiresData): string {
+    const p = f.park >= 0 ? d.parks?.[f.park] : undefined;
+    if (!p) return '';
+    const text = t(f.inPark ? 'fiInPark' : 'fiNearPark', lang).replace('{name}', parkName(p[0], p[1], lang));
+    return `<p class="pop__note fi-pop__park"><b>${esc(text)}</b> ${esc(t('fiParkSrc', lang))}</p>`;
   }
 
   function bubbleCard(b: Bubble, d: FiresData): string {

@@ -184,9 +184,12 @@ node pipeline/fires.mjs
 5. If one satellite fails, the others are still used and `satellites[].ok` says which failed. If all fail, the old file is kept.
 
 6. Marks detections next to a known industrial site (`fire-common.mjs`: GEM plants, power plants, coal mines, oil & gas fields from the site's own files) and writes those sites in `sites`.
+   Also marks points inside or within 2 km of a national park, sanctuary or tiger reserve (`parks`, columns `park` and `inPark`), and treats OpenStreetMap refineries and kilns as industrial sites; both from `pipeline/data/fire-places.json` (rebuilt only by hand with `node web/scripts/prepare-fire-places.mjs`, see `web/map-source/fires/SOURCE.md`).
 7. Adds the run's counts to `fires-history.json` (per state per day, IST; skipped when a satellite failed, so days are not counted short).
 
 Runs on every workflow run (every 30 minutes).
+
+**Big-fire rule check (once, by hand):** `node pipeline/fires-cluster-check.mjs` (needs `FIRMS_MAP_KEY`; 6 requests) prints the densest squares of strong detections on three busy past days; it set the status-bar rule in `web/src/components/firesPanels.ts`.
 
 **History backfill (once, by hand):** `node pipeline/fires-backfill.mjs --from 2025-09-01` (needs `FIRMS_MAP_KEY` in your terminal) fills `fires-history.json` for past days, 5 days per request per satellite, about 3 requests a chunk with a pause between.
 

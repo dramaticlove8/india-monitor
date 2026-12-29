@@ -212,7 +212,12 @@ Follows the build plan in the project draft. Tick items as they are done.
   - [x] Map filters: 24/48 h, day/night, low confidence, likely industrial (29 Dec 2026)
   - [x] Home "Fires seen today" panel; daily history file; 7-day charts; stubble-season chart for Punjab and Haryana (29 Dec 2026)
   - [x] History filled from 1 Sep 2025 by `pipeline/fires-backfill.mjs` (run by the user, 29 Dec 2026): 477 days, 1.63 million detections; MODIS had no data for 31 Oct–4 Nov 2026, so those 6 days are gaps
-  - [ ] FSI yearly forest-fire counts by state (data.gov.in, GODL) on state pages: needs a download, with the user's OK. Live FSI alerts have no public feed.
+  - [x] FSI forest fires per season on state pages, from the original Rajya Sabha answers (13 Mar 2025, 24 Dec 2026) (30 Dec 2026). Live FSI alerts have no public feed.
+  - [x] Parks: "inside / within 2 km of" national parks, sanctuaries and tiger reserves (OpenStreetMap outlines, ODbL) in the card and on state pages (30 Dec 2026)
+  - [x] Refineries and kilns from OpenStreetMap count as likely industrial (30 Dec 2026)
+  - [x] "Big fire" status-bar line: 30+ strong VIIRS detections in about 10 km in 24 h, set from busy past days (30 Dec 2026)
+  - [x] "See on the map" from a state page zooms to that state (30 Dec 2026)
+  - [ ] More brick kilns: OSM has about 2,850, far from all; a credible open kiln map would help
 - [x] Business news layer (reads `stories.json`; topic economy/business; done 28 Dec 2026)
   - [x] Tiles with counts on states, "Across India" list under the map, tap card with each headline and its source link
   - [x] BBC News Business feed tested by the news session (28 Dec 2026): no India stories, not added

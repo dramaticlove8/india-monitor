@@ -286,6 +286,25 @@ const PAGES: Record<string, Info> = {
               hi: 'पिछले 48 घंटों में भारत में सैटेलाइट से दिखी आग (NOAA-20/21 पर VIIRS, Aqua पर MODIS)। NASA की खुली डेटा नीति।',
             },
           },
+          // fires layer: parks, refineries and kilns (English only, rule 12)
+          {
+            name: 'OpenStreetMap: parks, refineries and kilns',
+            url: 'https://www.openstreetmap.org/',
+            terms: 'https://www.openstreetmap.org/copyright',
+            what: {
+              en: 'Outlines of national parks, wildlife sanctuaries and tiger reserves (to say a fire is inside or near one), and oil refineries and kilns (heat there counts as likely industrial). © OpenStreetMap contributors, ODbL 1.0. Plants, power stations, mines and oil fields come from Global Energy Monitor (CC BY 4.0), credited in their own layers.',
+              hi: 'Outlines of national parks, wildlife sanctuaries and tiger reserves (to say a fire is inside or near one), and oil refineries and kilns (heat there counts as likely industrial). © OpenStreetMap contributors, ODbL 1.0. Plants, power stations, mines and oil fields come from Global Energy Monitor (CC BY 4.0), credited in their own layers.',
+            },
+          },
+          // fires layer: Forest Survey of India yearly counts (English only, rule 12)
+          {
+            name: 'Forest Survey of India, via Rajya Sabha answers',
+            url: 'https://sansad.in/rs/questions/questions-and-answers',
+            what: {
+              en: 'Forest fires per fire season and state on state pages, from the Ministry of Environment’s answers to Rajya Sabha Unstarred Question 1640 (13 Mar 2025) and 559 (24 Dec 2026).',
+              hi: 'Forest fires per fire season and state on state pages, from the Ministry of Environment’s answers to Rajya Sabha Unstarred Question 1640 (13 Mar 2025) and 559 (24 Dec 2026).',
+            },
+          },
         ],
         paragraphs: [
           {

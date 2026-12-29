@@ -34,3 +34,5 @@ web/map-source/gem/coal/
 web/map-source/rail/raw/
 # OpenStreetMap road download (about 130 MB; only the light web/public/data/roads.json is kept)
 web/map-source/roads/raw/
+# Fires layer: raw OpenStreetMap parks, refineries and kilns (about 18 MB; only pipeline/data/fire-places.json is kept)
+web/map-source/fires/raw/

@@ -350,6 +350,12 @@ function labelSvg(l: Label): string {
 
 // ---------- drawing ----------
 
+// Fires state panel "See on the map" (firesPanels.ts): zoom onto this state the next time the map mounts.
+let pendingState: string | null = null;
+export function focusStateOnNextMap(code: string): void {
+  pendingState = code;
+}
+
 export async function mountLiveMap(
   section: HTMLElement,
   data: AppData,
@@ -1429,6 +1435,14 @@ export async function mountLiveMap(
   new ResizeObserver(scheduleUpdate).observe(svgEl);
   applyLayers(section);
   scheduleUpdate();
+  // fires layer: a pending "zoom to this state" from a state page (focusStateOnNextMap)
+  const focusSt = features.find((f) => f.properties.code === pendingState);
+  pendingState = null;
+  if (focusSt) {
+    const [[x0, y0], [x1, y1]] = path.bounds(focusSt);
+    const k = Math.max(1, Math.min(MAX_ZOOM, 0.85 / Math.max((x1 - x0) / W, (y1 - y0) / H)));
+    zb.transform(svg, zoomIdentity.translate(W / 2 - (k * (x0 + x1)) / 2, H / 2 - (k * (y0 + y1)) / 2).scale(k));
+  }
 
   section.querySelector('.livemap__zoom')!.addEventListener('click', (e) => {
     const b = (e.target as HTMLElement).closest<HTMLButtonElement>('[data-zoom]');

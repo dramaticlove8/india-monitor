@@ -102,8 +102,12 @@ export function confidence(v) {
 // layers): industry.json, powerplants.json, coal.json, oil-gas.json. Only operating sites,
 // and only those GEM places exactly (approximate places can be kilometres off).
 // NASA's own "static thermal anomalies" mask is experimental and has no download (Dec 2026).
+// Since 30 Dec 2026 also oil refineries and kilns (mostly brick kilns) mapped on OpenStreetMap
+// (pipeline/data/fire-places.json, ODbL; made by web/scripts/prepare-fire-places.mjs).
 
-const SITE_KM = { steel: 1.5, cement: 1.5, chem: 1.5, coal: 1.5, gas: 1.5, bio: 1.5, mine: 3, oilgas: 3 };
+const SITE_KM = { steel: 1.5, cement: 1.5, chem: 1.5, coal: 1.5, gas: 1.5, bio: 1.5, mine: 3, oilgas: 3, refinery: 3, kiln: 0.7 };
+const PLACES = new URL('pipeline/data/fire-places.json', ROOT);
+const places = existsSync(PLACES) ? JSON.parse(readFileSync(PLACES, 'utf8')) : { parks: [], sites: [] };
 
 function readJson(name) {
   const f = DATA(name);
@@ -124,7 +128,59 @@ export function loadSites() {
     if (m.status === 'operating' && m.accuracy === 'exact') add(m.name, 'mine', m.st, m.lat, m.lon);
   for (const f of readJson('oil-gas.json')?.sites ?? [])
     if (f.status === 'operating' && f.setting !== 'offshore' && f.accuracy !== 'approximate') add(f.name, 'oilgas', '', f.lat, f.lon);
+  for (const [name, kind, lat, lon] of places.sites) add(name, kind, districtOf(lon, lat)?.st ?? '', lat, lon);
   return out;
+}
+
+// ---------- parks: is a fire inside (or within 2 km of) a national park, sanctuary or tiger reserve? ----------
+//
+// Outlines from OpenStreetMap (pipeline/data/fire-places.json, ODbL), simplified to about 200 m.
+// When several overlap (a national park inside a tiger reserve), the smallest one is named.
+
+const NEAR_KM = 2;
+// Outlines are simplified to about 200 m, so "inside" needs the point at least this far in from the edge;
+// closer to the edge it counts as near.
+const EDGE_KM = 0.25;
+const ringArea = (r) => Math.abs(r.reduce((s, [x, y], i) => { const [x2, y2] = r[(i + 1) % r.length]; return s + x * y2 - x2 * y; }, 0)) / 2;
+/** Distance in km from a point to the nearest outline edge (flat-earth, fine at a few km). */
+function edgeKm(rings, lon, lat) {
+  const kx = 111.2 * Math.cos((lat * Math.PI) / 180);
+  let best = Infinity;
+  for (const r of rings)
+    for (let i = 1; i < r.length; i++) {
+      const ax = (r[i - 1][0] - lon) * kx;
+      const ay = (r[i - 1][1] - lat) * 111.2;
+      const bx = (r[i][0] - lon) * kx;
+      const by = (r[i][1] - lat) * 111.2;
+      const dx = bx - ax;
+      const dy = by - ay;
+      const t = Math.max(0, Math.min(1, -(ax * dx + ay * dy) / (dx * dx + dy * dy || 1)));
+      best = Math.min(best, Math.hypot(ax + t * dx, ay + t * dy));
+    }
+  return best;
+}
+
+/** The parks list, and a finder: (lat, lon) → { i, inside } or null. */
+export function parkFinder() {
+  const parks = places.parks.map(([name, kind, bb, rings]) => ({ name, kind, bb, rings, area: rings.reduce((s, r) => s + ringArea(r), 0) }));
+  const pad = NEAR_KM / 100; // degrees, a little more than 2 km
+  return {
+    parks,
+    find(lat, lon) {
+      let best = null;
+      for (let i = 0; i < parks.length; i++) {
+        const p = parks[i];
+        const [x0, y0, x1, y1] = p.bb;
+        if (lon < x0 - pad || lon > x1 + pad || lat < y0 - pad || lat > y1 + pad) continue;
+        const km = edgeKm(p.rings, lon, lat);
+        const inside = inRings(p.rings, lon, lat) && km >= EDGE_KM;
+        if (!inside && km > NEAR_KM && !inRings(p.rings, lon, lat)) continue;
+        // inside beats near; then the smaller area
+        if (!best || (inside && !best.inside) || (inside === best.inside && p.area < parks[best.i].area)) best = { i, inside };
+      }
+      return best;
+    },
+  };
 }
 
 /** Nearest site within its distance, or -1. A 0.1° grid keeps it fast. */

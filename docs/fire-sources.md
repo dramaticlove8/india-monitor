@@ -63,7 +63,17 @@ Instead `pipeline/fire-common.mjs` marks a detection **likely industrial** when 
 | Coal mines (exact place only) | `coal.json` | 3 km |
 | Onshore oil and gas fields (not approximate) | `oil-gas.json` | 3 km |
 
-On 29 Dec 2026 this marked 581 of 3,184 detections (most at coal mines, steel and cement plants; 501 of the 827 night detections). Grey on the map, said in the card ("next to … (coal mine, Global Energy Monitor)"), and left out of the "Fires today" ranking and the history charts' orange bars. It is a hint, not a fact: a real fire can burn next to a plant, and plants missing from GEM (refineries, brick kilns) are not marked.
+On 29 Dec 2026 this marked 581 of 3,184 detections (most at coal mines, steel and cement plants; 501 of the 827 night detections). Grey on the map, said in the card ("next to … (coal mine, Global Energy Monitor)"), and left out of the "Fires today" ranking and the history charts' orange bars. It is a hint, not a fact: a real fire can burn next to a plant, and sites missing from both lists are not marked.
+
+**Since 30 Dec 2026 also from OpenStreetMap** (ODbL 1.0, © OpenStreetMap contributors; one-off download OK'd by the user, see `web/map-source/fires/SOURCE.md`): 42 **oil refineries** (3 km) and 2,849 **kilns**, mostly brick kilns (0.7 km; VIIRS pixels are 375 m). On 29 Dec 2026 they added 6 detections; kilns matter most from January to May. Many of India's brick kilns are not mapped, so many still show as orange. The card says which list a site comes from.
+
+## Parks: inside or near a national park, sanctuary or tiger reserve (30 Dec 2026)
+
+Outlines of 484 named protected areas (87 national parks, 356 wildlife and bird sanctuaries, 40 tiger reserves, 1 conservation reserve) from **OpenStreetMap** (ODbL 1.0, same download), simplified to about 200 m by `web/scripts/prepare-fire-places.mjs` into `pipeline/data/fire-places.json` (806 KB, read only by the fires job; rebuilt only by hand, never by the workflow). A fire counts as **inside** only when it is inside the outline and at least 250 m from its edge; otherwise, within 2 km, it is **near**. When areas overlap, the smallest is named. The card credits OpenStreetMap on every park line. OSM outlines are drawn by volunteers: some are rough and some parks are missing (Ranthambore was not found by name).
+
+## "Big fire" status-bar line (30 Dec 2026)
+
+One line in the status bar only when at least **30 strong detections** (VIIRS, 20 MW or more, not likely industrial) sit inside one 0.1° square (about 11 km) within the last 24 hours of fresh real data. The rule was set from three busy past days (`pipeline/fires-cluster-check.mjs`, run by the user with their key, 29 Dec 2026): 21 Apr 2026 → 3 places (Dhalai, Tripura: 85 strong; Dima Hasao, Assam: 43 and 40), 12 Mar 2026 → 1 (Saiha, Mizoram: 36), 12 Nov 2025 → none. Crop-stubble burning stayed at 16 strong or fewer in any square; a plain count of all spots would have marked 37 squares on 21 Apr. The line says the end time of the 24 hours. On 29 Dec 2026 it would have shown Mon, Nagaland (30 strong of 49, up to 342 MW).
 
 ## Daily history (fires-history.json)
 
@@ -71,4 +81,9 @@ Each run also adds its counts to `fires-history.json`: detections per state per 
 
 ## Forest Survey of India (FSI) fire alerts (checked 29 Dec 2026)
 
-FSI's alerts (fsiforestfire.gov.in) are sent by email and SMS to registered forest staff and are built on the same NASA satellite detections, processed by NRSC. The site is a login portal with **no public feed or API** and no reuse terms we could find, so live FSI alerts are **not used**. FSI's **yearly state counts** of forest fires (2019-20 onwards) are published on data.gov.in under the Government Open Data License – India; they could be added to state pages (not done yet: needs a download, with the user's OK).
+FSI's alerts (fsiforestfire.gov.in) are sent by email and SMS to registered forest staff and are built on the same NASA satellite detections, processed by NRSC. The site is a login portal with **no public feed or API** and no reuse terms we could find, so live FSI alerts are **not used**. FSI's **yearly state counts** of forest fires (2019-20 onwards) are published on data.gov.in under the Government Open Data License – India; data.gov.in's download needs a CAPTCHA and a name, phone and email, so the same tables were taken from the **original Rajya Sabha answers** on sansad.in (Ministry of Environment, Forest and Climate Change; public parliamentary answers, credited on the page):
+
+- Unstarred Question 1640, answered 13 Mar 2025: all 36 states/UTs, fire seasons (Nov–June) 2020-21 to 2023-24. Our totals equal the printed totals (3,45,989; 2,23,333; 2,12,249; 2,03,544).
+- Unstarred Question 559, answered 24 Dec 2026: the 13 Himalayan and north-eastern states, seasons 2021-22 to 2025-26. Every season shared with the first answer matches it.
+
+Stored in `web/public/data/fires-fsi.json` (2 KB) and shown on state pages as bars per season (from 2024-25 only for those 13 states).

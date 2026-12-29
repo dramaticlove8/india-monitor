@@ -83,3 +83,18 @@
 .fi-season { border-top: 1px solid var(--line); margin-top: 0.6rem; padding-top: 0.6rem; }
 .fi-season__title { margin: 0 0 0.4rem; font-size: 0.9rem; }
 .fi-linkbtn { background: none; border: 0; padding: 0; font: inherit; color: var(--accent); cursor: pointer; text-decoration: underline; }
+
+/* Forest Survey of India yearly counts (state pages) */
+.fi-fsi { margin-top: 0.9rem; }
+.fi-fsi__list { list-style: none; margin: 0.3rem 0 0; padding: 0; display: grid; gap: 0.25rem; }
+.fi-fsi__list li { display: grid; grid-template-columns: 4.2rem 1fr auto; align-items: center; gap: 0.5rem; font-size: 0.85rem; font-variant-numeric: tabular-nums; }
+.fi-fsi__list .fi-sd__bar { grid-column: auto; }
+/* status bar "big fire" line (firesPanels.ts) */
+.stat--fire .stat__fire { color: #f97316; }
+/* State page: the fires panel spans both page columns on wide screens (stateDash.ts), so its
+   content splits in two: today's districts on the left, the charts on the right. */
+@media (min-width: 1100px) {
+  .sdash__fi .fi-sd { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 2.5rem; align-items: start; }
+  .sdash__fi .fi-sd > :not(.fi-sd__a):not(.fi-sd__b) { grid-column: 1 / -1; }
+  .sdash__fi .fi-sd__b > :first-child { margin-top: 0; }
+}

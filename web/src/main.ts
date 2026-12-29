@@ -3,7 +3,7 @@ import { go, parseRoute } from './app/router';
 import { setTheme, store } from './app/store';
 import { footer } from './components/footer';
 import { indiaMap } from './components/indiaMap';
-import { mountLiveMap } from './components/liveMap';
+import { focusStateOnNextMap, mountLiveMap } from './components/liveMap';
 import { layerOn } from './components/mapLayers';
 import { fillStatusBar } from './components/statusBar';
 import { fillWarningsPanel } from './components/warningsPanel';
@@ -112,8 +112,10 @@ root.addEventListener('click', (e) => {
     setTimeout(() => root.querySelector('#india-map')?.scrollIntoView({ behavior: 'smooth', block: 'start' }), 80);
   }
   // Fires panel on a state page (firesLayer.ts): "See on the map" → the fires layer.
-  if (target.closest('[data-action="show-fires"]')) {
+  const fiBtn = target.closest<HTMLElement>('[data-action="show-fires"]');
+  if (fiBtn) {
     layerOn.fires = true;
+    if (fiBtn.dataset.state) focusStateOnNextMap(fiBtn.dataset.state); // zoom onto that state
     if (parseRoute().name === 'home') render();
     else go('/');
     setTimeout(() => root.querySelector('#india-map')?.scrollIntoView({ behavior: 'smooth', block: 'start' }), 80);

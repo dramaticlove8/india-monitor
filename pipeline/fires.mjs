@@ -25,7 +25,7 @@
 
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { acqTime, bbox, confidence, districtOf, istDay, loadSites, mergeHistory, parseCsv, readHistory, shapes, siteFinder, writeHistory } from './fire-common.mjs';
+import { acqTime, bbox, confidence, districtOf, istDay, loadSites, mergeHistory, parkFinder, parseCsv, readHistory, shapes, siteFinder, writeHistory } from './fire-common.mjs';
 
 const API = 'https://firms.modaps.eosdis.nasa.gov/api/area/csv';
 const ROOT = new URL('..', import.meta.url);
@@ -81,6 +81,8 @@ async function readSource(src) {
 const sites = loadSites();
 const siteNear = siteFinder(sites);
 const usedSites = new Map(); // site index → index in the output list
+const parkAt = parkFinder(); // national parks, sanctuaries, tiger reserves (OpenStreetMap)
+const usedParks = new Map(); // park index → index in the output list
 const points = [];
 const histDets = [];
 const failed = [];
@@ -124,6 +126,7 @@ for (const [si, src] of SOURCES.entries()) {
       night: (r.daynight ?? '').toUpperCase() === 'N',
       d: d.i,
       site,
+      park: parkAt.find(lat, lon),
     });
     kept++;
   }
@@ -149,6 +152,11 @@ points.sort((a, b) => b.t - a.t);
 const shown = points.slice(0, MAX_POINTS);
 const base = shown.length ? Math.min(...shown.map((p) => p.t)) : now;
 
+function parkIndex(p) {
+  if (!p) return -1;
+  if (!usedParks.has(p.i)) usedParks.set(p.i, usedParks.size);
+  return usedParks.get(p.i);
+}
 function siteIndex(i) {
   if (i < 0) return -1;
   if (!usedSites.has(i)) usedSites.set(i, usedSites.size);
@@ -165,21 +173,27 @@ const out = {
     "NASA FIRMS. We acknowledge the use of data and/or imagery from NASA's Land, Atmosphere Near real-time Capability for Earth observations (LANCE) (https://earthdata.nasa.gov/lance), part of NASA's Earth Science Data and Information System (ESDIS).",
   // Points next to a known industrial site carry its index in `sites` (see fire-common.mjs).
   sites: [],
+  // Points inside or within 2 km of a park carry its index in `parks`: [name, kind] (np national park,
+  // ws wildlife sanctuary, tr tiger reserve, cr conservation reserve), from OpenStreetMap (ODbL).
+  parks: [],
+  parksCredit: '© OpenStreetMap contributors (ODbL)',
   satellites: SOURCES.map((s) => ({ id: s.id, satellite: s.sat, instrument: s.inst, ok: !failed.includes(s.id) })),
   total: points.length,
   truncated: points.length > shown.length,
   // Each point: [lat, lon, minutes after timeBase, satellite index, confidence (l/n/h or %), FRP MW or null, 1 = night, district index]
   timeBase: iso(base),
-  columns: ['lat', 'lon', 'min', 'sat', 'conf', 'frp', 'night', 'district', 'site'],
-  points: shown.map((p) => [p.lat, p.lon, Math.round((p.t - base) / 60000), p.s, p.c, p.frp, p.night ? 1 : 0, p.d, siteIndex(p.site)]),
+  columns: ['lat', 'lon', 'min', 'sat', 'conf', 'frp', 'night', 'district', 'site', 'park', 'inPark'],
+  points: shown.map((p) => [p.lat, p.lon, Math.round((p.t - base) / 60000), p.s, p.c, p.frp, p.night ? 1 : 0, p.d, siteIndex(p.site), parkIndex(p.park), p.park?.inside ? 1 : 0]),
   // Each district: [state code, district name, district index, detections, highest FRP, latest detection]
   districts: [...byDistrict.entries()]
     .sort((a, b) => b[1].n - a[1].n)
     .map(([i, c]) => [shapes[i].st, shapes[i].name, i, c.n, c.frp, iso(c.last)]),
 };
 
-// Each site: [name, kind, state code]; kinds: steel, cement, chem, coal, gas, bio (power plants), mine, oilgas.
+// Each site: [name, kind, state code]; kinds: steel, cement, chem, coal, gas, bio (power plants), mine, oilgas,
+// refinery, kiln (the last two from OpenStreetMap; a kiln may have no name).
 out.sites = [...usedSites.keys()].map((i) => [sites[i].name, sites[i].kind, sites[i].st]);
+out.parks = [...usedParks.keys()].map((i) => [parkAt.parks[i].name, parkAt.parks[i].kind]);
 
 // Daily counts per state (fires-history.json), from every detection fetched (3 UTC days), not only
 // those written. The fetch starts at 00:00 UTC two days ago, so yesterday (IST) is always whole.
@@ -204,6 +218,6 @@ const text = JSON.stringify(out, null, 1)
   .replace(/\[\n\s+([^\[\]{}]*?)\n\s+\]/g, (_, inner) => `[${inner.replace(/,\n\s+/g, ',')}]`);
 writeFileSync(outFile, text + '\n');
 console.log(
-  `${points.length} detections in India (${shown.length} written), ${byDistrict.size} districts, ${points.filter((p) => p.site >= 0).length} next to industrial sites (${sites.length} sites known); ${outside} outside India, ${old} older than 48 h.` +
+  `${points.length} detections in India (${shown.length} written), ${byDistrict.size} districts, ${points.filter((p) => p.site >= 0).length} next to industrial sites (${sites.length} sites known), ${points.filter((p) => p.park?.inside).length} inside parks; ${outside} outside India, ${old} older than 48 h.` +
     (failed.length ? ` Failed: ${failed.join(', ')}.` : ''),
 );
