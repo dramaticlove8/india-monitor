@@ -17,6 +17,7 @@ import { fillFarmingStateDash } from './components/farmingLayer'; // farming pan
 import { fillQuakeStateDash } from './components/quakeLayer'; // earthquakes panel on state pages
 import { fillNetStateDash } from './components/internetLayer'; // internet panel on state pages
 import { fillFiresStateDash, fillFiresToday } from './components/firesPanels'; // fires panels: state pages, home "Fires today"
+import { fillGovSearch, fillGovStateDash } from './components/governmentLayer'; // government updates: state page panel, search results
 import { topBar } from './components/topBar';
 import { loadData } from './data/load';
 import { esc } from './lib/html';
@@ -71,6 +72,8 @@ function render(): void {
   fillFiresStateDash(root, lang); // fires panel on state pages
   fillNetStateDash(root, lang); // internet panel on state pages
   fillFiresToday(root, lang); // fires: home "Fires today" panel
+  fillGovStateDash(root); // government updates panel on state pages
+  if (route.name === 'search') fillGovSearch(root, route.query); // government updates in search results
 
   const mapEl = root.querySelector<HTMLElement>('#india-map');
   if (mapEl) {
@@ -111,6 +114,13 @@ root.addEventListener('click', (e) => {
   // Fires panel on a state page (firesLayer.ts): "See on the map" → the fires layer.
   if (target.closest('[data-action="show-fires"]')) {
     layerOn.fires = true;
+    if (parseRoute().name === 'home') render();
+    else go('/');
+    setTimeout(() => root.querySelector('#india-map')?.scrollIntoView({ behavior: 'smooth', block: 'start' }), 80);
+  }
+  // Government updates panel on a state page (governmentLayer.ts): "Show on the map" → the layer.
+  if (target.closest('[data-action="show-government"]')) {
+    layerOn.government = true;
     if (parseRoute().name === 'home') render();
     else go('/');
     setTimeout(() => root.querySelector('#india-map')?.scrollIntoView({ behavior: 'smooth', block: 'start' }), 80);

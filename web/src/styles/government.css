@@ -43,3 +43,27 @@
 @media (max-width: 600px) {
   .govc { max-height: 9.5rem; }
 }
+
+/* Item type (notifications and announcements; press releases carry no chip) */
+.govc__kind {
+  display: inline-block; margin-right: 0.4rem; padding: 0 0.4rem; border: 1px solid #7e4fa8; border-radius: 999px;
+  font-size: 0.66rem; font-weight: 700; letter-spacing: 0.02em; color: #d8b4fe; vertical-align: 0.1em;
+}
+/* Other language versions of the same release (the source's own labels) */
+.govc__also { display: block; margin-top: 0.1rem; font-size: 0.72rem; color: var(--m-muted); }
+.govc__also a { color: #d8b4fe; text-decoration: none; }
+.govc__also a:hover, .govc__also a:focus-visible { text-decoration: underline; }
+
+/* State page panel and search results */
+.gov-sd .govc { max-height: 22rem; overflow-y: auto; }
+.gov-search-box { margin-top: 1.5rem; }
+.gov-search__state h3 { margin: 0.8rem 0 0.2rem; font-size: 0.95rem; }
+.gov-search__state h3 a { color: inherit; }
+/* On the page (not the dark map card) the list follows the site theme */
+.gov-sd .govc__t, .gov-search .govc__t { color: var(--ink); }
+.gov-sd .govc__t:hover, .gov-search .govc__t:hover, .gov-sd .govc__t:focus-visible, .gov-search .govc__t:focus-visible { color: var(--ink); }
+.gov-sd .govc__day, .gov-search .govc__day, .gov-sd .govc__also, .gov-search .govc__also { color: var(--muted); }
+:root[data-theme="light"] .gov-sd .govc__list li, :root[data-theme="light"] .gov-search .govc__list li { border-left-color: #9333ea; }
+:root[data-theme="light"] .gov-sd .govc__t span, :root[data-theme="light"] .gov-search .govc__t span,
+:root[data-theme="light"] .gov-sd .govc__also a, :root[data-theme="light"] .gov-search .govc__also a { color: #7e22ce; }
+:root[data-theme="light"] .gov-sd .govc__kind, :root[data-theme="light"] .gov-search .govc__kind { color: #7e22ce; border-color: #c084fc; }

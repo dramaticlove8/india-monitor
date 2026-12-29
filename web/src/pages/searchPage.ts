@@ -24,5 +24,7 @@ export function searchPage(data: AppData, query: string, lang: Lang): string {
     <a class="back" href="#/">${esc(t('back', lang))}</a>
     <h1 class="page-head">${esc(t('searchTitle', lang))} “${esc(query)}”</h1>
     ${results.length ? storyList(results, lang, { sample: data.storiesSample }) : `<p class="empty">${esc(t('searchNone', lang))}</p>`}
-    <div data-search-gas="${esc(query)}"></div>`; // oil & gas pipelines layer (filled by fillGasSearch)
+    <div data-search-gas="${esc(query)}"></div>
+    <!-- government updates: matching official releases (filled by governmentLayer.ts fillGovSearch) -->
+    <div class="gov-search-box" data-search-gov hidden></div>`; // oil & gas pipelines layer (filled by fillGasSearch) above
 }

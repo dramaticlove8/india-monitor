@@ -19,7 +19,8 @@
 #   - Forest and farm fires (NASA FIRMS satellite detections, plus fires-history.json daily counts): on every run (3 requests;
 #     FIRMS allows 5000 per 10 minutes). Needs the FIRMS_MAP_KEY secret. Terms: docs/fire-sources.md
 #   - Government updates (state press release lists: Tripura, Meghalaya): every 3 hours
-#     (one page per source). Terms: docs/government-sources.md
+#     (one page per source). Tripura refuses servers outside India, so its rows can also come from
+#     the government-data branch (written by the owner's computer). Terms: docs/government-sources.md
 #   - Power cuts: on hold since 29 Dec 2026. Vidyut PRAVAH refuses requests from GitHub's
 #     machines (outside India), so pipeline/power.mjs is not run. Terms: docs/power-cut-sources.md
 #   - Fuel and food prices (PPAC petrol/diesel PDF; Agmarknet mandi prices on data.gov.in):
@@ -317,7 +318,16 @@ jobs:
       - name: Government updates (Tripura, Meghalaya press releases)
         if: steps.what.outputs.job == 'forecast' || steps.what.outputs.job == 'both'
         continue-on-error: true # a state site outage keeps the last government.json
-        run: node pipeline/government.mjs
+        # Tripura refuses servers outside India: the owner's computer reads it and saves the rows on the
+        # government-data branch (pipeline/government-local.mjs). Used only if the direct read fails.
+        # A named ref, not FETCH_HEAD: later steps still read the data branch from FETCH_HEAD.
+        run: |
+          if git fetch --depth 1 --no-write-fetch-head origin +government-data:refs/remotes/origin/government-data 2>/dev/null \
+            && git show origin/government-data:government-local.json > /tmp/government-local.json 2>/dev/null; then
+            node pipeline/government.mjs --local-in /tmp/government-local.json
+          else
+            node pipeline/government.mjs
+          fi
 
       - name: Methane plumes (UNEP IMEO)
         if: steps.what.outputs.job == 'forecast' || steps.what.outputs.job == 'both'

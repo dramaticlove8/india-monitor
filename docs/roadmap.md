@@ -97,8 +97,15 @@ Follows the build plan in the project draft. Tick items as they are done.
 - [ ] Government updates layer
   - [x] Sources checked (`docs/government-sources.md`): PIB allows reuse but blocks automated readers; Gazette, MyGov not usable; Tripura and Meghalaya allow reuse without asking; most states need emailed permission
   - [x] Job `pipeline/government.mjs` (Tripura + Meghalaya press release lists, page 1, every 3 hours) → `government.json`
-  - [x] Map layer: purple notice icon with count per state (hollow when nothing in 7 days), tap card with exact headlines and links by date, key and source line, English and Hindi
-  - [ ] Later: more states if the owner emails for permission (Madhya Pradesh has Hindi and English RSS; Punjab has a clean list); PIB only if PIB allows automated reading
+  - [x] Map layer: purple notice icon with count per state (hollow when nothing in 7 days), tap card with exact headlines and links by date, key and source line
+  - [x] Tripura from the owner's computer (29 Dec 2026): the site refuses GitHub's servers; `government-local.mjs` + `government-data` branch, used when under 36 h old
+  - [ ] Owner sets up the clone and the scheduled task for Tripura (docs/government-sources.md)
+  - [x] Meghalaya notifications and announcements added (labelled); Tripura's language versions grouped into one row; English only (rule 12)
+  - [x] State page panel and search results for official releases
+  - [x] Union ministries checked (none usable: PMO terms allow reuse but its site refuses automated readers)
+  - [x] Permission request drafts for 8 states: `docs/government-permission-requests.md`
+  - [ ] Owner sends the permission emails; add each state that says yes (Madhya Pradesh has an English RSS feed; Punjab has a clean list)
+  - [ ] PIB only if PIB allows automated reading
 - [ ] Power cuts layer (on hold since 29 Dec 2026, back to "Soon": Vidyut PRAVAH refuses requests from outside India, where the daily job runs; code kept)
   - [x] Sources checked (`docs/power-cut-sources.md`): Grid-India needs written consent (even for links); CEA monthly data on data.gov.in (GODL) ends Jan 2024; Vidyut PRAVAH (Ministry of Power) chosen with the owner's OK (28 Dec 2026)
   - [x] Job `pipeline/power.mjs` → `power.json`, once a day (skips when fresh, 4 s between pages), workflow step with continue-on-error (step removed 29 Dec 2026 while on hold)

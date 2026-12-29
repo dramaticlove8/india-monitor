@@ -133,11 +133,12 @@ Recent state government press releases → `web/public/data/government.json` (Go
 node pipeline/government.mjs
 ```
 
-1. Reads page 1 of each press release list once per run (every 3 hours on GitHub), with a User-Agent that names this project: **Tripura** (ica.tripura.gov.in/press-release) and **Meghalaya** (meghalaya.gov.in/whats-new/press-releases). Both allow reuse without asking, with credit.
+1. Reads page 1 of each press release list once per run (every 3 hours on GitHub), with a User-Agent that names this project: **Tripura** (ica.tripura.gov.in/press-release) and **Meghalaya** (press releases, circulars/notifications and announcements on meghalaya.gov.in, 1.5 s apart). Both allow reuse without asking, with credit. Each item has `kind`: press / notice / announcement.
+   Tripura refuses servers outside India: `government-local.mjs` reads it on the owner's computer every 3 hours (`--local-out`) and pushes the rows to the `government-data` branch; the GitHub run uses them (`--local-in`) when they are under 36 hours old. Setup: `docs/government-sources.md`, "Tripura from the owner's computer".
 2. Keeps each release's headline exactly as published (only HTML entities and spacing are cleaned), its date and its own link. The state is the state that issued it, never a guess from the text.
 3. Keeps releases dated in the last 7 days (India dates), at most 40 per source, including last run's releases that have moved off page 1. If a source fails, its releases from the last real run are kept and the failure is noted in `sources`.
 
-Test without the internet on saved pages (`tripura.html`, `meghalaya.html` in one folder):
+Test without the internet on saved pages (`tripura.html`, `meghalaya.html`, `meghalaya-notices.html`, `meghalaya-announcements.html` in one folder):
 
 ```powershell
 node pipeline/government.mjs --offline C:\path\to\files --out C:\path\to\copy-of-government.json --now 2026-12-28T16:00:00Z

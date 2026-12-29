@@ -1,27 +1,34 @@
 import type { Feature, Geometry } from 'geojson';
 import type { GeoPath } from 'd3-geo';
-import type { Bilingual, Lang } from '../data/types';
+import type { Lang } from '../data/types';
 import { getState } from '../data/states';
 import { esc, formatDate, formatTime, safeUrl } from '../lib/html';
-import { pick } from '../lib/i18n';
-import { MAP_LAYERS, layerOn } from './mapLayers';
+import { layerOn } from './mapLayers';
 import '../styles/government.css';
 
-// Government updates layer: recent official press releases, placed on the state whose government
-// issued them. Data: web/public/data/government.json, written by pipeline/government.mjs.
-// Sources and their terms: docs/government-sources.md.
+// Government updates layer: recent official press releases and notices, placed on the state whose
+// government issued them. Data: web/public/data/government.json, written by pipeline/government.mjs.
+// Sources and their terms: docs/government-sources.md. English only (project rule 12).
 //   - Headlines are shown exactly as the source wrote them, each with a link to the source.
 //     We never write a summary of our own and never translate.
+//   - Tripura often issues one release in several languages, each with its own headline that differs
+//     only by a label such as "Eng PR #" or "Kokborok Press Release:". Those are grouped into one row:
+//     one headline exactly as published (the English one if there is one), the other versions as small
+//     links named with the source's own label (their full headline is the link's tooltip).
 //   - Each state with a source gets a small purple "notice" icon (a page with a folded corner and a
-//     count). States whose source has nothing in the last 7 days get a hollow icon, so a visitor can
-//     still see the source was checked.
+//     count). States whose sources have nothing in the last 7 days get a hollow icon, so a visitor can
+//     still see the sources were checked.
 // liveMap.ts calls this file at a few marked spots ("government updates layer").
+
+export type GovKind = 'press' | 'notice' | 'announcement';
 
 export interface GovItem {
   id: string;
   source: string;
   /** State code of the government that issued it. */
   state: string;
+  /** Which list it came from (older files have none: press). */
+  kind?: GovKind;
   /** Headline exactly as the source wrote it. */
   title: string;
   url: string;
@@ -34,12 +41,15 @@ export interface GovSource {
   state: string;
   name: string;
   short: string;
+  kind?: GovKind;
   url: string;
   terms: string;
   ok: boolean;
   error?: string;
   checkedAt: string;
-  /** Date of the newest release on the source's list, even if older than the window. */
+  /** 'india' = read by the owner's computer in India, because the site refuses servers abroad. */
+  via?: 'india';
+  /** Date of the newest item on the source's list, even if older than the window. */
   latest?: string | null;
 }
 
@@ -51,33 +61,9 @@ export interface GovData {
   items: GovItem[];
 }
 
-// This layer's words (kept here so the shared i18n file is not touched).
-const S = {
-  loading: { en: 'Loading government updates…', hi: 'सरकारी सूचनाएं लोड हो रही हैं…' },
-  loadError: { en: 'Government updates could not be loaded.', hi: 'सरकारी सूचनाएं लोड नहीं हो सकीं।' },
-  keyNew: { en: 'Press releases in the last 7 days (number shown)', hi: 'पिछले 7 दिनों की प्रेस विज्ञप्तियां (संख्या दिखाई गई है)' },
-  keyNone: { en: 'Source checked, nothing in the last 7 days', hi: 'स्रोत देखा गया, पिछले 7 दिनों में कुछ नहीं' },
-  only: {
-    en: 'Only states whose official press office lets websites reuse its releases without asking first, and that publish a list we can read, are shown. More states will be added as they allow it.',
-    hi: 'सिर्फ़ वे राज्य दिखाए गए हैं जिनका आधिकारिक प्रेस कार्यालय वेबसाइटों को बिना पूछे अपनी विज्ञप्तियां दोबारा दिखाने देता है और जिनकी सूची हम पढ़ सकते हैं। अनुमति मिलने पर और राज्य जोड़े जाएंगे।',
-  },
-  sources: { en: 'Government updates', hi: 'सरकारी सूचनाएं' },
-  terms: { en: 'terms', hi: 'शर्तें' },
-  newest: { en: 'newest release', hi: 'सबसे नई विज्ञप्ति' },
-  notChecked: { en: '(could not be read this time)', hi: '(इस बार पढ़ा नहीं जा सका)' },
-  updated: { en: 'Checked', hi: 'जांचा गया' },
-  asIssued: {
-    en: 'Headlines exactly as the government published them. Tap one to open the official release.',
-    hi: 'शीर्षक ठीक वैसे ही जैसे सरकार ने जारी किए। आधिकारिक विज्ञप्ति खोलने के लिए शीर्षक पर टैप करें।',
-  },
-  notTranslated: { en: '', hi: 'शीर्षक स्रोत की भाषा में हैं, अनुवाद नहीं किया गया।' },
-  noneRecent: { en: 'No press release in the last 7 days.', hi: 'पिछले 7 दिनों में कोई प्रेस विज्ञप्ति नहीं।' },
-  issuedBy: { en: 'Issued by', hi: 'जारीकर्ता' },
-  releases: { en: 'press releases, last 7 days', hi: 'प्रेस विज्ञप्तियां, पिछले 7 दिन' },
-  releaseOne: { en: 'press release, last 7 days', hi: 'प्रेस विज्ञप्ति, पिछले 7 दिन' },
-  allReleases: { en: 'All releases', hi: 'सभी विज्ञप्तियां' },
-} satisfies Record<string, Bilingual>;
-const w = (k: keyof typeof S, lang: Lang) => pick(S[k], lang);
+const LANG: Lang = 'en';
+const KIND_LIST: Record<GovKind, string> = { press: 'press releases', notice: 'notifications', announcement: 'announcements' };
+const KIND_CHIP: Record<GovKind, string> = { press: '', notice: 'Notification', announcement: 'Announcement' };
 
 let file: Promise<GovData> | null = null;
 export function loadGovernment(): Promise<GovData> {
@@ -93,15 +79,85 @@ export function loadGovernment(): Promise<GovData> {
 const indiaToday = (now = Date.now()) => new Date(now + 5.5 * 3600000).toISOString().slice(0, 10);
 
 /** Items still inside the window (the job already filters; this keeps an open page honest). */
-function current(d: GovData, now = Date.now()): GovItem[] {
+export function currentGov(d: GovData, now = Date.now()): GovItem[] {
   const cutoff = indiaToday(now - (d.windowDays - 1) * 86400000);
   return d.items.filter((i) => i.date >= cutoff);
 }
 
-const stateName = (code: string, lang: Lang) => {
-  const s = getState(code);
-  return s ? pick(s.name, lang) : code;
-};
+const stateName = (code: string) => getState(code)?.name.en ?? code;
+
+// ---------- grouping one release issued in several languages
+
+/** The source's own language label at the start of a headline, e.g. "Eng PR #", "Kokborok Press Release :". */
+const LABEL = /^\s*((?:eng(?:lish)?|kokborok|bengali|bangla|hindi)\s*(?:press\s*release|pr\b)\s*(?:#|:|-)?)\s*/i;
+
+function splitLabel(title: string): { label: string | null; rest: string } {
+  const m = title.match(LABEL);
+  return m ? { label: m[1].replace(/\s*[:-]\s*$/, '').replace(/\s+(?=#)/g, ' ').trim(), rest: title.slice(m[0].length) } : { label: null, rest: title };
+}
+/** Grouping key: headline without the language label and the release number in brackets at the end. */
+function groupKey(i: GovItem): string {
+  return `${i.source}|${splitLabel(i.title).rest.replace(/\(\s*[\d\s/_-]+\)\s*$/, '').replace(/[^\p{L}\p{N}]+/gu, ' ').trim().toLowerCase()}`;
+}
+
+export interface GovRow {
+  /** The item whose headline is shown (English version if there is one). */
+  main: GovItem;
+  /** Other language versions of the same release. */
+  others: { item: GovItem; label: string }[];
+}
+
+/** Items (newest first) → rows, one per release; each row sits on the date of the version whose headline is shown. */
+export function groupGov(items: GovItem[]): GovRow[] {
+  const groups = new Map<string, GovItem[]>();
+  for (const i of items) {
+    const k = groupKey(i);
+    groups.set(k, [...(groups.get(k) ?? []), i]);
+  }
+  return [...groups.values()].map((g) => {
+    const eng = g.find((i) => /^eng/i.test(splitLabel(i.title).label ?? ''));
+    const plain = g.find((i) => !splitLabel(i.title).label);
+    const main = eng ?? plain ?? g[0];
+    const others = g.filter((i) => i !== main).map((item) => ({ item, label: splitLabel(item.title).label ?? 'Other version' }));
+    return { main, others };
+  });
+}
+
+const link = (url: string, text: string, cls = '', title = '') =>
+  `<a${cls ? ` class="${cls}"` : ''} href="${esc(safeUrl(url))}" target="_blank" rel="noopener noreferrer"${title ? ` title="${esc(title)}"` : ''}>${text}</a>`;
+
+/** One release row: kind chip, exact headline linked, other language versions. */
+function rowHtml(r: GovRow): string {
+  const chip = KIND_CHIP[r.main.kind ?? 'press'];
+  const others = r.others.length
+    ? `<span class="govc__also">Also: ${r.others.map((o) => link(o.item.url, `${esc(o.label)} ↗`, '', o.item.title)).join(' · ')}</span>`
+    : '';
+  return `<li>${chip ? `<span class="govc__kind">${esc(chip)}</span>` : ''}${link(r.main.url, `${esc(r.main.title)} <span aria-hidden="true">↗</span>`, 'govc__t')}${others}</li>`;
+}
+
+/** Rows grouped under date headings (newest first). Also used outside the map (state page). */
+export function govListHtml(items: GovItem[]): string {
+  const days = new Map<string, GovRow[]>();
+  for (const r of groupGov(items)) days.set(r.main.date, [...(days.get(r.main.date) ?? []), r]);
+  return [...days]
+    .sort((a, b) => (a[0] < b[0] ? 1 : -1))
+    .map(([date, rows]) => `<h4 class="govc__day"><time datetime="${esc(date)}">${esc(formatDate(date, LANG))}</time></h4>
+      <ul class="govc__list">${rows.map(rowHtml).join('')}</ul>`)
+    .join('');
+}
+
+/** "meghalaya.gov.in: press releases ↗ · notifications ↗ (terms)" for one state's sources. */
+function sitesHtml(srcs: GovSource[], withStatus: boolean): string {
+  const sites = new Map<string, GovSource[]>();
+  for (const s of srcs) sites.set(s.short, [...(sites.get(s.short) ?? []), s]);
+  return [...sites]
+    .map(([short, list]) => {
+      const lists = list.map((s) => `${link(s.url, `${KIND_LIST[s.kind ?? 'press']} ↗`)}${withStatus && !s.ok ? ' <span class="livemap__govfail">(could not be read this time)</span>' : ''}`).join(', ');
+      const latest = list.map((s) => s.latest ?? '').sort().slice(-1)[0];
+      return `${esc(short)}: ${lists} (${link(list[0].terms, 'terms')})${withStatus && latest ? `, newest ${esc(formatDate(latest, LANG))}` : ''}`;
+    })
+    .join(' · ');
+}
 
 /** The notice icon, centred on 0,0, about 18 units tall: a page with a folded corner and three lines. */
 function iconSvg(n: number): string {
@@ -113,47 +169,39 @@ function iconSvg(n: number): string {
     <path class="gov-ic__lines" d="M-3.5 -2.5H4M-3.5 1H4M-3.5 4.5H1.5"></path>${count}`;
 }
 
-function sourceLink(src: GovSource | undefined): string {
-  return src ? `<a href="${esc(safeUrl(src.url))}" target="_blank" rel="noopener noreferrer">${esc(src.short)} ↗</a>` : '';
-}
+const countText = (n: number) => `${n} official ${n === 1 ? 'release' : 'releases'}, last 7 days`;
 
-function popHtml(code: string, items: GovItem[], d: GovData, lang: Lang): string {
+function popHtml(code: string, items: GovItem[], d: GovData): string {
   const srcs = d.sources.filter((s) => s.state === code);
-  // Grouped by release date (items are already newest first).
-  const days = new Map<string, GovItem[]>();
-  for (const i of items) days.set(i.date, [...(days.get(i.date) ?? []), i]);
+  const latest = srcs.map((s) => s.latest ?? '').sort().slice(-1)[0];
   const list = items.length
-    ? [...days]
-        .map(([date, day]) => `<h4 class="govc__day"><time datetime="${esc(date)}">${esc(formatDate(date, lang))}</time></h4>
-          <ul class="govc__list">${day
-            .map((i) => `<li><a class="govc__t" href="${esc(safeUrl(i.url))}" target="_blank" rel="noopener noreferrer">${esc(i.title)} <span aria-hidden="true">↗</span></a></li>`)
-            .join('')}</ul>`)
-        .join('')
-    : `<p class="govc__none">${esc(w('noneRecent', lang))}${srcs.map((s) => (s.latest ? ` ${esc(w('newest', lang))}: ${esc(formatDate(s.latest, lang))}${lang === 'hi' ? '।' : '.'}` : '')).join('')}</p>`;
-  const note = [w('asIssued', lang), w('notTranslated', lang)].filter(Boolean).join(' ');
+    ? govListHtml(items)
+    : `<p class="govc__none">Nothing in the last 7 days.${latest ? ` Newest: ${esc(formatDate(latest, LANG))}.` : ''}</p>`;
+  const issuers = [...new Set(srcs.map((s) => s.name))];
   return `
-    <button type="button" class="pop__close" aria-label="${esc(lang === 'hi' ? 'बंद करें' : 'Close')}">×</button>
+    <button type="button" class="pop__close" aria-label="Close">×</button>
     <div class="pop__chips">
-      <span class="govc__chip">${esc(pick(MAP_LAYERS.find((l) => l.id === 'government')!.name, lang))}</span>
+      <span class="govc__chip">Government updates</span>
       ${d.sample ? '<span class="badge-sample">SAMPLE</span>' : ''}
     </div>
-    <h3>${esc(stateName(code, lang))}</h3>
-    <p class="govc__note">${esc(note)}</p>
+    <h3>${esc(stateName(code))}</h3>
+    <p class="govc__note">Headlines exactly as the government published them. Tap one to open the official release.</p>
     <div class="govc">${list}</div>
     <div class="pop__meta">
-      ${srcs.map((s) => `<span>${esc(w('issuedBy', lang))}: ${esc(s.name)}</span> <a href="${esc(safeUrl(s.url))}" target="_blank" rel="noopener noreferrer">${esc(w('allReleases', lang))} ↗</a>`).join('')}
+      <span>Issued by: ${esc(issuers.join(', '))}</span>
+      <span>${sitesHtml(srcs, false)}</span>
     </div>`;
 }
 
 /** Legend and source line under the map. */
-export function governmentShell(lang: Lang): string {
+export function governmentShell(_lang?: Lang): string {
   return `
       <div class="livemap__gov" hidden>
         <ul>
-          <li><svg viewBox="-10 -12 22 22" aria-hidden="true"><g class="gov-ic">${iconSvg(3)}</g></svg>${esc(w('keyNew', lang))}</li>
-          <li><svg viewBox="-10 -12 22 22" aria-hidden="true"><g class="gov-ic gov-ic--none">${iconSvg(0)}</g></svg>${esc(w('keyNone', lang))}</li>
+          <li><svg viewBox="-10 -12 22 22" aria-hidden="true"><g class="gov-ic">${iconSvg(3)}</g></svg>Official releases and notices in the last 7 days (number shown)</li>
+          <li><svg viewBox="-10 -12 22 22" aria-hidden="true"><g class="gov-ic gov-ic--none">${iconSvg(0)}</g></svg>Sources checked, nothing in the last 7 days</li>
         </ul>
-        <p class="livemap__govnote">${esc(w('only', lang))}</p>
+        <p class="livemap__govnote">Only states whose official press office lets websites reuse its releases without asking first, and that publish a list we can read, are shown. More states will be added as they allow it.</p>
         <p class="livemap__govsrc"></p>
       </div>`;
 }
@@ -164,7 +212,8 @@ export interface GovernmentLayerContext {
   group: SVGGElement;
   features: Feature<Geometry, { code: string }>[];
   path: GeoPath;
-  lang: Lang;
+  /** Kept for the map's call; the site is English only. */
+  lang?: Lang;
   /** Opens the map card with this HTML; `el` is marked as the active shape. */
   openPop: (html: string, el: Element | null) => void;
   /** Called after the layer is drawn, so the map sets the icon size for the current screen and zoom. */
@@ -183,7 +232,7 @@ export interface GovernmentLayer {
 }
 
 export function governmentLayer(ctx: GovernmentLayerContext): GovernmentLayer {
-  const { section, group, features, path, lang } = ctx;
+  const { section, group, features, path } = ctx;
   const panel = section.querySelector<HTMLElement>('.livemap__gov')!;
   const srcLine = panel.querySelector<HTMLElement>('.livemap__govsrc')!;
   let data: GovData | null = null;
@@ -191,27 +240,30 @@ export function governmentLayer(ctx: GovernmentLayerContext): GovernmentLayer {
   let requested = false;
   let lastScale = 1;
 
+  /** Number of releases (language versions of one release count once). */
+  const releases = (code: string) => groupGov(byState.get(code) ?? []).length;
+
   function draw(d: GovData) {
-    const list = current(d);
+    const list = currentGov(d);
     byState = new Map();
     for (const s of d.sources) if (!byState.has(s.state)) byState.set(s.state, []);
     for (const i of list) byState.set(i.state, [...(byState.get(i.state) ?? []), i]);
     const out: string[] = [];
     for (const f of features) {
       const code = f.properties.code;
-      const items = byState.get(code);
-      if (!items) continue;
+      if (!byState.has(code)) continue;
       const [x, y] = path.centroid(f);
-      const n = items.length;
-      const label = `${stateName(code, lang)}: ${n} ${w(n === 1 ? 'releaseOne' : 'releases', lang)}`;
+      const n = releases(code);
+      const label = `${stateName(code)}: ${countText(n)}`;
       // Drawn on the state's centre, nudged 6 px down so the internet layer's icon (18 px above the
       // centre) stays clear. Small states such as Tripura are only a few pixels wide at India zoom.
       out.push(`<g class="gov-ic${n ? '' : ' gov-ic--none'}" data-gov="${esc(code)}" transform="translate(${x.toFixed(1)},${y.toFixed(1)})" tabindex="0" role="button" aria-label="${esc(label)}"><g class="gov-ic__s" transform="scale(${lastScale})"><g transform="translate(0,6)"><rect class="gov-ic__hit" x="-11" y="-14" width="26" height="26"></rect>${iconSvg(n)}</g></g></g>`);
     }
     group.innerHTML = out.join('');
-    const srcs = d.sources.map((s) =>
-      `${sourceLink(s)} (<a href="${esc(safeUrl(s.terms))}" target="_blank" rel="noopener noreferrer">${esc(w('terms', lang))}</a>)${s.latest ? `, ${esc(w('newest', lang))} ${esc(formatDate(s.latest, lang))}` : ''}${s.ok ? '' : ` <span class="livemap__govfail">${esc(w('notChecked', lang))}</span>`}`);
-    srcLine.innerHTML = `${d.sample ? '<span class="badge-sample">SAMPLE</span> ' : ''}${esc(w('sources', lang))}: ${srcs.join(' · ')} · ${esc(w('updated', lang))} ${esc(formatTime(d.generatedAt, lang))}${lang === 'hi' ? '।' : '.'}`;
+    const states = [...new Set(d.sources.map((s) => s.state))];
+    srcLine.innerHTML = `${d.sample ? '<span class="badge-sample">SAMPLE</span> ' : ''}Government updates: ${states
+      .map((st) => `${esc(stateName(st))}: ${sitesHtml(d.sources.filter((s) => s.state === st), true)}`)
+      .join(' · ')} · Checked ${esc(formatTime(d.generatedAt, LANG))}.`;
   }
 
   return {
@@ -219,7 +271,7 @@ export function governmentLayer(ctx: GovernmentLayerContext): GovernmentLayer {
       panel.hidden = !layerOn.government;
       if (!layerOn.government || requested) return;
       requested = true;
-      srcLine.textContent = w('loading', lang);
+      srcLine.textContent = 'Loading government updates…';
       loadGovernment()
         .then((d) => {
           if (!section.isConnected) return;
@@ -230,7 +282,7 @@ export function governmentLayer(ctx: GovernmentLayerContext): GovernmentLayer {
         .catch((err) => {
           console.error(err);
           requested = false;
-          srcLine.textContent = w('loadError', lang);
+          srcLine.textContent = 'Government updates could not be loaded.';
         });
     },
     resize(scale) {
@@ -243,15 +295,68 @@ export function governmentLayer(ctx: GovernmentLayerContext): GovernmentLayer {
       const code = el.getAttribute('data-gov')!;
       const items = byState.get(code);
       if (!items) return false;
-      ctx.openPop(popHtml(code, items, data, lang), el);
+      ctx.openPop(popHtml(code, items, data), el);
       return true;
     },
     tip(target) {
       const code = target.closest('[data-gov]')?.getAttribute('data-gov');
-      const items = code ? byState.get(code) : undefined;
-      if (!code || !items) return '';
-      const n = items.length;
-      return `<strong>${esc(stateName(code, lang))}</strong><span>${esc(pick(MAP_LAYERS.find((l) => l.id === 'government')!.name, lang))}: ${n} ${esc(w(n === 1 ? 'releaseOne' : 'releases', lang))}</span>`;
+      if (!code || !byState.has(code)) return '';
+      return `<strong>${esc(stateName(code))}</strong><span>Government updates: ${esc(countText(releases(code)))}</span>`;
     },
   };
+}
+
+// ---------- outside the map: state page panel and search results (government updates layer)
+
+/** State page: the state's official releases from the last 7 days. Hidden when the state has no source. */
+export function fillGovStateDash(root: HTMLElement): void {
+  const panel = root.querySelector<HTMLElement>('[data-sd-gov]');
+  const code = root.querySelector<HTMLElement>('[data-state-dash]')?.dataset.stateDash;
+  if (!panel || !code) return;
+  loadGovernment()
+    .then((d) => {
+      if (!panel.isConnected) return;
+      const srcs = d.sources.filter((s) => s.state === code);
+      if (!srcs.length) return; // no allowed source for this state: the panel stays hidden
+      const items = currentGov(d).filter((i) => i.state === code);
+      const n = groupGov(items).length;
+      const latest = srcs.map((s) => s.latest ?? '').sort().slice(-1)[0];
+      panel.innerHTML = `
+        <header class="panel__head"><h2 id="sd-gov">Government updates, last 7 days</h2>
+          <span class="wpanel__count">${d.sample ? '<span class="badge-sample">SAMPLE</span> ' : ''}${n}</span></header>
+        <div class="panel__body gov-sd">
+          ${items.length ? `<div class="govc">${govListHtml(items)}</div>` : `<p class="govc__none">Nothing in the last 7 days.${latest ? ` Newest: ${esc(formatDate(latest, LANG))}.` : ''}</p>`}
+          <p class="sdash__note">Headlines exactly as the government published them; each links to the official release.</p>
+          <p class="sdash__src">${sitesHtml(srcs, true)} · Checked ${esc(formatTime(d.generatedAt, LANG))}</p>
+          <button type="button" class="wpanel__map" data-action="show-government">Show on the map →</button>
+        </div>`;
+      panel.hidden = false;
+    })
+    .catch((err) => console.error(err));
+}
+
+/** Search page: official releases whose headline (or state) has every word of the query. */
+export function fillGovSearch(root: HTMLElement, query: string): void {
+  const box = root.querySelector<HTMLElement>('[data-search-gov]');
+  const words = query.toLowerCase().split(/\s+/).filter(Boolean);
+  if (!box || !words.length) return;
+  loadGovernment()
+    .then((d) => {
+      if (!box.isConnected) return;
+      const hits = currentGov(d).filter((i) => {
+        const hay = `${i.title} ${stateName(i.state)}`.toLowerCase();
+        return words.every((w) => hay.includes(w));
+      });
+      if (!hits.length) return;
+      const states = [...new Set(hits.map((i) => i.state))];
+      box.innerHTML = `
+        <h2 class="section-title">Government updates · ${groupGov(hits).length}</h2>
+        <div class="gov-search">${states
+          .map((st) => `<section class="gov-search__state"><h3><a href="#/state/${esc(st)}">${esc(stateName(st))}</a></h3>
+            <div class="govc">${govListHtml(hits.filter((i) => i.state === st))}</div></section>`)
+          .join('')}</div>
+        <p class="sdash__note">Official releases from the last 7 days, headlines exactly as published.</p>`;
+      box.hidden = false;
+    })
+    .catch((err) => console.error(err));
 }

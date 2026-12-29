@@ -194,15 +194,15 @@ const PAGES: Record<string, Info> = {
       },
       // ---- Government updates layer (state press releases)
       {
-        heading: { en: 'Government updates', hi: 'सरकारी सूचनाएं' },
+        heading: { en: 'Government updates', hi: 'Government updates' }, // rule 12: English in the hi slot
         items: [
           {
             name: 'Department of Information and Cultural Affairs, Government of Tripura',
             url: 'https://ica.tripura.gov.in/press-release',
             terms: 'https://ica.tripura.gov.in/copyright-policy',
             what: {
-              en: 'Press releases of the Government of Tripura: headline, date and a link to the release, shown exactly as published.',
-              hi: 'त्रिपुरा सरकार की प्रेस विज्ञप्तियां: शीर्षक, तारीख़ और विज्ञप्ति का लिंक, ठीक वैसे ही जैसे जारी हुईं।',
+              en: 'Press releases of the Government of Tripura: headline, date and a link to the release, shown exactly as published. Read by the owner\'s computer in India, because the site refuses servers abroad.',
+              hi: 'Press releases of the Government of Tripura: headline, date and a link to the release, shown exactly as published. Read by the owner\'s computer in India, because the site refuses servers abroad.',
             },
           },
           {
@@ -210,15 +210,15 @@ const PAGES: Record<string, Info> = {
             url: 'https://meghalaya.gov.in/whats-new/press-releases',
             terms: 'https://meghalaya.gov.in/termsofuse',
             what: {
-              en: 'Press releases of the Government of Meghalaya: headline, release date and a link, shown exactly as published.',
-              hi: 'मेघालय सरकार की प्रेस विज्ञप्तियां: शीर्षक, जारी होने की तारीख़ और लिंक, ठीक वैसे ही जैसे जारी हुईं।',
+              en: 'Press releases, notifications and announcements of the Government of Meghalaya: headline, release date and a link, shown exactly as published.',
+              hi: 'Press releases, notifications and announcements of the Government of Meghalaya: headline, release date and a link, shown exactly as published.',
             },
           },
         ],
         paragraphs: [
           {
-            en: 'Both sites let others reproduce their material free of charge, without asking first, if it is accurate and the source is credited. We show the headlines unchanged, never a summary of our own, and every item links to the official release. PIB is not used because its website refuses automated readers, and we never get around a block. Most other states ask for permission by email first, so they are not shown yet. RBI press releases appear in the News layer, so they are not repeated here.',
-            hi: 'दोनों साइटें बिना पूछे अपनी सामग्री मुफ़्त में दोबारा दिखाने देती हैं, अगर वह सही हो और स्रोत का श्रेय दिया जाए। हम शीर्षक बिना बदले दिखाते हैं, अपनी तरफ़ से कोई सार नहीं लिखते, और हर विज्ञप्ति आधिकारिक स्रोत से जुड़ी है। PIB का इस्तेमाल नहीं होता क्योंकि उसकी वेबसाइट स्वचालित पाठकों को मना करती है, और हम कभी कोई रोक नहीं तोड़ते। ज़्यादातर दूसरे राज्य पहले ईमेल से अनुमति मांगते हैं, इसलिए वे अभी नहीं दिखाए गए। RBI की प्रेस विज्ञप्तियां ख़बरों की परत में आती हैं, इसलिए यहां दोहराई नहीं जातीं।',
+            en: 'Both sites let others reproduce their material free of charge, without asking first, if it is accurate and the source is credited. We show the headlines unchanged, never a summary of our own, and every item links to the official release. When Tripura issues one release in several languages, the versions are grouped in one row, each still linked. PIB and the Prime Minister\'s Office are not used because their websites refuse automated readers, and we never get around a block; no Union ministry had a list we could read with terms that allow reuse. Most other states ask for permission by email first, so they are not shown yet. RBI press releases appear in the News layer, so they are not repeated here.',
+            hi: 'Both sites let others reproduce their material free of charge, without asking first, if it is accurate and the source is credited. We show the headlines unchanged, never a summary of our own, and every item links to the official release. When Tripura issues one release in several languages, the versions are grouped in one row, each still linked. PIB and the Prime Minister\'s Office are not used because their websites refuse automated readers, and we never get around a block; no Union ministry had a list we could read with terms that allow reuse. Most other states ask for permission by email first, so they are not shown yet. RBI press releases appear in the News layer, so they are not repeated here.',
           },
         ],
       },

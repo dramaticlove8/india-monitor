@@ -76,6 +76,8 @@ export function stateDashShell(code: string, lang: Lang): string {
       <section class="panel sdash__og" data-sd-og hidden aria-labelledby="sd-og"></section>
       <!-- earthquakes panel: quakes in this state, last 30 days (filled by quakeLayer.ts fillQuakeStateDash) -->
       <section class="panel sdash__eq" data-sd-eq hidden aria-labelledby="sd-eq"></section>
+      <!-- government updates panel: official releases, last 7 days (filled by governmentLayer.ts fillGovStateDash) -->
+      <section class="panel sdash__gov" data-sd-gov hidden aria-labelledby="sd-gov"></section>
       </div>
       <!-- fires panel: full width below both columns on wide screens (its charts are tall) -->
       <section class="panel sdash__fi" data-sd-fi hidden aria-labelledby="sd-fi"></section>
