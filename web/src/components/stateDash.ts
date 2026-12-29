@@ -89,6 +89,8 @@ export function stateDashShell(code: string, lang: Lang): string {
       <section class="panel sdash__gas" data-sd-gas hidden aria-labelledby="sd-gas"></section>
       <!-- oil & gas fields panel (filled by oilGasLayer.ts fillOilGasStateDash) -->
       <section class="panel sdash__og" data-sd-og hidden aria-labelledby="sd-og"></section>
+      <!-- iron ore mines layer: iron ore mines panel (filled by ironOreLayer.ts fillIronOreStateDash) -->
+      <section class="panel sdash__io" data-sd-io hidden aria-labelledby="sd-io"></section>
       <!-- earthquakes panel: quakes in this state, last 30 days (filled by quakeLayer.ts fillQuakeStateDash) -->
       <section class="panel sdash__eq" data-sd-eq hidden aria-labelledby="sd-eq"></section>
       <!-- power cuts panel: the state's electricity shortage and last 30 days (filled by powerCutsLayer.ts fillPowerCutsStateDash) -->

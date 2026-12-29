@@ -51,6 +51,8 @@ export interface IndPlant {
   powerSource?: string;
   oreSource?: string;
   coalSource?: string;
+  /** Iron ore mines (iron-ore.json) this plant names, by GEM asset ID. */
+  oreMines?: string[];
   units?: { status: IndStatus; gemStatus?: string; equipment?: string; steelMt?: number; ironMt?: number; started?: number }[];
   // cement
   plantType?: string;
@@ -609,6 +611,7 @@ export function createIndustryLayer(o: {
         p.powerSource ? `<li><span>Own power (GEM's words)</span><b>${esc(p.powerSource)}</b></li>` : '',
         p.oreSource ? `<li><span>Iron ore from</span><b>${esc(noIds(p.oreSource))}</b></li>` : '',
         p.coalSource ? `<li><span>Coking coal from</span><b>${esc(noIds(p.coalSource))}</b></li>` : '',
+        p.oreMines?.length ? `<li><span>Its iron ore mines (Iron ore mines layer)</span><b>${p.oreMines.map(esc).join(' · ')}</b></li>` : '',
       ].join('');
       return `<ul class="pop__og">
           ${row('Steel capacity', byStatus(p.steelMt))}

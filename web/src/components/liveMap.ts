@@ -26,6 +26,7 @@ import { airShell, createAirLayer } from './airLayer'; // air quality layer
 import { createFiresLayer, firesShell } from './firesLayer'; // fires layer
 import { createGasLayer, gasShell } from './gasRoutesLayer'; // gas pipelines & LNG layer
 import { createIndustryLayer, industryShell } from './industryLayer'; // heavy industry layer
+import { createIronOreLayer, ironOreShell } from './ironOreLayer'; // iron ore mines layer
 import { businessShell, createBusinessLayer } from './businessLayer'; // business news layer
 import { createPowerPlantsLayer, powerPlantsShell } from './powerPlantsLayer'; // power plants layer
 import { coalShell, createCoalLayer } from './coalLayer'; // coal mines & terminals layer
@@ -174,6 +175,7 @@ export function liveMapShell(data: AppData, lang: Lang): string {
       ${firesShell(lang) /* fires layer */}
       ${gasShell(lang) /* gas pipelines & LNG layer */}
       ${industryShell(lang) /* heavy industry layer */}
+      ${ironOreShell(lang) /* iron ore mines layer */}
       ${businessShell(lang) /* business news layer */}
       ${powerPlantsShell(lang) /* power plants layer */}
       ${coalShell(lang) /* coal mines & terminals layer */}
@@ -727,6 +729,8 @@ export async function mountLiveMap(
   });
   // ---- heavy industry layer (industryLayer.ts): steel, cement and chemical plants
   const industry = createIndustryLayer({ section, svgEl, project, lang, stories: data.stories, sample: !!data.storiesSample, redraw: () => scheduleUpdate() });
+  // ---- iron ore mines layer (ironOreLayer.ts): mines that give way to everything, placed after heavy industry
+  const ironore = createIronOreLayer({ section, svgEl, project, lang, stories: data.stories, sample: !!data.storiesSample, redraw: () => scheduleUpdate() });
   // ---- business news layer (businessLayer.ts): tiles on states, read from stories.json
   const biz = createBusinessLayer({ section, svgEl, project, centreOf: (c) => centres.get(c), stories: data.stories, sample: !!data.storiesSample, lang });
   // ---- power plants layer (powerPlantsLayer.ts): plant markers by fuel, placed after every other marker and name
@@ -1423,6 +1427,7 @@ export async function mountLiveMap(
     elections.place({ toScreen, scale, viewW, viewH, taken, dotBoxes }); // elections layer: tags after names, before industry, plants, coal, fires
     // Plants (heavy industry layer): after every name and marker, so they give way; before fires.
     industry.place({ toScreen, scale, viewW, viewH, k, taken, dotBoxes, own: new BoxGrid() });
+    ironore.place({ toScreen, scale, viewW, viewH, k, taken, dotBoxes, own: new BoxGrid() }); // iron ore mines layer: after plants, before fires
     plants.place({ toScreen, scale, viewW, viewH, k, taken, dotBoxes, own: new BoxGrid() }); // power plants layer: gives way to all of the above
 
     coal.place({ toScreen, scale, viewW, viewH, k, taken, dotBoxes, own: new BoxGrid() }); // coal mines & terminals layer: after all names and markers
@@ -1530,6 +1535,7 @@ export async function mountLiveMap(
   health.sync(); // health layer
   gas.sync(); // gas pipelines & LNG layer
   industry.sync(); // heavy industry layer
+  ironore.sync(); // iron ore mines layer
   biz.sync(); // business news layer
   plants.sync(); // power plants layer
   coal.sync(); // coal mines & terminals layer
@@ -1553,6 +1559,7 @@ export async function mountLiveMap(
     health.sync(); // health layer
     gas.sync(); // gas pipelines & LNG layer
     industry.sync(); // heavy industry layer
+    ironore.sync(); // iron ore mines layer
     biz.sync(); // business news layer
     plants.sync(); // power plants layer
     coal.sync(); // coal mines & terminals layer
@@ -1587,6 +1594,7 @@ export async function mountLiveMap(
     let html = air.tip(target); // air quality layer
     if (!html) html = gas.tip(target); // gas pipelines & LNG layer
     if (!html) html = industry.tip(target); // heavy industry layer
+    if (!html) html = ironore.tip(target); // iron ore mines layer
     if (!html) html = biz.tip(target); // business news layer
     if (!html) html = plants.tip(target); // power plants layer
     if (!html) html = coal.tip(target); // coal mines & terminals layer
@@ -1671,7 +1679,7 @@ export async function mountLiveMap(
       gr.el?.classList.add('is-active');
       return;
     }
-    const ind = industry.card(target); // heavy industry layer
+    const ind = industry.card(target) ?? ironore.card(target); // heavy industry layer, iron ore mines layer
     if (ind) {
       hideTip();
       clearActive();
@@ -1894,7 +1902,7 @@ export async function mountLiveMap(
     el?.classList.add('is-active');
   }
   function clearActive() {
-    svgEl.querySelectorAll('.dot.is-active, .wx.is-active, .wxw-d.is-active, .pt.is-active, .net-st.is-active, .og.is-active, .aq.is-active, .aqp.is-active, .eq.is-active, .fi-b.is-active, .fi-sel.is-active, .gr-t.is-active, .gr-sel.is-active, .ind.is-active, .biz.is-active, .pp.is-active, .cl-m.is-active, .cl-t.is-active, .cl-f.is-active, .rl-a.is-active, .rl-s.is-active, .rl-ms.is-active, .rd-sel.is-active, .mth.is-active, .mth-coarse__cell.is-active, .fm.is-active, .hl.is-active, [data-fl].is-active, .el-st.is-active, .el-tag.is-active' /* methane plumes layer, health layer; elections layer */).forEach((d) => d.classList.remove('is-active'));
+    svgEl.querySelectorAll('.dot.is-active, .wx.is-active, .wxw-d.is-active, .pt.is-active, .net-st.is-active, .og.is-active, .aq.is-active, .aqp.is-active, .eq.is-active, .fi-b.is-active, .fi-sel.is-active, .gr-t.is-active, .gr-sel.is-active, .ind.is-active, .ore.is-active /* iron ore mines layer */, .biz.is-active, .pp.is-active, .cl-m.is-active, .cl-t.is-active, .cl-f.is-active, .rl-a.is-active, .rl-s.is-active, .rl-ms.is-active, .rd-sel.is-active, .mth.is-active, .mth-coarse__cell.is-active, .fm.is-active, .hl.is-active, [data-fl].is-active, .el-st.is-active, .el-tag.is-active' /* methane plumes layer, health layer; elections layer */).forEach((d) => d.classList.remove('is-active'));
   }
 
   pop.addEventListener('click', (e) => {
@@ -1927,7 +1935,7 @@ const FAR_BELOW = 1.6;
 const UNSTACK_ORDER = [
   'floods', 'earthquakes', 'weather', 'internet', 'power', 'government', 'health', 'air', 'fires',
   'elections', 'methane', 'oilgas', 'gasroutes', 'ports', 'rail', 'roads', 'coal', 'powerplants',
-  'industry', 'farming', 'prices', 'business',
+  'industry', 'ironore' /* iron ore mines layer */, 'farming', 'prices', 'business',
 ];
 /** What counts as one icon: a tappable marker group, a road number sign, a weather or air badge. */
 const UNSTACK_UNIT = 'g[role="button"], g.rd-sign, g.wx, g.aqp';

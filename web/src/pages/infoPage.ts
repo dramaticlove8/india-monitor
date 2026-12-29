@@ -513,6 +513,16 @@ const PAGES: Record<string, Info> = {
               hi: 'Oil & gas pipelines layer: India’s oil refineries, with company, year commissioned and capacity as on 1 April from 2009 to 2021. Credit: Ministry of Petroleum and Natural Gas, Petroleum Refining Capacity in India (PNG Statistics 2020-21, Table 3.1, and the earlier tables for 2009-2015, 2011-2017 and 2014-2020), Open Government Data Platform India, https://www.data.gov.in. Published under the Government Open Data License – India: https://www.data.gov.in/Godl. Positions from Global Energy Monitor’s Global Chemicals Tracker (CC BY 4.0), Wikidata (CC0) or the refinery’s town (GeoNames, CC BY 4.0), marked exact or approximate. Which crude oil pipelines end at a refinery is worked out by India Monitor from Global Energy Monitor’s place names. The ministry and data.gov.in do not endorse India Monitor.',
             },
           },
+          // iron ore mines layer (English in the hi slot: rule 12)
+          {
+            name: 'Global Energy Monitor (iron ore mines)',
+            url: 'https://globalenergymonitor.org/projects/global-iron-ore-mines-tracker/',
+            terms: 'https://creativecommons.org/licenses/by/4.0/',
+            what: {
+              en: 'Iron ore mines layer: India’s working and proposed iron ore mines, with output, capacity and reserves, from the Global Iron Ore Mines Tracker, September 2026 (V1) release (CC BY 4.0). Fixed places, not live output.',
+              hi: 'Iron ore mines layer: India’s working and proposed iron ore mines, with output, capacity and reserves, from the Global Iron Ore Mines Tracker, September 2026 (V1) release (CC BY 4.0). Fixed places, not live output.',
+            },
+          },
           // heavy industry layer
           {
             name: 'Global Energy Monitor (steel)',

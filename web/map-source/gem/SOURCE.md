@@ -89,11 +89,12 @@ Used by the **Heavy industry** map layer. Full source check: `docs/industry-sour
   - `Plant-level data - Global Iron and Steel Tracker - December 2026 (V1).xlsx`: https://globalenergymonitor.org/projects/global-iron-steel-tracker
   - `Plant-level data - Global Cement and Concrete Tracker - July 2026 - Standard Copy V1.xlsx`: https://globalenergymonitor.org/projects/global-cement-concrete-tracker
   - `Plant-level-data-Global-Chemicals-Tracker-November-2026-V1.xlsx`: https://globalenergymonitor.org/projects/global-chemicals-tracker
-  - (The bundle's iron ore mines file was also checked: CC BY 4.0, not used.)
+  - `Global Iron Ore Mines Tracker - September 2026 - Standard Copy (V1).xlsx`: https://globalenergymonitor.org/projects/global-iron-ore-mines-tracker (Iron ore mines layer, from 29 Dec 2026)
   - Licence: CC BY 4.0. Each file's own "About" sheet says "Distributed under a Creative Commons Attribution 4.0 International License".
   - Credits (GEM's recommended citations): "Global Energy Monitor, Global Iron and Steel Tracker, December 2026 (V1) release."; "Global Energy Monitor, Global Cement and Concrete Tracker, July 2026 (V1) release"; "Global Energy Monitor, Global Chemicals Tracker, November 2026 (V1) release."
 - `gist-india-plants.csv` (113 rows) and `gist-india-capacities.csv` (196 rows): India rows of the steel file's "Plant data" and "Plant capacities and status" sheets.
 - `gcct-india.csv` (343 rows): India rows of the cement file's "Final data" sheet.
+- `giomt-india.csv` (252 rows): India rows of the iron ore file's "Main Data" sheet.
 - `gct-india-plants.csv` (130 rows) and `gct-india-capacities.csv` (207 rows): India rows of the chemicals file's "Plant Data" sheet, and the "Chemical Capacities" rows of those plants.
 - All CSVs keep some columns only, values unchanged. Made by `npm run industry`.
 - `npm run industry` (`scripts/prepare-industry.mjs`) writes `public/data/industry.json` (about 280 KB, fetched when the layer is switched on or a state page opens; it also adds power plants within 3 km from `public/data/powerplants.json`, so run `npm run powerplants` first after a power refresh). It reads the xlsx files if they are in `industry/`, otherwise the five CSVs.
@@ -108,6 +109,8 @@ How the script reads GEM's data:
 - The marker size comes from capacity: steel (working, else being built, else planned), cement capacity, or the chemical plant's total product capacity.
 
 Limits: the steel tracker includes only plants of 0.5 million tonnes a year or more. Locations are "exact" or "approximate" as GEM marks them (chemicals: 75 of 129 approximate, mostly announced plans). Capacity is what a plant can make, not what it makes.
+
+Iron ore mines (same script, 29 Dec 2026): it also writes `public/data/iron-ore.json` (about 76 KB) for the **Iron ore mines** layer. Shown (owner's choice): working and proposed mines, 243 (229 working, 14 proposed); 9 mothballed left out. Output is the latest yearly production GEM lists (years differ between mines), design capacity, reserves and resources are turned from thousand to million tonnes. The state is GEM's own state name; when GEM's point lies more than about 10 km outside that state (2 mines: Rungta Chandiposhi, Bagoli), the mine is listed on its state page but not drawn on the map. Steel plants name their mines with GEM asset IDs, which link plants and mines exactly (43 links).
 
 To refresh: copy the new release's plant-level files into `industry/` and run `npm run industry`. Update the release names in the script's SOURCES and here.
 # Coal mines and coal terminals (Global Energy Monitor)

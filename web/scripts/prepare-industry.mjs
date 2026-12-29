@@ -28,6 +28,7 @@ const DL_DIR = new URL('industry/', GEM_DIR);
 const STATES = new URL('../public/data/india-states.topo.json', import.meta.url);
 const OUT = new URL('../public/data/industry.json', import.meta.url);
 const POWER = new URL('../public/data/powerplants.json', import.meta.url);
+const ORE_OUT = new URL('../public/data/iron-ore.json', import.meta.url);
 
 const LICENCE = { licence: 'CC BY 4.0', licenceUrl: 'https://creativecommons.org/licenses/by/4.0/' };
 const SOURCES = {
@@ -40,6 +41,11 @@ const SOURCES = {
     name: 'Global Energy Monitor', dataset: 'Global Cement and Concrete Tracker', release: 'July 2026, V1',
     citation: 'Global Energy Monitor, Global Cement and Concrete Tracker, July 2026 (V1) release.',
     url: 'https://globalenergymonitor.org/projects/global-cement-concrete-tracker/', ...LICENCE,
+  },
+  ore: {
+    name: 'Global Energy Monitor', dataset: 'Global Iron Ore Mines Tracker', release: 'September 2026, V1',
+    citation: 'Global Energy Monitor, Global Iron Ore Mines Tracker, September 2026 (V1) release.',
+    url: 'https://globalenergymonitor.org/projects/global-iron-ore-mines-tracker/', ...LICENCE,
   },
   chem: {
     name: 'Global Energy Monitor', dataset: 'Global Chemicals Tracker', release: 'November 2026, V1',
@@ -73,6 +79,13 @@ const FILES = {
     cols: ['GEM Plant ID', 'Plant Name (English)', 'Other Plant Names (English)', 'Owner (English)', 'Parent (English)', 'Municipality',
       'Subnational Unit', 'Country/Area', 'Coordinates', 'Coordinates | Accuracy', 'GEM Wiki Page', 'Operating Status', 'Start Date | Year',
       'Plant Type', 'Primary Products', 'Secondary Products', 'Feedstock'],
+  },
+  ironOre: {
+    csv: 'giomt-india.csv', file: /^Global Iron Ore Mines Tracker.*\.xlsx$/i, sheet: 'Main Data', country: 'Country/area',
+    cols: ['GEM asset ID', 'Asset name (English)', 'Asset name (other language)', 'GEM wiki page', 'Coordinates', 'Coordinate accuracy',
+      'Municipality', 'Subnational unit', 'Country/area', 'Production 2025 (ttpa)', 'Production 2024 (ttpa)', 'Production 2023 (ttpa)',
+      'Production 2022 (ttpa)', 'Design capacity (ttpa)', 'Total reserves (proven and probable, thousand metric tonnes)',
+      'Total resource (inferred, indicated and measured, thousand metric tonnes)', 'Operating status', 'Start date', 'Owner (English)', 'Parent (English)'],
   },
   gctCaps: {
     csv: 'gct-india-capacities.csv', file: /^Plant-level-data-Global-Chemicals-Tracker.*\.xlsx$/i, sheet: 'Chemical Capacities', country: null,
@@ -419,6 +432,74 @@ if (existsSync(POWER)) {
   console.log('public/data/powerplants.json not found: no nearby power plants');
 }
 
+// ---------- 7b. iron ore mines (Iron ore mines layer: public/data/iron-ore.json) ----------
+// Shown: operating and proposed (owner's choice, 29 Dec 2026); mothballed, retired, shelved and cancelled left out.
+// Steel plants name their mines with GEM asset IDs, "Tata Steel Noamundi Mine (P100000128489)": those IDs
+// link plants and mines exactly (no guessing by name).
+
+const mines = [];
+const oreLeft = {};
+const mineById = new Map();
+for (const r of T.ironOre) {
+  const status = val(r['Operating status'])?.toLowerCase();
+  if (status !== 'operating' && status !== 'proposed') {
+    oreLeft[status ?? 'unknown'] = (oreLeft[status ?? 'unknown'] ?? 0) + 1;
+    continue;
+  }
+  const c = coords(r['Coordinates']);
+  if (!c) { skipped.push(`mine ${r['Asset name (English)']}: no coordinates`); continue; }
+  const [lon, lat] = c;
+  const kt = (k) => num(r[k]);
+  const years = [2025, 2024, 2023, 2022].map((y) => [y, kt(`Production ${y} (ttpa)`)]).filter(([, v]) => v != null && v > 0);
+  const capMt = kt('Design capacity (ttpa)') != null ? r2(kt('Design capacity (ttpa)') / 1000) : undefined;
+  const gemState = val(r['Subnational unit']);
+  const m = {
+    name: r['Asset name (English)'],
+    otherNames: val(r['Asset name (other language)']),
+    owner: owner(r['Owner (English)']),
+    parent: owner(r['Parent (English)']),
+    place: val(r['Municipality']),
+    st: undefined,
+    stateName: gemState,
+    lat, lon,
+    accuracy: val(r['Coordinate accuracy'])?.toLowerCase(),
+    wiki: val(r['GEM wiki page'])?.replace(/^https:\/\/www\.gem\.wiki\//, ''),
+    status,
+    started: yearOf(r['Start date']),
+    /** Latest yearly output GEM has: [year, million tonnes]. */
+    output: years.length ? [years[0][0], r2(years[0][1] / 1000)] : undefined,
+    capMt,
+    reservesMt: kt('Total reserves (proven and probable, thousand metric tonnes)') ? Math.round(kt('Total reserves (proven and probable, thousand metric tonnes)') / 1000) : undefined,
+    resourcesMt: kt('Total resource (inferred, indicated and measured, thousand metric tonnes)') ? Math.round(kt('Total resource (inferred, indicated and measured, thousand metric tonnes)') / 1000) : undefined,
+  };
+  // State: from the point; if GEM names another state, GEM's point is wrong somewhere: keep GEM's state,
+  // mark the mine offMap (listed on its state page, not drawn at a place we know is wrong).
+  const atPoint = stateIn(lon, lat);
+  const named = gemState ? codeOf(gemState) : undefined;
+  m.st = named ?? atPoint ?? undefined;
+  // Within about 10 km of the named state counts as a border difference between outlines, not an error.
+  const nearNamed = () => [[0.09, 0], [-0.09, 0], [0, 0.09], [0, -0.09], [0.065, 0.065], [-0.065, 0.065], [0.065, -0.065], [-0.065, -0.065]]
+    .some(([dx, dy]) => stateIn(lon + dx, lat + dy) === named);
+  if (atPoint && named && atPoint !== named && !nearNamed()) {
+    m.offMap = true;
+    console.log(`  ${m.name}: GEM's point is in ${atPoint} but GEM names ${gemState}: listed in ${named}, not drawn on the map`);
+  }
+  /** Million tonnes a year used for the marker size: design capacity, else the latest output. */
+  m.size = capMt ?? (years.length ? r2(years[0][1] / 1000) : 0);
+  mines.push(m);
+  mineById.set(r['GEM asset ID'], m);
+}
+// Links: the mines each steel plant names, and the steel plants each mine supplies.
+let oreLinks = 0;
+for (const p of plants.filter((x) => x.sector === 'steel' && x.oreSource)) {
+  const named = [...p.oreSource.matchAll(/\((P\d{6,})\)/g)].map((x) => mineById.get(x[1])).filter(Boolean);
+  if (!named.length) continue;
+  p.oreMines = named.map((m) => m.name);
+  for (const m of named) (m.feeds ??= []).push(p.name);
+  oreLinks += named.length;
+}
+console.log(`Iron ore: ${mines.length} mines shown (${mines.filter((m) => m.status === 'operating').length} working, ${mines.filter((m) => m.status === 'proposed').length} proposed); left out ${JSON.stringify(oreLeft)}; ${oreLinks} plant-mine links`);
+
 // ---------- 8. smaller file: GEM.wiki links without their common start, no repeated state name ----------
 
 for (const p of plants) {
@@ -434,8 +515,8 @@ for (const p of plants) for (const u of [...(p.units ?? []), ...(p.capacities ??
 plants.sort((a, b) => b.size - a.size);
 
 const out = {
-  _note: 'Made by web/scripts/prepare-industry.mjs from GEM GIST, GCCT and GCT (CC BY 4.0). Fixed plant locations, not live output. sector: steel | cement | chem. status: the plant\'s most advanced status (steel: from its capacity rows; GEM "operating pre-retirement" counts as operating; chemicals "developing" capacity counts as announced). Shown: operating, construction, announced. steelMt/ironMt: million tonnes a year by status; cementMt/clinkerMt/productionMt: million tonnes; capacities[].kt: thousand tonnes a year. size: million tonnes a year used for the marker size. st: our state code from the position (stateName = GEM\'s state, kept only when st is missing). accuracy: exact | approximate as GEM gives it. wiki: page name on https://www.gem.wiki/. powerSource/oreSource/coalSource: GEM\'s own words (steel). nearPower: power plants within 3 km in powerplants.json (km = distance), worked out by India Monitor.',
-  sources: SOURCES,
+  _note: 'Made by web/scripts/prepare-industry.mjs from GEM GIST, GCCT and GCT (CC BY 4.0). Fixed plant locations, not live output. sector: steel | cement | chem. status: the plant\'s most advanced status (steel: from its capacity rows; GEM "operating pre-retirement" counts as operating; chemicals "developing" capacity counts as announced). Shown: operating, construction, announced. steelMt/ironMt: million tonnes a year by status; cementMt/clinkerMt/productionMt: million tonnes; capacities[].kt: thousand tonnes a year. size: million tonnes a year used for the marker size. st: our state code from the position (stateName = GEM\'s state, kept only when st is missing). accuracy: exact | approximate as GEM gives it. wiki: page name on https://www.gem.wiki/. powerSource/oreSource/coalSource: GEM\'s own words (steel). nearPower: power plants within 3 km in powerplants.json (km = distance), worked out by India Monitor. oreMines: iron ore mines (iron-ore.json) the steel plant names, by GEM asset ID.',
+  sources: { steel: SOURCES.steel, cement: SOURCES.cement, chem: SOURCES.chem },
   generatedAt: new Date().toISOString(),
   plants,
 };
@@ -446,5 +527,17 @@ for (const s of ['steel', 'cement', 'chem']) {
   const st = Object.fromEntries(['operating', 'construction', 'announced'].map((x) => [x, ps.filter((p) => p.status === x).length]));
   console.log(`${s}: ${ps.length} shown ${JSON.stringify(st)}; left out ${JSON.stringify(left[s])}; approximate ${ps.filter((p) => p.accuracy === 'approximate').length}; no state ${ps.filter((p) => !p.st).map((p) => p.name).join(', ') || 0}`);
 }
+for (const m of mines) {
+  if (m.st) delete m.stateName;
+  for (const k of Object.keys(m)) if (m[k] === undefined) delete m[k];
+}
+mines.sort((a, b) => b.size - a.size || (b.output?.[1] ?? 0) - (a.output?.[1] ?? 0));
+writeFileSync(ORE_OUT, JSON.stringify({
+  _note: 'Made by web/scripts/prepare-industry.mjs from GEM\'s Global Iron Ore Mines Tracker (CC BY 4.0). Fixed mine locations with GEM\'s figures, not live output. status: operating | proposed (GEM: proposed = any stage of development). output: [year, million tonnes] = latest yearly production GEM lists. capMt: design capacity, million tonnes a year. reservesMt / resourcesMt: million tonnes. size: million tonnes a year for the marker size (capacity, else output). st: our state code (GEM\'s state; position used only when GEM names none). offMap: GEM\'s point lies in another state than GEM names, so it is not drawn. feeds: steel plants that name this mine in GEM\'s Global Iron and Steel Tracker. wiki: page name on https://www.gem.wiki/.',
+  source: SOURCES.ore,
+  generatedAt: new Date().toISOString(),
+  mines,
+}) + '\n');
+console.log(`Wrote public/data/iron-ore.json (${mines.length} mines, ${Math.round(readFileSync(ORE_OUT).length / 1024)} KB)`);
 if (skipped.length) console.log(`Skipped: ${skipped.join('; ')}`);
 console.log(`Wrote public/data/industry.json (${plants.length} plants, ${Math.round(readFileSync(OUT).length / 1024)} KB)`);

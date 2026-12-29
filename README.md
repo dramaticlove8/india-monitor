@@ -56,6 +56,7 @@ india monitor/
     │       ├── oil-gas.json   ← oil and gas fields for the map (made by `npm run oilgas` from GEM; see "Oil & gas fields layer")
     │       ├── gas-routes.json ← gas, oil and LPG pipelines and LNG terminals (made by `npm run gasroutes` from GEM; see "Oil & gas pipelines layer")
     │       ├── industry.json  ← steel, cement and chemical plants (made by `npm run industry` from GEM; see "Heavy industry layer")
+    │       ├── iron-ore.json  ← iron ore mines (made by `npm run industry` from GEM; see "Iron ore mines layer")
     │       ├── coal.json      ← coal mines and coal terminals (made by `npm run coal` from GEM; see "Coal mines & terminals layer")
     │       ├── elections.json ← assembly terms, polls and last results (written by `pipeline/elections.mjs` from ECI; see "Elections layer")
     │       ├── earthquakes.json ← recent quakes for the Earthquakes layer (written by `pipeline/earthquakes.mjs` from USGS)
@@ -81,6 +82,7 @@ india monitor/
         │   ├── oilGasLayer.ts ← the Oil & gas fields layer: markers, card, key
         │   ├── gasRoutesLayer.ts ← the Oil & gas pipelines layer: lines, terminals, card, key, state panel
         │   ├── industryLayer.ts ← the Heavy industry layer: plant signs, state badges, names, card, key and filters, state page panel (CSS in styles/industry.css)
+        │   ├── ironOreLayer.ts ← the Iron ore mines layer: mine signs, state badges, "+N" counts, card, key, state page panel (CSS in styles/ironore.css)
         │   ├── coalLayer.ts     ← the Coal mines & terminals layer: mine and terminal signs, names, card, key (CSS in styles/coal.css)
         │   ├── electionsLayer.ts ← the Elections layer: shaded states, tags, card, table, key (CSS in styles/elections.css)
         │   ├── airLayer.ts  ← the Air quality layer: station dots, key, card (CSS in styles/air.css)
@@ -284,6 +286,16 @@ Switch on **Heavy industry** in the Layers panel (group "Energy and industry"). 
 - **Fixed places, not live output.** Capacity is what a plant can make in a year, not what it makes now. The steel tracker only lists plants of 0.5 million tonnes a year or more.
 - Data: `web/public/data/industry.json` (about 280 KB, 51 KB compressed, fetched only when someone switches the layer on or opens a state page): 566 plants (steel 107, cement 330, chemicals 129), from **Global Energy Monitor**: Global Iron and Steel Tracker (December 2026, V1), Global Cement and Concrete Tracker (July 2026, V1) and Global Chemicals Tracker (November 2026, V1), all **CC BY 4.0**, credited under the map and in every card. Working, being-built and planned plants are shown; cancelled, retired and mothballed ones are left out (owner's choice).
 - Made by `npm run industry` (`web/scripts/prepare-industry.mjs`) from the files in GEM's data bundle the owner downloaded on 28 Dec 2026 (not in git). It keeps the India rows in `web/map-source/gem/gist-india-*.csv`, `gcct-india.csv` and `gct-india-*.csv`. Nothing is made up. Full source check: `docs/industry-sources.md`; details: `web/map-source/gem/SOURCE.md`.
+## Iron ore mines layer
+
+Switch on **Iron ore mines** in the Layers panel (group "Energy and industry"). India's iron ore mines are small **brick-red diamonds** with a pick: **solid = working**, **dashed and hollow = proposed** (GEM: any stage of development). A bigger sign means a bigger mine (design capacity, else latest output). Zoomed out, each state shows one badge with its number of mines; tap it for the state's working capacity and output with India's share and its biggest mines. Zoom in for single mines; they give way to every name and other marker, and in crowded belts (Keonjhar and Sundargarh in Odisha, Ballari in Karnataka) "+3" by a mine means 3 more close by; the key says how many mines in view are shown. Tap a mine for its owner and parent company, start year, iron ore mined (latest year GEM lists), design capacity, reserves and resources, the steel plants it supplies, business news naming the owner, exact or approximate location, a GEM.wiki link and the credit.
+
+- **Linked with Heavy industry:** GEM's steel tracker names each plant's mines by GEM asset ID, so steel plant cards list "its iron ore mines" and mine cards list the plants they supply (43 links, no guessing by name).
+- **State pages** have an "Iron ore mines" panel (next to Oil & gas fields; on wide screens it goes to the shorter column): working and proposed counts, working capacity and output with India's share, biggest mines, "Show all", and the steel plants these mines supply.
+- **Fixed places with GEM's latest yearly figures, not live output.** Output years differ between mines (2022–2025).
+- Two mines whose GEM point lies well outside the state GEM names (Rungta Chandiposhi, Bagoli) are listed on their state page but not drawn.
+- Data: `web/public/data/iron-ore.json` (about 76 KB, fetched only when the layer is switched on or a state page opens): 243 mines (229 working, 14 proposed; 9 mothballed left out, owner's choice 29 Dec 2026), from **Global Energy Monitor**'s Global Iron Ore Mines Tracker, September 2026 (V1) release, **CC BY 4.0**, credited under the map and in every card. Made by `npm run industry` from the file in the GEM bundle the owner downloaded on 28 Dec 2026 (not in git; India rows kept in `web/map-source/gem/giomt-india.csv`). Source check: `docs/industry-sources.md`.
+
 ## Coal mines & terminals layer
 
 Switch on **Coal mines & terminals** in the Layers panel (group "Energy and industry"). Coal mines are **stone-grey hexagons**, in three sizes by coal mined a year (under 5, 5–20, over 20 million tonnes); coal terminals at ports are **dark squares with a coal heap**. **Solid = working**, **dashed outline = being built**, **dotted, hollow = planned**. Tap or hover a mine for its other names, owner and parent company, coal mined (with the year), capacity, open-cast or underground, mining method, coal type, coalfield, district, opening year, workers, reserves, main buyer (often a power station), any methane plume a satellite saw within 5 km (from the methane plumes layer's data, UNEP IMEO, CC BY-NC-SA 4.0), whether the location is exact or approximate, a GEM.wiki link and the credit. Tap a terminal for its port, owner, coal only or all cargo, imports, capacity (working, being built, planned), its parts (phases and expansions) and where the coal comes from.

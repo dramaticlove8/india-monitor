@@ -152,7 +152,14 @@ Follows the build plan in the project draft. Tick items as they are done.
   - [x] Map layer: factory signs per sector (tan steel, stone-blue cement, olive chemicals), ring style by status, size by capacity, plants give way to names and all other markers, names on zoom, tap card with owner, capacity, status, accuracy and credit, key with sector and status switches, English and Hindi
   - [x] Improvements (29 Dec 2026): state page panel "Heavy industry"; one badge per state at full-India view; filters (biggest only, planned only, find by owner or name); faint ring for approximate places; English only (rule 12); steel cards show own power, iron ore and coking coal sources; power plants within 3 km; satellite heat at the plant in the last 48 h (NASA FIRMS, from fires.json); "In the news": business stories naming the owner (helpers from the Business news layer); smaller file
   - [ ] Refresh due: check GEM for new releases around **July 2027** (steel December 2026, cement July 2026, chemicals November 2026 releases in use); then rerun `npm run industry`
-  - [ ] Later, only if the owner wants it: iron ore mines (GEM, CC BY 4.0) in a mining layer; aluminium and other industries and per-plant emissions need a new source check
+  - [ ] Later, only if the owner wants it: aluminium and other industries and per-plant emissions need a new source check
+- [x] Iron ore mines layer (owner's choices 29 Dec 2026: its own layer; working and proposed mines)
+  - [x] GEM's Global Iron Ore Mines Tracker, September 2026 (V1), CC BY 4.0, from the bundle already downloaded (no new download)
+  - [x] `npm run industry` also makes `iron-ore.json`: 243 mines (229 working, 14 proposed)
+  - [x] Map layer: brick-red diamonds, size by capacity, state badges zoomed out, "+N" for crowded mines, tap card with output, capacity, reserves, steel plants supplied, news, accuracy and credit; key with status switches
+  - [x] Linked with Heavy industry by GEM asset IDs (steel plant ↔ mines)
+  - [x] State page panel "Iron ore mines"
+  - [ ] Refresh due: check GEM for a new release around **September 2027**
 - [ ] Power plants layer (own session; owner's decisions 28 Dec 2026)
   - [x] Sources checked (`docs/power-plant-sources.md`): seven GEM trackers (CC BY 4.0) from the bundle already downloaded; solar's TransitionZero rows are CC BY-NC (kept by owner's choice, but all under 20 MW so none shown); CEA terms unreadable, data.gov.in blocked
   - [x] `npm run powerplants` makes `powerplants.json`: 2,093 plants of 50 MW or more (working, being built, planned)

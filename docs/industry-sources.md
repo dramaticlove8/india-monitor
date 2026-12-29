@@ -37,3 +37,9 @@ Owner's choices on 28 December 2026: **steel, cement and chemicals** (iron ore m
 - Added by India Monitor (29 Dec 2026), from our own files, not from GEM: power plants within 3 km (from `powerplants.json`, GEM's power trackers) and, in the card, satellite heat within 1.5 km in the last 48 hours (from `fires.json`, NASA FIRMS). Both are labelled with their source.
 - How the file is made: `npm run industry` (`web/scripts/prepare-industry.mjs`) writes `web/public/data/industry.json`. Details are in `web/map-source/gem/SOURCE.md`.
 - Credit shown under the map (all three trackers) and in every card (the plant's own tracker): GEM, tracker name and release, linked, plus "CC BY 4.0". The Sources page lists all three.
+
+## Iron ore mines (added 29 Dec 2026)
+
+- Source: Global Energy Monitor, **Global Iron Ore Mines Tracker**, September 2026 (V1) release, from the same GEM bundle (already on the owner's computer; no new download). Its "About" sheet says "Distributed under a Creative Commons Attribution 4.0 International License" and gives the citation "Global Energy Monitor, Global Iron Ore Mines Tracker, September 2026 (V1) release."
+- Owner's choices: its own layer "Iron ore mines"; working and proposed mines shown (243), mothballed left out (9).
+- Credit under the map and in every card: GEM, tracker name and release, linked, plus "CC BY 4.0". Listed on the Sources page.

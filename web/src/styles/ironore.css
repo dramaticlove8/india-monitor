@@ -1,0 +1,69 @@
+/* Iron ore mines layer (components/ironOreLayer.ts).
+   The map box is dark in both themes (rule 9), so these colours are fixed.
+   Brick-red, like hematite, is the layer's colour (mapLayers.ts). */
+.livemap, .oresd { --ore-c: #c9785d; }
+
+/* Mine signs: a diamond with a small pick. Working = solid, proposed = dashed outline, paler and hollow. */
+.ore { cursor: pointer; outline: none; }
+.ore__m { fill: #2a1712; stroke: var(--ore-c); stroke-width: 1.5; vector-effect: non-scaling-stroke; }
+.ore__sign { fill: none; stroke: var(--ore-c); stroke-width: 1.3; stroke-linecap: round; vector-effect: non-scaling-stroke; }
+.ore--proposed .ore__m { fill: #0a0a0a; stroke-dasharray: 2.5 2; stroke-opacity: 0.85; }
+.ore--proposed .ore__sign { stroke-opacity: 0.7; }
+.ore:hover .ore__m, .ore:focus-visible .ore__m, .ore.is-active .ore__m { fill: #3a221a; stroke: #ffffff; stroke-dasharray: none; }
+.ore__approx { fill: none; stroke: var(--ore-c); stroke-width: 1; stroke-dasharray: 1.5 2; stroke-opacity: 0.6; vector-effect: non-scaling-stroke; }
+.ore__name {
+  font-size: 10px; font-weight: 600; fill: #efcbbd; paint-order: stroke; stroke: #0a0a0a; stroke-width: 3px; stroke-linejoin: round;
+  pointer-events: none;
+}
+
+/* Zoomed out: one badge per state (diamond + number of mines) */
+.ore-st { cursor: pointer; outline: none; }
+.ore-st__box { fill: #141414; stroke: var(--ore-c); stroke-width: 1.3; vector-effect: non-scaling-stroke; }
+.ore-st__m { fill: var(--ore-c); }
+.ore-st__n { font-size: 10px; font-weight: 700; fill: #efcbbd; }
+.ore-st:hover .ore-st__box, .ore-st:focus-visible .ore-st__box, .ore-st.is-active .ore-st__box { fill: #262626; stroke: #ffffff; }
+
+/* Key, note and source under the map */
+.livemap__ore {
+  margin: 0; padding: 0.5rem 1rem 0; display: flex; flex-wrap: wrap; align-items: center; gap: 0.3rem 1rem;
+  font-size: 0.74rem; color: var(--m-muted);
+}
+.livemap__ore[hidden] { display: none; }
+.livemap__ore ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0.3rem 0.6rem; align-items: center; }
+.livemap__orehead { font-weight: 700; }
+.livemap__orenote { flex-basis: 100%; margin: 0; font-size: 0.78rem; color: #b5b5b5; }
+.livemap__oresrc { flex-basis: 100%; margin: 0; }
+.livemap__ore a { color: var(--m-dot); text-decoration: none; }
+.ore-sw {
+  display: inline-flex; align-items: center; gap: 0.35rem; padding: 0.15rem 0.5rem; min-height: 28px;
+  font: inherit; color: var(--m-text); background: transparent; border: 1px solid var(--m-line); border-radius: 999px; cursor: pointer;
+}
+.ore-sw svg { width: 16px; height: 16px; flex: none; overflow: visible; }
+.ore-sw .ore { cursor: inherit; }
+.ore-sw[aria-pressed="false"] { color: var(--m-muted); text-decoration: line-through; opacity: 0.6; }
+.ore-sw:focus-visible { outline: 2px solid var(--ore-c); outline-offset: 2px; }
+.ore-keyitem { display: inline-flex; align-items: center; gap: 0.35rem; }
+.ore-keyitem svg { width: 18px; height: 18px; flex: none; overflow: visible; }
+.ore-keyitem svg[viewBox^="-12"] { width: 24px; }
+
+/* Card */
+.ore-head { display: flex; align-items: center; gap: 0.4rem; }
+.ore-head svg { width: 20px; height: 20px; flex: none; }
+.ore-sub { margin: 0.2rem 0 0.15rem; font-size: 0.78rem; color: var(--m-muted); }
+.ore-list { list-style: none; margin: 0 0 0.35rem; padding: 0; display: grid; gap: 0.15rem; font-size: 0.78rem; }
+.ore-list b { color: var(--m-text); font-weight: 600; }
+.ore-sum { list-style: none; margin: 0 0 0.45rem; padding: 0; display: grid; gap: 0.25rem; font-size: 0.82rem; }
+.ore-sum b { color: var(--m-text); }
+.livemap__pop .ore-sub + .biz-list--card { margin-top: 0; }
+
+/* State page panel (page colours follow the theme) */
+.oresd h3 { margin: 0.2rem 0 0.3rem; font-size: 0.82rem; color: var(--muted); font-weight: 600; }
+.oresd .ore-sum { font-size: 0.88rem; }
+.oresd .ore-sum b, .oresd .ore-list b { color: var(--ink); }
+.oresd .ore-list { font-size: 0.85rem; margin-bottom: 0.6rem; }
+.oresd .ore-list small { color: var(--muted); }
+.oresd details summary { cursor: pointer; font-size: 0.82rem; color: var(--accent); margin: 0 0 0.4rem; }
+.oresd__feeds { margin: 0 0 0.6rem; font-size: 0.85rem; }
+.ore__more { font-size: 9px; font-weight: 700; fill: #efcbbd; paint-order: stroke; stroke: #0a0a0a; stroke-width: 3px; stroke-linejoin: round; pointer-events: none; }
+.livemap__orehid { flex-basis: 100%; margin: 0; font-size: 0.76rem; color: #b5b5b5; }
+.livemap__orehid:empty { display: none; }
