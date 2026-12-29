@@ -73,6 +73,8 @@ export function stateDashShell(code: string, lang: Lang): string {
         <header class="panel__head"><h2 id="sd-warn">${esc(t('wpTitle', lang))}</h2><span class="wpanel__count" data-sd="count"></span></header>
         <div class="wpanel__body" data-sd="warn"></div>
       </section>
+      <!-- floods panel: cyclones, floods and alerts for this state, plus the season (filled by floodsLayer.ts fillFloodsStateDash) -->
+      <section class="panel sdash__fl" data-sd-fl hidden aria-labelledby="sd-fl"></section>
       <section class="panel sdash__air" data-sd-air hidden aria-labelledby="sd-aq"></section>
       <!-- gas pipelines & LNG panel (filled by gasRoutesLayer.ts fillGasStateDash) -->
       <section class="panel sdash__gas" data-sd-gas hidden aria-labelledby="sd-gas"></section>
@@ -82,8 +84,6 @@ export function stateDashShell(code: string, lang: Lang): string {
       <section class="panel sdash__eq" data-sd-eq hidden aria-labelledby="sd-eq"></section>
       <!-- government updates panel: official releases, last 7 days (filled by governmentLayer.ts fillGovStateDash) -->
       <section class="panel sdash__gov" data-sd-gov hidden aria-labelledby="sd-gov"></section>
-      <!-- floods panel: cyclones, floods and alerts for this state, plus the season (filled by floodsLayer.ts fillFloodsStateDash) -->
-      <section class="panel sdash__fl" data-sd-fl hidden aria-labelledby="sd-fl"></section>
       </div>
       <!-- fires panel: full width below both columns on wide screens (its charts are tall) -->
       <section class="panel sdash__fi" data-sd-fi hidden aria-labelledby="sd-fi"></section>
