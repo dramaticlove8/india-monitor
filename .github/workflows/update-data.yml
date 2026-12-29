@@ -20,9 +20,8 @@
 #     FIRMS allows 5000 per 10 minutes). Needs the FIRMS_MAP_KEY secret. Terms: docs/fire-sources.md
 #   - Government updates (state press release lists: Tripura, Meghalaya): every 3 hours
 #     (one page per source). Terms: docs/government-sources.md
-#   - Power cuts (Vidyut PRAVAH, Ministry of Power: yesterday's shortage by state): once a day.
-#     The job stops at once when power.json already has yesterday; a partial read is retried
-#     every 3 hours at most. Terms: docs/power-cut-sources.md
+#   - Power cuts: on hold since 29 Dec 2026. Vidyut PRAVAH refuses requests from GitHub's
+#     machines (outside India), so pipeline/power.mjs is not run. Terms: docs/power-cut-sources.md
 #   - Fuel and food prices (PPAC petrol/diesel PDF; Agmarknet mandi prices on data.gov.in):
 #     at most every 6 hours (the script skips the run otherwise). The mandi prices come from the
 #     farming step's shared rows (pipeline/.cache/mandi-records.json); DATA_GOV_IN_KEY is used only
@@ -177,15 +176,6 @@ jobs:
             fi
           done
 
-      # Power cuts: start from the last saved file, so the job can see it is already fresh
-      # (and a failed read keeps yesterday's figures).
-      - name: Start from the latest power cuts data
-        run: |
-          if git show FETCH_HEAD:power.json > /tmp/power.json 2>/dev/null; then
-            cp /tmp/power.json web/public/data/power.json
-            echo "Restored power.json from the data branch"
-          fi
-
       # Methane plumes: start from the last saved file (it also holds the time of IMEO's file,
       # so the job downloads only a newer one).
       - name: Start from the latest methane data
@@ -311,10 +301,6 @@ jobs:
         continue-on-error: true # a state site outage keeps the last government.json
         run: node pipeline/government.mjs
 
-      - name: Power cuts (Vidyut PRAVAH)
-        continue-on-error: true # a Vidyut PRAVAH outage keeps the last power.json
-        run: node pipeline/power.mjs
-
       - name: Methane plumes (UNEP IMEO)
         if: steps.what.outputs.job == 'forecast' || steps.what.outputs.job == 'both'
         continue-on-error: true # an IMEO outage keeps the last methane.json
@@ -348,7 +334,6 @@ jobs:
           cp web/public/data/port-alerts.json web/public/data/port-sea.json "$tmp/" 2>/dev/null || true # ports layer
           cp web/public/data/port-visits.json "$tmp/" 2>/dev/null || true # ports layer
           cp web/public/data/government.json "$tmp/" 2>/dev/null || true # government updates layer
-          cp web/public/data/power.json "$tmp/" 2>/dev/null || true # power cuts layer
           cp web/public/data/prices.json "$tmp/" 2>/dev/null || true # prices layer
           cp web/public/data/methane.json "$tmp/" # methane plumes layer
           cp web/public/data/farming.json "$tmp/" 2>/dev/null || true # farming layer
@@ -367,7 +352,6 @@ jobs:
           git add fires.json # fires layer
           for f in port-alerts.json port-sea.json port-visits.json; do if [ -f $f ]; then git add $f; fi; done # ports layer
           if [ -f government.json ]; then git add government.json; fi # government updates layer
-          if [ -f power.json ]; then git add power.json; fi # power cuts layer
           if [ -f prices.json ]; then git add prices.json; fi # prices layer
           git add methane.json # methane plumes layer
           if [ -f farming.json ]; then git add farming.json; fi # farming layer

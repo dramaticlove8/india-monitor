@@ -4,6 +4,8 @@ Which sources the Power cuts layer may use, and why. Every source's terms were r
 
 The layer shows **electricity shortage by state**, as the states themselves report it: how much demand could not be met at peak demand (MW) and over the whole day (MU, million units). It does not show individual local power cuts, because no official source publishes those for all of India. We never say *why* there was a shortage.
 
+> **On hold since 29 December 2026.** Vidyut PRAVAH refuses requests from outside India (details at the end), and none of the other sources below is usable, so the layer is back to "Soon". The code stays in place.
+
 Last checked: 28 December 2026. Pages were read in a normal browser (the Grid-India and data.gov.in sites are script-only apps, and data.gov.in refuses simple page readers with HTTP 403). Nothing has been downloaded yet for the site.
 
 ## Proposed main source: Vidyut PRAVAH (Ministry of Power)
@@ -49,3 +51,11 @@ Not used for the map. It could later give a "year-ago" context line if the owner
 - With the owner's OK on Vidyut PRAVAH: each state is shaded by **yesterday's peak shortage as % of its requirement**, with the MW and MU figures in the tap card, the date they are for, and the credit.
 - States with 0 shortage are shown as "No shortage reported"; states without a page are left unshaded with "No data".
 - If India Monitor ever becomes a business, ask the Ministry of Power before going on.
+
+## On hold (29 December 2026): Vidyut PRAVAH refuses requests from outside India
+
+- The daily job runs on GitHub's servers, which are outside India. From there, every run since the layer went live failed on its first request (the home page) after about one second with `fetch failed`. No figures were written, so the site kept the starter file from the test read (3 states, 27 Dec 2026).
+- One test request with the same code from a computer in India worked (HTTP 200, full page), so the page and its certificate are fine: the site turns away requests from outside India.
+- We never get around a block (no proxies, no servers placed in India just to get past it), so the owner chose to put the layer back to "Soon" and keep the code. The workflow step that ran `pipeline/power.mjs` was removed; the script, the layer code and the starter `power.json` stay.
+- Grid-India still needs written consent, and CEA's open monthly data still ends in January 2024, so there is no other source to switch to.
+- The layer can come back if Vidyut PRAVAH opens to requests from outside India, if Grid-India gives written consent, or if CEA publishes newer open data.

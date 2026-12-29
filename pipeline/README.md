@@ -275,6 +275,8 @@ Test on a saved answer (no token needed): `node pipeline/port-visits.mjs --offli
 
 Yesterday's electricity shortage in each state → `web/public/data/power.json`. Source and why: [docs/power-cut-sources.md](../docs/power-cut-sources.md).
 
+**On hold since 29 Dec 2026:** not run by the workflow, because Vidyut PRAVAH refuses requests from outside India (GitHub's servers get `fetch failed`).
+
 ```powershell
 node pipeline/power.mjs
 ```

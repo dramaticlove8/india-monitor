@@ -97,11 +97,12 @@ Follows the build plan in the project draft. Tick items as they are done.
   - [x] Job `pipeline/government.mjs` (Tripura + Meghalaya press release lists, page 1, every 3 hours) → `government.json`
   - [x] Map layer: purple notice icon with count per state (hollow when nothing in 7 days), tap card with exact headlines and links by date, key and source line, English and Hindi
   - [ ] Later: more states if the owner emails for permission (Madhya Pradesh has Hindi and English RSS; Punjab has a clean list); PIB only if PIB allows automated reading
-- [ ] Power cuts layer
+- [ ] Power cuts layer (on hold since 29 Dec 2026, back to "Soon": Vidyut PRAVAH refuses requests from outside India, where the daily job runs; code kept)
   - [x] Sources checked (`docs/power-cut-sources.md`): Grid-India needs written consent (even for links); CEA monthly data on data.gov.in (GODL) ends Jan 2024; Vidyut PRAVAH (Ministry of Power) chosen with the owner's OK (28 Dec 2026)
-  - [x] Job `pipeline/power.mjs` → `power.json`, once a day (skips when fresh, 4 s between pages), workflow step with continue-on-error
+  - [x] Job `pipeline/power.mjs` → `power.json`, once a day (skips when fresh, 4 s between pages), workflow step with continue-on-error (step removed 29 Dec 2026 while on hold)
   - [x] Map layer: yellow dot screens by peak shortage %, badges in free room, tap card, key with All India figures and biggest shortages, credit, English and Hindi
-  - [ ] First live run checked on the site
+  - [x] First live runs checked (29 Dec 2026): every run failed with `fetch failed` on the first request from GitHub; the same request from India worked, so the site refuses requests from outside India
+  - [ ] Back on only with a usable source: Vidyut PRAVAH open to requests from outside India, Grid-India's written consent, or newer open CEA data
   - [ ] Later: ask Grid-India for written consent to use its daily PSP report (more detail, its own figures)
 - [x] Oil & gas fields layer (was "Oil & gas"; done 29 Dec 2026, optional extras below)
   - [x] Sources checked (`docs/oil-gas-sources.md`): OpenStreetMap too thin for platforms; ONGC does not allow reuse; GEM's tracker (CC BY 4.0) chosen for named fields
