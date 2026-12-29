@@ -91,8 +91,9 @@ Follows the build plan in the project draft. Tick items as they are done.
   - [x] Sources checked (`docs/outage-sources.md`): SFLC.in tracker (CC BY-NC-SA 4.0) and Cloudflare Radar (CC BY-NC 4.0) usable with credit; IODA needs permission
   - [x] Job `pipeline/outages.mjs` (SFLC.in list + "Active" list + recent entry pages, cached; Cloudflare Radar API with a read-only token) → `outages.json`, every scheduled run
   - [x] Map layer: states shaded (ongoing / ended in the last 7 days) with an icon, tap card with the source's own words and link, national/network notice under the map, legend and source line, English and Hindi
-  - [ ] Cloudflare Radar token added as a GitHub secret by the owner (until then only SFLC.in is read)
-  - [ ] Later: ask IODA (Georgia Tech) for permission to show its state-level signals
+  - [x] Cloudflare Radar token added as a GitHub secret by the owner (28 Dec 2026)
+  - [x] Round 2 (29 Dec 2026): English only; SFLC.in "Active" entries over a year old leave the map; Cloudflare network names labelled "Networks affected", SFLC.in's as "Connection"; Cloudflare traffic line (7 days, relative) with verified dips; SFLC.in history since 2012 (`outages-history.json`: all 94 list pages read once, then only new ones) with a bar chart per year and the count in each state's card; "Internet shutdowns" panel on state pages; IODA permission email drafted (`docs/ioda-permission-email.md`)
+  - [ ] IODA (Georgia Tech): the owner sends the permission email; use its signals only if they say yes
 - [ ] Government updates layer
   - [x] Sources checked (`docs/government-sources.md`): PIB allows reuse but blocks automated readers; Gazette, MyGov not usable; Tripura and Meghalaya allow reuse without asking; most states need emailed permission
   - [x] Job `pipeline/government.mjs` (Tripura + Meghalaya press release lists, page 1, every 3 hours) → `government.json`

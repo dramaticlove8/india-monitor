@@ -49,7 +49,8 @@ india monitor/
     │       ├── alerts.json
     │       ├── weather.json   ← weather badges for the map (SAMPLE now; see "Weather layer" below)
     │       ├── ports.json     ← seaports for the Ports layer (made by `npm run ports` from OpenStreetMap; ODbL; don't edit)
-    │       ├── outages.json   ← internet shutdowns and outages (see "Internet layer" below)
+    │       ├── outages.json   ← internet shutdowns and outages, Cloudflare traffic (see "Internet layer" below)
+    │       ├── outages-history.json ← every SFLC.in shutdown entry since 2012 (state, date, connection, nature)
     │       ├── government.json ← recent state government press releases (see "Government updates layer" below)
     │       ├── power.json     ← yesterday's electricity shortage by state (see "Power cuts layer")
     │       ├── oil-gas.json   ← oil and gas fields for the map (made by `npm run oilgas` from GEM; see "Oil & gas fields layer")
@@ -73,7 +74,7 @@ india monitor/
         │   ├── mapLayers.ts ← the list of map layers in the Layers panel (add new layers here)
         │   ├── weatherLayer.ts ← the Weather layer: badges, icons, detail card
         │   ├── portsLayer.ts ← the Ports layer: anchor markers, card, key
-        │   ├── internetLayer.ts ← the Internet layer: shaded states, icons, card, national notice
+        │   ├── internetLayer.ts ← the Internet layer: shaded states, icons, card, national notice, traffic line, history, state page panel
         │   ├── governmentLayer.ts ← the Government updates layer: notice icons, card, key (CSS in styles/government.css)
         │   ├── powerCutsLayer.ts ← the Power cuts layer: dotted states, badges, card, key
         │   ├── oilGasLayer.ts ← the Oil & gas fields layer: markers, card, key
@@ -187,13 +188,18 @@ Switch on **Ports** in the map's Layers panel (group "Transport and infrastructu
 
 ## Internet layer
 
-Switch on **Internet** in the map's Layers panel (under Transport and infrastructure). It shows where internet access in India was down or disrupted in the last 7 days.
+Switch on **Internet** in the map's Layers panel (under Transport and infrastructure). It shows where internet access in India was down or disrupted in the last 7 days, India's internet traffic for the same 7 days, and SFLC.in's shutdown counts since 2012.
 
 - **States named by the source** are shaded pink, with a small "no signal" icon so tiny states such as Delhi can be seen: filled = ongoing, hatched with a dashed edge = ended in the last 7 days, grey = still marked "Active" by SFLC.in but listed more than 14 days ago and never updated (some date from 2021; the card says it may have ended long ago). Tap one for a card: what happened, since when (or the date it was listed), ongoing or ended, area, network, the source's own label and its own words, and links to the source and, if there is one, the official order.
-- **Outages that name no state** (all of India or one network) are listed under the map as a notice. We never shade a state we would have to guess.
+- **Outages that name no state** (all of India or one network) are listed under the map as a notice, with the networks Cloudflare names (for example a mobile company and its AS number). We never shade a state we would have to guess.
+- **Old entries:** SFLC.in entries still marked "Active" but listed more than a year ago are not drawn (they are counted in the history). Those listed 14 days to a year ago are grey ("Not updated").
+- **Traffic line** (under the map): India's internet traffic per hour for 7 days from Cloudflare Radar, relative (top = the busiest hour of those days), with the dips Cloudflare verified shaded and listed as "Traffic lower than usual". A dip is never called a shutdown; the daily rise and fall is normal.
+- **History** (under the map): SFLC.in's own count of shutdowns per year since 2012 (bar chart) and its most-listed states. The card of a shaded state says how many shutdowns SFLC.in has listed there since 2012.
+- **State pages** get an "Internet shutdowns" panel (left column; last on phones) only when the state has something in the last 12 months: its events of the last 7 days (or "none reported"), the SFLC.in entries of the last 12 months, and one summary line for the older history (count since 2012, busiest year).
 - **We never add a cause.** The card shows only the source's own words: SFLC.in's description and its "Preventive"/"Reactive" label, or Cloudflare Radar's own cause label (for example "Government directed"), marked as that source's label.
 - Sources, both non-commercial licences with credit (details: `docs/outage-sources.md`): **SFLC.in Internet Shutdowns Tracker** (ordered shutdowns, state and district; built from news reports and orders, so new entries can be days late; an entry stays "ongoing" while SFLC.in lists it as "Active", and the card says so) and **Cloudflare Radar** (confirmed outages, mostly country and network level; needs the free read-only `CLOUDFLARE_RADAR_TOKEN` GitHub secret, otherwise it is skipped and marked "not checked this time"). IODA (Georgia Tech) would give state-level signals but needs permission.
-- Data: `web/public/data/outages.json`, written by `pipeline/outages.mjs` on every scheduled run and fetched only when someone switches the layer on.
+- Data: `web/public/data/outages.json` (events and traffic) and `web/public/data/outages-history.json` (every SFLC.in entry since 2012, about 60 KB; read in full once, then only new entries), written by `pipeline/outages.mjs` on every scheduled run and fetched only when someone switches the layer on or opens a state page.
+- English only (rule 12): the layer's text lives in `internetLayer.ts`, not in `i18n.ts`.
 
 ## Government updates layer
 

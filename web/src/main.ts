@@ -15,6 +15,7 @@ import { fillOilGasStateDash } from './components/oilGasLayer'; // oil & gas fie
 import { fillPowerStateDash } from './components/powerPlantsLayer'; // power plants: power mix panel on state pages
 import { fillFarmingStateDash } from './components/farmingLayer'; // farming panel on state pages
 import { fillQuakeStateDash } from './components/quakeLayer'; // earthquakes panel on state pages
+import { fillNetStateDash } from './components/internetLayer'; // internet panel on state pages
 import { fillFiresStateDash, fillFiresToday } from './components/firesPanels'; // fires panels: state pages, home "Fires today"
 import { topBar } from './components/topBar';
 import { loadData } from './data/load';
@@ -67,6 +68,7 @@ function render(): void {
   fillFarmingStateDash(root, lang); // farming panel (mandi crop prices) on state pages
   fillQuakeStateDash(root, lang); // earthquakes panel on state pages
   fillFiresStateDash(root, lang); // fires panel on state pages
+  fillNetStateDash(root, lang); // internet panel on state pages
   fillFiresToday(root, lang); // fires: home "Fires today" panel
 
   const mapEl = root.querySelector<HTMLElement>('#india-map');

@@ -4,7 +4,12 @@
 //   node pipeline/outages.mjs --offline <dir> [--out <file>] [--now <ISO time>]
 //                                               test on files already on disk: <dir> holds
 //                                               sflc-list.html, sflc-active.html (optional), sflc-<id>.html (entry pages) and
-//                                               cloudflare.json (an API answer); a missing file = that source fails
+//                                               cloudflare.json (an API answer); a missing file = that source fails;
+//                                               sflc-list-<n>.html (list page n, for the history),
+//                                               cloudflare-traffic.json and cloudflare-anomalies.json (traffic trend)
+//   node pipeline/outages.mjs --full-history    also read every page of the SFLC.in list (94 pages in Dec 2026,
+//                                               about 3.7 MB, one every 1.5 s) to rebuild outages-history.json.
+//                                               Without it, only new pages are read (usually just page 1).
 //
 // Sources (terms checked on each source's own pages, 28 Dec 2026; see docs/outage-sources.md):
 //   - SFLC.in Internet Shutdowns Tracker (internetshutdowns.in): shutdowns ordered in India, with
@@ -13,6 +18,12 @@
 //     "Active", and the pages of recent
 //     entries, one at a time with a pause. Ended entries are saved in pipeline/.cache/sflc/
 //     so they are read only once. Because of share-alike, outages.json is CC BY-NC-SA 4.0 too.
+//   - SFLC.in history → web/public/data/outages-history.json: every entry on the list since 2012
+//     (state, date listed, connection type, nature), plus SFLC.in's own year-by-year totals from the
+//     list page. Kept between runs (the workflow restores it from the data branch).
+//   - Cloudflare Radar traffic (netflows timeseries + verified traffic anomalies for India, 7 days):
+//     a relative traffic line for the panel and the dips Cloudflare flagged. A dip is shown only as
+//     "traffic lower than usual", never as a shutdown.
 //   - Cloudflare Radar outage annotations (api.cloudflare.com/client/v4/radar/annotations/outages):
 //     outages Cloudflare has confirmed, mostly per country and network. CC BY-NC 4.0
 //     (developers.cloudflare.com/radar). Needs a free read-only API token in the environment
@@ -41,7 +52,10 @@ const DAY = 86400000;
 const SFLC_BASE = 'https://internetshutdowns.in';
 const SFLC_LIST = `${SFLC_BASE}/india-shutdowns/`;
 const SFLC_GAP_MS = 1500;
-const CF_API = 'https://api.cloudflare.com/client/v4/radar/annotations/outages';
+const CF_BASE = 'https://api.cloudflare.com/client/v4/radar';
+/** SFLC.in entries still "Active" but listed more than a year ago leave the map: they stay in the history. */
+const MAP_MAX_AGE_DAYS = 365;
+const HISTORY_MAX_PAGES = 150;
 
 const SOURCES = {
   sflc: {
@@ -73,6 +87,8 @@ const toUrl = (p) => new URL(`file:///${p.replace(/\\/g, '/').replace(/^\/+/, ''
 const offlineDir = opt('--offline') ? toUrl(opt('--offline').replace(/[\\/]*$/, '/')) : null;
 const outFile = opt('--out') ? toUrl(opt('--out')) : new URL('web/public/data/outages.json', ROOT);
 const now = opt('--now') ? new Date(opt('--now')) : new Date();
+const historyFile = opt('--history') ? toUrl(opt('--history')) : new URL('web/public/data/outages-history.json', ROOT);
+const FULL_HISTORY = args.includes('--full-history');
 const CACHE = new URL('pipeline/.cache/sflc/', ROOT);
 
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
@@ -200,6 +216,8 @@ async function entryPage(row, live, stale) {
   return html;
 }
 
+let sflcPage1 = null;
+
 async function fromSflc() {
   const live = { fetched: 0 };
   let html;
@@ -211,6 +229,7 @@ async function fromSflc() {
     html = await getText(SFLC_LIST);
     live.fetched++;
   }
+  sflcPage1 = html;
   const rows = readList(html);
   if (!rows.length) throw new Error('no rows found on the list page (page layout changed?)');
   // Older entries still marked active are not on page 1: SFLC.in's own "Active" filter lists them.
@@ -231,6 +250,8 @@ async function fromSflc() {
     const active = /active/i.test(row.status);
     // The list is newest first. Entries published more than 60 days ago can only matter if still active.
     if (!active && published && published.getTime() < now.getTime() - 60 * DAY) continue;
+    // Still "Active" but listed over a year ago: not shown on the map any more (it is in the history).
+    if (active && published && published.getTime() < now.getTime() - MAP_MAX_AGE_DAYS * DAY) continue;
     const stale = active && !!published && published.getTime() < now.getTime() - STALE_DAYS * DAY;
     const page = await entryPage(row, live, stale);
     const entry = page ? readEntry(page) : { window: '', from: '', to: '', duration: '', status: '' };
@@ -274,21 +295,61 @@ async function fromSflc() {
 
 const CF_TYPES = new Set(['NATIONWIDE', 'REGIONAL', 'NETWORK', 'PLATFORM']);
 
-async function fromCloudflare() {
+/** One Cloudflare Radar API answer (or, with --offline, the file standing in for it). */
+async function cfGet(path, offlineName) {
   let body;
   if (offlineDir) {
-    const f = new URL('cloudflare.json', offlineDir);
-    if (!existsSync(f)) throw new Error('cloudflare.json not found');
+    const f = new URL(offlineName, offlineDir);
+    if (!existsSync(f)) throw new Error(`${offlineName} not found`);
     body = JSON.parse(readFileSync(f, 'utf8'));
   } else {
     const token = process.env.CLOUDFLARE_RADAR_TOKEN;
     if (!token) throw new Error('skipped: no CLOUDFLARE_RADAR_TOKEN');
-    const url = `${CF_API}?location=IN&dateRange=${KEEP_DAYS}d&limit=100&format=json`;
-    const res = await fetch(url, { headers: { Authorization: `Bearer ${token}`, 'User-Agent': USER_AGENT, Accept: 'application/json' }, signal: AbortSignal.timeout(30000) });
+    const res = await fetch(`${CF_BASE}${path}`, { headers: { Authorization: `Bearer ${token}`, 'User-Agent': USER_AGENT, Accept: 'application/json' }, signal: AbortSignal.timeout(30000) });
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
     body = await res.json();
   }
   if (body.success === false) throw new Error(`API error: ${JSON.stringify(body.errors ?? []).slice(0, 200)}`);
+  return body;
+}
+
+const asnName = (d) => (d?.name ? `${d.name} (AS${d.asn})` : `AS${d.asn}`);
+
+/** India's internet traffic over 7 days (relative, 0–1) and the dips Cloudflare verified. */
+async function trafficFromCloudflare() {
+  const series = await cfGet('/netflows/timeseries?location=IN&dateRange=7d&aggInterval=1h&normalization=MIN0_MAX&format=json', 'cloudflare-traffic.json');
+  const r = series.result ?? {};
+  const s = r.serie_0 ?? Object.values(r).find((v) => v && Array.isArray(v.timestamps));
+  if (!s || !Array.isArray(s.timestamps) || !Array.isArray(s.values)) throw new Error('no time series in the traffic answer');
+  const points = [];
+  s.timestamps.forEach((t, i) => {
+    const v = Number(s.values[i]);
+    const d = new Date(t);
+    if (Number.isFinite(v) && !Number.isNaN(d.getTime())) points.push([d.toISOString(), Math.round(v * 1000) / 1000]);
+  });
+  if (points.length < 24) throw new Error(`only ${points.length} traffic points`);
+  await sleep(500);
+  const an = await cfGet('/traffic_anomalies?location=IN&dateRange=7d&status=VERIFIED&limit=50&format=json', 'cloudflare-anomalies.json');
+  const dips = [];
+  for (const a of an.result?.trafficAnomalies ?? []) {
+    const loc = a.locationDetails?.code ?? a.asnDetails?.location?.code ?? null;
+    if (loc && String(loc).toUpperCase() !== 'IN') continue;
+    if (!a.startDate) continue;
+    dips.push({
+      start: new Date(a.startDate).toISOString(),
+      end: a.endDate ? new Date(a.endDate).toISOString() : null,
+      type: a.type || null,
+      network: a.asnDetails ? asnName(a.asnDetails) : null,
+      region: a.originDetails?.name || null,
+    });
+  }
+  dips.sort((a, b) => Date.parse(b.start) - Date.parse(a.start));
+  console.log(`Cloudflare traffic: ${points.length} points, ${dips.length} verified dips`);
+  return { points, dips };
+}
+
+async function fromCloudflare() {
+  const body = await cfGet(`/annotations/outages?location=IN&dateRange=${KEEP_DAYS}d&limit=100&format=json`, 'cloudflare.json');
   const list = body.result?.annotations ?? [];
   const cutoff = now.getTime() - KEEP_DAYS * DAY;
   const events = [];
@@ -299,7 +360,7 @@ async function fromCloudflare() {
     if (end && end.getTime() < cutoff) continue;
     const type = CF_TYPES.has(a.outage?.outageType) ? a.outage.outageType : null;
     const states = statesInText(a.scope);
-    const networks = (a.asnsDetails ?? []).map((d) => (d.name ? `${d.name} (AS${d.asn})` : `AS${d.asn}`));
+    const networks = (a.asnsDetails ?? []).map(asnName);
     events.push({
       id: `cf-${a.id}`,
       source: 'cloudflare',
@@ -358,6 +419,104 @@ for (const [id, run] of [['sflc', fromSflc], ['cloudflare', fromCloudflare]]) {
   sources.push(info);
 }
 
+// ---------- SFLC.in history
+
+/** SFLC.in's own chart numbers, embedded in the list page as JSON. */
+function chartData(html, id) {
+  const m = html.match(new RegExp(`<script id="${id}" type="application/json">([\\s\\S]*?)</script>`));
+  if (!m) return null;
+  try {
+    const j = JSON.parse(m[1]);
+    if (Array.isArray(j.labels) && Array.isArray(j.values) && j.labels.length === j.values.length) return j.labels.map((l, i) => [String(l), Number(j.values[i])]);
+  } catch {
+    /* layout changed */
+  }
+  return null;
+}
+const clean = (v) => (v && !/^na$/i.test(v) ? v : null);
+/** One history row: [id, state code or null, state as written, date listed (India), connection, nature]. */
+function histRow(r) {
+  const p = parseIst(r.published);
+  return [Number(r.id), STATE_NAMES.get(norm(r.state)) ?? null, r.state, p ? new Date(p.getTime() + 5.5 * 3600000).toISOString().slice(0, 10) : null, clean(r.network), clean(r.nature)];
+}
+
+async function buildHistory(page1) {
+  let prev = null;
+  try {
+    prev = JSON.parse(readFileSync(historyFile, 'utf8'));
+    if (prev.sample !== false) prev = null;
+  } catch {
+    /* first run */
+  }
+  const known = new Map((prev?.rows ?? []).map((r) => [r[0], r]));
+  const pages = Number(page1.match(/Page \d+ of (\d+)/)?.[1]) || 1;
+  const total = Number(page1.match(/Showing ([\d,]+) events/)?.[1]?.replace(/,/g, '')) || null;
+  const full = FULL_HISTORY || !prev;
+  const add = (html) => {
+    let fresh = 0;
+    for (const r of readList(html)) {
+      if (!known.has(Number(r.id))) fresh++;
+      known.set(Number(r.id), histRow(r));
+    }
+    return fresh;
+  };
+  let fresh = add(page1);
+  let read = 1;
+  for (let p = 2; p <= Math.min(pages, HISTORY_MAX_PAGES); p++) {
+    if (!full && fresh === 0) break; // the last page read had nothing new: the rest is known
+    let html = null;
+    if (offlineDir) {
+      const f = new URL(`sflc-list-${p}.html`, offlineDir);
+      if (!existsSync(f)) break;
+      html = readFileSync(f, 'utf8');
+    } else {
+      await sleep(SFLC_GAP_MS);
+      html = await getText(`${SFLC_LIST}?page=${p}`);
+    }
+    read++;
+    fresh = add(html);
+  }
+  const rows = [...known.values()].sort((a, b) => b[0] - a[0]);
+  const out = {
+    sample: false,
+    generatedAt: now.toISOString(),
+    licence: SOURCES.sflc.licence,
+    credit: 'SFLC.in Internet Shutdowns Tracker (CC BY-NC-SA 4.0)',
+    source: { name: SOURCES.sflc.name, url: SFLC_LIST, licenceUrl: SOURCES.sflc.licenceUrl, terms: SOURCES.sflc.terms },
+    // SFLC.in's own totals, as shown on its list page.
+    total,
+    yearTotals: chartData(page1, 'year-graph-data') ?? prev?.yearTotals ?? null,
+    topStates: chartData(page1, 'state-graph-data') ?? prev?.topStates ?? null,
+    // Our copy of the list: complete when it holds (nearly) every entry SFLC.in counts.
+    complete: total ? rows.length >= total * 0.98 : false,
+    columns: ['id', 'state', 'stateText', 'listedOn', 'connection', 'nature'],
+    rows,
+  };
+  writeFileSync(historyFile, `${JSON.stringify(out)}\n`);
+  console.log(`SFLC.in history: ${read} list pages read, ${rows.length} entries (SFLC.in counts ${total ?? '?'})`);
+}
+
+if (sflcPage1) {
+  try {
+    await buildHistory(sflcPage1);
+  } catch (err) {
+    console.log(`SFLC.in history: ${String(err.message ?? err)} (previous file kept)`);
+  }
+}
+
+// ---------- Cloudflare traffic
+
+let traffic = { ok: true, checkedAt: now.toISOString(), points: [], dips: [] };
+try {
+  traffic = { ...traffic, ...(await trafficFromCloudflare()) };
+} catch (err) {
+  const error = String(err.message ?? err);
+  console.log(`Cloudflare traffic: ${error}`);
+  const p = previous?.sample === false ? previous.traffic : null;
+  // Keep the last good line (with its own time) so the panel can say how old it is.
+  traffic = p?.points?.length ? { ...p, ok: false, error } : { ok: false, error, checkedAt: now.toISOString(), points: [], dips: [] };
+}
+
 events.sort((a, b) => Number(b.ongoing) - Number(a.ongoing) || (Date.parse(b.start ?? b.listedOn ?? 0) || 0) - (Date.parse(a.start ?? a.listedOn ?? 0) || 0));
 
 const out = {
@@ -368,6 +527,7 @@ const out = {
   credit: 'SFLC.in Internet Shutdowns Tracker (CC BY-NC-SA 4.0); Cloudflare Radar (CC BY-NC 4.0)',
   sources,
   events,
+  traffic,
 };
 writeFileSync(outFile, `${JSON.stringify(out, null, 1)}\n`);
 console.log(`Wrote ${events.length} events to ${outFile.pathname}`);

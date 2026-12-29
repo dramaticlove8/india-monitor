@@ -162,16 +162,17 @@ const PAGES: Record<string, Info> = {
           },
         ],
       },
+      // ---- Internet layer (SFLC.in, Cloudflare Radar)
       {
-        heading: { en: 'Internet outages', hi: 'इंटरनेट रुकावटें' },
+        heading: { en: 'Internet outages', hi: 'Internet outages' },
         items: [
           {
             name: 'SFLC.in Internet Shutdowns Tracker',
             url: 'https://internetshutdowns.in/india-shutdowns/',
             terms: 'https://sflc.in/terms-and-conditions/',
             what: {
-              en: 'Internet shutdowns ordered in India, by state and district; listed from news reports and orders, so new ones can appear days late.',
-              hi: 'भारत में आदेश से हुई इंटरनेट बंदी, राज्य और ज़िलेवार; ख़बरों और आदेशों से दर्ज, इसलिए नई बंदी कुछ दिन बाद दिख सकती है।',
+              en: 'Internet shutdowns ordered in India, by state and district; listed from news reports and orders, so new ones can appear days late. We also keep its full list since 2012 for the yearly counts and the state pages.',
+              hi: 'Internet shutdowns ordered in India, by state and district; listed from news reports and orders, so new ones can appear days late. We also keep its full list since 2012 for the yearly counts and the state pages.',
             },
           },
           {
@@ -179,15 +180,15 @@ const PAGES: Record<string, Info> = {
             url: 'https://radar.cloudflare.com/outage-center',
             terms: 'https://developers.cloudflare.com/radar/',
             what: {
-              en: 'Internet outages confirmed by Cloudflare, mostly for all of India or one network.',
-              hi: 'Cloudflare की पुष्टि वाली इंटरनेट रुकावटें, ज़्यादातर पूरे भारत या एक नेटवर्क के लिए।',
+              en: 'Internet outages confirmed by Cloudflare, mostly for all of India or one network, and India’s internet traffic for the last 7 days (relative, per hour) with the drops Cloudflare verified.',
+              hi: 'Internet outages confirmed by Cloudflare, mostly for all of India or one network, and India’s internet traffic for the last 7 days (relative, per hour) with the drops Cloudflare verified.',
             },
           },
         ],
         paragraphs: [
           {
-            en: 'Both are free for non-commercial use with credit (SFLC.in: CC BY-NC-SA 4.0; Cloudflare Radar: CC BY-NC 4.0). Our outages file is shared under CC BY-NC-SA 4.0, like SFLC.in’s data. We show only the sources’ own words and never add a cause.',
-            hi: 'दोनों बिना कारोबारी इस्तेमाल के लिए श्रेय देकर मुफ़्त हैं (SFLC.in: CC BY-NC-SA 4.0; Cloudflare Radar: CC BY-NC 4.0)। हमारी रुकावटों वाली फ़ाइल SFLC.in के डेटा की तरह CC BY-NC-SA 4.0 के तहत साझा है। हम सिर्फ़ स्रोतों के अपने शब्द दिखाते हैं और अपनी तरफ़ से कोई कारण नहीं जोड़ते।',
+            en: 'Both are free for non-commercial use with credit (SFLC.in: CC BY-NC-SA 4.0; Cloudflare Radar: CC BY-NC 4.0). Our outages and history files are shared under CC BY-NC-SA 4.0, like SFLC.in’s data. We show only the sources’ own words and never add a cause; a drop in traffic is never called a shutdown.',
+            hi: 'Both are free for non-commercial use with credit (SFLC.in: CC BY-NC-SA 4.0; Cloudflare Radar: CC BY-NC 4.0). Our outages and history files are shared under CC BY-NC-SA 4.0, like SFLC.in’s data. We show only the sources’ own words and never add a cause; a drop in traffic is never called a shutdown.',
           },
         ],
       },

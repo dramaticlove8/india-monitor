@@ -24,11 +24,14 @@ Notes:
 - **SFLC.in cause:** its entries are about *ordered* shutdowns, so the tracker itself states that an order was made. We still show its own words ("Preventive", "Reactive", the description) and never add our own.
 - **If India Monitor ever becomes a business**, both sources need permission first (both are non-commercial licences).
 
+- **SFLC.in history (29 Dec 2026):** the list page embeds SFLC.in's own chart data (totals per year since 2012 and the top 10 states) as JSON; we copy those numbers as they are. The owner OK'd reading all 94 list pages once (about 3.7 MB, 1.5 s apart): 936 entries, matching SFLC.in's count, and our per-year counts match its chart exactly. SFLC.in's state chart lists "Jammu and Kashmir" (449) and "Jammu & Kashmir" (5) apart; we count both as one state (454).
+- **Cloudflare traffic (29 Dec 2026):** `GET /radar/netflows/timeseries?location=IN&dateRange=7d&aggInterval=1h&normalization=MIN0_MAX` and `GET /radar/traffic_anomalies?location=IN&dateRange=7d&status=VERIFIED`, same "Radar Read" token and the same CC BY-NC 4.0 data licence. The values are relative, not user counts, and a dip is not proof of a shutdown; the site says so.
+
 ## Not usable without permission
 
 | Source | Reason |
 |---|---|
-| **IODA** (Georgia Tech, ioda.inetintel.cc.gatech.edu) | Has the best detail (signals for 39 Indian regions, plus networks), and its API answers without a key. But every API answer says "Copyright (c) 2021-2026 Georgia Tech Research Corporation. All Rights Reserved.", and no data licence or terms page was found (the site is a script-only app; the API software licence on GitHub allows only academic research and education). So it needs written permission from IODA first. Its events have no cause field. |
+| **IODA** (Georgia Tech, ioda.inetintel.cc.gatech.edu) | Has the best detail (signals for 39 Indian regions, plus networks), and its API answers without a key. A permission email is drafted in `docs/ioda-permission-email.md` for the owner to send. But every API answer says "Copyright (c) 2021-2026 Georgia Tech Research Corporation. All Rights Reserved.", and no data licence or terms page was found (the site is a script-only app; the API software licence on GitHub allows only academic research and education). So it needs written permission from IODA first. Its events have no cause field. |
 
 ## What this means for the layer
 

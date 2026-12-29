@@ -137,8 +137,8 @@ export const MAP_LAYERS: MapLayer[] = [
     name: { en: 'Power cuts', hi: 'बिजली कटौती' },
     about: { en: 'Electricity shortage by state (on hold: the source cannot be read)', hi: 'Electricity shortage by state (on hold: the source cannot be read)' } },
   { id: 'internet', group: 'infrastructure', ready: true, colour: '#e879f9',
-    name: { en: 'Internet', hi: 'इंटरनेट' },
-    about: { en: 'Internet shutdowns and outages, last 7 days', hi: 'इंटरनेट बंद और ठप, पिछले 7 दिन' } },
+    name: { en: 'Internet', hi: 'Internet' },
+    about: { en: 'Internet shutdowns, outages and traffic, last 7 days; history since 2012', hi: 'Internet shutdowns, outages and traffic, last 7 days; history since 2012' } },
 ];
 
 /** Which layers are switched on. Kept while the visitor moves between pages. */

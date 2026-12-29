@@ -508,7 +508,7 @@ a { color: inherit; }
 }
 /* Phones: the columns dissolve and "order" sets the sequence (weather, map, warnings, air, gas, oil & gas, power,
    farming, fires, earthquakes). */
-@media (max-width: 899px) { .sdash__col { display: contents; } .sdash__wx { order: 1; } .sdash__map { order: 2; } .sdash__warn { order: 2; } .sdash--calm .sdash__warn { order: 3; } .sdash__air { order: 4; } .sdash__gas { order: 5; } .sdash__og { order: 5; } .sdash__pp { order: 6; } .sdash__farm { order: 7; } .sdash__fi { order: 8; } .sdash__eq { order: 9; } }
+@media (max-width: 899px) { .sdash__col { display: contents; } .sdash__wx { order: 1; } .sdash__map { order: 2; } .sdash__warn { order: 2; } .sdash--calm .sdash__warn { order: 3; } .sdash__air { order: 4; } .sdash__gas { order: 5; } .sdash__og { order: 5; } .sdash__pp { order: 6; } .sdash__farm { order: 7; } .sdash__fi { order: 8; } .sdash__eq { order: 9; } .sdash__net { order: 10; } }
 .sdwx { display: flex; align-items: center; gap: 0.75rem; margin-bottom: 0.75rem; }
 .sdwx__icon { width: 40px; height: 40px; flex: none; }
 .sdwx__city { margin: 0; font-weight: 700; }
@@ -1110,6 +1110,35 @@ a { color: inherit; }
 .netc--old { border-left-color: #6b6b6b; }
 .livemap__pop .netc__old { font-size: 0.78rem; color: #fcd34d; }
 .netc-list { max-height: 46vh; overflow-y: auto; }
+/* Internet: traffic line and history bars under the map (dark), and the state page panel (page theme). */
+.livemap__netbox { flex-basis: 100%; border-top: 1px solid #262626; padding-top: 0.4rem; }
+.livemap__netbox summary { cursor: pointer; color: #e5e5e5; font-weight: 600; font-size: 0.8rem; min-height: 28px; display: flex; align-items: center; }
+.livemap__netbox summary:focus-visible { outline: 2px solid #ffffff; outline-offset: 2px; }
+.livemap__netbox p { margin: 0.25rem 0; }
+.livemap__netsub { margin: 0.35rem 0 0.15rem; font-weight: 600; color: #d4d4d4; }
+.livemap__net svg.net-tr, .livemap__net svg.net-bars { width: 100%; max-width: 460px; height: auto; display: block; margin: 0.3rem 0; }
+.livemap__net .net-dips { display: block; margin: 0; padding-left: 1.1rem; list-style: disc; }
+.livemap__net .net-dips li { display: list-item; }
+.livemap__netbox .netc__note a, .livemap__netbox a { color: var(--m-dot); text-decoration: none; }
+.net-tr__line { fill: none; stroke: #e879f9; stroke-width: 1.6; stroke-linejoin: round; }
+.net-tr__dip { fill: rgb(252 211 77 / 22%); }
+.net-tr__tick { stroke: #333333; stroke-width: 1; }
+.net-tr__base { stroke: #3a3a3a; stroke-width: 1; }
+.net-tr__lbl, .net-bar__y, .net-bar__v { fill: #9a9a9a; font-size: 8.5px; font-family: inherit; }
+.net-bar__y, .net-bar__v { text-anchor: middle; }
+.net-bar { fill: #e879f9; opacity: 0.8; }
+.livemap__pop .netc__hist { font-size: 0.8rem; color: #d4d4d4; margin: 0.2rem 0 0.4rem; }
+.net-sd svg.net-bars { width: 100%; max-width: 460px; height: auto; display: block; margin: 0.4rem 0; }
+.net-sd .net-bar__y, .net-sd .net-bar__v { fill: var(--muted); }
+.net-sd .net-bar { fill: #c026d3; }
+.net-sd__now, .net-sd__recent { list-style: none; margin: 0 0 0.5rem; padding: 0; display: grid; gap: 0.35rem; font-size: 0.88rem; }
+.net-sd__now li { display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem; }
+.net-sd__now a { color: var(--accent); }
+.net-sd .netc__st--on { background: #c026d3; color: #ffffff; }
+.net-sd .netc__st--off { border: 1px dashed #c026d3; color: inherit; }
+.net-sd .netc__st--old { border: 1px dashed var(--muted); color: var(--muted); }
+.net-sd__calm, .net-sd__hist { margin: 0 0 0.4rem; font-size: 0.9rem; }
+.net-sd .livemap__netsub { color: inherit; font-size: 0.85rem; }
 
 /* Weather: rain map (districts by rain expected in the next 24 h; IMD rainfall categories) and 3-day outlook */
 .wxr-d { stroke: none; pointer-events: none; }
