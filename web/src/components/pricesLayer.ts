@@ -1,4 +1,5 @@
-import type { Bilingual, Lang } from '../data/types';
+import type { Bilingual, Lang, Story } from '../data/types';
+import { businessStoriesNaming, businessStoryLine } from './businessLayer';
 import { esc, safeUrl } from '../lib/html';
 import { pick, t, type StringKey } from '../lib/i18n';
 import { layerOn } from './mapLayers';
@@ -13,6 +14,8 @@ import '../styles/prices.css';
 //    data.gov.in (GODL), WHOLESALE prices at the city's main mandi, with the change over a
 //    week, a small chart of the days kept, and the all-India typical price.
 // A tag turns red when one of its vegetables is up SPIKE_PCT or more in about a week.
+// The card ends with up to NEWS_MAX recent business stories naming onion, tomato, potato,
+// petrol or diesel (the Business news layer's own stories and story line), when there are any.
 // The file is fetched only when the visitor first switches the layer on.
 // liveMap.ts calls place() after the other names (tags only go where there is room:
 // the full tag first, else a small ₹ tag), and tip()/card() for hover and tap.
@@ -89,6 +92,9 @@ const FOOD_OLD_DAYS = 2;
 /** A vegetable up this much (and at least SPIKE_MIN_RS a kg) in about a week turns its tag red. */
 const SPIKE_PCT = 30;
 const SPIKE_MIN_RS = 3;
+/** Business stories shown at most in a card, and the words they must name (whole words). */
+const NEWS_MAX = 3;
+const NEWS_WORDS = ['onion', 'onions', 'tomato', 'tomatoes', 'potato', 'potatoes', 'petrol', 'diesel'];
 /** Days of history in a vegetable's small chart. */
 const CHART_DAYS = 30;
 
@@ -205,6 +211,8 @@ export function createPricesLayer(o: {
   svgEl: SVGSVGElement;
   project: (lon: number, lat: number) => [number, number];
   lang: Lang;
+  /** The page's news stories (empty when they are a sample): for the card's "In the news" block. */
+  stories?: Story[];
   /** Called when the layer is drawn, so the map places it. */
   redraw: () => void;
 }) {
@@ -459,7 +467,15 @@ export function createPricesLayer(o: {
       <p class="pop__note">${esc(t(farm ? 'prFarmNote' : 'prFoodNote', lang))}${indiaNote ? ` ${esc(indiaNote)}` : ''}</p>
       <p class="pr-when">${esc(foodFrom(d, lang))}</p>
       <div class="pop__meta">${foodCredit(d)}</div>
+      ${newsBlock()}
       </div>`;
+  }
+
+  /** Up to NEWS_MAX recent business stories naming a vegetable or fuel; nothing when none match. */
+  function newsBlock(): string {
+    const found = businessStoriesNaming(o.stories ?? [], NEWS_WORDS, NEWS_MAX);
+    if (!found.length) return '';
+    return `<p class="pr-sub">${esc(t('prNews', lang))}</p><div class="pr-news">${found.map((s) => businessStoryLine(s, lang)).join('')}</div>`;
   }
 
   /** Tap on a tag: the card, and the element to mark active. */

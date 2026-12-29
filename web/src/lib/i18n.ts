@@ -728,6 +728,7 @@ const STRINGS = {
   prIndiaNote: { en: '“India typical” is the middle of the modal prices of all {markets} mandis reporting that day, in {states} states, worked out by India Monitor.', hi: '“India typical” is the middle of the modal prices of all {markets} mandis reporting that day, in {states} states, worked out by India Monitor.' },
   prReadAt: { en: 'Vegetable prices read', hi: 'Vegetable prices read' },
   prFromShared: { en: 'from the same Agmarknet rows as the Farming layer', hi: 'from the same Agmarknet rows as the Farming layer' },
+  prNews: { en: 'In the news', hi: 'In the news' },
   prFromOwn: { en: 'by this layer from data.gov.in', hi: 'by this layer from data.gov.in' },
 
   // ---- Gas pipelines & LNG layer (components/gasRoutesLayer.ts)
