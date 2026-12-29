@@ -82,6 +82,8 @@ export function stateDashShell(code: string, lang: Lang): string {
       <!-- floods panel: cyclones, floods and alerts for this state, plus the season (filled by floodsLayer.ts fillFloodsStateDash) -->
       <section class="panel sdash__fl" data-sd-fl hidden aria-labelledby="sd-fl"></section>
       <section class="panel sdash__air" data-sd-air hidden aria-labelledby="sd-aq"></section>
+      <!-- elections panel: assembly term, polls and last result (filled by electionsLayer.ts fillElectionsStateDash) -->
+      <section class="panel sdash__el" data-sd-el hidden aria-labelledby="sd-el"></section>
       <!-- gas pipelines & LNG panel (filled by gasRoutesLayer.ts fillGasStateDash) -->
       <section class="panel sdash__gas" data-sd-gas hidden aria-labelledby="sd-gas"></section>
       <!-- oil & gas fields panel (filled by oilGasLayer.ts fillOilGasStateDash) -->

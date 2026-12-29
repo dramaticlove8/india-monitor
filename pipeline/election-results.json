@@ -1,7 +1,7 @@
 {
- "source": "Election Commission of India, Statistical Reports: \"Performance of Political Parties\" and \"List Of Political Parties Participated\"",
+ "source": "Election Commission of India, Statistical Reports: \"Performance of Political Parties\", \"List Of Political Parties Participated\" and \"Highlight\"",
  "sourceUrl": "https://www.eci.gov.in/statistical-reports",
- "readOn": "2026-12-28",
+ "readOn": "2026-12-29",
  "note": "Seats won in the latest general election to each assembly, as ECI reports them. Party names as ECI writes them. Bye-elections since then are not counted.",
  "states": {
   "AP": {
@@ -41,7 +41,15 @@
      "won": 8,
      "votePct": 2.86
     }
-   ]
+   ],
+   "turnout": {
+    "pct": 80.56,
+    "men": 80.82,
+    "women": 80.32,
+    "electors": 41401887,
+    "womenElected": 22,
+    "elected": 175
+   }
   },
   "AR": {
    "year": 2024,
@@ -100,7 +108,15 @@
      "won": 1,
      "votePct": 5.59
     }
-   ]
+   ],
+   "turnout": {
+    "pct": 82.29,
+    "men": 79.62,
+    "women": 84.89,
+    "electors": 709697,
+    "womenElected": 3,
+    "elected": 50
+   }
   },
   "AS": {
    "year": 2026,
@@ -163,7 +179,15 @@
      "won": 1,
      "votePct": 0.9
     }
-   ]
+   ],
+   "turnout": {
+    "pct": 85.74,
+    "men": 84.95,
+    "women": 86.53,
+    "electors": 25117886,
+    "womenElected": 7,
+    "elected": 126
+   }
   },
   "BR": {
    "year": 2025,
@@ -266,7 +290,15 @@
      "won": 1,
      "votePct": 0.37
     }
-   ]
+   ],
+   "turnout": {
+    "pct": 66.98,
+    "men": 62.73,
+    "women": 71.77,
+    "electors": 74691135,
+    "womenElected": 29,
+    "elected": 243
+   }
   },
   "CG": {
    "year": 2023,
@@ -297,7 +329,15 @@
      "won": 1,
      "votePct": 1.41
     }
-   ]
+   ],
+   "turnout": {
+    "pct": 76.24,
+    "men": 76.31,
+    "women": 76.17,
+    "electors": 20412807,
+    "womenElected": 19,
+    "elected": 90
+   }
   },
   "DL": {
    "year": 2025,
@@ -320,7 +360,15 @@
      "won": 22,
      "votePct": 43.82
     }
-   ]
+   ],
+   "turnout": {
+    "pct": 60.49,
+    "men": 60.13,
+    "women": 60.91,
+    "electors": 15626736,
+    "womenElected": 5,
+    "elected": 70
+   }
   },
   "GA": {
    "year": 2022,
@@ -383,7 +431,15 @@
      "won": 1,
      "votePct": 1.84
     }
-   ]
+   ],
+   "turnout": {
+    "pct": 79.59,
+    "men": 78.15,
+    "women": 80.96,
+    "electors": 1164522,
+    "womenElected": 3,
+    "elected": 40
+   }
   },
   "GJ": {
    "year": 2022,
@@ -430,7 +486,15 @@
      "won": 1,
      "votePct": 0.29
     }
-   ]
+   ],
+   "turnout": {
+    "pct": 64.29,
+    "men": 66.67,
+    "women": 61.75,
+    "electors": 49163277,
+    "womenElected": 15,
+    "elected": 182
+   }
   },
   "HR": {
    "year": 2024,
@@ -469,7 +533,15 @@
      "won": 2,
      "votePct": 4.16
     }
-   ]
+   ],
+   "turnout": {
+    "pct": 67.53,
+    "men": 68.27,
+    "women": 66.7,
+    "electors": 20463841,
+    "womenElected": 13,
+    "elected": 90
+   }
   },
   "HP": {
    "year": 2022,
@@ -500,7 +572,15 @@
      "won": 3,
      "votePct": 9.7
     }
-   ]
+   ],
+   "turnout": {
+    "pct": 73.71,
+    "men": 70.77,
+    "women": 76.76,
+    "electors": 5592828,
+    "womenElected": 1,
+    "elected": 68
+   }
   },
   "JK": {
    "year": 2024,
@@ -571,7 +651,15 @@
      "won": 1,
      "votePct": 0.53
     }
-   ]
+   ],
+   "turnout": {
+    "pct": 63.33,
+    "men": 63.62,
+    "women": 63.02,
+    "electors": 8900949,
+    "womenElected": 3,
+    "elected": 90
+   }
   },
   "JH": {
    "year": 2024,
@@ -650,7 +738,15 @@
      "won": 1,
      "votePct": 0.62
     }
-   ]
+   ],
+   "turnout": {
+    "pct": 67.62,
+    "men": 64.86,
+    "women": 70.45,
+    "electors": 26145399,
+    "womenElected": 12,
+    "elected": 81
+   }
   },
   "KA": {
    "year": 2023,
@@ -705,7 +801,15 @@
      "won": 1,
      "votePct": 0.25
     }
-   ]
+   ],
+   "turnout": {
+    "pct": 73.13,
+    "men": 73.58,
+    "women": 72.69,
+    "electors": 53131579,
+    "womenElected": 10,
+    "elected": 224
+   }
   },
   "KL": {
    "year": 2026,
@@ -808,7 +912,15 @@
      "won": 1,
      "votePct": 0.21
     }
-   ]
+   ],
+   "turnout": {
+    "pct": 78.11,
+    "men": 74.9,
+    "women": 81.17,
+    "electors": 27196936,
+    "womenElected": 11,
+    "elected": 140
+   }
   },
   "MP": {
    "year": 2023,
@@ -839,7 +951,15 @@
      "won": 1,
      "votePct": 0.25
     }
-   ]
+   ],
+   "turnout": {
+    "pct": 77.05,
+    "men": 77.99,
+    "women": 76.06,
+    "electors": 56057953,
+    "womenElected": 27,
+    "elected": 230
+   }
   },
   "MH": {
    "year": 2024,
@@ -966,7 +1086,15 @@
      "won": 1,
      "votePct": 0.21
     }
-   ]
+   ],
+   "turnout": {
+    "pct": 65.97,
+    "men": 66.69,
+    "women": 65.21,
+    "electors": 97141289,
+    "womenElected": 22,
+    "elected": 288
+   }
   },
   "MN": {
    "year": 2022,
@@ -1029,7 +1157,15 @@
      "won": 2,
      "votePct": 1.01
     }
-   ]
+   ],
+   "turnout": {
+    "pct": 88.33,
+    "men": 86.05,
+    "women": 90.51,
+    "electors": 2070113,
+    "womenElected": 5,
+    "elected": 60
+   }
   },
   "ML": {
    "year": 2023,
@@ -1108,7 +1244,15 @@
      "won": 2,
      "votePct": 1.85
     }
-   ]
+   ],
+   "turnout": {
+    "pct": 85.2,
+    "men": 83.11,
+    "women": 87.25,
+    "electors": 2179084,
+    "womenElected": 3,
+    "elected": 60
+   }
   },
   "MZ": {
    "year": 2023,
@@ -1147,7 +1291,15 @@
      "won": 1,
      "votePct": 20.89
     }
-   ]
+   ],
+   "turnout": {
+    "pct": 80.2,
+    "men": 79.01,
+    "women": 81.33,
+    "electors": 857063,
+    "womenElected": 3,
+    "elected": 40
+   }
   },
   "NL": {
    "year": 2023,
@@ -1226,7 +1378,15 @@
      "won": 1,
      "votePct": 3.25
     }
-   ]
+   ],
+   "turnout": {
+    "pct": 86.22,
+    "men": 84.61,
+    "women": 87.84,
+    "electors": 1305339,
+    "womenElected": 2,
+    "elected": 60
+   }
   },
   "OD": {
    "year": 2024,
@@ -1273,7 +1433,15 @@
      "won": 1,
      "votePct": 0.38
     }
-   ]
+   ],
+   "turnout": {
+    "pct": 74.35,
+    "men": 73.18,
+    "women": 75.55,
+    "electors": 33716965,
+    "womenElected": 11,
+    "elected": 147
+   }
   },
   "PY": {
    "year": 2026,
@@ -1352,7 +1520,15 @@
      "won": 1,
      "votePct": 1.09
     }
-   ]
+   ],
+   "turnout": {
+    "pct": 89.82,
+    "men": 88.06,
+    "women": 91.39,
+    "electors": 950639,
+    "womenElected": 0,
+    "elected": 30
+   }
   },
   "PB": {
    "year": 2022,
@@ -1407,7 +1583,15 @@
      "won": 1,
      "votePct": 1.77
     }
-   ]
+   ],
+   "turnout": {
+    "pct": 71.59,
+    "men": 71.32,
+    "women": 71.9,
+    "electors": 21609482,
+    "womenElected": 13,
+    "elected": 117
+   }
   },
   "RJ": {
    "year": 2023,
@@ -1470,7 +1654,15 @@
      "won": 1,
      "votePct": 0.21
     }
-   ]
+   ],
+   "turnout": {
+    "pct": 74.45,
+    "men": 74.2,
+    "women": 74.73,
+    "electors": 52931152,
+    "womenElected": 20,
+    "elected": 200
+   }
   },
   "SK": {
    "year": 2024,
@@ -1493,7 +1685,15 @@
      "won": 1,
      "votePct": 27.64
     }
-   ]
+   ],
+   "turnout": {
+    "pct": 79.42,
+    "men": 79.04,
+    "women": 79.81,
+    "electors": 466643,
+    "womenElected": 4,
+    "elected": 32
+   }
   },
   "TN": {
    "year": 2026,
@@ -1596,7 +1796,15 @@
      "won": 1,
      "votePct": 0.87
     }
-   ]
+   ],
+   "turnout": {
+    "pct": 85.01,
+    "men": 83.77,
+    "women": 86.2,
+    "electors": 57411793,
+    "womenElected": 23,
+    "elected": 234
+   }
   },
   "TS": {
    "year": 2023,
@@ -1643,7 +1851,15 @@
      "won": 1,
      "votePct": 0.35
     }
-   ]
+   ],
+   "turnout": {
+    "pct": 71.32,
+    "men": 71.03,
+    "women": 71.61,
+    "electors": 32618257,
+    "womenElected": 10,
+    "elected": 119
+   }
   },
   "TR": {
    "year": 2023,
@@ -1690,7 +1906,15 @@
      "won": 1,
      "votePct": 1.26
     }
-   ]
+   ],
+   "turnout": {
+    "pct": 87.45,
+    "men": 85.65,
+    "women": 89.28,
+    "electors": 2824928,
+    "womenElected": 9,
+    "elected": 60
+   }
   },
   "UP": {
    "year": 2022,
@@ -1769,7 +1993,15 @@
      "won": 1,
      "votePct": 12.88
     }
-   ]
+   ],
+   "turnout": {
+    "pct": 60.67,
+    "men": 59.34,
+    "women": 62.22,
+    "electors": 151246168,
+    "womenElected": 47,
+    "elected": 403
+   }
   },
   "UK": {
    "year": 2022,
@@ -1808,7 +2040,15 @@
      "won": 2,
      "votePct": 4.82
     }
-   ]
+   ],
+   "turnout": {
+    "pct": 64.07,
+    "men": 61.27,
+    "women": 67.16,
+    "electors": 8266644,
+    "womenElected": 8,
+    "elected": 70
+   }
   },
   "WB": {
    "year": 2026,
@@ -1863,7 +2103,722 @@
      "won": 1,
      "votePct": 1.53
     }
-   ]
+   ],
+   "turnout": {
+    "pct": 92.89,
+    "men": 92.04,
+    "women": 93.79,
+    "electors": 68362033,
+    "womenElected": 37,
+    "elected": 294
+   }
+  }
+ },
+ "lokSabha": {
+  "year": 2024,
+  "url": "https://www.eci.gov.in/statistical-report/ge/2024/1",
+  "states": {
+   "AP": {
+    "seats": 25,
+    "parties": [
+     {
+      "name": "Telugu Desam",
+      "won": 16,
+      "votePct": 38.33
+     },
+     {
+      "name": "Yuvajana Sramika Rythu Congress Party",
+      "won": 4,
+      "votePct": 39.96
+     },
+     {
+      "name": "Bharatiya Janata Party",
+      "won": 3,
+      "votePct": 11.43
+     },
+     {
+      "name": "Janasena Party",
+      "won": 2,
+      "votePct": 4.36
+     }
+    ],
+    "turnout": 81.78
+   },
+   "AR": {
+    "seats": 2,
+    "parties": [
+     {
+      "name": "Bharatiya Janata Party",
+      "won": 2,
+      "votePct": 49.02
+     }
+    ],
+    "turnout": 81.07
+   },
+   "AS": {
+    "seats": 14,
+    "parties": [
+     {
+      "name": "Bharatiya Janata Party",
+      "won": 9,
+      "votePct": 37.89
+     },
+     {
+      "name": "Indian National Congress",
+      "won": 3,
+      "votePct": 37.89
+     },
+     {
+      "name": "Asom Gana Parishad",
+      "won": 1,
+      "votePct": 6.55
+     },
+     {
+      "name": "United People’s Party, Liberal",
+      "won": 1,
+      "votePct": 2.47
+     }
+    ],
+    "turnout": 81.87
+   },
+   "BR": {
+    "seats": 40,
+    "parties": [
+     {
+      "name": "Bharatiya Janata Party",
+      "won": 12,
+      "votePct": 20.95
+     },
+     {
+      "name": "Janata Dal (United)",
+      "won": 12,
+      "votePct": 18.89
+     },
+     {
+      "name": "Lok Janshakti Party(Ram Vilas)",
+      "won": 5,
+      "votePct": 6.6
+     },
+     {
+      "name": "Rashtriya Janata Dal",
+      "won": 4,
+      "votePct": 22.62
+     },
+     {
+      "name": "Indian National Congress",
+      "won": 3,
+      "votePct": 9.39
+     },
+     {
+      "name": "Communist Party of India (Marxist-Leninist) (Liberation)",
+      "won": 2,
+      "votePct": 3.06
+     },
+     {
+      "name": null,
+      "won": 1,
+      "votePct": 6.63
+     },
+     {
+      "name": "Hindustani Awam Morcha (Secular)",
+      "won": 1,
+      "votePct": 1.16
+     }
+    ],
+    "turnout": 56.28
+   },
+   "GA": {
+    "seats": 2,
+    "parties": [
+     {
+      "name": "Bharatiya Janata Party",
+      "won": 1,
+      "votePct": 51.57
+     },
+     {
+      "name": "Indian National Congress",
+      "won": 1,
+      "votePct": 40.1
+     }
+    ],
+    "turnout": 76.99
+   },
+   "GJ": {
+    "seats": 25,
+    "parties": [
+     {
+      "name": "Bharatiya Janata Party",
+      "won": 24,
+      "votePct": 62.78
+     },
+     {
+      "name": "Indian National Congress",
+      "won": 1,
+      "votePct": 31.78
+     }
+    ],
+    "turnout": 60.74,
+    "notCounted": {
+     "seats": 1,
+     "unopposed": true,
+     "note": "PC-24 Surat"
+    }
+   },
+   "HR": {
+    "seats": 10,
+    "parties": [
+     {
+      "name": "Bharatiya Janata Party",
+      "won": 5,
+      "votePct": 46.26
+     },
+     {
+      "name": "Indian National Congress",
+      "won": 5,
+      "votePct": 43.83
+     }
+    ],
+    "turnout": 64.77
+   },
+   "HP": {
+    "seats": 4,
+    "parties": [
+     {
+      "name": "Bharatiya Janata Party",
+      "won": 4,
+      "votePct": 56.75
+     }
+    ],
+    "turnout": 71.45
+   },
+   "KA": {
+    "seats": 28,
+    "parties": [
+     {
+      "name": "Bharatiya Janata Party",
+      "won": 17,
+      "votePct": 46.35
+     },
+     {
+      "name": "Indian National Congress",
+      "won": 9,
+      "votePct": 45.64
+     },
+     {
+      "name": "Janata Dal (Secular)",
+      "won": 2,
+      "votePct": 5.63
+     }
+    ],
+    "turnout": 70.9
+   },
+   "KL": {
+    "seats": 20,
+    "parties": [
+     {
+      "name": "Indian National Congress",
+      "won": 14,
+      "votePct": 35.33
+     },
+     {
+      "name": "Indian Union Muslim League",
+      "won": 2,
+      "votePct": 6.09
+     },
+     {
+      "name": "Communist Party of India (Marxist)",
+      "won": 1,
+      "votePct": 26.04
+     },
+     {
+      "name": "Bharatiya Janata Party",
+      "won": 1,
+      "votePct": 16.81
+     },
+     {
+      "name": "Revolutionary Socialist Party",
+      "won": 1,
+      "votePct": 2.24
+     },
+     {
+      "name": "Kerala Congress",
+      "won": 1,
+      "votePct": 1.84
+     }
+    ],
+    "turnout": 72.04
+   },
+   "MP": {
+    "seats": 29,
+    "parties": [
+     {
+      "name": "Bharatiya Janata Party",
+      "won": 29,
+      "votePct": 60.13
+     }
+    ],
+    "turnout": 67.01
+   },
+   "MH": {
+    "seats": 48,
+    "parties": [
+     {
+      "name": "Indian National Congress",
+      "won": 13,
+      "votePct": 17.05
+     },
+     {
+      "name": "Bharatiya Janata Party",
+      "won": 9,
+      "votePct": 26.37
+     },
+     {
+      "name": "Shiv Sena (Uddhav Balasaheb Thackrey)",
+      "won": 9,
+      "votePct": 16.86
+     },
+     {
+      "name": "Nationalist Congress Party – Sharadchandra Pawar",
+      "won": 8,
+      "votePct": 10.34
+     },
+     {
+      "name": "Shiv Sena",
+      "won": 7,
+      "votePct": 13.04
+     },
+     {
+      "name": null,
+      "won": 1,
+      "votePct": 5.35
+     },
+     {
+      "name": "Nationalist Congress Party",
+      "won": 1,
+      "votePct": 3.63
+     }
+    ],
+    "turnout": 61.52
+   },
+   "OD": {
+    "seats": 21,
+    "parties": [
+     {
+      "name": "Bharatiya Janata Party",
+      "won": 20,
+      "votePct": 46.01
+     },
+     {
+      "name": "Indian National Congress",
+      "won": 1,
+      "votePct": 12.69
+     }
+    ],
+    "turnout": 74.78
+   },
+   "RJ": {
+    "seats": 25,
+    "parties": [
+     {
+      "name": "Bharatiya Janata Party",
+      "won": 14,
+      "votePct": 49.64
+     },
+     {
+      "name": "Indian National Congress",
+      "won": 8,
+      "votePct": 38.25
+     },
+     {
+      "name": "Bharat Adivasi Party",
+      "won": 1,
+      "votePct": 3.35
+     },
+     {
+      "name": "Communist Party of India (Marxist)",
+      "won": 1,
+      "votePct": 2
+     },
+     {
+      "name": "Rashtriya Loktantrik Party",
+      "won": 1,
+      "votePct": 1.82
+     }
+    ],
+    "turnout": 62.07
+   },
+   "TR": {
+    "seats": 2,
+    "parties": [
+     {
+      "name": "Bharatiya Janata Party",
+      "won": 2,
+      "votePct": 71.77
+     }
+    ],
+    "turnout": 81.82
+   },
+   "UP": {
+    "seats": 80,
+    "parties": [
+     {
+      "name": "Samajwadi Party",
+      "won": 37,
+      "votePct": 33.84
+     },
+     {
+      "name": "Bharatiya Janata Party",
+      "won": 33,
+      "votePct": 41.67
+     },
+     {
+      "name": "Indian National Congress",
+      "won": 6,
+      "votePct": 9.53
+     },
+     {
+      "name": "Rashtriya Lok Dal",
+      "won": 2,
+      "votePct": 1.02
+     },
+     {
+      "name": "Apna Dal (Soneylal)",
+      "won": 1,
+      "votePct": 0.93
+     },
+     {
+      "name": "Aazad Samaj Party (Kanshi Ram)",
+      "won": 1,
+      "votePct": 0.69
+     }
+    ],
+    "turnout": 56.99
+   },
+   "WB": {
+    "seats": 42,
+    "parties": [
+     {
+      "name": "All India Trinamool Congress",
+      "won": 29,
+      "votePct": 46.16
+     },
+     {
+      "name": "Bharatiya Janata Party",
+      "won": 12,
+      "votePct": 39.08
+     },
+     {
+      "name": "Indian National Congress",
+      "won": 1,
+      "votePct": 4.72
+     }
+    ],
+    "turnout": 79.55
+   },
+   "CG": {
+    "seats": 11,
+    "parties": [
+     {
+      "name": "Bharatiya Janata Party",
+      "won": 10,
+      "votePct": 53.13
+     },
+     {
+      "name": "Indian National Congress",
+      "won": 1,
+      "votePct": 41.43
+     }
+    ],
+    "turnout": 72.94
+   },
+   "JH": {
+    "seats": 14,
+    "parties": [
+     {
+      "name": "Bharatiya Janata Party",
+      "won": 8,
+      "votePct": 45.06
+     },
+     {
+      "name": "Jharkhand Mukti Morcha",
+      "won": 3,
+      "votePct": 14.77
+     },
+     {
+      "name": "Indian National Congress",
+      "won": 2,
+      "votePct": 19.47
+     },
+     {
+      "name": "AJSU Party",
+      "won": 1,
+      "votePct": 2.65
+     }
+    ],
+    "turnout": 66.77
+   },
+   "UK": {
+    "seats": 5,
+    "parties": [
+     {
+      "name": "Bharatiya Janata Party",
+      "won": 5,
+      "votePct": 57.5
+     }
+    ],
+    "turnout": 57.69
+   },
+   "TS": {
+    "seats": 17,
+    "parties": [
+     {
+      "name": "Indian National Congress",
+      "won": 8,
+      "votePct": 40.29
+     },
+     {
+      "name": "Bharatiya Janata Party",
+      "won": 8,
+      "votePct": 35.35
+     },
+     {
+      "name": "All India Majlis-E-Ittehadul Muslimeen",
+      "won": 1,
+      "votePct": 3.02
+     }
+    ],
+    "turnout": 66.3
+   },
+   "AN": {
+    "seats": 1,
+    "parties": [
+     {
+      "name": "Bharatiya Janata Party",
+      "won": 1,
+      "votePct": 51.04
+     }
+    ],
+    "turnout": 64.16
+   },
+   "DH": {
+    "seats": 2,
+    "parties": [
+     {
+      "name": "Bharatiya Janata Party",
+      "won": 1,
+      "votePct": 53.92
+     },
+     {
+      "name": null,
+      "won": 1,
+      "votePct": 15.71
+     }
+    ],
+    "turnout": 71.44
+   },
+   "DL": {
+    "seats": 7,
+    "parties": [
+     {
+      "name": "Bharatiya Janata Party",
+      "won": 7,
+      "votePct": 54.66
+     }
+    ],
+    "turnout": 58.78
+   },
+   "JK": {
+    "seats": 5,
+    "parties": [
+     {
+      "name": "Bharatiya Janata Party",
+      "won": 2,
+      "votePct": 24.6
+     },
+     {
+      "name": "Jammu & Kashmir National Conference",
+      "won": 2,
+      "votePct": 22.42
+     },
+     {
+      "name": null,
+      "won": 1,
+      "votePct": 14.81
+     }
+    ],
+    "turnout": 58.65
+   },
+   "MN": {
+    "seats": 2,
+    "parties": [
+     {
+      "name": "Indian National Congress",
+      "won": 2,
+      "votePct": 47.96
+     }
+    ],
+    "turnout": 78.28
+   },
+   "ML": {
+    "seats": 2,
+    "parties": [
+     {
+      "name": "Indian National Congress",
+      "won": 1,
+      "votePct": 34.4
+     },
+     {
+      "name": "Voice of the People Party",
+      "won": 1,
+      "votePct": 33.69
+     }
+    ],
+    "turnout": 76.89
+   },
+   "NL": {
+    "seats": 1,
+    "parties": [
+     {
+      "name": "Indian National Congress",
+      "won": 1,
+      "votePct": 52.95
+     }
+    ],
+    "turnout": 57.84
+   },
+   "PB": {
+    "seats": 13,
+    "parties": [
+     {
+      "name": "Indian National Congress",
+      "won": 7,
+      "votePct": 26.44
+     },
+     {
+      "name": "Aam Aadmi Party",
+      "won": 3,
+      "votePct": 26.16
+     },
+     {
+      "name": null,
+      "won": 2,
+      "votePct": 7.86
+     },
+     {
+      "name": "Shiromani Akali Dal",
+      "won": 1,
+      "votePct": 13.48
+     }
+    ],
+    "turnout": 62.79
+   },
+   "TN": {
+    "seats": 39,
+    "parties": [
+     {
+      "name": "Dravida Munnetra Kazhagam",
+      "won": 22,
+      "votePct": 27.21
+     },
+     {
+      "name": "Indian National Congress",
+      "won": 9,
+      "votePct": 10.78
+     },
+     {
+      "name": "Communist Party of India (Marxist)",
+      "won": 2,
+      "votePct": 2.55
+     },
+     {
+      "name": "Viduthalai Chiruthaigal Katchi",
+      "won": 2,
+      "votePct": 2.27
+     },
+     {
+      "name": "Communist Party of India",
+      "won": 2,
+      "votePct": 2.17
+     },
+     {
+      "name": "Marumalarchi Dravida Munnetra Kazhagam",
+      "won": 1,
+      "votePct": 1.25
+     },
+     {
+      "name": "Indian Union Muslim League",
+      "won": 1,
+      "votePct": 1.18
+     }
+    ],
+    "turnout": 70.14
+   },
+   "CH": {
+    "seats": 1,
+    "parties": [
+     {
+      "name": "Indian National Congress",
+      "won": 1,
+      "votePct": 48.54
+     }
+    ],
+    "turnout": 68.03
+   },
+   "LD": {
+    "seats": 1,
+    "parties": [
+     {
+      "name": "Indian National Congress",
+      "won": 1,
+      "votePct": 52.43
+     }
+    ],
+    "turnout": 84.98
+   },
+   "PY": {
+    "seats": 1,
+    "parties": [
+     {
+      "name": "Indian National Congress",
+      "won": 1,
+      "votePct": 53.37
+     }
+    ],
+    "turnout": 79.24
+   },
+   "MZ": {
+    "seats": 1,
+    "parties": [
+     {
+      "name": "Zoram People’s Movement",
+      "won": 1,
+      "votePct": 42.61
+     }
+    ],
+    "turnout": 57.1
+   },
+   "SK": {
+    "seats": 1,
+    "parties": [
+     {
+      "name": "Sikkim Krantikari Morcha",
+      "won": 1,
+      "votePct": 42.99
+     }
+    ],
+    "turnout": 83.26
+   },
+   "LA": {
+    "seats": 1,
+    "parties": [
+     {
+      "name": null,
+      "won": 1,
+      "votePct": 48.48
+     }
+    ],
+    "turnout": 71.19
+   }
   }
  }
 }

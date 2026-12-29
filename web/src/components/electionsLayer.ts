@@ -1,12 +1,13 @@
 import type { Feature, Geometry } from 'geojson';
 import type { GeoPath } from 'd3-geo';
-import type { Bilingual, Lang } from '../data/types';
+import type { Lang } from '../data/types';
 import { getState } from '../data/states';
 import { esc, formatDate, formatTime, safeUrl } from '../lib/html';
 import { pick, t } from '../lib/i18n';
 import { layerOn } from './mapLayers';
 import '../styles/elections.css';
 
+// English only (rule 12): the text below has no Hindi copies; lang still sets number and date formats.
 // The Elections map layer: state assembly polls and the latest results, from
 // public/data/elections.json (written by pipeline/elections.mjs from the Election Commission of India).
 //   - States with an assembly poll announced, under way, or counted in the last 30 days are shaded
@@ -52,12 +53,15 @@ export interface ElLast {
   seats: number;
   notCounted?: { seats: number; unopposed: boolean };
   parties: ElParty[];
+  /** From ECI report 4 (Highlight): polling % excluding postal ballots. */
+  turnout?: { pct: number; men: number | null; women: number | null; electors: number | null; womenElected: number | null; elected: number | null };
 }
 export interface ElState {
   termFrom: string | null;
   termTo: string | null;
   seats: number | null;
   last: ElLast | null;
+  lokSabha?: ElLokSabha | null;
 }
 export interface ElectionsData {
   sample: boolean;
@@ -69,55 +73,86 @@ export interface ElectionsData {
   sources: { id: string; name: string; url: string; ok: boolean; checkedAt: string | null }[];
   states: Record<string, ElState>;
   polls: ElPoll[];
+  lokSabha?: { year: number; url: string } | null;
+  live?: ElLive | null;
+  byeResults?: ElByeResult[];
 }
 
 type Key = keyof typeof S;
 const S = {
-  layer: { en: 'Elections', hi: 'चुनाव' },
-  announced: { en: 'Poll announced', hi: 'चुनाव घोषित' },
-  polling: { en: 'Polling under way', hi: 'मतदान जारी' },
-  counted: { en: 'Result declared', hi: 'नतीजे घोषित' },
-  due: { en: 'Assembly term ends within 6 months', hi: 'विधानसभा का कार्यकाल 6 महीने में खत्म' },
-  dueShort: { en: 'Term ends soon', hi: 'कार्यकाल जल्द खत्म' },
-  ended: { en: 'Assembly term ended', hi: 'विधानसभा का कार्यकाल खत्म' },
-  none: { en: 'No poll announced', hi: 'कोई चुनाव घोषित नहीं' },
-  tagKey: { en: 'Tag: next poll date, or year of the last assembly election', hi: 'टैग: अगले मतदान की तारीख, या पिछले विधानसभा चुनाव का साल' },
-  bye: { en: 'Bye-election', hi: 'उपचुनाव' },
-  byeKey: { en: 'Bye-election in the state', hi: 'राज्य में उपचुनाव' },
-  general: { en: 'General election to the assembly', hi: 'विधानसभा आम चुनाव' },
-  phase: { en: 'Phase', hi: 'चरण' },
-  notified: { en: 'Notification', hi: 'अधिसूचना' },
-  poll: { en: 'Poll', hi: 'मतदान' },
-  counting: { en: 'Counting', hi: 'मतगणना' },
-  assembly: { en: 'Assembly', hi: 'विधानसभा' },
-  seats: { en: 'seats', hi: 'सीटें' },
-  term: { en: 'Term', hi: 'कार्यकाल' },
-  termEnds: { en: 'Term ends', hi: 'कार्यकाल खत्म' },
-  lastElection: { en: 'Last general election', hi: 'पिछला आम चुनाव' },
-  seatsWon: { en: 'Seats won (ECI)', hi: 'जीती गई सीटें (ECI)' },
-  independents: { en: 'Independents', hi: 'निर्दलीय' },
-  others: { en: 'Other parties', hi: 'अन्य दल' },
-  unopposed: { en: 'seats were won unopposed and are not in ECI’s party table.', hi: 'सीटें निर्विरोध जीती गईं; ये ECI की दल-वार तालिका में नहीं हैं।' },
-  byeNote: { en: 'Bye-elections since then are not counted.', hi: 'इसके बाद हुए उपचुनाव इसमें नहीं गिने गए।' },
-  neutral: { en: 'ECI reports seats by party. It does not say who forms the government or which parties are allied, so neither does this map.', hi: 'ECI दल-वार सीटें बताता है। सरकार कौन बनाता है या कौन से दल गठबंधन में हैं, यह ECI नहीं बताता, इसलिए यह नक्शा भी नहीं बताता।' },
-  namesEn: { en: 'Party names as ECI writes them.', hi: 'दलों के नाम वैसे ही, जैसे ECI लिखता है (अंग्रेज़ी में)।' },
-  report: { en: 'ECI report', hi: 'ECI रिपोर्ट' },
-  schedule: { en: 'ECI schedule', hi: 'ECI कार्यक्रम' },
-  terms: { en: 'ECI: terms of the houses', hi: 'ECI: सदनों का कार्यकाल' },
-  allTitle: { en: 'All assemblies, by term end', hi: 'सभी विधानसभाएं, कार्यकाल खत्म होने के क्रम में' },
-  colState: { en: 'State', hi: 'राज्य' },
-  colLast: { en: 'Last election', hi: 'पिछला चुनाव' },
-  colMost: { en: 'Most seats', hi: 'सबसे ज़्यादा सीटें' },
-  colEnds: { en: 'Term ends', hi: 'कार्यकाल खत्म' },
-  nonePoll: { en: 'No assembly poll is announced or under way now.', hi: 'अभी कोई विधानसभा चुनाव घोषित या जारी नहीं है।' },
-  nextDue: { en: 'Next terms to end', hi: 'सबसे पहले खत्म होने वाले कार्यकाल' },
-  source: { en: 'Source: Election Commission of India', hi: 'स्रोत: भारत निर्वाचन आयोग' },
-  resultsRead: { en: 'results read', hi: 'नतीजे पढ़े गए' },
-  notChecked: { en: '(could not be checked this time)', hi: '(इस बार जांचा नहीं जा सका)' },
-  loading: { en: 'Loading elections…', hi: 'चुनाव की जानकारी लोड हो रही है…' },
-  loadError: { en: 'Election data could not be loaded.', hi: 'चुनाव की जानकारी लोड नहीं हो सकी।' },
-  noColours: { en: 'One neutral colour for all parties: ECI publishes no party colours.', hi: 'सभी दलों के लिए एक ही तटस्थ रंग: ECI दलों के रंग प्रकाशित नहीं करता।' },
-} satisfies Record<string, Bilingual>;
+  layer: 'Elections',
+  announced: 'Poll announced',
+  polling: 'Polling under way',
+  counted: 'Result declared',
+  due: 'Assembly term ends within 6 months',
+  dueShort: 'Term ends soon',
+  ended: 'Assembly term ended',
+  none: 'No poll announced',
+  tagKey: 'Tag: next poll date, or year of the last assembly election',
+  bye: 'Bye-election',
+  byeKey: 'Bye-election in the state',
+  general: 'General election to the assembly',
+  phase: 'Phase',
+  notified: 'Notification',
+  poll: 'Poll',
+  counting: 'Counting',
+  assembly: 'Assembly',
+  seats: 'seats',
+  term: 'Term',
+  termEnds: 'Term ends',
+  lastElection: 'Last general election',
+  seatsWon: 'Seats won (ECI)',
+  independents: 'Independents',
+  independent: 'Independent',
+  seat: 'seat',
+  others: 'Other parties',
+  of: 'of',
+  contested: 'contested',
+  votes: 'of votes',
+  party: 'Party',
+  won: 'Won',
+  contestedCol: 'Contested',
+  voteShare: 'Vote share',
+  voteShareNote: 'Won and contested: seats. Vote share: of all valid votes in the state.',
+  seeMap: 'See on the map',
+  countingTitle: 'Counting: ECI results site',
+  countingNote: 'Seats won, and leading (+), as Returning Officers enter them. ECI says the final figures are in Form-20; this map switches to ECI’s report once it is out.',
+  wonCol: 'Won',
+  leadingCol: 'leading',
+  asOf: 'as of',
+  resultsSite: 'ECI results site',
+  turnout: 'Turnout',
+  women: 'women',
+  men: 'men',
+  womenElected: 'Women elected',
+  turnoutNote: 'Turnout: share of electors who voted, without postal ballots (ECI report “Highlight”).',
+  byeWinners: 'Bye-elections since then: winning party',
+  byeWinnersNote: 'From ECI’s results site. This map records each round from October 2026; earlier bye-elections are not listed here.',
+  lsTitle: 'Lok Sabha',
+  lsNote: 'Seats won in this state by party, and the party’s share of valid votes in the state (ECI).',
+  lsUnopposed: 'won unopposed, so not in ECI’s tables.',
+  voteNote: 'Big number: seats won. Below: seats the party contested, and its share of all valid votes in the state (ECI).',
+  unopposed: 'seats were won unopposed and are not in ECI’s party table.',
+  byeNote: 'Seat totals are from the general election; later bye-elections are not added in.',
+  neutral: 'ECI reports seats by party. It does not say who forms the government or which parties are allied, so neither does this map.',
+  namesEn: 'Party names as ECI writes them.',
+  report: 'ECI report',
+  schedule: 'ECI schedule',
+  terms: 'ECI: terms of the houses',
+  allTitle: 'All assemblies, by term end',
+  colState: 'State',
+  colLast: 'Last election',
+  colMost: 'Most seats',
+  colEnds: 'Term ends',
+  nonePoll: 'No assembly poll is announced or under way now.',
+  nextDue: 'Next terms to end',
+  source: 'Source: Election Commission of India',
+  resultsRead: 'results read',
+  notChecked: '(could not be checked this time)',
+  loading: 'Loading elections…',
+  loadError: 'Election data could not be loaded.',
+  noColours: 'One neutral colour for all parties: ECI publishes no party colours.',
+} satisfies Record<string, string>;
 
 let file: Promise<ElectionsData> | null = null;
 export function loadElections(): Promise<ElectionsData> {
@@ -183,8 +218,8 @@ function inside(shape: Path2D, x: number, y: number): boolean {
 const BALLOT = `<path class="el-ic" d="M-4.5 -0.5h9v5h-9z M-2.2 -0.5v-4.2h4.4v4.2 M-3 1.8h6"/>`;
 
 /** Key, note and source under the map (shown while the layer is on). */
-export function electionsShell(lang: Lang): string {
-  const c = (k: Key) => esc(S[k][lang]);
+export function electionsShell(_lang: Lang): string {
+  const c = (k: Key) => esc(S[k]);
   const sw = (st: ElStatus, k: Key) => `<li><svg viewBox="-8 -8 16 16" aria-hidden="true"><rect class="el-st el-st--${st}" x="-7" y="-5" width="14" height="10" rx="2"/></svg>${c(k)}</li>`;
   return `
       <div class="livemap__el" hidden>
@@ -222,7 +257,7 @@ export interface ElectionsLayerContext {
 
 export function createElectionsLayer(ctx: ElectionsLayerContext) {
   const { section, svgEl, features, path, lang } = ctx;
-  const c = (k: Key) => S[k][lang];
+  const c = (k: Key) => S[k];
   const group = svgEl.querySelector<SVGGElement>('.layer-elections')!;
   const panel = section.querySelector<HTMLElement>('.livemap__el')!;
   let data: ElectionsData | null = null;
@@ -230,6 +265,7 @@ export function createElectionsLayer(ctx: ElectionsLayerContext) {
   type Tag = { code: string; st: ElStatus; x: number; y: number; w: number; shape: Path2D; bounds: [[number, number], [number, number]]; el: SVGGElement; inner: SVGGElement };
   let tags: Tag[] = [];
   const nf = new Intl.NumberFormat(lang === 'hi' ? 'hi-IN' : 'en-IN');
+  const pf = new Intl.NumberFormat('en-IN', { minimumFractionDigits: 1, maximumFractionDigits: 1 });
 
   function tagText(code: string, s: ReturnType<typeof statusOf>, d: ElectionsData): string {
     if (s.general && (s.st === 'announced' || s.st === 'polling')) {
@@ -327,23 +363,36 @@ export function createElectionsLayer(ctx: ElectionsLayerContext) {
       rows.push(`<div class="elc__poll elc__poll--bye"><p class="elc__what">${esc(c('bye'))}</p><p class="elc__title" lang="en">${esc(b.title ?? '')}</p><ul>${phaseRows(b)}</ul>
         <p class="pop__meta"><a href="${esc(safeUrl(b.url))}" target="_blank" rel="noopener noreferrer">${esc(c('schedule'))} ↗</a></p></div>`);
     }
+    const x = extras(code, d, lang);
+    if (x.counting) rows.push(x.counting);
     if (st.termTo) {
       rows.push(`<p><strong>${esc(c('assembly'))}:</strong> ${st.seats ? `${nf.format(st.seats)} ${esc(c('seats'))} · ` : ''}${esc(c('term'))} ${st.termFrom ? esc(formatDate(st.termFrom, lang)) : ''} – ${esc(formatDate(st.termTo, lang))}</p>`);
     }
     const last = st.last;
     if (last) {
-      const shown = last.parties.slice(0, 6);
-      const rest = last.parties.slice(6);
+      // Six rows, then the rest summed; never a lone party under "Other parties".
+      const cut = last.parties.length === 7 ? 7 : 6;
+      const shown = last.parties.slice(0, cut);
+      const rest = last.parties.slice(cut);
       const restSeats = rest.reduce((a, p) => a + p.won, 0);
-      const li = (p: ElParty) => `<li><span class="elc__party">${p.abbr === 'IND' ? esc(c('independents')) : `<span lang="en">${esc(p.name ?? p.abbr)}</span> <small lang="en">(${esc(p.abbr)})</small>`}</span><span class="elc__n">${nf.format(p.won)}</span></li>`;
+      const restVotes = rest.every((p) => p.votePct != null) ? rest.reduce((a, p) => a + p.votePct!, 0) : null;
+      const pct = (v: number | null) => (v == null ? '' : `${pf.format(v)}%`);
+      // Seats won (big), then seats contested and share of valid votes, both from ECI's party table.
+      const sub = (contested: number | null, votes: number | null) => {
+        const bits = [contested ? `${c('of')} ${nf.format(contested)} ${c('contested')}` : '', votes != null ? `${pct(votes)} ${c('votes')}` : ''].filter(Boolean);
+        return bits.length ? `<small class="elc__sub">${esc(bits.join(' · '))}</small>` : '';
+      };
+      const li = (p: ElParty) => `<li><span class="elc__party">${p.abbr === 'IND' ? esc(c('independents')) : `<span lang="en">${esc(p.name ?? p.abbr)}</span> <small lang="en">(${esc(p.abbr)})</small>`}${sub(p.contested, p.votePct)}</span><span class="elc__n">${nf.format(p.won)}</span></li>`;
       rows.push(`<div class="elc__res">
         <p><strong>${esc(c('lastElection'))} ${last.year}</strong> · ${esc(c('seatsWon'))}</p>
-        <ul class="elc__list">${shown.map(li).join('')}${restSeats ? `<li><span class="elc__party">${esc(c('others'))} (${nf.format(rest.length)})</span><span class="elc__n">${nf.format(restSeats)}</span></li>` : ''}</ul>
+        <ul class="elc__list">${shown.map(li).join('')}${restSeats ? `<li><span class="elc__party">${esc(c('others'))} (${nf.format(rest.length)})${sub(null, restVotes)}</span><span class="elc__n">${nf.format(restSeats)}</span></li>` : ''}</ul>
+        <p class="elc__note">${esc(c('voteNote'))}</p>
         ${last.notCounted ? `<p class="elc__note">${nf.format(last.notCounted.seats)} ${esc(c('unopposed'))}</p>` : ''}
         <p class="elc__note">${esc(c('byeNote'))} ${esc(c('namesEn'))}</p>
         <p class="pop__meta"><a href="${esc(safeUrl(last.url))}" target="_blank" rel="noopener noreferrer">${esc(c('report'))} ${last.year} ↗</a></p>
       </div>`);
     }
+    rows.push(x.turnout, x.byes, x.lokSabha);
     rows.push(`<p class="elc__note">${esc(c('neutral'))}</p>`);
     rows.push(`<p class="pop__meta">${esc(c('source'))} · <a href="https://www.eci.gov.in/term-of-the-houses" target="_blank" rel="noopener noreferrer">${esc(c('terms'))} ↗</a></p>`);
     rows.push(`<a class="pop__state" href="#/state/${esc(code)}">${esc(t('openState', lang))}: ${esc(stateName(code, lang))} →</a>`);
@@ -451,4 +500,140 @@ export function createElectionsLayer(ctx: ElectionsLayerContext) {
       return `<strong>${esc(stateName(code, lang))}</strong><span>${esc(bits.join(' · '))}</span>`;
     },
   };
+}
+
+/**
+ * Elections panel on a state page: poll dates if a poll is announced, the assembly's term,
+ * and the last general election's seats, seats contested and vote share by party (ECI).
+ * Stays hidden for states and union territories without an assembly in the file.
+ * stateDash.ts gives the empty <section data-sd-el>; main.ts calls this after each render.
+ */
+export function fillElectionsStateDash(root: HTMLElement, lang: Lang): void {
+  const panel = root.querySelector<HTMLElement>('[data-sd-el]');
+  const code = root.querySelector<HTMLElement>('[data-state-dash]')?.dataset.stateDash;
+  if (!panel || !code) return;
+  const c = (k: Key) => S[k];
+  const nf = new Intl.NumberFormat('en-IN');
+  const pf = new Intl.NumberFormat('en-IN', { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+  loadElections()
+    .then((d) => {
+      const st = d.states[code];
+      if (!panel.isConnected || !st || (!st.termTo && !st.last && !st.lokSabha)) return;
+      const x = extras(code, d, lang);
+      const now = Date.now();
+      const s = statusOf(code, d, now);
+      const parts: string[] = [];
+      const label = s.st === 'due' && st.termTo && at(st.termTo) < now ? c('ended') : c(s.st === 'none' ? 'none' : s.st);
+      if (st.termTo || st.last) parts.push(`<p class="el-sd__status"><span class="el-sd__chip el-sd__chip--${s.st}">${esc(label)}</span>${st.termTo ? ` ${esc(c('termEnds'))} <b>${esc(formatDate(st.termTo, lang))}</b>` : ''}</p>`);
+      const phases = (p: ElPoll) => `<ul class="el-sd__phases">${p.phases.map((x) => `<li>${p.phases.length > 1 && x.phase ? `<b>${esc(c('phase'))} ${x.phase}:</b> ` : ''}${x.poll ? `${esc(c('poll'))} ${esc(formatDate(x.poll, lang))}` : ''}${x.counting ? ` · ${esc(c('counting'))} ${esc(formatDate(x.counting, lang))}` : ''}</li>`).join('')}</ul>`;
+      const link = (url: string, text: string) => `<a href="${esc(safeUrl(url))}" target="_blank" rel="noopener noreferrer">${esc(text)} ↗</a>`;
+      if (s.general) parts.push(`<div class="el-sd__poll"><p><b>${esc(c('general'))}</b></p>${phases(s.general)}<p class="sdash__src">${link(s.general.url, c('schedule'))}</p></div>`);
+      for (const b of s.byes) parts.push(`<div class="el-sd__poll"><p><b>${esc(c('bye'))}:</b> <span lang="en">${esc(b.title ?? '')}</span></p>${phases(b)}<p class="sdash__src">${link(b.url, c('schedule'))}</p></div>`);
+      if (x.counting) parts.push(x.counting);
+      if (st.termTo) parts.push(`<p class="el-sd__line">${esc(c('assembly'))}: ${st.seats ? `${nf.format(st.seats)} ${esc(c('seats'))} · ` : ''}${esc(c('term'))} ${st.termFrom ? esc(formatDate(st.termFrom, lang)) : ''} – ${esc(formatDate(st.termTo, lang))}</p>`);
+      const last = st.last;
+      if (last) {
+        // Every party that won a seat (the file keeps only those): no "Other parties" row here.
+        const shown = last.parties;
+        const rest: ElParty[] = [];
+        const pct = (v: number | null) => (v == null ? '–' : `${pf.format(v)}%`);
+        const row = (name: string, won: number, contested: number | null, votes: number | null) =>
+          `<tr><td>${name}</td><td class="el-sd__n"><b>${nf.format(won)}</b></td><td class="el-sd__n">${contested == null ? '–' : nf.format(contested)}</td><td class="el-sd__n">${pct(votes)}</td></tr>`;
+        const restVotes = rest.length && rest.every((p) => p.votePct != null) ? rest.reduce((a, p) => a + p.votePct!, 0) : null;
+        const restWon = rest.reduce((a, p) => a + p.won, 0);
+        parts.push(`<p class="el-sd__line"><b>${esc(c('lastElection'))} ${last.year}</b></p>
+          <div class="el-sd__wrap"><table class="el-sd__table">
+            <thead><tr><th>${esc(c('party'))}</th><th>${esc(c('won'))}</th><th>${esc(c('contestedCol'))}</th><th>${esc(c('voteShare'))}</th></tr></thead>
+            <tbody>${shown.map((p) => row(p.abbr === 'IND' ? esc(c('independents')) : `<span lang="en">${esc(p.name ?? p.abbr)}</span> <small lang="en">(${esc(p.abbr)})</small>`, p.won, p.contested, p.votePct)).join('')}
+            ${rest.length ? row(`${esc(c('others'))} (${nf.format(rest.length)})`, restWon, null, restVotes) : ''}</tbody>
+          </table></div>
+          ${last.notCounted ? `<p class="sdash__note">${nf.format(last.notCounted.seats)} ${esc(c('unopposed'))}</p>` : ''}
+          <p class="sdash__note">${esc(c('voteShareNote'))} ${esc(c('byeNote'))} ${esc(c('namesEn'))}</p>
+          <p class="sdash__src">${link(last.url, `${c('report')} ${last.year}`)}</p>`);
+      }
+      parts.push(x.turnout, x.byes, x.lokSabha);
+      parts.push(`<p class="sdash__note">${esc(c('neutral'))}</p>`);
+      parts.push(`<p class="sdash__src">${d.sample ? '<span class="badge-sample">SAMPLE</span> ' : ''}${esc(c('source'))} · ${link('https://www.eci.gov.in/term-of-the-houses', c('terms'))} · ${esc(t('updated', lang))} ${esc(formatTime(d.generatedAt, lang))}</p>`);
+      panel.innerHTML = `
+        <header class="panel__head"><h2 id="sd-el">${esc(c('layer'))}</h2></header>
+        <div class="panel__body el-sd">${parts.join('')}
+          <button type="button" class="wpanel__map" data-action="show-elections">${esc(c('seeMap'))} →</button>
+        </div>`;
+      panel.hidden = false;
+    })
+    .catch((err) => console.error(err));
+}
+
+/** Results site rounds and Lok Sabha results, as pipeline/elections.mjs writes them. */
+export interface ElLiveParty { abbr: string; name: string | null; won: number; leading: number }
+export interface ElLive {
+  folder: string;
+  title: string | null;
+  url: string;
+  updated: string | null;
+  kind: 'general' | 'bye' | 'other';
+  states?: Record<string, { state: string; parties: ElLiveParty[]; seats: number }>;
+}
+export interface ElByeResult { round: string; title: string | null; date: string | null; state: string; ac: string; no: number; party: string; url: string }
+export interface ElLokSabha {
+  seats: number;
+  turnout?: number;
+  notCounted?: { seats: number; unopposed: boolean; note?: string };
+  parties: { name: string | null; won: number; votePct: number | null }[];
+}
+
+const nfIN = new Intl.NumberFormat('en-IN');
+const pf1 = new Intl.NumberFormat('en-IN', { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+const pctOf = (v: number | null | undefined) => (v == null ? '–' : `${pf1.format(v)}%`);
+const ext = (url: string, label: string) => `<a href="${esc(safeUrl(url))}" target="_blank" rel="noopener noreferrer">${esc(label)} ↗</a>`;
+
+/**
+ * The extra blocks shared by the map card and the state page panel: counting on the results site
+ * (until ECI's report for that election is read), turnout, bye-election winners recorded from the
+ * results site, and Lok Sabha 2024 seats. Same markup in both places; elections.css styles it per place.
+ */
+function extras(code: string, d: ElectionsData, lang: Lang): { counting: string; turnout: string; byes: string; lokSabha: string } {
+  const st = d.states[code];
+  const out = { counting: '', turnout: '', byes: '', lokSabha: '' };
+  const live = d.live;
+  const row = (name: string, n: string, sub = '') => `<li><span class="el-x__name">${name}${sub ? `<small class="el-x__sub">${esc(sub)}</small>` : ''}</span><span class="el-x__n">${n}</span></li>`;
+  const partyName = (abbr: string | null, name: string | null, n = 2) => (abbr === 'IND' || (!abbr && !name) ? esc(n === 1 ? S.independent : S.independents) : `<span lang="en">${esc(name ?? abbr ?? '')}</span>${abbr && name ? ` <small lang="en">(${esc(abbr)})</small>` : ''}`);
+
+  const t = live?.kind === 'general' ? live.states?.[code] : undefined;
+  const liveYear = Number(live?.updated?.slice(0, 4) ?? live?.title?.match(/\b(20\d{2})\b/)?.[1] ?? 0);
+  if (live && t && (!st?.last || liveYear > st.last.year)) {
+    const won = t.parties.reduce((a, p) => a + p.won, 0);
+    const lead = t.parties.reduce((a, p) => a + p.leading, 0);
+    out.counting = `<div class="el-x el-x--count">
+      <p class="el-x__head"><strong>${esc(S.countingTitle)}</strong></p>
+      <p class="el-x__sub">${esc(`${S.wonCol} ${nfIN.format(won)} · ${S.leadingCol} ${nfIN.format(lead)} · ${S.of} ${nfIN.format(t.seats)} ${S.seats}`)}${live.updated ? ` · ${esc(S.asOf)} ${esc(formatTime(live.updated, lang))}` : ''}</p>
+      <ul class="el-x__list">${t.parties.map((p) => row(partyName(p.abbr, p.name, p.won + p.leading), `${nfIN.format(p.won)}${p.leading ? ` <small>+${nfIN.format(p.leading)}</small>` : ''}`)).join('')}</ul>
+      <p class="el-x__note">${esc(S.countingNote)}</p>
+      <p class="el-x__src">${ext(live.url, S.resultsSite)}</p></div>`;
+  }
+
+  const tu = st?.last?.turnout;
+  if (st?.last && tu) {
+    out.turnout = `<p class="el-x__line"><strong>${esc(S.turnout)} ${st.last.year}:</strong> ${pctOf(tu.pct)}${tu.women != null && tu.men != null ? ` (${esc(S.women)} ${pctOf(tu.women)}, ${esc(S.men)} ${pctOf(tu.men)})` : ''}${tu.womenElected != null && tu.elected ? ` · ${esc(S.womenElected)}: ${nfIN.format(tu.womenElected)} ${esc(S.of)} ${nfIN.format(tu.elected)}` : ''}</p>
+      <p class="el-x__note">${esc(S.turnoutNote)}</p>`;
+  }
+
+  const byes = (d.byeResults ?? []).filter((b) => b.state === code && (!st?.last || Number(b.date?.slice(0, 4) ?? 0) >= st.last.year));
+  if (byes.length) {
+    out.byes = `<div class="el-x">
+      <p class="el-x__head"><strong>${esc(S.byeWinners)}</strong></p>
+      <ul class="el-x__list">${byes.map((b) => row(`<span lang="en">${esc(b.ac)}</span> (${b.no})`, `<span lang="en">${esc(b.party)}</span>`, b.date ? formatDate(b.date, lang) : '')).join('')}</ul>
+      <p class="el-x__note">${esc(S.byeWinnersNote)}</p></div>`;
+  }
+
+  const ls = st?.lokSabha;
+  if (ls && d.lokSabha) {
+    out.lokSabha = `<div class="el-x">
+      <p class="el-x__head"><strong>${esc(S.lsTitle)} ${d.lokSabha.year}</strong> · ${nfIN.format(ls.seats + (ls.notCounted?.seats ?? 0))} ${esc(ls.seats + (ls.notCounted?.seats ?? 0) === 1 ? S.seat : S.seats)}${ls.turnout != null ? ` · ${esc(S.turnout)} ${pctOf(ls.turnout)}` : ''}</p>
+      <ul class="el-x__list">${ls.parties.map((p) => row(partyName(null, p.name, p.won), nfIN.format(p.won), p.votePct != null ? `${pctOf(p.votePct)} ${S.votes}` : '')).join('')}</ul>
+      ${ls.notCounted ? `<p class="el-x__note">${esc(`${ls.notCounted.note ?? ''}: ${S.lsUnopposed}`)}</p>` : ''}
+      <p class="el-x__note">${esc(S.lsNote)}</p>
+      <p class="el-x__src">${ext(d.lokSabha.url, `${S.report} ${S.lsTitle} ${d.lokSabha.year}`)}</p></div>`;
+  }
+  return out;
 }

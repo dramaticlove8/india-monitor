@@ -4,6 +4,10 @@
 //   node pipeline/election-results.mjs <dir>
 //       <dir>/perf/<CODE>.xlsx     ECI Statistical Report "5 - Performance of Political Parties"
 //       <dir>/parties/<CODE>.xlsx  ECI Statistical Report "3 - List Of Political Parties Participated"
+//       <dir>/highlight/<CODE>.xlsx ECI Statistical Report "4 - Highlight(s)" (turnout; optional)
+//       <dir>/ls2024/party-state.xlsx  Lok Sabha 2024 report "18. Party Wise Seat Won And Valid Votes Polled In Each State"
+//       <dir>/ls2024/turnout.xlsx      Lok Sabha 2024 report "12. State Wise Voters Turn Out"
+//       (ECI serves these two as old .xls files: save them as .xlsx first, e.g. with Excel, macros off.)
 //       (CODE = our state code, e.g. UP, TS, CG). Needs the `unzip` command.
 //
 // Source: Election Commission of India, Statistical Reports (www.eci.gov.in/statistical-reports).
@@ -143,6 +147,75 @@ function results(code, dir) {
   return { seats: sum, ...(excluded ? { notCounted: excluded } : {}), parties: parties.filter((p) => p.won > 0).sort((a, b) => b.won - a.won || b.votePct - a.votePct) };
 }
 
+/**
+ * Turnout from report 4 ("Highlight"): the row "Polling Percentage (Excluding Postal Ballots)", which every
+ * report since 2022 has (newer ones also give a state figure with postal votes; we use the common one so states compare).
+ */
+function turnout(code, dir) {
+  const file = join(dir, 'highlight', `${code}.xlsx`);
+  if (!existsSync(file)) return null;
+  const all = rows(file);
+  const num = (v) => { const n = Number(String(v ?? '').replace(/,/g, '')); return Number.isFinite(n) && String(v ?? '').trim() !== '' ? n : null; };
+  const find = (re) => all.find((r) => r.some((c) => re.test(c)));
+  // Male | Female | Third Gender | Total come right after the label cell.
+  const after = (r, re) => { const i = r.findIndex((c) => re.test(c)); return r.slice(i + 1, i + 5).map(num); };
+  const pctRow = find(/^Polling Percentage\s*\(Excluding Postal/i);
+  const elRow = find(/^NO\. OF ELECTORS/i);
+  const winRow = find(/^Elected/i);
+  if (!pctRow || !elRow) throw new Error(`${code}: highlight report without turnout rows`);
+  const [pm, pf, , pt] = after(pctRow, /^Polling Percentage/i);
+  const [, , , electors] = after(elRow, /^NO\. OF ELECTORS/i);
+  const [, womenElected, , elected] = winRow ? after(winRow, /^Elected/i) : [];
+  if (pt == null || pt <= 0 || pt > 100) throw new Error(`${code}: turnout ${pt} out of range`);
+  return { pct: pt, men: pm, women: pf, electors, womenElected: womenElected ?? null, elected: elected ?? null };
+}
+
+// ---- Lok Sabha 2024: seats won and vote share by party in each state and UT
+const LS_URL = `${NEW}/statistical-report/ge/2024/1`;
+const LS_STATES = {
+  'andaman & nicobar islands': 'AN', 'andhra pradesh': 'AP', 'arunachal pradesh': 'AR', assam: 'AS', bihar: 'BR', chandigarh: 'CH',
+  chhattisgarh: 'CG', 'dadra & nagar haveli and daman & diu': 'DH', goa: 'GA', gujarat: 'GJ', haryana: 'HR', 'himachal pradesh': 'HP',
+  'jammu and kashmir': 'JK', jharkhand: 'JH', karnataka: 'KA', kerala: 'KL', ladakh: 'LA', lakshadweep: 'LD', 'madhya pradesh': 'MP',
+  maharashtra: 'MH', manipur: 'MN', meghalaya: 'ML', mizoram: 'MZ', 'nct of delhi': 'DL', nagaland: 'NL', odisha: 'OD', puducherry: 'PY',
+  punjab: 'PB', rajasthan: 'RJ', sikkim: 'SK', 'tamil nadu': 'TN', telangana: 'TS', tripura: 'TR', 'uttar pradesh': 'UP', uttarakhand: 'UK',
+  'west bengal': 'WB',
+};
+const lsCode = (name) => LS_STATES[clean(name).toLowerCase()];
+function lokSabha(dir) {
+  const pFile = join(dir, 'ls2024', 'party-state.xlsx');
+  const tFile = join(dir, 'ls2024', 'turnout.xlsx');
+  if (!existsSync(pFile)) return null;
+  const states = {};
+  const unknown = new Set();
+  for (const r of rows(pFile)) {
+    const won = Number(r[5]);
+    if (!r[0] || !r[2] || !Number.isFinite(won) || /^party name$/i.test(r[0])) continue;
+    const code = lsCode(r[2]);
+    if (!code) { unknown.add(r[2]); continue; }
+    const pct = Number(r[7]);
+    (states[code] ??= { seats: 0, parties: [] }).parties.push({
+      name: /^independent$/i.test(clean(r[0])) ? null : clean(r[0]),
+      won,
+      votePct: Number.isFinite(pct) ? Math.round(pct * 100) / 100 : null,
+    });
+    states[code].seats += won;
+  }
+  if (unknown.size) throw new Error(`Lok Sabha: unknown state names: ${[...unknown].join(', ')}`);
+  if (existsSync(tFile)) {
+    for (const r of rows(tFile)) {
+      const code = lsCode(r[0] ?? '');
+      const pct = Number(r[8]);
+      if (code && states[code] && Number.isFinite(pct)) states[code].turnout = Math.round(pct * 100) / 100;
+    }
+  }
+  // ECI's note: the reports leave out PC-24 Surat (Gujarat), won unopposed.
+  if (states.GJ) states.GJ.notCounted = { seats: 1, unopposed: true, note: 'PC-24 Surat' };
+  for (const v of Object.values(states)) v.parties.sort((a, b) => b.won - a.won || (b.votePct ?? 0) - (a.votePct ?? 0));
+  const total = Object.values(states).reduce((a, v) => a + v.seats, 0);
+  if (total !== 542) throw new Error(`Lok Sabha: seats add up to ${total}, ECI's reports cover 542`);
+  return { year: 2024, url: LS_URL, states };
+}
+
 const dir = process.argv[2];
 if (!dir || !existsSync(dir)) {
   console.error('usage: node pipeline/election-results.mjs <dir with perf/ and parties/>');
@@ -151,16 +224,20 @@ if (!dir || !existsSync(dir)) {
 const states = {};
 for (const [code, e] of Object.entries(ELECTIONS)) {
   const r = results(code, dir);
-  states[code] = { year: e.year, url: e.url, ...r };
+  const t = turnout(code, dir);
+  states[code] = { year: e.year, url: e.url, ...r, ...(t ? { turnout: t } : {}) };
   const top = r.parties[0];
-  console.log(`${code} ${e.year}: ${r.seats} seats; most: ${top.abbr} ${top.won}`);
+  console.log(`${code} ${e.year}: ${r.seats} seats; most: ${top.abbr} ${top.won}${t ? `; turnout ${t.pct}% (women ${t.women}%)` : ''}`);
 }
+const ls = lokSabha(dir);
+if (ls) console.log(`Lok Sabha ${ls.year}: ${Object.keys(ls.states).length} states and UTs`);
 const prev = existsSync(OUT) ? JSON.parse(readFileSync(OUT, 'utf8')) : null;
 writeFileSync(OUT, `${JSON.stringify({
-  source: 'Election Commission of India, Statistical Reports: "Performance of Political Parties" and "List Of Political Parties Participated"',
+  source: 'Election Commission of India, Statistical Reports: "Performance of Political Parties", "List Of Political Parties Participated" and "Highlight"',
   sourceUrl: 'https://www.eci.gov.in/statistical-reports',
-  readOn: prev?.readOn && JSON.stringify(prev.states) === JSON.stringify(states) ? prev.readOn : new Date().toISOString().slice(0, 10),
+  readOn: prev?.readOn && JSON.stringify(prev.states) === JSON.stringify(states) && JSON.stringify(prev.lokSabha ?? null) === JSON.stringify(ls ?? prev.lokSabha ?? null) ? prev.readOn : new Date().toISOString().slice(0, 10),
   note: 'Seats won in the latest general election to each assembly, as ECI reports them. Party names as ECI writes them. Bye-elections since then are not counted.',
   states,
+  lokSabha: ls ?? prev?.lokSabha ?? null,
 }, null, 1)}\n`);
 console.log(`wrote ${OUT}`);

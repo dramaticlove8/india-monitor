@@ -21,6 +21,7 @@ import { fillNetStateDash } from './components/internetLayer'; // internet panel
 import { fillHealthStateDash } from './components/healthLayer'; // health layer: panel on state pages
 import { fillMethaneStateDash } from './components/methaneLayer'; // methane plumes panel on state pages
 import { fillRoadsStateDash, findRoadOnMap } from './components/roadsLayer'; // roads panel on state pages
+import { fillElectionsStateDash } from './components/electionsLayer'; // elections panel on state pages
 import { fillFiresStateDash, fillFiresToday } from './components/firesPanels'; // fires panels: state pages, home "Fires today"
 import { fillGovSearch, fillGovStateDash } from './components/governmentLayer'; // government updates: state page panel, search results
 import { fillFloodsStateDash } from './components/floodsLayer'; // floods panel on state pages
@@ -88,6 +89,7 @@ function render(): void {
   fillGovStateDash(root); // government updates panel on state pages
   if (route.name === 'search') fillGovSearch(root, route.query); // government updates in search results
   fillFloodsStateDash(root, lang); // floods panel on state pages
+  fillElectionsStateDash(root, lang); // elections panel on state pages
 
   const mapEl = root.querySelector<HTMLElement>('#india-map');
   if (mapEl) {
@@ -174,6 +176,13 @@ root.addEventListener('click', (e) => {
   // power cuts layer: the state page panel's button opens the map with the layer on
   if (target.closest('[data-action="show-power"]')) {
     switchLayerOn('power');
+    if (parseRoute().name === 'home') render();
+    else go('/');
+    setTimeout(() => root.querySelector('#india-map')?.scrollIntoView({ behavior: 'smooth', block: 'start' }), 80);
+  }
+  // Elections panel on a state page (electionsLayer.ts): "See on the map" → the elections layer.
+  if (target.closest('[data-action="show-elections"]')) {
+    switchLayerOn('elections'); // area layer: it takes over the state shading
     if (parseRoute().name === 'home') render();
     else go('/');
     setTimeout(() => root.querySelector('#india-map')?.scrollIntoView({ behavior: 'smooth', block: 'start' }), 80);

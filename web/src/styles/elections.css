@@ -81,5 +81,44 @@
 .elc__list { list-style: none; margin: 0.2rem 0; padding: 0; }
 .elc__list li { display: flex; justify-content: space-between; gap: 0.8rem; padding: 0.12rem 0; border-bottom: 1px solid var(--m-line); }
 .elc__list small { color: var(--m-muted); }
+.elc__sub { display: block; font-size: 0.72rem; color: var(--m-muted); font-variant-numeric: tabular-nums; }
 .elc__n { font-weight: 700; font-variant-numeric: tabular-nums; }
 .elc__note { font-size: 0.74rem; color: var(--m-muted); }
+
+/* Elections panel on state pages (electionsLayer.ts fillElectionsStateDash): page colours, both themes. */
+.sdash__el { --el-ink: #f9a8d4; --el-line: #f472b6; }
+:root[data-theme="light"] .sdash__el { --el-ink: #9d174d; --el-line: #db2777; }
+.el-sd p { margin: 0 0 0.5rem; }
+.el-sd__status { display: flex; flex-wrap: wrap; align-items: center; gap: 0.3rem 0.5rem; font-size: 0.88rem; color: var(--ink-soft); }
+.el-sd__status b { color: var(--ink); }
+.el-sd__chip { display: inline-block; border: 1px solid var(--el-line); color: var(--el-ink); border-radius: 999px; padding: 0.05rem 0.55rem; font-size: 0.75rem; font-weight: 600; }
+.el-sd__chip--due { border-style: dashed; }
+.el-sd__chip--none { border-color: var(--line); color: var(--muted); }
+.el-sd__poll { border-left: 3px solid var(--el-line); padding-left: 0.6rem; margin: 0 0 0.6rem; font-size: 0.88rem; }
+.el-sd__phases { margin: 0 0 0.3rem; padding-left: 1rem; }
+.el-sd__line { font-size: 0.88rem; }
+.el-sd__wrap { overflow-x: auto; margin: 0 0 0.5rem; }
+.el-sd__table { width: 100%; border-collapse: collapse; font-size: 0.84rem; }
+.el-sd__table th { text-align: left; font-weight: 600; color: var(--muted); font-size: 0.74rem; border-bottom: 1px solid var(--line); padding: 0.25rem 0.4rem 0.25rem 0; }
+.el-sd__table th:not(:first-child) { text-align: right; }
+.el-sd__table td { border-bottom: 1px solid var(--line); padding: 0.3rem 0.4rem 0.3rem 0; vertical-align: top; }
+.el-sd__table small { color: var(--muted); }
+.el-sd__n { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+
+/* Shared blocks (electionsLayer.ts extras): counting, turnout, bye-election winners, Lok Sabha. */
+.el-x { margin: 0.6rem 0; }
+.el-x p { margin: 0 0 0.3rem; }
+.el-x__list { list-style: none; margin: 0.2rem 0 0.3rem; padding: 0; }
+.el-x__list li { display: flex; justify-content: space-between; gap: 0.8rem; padding: 0.15rem 0; border-bottom: 1px solid var(--el-x-line); }
+.el-x__name small { color: var(--el-x-muted); }
+.el-x__sub { display: block; font-size: 0.72rem; color: var(--el-x-muted); font-variant-numeric: tabular-nums; }
+.el-x__n { font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap; text-align: right; }
+.el-x__n small { font-weight: 400; color: var(--el-x-muted); }
+.el-x__note { font-size: 0.74rem; color: var(--el-x-muted); }
+.el-x__line { margin: 0.5rem 0 0.2rem; }
+.el-x__src { font-size: 0.74rem; }
+.el-x--count { border-left: 3px solid var(--el-x-accent); padding-left: 0.6rem; }
+.elc { --el-x-line: var(--m-line); --el-x-muted: var(--m-muted); --el-x-accent: var(--el); }
+.elc .el-x__src a { color: var(--m-dot); text-decoration: none; }
+.el-sd { --el-x-line: var(--line); --el-x-muted: var(--muted); --el-x-accent: var(--el-line); font-size: 0.88rem; }
+.livemap__pop p.el-x__sub, .el-sd p.el-x__sub { font-size: 0.74rem; color: var(--el-x-muted); }

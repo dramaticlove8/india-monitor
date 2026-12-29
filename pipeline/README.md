@@ -372,9 +372,10 @@ node pipeline/elections.mjs
 ```
 
 - Reads ECI's own data feed (`www.eci.gov.in/eci-backend/public/api/...`, the one its website reads): the "Term of the Houses" table (every assembly's term and seats), the general assembly election schedules of this year and last year, and bye-elections. About 4 requests plus 1 per state with an assembly election this year or last, 1.5 seconds apart, every 3 hours.
-- Keeps polls until 30 days after counting. Merges in the seats won from `pipeline/election-results.json` (below).
+- Also reads ECI's results site (`results.eci.gov.in`): its front page (which points to the current round) and that round's party pages. General election: seats won and leading by party per state (`live`). By-elections: winning party per seat, kept from run to run in `byeResults` because the site removes a round when the next starts. No candidate names.
+- Keeps polls until 30 days after counting. Merges in the seats won, turnout and Lok Sabha 2024 results from `pipeline/election-results.json` (below).
 - If a part cannot be read, that part of the last file is kept and `sources` says which failed.
-- Test: `node pipeline/elections.mjs --now 2026-04-20T06:00:00Z --out C:\path\to\copy.json` (pretends it is that day), or `--offline C:\path\to\saved-answers`.
+- Test: `node pipeline/elections.mjs --now 2026-04-20T06:00:00Z --out C:\path\to\copy.json` (pretends it is that day), or `--offline C:\path\to\saved-answers`; `--results-offline C:\path\to\saved-pages` tests the results-site part (`root.htm`, `index.htm`, `partywiseresult-*.htm`).
 
 ## election-results.mjs
 
@@ -384,5 +385,5 @@ Seats won by each party at the latest general election of each assembly → `pip
 node pipeline/election-results.mjs C:\path\to\eci-reports
 ```
 
-- The folder holds ECI's statistical reports, downloaded by hand from the report pages listed in the script: `perf/<STATE>.xlsx` ("Performance of Political Parties") and `parties/<STATE>.xlsx` ("List of Political Parties", for full party names). Not in git.
+- The folder holds ECI's statistical reports, downloaded by hand from the report pages listed in the script: `perf/<STATE>.xlsx` ("Performance of Political Parties") and `parties/<STATE>.xlsx` ("List of Political Parties", for full party names), optionally `highlight/<STATE>.xlsx` ("Highlight": turnout) and `ls2024/party-state.xlsx` + `ls2024/turnout.xlsx` (Lok Sabha 2024 reports 18 and 12; ECI serves these as old .xls files, so save them as .xlsx first, e.g. in Excel with macros off). Not in git.
 - Party names and short forms exactly as ECI writes them; NOTA left out; the seats must add up to ECI's grand total, or the script stops. Seats ECI's report leaves out (won unopposed) are recorded as `notCounted`.

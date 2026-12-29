@@ -13,6 +13,8 @@
 //   - get-ac-election-state                            which states had or have a general assembly election, by year
 //   - get-ac-election-details?iYear=&st_code=&election_id=3   the schedule (per phase) of one of those
 //   - get-bye-election-details?iyear=                  bye-election schedules of a year
+// and, on results.eci.gov.in, the front page and the current round's party pages (see liveResults below).
+//   --results-offline <dir>   test the results-site part on saved pages (root.htm, index.htm, partywiseresult-*.htm)
 // Results (seats won by party in each assembly's latest general election) come from
 // pipeline/election-results.json, made by hand with pipeline/election-results.mjs from ECI's Statistical Reports.
 //
@@ -148,14 +150,97 @@ async function byePolls() {
     for (const [i, x] of list.entries()) {
       const title = String(x.election_title ?? '').replace(/\s+/g, ' ').trim();
       // States named in ECI's title, longest names first so "Jammu and Kashmir" is not read as something shorter.
-      const t = ` ${norm(title)} `;
+      // Punctuation counts as a space: ECI writes "Jharkhand,Telangana" as well as "Jharkhand, Telangana".
+      const t = ` ${norm(title).replace(/[,;:()/]/g, ' ').replace(/\s+/g, ' ')} `;
       const states = [...new Set(Object.keys(NAMES).sort((a, b) => b.length - a.length)
-        .filter((n) => t.includes(` ${n} `) || t.includes(` ${n},`)).map((n) => NAMES[n]))];
+        .filter((n) => t.includes(` ${n} `)).map((n) => NAMES[n]))];
       const p = { id: `bye-${y}-${i + 1}`, kind: 'bye', title, states, phases: [phaseOf(x)], url: 'https://www.eci.gov.in/bye-elections' };
       if (keep(p)) polls.push(p);
     }
   }
   return polls;
+}
+
+// ── ECI results site (results.eci.gov.in): counting-day results of the current round ─────────────────
+// The site shows one round at a time (its front page redirects to it) and removes a round when the next
+// one starts, so each by-election round's winners are copied into `byeResults` and kept from run to run.
+// General elections: seats won and leading by party, per state, as Returning Officers enter them
+// (ECI: "The final data for each AC/PC will be shared in Form-20"); the card labels them as such and
+// stops using them once the Statistical Report for that election has been read into election-results.json.
+// We keep party names, seat names and numbers only: no candidate names.
+const RESULTS_SITE = 'https://results.eci.gov.in';
+const resultsOffline = opt('--results-offline');
+
+/** One page of the results site, or a saved copy in --results-offline mode (root page = root.htm). */
+async function page(path) {
+  if (resultsOffline) {
+    const p = join(resultsOffline, path ? path.split('/').pop() : 'root.htm');
+    if (!existsSync(p)) throw new Error(`results offline: no ${p}`);
+    return readFileSync(p, 'utf8');
+  }
+  await sleep(1500);
+  const res = await fetch(`${RESULTS_SITE}/${path}`, { headers: { 'User-Agent': USER_AGENT, Accept: 'text/html' }, signal: AbortSignal.timeout(30000) });
+  if (!res.ok) throw new Error(`results ${path || '/'}: HTTP ${res.status}`);
+  return res.text();
+}
+const text = (h) => h.replace(/<[^>]+>/g, ' ').replace(/&nbsp;/g, ' ').replace(/&amp;/g, '&').replace(/\s+/g, ' ').trim();
+/** "Last Updated at 09:55 pm On 08/10/2024" → "2024-10-08T21:55:00+05:30" */
+function updatedAt(h) {
+  const m = text(h).match(/Last Updated at\s*(\d{1,2}):(\d{2})\s*(am|pm)\s*On\s*(\d{2})\/(\d{2})\/(\d{4})/i);
+  if (!m) return null;
+  let hr = Number(m[1]) % 12;
+  if (/pm/i.test(m[3])) hr += 12;
+  return `${m[6]}-${m[5]}-${m[4]}T${String(hr).padStart(2, '0')}:${m[2]}:00+05:30`;
+}
+
+/** A state's party table: "Bharatiya Janata Party - BJP | won | leading | total". */
+function partyTable(h) {
+  const state = NAMES[norm(text(h.match(/<h2[^>]*>([\s\S]*?)<\/h2>/i)?.[1] ?? ''))];
+  const table = h.match(/<table[^>]*>([\s\S]*?)<\/table>/i)?.[1] ?? '';
+  const parties = [];
+  for (const m of table.matchAll(/<tr[^>]*class="tr"[^>]*>([\s\S]*?)(?=<tr|$)/gi)) {
+    const cells = [...m[1].matchAll(/<td[^>]*>([\s\S]*?)(?=<td|<\/tr|$)/gi)].map((x) => text(x[1]));
+    const nm = cells[0]?.match(/^(.*\S)\s+-\s+(\S+)$/);
+    if (!nm) continue;
+    const won = Number(cells[1] || 0);
+    const leading = Number(cells[2] || 0);
+    if (!Number.isFinite(won) || !Number.isFinite(leading)) throw new Error(`results: bad numbers for ${nm[2]}`);
+    parties.push({ abbr: nm[2], name: nm[2] === 'IND' ? null : nm[1], won, leading });
+  }
+  const tot = [...(h.match(/<th>\s*Total\s*<\/th>([\s\S]*?)<\/tr>/i)?.[1] ?? '').matchAll(/<th[^>]*>([\s\S]*?)<\/th>/gi)].map((x) => Number(text(x[1])));
+  return { state, parties, seats: Number.isFinite(tot[2]) ? tot[2] : parties.reduce((a, p) => a + p.won + p.leading, 0) };
+}
+
+async function liveResults() {
+  const root = await page('');
+  const to = root.match(/url\s*=\s*(?:https:\/\/results\.eci\.gov\.in\/)?([A-Za-z0-9]+)\/index\.htm/i)?.[1];
+  if (!to) throw new Error('results: front page does not point to a round');
+  const index = await page(`${to}/index.htm`);
+  const title = text(index.match(/<h1[^>]*>([\s\S]*?)<\/h1>/i)?.[1] ?? '') || null;
+  const round = { folder: to, title, url: `${RESULTS_SITE}/${to}/index.htm`, updated: updatedAt(index), checkedAt };
+  if (/^(?:ResultAc|AcResult)Bye/i.test(to)) {
+    const seats = [];
+    for (const m of index.matchAll(/<h3[^>]*>([\s\S]*?)<\/h3>\s*<h4[^>]*>([\s\S]*?)<\/h4>\s*<h2[^>]*>([\s\S]*?)<\/h2>[\s\S]*?<h6[^>]*>([\s\S]*?)<\/h6>/gi)) {
+      const ac = text(m[1]).match(/^(.*\S)\s*\((\d+)\)$/);
+      const state = NAMES[norm(text(m[2]))];
+      if (!ac || !state) continue;
+      seats.push({ state, ac: ac[1], no: Number(ac[2]), status: /won/i.test(text(m[3])) ? 'won' : 'leading', party: text(m[4]) });
+    }
+    return { ...round, kind: 'bye', seats };
+  }
+  if (/^(?:ResultAc|AcResult)Gen/i.test(to)) {
+    const states = {};
+    const own = partyTable(index);
+    if (own.state && own.parties.length) states[own.state] = own;
+    // A round with several states links one party page per state.
+    const links = [...new Set([...index.matchAll(/href="(partywiseresult-([SU]\d{2})\.htm)"/gi)].map((m) => m[1]))];
+    for (const l of links) {
+      const t = partyTable(await page(`${to}/${l}`));
+      if (t.state && t.parties.length) states[t.state] = t;
+    }
+    return { ...round, kind: 'general', states };
+  }
+  return { ...round, kind: 'other' }; // e.g. a Lok Sabha round: not shown by this layer
 }
 
 const prev = existsSync(outFile) ? (() => { try { return JSON.parse(readFileSync(outFile, 'utf8')); } catch { return null; } })() : null;
@@ -181,14 +266,28 @@ const terms = await part('terms', 'ECI: Terms of the Houses', 'https://www.eci.g
 const general = await part('general', 'ECI: Assembly elections', 'https://www.eci.gov.in/assembly-elections-new', generalPolls, (prev?.polls ?? []).filter((p) => p.kind === 'general' && keep(p)));
 const bye = await part('bye', 'ECI: Bye-elections', 'https://www.eci.gov.in/bye-elections', byePolls, (prev?.polls ?? []).filter((p) => p.kind === 'bye' && keep(p)));
 
+const live = await part('live', 'ECI: Results site (counting)', 'https://results.eci.gov.in/', liveResults, prev?.live ?? null);
+// By-election winners: every round seen so far, newest first (the results site keeps only the current round).
+const byeResults = [...(prev?.byeResults ?? [])];
+if (live?.kind === 'bye') {
+  for (const x of live.seats.filter((x) => x.status === 'won')) {
+    const row = { round: live.folder, title: live.title, date: live.updated?.slice(0, 10) ?? null, state: x.state, ac: x.ac, no: x.no, party: x.party, url: live.url };
+    const i = byeResults.findIndex((y) => y.round === row.round && y.state === row.state && y.no === row.no);
+    if (i >= 0) byeResults[i] = row; else byeResults.push(row);
+  }
+}
+byeResults.sort((a, b) => String(b.date).localeCompare(String(a.date)) || a.state.localeCompare(b.state) || a.no - b.no);
+
 const states = {};
-for (const code of new Set([...Object.keys(terms), ...Object.keys(results.states)])) {
+// Union territories without an assembly (Ladakh, Chandigarh, ...) come in through the Lok Sabha results only.
+for (const code of new Set([...Object.keys(terms), ...Object.keys(results.states), ...Object.keys(results.lokSabha?.states ?? {})])) {
   const r = results.states[code];
   states[code] = {
     termFrom: terms[code]?.termFrom ?? null,
     termTo: terms[code]?.termTo ?? null,
     seats: terms[code]?.seats ?? null,
     last: r ?? null,
+    lokSabha: results.lokSabha?.states?.[code] ?? null,
   };
 }
 
@@ -199,9 +298,13 @@ const data = {
   credit: 'Source: Election Commission of India (eci.gov.in). Party names as ECI writes them.',
   resultsReadOn: results.readOn,
   resultsSourceUrl: results.sourceUrl,
+  lokSabha: results.lokSabha ? { year: results.lokSabha.year, url: results.lokSabha.url } : null,
   sources,
   states,
   polls: [...general, ...bye],
+  /** The results site's current round (general: party totals per state; bye: seats). */
+  live,
+  byeResults,
 };
 writeFileSync(outFile, `${JSON.stringify(data, null, 1)}\n`);
-console.log(`elections: ${Object.keys(states).length} assemblies, ${data.polls.length} polls (${general.length} general, ${bye.length} bye); sources ${sources.map((s) => `${s.id} ${s.ok ? 'ok' : 'FAILED'}`).join(', ')}`);
+console.log(`elections: ${Object.values(states).filter((x) => x.termTo).length} assemblies, ${Object.keys(states).length} states and UTs, ${data.polls.length} polls (${general.length} general, ${bye.length} bye); sources ${sources.map((s) => `${s.id} ${s.ok ? 'ok' : 'FAILED'}`).join(', ')}`);
