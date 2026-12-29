@@ -1,8 +1,8 @@
 {
  "sample": false,
- "generatedAt": "2026-12-28T15:30:00.000Z",
- "checkedAt": "2026-12-28T15:30:00.000Z",
- "forDate": "2026-12-27",
+ "generatedAt": "2026-12-29T16:48:57.177Z",
+ "checkedAt": "2026-12-29T16:48:57.177Z",
+ "forDate": "2026-12-28",
  "complete": false,
  "source": {
   "name": "Vidyut PRAVAH, Ministry of Power, Government of India",
@@ -22,35 +22,7 @@
   "DH"
  ],
  "failed": [
-  "HP",
-  "DL",
-  "AS",
-  "RJ",
-  "CG",
-  "MP",
-  "MH",
-  "TS",
-  "AP",
-  "PY",
-  "UK",
-  "JH",
-  "TN",
-  "PB",
-  "KA",
-  "WB",
-  "TR",
-  "SK",
-  "NL",
-  "MZ",
-  "MN",
-  "ML",
-  "JK",
-  "HR",
-  "GA",
-  "GJ",
-  "CH",
-  "BR",
-  "AR"
+  "AS"
  ],
  "states": [
   {
@@ -62,6 +34,70 @@
    "url": "https://vidyutpravah.in/state-data/uttar-pradesh"
   },
   {
+   "code": "HP",
+   "peakMW": 14,
+   "peakPct": 0.9,
+   "energyMU": 0,
+   "energyPct": 0,
+   "url": "https://vidyutpravah.in/state-data/himachal-pradesh"
+  },
+  {
+   "code": "JK",
+   "peakMW": 0,
+   "peakPct": 0,
+   "energyMU": 5.3,
+   "energyPct": 10.7,
+   "url": "https://vidyutpravah.in/state-data/jammu-kashmir"
+  },
+  {
+   "code": "HR",
+   "peakMW": 0,
+   "peakPct": 0,
+   "energyMU": 12.6,
+   "energyPct": 6.1,
+   "url": "https://vidyutpravah.in/state-data/haryana"
+  },
+  {
+   "code": "MP",
+   "peakMW": 0,
+   "peakPct": 0,
+   "energyMU": 8.9,
+   "energyPct": 3.2,
+   "url": "https://vidyutpravah.in/state-data/madhya-pradesh"
+  },
+  {
+   "code": "JH",
+   "peakMW": 0,
+   "peakPct": 0,
+   "energyMU": 0.8,
+   "energyPct": 2.8,
+   "url": "https://vidyutpravah.in/state-data/jharkhand"
+  },
+  {
+   "code": "MN",
+   "peakMW": 0,
+   "peakPct": 0,
+   "energyMU": 0.1,
+   "energyPct": 2.8,
+   "url": "https://vidyutpravah.in/state-data/manipur"
+  },
+  {
+   "code": "PB",
+   "peakMW": 0,
+   "peakPct": 0,
+   "energyMU": 5.5,
+   "energyPct": 2.5,
+   "url": "https://vidyutpravah.in/state-data/punjab"
+  },
+  {
+   "code": "BR",
+   "peakMW": 0,
+   "peakPct": 0,
+   "energyMU": 0.9,
+   "energyPct": 1,
+   "url": "https://vidyutpravah.in/state-data/bihar"
+  },
+  {
    "code": "OD",
    "peakMW": 0,
    "peakPct": 0,
@@ -70,12 +106,401 @@
    "url": "https://vidyutpravah.in/state-data/Odisha"
   },
   {
+   "code": "UK",
+   "peakMW": 0,
+   "peakPct": 0,
+   "energyMU": 0.1,
+   "energyPct": 0.3,
+   "url": "https://vidyutpravah.in/state-data/uttarakhand"
+  },
+  {
+   "code": "AP",
+   "peakMW": 0,
+   "peakPct": 0,
+   "energyMU": 0,
+   "energyPct": 0,
+   "url": "https://vidyutpravah.in/state-data/andhra-pradesh"
+  },
+  {
+   "code": "AR",
+   "peakMW": 0,
+   "peakPct": 0,
+   "energyMU": 0,
+   "energyPct": 0,
+   "url": "https://vidyutpravah.in/state-data/arunachal-pradesh"
+  },
+  {
+   "code": "CG",
+   "peakMW": 0,
+   "peakPct": 0,
+   "energyMU": 0,
+   "energyPct": 0,
+   "url": "https://vidyutpravah.in/state-data/chhattisgarh"
+  },
+  {
+   "code": "CH",
+   "peakMW": 0,
+   "peakPct": 0,
+   "energyMU": 0,
+   "energyPct": 0,
+   "url": "https://vidyutpravah.in/state-data/chandigarh"
+  },
+  {
+   "code": "DL",
+   "peakMW": 0,
+   "peakPct": 0,
+   "energyMU": 0,
+   "energyPct": 0,
+   "url": "https://vidyutpravah.in/state-data/delhi"
+  },
+  {
+   "code": "GA",
+   "peakMW": 0,
+   "peakPct": 0,
+   "energyMU": 0,
+   "energyPct": 0,
+   "url": "https://vidyutpravah.in/state-data/goa"
+  },
+  {
+   "code": "GJ",
+   "peakMW": 0,
+   "peakPct": 0,
+   "energyMU": 0,
+   "energyPct": 0,
+   "url": "https://vidyutpravah.in/state-data/gujarat"
+  },
+  {
+   "code": "KA",
+   "peakMW": 0,
+   "peakPct": 0,
+   "energyMU": 0,
+   "energyPct": 0,
+   "url": "https://vidyutpravah.in/state-data/karnataka"
+  },
+  {
    "code": "KL",
    "peakMW": 0,
    "peakPct": 0,
    "energyMU": 0,
    "energyPct": 0,
    "url": "https://vidyutpravah.in/state-data/kerala"
+  },
+  {
+   "code": "MH",
+   "peakMW": 0,
+   "peakPct": 0,
+   "energyMU": 0,
+   "energyPct": 0,
+   "url": "https://vidyutpravah.in/state-data/maharashtra"
+  },
+  {
+   "code": "ML",
+   "peakMW": 0,
+   "peakPct": 0,
+   "energyMU": 0,
+   "energyPct": 0,
+   "url": "https://vidyutpravah.in/state-data/meghalaya"
+  },
+  {
+   "code": "MZ",
+   "peakMW": 0,
+   "peakPct": 0,
+   "energyMU": 0,
+   "energyPct": 0,
+   "url": "https://vidyutpravah.in/state-data/mizoram"
+  },
+  {
+   "code": "NL",
+   "peakMW": 0,
+   "peakPct": 0,
+   "energyMU": 0,
+   "energyPct": 0,
+   "url": "https://vidyutpravah.in/state-data/nagaland"
+  },
+  {
+   "code": "PY",
+   "peakMW": 0,
+   "peakPct": 0,
+   "energyMU": 0,
+   "energyPct": 0,
+   "url": "https://vidyutpravah.in/state-data/puducherry"
+  },
+  {
+   "code": "RJ",
+   "peakMW": 0,
+   "peakPct": 0,
+   "energyMU": 0,
+   "energyPct": 0,
+   "url": "https://vidyutpravah.in/state-data/rajasthan"
+  },
+  {
+   "code": "SK",
+   "peakMW": 0,
+   "peakPct": 0,
+   "energyMU": 0,
+   "energyPct": 0,
+   "url": "https://vidyutpravah.in/state-data/sikkim"
+  },
+  {
+   "code": "TN",
+   "peakMW": 0,
+   "peakPct": 0,
+   "energyMU": 0,
+   "energyPct": 0,
+   "url": "https://vidyutpravah.in/state-data/tamil-nadu"
+  },
+  {
+   "code": "TR",
+   "peakMW": 0,
+   "peakPct": 0,
+   "energyMU": 0,
+   "energyPct": 0,
+   "url": "https://vidyutpravah.in/state-data/tripura"
+  },
+  {
+   "code": "TS",
+   "peakMW": 0,
+   "peakPct": 0,
+   "energyMU": 0,
+   "energyPct": 0,
+   "url": "https://vidyutpravah.in/state-data/telangana"
+  },
+  {
+   "code": "WB",
+   "peakMW": 0,
+   "peakPct": 0,
+   "energyMU": 0,
+   "energyPct": 0,
+   "url": "https://vidyutpravah.in/state-data/west-bengal"
   }
- ]
+ ],
+ "history": [
+  {
+   "d": "2026-12-28",
+   "india": [
+    943,
+    0.5,
+    45,
+    1
+   ],
+   "s": {
+    "UP": [
+     850,
+     3.7,
+     9.8,
+     2
+    ],
+    "HP": [
+     14,
+     0.9,
+     0,
+     0
+    ],
+    "JK": [
+     0,
+     0,
+     5.3,
+     10.7
+    ],
+    "HR": [
+     0,
+     0,
+     12.6,
+     6.1
+    ],
+    "MP": [
+     0,
+     0,
+     8.9,
+     3.2
+    ],
+    "JH": [
+     0,
+     0,
+     0.8,
+     2.8
+    ],
+    "MN": [
+     0,
+     0,
+     0.1,
+     2.8
+    ],
+    "PB": [
+     0,
+     0,
+     5.5,
+     2.5
+    ],
+    "BR": [
+     0,
+     0,
+     0.9,
+     1
+    ],
+    "OD": [
+     0,
+     0,
+     1,
+     0.9
+    ],
+    "UK": [
+     0,
+     0,
+     0.1,
+     0.3
+    ],
+    "AP": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "AR": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "CG": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "CH": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "DL": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "GA": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "GJ": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "KA": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "KL": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "MH": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "ML": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "MZ": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "NL": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "PY": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "RJ": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "SK": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "TN": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "TR": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "TS": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "WB": [
+     0,
+     0,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "d": "2026-12-27",
+   "india": [
+    943,
+    0.5,
+    45,
+    1
+   ],
+   "s": {
+    "UP": [
+     850,
+     3.7,
+     9.8,
+     2
+    ],
+    "OD": [
+     0,
+     0,
+     1,
+     0.9
+    ],
+    "KL": [
+     0,
+     0,
+     0,
+     0
+    ]
+   }
+  }
+ ],
+ "sameAsDayBefore": true
 }

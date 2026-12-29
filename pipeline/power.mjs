@@ -23,6 +23,15 @@
 //      except which day "yesterday" is (the page's own date minus one day).
 //   4. A state whose page cannot be read keeps last run's figures only if they are for the same day;
 //      otherwise it is left out (shown as "no data"). If the home page fails, the old file is kept.
+//   5. Keeps the last 30 days in `history` (newest first): each day's All India and state figures,
+//      as [peak MW, peak %, energy MU, energy %]. A day the job could not read is simply missing.
+//      The site has no other way to get past days: Vidyut PRAVAH shows only yesterday.
+//   6. Marks `sameAsDayBefore` when every figure (All India and each state read on both days) is
+//      exactly the same as the day before: the source may not have updated, and the site says so.
+//
+// Where it runs: Vidyut PRAVAH refuses requests from outside India, so GitHub's servers cannot
+// read it. pipeline/power-local.mjs runs this job on the owner's computer (in India) every day
+// and saves power.json on the `power-data` branch; the workflow takes it from there.
 // Uses only Node 20+ built-ins: no packages.
 
 import { readFileSync, writeFileSync, existsSync } from 'node:fs';
@@ -32,6 +41,7 @@ const USER_AGENT = 'IndiaMonitor-power/0.1 (free non-commercial site; +https://g
 const BASE = 'https://vidyutpravah.in';
 const GAP_MS = 4000;
 const RETRY_HOURS = 3;
+const HISTORY_DAYS = 30;
 
 /** Vidyut PRAVAH page slug → the map's state code. Andaman & Nicobar, Lakshadweep, Ladakh and
  *  Dadra & Nagar Haveli and Daman & Diu have no page. "jammu-kashmir" is shown on Jammu and Kashmir only. */
@@ -129,6 +139,32 @@ function parseIndia(html) {
 
 // ---------- main
 
+const row = (f) => [f.peakMW, f.peakPct, f.energyMU, f.energyPct];
+
+/** The last HISTORY_DAYS days, newest first, with today's read in place of any earlier one. */
+function history(old, forDate, india, states) {
+  let past = [];
+  if (old && !old.sample) {
+    past = Array.isArray(old.history) ? old.history
+      // files written before history existed: their own day is the first entry
+      : old.forDate ? [{ d: old.forDate, india: row(old.india), s: Object.fromEntries(old.states.map((x) => [x.code, row(x)])) }] : [];
+  }
+  const oldest = new Date(Date.parse(`${forDate}T00:00:00Z`) - (HISTORY_DAYS - 1) * 86400000).toISOString().slice(0, 10);
+  const today = { d: forDate, india: row(india), s: Object.fromEntries(states.map((x) => [x.code, row(x)])) };
+  return [today, ...past.filter((h) => h.d !== forDate && h.d >= oldest && h.d < forDate)]
+    .sort((a, b) => b.d.localeCompare(a.d))
+    .slice(0, HISTORY_DAYS);
+}
+
+/** True when the newest day's figures equal the day before's (All India and every state on both days). */
+function sameAsDayBefore(hist) {
+  const [a, b] = hist;
+  if (!a || !b || b.d !== dayBefore(a.d)) return false;
+  const eq = (x, y) => x && y && x.every((v, i) => v === y[i]);
+  const common = Object.keys(a.s).filter((c) => b.s[c]);
+  return eq(a.india, b.india) && common.length > 0 && common.every((c) => eq(a.s[c], b.s[c]));
+}
+
 function readOld() {
   try {
     return JSON.parse(readFileSync(outFile, 'utf8'));
@@ -185,9 +221,12 @@ async function main() {
     noPage: ['AN', 'LD', 'LA', 'DH'],
     failed,
     states: states.sort((a, b) => b.peakPct - a.peakPct || b.energyPct - a.energyPct || a.code.localeCompare(b.code)),
+    history: history(old, forDate, india, states),
   };
+  out.sameAsDayBefore = sameAsDayBefore(out.history);
   writeFileSync(outFile, JSON.stringify(out, null, 1) + '\n');
   const short = states.filter((s) => s.peakMW > 0 || s.energyMU > 0).length;
+  if (out.sameAsDayBefore) console.warn(`every figure is the same as for ${dayBefore(forDate)}: the source may not have updated`);
   console.log(`power.json: ${states.length} states for ${forDate}, ${short} with a shortage; All India peak ${india.peakMW} MW (${india.peakPct} %)${failed.length ? `; not read: ${failed.join(', ')}` : ''}`);
 }
 

@@ -4,7 +4,7 @@ Which sources the Power cuts layer may use, and why. Every source's terms were r
 
 The layer shows **electricity shortage by state**, as the states themselves report it: how much demand could not be met at peak demand (MW) and over the whole day (MU, million units). It does not show individual local power cuts, because no official source publishes those for all of India. We never say *why* there was a shortage.
 
-> **On hold since 29 December 2026.** Vidyut PRAVAH refuses requests from outside India (details at the end), and none of the other sources below is usable, so the layer is back to "Soon". The code stays in place.
+> **Since 29 December 2026 the job runs on the owner's computer in India**, every day, because Vidyut PRAVAH refuses requests from outside India (details and setup at the end). It was on hold for a few hours the same day.
 
 Last checked: 28 December 2026. Pages were read in a normal browser (the Grid-India and data.gov.in sites are script-only apps, and data.gov.in refuses simple page readers with HTTP 403). Nothing has been downloaded yet for the site.
 
@@ -52,10 +52,39 @@ Not used for the map. It could later give a "year-ago" context line if the owner
 - States with 0 shortage are shown as "No shortage reported"; states without a page are left unshaded with "No data".
 - If India Monitor ever becomes a business, ask the Ministry of Power before going on.
 
-## On hold (29 December 2026): Vidyut PRAVAH refuses requests from outside India
+## 29 December 2026: Vidyut PRAVAH refuses requests from outside India
 
 - The daily job runs on GitHub's servers, which are outside India. From there, every run since the layer went live failed on its first request (the home page) after about one second with `fetch failed`. No figures were written, so the site kept the starter file from the test read (3 states, 27 Dec 2026).
 - One test request with the same code from a computer in India worked (HTTP 200, full page), so the page and its certificate are fine: the site turns away requests from outside India.
 - We never get around a block (no proxies, no servers placed in India just to get past it), so the owner chose to put the layer back to "Soon" and keep the code. The workflow step that ran `pipeline/power.mjs` was removed; the script, the layer code and the starter `power.json` stay.
 - Grid-India still needs written consent, and CEA's open monthly data still ends in January 2024, so there is no other source to switch to.
-- The layer can come back if Vidyut PRAVAH opens to requests from outside India, if Grid-India gives written consent, or if CEA publishes newer open data.
+- The layer was on hold for a few hours. The owner then chose the same answer as for the health layer (IDSP also refuses servers abroad): run the job on the owner's own computer in India. Its requests are ordinary visits from India, the same as a person opening the page, so nothing is got around: no proxy, no rented server, no disguise. The User-Agent still names the project.
+- A request to Grid-India for written consent is drafted in `docs/grid-india-consent-request.md`, for the owner to send.
+
+### The 4 places with no figures (checked 29 December 2026)
+
+Vidyut PRAVAH's home page map names Andaman & Nicobar, Lakshadweep, Dadra & Nagar Haveli and Daman & Diu but does not link them. Their pages (`/state-data/andaman-nicobar`, `lakshadweep`, `dadra-nagar-haveli`, and `ladakh`) open, but carry only the line that the figures are "provided by" the place, with no figures; `daman-diu` did not answer. One request each, once. So they stay "no data" on the map.
+
+## Daily update on the owner's computer
+
+`pipeline/power-local.mjs` runs `power.mjs` in its own clone of the repository and saves `power.json` as a new commit on the **`power-data`** branch (a normal push, never forced; only this job writes that branch). The "Update data" workflow takes `power.json` from `power-data` on every run, so the site has it within 30 minutes. Each read is the home page and 32 state pages, 4 seconds apart (about 2–3 minutes). The task starts it several times a day; `power.mjs` stops at once when the file already has every state for yesterday, and nothing is pushed when the file did not change. If the computer is off, the run happens the next time it is on; the site fades figures more than 2 days old and says so. The file keeps the last 30 days (`history`), which the map card and the state page draw as bars; a day the computer was off is a gap. A log is kept in `pipeline/.cache/power-local.log` in that clone.
+
+Setup (once, in PowerShell):
+
+```powershell
+git clone --depth 1 https://github.com/dramaticlove8/india-monitor.git "$env:USERPROFILE\india-monitor-power"
+New-Item -ItemType File "$env:USERPROFILE\india-monitor-power\.power-local"
+node "$env:USERPROFILE\india-monitor-power\pipeline\power-local.mjs" --dry-run
+```
+
+The daily task (from 09:00, every 3 hours until 21:00, or as soon as the computer is on after that):
+
+```powershell
+$a = New-ScheduledTaskAction -Execute (Get-Command node).Source -Argument "`"$env:USERPROFILE\india-monitor-power\pipeline\power-local.mjs`""
+$t = New-ScheduledTaskTrigger -Daily -At 09:00
+$t.Repetition = (New-ScheduledTaskTrigger -Once -At 09:00 -RepetitionInterval (New-TimeSpan -Hours 3) -RepetitionDuration (New-TimeSpan -Hours 12)).Repetition
+$s = New-ScheduledTaskSettingsSet -StartWhenAvailable -RunOnlyIfNetworkAvailable -ExecutionTimeLimit (New-TimeSpan -Minutes 30)
+Register-ScheduledTask -TaskName "India Monitor power cuts update" -Action $a -Trigger $t -Settings $s
+```
+
+To stop it: `Unregister-ScheduledTask -TaskName "India Monitor power cuts update"`. To run it now: `Start-ScheduledTask -TaskName "India Monitor power cuts update"`. The push uses the computer's own GitHub sign-in (Git Credential Manager); no key is written anywhere.

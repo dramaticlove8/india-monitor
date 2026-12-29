@@ -106,13 +106,20 @@ Follows the build plan in the project draft. Tick items as they are done.
   - [x] Permission request drafts for 8 states: `docs/government-permission-requests.md`
   - [ ] Owner sends the permission emails; add each state that says yes (Madhya Pradesh has an English RSS feed; Punjab has a clean list)
   - [ ] PIB only if PIB allows automated reading
-- [ ] Power cuts layer (on hold since 29 Dec 2026, back to "Soon": Vidyut PRAVAH refuses requests from outside India, where the daily job runs; code kept)
+- [ ] Power cuts layer (Vidyut PRAVAH refuses requests from outside India, so since 29 Dec 2026 the job runs daily on the owner's computer, like the health layer)
   - [x] Sources checked (`docs/power-cut-sources.md`): Grid-India needs written consent (even for links); CEA monthly data on data.gov.in (GODL) ends Jan 2024; Vidyut PRAVAH (Ministry of Power) chosen with the owner's OK (28 Dec 2026)
-  - [x] Job `pipeline/power.mjs` → `power.json`, once a day (skips when fresh, 4 s between pages), workflow step with continue-on-error (step removed 29 Dec 2026 while on hold)
+  - [x] Job `pipeline/power.mjs` → `power.json`, once a day (skips when fresh, 4 s between pages), workflow step with continue-on-error (GitHub step removed 29 Dec 2026)
   - [x] Map layer: yellow dot screens by peak shortage %, badges in free room, tap card, key with All India figures and biggest shortages, credit, English and Hindi
   - [x] First live runs checked (29 Dec 2026): every run failed with `fetch failed` on the first request from GitHub; the same request from India worked, so the site refuses requests from outside India
-  - [ ] Back on only with a usable source: Vidyut PRAVAH open to requests from outside India, Grid-India's written consent, or newer open CEA data
-  - [ ] Later: ask Grid-India for written consent to use its daily PSP report (more detail, its own figures)
+  - [x] Daily run on the owner's computer: `pipeline/power-local.mjs` → `power-data` branch; the workflow takes `power.json` from there (setup in `docs/power-cut-sources.md`)
+  - [ ] Owner sets up the clone and the daily scheduled task; first push to `power-data` checked on the site
+  - [x] Last 30 days kept in `power.json` (`history`): bars in the tap card, the key (All India) and the state page; missing days shown as gaps
+  - [x] Figures more than 2 days old are faded and marked "Old"
+  - [x] Shade by shortage at peak or energy over the day (switch in the key)
+  - [x] State page panel: the state's figures, last 30 days, power cuts in the news, button to the map
+  - [x] Power cuts in the news: stories from our news sources that mention power cuts in the state, in the card and the state panel
+  - [x] The 4 places with no figures checked: their pages exist but carry no figures
+  - [ ] Owner emails Grid-India for written consent (draft: `docs/grid-india-consent-request.md`)
 - [x] Oil & gas fields layer (was "Oil & gas"; done 29 Dec 2026, optional extras below)
   - [x] Sources checked (`docs/oil-gas-sources.md`): OpenStreetMap too thin for platforms; ONGC does not allow reuse; GEM's tracker (CC BY 4.0) chosen for named fields
   - [x] `npm run oilgas` makes `oil-gas.json` from GEM's March 2026 release: 27 fields (17 offshore, 10 onshore)

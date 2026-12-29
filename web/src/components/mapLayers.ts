@@ -133,9 +133,9 @@ export const MAP_LAYERS: MapLayer[] = [
   { id: 'ports', group: 'infrastructure', ready: true, colour: '#2dd4bf',
     name: { en: 'Ports', hi: 'बंदरगाह' },
     about: { en: 'Major and other seaports (fixed places, not ships)', hi: 'बड़े और अन्य बंदरगाह (स्थायी जगहें, जहाज़ नहीं)' } },
-  { id: 'power', group: 'infrastructure', ready: false, colour: '#fde047',
+  { id: 'power', group: 'infrastructure', ready: true, colour: '#fde047',
     name: { en: 'Power cuts', hi: 'बिजली कटौती' },
-    about: { en: 'Electricity shortage by state (on hold: the source cannot be read)', hi: 'Electricity shortage by state (on hold: the source cannot be read)' } },
+    about: { en: 'Electricity shortage by state, yesterday and the last 30 days', hi: 'Electricity shortage by state, yesterday and the last 30 days' } },
   { id: 'internet', group: 'infrastructure', ready: true, colour: '#e879f9',
     name: { en: 'Internet', hi: 'Internet' },
     about: { en: 'Internet shutdowns, outages and traffic, last 7 days; history since 2012', hi: 'Internet shutdowns, outages and traffic, last 7 days; history since 2012' } },
@@ -162,6 +162,16 @@ const areaOrder: string[] = AREA_LAYERS.filter((id) => layerOn[id]);
 export function areaOwner(): string | null {
   for (let i = areaOrder.length - 1; i >= 0; i--) if (layerOn[areaOrder[i]]) return areaOrder[i];
   return null;
+}
+
+/** Switches a layer on from outside the Layers panel (e.g. a state page button); an area layer
+ *  then colours the areas, as if switched on last in the panel. (power cuts layer) */
+export function switchLayerOn(id: string): void {
+  layerOn[id] = true;
+  if (!AREA_LAYERS.includes(id)) return;
+  const at = areaOrder.indexOf(id);
+  if (at >= 0) areaOrder.splice(at, 1);
+  areaOrder.push(id);
 }
 
 /** More layers than this on: the panel says the map may be crowded. */

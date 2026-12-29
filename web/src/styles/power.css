@@ -72,3 +72,53 @@
 .pw-figs b { color: var(--m-text); }
 .pw-card-note { font-size: 0.76rem; color: #b5b5b5; }
 .pw-card-src { font-size: 0.72rem; color: var(--m-muted); margin-top: 0.35rem; }
+.pw-old-note { color: #fca5a5; font-weight: 600; font-size: 0.78rem; }
+
+/* Old figures (more than 2 days): faded on the map, so nobody reads them as today's */
+.pw-old .pw-shapes, .pw-old .pw-badges { opacity: 0.45; }
+
+/* Measure switch in the key: shortage at peak / energy over the day */
+.livemap__pwmeasure { flex-basis: 100%; display: flex; flex-wrap: wrap; align-items: center; gap: 0.3rem 0.4rem; }
+.livemap__pwmeasure button {
+  min-height: 28px; padding: 0.15rem 0.6rem; font: inherit; color: var(--m-text); background: transparent;
+  border: 1px solid var(--m-line); border-radius: 999px; cursor: pointer;
+}
+.livemap__pwmeasure button[aria-pressed="true"] { background: var(--pw, #fde047); border-color: var(--pw, #fde047); color: var(--pw-ink, #1a1500); font-weight: 700; }
+.livemap__pwmeasure button:focus-visible { outline: 2px solid var(--pw, #fde047); outline-offset: 2px; }
+.livemap__pwkey { flex-basis: 100%; }
+
+/* Last 30 days: one bar a day, gaps where there are no figures */
+.pw-tr { display: grid; gap: 0.2rem; margin: 0.35rem 0; }
+.pw-tr__svg { display: block; max-width: 100%; height: auto; overflow: visible; }
+.pw-tr__bar { fill: rgb(253 224 71 / 30%); }
+.pw-tr__bar--high { fill: #fde047; }
+.pw-tr__bar--mid { fill: rgb(253 224 71 / 70%); }
+.pw-tr__bar--low, .pw-tr__bar--energy { fill: rgb(253 224 71 / 45%); }
+.pw-tr__bar--none { fill: #6b6b6b; }
+.pw-tr__gap { fill: none; stroke: #6b6b6b; stroke-width: 0.6; stroke-dasharray: 1 1; }
+.pw-tr__txt { margin: 0; font-size: 0.76rem; color: #b5b5b5; }
+
+/* Power cuts in the news */
+.pw-news { margin: 0.45rem 0; font-size: 0.8rem; }
+.pw-news ul { list-style: none; margin: 0.2rem 0 0; padding: 0; display: grid; gap: 0.35rem; }
+.pw-news a { color: var(--pw, #fde047); text-decoration: none; }
+.pw-news a:hover { text-decoration: underline; }
+.pw-news li span { display: block; font-size: 0.72rem; color: #b5b5b5; }
+.pw-news__note { margin: 0.25rem 0 0; font-size: 0.72rem; color: #b5b5b5; }
+
+/* State page panel: on the page (theme colours), not in the dark map box */
+.pw-sd { --pw-txt: #fde047; --pw-dim: var(--muted, #b5b5b5); display: grid; gap: 0.3rem; }
+:root[data-theme="light"] .pw-sd { --pw-txt: #854d0e; }
+.pw-sd p { margin: 0; }
+.pw-sd__day { display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem; font-size: 0.85rem; }
+.pw-sd .pw-chip { border-color: var(--pw-txt); color: var(--pw-txt); }
+.pw-sd .pw-chip--high { background: #fde047; border-color: #fde047; color: #1a1500; }
+.pw-sd .pw-figs dt { color: var(--pw-dim); }
+.pw-sd .pw-figs b { color: inherit; }
+.pw-sd .pw-tr__txt, .pw-sd .pw-news li span, .pw-sd .pw-news__note { color: var(--pw-dim); }
+.pw-sd .pw-news a { color: var(--pw-txt); }
+:root[data-theme="light"] .pw-sd .pw-tr__bar--high { fill: #ca8a04; }
+:root[data-theme="light"] .pw-sd .pw-tr__bar--mid { fill: #eab308; }
+:root[data-theme="light"] .pw-sd .pw-tr__bar--low, :root[data-theme="light"] .pw-sd .pw-tr__bar--energy { fill: #fde68a; }
+.pw-sd--old .pw-figs, .pw-sd--old .pw-tr { opacity: 0.6; }
+:root[data-theme="light"] .pw-sd .pw-old-note { color: #b91c1c; }

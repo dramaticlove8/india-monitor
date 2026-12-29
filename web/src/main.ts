@@ -4,7 +4,7 @@ import { setTheme, store } from './app/store';
 import { footer } from './components/footer';
 import { indiaMap } from './components/indiaMap';
 import { focusStateOnNextMap, mountLiveMap } from './components/liveMap';
-import { layerOn } from './components/mapLayers';
+import { layerOn, switchLayerOn } from './components/mapLayers'; // switchLayerOn: power cuts layer
 import { fillStatusBar } from './components/statusBar';
 import { fillWarningsPanel } from './components/warningsPanel';
 import { fillStateDash } from './components/stateDash';
@@ -24,6 +24,7 @@ import { fillRoadsStateDash, findRoadOnMap } from './components/roadsLayer'; // 
 import { fillFiresStateDash, fillFiresToday } from './components/firesPanels'; // fires panels: state pages, home "Fires today"
 import { fillGovSearch, fillGovStateDash } from './components/governmentLayer'; // government updates: state page panel, search results
 import { fillFloodsStateDash } from './components/floodsLayer'; // floods panel on state pages
+import { fillPowerCutsStateDash } from './components/powerCutsLayer'; // power cuts panel on state pages
 import { topBar } from './components/topBar';
 import { loadData } from './data/load';
 import { esc } from './lib/html';
@@ -82,6 +83,7 @@ function render(): void {
   fillRoadsStateDash(root, lang); // roads and highways panel on state pages
   fillFiresStateDash(root, lang); // fires panel on state pages
   fillNetStateDash(root, lang); // internet panel on state pages
+  fillPowerCutsStateDash(root, lang, data.stories, !!data.storiesSample); // power cuts panel on state pages
   fillFiresToday(root, lang); // fires: home "Fires today" panel
   fillGovStateDash(root); // government updates panel on state pages
   if (route.name === 'search') fillGovSearch(root, route.query); // government updates in search results
@@ -165,6 +167,13 @@ root.addEventListener('click', (e) => {
   if (showRoads) {
     layerOn.roads = true;
     if (showRoads.dataset.roadQ) findRoadOnMap(showRoads.dataset.roadQ);
+    if (parseRoute().name === 'home') render();
+    else go('/');
+    setTimeout(() => root.querySelector('#india-map')?.scrollIntoView({ behavior: 'smooth', block: 'start' }), 80);
+  }
+  // power cuts layer: the state page panel's button opens the map with the layer on
+  if (target.closest('[data-action="show-power"]')) {
+    switchLayerOn('power');
     if (parseRoute().name === 'home') render();
     else go('/');
     setTimeout(() => root.querySelector('#india-map')?.scrollIntoView({ behavior: 'smooth', block: 'start' }), 80);

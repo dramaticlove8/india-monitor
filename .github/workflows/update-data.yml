@@ -21,8 +21,9 @@
 #   - Government updates (state press release lists: Tripura, Meghalaya): every 3 hours
 #     (one page per source). Tripura refuses servers outside India, so its rows can also come from
 #     the government-data branch (written by the owner's computer). Terms: docs/government-sources.md
-#   - Power cuts: on hold since 29 Dec 2026. Vidyut PRAVAH refuses requests from GitHub's
-#     machines (outside India), so pipeline/power.mjs is not run. Terms: docs/power-cut-sources.md
+#   - Power cuts (Vidyut PRAVAH): not read here. Vidyut PRAVAH refuses requests from outside India,
+#     so the owner's computer runs pipeline/power-local.mjs daily and saves power.json on the
+#     power-data branch; this workflow only takes it from there. Terms: docs/power-cut-sources.md
 #   - Fuel and food prices (PPAC petrol/diesel PDF; Agmarknet mandi prices on data.gov.in):
 #     at most every 6 hours (the script skips the run otherwise). The mandi prices come from the
 #     farming step's shared rows (pipeline/.cache/mandi-records.json); DATA_GOV_IN_KEY is used only
@@ -223,6 +224,19 @@ jobs:
           # the weekly run on the owner's computer may have stopped (computer off, GitHub sign-in expired):
           # say so on this run's page once the file is more than 14 days old
           node -e 'const u=JSON.parse(require("fs").readFileSync("web/public/data/health.json","utf8")).updated; const d=(Date.now()-Date.parse(u))/864e5; if(d>14) console.log("::warning title=Health data is old::health.json was last updated "+u+" ("+Math.floor(d)+" days ago). Check the weekly task \"India Monitor health update\" on the owner computer (pipeline/health-local.mjs).")' 2>/dev/null || true
+
+      # power cuts layer: power.json comes from the power-data branch, which the owner's computer
+      # updates every day (pipeline/power-local.mjs). Vidyut PRAVAH refuses servers outside India
+      # ("fetch failed" from GitHub), so no power step runs here. Without the branch, the
+      # repository's own file stays (the site then says the figures are old).
+      - name: Take the latest power cuts data
+        run: |
+          # a named ref, not FETCH_HEAD: the steps after this one still read the data branch from FETCH_HEAD
+          if git fetch --depth 1 --no-write-fetch-head origin +power-data:refs/remotes/origin/power-data 2>/dev/null \
+            && git show origin/power-data:power.json > /tmp/power.json 2>/dev/null; then
+            cp /tmp/power.json web/public/data/power.json
+            echo "Took power.json from the power-data branch"
+          fi
 
       # Floods layer: start from the last saved file, so a failed update keeps the last cyclones and alerts
       # (the site hides ended alerts and marks data older than 2 hours as old).

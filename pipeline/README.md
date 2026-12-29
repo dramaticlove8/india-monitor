@@ -298,7 +298,7 @@ Test on a saved answer (no token needed): `node pipeline/port-visits.mjs --offli
 
 Yesterday's electricity shortage in each state → `web/public/data/power.json`. Source and why: [docs/power-cut-sources.md](../docs/power-cut-sources.md).
 
-**On hold since 29 Dec 2026:** not run by the workflow, because Vidyut PRAVAH refuses requests from outside India (GitHub's servers get `fetch failed`).
+Not run by the workflow: Vidyut PRAVAH refuses requests from outside India (GitHub's servers get `fetch failed`). It runs daily on the owner's computer through `power-local.mjs` (below). It keeps the last 30 days in `history`.
 
 ```powershell
 node pipeline/power.mjs
@@ -312,6 +312,10 @@ node pipeline/power.mjs
 Runs on every workflow run but does real work once a day. Grid-India's daily PSP report is not used: its website policy needs written consent first.
 
 Test on saved pages (`home.html` and `<slug>.html`, for example `uttar-pradesh.html`): `node pipeline/power.mjs --offline C:\path\to\pages --out C:\path\to\copy.json`
+
+## power-local.mjs
+
+The daily power cuts update on the owner's computer, in its own clone (marked by a `.power-local` file; without it the job does nothing). It resets that clone to `origin/main`, starts from the last `power.json` on the `power-data` branch, runs `power.mjs`, and pushes the new file as one commit on `power-data` (never forced; nothing is pushed when the file did not change). The workflow reads `power.json` from there. Setup and the scheduled task: [docs/power-cut-sources.md](../docs/power-cut-sources.md#daily-update-on-the-owners-computer).
 
 ## methane.mjs
 

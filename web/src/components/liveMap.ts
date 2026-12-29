@@ -746,7 +746,7 @@ export async function mountLiveMap(
     openPop: (html, el) => { hideTip(); clearActive(); pop.innerHTML = html; pop.hidden = false; pop.querySelector<HTMLButtonElement>('.pop__close')!.focus(); el?.classList.add('is-active'); },
   }); // roads and highways layer
   // ---- power cuts layer (powerCutsLayer.ts): states shaded by yesterday's shortage, badges where there is room
-  const power = createPowerLayer({ section, svgEl, features, path, lang, redraw: () => scheduleUpdate(), openPop: (html, el) => { hideTip(); clearActive(); pop.innerHTML = html; pop.hidden = false; pop.querySelector<HTMLButtonElement>('.pop__close')!.focus(); el?.classList.add('is-active'); } }); // power cuts layer
+  const power = createPowerLayer({ section, svgEl, features, path, lang, stories: data.stories, storiesSample: !!data.storiesSample, redraw: () => scheduleUpdate(), openPop: (html, el) => { hideTip(); clearActive(); pop.innerHTML = html; pop.hidden = false; pop.querySelector<HTMLButtonElement>('.pop__close')!.focus(); el?.classList.add('is-active'); } }); // power cuts layer
 
   // ---- fuel and food prices (pricesLayer.ts): a price tag at each metro city
   const prices = createPricesLayer({ section, svgEl, project, lang, stories: data.storiesSample ? [] : data.stories, redraw: () => scheduleUpdate() }); // prices layer

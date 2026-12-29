@@ -231,15 +231,15 @@ const PAGES: Record<string, Info> = {
             url: 'https://vidyutpravah.in/',
             terms: 'https://vidyutpravah.in/',
             what: {
-              en: 'Chosen for the Power cuts layer: yesterday’s electricity shortage in each state, at peak demand (MW) and over the day (MU), as the states report it. Not used for now: the site refuses requests from outside India, and our daily job runs on servers outside India. We do not try to get around that, so the layer is on hold.',
-              hi: 'Chosen for the Power cuts layer: yesterday’s electricity shortage in each state, at peak demand (MW) and over the day (MU), as the states report it. Not used for now: the site refuses requests from outside India, and our daily job runs on servers outside India. We do not try to get around that, so the layer is on hold.',
+              en: 'Yesterday’s electricity shortage in each state, at peak demand (MW) and over the day (MU), as the states report it; the last 30 days are kept. Read once a day from the owner’s computer in India, because the site refuses requests from outside India (an ordinary visit from India, not a way around a block). The site’s own terms are a disclaimer: for information only, no guarantee.',
+              hi: 'Yesterday’s electricity shortage in each state, at peak demand (MW) and over the day (MU), as the states report it; the last 30 days are kept. Read once a day from the owner’s computer in India, because the site refuses requests from outside India (an ordinary visit from India, not a way around a block). The site’s own terms are a disclaimer: for information only, no guarantee.',
             },
           },
         ],
         paragraphs: [
           {
-            en: 'No other source is usable either. Grid-India’s daily power supply reports are not used or linked, because its website policy needs written consent first. The Central Electricity Authority’s monthly figures on data.gov.in end in January 2024, so they are too old for this map.',
-            hi: 'No other source is usable either. Grid-India’s daily power supply reports are not used or linked, because its website policy needs written consent first. The Central Electricity Authority’s monthly figures on data.gov.in end in January 2024, so they are too old for this map.',
+            en: 'Grid-India’s daily power supply reports are not used or linked, because its website policy needs written consent first. The Central Electricity Authority’s monthly figures on data.gov.in end in January 2024, so they are too old for this map.',
+            hi: 'Grid-India’s daily power supply reports are not used or linked, because its website policy needs written consent first. The Central Electricity Authority’s monthly figures on data.gov.in end in January 2024, so they are too old for this map.',
           },
         ],
       },
