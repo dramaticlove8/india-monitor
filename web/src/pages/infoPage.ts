@@ -503,6 +503,16 @@ const PAGES: Record<string, Info> = {
               hi: 'तेल और गैस पाइपलाइन परत: भारत की कच्चे तेल और LPG पाइपलाइन (चालू और निर्माणाधीन), Global Oil Infrastructure Tracker (जून 2026) से (CC BY 4.0)। नक़्शे पर रास्ते, लाइव बहाव नहीं।',
             },
           },
+          // oil & gas pipelines layer: refineries (MoPNG tables on data.gov.in, GODL credit)
+          {
+            name: 'Ministry of Petroleum and Natural Gas (refining capacity, data.gov.in)',
+            url: 'https://www.data.gov.in/',
+            terms: 'https://www.data.gov.in/Godl',
+            what: {
+              en: 'Oil & gas pipelines layer: India’s oil refineries, with company, year commissioned and capacity as on 1 April from 2009 to 2021. Credit: Ministry of Petroleum and Natural Gas, Petroleum Refining Capacity in India (PNG Statistics 2020-21, Table 3.1, and the earlier tables for 2009-2015, 2011-2017 and 2014-2020), Open Government Data Platform India, https://www.data.gov.in. Published under the Government Open Data License – India: https://www.data.gov.in/Godl. Positions from Global Energy Monitor’s Global Chemicals Tracker (CC BY 4.0), Wikidata (CC0) or the refinery’s town (GeoNames, CC BY 4.0), marked exact or approximate. Which crude oil pipelines end at a refinery is worked out by India Monitor from Global Energy Monitor’s place names. The ministry and data.gov.in do not endorse India Monitor.',
+              hi: 'Oil & gas pipelines layer: India’s oil refineries, with company, year commissioned and capacity as on 1 April from 2009 to 2021. Credit: Ministry of Petroleum and Natural Gas, Petroleum Refining Capacity in India (PNG Statistics 2020-21, Table 3.1, and the earlier tables for 2009-2015, 2011-2017 and 2014-2020), Open Government Data Platform India, https://www.data.gov.in. Published under the Government Open Data License – India: https://www.data.gov.in/Godl. Positions from Global Energy Monitor’s Global Chemicals Tracker (CC BY 4.0), Wikidata (CC0) or the refinery’s town (GeoNames, CC BY 4.0), marked exact or approximate. Which crude oil pipelines end at a refinery is worked out by India Monitor from Global Energy Monitor’s place names. The ministry and data.gov.in do not endorse India Monitor.',
+            },
+          },
           // heavy industry layer
           {
             name: 'Global Energy Monitor (steel)',
