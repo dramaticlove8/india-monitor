@@ -43,6 +43,12 @@ export interface Road {
   km: number;
   /** State codes the line passes through. */
   states: string[];
+  /** Km in each state, same order as states (0 = under a km). */
+  stateKm?: number[];
+  /** Mapped in this many separate stretches (pieces more than about 10 km apart). */
+  stretches?: number;
+  /** Toll plazas mapped on this road. */
+  tolls?: number;
   /** Each line: [x0, y0, dx1, dy1, ...] in grid steps (x = lon/grid, y = lat/grid). */
   lines: number[][];
 }
@@ -63,16 +69,30 @@ interface Boxes {
 }
 
 /** The kinds shown in the key, each also a switch. */
-type Cls = 'ex' | 'nh' | 'spur' | 'uc';
-const CLASSES: Cls[] = ['ex', 'nh', 'spur', 'uc'];
-const clsOf = (r: Road): Cls => (r.kind === 'uc' ? 'uc' : r.kind === 'ex' ? 'ex' : r.tier === 1 ? 'nh' : 'spur');
+type Cls = 'ex' | 'nh' | 'spur' | 'uc' | 'toll';
+const CLASSES: Cls[] = ['ex', 'nh', 'spur', 'uc', 'toll'];
+const clsOf = (r: Road): Exclude<Cls, 'toll'> => (r.kind === 'uc' ? 'uc' : r.kind === 'ex' ? 'ex' : r.tier === 1 ? 'nh' : 'spur');
 /** Which kinds are shown (switches in the key). Kept while the visitor moves between pages. */
-export const roadsShow: Record<Cls, boolean> = { ex: true, nh: true, spur: true, uc: true };
+export const roadsShow: Record<Cls, boolean> = { ex: true, nh: true, spur: true, uc: true, toll: true };
+
+/** One toll plaza (road-tolls.json): x = lon×1000, y = lat×1000. */
+interface Toll { x: number; y: number; name?: string; road?: string; fastag?: boolean }
+interface TollsData { source: RoadsData['source']; generatedAt: string; tolls: Toll[] }
+/** Zoom at which toll plazas are fetched and shown. */
+const TOLL_AT = 3;
+/** Months after which the map data is called old (the key then says an update is due). */
+const OLD_MONTHS = 6;
+
+/** National highways built each year (nh-built.json). */
+interface NhBuilt {
+  source: { name: string; detail: string; url: string; licence: string; licenceUrl: string; attribution: string };
+  rows: [string, number, number, number, number, number][];
+}
 
 /** Zoom at which the spurs file is fetched and spurs are drawn. */
 const SPUR_AT = 2;
 /** Zoom at which road number signs and expressway names may appear. */
-const SIGN_AT: Record<Cls, number> = { nh: 1.8, ex: 2.6, spur: 3.6, uc: 3 };
+const SIGN_AT: Record<Exclude<Cls, 'toll'>, number> = { nh: 1.8, ex: 2.6, spur: 3.6, uc: 3 };
 const SIGN_PX = 9.5;
 /** A short tier-2 road (spur, short piece) is hidden below SPUR_AT. */
 const hiddenBelowSpurZoom = (r: Road) => r.tier === 2;
@@ -150,6 +170,37 @@ function refQuery(q: string): string | null {
   return `${(m[1] ?? 'NH').replace(/\s+/g, '').toUpperCase()} ${m[2].toUpperCase()}`;
 }
 
+/** Bar chart of km built each year, with the best year and the GODL attribution. */
+function builtChart(d: NhBuilt): string {
+  const rows = d.rows;
+  const max = Math.max(...rows.map((r) => r[5]));
+  const W = 300;
+  const H = 110;
+  const bw = W / rows.length;
+  const bars = rows
+    .map((r, i) => {
+      const h = Math.round((r[5] / max) * (H - 30));
+      const x = i * bw + 3;
+      return `<g><title>${esc(`${r[0]}: ${r[5].toLocaleString('en-IN')} km (2 lane ${r[2].toLocaleString('en-IN')}, 4 lane ${r[3].toLocaleString('en-IN')}, 6/8 lane ${r[4].toLocaleString('en-IN')}, strengthening etc. ${r[1].toLocaleString('en-IN')})`)}</title>
+        <rect class="rd-built__bar" x="${x}" y="${H - 16 - h}" width="${bw - 6}" height="${h}" rx="1.5"/>
+        <text class="rd-built__val" x="${x + (bw - 6) / 2}" y="${H - 19 - h}" text-anchor="middle">${(r[5] / 1000).toFixed(1)}k</text>
+        <text class="rd-built__yr" x="${x + (bw - 6) / 2}" y="${H - 4}" text-anchor="middle">${esc(r[0].slice(2, 4) + '-' + r[0].slice(5))}</text></g>`;
+    })
+    .join('');
+  const best = rows.reduce((a, b) => (b[5] > a[5] ? b : a));
+  const last = rows[rows.length - 1];
+  return `<svg class="rd-built__svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(`National highways built each year, ${rows[0][0]} to ${last[0]}, in km`)}">${bars}</svg>
+    <p class="rd-built__line">${esc(`Km built in each financial year (thousand km). Most: ${best[5].toLocaleString('en-IN')} km in ${best[0]}; ${last[0]}: ${last[5].toLocaleString('en-IN')} km. Includes widening and strengthening of existing highways, not only new roads.`)}</p>
+    <p class="rd-built__src">${esc(d.source.attribution)} ${link(d.source.url, 'data.gov.in')} (${esc(d.source.detail)})</p>`;
+}
+
+/** The toll plaza switch in the key, with its marker. */
+const tollSw = () =>
+  `<li><button type="button" class="rd-sw" data-rds="toll" aria-pressed="${roadsShow.toll}" title="Tap to hide or show on the map">
+    <svg viewBox="-11 -7 22 14" aria-hidden="true">${TOLL_ICON}</svg>Toll plazas (zoom in)</button></li>`;
+/** Toll plaza marker: a small dark tile with a barrier bar. */
+const TOLL_ICON = '<rect class="rd-toll__box" x="-4.5" y="-4.5" width="9" height="9" rx="1.5"/><path class="rd-toll__bar" d="M-2.6 1.2H2.6M-2.6 -1.2H2.6"/>';
+
 /** Key, search, note and source under the map (shown while the layer is on). */
 export function roadsShell(_lang: Lang): string {
   const sw = (c: Cls, label: string) =>
@@ -158,7 +209,7 @@ export function roadsShell(_lang: Lang): string {
   return `
       <div class="livemap__rd" hidden>
         <span class="livemap__rdhead">Roads and highways:</span>
-        <ul>${sw('ex', 'Expressways')}${sw('nh', 'Main national highways')}${sw('spur', 'NH spurs (zoom in)')}${sw('uc', 'Being built')}</ul>
+        <ul>${sw('ex', 'Expressways')}${sw('nh', 'Main national highways')}${sw('spur', 'NH spurs (zoom in)')}${sw('uc', 'Being built')}${tollSw()}</ul>
         <form class="rd-find" role="search">
           <label class="rd-find__label" for="rd-find-q">Find a road</label>
           <input id="rd-find-q" class="rd-find__q" type="search" list="rd-find-list" placeholder="NH 48, Yamuna Expressway…" autocomplete="off" enterkeyhint="search">
@@ -167,6 +218,10 @@ export function roadsShell(_lang: Lang): string {
           <span class="rd-find__msg" role="status" aria-live="polite"></span>
         </form>
         <p class="livemap__rdnote">${esc(NOTE)}</p>
+        <details class="rd-built">
+          <summary>National highways built each year, all India</summary>
+          <div class="rd-built__body"></div>
+        </details>
         <p class="livemap__rdsrc"></p>
       </div>`;
 }
@@ -188,7 +243,13 @@ export function createRoadsLayer(o: {
   // Roads go under every other layer (pipelines included) and under all labels.
   const firstLayer = svgEl.querySelector('.zoomable > .layer');
   if (firstLayer && firstLayer !== group) firstLayer.before(group);
-  group.innerHTML = `<g class="rd-part rd-part--spurs"></g><g class="rd-part rd-part--main"></g><path class="rd-sel" d=""/><g class="rd-signs"></g>`;
+  group.innerHTML = `<g class="rd-part rd-part--spurs"></g><g class="rd-part rd-part--main"></g><path class="rd-sel" d=""/><g class="rd-tolls"></g><g class="rd-signs"></g>`;
+  const tollG = group.querySelector<SVGGElement>('.rd-tolls')!;
+  let tollData: TollsData | null = null;
+  let tollRequested = false;
+  /** Projected position of each toll plaza (same index as tollData.tolls). */
+  let tollPts: [number, number][] = [];
+  let tollEls: SVGGElement[] = [];
   const sel = group.querySelector<SVGPathElement>('.rd-sel')!;
 
   let main: RoadsData | null = null;
@@ -290,9 +351,49 @@ export function createRoadsLayer(o: {
     if (!main) return;
     const n = roads.length;
     const as = dateText(main.source.osmBase);
+    // The OSM data is refreshed by hand (web/map-source/roads/SOURCE.md): say so when it is getting old.
+    const months = main.source.osmBase ? Math.floor((Date.now() - new Date(main.source.osmBase).getTime()) / (30.44 * 864e5)) : 0;
+    const old = months >= OLD_MONTHS ? ` <b class="rd-old">Map data is ${months} months old: roads opened since then may be missing.</b>` : '';
     section.querySelector('.livemap__rdsrc')!.innerHTML =
-      `Roads and highways: ${credit(main)}${as ? ` · map data as of ${esc(as)}` : ''} · ${n} roads${spurs ? '' : ' (spurs load when you zoom in)'} · <span>${esc(SHARE)}</span>`;
+      `Roads and highways: ${credit(main)}${as ? ` · map data as of ${esc(as)}` : ''}${old} · ${n} roads${spurs ? '' : ' (spurs load when you zoom in)'}${tollData ? ` · ${tollData.tolls.length.toLocaleString('en-IN')} toll plazas` : ''} · <span>${esc(SHARE)}</span>`;
   }
+
+  // ---- toll plazas: fetched from TOLL_AT, placed after the road signs where there is room
+  function ensureTolls() {
+    if (!layerOn.roads || tollRequested || lastK < TOLL_AT || !roadsShow.toll) return;
+    tollRequested = true;
+    getJson<TollsData>('road-tolls.json')
+      .then((d) => {
+        if (!section.isConnected) return;
+        tollData = d;
+        tollPts = d.tolls.map((t) => project(t.x / 1000, t.y / 1000));
+        tollG.innerHTML = d.tolls
+          .map((t, i) => `<g class="rd-toll rd-c-toll" data-tl="${i}" display="none" tabindex="0" role="button" aria-label="${esc(`Toll plaza${t.name ? `: ${t.name}` : ''}${t.road ? `, ${t.road}` : ''}`)}"><circle class="rd-toll__hit" r="10"/>${TOLL_ICON}</g>`)
+          .join('');
+        tollEls = [...tollG.querySelectorAll<SVGGElement>('.rd-toll')];
+        sourceLine();
+        o.redraw();
+      })
+      .catch((err) => {
+        console.error(err);
+        tollRequested = false;
+      });
+  }
+
+  // ---- "National highways built each year" chart in the key, filled when first opened
+  const built = box.querySelector<HTMLDetailsElement>('.rd-built')!;
+  built.addEventListener('toggle', () => {
+    if (!built.open || built.dataset.filled) return;
+    built.dataset.filled = '1';
+    const body = built.querySelector<HTMLElement>('.rd-built__body')!;
+    body.textContent = 'Loading…';
+    getJson<NhBuilt>('nh-built.json')
+      .then((d) => (body.innerHTML = builtChart(d)))
+      .catch(() => {
+        body.textContent = 'Could not be loaded.';
+        delete built.dataset.filled;
+      });
+  });
 
   /** Suggestions for the search box: every expressway name and road number. */
   function fillList() {
@@ -428,12 +529,14 @@ export function createRoadsLayer(o: {
     lastK = p.k;
     group.classList.toggle('rd-zoomed', p.k >= SPUR_AT);
     ensureSpurs();
+    ensureTolls();
   }
 
   /** After all other labels: road number signs, only where nothing else is. */
   function placeNames(p: { k: number; taken: Boxes; dotBoxes: Boxes }) {
     const toScreen = lastToScreen;
     const h = 14;
+    placeTolls(p);
     for (const s of signs) {
       const c = clsOf(s.r);
       let at: [number, number] | undefined;
@@ -463,6 +566,45 @@ export function createRoadsLayer(o: {
     }
   }
 
+  /** Toll plazas in view from TOLL_AT, each only where nothing else is (they give way to every label). */
+  function placeTolls(p: { k: number; taken: Boxes; dotBoxes: Boxes }) {
+    const toScreen = lastToScreen;
+    const on = !!toScreen && layerOn.roads && roadsShow.toll && p.k >= TOLL_AT;
+    tollEls.forEach((el, i) => {
+      let show = false;
+      if (on) {
+        const [sx, sy] = toScreen!(tollPts[i][0], tollPts[i][1]);
+        const b: Box = [sx - 6, sy - 6, sx + 6, sy + 6];
+        if (b[0] >= 0 && b[2] <= lastView.w && b[1] >= 0 && b[3] <= lastView.h && !p.taken.hits(...b) && !p.dotBoxes.hits(...b)) {
+          p.dotBoxes.add(...b);
+          el.setAttribute('transform', `translate(${tollPts[i][0]},${tollPts[i][1]}) ${lastScale}`);
+          show = true;
+        }
+      }
+      if (show) el.removeAttribute('display');
+      else el.setAttribute('display', 'none');
+    });
+  }
+
+  const tollOf = (target: Element): Toll | null => {
+    const el = target.closest('.rd-toll');
+    return el && tollData ? (tollData.tolls[Number(el.getAttribute('data-tl'))] ?? null) : null;
+  };
+
+  function tollCard(tl: Toll, d: TollsData): string {
+    return `<button type="button" class="pop__close" aria-label="${esc(t('close', lang))}">×</button>
+      <div class="pop__chips"><span>Roads and highways</span><span>Toll plaza (as mapped)</span></div>
+      <h3>${esc(tl.name || 'Toll plaza')}</h3>
+      <ul class="pop__og">
+        ${row('On', tl.road)}
+        ${row('FASTag', tl.fastag ? 'Yes (as mapped)' : undefined)}
+        ${row('Map data as of', dateText(d.source.osmBase))}
+      </ul>
+      <p class="pop__note">A toll plaza as mapped by OpenStreetMap volunteers; booths close together are shown as one plaza, and the road is the nearest national highway or expressway on our map. Toll fees are not shown (no open source).</p>
+      <p class="rd-osm">${link(`https://www.openstreetmap.org/#map=16/${(tl.y / 1000).toFixed(4)}/${(tl.x / 1000).toFixed(4)}`, 'See it on OpenStreetMap')}</p>
+      <div class="pop__meta">${credit(d as unknown as RoadsData)}</div>`;
+  }
+
   const roadOf = (target: Element): Road | null => {
     const el = target.closest('.rd-hit');
     return el ? (roads[Number(el.getAttribute('data-rd'))] ?? null) : null;
@@ -470,6 +612,8 @@ export function createRoadsLayer(o: {
   const kmText = (r: Road) => `about ${r.km.toLocaleString('en-IN')} km`;
 
   function tip(target: Element): string {
+    const tl = tollOf(target);
+    if (tl && layerOn.roads) return `<strong>${esc(tl.name || 'Toll plaza')}</strong><span>${esc(['Toll plaza', tl.road].filter(Boolean).join(' · '))}</span>`;
     const r = roadOf(target);
     if (!r || !layerOn.roads) return '';
     return `<strong>${esc(title(r))}</strong><span>${esc([typeText(r), kmText(r)].join(' · '))}</span>`;
@@ -492,7 +636,13 @@ export function createRoadsLayer(o: {
   }
 
   function roadCard(r: Road, d: RoadsData): string {
-    const states = r.states.map((c) => (getState(c) ? pick(getState(c)!.name, lang) : c)).join(', ');
+    const stName = (c: string) => (getState(c) ? pick(getState(c)!.name, lang) : c);
+    // "Tamil Nadu 635 km, Telangana 535 km, …", longest first; a state with under a km gets no number.
+    const states = r.states
+      .map((c, i) => ({ c, km: r.stateKm?.[i] }))
+      .sort((a, b) => (b.km ?? 0) - (a.km ?? 0))
+      .map(({ c, km }) => (km && r.states.length > 1 ? `${stName(c)} ${km.toLocaleString('en-IN')} km` : stName(c)))
+      .join(', ');
     const asOf = dateText(r.kind === 'uc' ? d.source.ucBase || d.source.osmBase : d.source.osmBase);
     return `<button type="button" class="pop__close" aria-label="${esc(t('close', lang))}">×</button>
       <div class="pop__chips"><span>Roads and highways</span><span>${r.kind === 'uc' ? 'Being built' : 'Mapped roads, not live traffic'}</span></div>
@@ -503,10 +653,12 @@ export function createRoadsLayer(o: {
         ${row('Runs', r.from && r.to ? `${r.from} to ${r.to}` : undefined)}
         ${row(r.kind === 'uc' ? 'Mapped length being built' : 'Mapped length', kmText(r))}
         ${row('Opening (as mapped)', r.opening)}
+        ${row('Mapped in', r.stretches ? `${r.stretches} separate stretches` : undefined)}
+        ${row('Toll plazas on it (as mapped)', r.tolls ? String(r.tolls) : undefined)}
         ${row('Also called', r.alsoNames?.join(', '))}
         ${row('Map data as of', asOf)}
       </ul>
-      ${states ? `<p class="rd-states"><span>States:</span> ${esc(states)}</p>` : ''}
+      ${states ? `<p class="rd-states"><span>${r.stateKm && r.states.length > 1 ? 'Length by state (roughly)' : 'States'}:</span> ${esc(states)}</p>` : ''}
       <p class="pop__note">${esc(r.kind === 'uc' ? UC_NOTE : CARD_NOTE)}</p>
       <p class="rd-osm">${osmLink(r, d)}</p>
       <div class="pop__meta">${credit(d)}</div>`;
@@ -515,6 +667,8 @@ export function createRoadsLayer(o: {
   /** Tap on a road: the card, and the element to mark active. */
   function card(target: Element): { html: string; el: Element | null } | null {
     if (!main || !layerOn.roads) return null;
+    const tl = tollOf(target);
+    if (tl && tollData) return { html: tollCard(tl, tollData), el: target.closest('.rd-toll') };
     const r = roadOf(target);
     if (!r) return null;
     sel.setAttribute('d', target.closest('.rd-hit')!.getAttribute('d') ?? '');
@@ -533,6 +687,13 @@ interface NhLength {
   states: Record<string, number>;
 }
 
+interface RoadAccidents {
+  source: NhLength['source'];
+  year: number;
+  total?: { cases: number; injured: number; died: number };
+  states: Record<string, { cases: number; injured: number; died: number }>;
+}
+
 const numSort = (a: string, b: string) => a.localeCompare(b, 'en', { numeric: true });
 
 export function fillRoadsStateDash(root: HTMLElement, _lang: Lang): void {
@@ -542,13 +703,14 @@ export function fillRoadsStateDash(root: HTMLElement, _lang: Lang): void {
   Promise.all([
     getJson<RoadsData>('roads.json'),
     getJson<RoadsData>('roads-spurs.json'),
-    getJson<NhLength>('nh-length.json').catch(() => null), // the official table is optional
+    getJson<NhLength>('nh-length.json').catch(() => null), // the official tables are optional
+    getJson<RoadAccidents>('road-accidents.json').catch(() => null),
   ])
-    .then(([main, spurs, official]) => {
+    .then(([main, spurs, official, accidents]) => {
       if (!panel.isConnected) return;
       const here = [...main.roads, ...spurs.roads].filter((r) => r.states.includes(code));
       const km = official?.states[code];
-      if (!here.length && km == null) return; // nothing to show: the panel stays hidden
+      if (!here.length && km == null && !accidents?.states[code]) return; // nothing to show: the panel stays hidden
       const nhMain = here.filter((r) => r.kind === 'nh' && r.tier === 1).map((r) => r.ref!).sort(numSort);
       const nhSpur = here.filter((r) => r.kind === 'nh' && r.tier === 2).length;
       // One chip per name: a name-only road split into far-apart pieces appears once (the longest piece).
@@ -557,6 +719,9 @@ export function fillRoadsStateDash(root: HTMLElement, _lang: Lang): void {
       const uc = byName(here.filter((r) => r.kind === 'uc' && r.name));
       const rank = official && km != null ? Object.values(official.states).filter((v) => v > km).length + 1 : 0;
       const count = official ? Object.keys(official.states).length : 0;
+      const ac = accidents?.states[code];
+      const acRank = ac && accidents ? Object.values(accidents.states).filter((v) => v.died > ac.died).length + 1 : 0;
+      const ord = (n: number) => `${n}${['th', 'st', 'nd', 'rd'][n % 10 > 3 || [11, 12, 13].includes(n % 100) ? 0 : n % 10]}`;
       const chip = (q: string, text = q) =>
         `<li><button type="button" class="rd-sd__chip" data-action="show-roads" data-road-q="${esc(q)}">${esc(text)}</button></li>`;
       const asOf = dateText(main.source.osmBase);
@@ -565,6 +730,8 @@ export function fillRoadsStateDash(root: HTMLElement, _lang: Lang): void {
         <div class="panel__body rd-sd">
           ${km != null ? `<p class="rd-sd__big"><b>${km.toLocaleString('en-IN')} km</b> of national highways
             <span>official length on ${esc(dateText(official!.asOf + 'T12:00:00Z'))} · ${rank === 1 ? 'longest' : `${rank}${['th', 'st', 'nd', 'rd'][rank % 10 > 3 || [11, 12, 13].includes(rank % 100) ? 0 : rank % 10]} longest`} of ${count} states and UTs · ${((km / official!.totalKm) * 100).toFixed(1)}% of India's ${official!.totalKm.toLocaleString('en-IN')} km</span></p>` : ''}
+          ${ac ? `<p class="rd-sd__acc"><b>${ac.died.toLocaleString('en-IN')}</b> people died in road accidents in ${accidents!.year}
+            <span>${ac.cases.toLocaleString('en-IN')} accidents, ${ac.injured.toLocaleString('en-IN')} injured · ${acRank === 1 ? 'most deaths' : acRank === Object.keys(accidents!.states).length ? 'fewest deaths' : `${ord(acRank)} most deaths`} of ${Object.keys(accidents!.states).length} states and UTs · all roads, as reported by the state to NCRB</span></p>` : ''}
           ${nhMain.length ? `<h3 class="rd-sd__h">Main national highways on our map · ${nhMain.length}</h3><ul class="rd-sd__chips">${nhMain.map((r) => chip(r)).join('')}</ul>` : ''}
           ${nhSpur ? `<p class="rd-sd__line">Plus ${nhSpur} NH spurs and links (three-digit numbers).</p>` : ''}
           ${ex.length ? `<h3 class="rd-sd__h">Expressways · ${ex.length}</h3><ul class="rd-sd__chips">${ex.map((r) => chip(r.name!)).join('')}</ul>` : ''}
@@ -572,10 +739,11 @@ export function fillRoadsStateDash(root: HTMLElement, _lang: Lang): void {
             .slice(0, 8)
             .map((r) => chip(r.name!, r.opening ? `${r.name} (opening ${r.opening}, as mapped)` : r.name))
             .join('')}</ul>` : ''}
-          <p class="sdash__note">Road lists come from OpenStreetMap volunteers' map and can miss stretches or carry old numbers${km != null ? '; the length is the government\'s own figure' : ''}. Mapped roads only: not live traffic or closures. Tap a road to see it on the map.</p>
-          <p class="sdash__src">Roads: ${credit(main)}${asOf ? ` · map data as of ${esc(asOf)}` : ''}</p>
-          ${official ? `<p class="sdash__src">Length: ${esc(official.source.attribution)} ${link(official.source.url, 'data.gov.in')} (${esc(official.source.detail)})</p>` : ''}
-          <button type="button" class="wpanel__map" data-action="show-roads">Show roads on the map →</button>
+          ${here.length ? `<p class="sdash__note">Road lists come from OpenStreetMap volunteers' map and can miss stretches or carry old numbers${km != null ? '; the length is the government\'s own figure' : ''}. Mapped roads only: not live traffic or closures. Tap a road to see it on the map.</p>` : ''}
+          ${here.length ? `<p class="sdash__src">Roads: ${credit(main)}${asOf ? ` · map data as of ${esc(asOf)}` : ''}</p>` : ''}
+          ${official && km != null ? `<p class="sdash__src">Length: ${esc(official.source.attribution)} ${link(official.source.url, 'data.gov.in')} (${esc(official.source.detail)})</p>` : ''}
+          ${ac ? `<p class="sdash__src">Accidents: ${esc(accidents!.source.attribution)} ${link(accidents!.source.url, 'data.gov.in')} (${esc(accidents!.source.detail)})</p>` : ''}
+          ${here.length ? '<button type="button" class="wpanel__map" data-action="show-roads">Show roads on the map →</button>' : ''}
         </div>`;
       panel.hidden = false;
     })

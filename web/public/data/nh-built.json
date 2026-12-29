@@ -1,0 +1,24 @@
+{
+ "_note": "National highways constructed in India each financial year, km, by type of work. Copied by hand by India Monitor from the data.gov.in preview (all 10 rows shown there) on 29 Dec 2026. Source: Ministry of Road Transport and Highways, answer to Rajya Sabha unstarred question 2982 (26 March 2025). Government Open Data License - India.",
+ "source": {
+  "name": "Ministry of Road Transport and Highways, via data.gov.in",
+  "detail": "Rajya Sabha unstarred question 2982, answered 26 March 2025",
+  "url": "https://www.data.gov.in/resource/year-wise-details-constructed-national-highways-length-2014-15-2023-24",
+  "licence": "Government Open Data License – India",
+  "licenceUrl": "https://www.data.gov.in/Godl",
+  "attribution": "Ministry of Road Transport and Highways, 2025, Year-wise Details of Constructed National Highways Length from 2014-15 to 2023-24, Open Government Data Platform India, 17/07, https://www.data.gov.in/resource/year-wise-details-constructed-national-highways-length-2014-15-2023-24. Published under Government Open Data License - India: https://www.data.gov.in/Godl."
+ },
+ "columns": ["year", "strengthening", "lane2", "lane4", "lane6to8", "total"],
+ "rows": [
+  ["2014-15", 649, 2750, 733, 278, 4410],
+  ["2015-16", 802, 3970, 1010, 279, 6061],
+  ["2016-17", 1349, 5060, 1655, 167, 8231],
+  ["2017-18", 2446, 4868, 2199, 316, 9829],
+  ["2018-19", 1719, 6033, 2517, 587, 10855],
+  ["2019-20", 862, 6031, 2728, 616, 10237],
+  ["2020-21", 4907, 4408, 2913, 1099, 13327],
+  ["2021-22", 2790, 3704, 2798, 1165, 10457],
+  ["2022-23", 2152, 3544, 3294, 1341, 10331],
+  ["2023-24", 2708, 4449, 3768, 1425, 12349]
+ ]
+}

@@ -27,7 +27,7 @@
 .layer-roads:not(.rd-zoomed) .rd-c-spur, .layer-roads:not(.rd-zoomed) .rd-t2 { display: none; }
 
 /* Switches in the key: a switched-off kind is hidden (lines, tap lines, signs) */
-.rd-hide-ex .rd-c-ex, .rd-hide-nh .rd-c-nh, .rd-hide-spur .rd-c-spur, .rd-hide-uc .rd-c-uc { display: none; }
+.rd-hide-ex .rd-c-ex, .rd-hide-nh .rd-c-nh, .rd-hide-spur .rd-c-spur, .rd-hide-uc .rd-c-uc, .rd-hide-toll .rd-c-toll { display: none; }
 
 /* Road number signs ("NH 44") and expressway names */
 .rd-sign { pointer-events: none; }
@@ -96,3 +96,29 @@
 }
 .rd-sd__chip:hover, .rd-sd__chip:focus-visible { border-color: var(--accent, #22c55e); }
 .rd-sd__chips--uc .rd-sd__chip { border-style: dashed; border-color: var(--muted); font-weight: 500; }
+
+/* Toll plazas: a small dark tile with a barrier bar, from 3x zoom */
+.rd-toll { cursor: pointer; outline: none; }
+.rd-toll__hit { fill: transparent; }
+.rd-toll__box { fill: #0a0a0a; stroke: #e2e8f0; stroke-width: 1.2; }
+.rd-toll__bar { stroke: #f8fafc; stroke-width: 1.2; stroke-linecap: round; }
+.rd-toll:hover .rd-toll__box, .rd-toll:focus-visible .rd-toll__box, .rd-toll.is-active .rd-toll__box { stroke: #ffffff; stroke-width: 2; }
+.livemap__rd .rd-sw svg .rd-toll__box { fill: #141414; }
+
+/* "Map data is N months old" in the source line */
+.rd-old { color: #fbbf24; font-weight: 600; }
+
+/* "National highways built each year" chart in the key */
+.rd-built { flex-basis: 100%; margin: 0.1rem 0 0; }
+.rd-built summary { cursor: pointer; font-weight: 700; color: var(--m-text); min-height: 28px; display: list-item; }
+.rd-built__body { padding: 0.3rem 0 0.2rem; max-width: 26rem; }
+.rd-built__svg { display: block; width: 100%; height: auto; }
+.rd-built__bar { fill: var(--rd-line, #94a3b8); }
+.rd-built__val { font-size: 8.5px; fill: var(--rd-light, #cbd5e1); }
+.rd-built__yr { font-size: 8.5px; fill: var(--m-muted); }
+.rd-built__line { margin: 0.3rem 0 0; color: #b5b5b5; }
+.rd-built__src { margin: 0.25rem 0 0; font-size: 0.7rem; overflow-wrap: anywhere; }
+.rd-sd__acc { margin: 0 0 0.6rem; }
+.rd-sd__acc b { font-size: 1.1rem; }
+.rd-sd__acc span { display: block; font-size: 0.8rem; color: var(--muted); }
+.rd-sd .sdash__src { overflow-wrap: anywhere; }

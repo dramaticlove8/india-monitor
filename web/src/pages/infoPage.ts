@@ -426,12 +426,21 @@ const PAGES: Record<string, Info> = {
             },
           },
           {
-            name: 'Ministry of Road Transport and Highways, via data.gov.in (national highway length)',
+            name: 'Ministry of Road Transport and Highways, via data.gov.in (national highway length, highways built per year)',
             url: 'https://www.data.gov.in/resource/stateut-wise-details-length-national-highways-nhs-country-30-06-2024',
             terms: 'https://www.data.gov.in/Godl',
             what: {
-              en: 'State pages, Roads and highways panel: official national highway length by state as on 30 June 2024 (Rajya Sabha unstarred question 271, 24 July 2024). Ministry of Road Transport and Highways, 2024, Open Government Data Platform India, published 09/09. Published under the Government Open Data License – India.',
-              hi: 'State pages, Roads and highways panel: official national highway length by state as on 30 June 2024 (Rajya Sabha unstarred question 271, 24 July 2024). Ministry of Road Transport and Highways, 2024, Open Government Data Platform India, published 09/09. Published under the Government Open Data License – India.',
+              en: 'State pages, Roads and highways panel: official national highway length by state as on 30 June 2024 (Rajya Sabha unstarred question 271, 24 July 2024; published 09/09/2024). Roads and highways key: national highways built each year, 2014-15 to 2023-24 (Rajya Sabha unstarred question 2982, 26 March 2025; published 17/07/2025). Ministry of Road Transport and Highways, Open Government Data Platform India. Published under the Government Open Data License – India.',
+              hi: 'State pages, Roads and highways panel: official national highway length by state as on 30 June 2024 (Rajya Sabha unstarred question 271, 24 July 2024; published 09/09/2024). Roads and highways key: national highways built each year, 2014-15 to 2023-24 (Rajya Sabha unstarred question 2982, 26 March 2025; published 17/07/2025). Ministry of Road Transport and Highways, Open Government Data Platform India. Published under the Government Open Data License – India.',
+            },
+          },
+          {
+            name: 'National Crime Records Bureau, via data.gov.in (road accidents by state)',
+            url: 'https://www.data.gov.in/resource/stateutscity-wise-number-cases-reported-and-persons-injured-died-due-traffic-accidents',
+            terms: 'https://www.data.gov.in/Godl',
+            what: {
+              en: 'State pages, Roads and highways panel: road accidents, persons injured and persons died in each state in 2022, all roads, as reported by the states (Accidental Deaths & Suicides in India 2022). National Crime Records Bureau, 2024, Open Government Data Platform India, published 23/04/2024. Published under the Government Open Data License – India.',
+              hi: 'State pages, Roads and highways panel: road accidents, persons injured and persons died in each state in 2022, all roads, as reported by the states (Accidental Deaths & Suicides in India 2022). National Crime Records Bureau, 2024, Open Government Data Platform India, published 23/04/2024. Published under the Government Open Data License – India.',
             },
           },
           {

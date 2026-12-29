@@ -22,7 +22,7 @@
     "rail": "node scripts/prepare-rail.mjs",
     "rail:fetch": "node scripts/fetch-rail.mjs",
     "roads": "node scripts/prepare-roads.mjs",
-    "nh-length": "node scripts/prepare-nh-length.mjs"
+    "road-tables": "node scripts/prepare-road-tables.mjs"
   },
   "devDependencies": {
     "@types/d3-geo": "^3.1.1",

@@ -1,5 +1,5 @@
 {
- "_note": "Existing national highway length by State/UT (km) as on 30 June 2024, copied from data.gov.in by India Monitor (web/scripts/prepare-nh-length.mjs). Source: Ministry of Road Transport and Highways, Rajya Sabha unstarred question 271 (24 July 2024). Government Open Data License - India.",
+ "_note": "Existing national highway length by State/UT (km) as on 30 June 2024, copied from data.gov.in by India Monitor (web/scripts/prepare-road-tables.mjs). Source: Ministry of Road Transport and Highways, Rajya Sabha unstarred question 271 (24 July 2024). Government Open Data License - India.",
  "source": {
   "name": "Ministry of Road Transport and Highways, via data.gov.in",
   "detail": "Rajya Sabha unstarred question 271, answered 24 July 2024",

@@ -1,0 +1,199 @@
+{
+ "_note": "Road accidents by State/UT in 2022 (cases, persons injured, persons died), copied from data.gov.in by India Monitor (web/scripts/prepare-road-tables.mjs). Source: National Crime Records Bureau, Accidental Deaths & Suicides in India 2022, as reported by States/UTs. Government Open Data License - India.",
+ "source": {
+  "name": "National Crime Records Bureau (ADSI 2022), via data.gov.in",
+  "detail": "Accidental Deaths & Suicides in India 2022, as reported by States/UTs",
+  "url": "https://www.data.gov.in/resource/stateutscity-wise-number-cases-reported-and-persons-injured-died-due-traffic-accidents",
+  "licence": "Government Open Data License – India",
+  "licenceUrl": "https://www.data.gov.in/Godl",
+  "attribution": "National Crime Records Bureau, 2024, State/UTs/City-wise Number of Cases Reported and Persons Injured & Died due to Traffic Accidents during 2022, Open Government Data Platform India, 23/04, https://www.data.gov.in/resource/stateutscity-wise-number-cases-reported-and-persons-injured-died-due-traffic-accidents. Published under Government Open Data License - India: https://www.data.gov.in/Godl."
+ },
+ "year": 2022,
+ "total": {
+  "cases": 446768,
+  "injured": 423158,
+  "died": 171100
+ },
+ "states": {
+  "AP": {
+   "cases": 21070,
+   "injured": 21340,
+   "died": 8293
+  },
+  "AR": {
+   "cases": 215,
+   "injured": 177,
+   "died": 152
+  },
+  "AS": {
+   "cases": 7028,
+   "injured": 5679,
+   "died": 3060
+  },
+  "BR": {
+   "cases": 10801,
+   "injured": 7068,
+   "died": 8898
+  },
+  "CG": {
+   "cases": 13091,
+   "injured": 11459,
+   "died": 5890
+  },
+  "GA": {
+   "cases": 3012,
+   "injured": 1071,
+   "died": 274
+  },
+  "GJ": {
+   "cases": 15777,
+   "injured": 15139,
+   "died": 7634
+  },
+  "HR": {
+   "cases": 10654,
+   "injured": 8353,
+   "died": 5228
+  },
+  "HP": {
+   "cases": 2484,
+   "injured": 3891,
+   "died": 979
+  },
+  "JH": {
+   "cases": 5175,
+   "injured": 3747,
+   "died": 3898
+  },
+  "KA": {
+   "cases": 39765,
+   "injured": 48154,
+   "died": 11705
+  },
+  "KL": {
+   "cases": 43592,
+   "injured": 49317,
+   "died": 4317
+  },
+  "MP": {
+   "cases": 51965,
+   "injured": 51264,
+   "died": 13918
+  },
+  "MH": {
+   "cases": 30546,
+   "injured": 23878,
+   "died": 15748
+  },
+  "MN": {
+   "cases": 508,
+   "injured": 817,
+   "died": 127
+  },
+  "ML": {
+   "cases": 246,
+   "injured": 310,
+   "died": 162
+  },
+  "MZ": {
+   "cases": 71,
+   "injured": 28,
+   "died": 83
+  },
+  "NL": {
+   "cases": 24,
+   "injured": 42,
+   "died": 22
+  },
+  "OD": {
+   "cases": 11663,
+   "injured": 10269,
+   "died": 5470
+  },
+  "PB": {
+   "cases": 6122,
+   "injured": 3372,
+   "died": 4688
+  },
+  "RJ": {
+   "cases": 23620,
+   "injured": 22249,
+   "died": 11103
+  },
+  "SK": {
+   "cases": 199,
+   "injured": 371,
+   "died": 98
+  },
+  "TN": {
+   "cases": 64105,
+   "injured": 67703,
+   "died": 17884
+  },
+  "TS": {
+   "cases": 21619,
+   "injured": 20209,
+   "died": 7559
+  },
+  "TR": {
+   "cases": 575,
+   "injured": 541,
+   "died": 241
+  },
+  "UP": {
+   "cases": 36875,
+   "injured": 21696,
+   "died": 24109
+  },
+  "UK": {
+   "cases": 1674,
+   "injured": 1613,
+   "died": 1042
+  },
+  "WB": {
+   "cases": 10635,
+   "injured": 8124,
+   "died": 5788
+  },
+  "AN": {
+   "cases": 141,
+   "injured": 136,
+   "died": 19
+  },
+  "CH": {
+   "cases": 238,
+   "injured": 203,
+   "died": 83
+  },
+  "DH": {
+   "cases": 175,
+   "injured": 257,
+   "died": 80
+  },
+  "DL": {
+   "cases": 5560,
+   "injured": 4713,
+   "died": 1461
+  },
+  "JK": {
+   "cases": 6090,
+   "injured": 8350,
+   "died": 838
+  },
+  "LA": {
+   "cases": 268,
+   "injured": 333,
+   "died": 66
+  },
+  "LD": {
+   "cases": 4,
+   "injured": 3,
+   "died": 2
+  },
+  "PY": {
+   "cases": 1181,
+   "injured": 1282,
+   "died": 181
+  }
+ }
+}
