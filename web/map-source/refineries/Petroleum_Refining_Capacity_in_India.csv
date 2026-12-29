@@ -1,0 +1,38 @@
+Sector,Company,Refinery Location & Year of Commissioning,2009 (Capacity as 1st April),2010 (Capacity as 1st April),2011 (Capacity as 1st April),2012 (Capacity as 1st April),2013 (Capacity as 1st April),2014 (Capacity as 1st April),2015 (Capacity as 1st April)
+A. Public Sector ,A. Public Sector ,A. Public Sector ,105.456,112.886,116.886,120.066,120.066,120.066,120.066
+A. Public Sector ,Indian Oil Corporation Ltd.,Indian Oil Corporation Ltd.,49.700,51.200,54.200,54.200,54.200,54.200,54.200
+A. Public Sector ,Indian Oil Corporation Ltd.,"Digboi, Assam - 1901",0.650,0.650,0.650,0.650,0.650,0.650,0.650
+A. Public Sector ,Indian Oil Corporation Ltd.,"Guwahati, Assam - 1962",1.000,1.000,1.000,1.000,1.000,1.000,1.000
+A. Public Sector ,Indian Oil Corporation Ltd.,"Barauni, Bihar - 1964",6.000,6.000,6.000,6.000,6.000,6.000,6.000
+A. Public Sector ,Indian Oil Corporation Ltd.,"Koyali, Gujarat - 1965",13.700,13.700,13.700,13.700,13.700,13.700,13.700
+A. Public Sector ,Indian Oil Corporation Ltd.,"Haldia, West Bengal - 1975",6.000,7.500,7.500,7.500,7.500,7.500,7.500
+A. Public Sector ,Indian Oil Corporation Ltd.,"Mathura, Uttar Pradesh - 1982",8.000,8.000,8.000,8.000,8.000,8.000,8.000
+A. Public Sector ,Indian Oil Corporation Ltd.,"Panipat, Haryana - 1998",12.000,12.000,15.000,15.000,15.000,15.000,15.000
+A. Public Sector ,Indian Oil Corporation Ltd.,"Bongaigaon, Assam - 1974",2.350,2.350,2.350,2.350,2.350,2.350,2.350
+A. Public Sector ,Bharat Petroleum Corporation Ltd.,Bharat Petroleum Corporation Ltd.,19.500,21.500,21.500,21.500,21.500,21.500,21.500
+A. Public Sector ,Bharat Petroleum Corporation Ltd.,"Mumbai, Maharashtra - 1955",12.000,12.000,12.000,12.000,12.000,12.000,12.000
+A. Public Sector ,Bharat Petroleum Corporation Ltd.,"Kochi, Kerala - 1963",7.500,9.500,9.500,9.500,9.500,9.500,9.500
+A. Public Sector ,Hindustan Petroleum Corporation Ltd.,Hindustan Petroleum Corporation Ltd.,13.000,13.800,14.800,14.800,14.800,14.800,14.800
+A. Public Sector ,Hindustan Petroleum Corporation Ltd.,"Mumbai, Maharashtra - 1954",5.500,5.500,6.500,6.500,6.500,6.500,6.500
+A. Public Sector ,Hindustan Petroleum Corporation Ltd.,"Visakh, Andhra Pradesh - 1957",7.500,8.300,8.300,8.300,8.300,8.300,8.300
+A. Public Sector ,Chennai Petroleum Corporation Ltd.,Chennai Petroleum Corporation Ltd.,10.500,11.500,11.500,11.500,11.500,11.500,11.500
+A. Public Sector ,Chennai Petroleum Corporation Ltd.,"Manali, Tamil Nadu - 1965",9.500,10.500,10.500,10.500,10.500,10.500,10.500
+A. Public Sector ,Chennai Petroleum Corporation Ltd.,"Narimanam, Tamil Nadu - 1993",1.000,1.000,1.000,1.000,1.000,1.000,1.000
+A. Public Sector ,Numaligarh Refinery Ltd.,Numaligarh Refinery Ltd.,3.000,3.000,3.000,3.000,3.000,3.000,3.000
+A. Public Sector ,Numaligarh Refinery Ltd.,"Numaligarh, Assam",3.000,3.000,3.000,3.000,3.000,3.000,3.000
+A. Public Sector ,Oil & Natural Gas Corporation Ltd.,Oil & Natural Gas Corporation Ltd.,0.066,0.066,0.066,0.066,0.066,0.066,0.066
+A. Public Sector ,Oil & Natural Gas Corporation Ltd.,"Tatipaka, Andhra Pradesh - 2001 ",0.066,0.066,0.066,0.066,0.066,0.066,0.066
+A. Public Sector ,Mangalore Refinery & Petrochemical Ltd.,Mangalore Refinery & Petrochemical Ltd.,9.690,11.820,11.820,15.000,15.000,15.000,15.000
+A. Public Sector ,Mangalore Refinery & Petrochemical Ltd.,"MRPL, Mangalore- 1996",9.690,11.820,11.820,15.000,15.000,15.000,15.000
+B. Private Sector,B. Private Sector,B. Private Sector,70.500,70.500,70.500,78.000,80.000,80.000,80.000
+B. Private Sector,Reliance Industries Ltd.,Reliance Industries Ltd.,60.000,60.000,60.000,60.000,60.000,60.000,60.000
+B. Private Sector,Reliance Industries Ltd.,"Jamnagar, Gujarat - 1999",33.000,33.000,33.000,33.000,33.000,33.000,33.000
+B. Private Sector,Reliance Industries Ltd.,"Jamnagar ( SEZ), Gujarat - 2008",27.000,27.000,27.000,27.000,27.000,27.000,27.000
+B. Private Sector,Essar Oil Ltd.,Essar Oil Ltd.,10.500,10.500,10.500,18.000,20.000,20.000,20.000
+B. Private Sector,Essar Oil Ltd.,"Vadinar, Gujarat - 2006",10.500,10.500,10.500,18.000,20.000,20.000,20.000
+C. Joint Venture,C. Joint Venture,C. Joint Venture,NA,NA,NA,15.000,15.000,15.000,15.000
+C. Joint Venture,Bharat Oman Refinery Ltd.,Bharat Oman Refinery Ltd.,NA,NA,NA,6.000,6.000,6.000,6.000
+C. Joint Venture,Bharat Oman Refinery Ltd.,"Bina, Madhya Pradesh - 2011",NA,NA,NA,6.000,6.000,6.000,6.000
+C. Joint Venture,HPCL Mittal Energy Ltd.,HPCL Mittal Energy Ltd.,NA,NA,NA,9.000,9.000,9.000,9.000
+C. Joint Venture,HPCL Mittal Energy Ltd.,"Bathinda, Punjab - 2012",NA,NA,NA,9.000,9.000,9.000,9.000
+Total (A+B+C),Total (A+B+C),Total (A+B+C),175.956,183.386,187.386,213.066,215.066,215.066,215.066

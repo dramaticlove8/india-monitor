@@ -47,8 +47,21 @@ for (const t of d.terminals ?? []) {
   if (!(t.lon >= 60 && t.lon <= 100 && t.lat >= 5 && t.lat <= 38)) bad(`${who}: position outside India`);
 }
 
+// Refineries (Ministry of Petroleum tables on data.gov.in; places from GEM, Wikidata or GeoNames).
+if (d.refineries) {
+  if (!d.refinerySource?.licence || !d.refinerySource?.url) bad('refinerySource: missing credit or licence');
+  for (const r of d.refineries) {
+    const who = r.name ?? r.id ?? '(no name)';
+    if (!STATUSES.includes(r.status)) bad(`${who}: unknown status "${r.status}"`);
+    if (!(r.lon >= 60 && r.lon <= 100 && r.lat >= 5 && r.lat <= 38)) bad(`${who}: position outside India`);
+    if (!r.place || !r.accuracy) bad(`${who}: position source or accuracy missing`);
+    if (r.status === 'operating' && !r.fromGem && !(r.mtpa >= 0 && r.mtpaYear)) bad(`${who}: capacity missing`);
+  }
+  if (new Set(d.refineries.map((r) => r.id)).size !== d.refineries.length) bad('refineries: duplicate ids');
+}
+
 if (problems.length) {
   console.error(`gas-routes.json: ${problems.length} problem(s):\n  ${problems.join('\n  ')}`);
   process.exit(1);
 }
-console.log(`gas-routes.json OK: ${d.pipelines.length} pipelines, ${d.terminals.length} terminals, credits present`);
+console.log(`gas-routes.json OK: ${d.pipelines.length} pipelines, ${d.terminals.length} terminals, ${d.refineries?.length ?? 0} refineries, credits present`);

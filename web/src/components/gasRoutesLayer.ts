@@ -72,6 +72,30 @@ export interface GasTerminal {
   wiki?: string;
 }
 
+/** An oil refinery (Ministry of Petroleum and Natural Gas tables on data.gov.in; places from GEM, Wikidata or GeoNames). */
+export interface Refinery {
+  id: string;
+  name: string;
+  company: string;
+  town: string;
+  st: string;
+  status: GasStatus;
+  /** Year commissioned (from the ministry's table). */
+  opened?: number;
+  /** Capacity, million tonnes of crude a year, as on 1 April of mtpaYear. */
+  mtpa?: number;
+  mtpaYear?: number;
+  history?: [number, number][];
+  lat: number;
+  lon: number;
+  accuracy: string;
+  /** Where the position comes from. */
+  place: string;
+  /** Not in the ministry's table: from GEM's Global Chemicals Tracker. */
+  fromGem?: boolean;
+}
+type RefSource = { name: string; dataset: string; release: string; url: string; licence: string; licenceUrl: string; places: string };
+
 type GemSource = { name: string; dataset: string; release: string; citation: string; url: string; licence: string; licenceUrl: string };
 export interface GasRoutesData {
   /** Gas pipelines and LNG terminals (GGIT). */
@@ -81,6 +105,8 @@ export interface GasRoutesData {
   generatedAt: string;
   pipelines: GasPipeline[];
   terminals: GasTerminal[];
+  refineries?: Refinery[];
+  refinerySource?: RefSource;
 }
 
 type Box = [number, number, number, number];
@@ -203,7 +229,28 @@ const TX = {
     `By year means the year a pipeline first started working (the source's "start year"); later extensions are not shown apart.${n ? ` ${n} working pipeline${n === 1 ? ' has' : 's have'} no start year in the source and ${n === 1 ? 'is' : 'are'} not shown by year.` : ''}`,
   sdStatusHead: 'Mapped route length in this state, by status',
   sdKm: (n: number) => (n ? `${n.toLocaleString('en-IN')} km` : '–'),
+  refKey: 'Oil refinery',
+  refKind: 'Oil refinery',
+  refCompany: 'Company',
+  refCap: 'Capacity',
+  refCapVal: (n: number, y: number) => `${n.toLocaleString('en-IN')} million tonnes of crude oil a year (1 April ${y})`,
+  refCapZero: (y: number) => `0 in the ministry's table for 1 April ${y}`,
+  refOpened: 'Commissioned',
+  refHistory: 'Capacity over the years (million tonnes a year, 1 April)',
+  refPipes: 'Crude oil pipelines that end here',
+  refPipesNote: 'Worked out by India Monitor from the source\'s place names: pipelines whose end place, or a later stop in their name, is this town, or a branch of whose mapped route ends within about 20 km. A pipeline that starts here is not counted.',
+  refPlace: 'Position',
+  refExact: 'exact',
+  refApprox: 'approximate',
+  refNote: 'Capacity is the most crude oil the refinery can process in a year, not what it processes today. Figures are the newest in the ministry\'s open data (2021); some refineries have grown since.',
+  refGemNote: 'Not in the ministry\'s 2021 table. From Global Energy Monitor\'s Global Chemicals Tracker.',
+  refsHead: 'Oil refineries',
+  refsCount: (n: number) => `${n} refiner${n === 1 ? 'y' : 'ies'}`,
+  yearRefs: (n: number) => (n ? `, and ${n} refiner${n === 1 ? 'y' : 'ies'}` : ''),
 };
+
+/** Refineries shown (own switch in the key). */
+export let gasShowRef = true;
 
 /** Which statuses are shown (switches in the key). Kept while the visitor moves between pages. */
 export const gasShow: Record<GasStatus, boolean> = { operating: true, construction: true, proposed: true };
@@ -277,6 +324,31 @@ function kmBetween([lon1, lat1]: [number, number], [lon2, lat2]: [number, number
 
 /** Name on the map: "Dahej LNG Terminal" → "Dahej LNG"; FSRUs keep their name. */
 const shortName = (n: string) => n.replace(/\s+LNG Terminal$/i, ' LNG');
+/** Refinery name on the map: "IOCL Koyali, Vadodara refinery" → "Koyali refinery". */
+const refShort = (r: Refinery) => `${r.town.replace(/\s*\((?:Noonmati|Mahul)\)/, '').replace(/,.*$/, '').replace(' (SEZ)', ' SEZ')} refinery`;
+
+/** Crude oil pipelines that bring crude to a refinery, from GEM's place names (route directions in the
+ *  source are not reliable): the refinery's town is the pipeline's end place, or a later stop in its name
+ *  ("Paradip-Haldia-Barauni" ends at Haldia and Barauni, not Paradip), or a branch of the mapped route ends
+ *  within about 20 km. A pipeline whose start place is the refinery's town is never counted. */
+const TOWN_ALIAS: Record<string, string[]> = { bathinda: ['bhatinda'], mangaluru: ['mangalore'], visakhapatnam: ['vizag', 'visakh'], koyali: ['vadodara', 'baroda'] };
+function refPipes(r: Refinery, d: GasRoutesData): number[] {
+  const town = r.town.split(/[,(]/)[0].trim().split(/\s+/)[0].toLowerCase();
+  const names = [town, ...(TOWN_ALIAS[town] ?? [])];
+  const has = (text?: string) => !!text && names.some((n) => new RegExp(`\\b${n}\\b`, 'i').test(text));
+  const near = ([lon, lat]: [number, number]) => kmBetween([lon, lat], [r.lon, r.lat]) <= 20;
+  return d.pipelines.map((p, i) => ({ p, i }))
+    .filter(({ p }) => fuelOf(p) === 'oil' && !has(p.from?.split(/,|\snear\s/)[0]))
+    .filter(({ p }) => {
+      const stops = p.name.split(/\s*[-–]\s*/).slice(1).join(' ');
+      return has(p.to?.split(/,|\snear\s/)[0]) || has(stops) || p.lines.some((l, j) => j > 0 && (near(l[0]) || near(l[l.length - 1])));
+    })
+    .map(({ i }) => i);
+}
+
+function refCredit(s: RefSource): string {
+  return `${link(s.url, `${s.name}: ${s.dataset}, ${s.release}`, ' lang="en"')} <a href="${esc(safeUrl(s.licenceUrl))}" target="_blank" rel="noopener noreferrer" lang="en">${esc(s.licence)}</a> · Places: ${esc(s.places)}`;
+}
 
 let measureCtx: CanvasRenderingContext2D | null = null;
 function textWidth(s: string): number {
@@ -289,6 +361,11 @@ function textWidth(s: string): number {
 /** A small LNG tank (dome) on a dark disc. */
 function termGlyph(): string {
   return '<circle class="gr-t__disc" r="5.5"/><path class="gr-t__sign" d="M-2.8 2.4V0A2.8 2.8 0 0 1 2.8 0V2.4Z"/>';
+}
+
+/** A refinery: dark disc with a small distillation tower. */
+function refGlyph(): string {
+  return '<circle class="gr-t__disc" r="5.5"/><path class="gr-t__sign" d="M-2.6 3V-1.2H-1V3ZM-0.6 3V-3.2H1V3ZM1.4 3V0H2.8V3Z"/>';
 }
 
 /** Key, note and source under the map (shown while the layer is on). */
@@ -312,6 +389,7 @@ export function gasShell(_lang: Lang): string { // English only (rule 12); lang 
         <ul>
           ${line('operating')}${line('construction')}${line('proposed')}
           ${term('operating')}${term('construction')}${term('proposed')}
+          <li><button type="button" class="gr-sw" data-grref="1" aria-pressed="${gasShowRef}" title="${esc(tr('grSwitchHint'))}"><svg viewBox="-8 -8 16 16" aria-hidden="true"><g class="gr-t gr-t--ref gr-t--operating">${refGlyph()}</g></svg>${esc(TX.refKey)}</button></li>
         </ul>
         <div class="gr-year">
           <label class="gr-year__label">${esc(TX.yearHead)}
@@ -363,7 +441,7 @@ export function createGasLayer(o: {
   let data: GasRoutesData | null = null;
   let requested = false;
   let sel: SVGGElement | null = null;
-  type Term = { t: GasTerminal; x: number; y: number; el: SVGGElement; name: SVGTextElement; w: number; side?: Side; sx: number; sy: number; shown: boolean };
+  type Term = { t: { status: GasStatus; started?: number; name: string }; ref?: boolean; x: number; y: number; el: SVGGElement; name: SVGTextElement; w: number; side?: Side; sx: number; sy: number; shown: boolean };
   let terms: Term[] = [];
   /** pts: route points in map coordinates; part: which route part each point is on (for the line's direction). */
   type PipeName = { p: GasPipeline; el: SVGTextElement; w: number; pts: [number, number][]; part: number[] };
@@ -381,7 +459,10 @@ export function createGasLayer(o: {
   section.querySelector('.livemap__gr')?.addEventListener('click', (e) => {
     const b = (e.target as Element).closest<HTMLButtonElement>('.gr-sw');
     if (!b) return;
-    if (b.dataset.grf) {
+    if (b.dataset.grref) {
+      gasShowRef = !gasShowRef;
+      b.setAttribute('aria-pressed', String(gasShowRef));
+    } else if (b.dataset.grf) {
       const f = b.dataset.grf as GasFuel;
       gasShowFuel[f] = !gasShowFuel[f];
       b.setAttribute('aria-pressed', String(gasShowFuel[f]));
@@ -419,7 +500,8 @@ export function createGasLayer(o: {
     const km = Math.round(on.reduce((a, p) => a + (p.km ?? 0), 0));
     const tms = gasShowFuel.gas ? data.terminals.filter((x) => inYear(x.status, x.started)).length : 0;
     const noYear = pipes.filter((p) => p.status === 'operating' && p.started == null && gasShowFuel[fuelOf(p)]).length;
-    yearSum.innerHTML = `${esc(TX.yearSum(gasYear, on.length, km, tms))} <span class="gr-small">${esc(TX.yearNote(noYear))}</span>`;
+    const rfs = gasShowRef ? (data.refineries ?? []).filter((x) => inYear(x.status, x.opened)).length : 0;
+    yearSum.innerHTML = `${esc(TX.yearSum(gasYear, on.length, km, tms).replace(/\.$/, ''))}${esc(TX.yearRefs(rfs))}. <span class="gr-small">${esc(TX.yearNote(noYear))}</span>`;
   }
   function setYear(v: number) {
     gasYear = v > YEAR_NOW ? null : v;
@@ -476,6 +558,9 @@ export function createGasLayer(o: {
       <g class="gr-terms">${d.terminals
         .map((tm, i) => `<g class="gr-t gr-t--${tm.status}" data-gt="${i}" display="none" tabindex="0" role="button"
             aria-label="${esc(`${tm.name} (${tr(STATUS_KEY[tm.status])})`)}">${termGlyph()}<text class="gr-t__name" display="none" dy="0.35em">${esc(shortName(tm.name))}</text></g>`)
+        .join('')}${(d.refineries ?? [])
+        .map((r, i) => `<g class="gr-t gr-t--ref gr-t--${r.status}" data-gref="${i}" display="none" tabindex="0" role="button"
+            aria-label="${esc(`${r.name} (${TX.refKind}, ${tr(STATUS_KEY[r.status])})`)}">${refGlyph()}<text class="gr-t__name" display="none" dy="0.35em">${esc(refShort(r))}</text></g>`)
         .join('')}</g>`;
     sel = group.querySelector('.gr-sel');
     const els = group.querySelectorAll<SVGGElement>('.gr-t');
@@ -484,6 +569,11 @@ export function createGasLayer(o: {
       const el = els[i];
       return { t: tm, x, y, el, name: el.querySelector('text')!, w: textWidth(shortName(tm.name)), sx: 0, sy: 0, shown: false };
     });
+    const refEls = group.querySelectorAll<SVGGElement>('.gr-t--ref[data-gref]');
+    for (const [i, r] of (d.refineries ?? []).entries()) {
+      const [x, y] = project(r.lon, r.lat);
+      terms.push({ t: { status: r.status, started: r.opened, name: r.name }, ref: true, x, y, el: refEls[i], name: refEls[i].querySelector('text')!, w: textWidth(refShort(r)), sx: 0, sy: 0, shown: false });
+    }
     // Names: tried at points along the pipeline (the part in view, middle first) until one has room.
     const nameEls = group.querySelectorAll<SVGTextElement>('.gr-n');
     pipeNames = d.pipelines
@@ -496,7 +586,7 @@ export function createGasLayer(o: {
     renderList();
     applyYear();
     section.querySelector('.livemap__grsrc')!.innerHTML =
-      `${esc(tr('grLayer'))}: ${credit(d)} · ${d.pipelines.length} ${esc(tr('grPipelinesCount'))} · ${d.terminals.length} ${esc(tr('grTerminalsCount'))}`;
+      `${esc(tr('grLayer'))}: ${credit(d)}${d.refinerySource ? ` · Refineries: ${refCredit(d.refinerySource)}` : ''} · ${d.pipelines.length} ${esc(tr('grPipelinesCount'))} · ${d.terminals.length} ${esc(tr('grTerminalsCount'))}${d.refineries?.length ? ` · ${esc(TX.refsCount(d.refineries.length))}` : ''}`;
     o.redraw();
     // A search result asked to open a pipeline or terminal ("gas:<id>", set by openGasFromSearch).
     const want = sessionStorage.getItem(OPEN_KEY);
@@ -578,33 +668,46 @@ export function createGasLayer(o: {
     if (!data) return;
     const pi = data.pipelines.findIndex((p) => p.id === id);
     const ti = pi < 0 ? data.terminals.findIndex((x) => x.id === id) : -1;
-    if (pi < 0 && ti < 0) return;
+    const ri = pi < 0 && ti < 0 ? (data.refineries ?? []).findIndex((x) => x.id === id) : -1;
+    if (pi < 0 && ti < 0 && ri < 0) return;
+    let status: GasStatus;
+    let started: number | undefined;
+    let pts: [number, number][];
+    let el: Element | null;
     if (pi >= 0) {
       const p = data.pipelines[pi];
-      gasShow[p.status] = true;
       gasShowFuel[fuelOf(p)] = true;
-    } else {
-      gasShow[data.terminals[ti].status] = true;
+      ({ status, started } = p);
+      pts = p.lines.flat().map(([lon, lat]) => project(lon, lat));
+      el = group.querySelector(`.gr-hit[data-gr="${pi}"]`);
+    } else if (ti >= 0) {
+      const x = data.terminals[ti];
       gasShowFuel.gas = true;
+      ({ status, started } = x);
+      pts = [project(x.lon, x.lat)];
+      el = group.querySelector(`.gr-t[data-gt="${ti}"]`);
+    } else {
+      const r = data.refineries![ri];
+      gasShowRef = true;
+      status = r.status;
+      started = r.opened;
+      pts = [project(r.lon, r.lat)];
+      el = group.querySelector(`.gr-t[data-gref="${ri}"]`);
     }
+    gasShow[status] = true;
     // Hidden by the year slider? Back to "now".
-    const st = pi >= 0 ? data.pipelines[pi] : data.terminals[ti];
-    if (!inYear(st.status, st.started)) {
+    if (!inYear(status, started)) {
       stopPlay();
       setYear(YEAR_NOW + 1);
     }
     section.querySelectorAll<HTMLButtonElement>('.gr-sw').forEach((b) =>
-      b.setAttribute('aria-pressed', String(b.dataset.grf ? gasShowFuel[b.dataset.grf as GasFuel] : gasShow[b.dataset.grs as GasStatus])));
+      b.setAttribute('aria-pressed', String(b.dataset.grref ? gasShowRef : b.dataset.grf ? gasShowFuel[b.dataset.grf as GasFuel] : gasShow[b.dataset.grs as GasStatus])));
     applyShow();
-    const pts = pi >= 0
-      ? data.pipelines[pi].lines.flat().map(([lon, lat]) => project(lon, lat))
-      : [project(data.terminals[ti].lon, data.terminals[ti].lat)];
     const xs = pts.map((q) => q[0]);
     const ys = pts.map((q) => q[1]);
     o.focus?.(Math.min(...xs), Math.min(...ys), Math.max(...xs), Math.max(...ys));
     section.querySelector('.livemap__stage, svg')?.scrollIntoView({ block: 'center', behavior: 'smooth' });
     o.redraw();
-    const el = pi >= 0 ? group.querySelector(`.gr-hit[data-gr="${pi}"]`) : group.querySelector(`.gr-t[data-gt="${ti}"]`);
     if (el && o.open) setTimeout(() => o.open!(el), 350);
   }
 
@@ -640,7 +743,7 @@ export function createGasLayer(o: {
     lastScale = p.scale;
     lastView = { w: p.viewW, h: p.viewH };
     for (const m of terms) {
-      let show = on && gasShow[m.t.status] && gasShowFuel.gas && inYear(m.t.status, m.t.started);
+      let show = on && gasShow[m.t.status] && (m.ref ? gasShowRef : gasShowFuel.gas) && inYear(m.t.status, m.t.started);
       if (show) {
         [m.sx, m.sy] = p.toScreen(m.x, m.y);
         show = m.sx > -10 && m.sx < p.viewW + 10 && m.sy > -10 && m.sy < p.viewH + 10;
@@ -755,8 +858,12 @@ export function createGasLayer(o: {
     return el && data ? (data.pipelines[Number(el.getAttribute('data-gr'))] ?? null) : null;
   };
   const termOf = (target: Element): GasTerminal | null => {
-    const el = target.closest('.gr-t');
+    const el = target.closest('.gr-t[data-gt]');
     return el && data ? (data.terminals[Number(el.getAttribute('data-gt'))] ?? null) : null;
+  };
+  const refOf = (target: Element): Refinery | null => {
+    const el = target.closest('.gr-t[data-gref]');
+    return el && data ? (data.refineries?.[Number(el.getAttribute('data-gref'))] ?? null) : null;
   };
 
   const km = (p: GasPipeline) => (p.km != null ? `${p.kmEstimated ? '~' : ''}${p.km.toLocaleString('en-IN')} km` : '');
@@ -766,6 +873,8 @@ export function createGasLayer(o: {
     if (p) return `<strong>${esc(p.name)}</strong><span>${esc([tr(FUEL_KEY[fuelOf(p)]), tr(STATUS_KEY[p.status]), km(p)].filter(Boolean).join(' · '))}</span>`;
     const tm = termOf(target);
     if (tm) return `<strong>${esc(tm.name)}</strong><span>${esc([tr('grTerminalKey'), tr(STATUS_KEY[tm.status]), tm.place].filter(Boolean).join(' · '))}</span>`;
+    const rf = refOf(target);
+    if (rf) return `<strong>${esc(rf.name)}</strong><span>${esc([TX.refKind, tr(STATUS_KEY[rf.status]), rf.mtpa != null ? `${rf.mtpa} ${tr('grMtpa')}` : ''].filter(Boolean).join(' · '))}</span>`;
     return '';
   }
 
@@ -848,6 +957,29 @@ export function createGasLayer(o: {
       ${end(d, tm.wiki, 'grTermNote', 'gas')}`;
   }
 
+  function refCard(r: Refinery, d: GasRoutesData): string {
+    const src = d.refinerySource;
+    const linked = refPipes(r, d);
+    const hist = (r.history ?? []).filter(([, v], i, a) => i === 0 || i === a.length - 1 || v !== a[i - 1][1]);
+    return `${top()}
+      <h3>${esc(r.name)}</h3>
+      <p class="pop__place"><span class="gr-st gr-st--${r.status}">${esc(tr(STATUS_KEY[r.status]))}</span> · ${esc(TX.refKind)} · ${esc(r.town)}, ${esc(getState(r.st)?.name.en ?? r.st)}</p>
+      <ul class="pop__og">
+        ${row('grStatus', tr(STATUS_KEY[r.status]))}
+        <li><span>${esc(TX.refCompany)}</span><b>${esc(r.company)}</b></li>
+        ${r.mtpa != null && r.mtpaYear ? `<li><span>${esc(TX.refCap)}</span><b>${esc(r.mtpa ? TX.refCapVal(r.mtpa, r.mtpaYear) : TX.refCapZero(r.mtpaYear))}</b></li>` : ''}
+        ${r.opened ? `<li><span>${esc(TX.refOpened)}</span><b>${r.opened}</b></li>` : ''}
+      </ul>
+      ${hist.length > 1 ? `<p class="gr-unitshead">${esc(TX.refHistory)}</p><p class="gr-small">${hist.map(([y, v]) => `${y}: ${v}`).join(' · ')}</p>` : ''}
+      ${linked.length ? `<p class="gr-unitshead">${esc(TX.refPipes)}</p><ul class="gr-units">${linked
+        .map((i) => d.pipelines[i])
+        .map((p) => `<li><i class="gr-fdot gr-fdot--${fuelOf(p)}" aria-hidden="true"></i><b>${esc(pipeShort(p))}</b> · ${esc(tr(STATUS_KEY[p.status]))}</li>`)
+        .join('')}</ul><p class="gr-small">${esc(TX.refPipesNote)}</p>` : ''}
+      <p class="og-acc${r.accuracy === 'exact' ? '' : ' og-acc--approx'}">${esc(TX.refPlace)}: ${esc(r.accuracy === 'exact' ? TX.refExact : TX.refApprox)} (${esc(r.place)})</p>
+      <p class="pop__note">${esc(r.fromGem ? TX.refGemNote : TX.refNote)}</p>
+      <div class="pop__meta">${r.fromGem ? credit(d, 'gas').replace(/Global Gas Infrastructure Tracker \([^)]*\)/, 'Global Chemicals Tracker') : src ? refCredit(src) : ''}</div>`;
+  }
+
   /** Tap on a pipeline or terminal: the card, and the element to mark active. */
   function card(target: Element): { html: string; el: Element | null } | null {
     if (!data || !layerOn.gasroutes) return null;
@@ -862,6 +994,12 @@ export function createGasLayer(o: {
       const linked = connectedTo(tm, data);
       if (sel) sel.innerHTML = linked.map((i) => `<path d="${group.querySelector(`.gr-hit[data-gr="${i}"]`)?.getAttribute('d') ?? ''}"/>`).join('');
       return { html: termCard(tm, data), el: linked.length ? sel : target.closest('.gr-t') };
+    }
+    const rf = refOf(target);
+    if (rf) {
+      const linked = refPipes(rf, data);
+      if (sel) sel.innerHTML = linked.map((i) => `<path d="${group.querySelector(`.gr-hit[data-gr="${i}"]`)?.getAttribute('d') ?? ''}"/>`).join('');
+      return { html: refCard(rf, data), el: linked.length ? sel : target.closest('.gr-t') };
     }
     return null;
   }
@@ -886,10 +1024,11 @@ const STATUS_ORDER: GasStatus[] = ['operating', 'construction', 'proposed'];
 /** The panel's HTML for one state, or '' when the state has no terminal and no mapped pipeline. */
 export function gasStatePanelHtml(d: GasRoutesData, code: string, _lang: Lang): string {
   const terms = d.terminals.filter((x) => x.st === code);
+  const refs = (d.refineries ?? []).filter((x) => x.st === code).sort((a, b) => (b.mtpa ?? 0) - (a.mtpa ?? 0));
   const pipes = d.pipelines
     .filter((p) => p.states?.includes(code))
     .sort((a, b) => STATUS_ORDER.indexOf(a.status) - STATUS_ORDER.indexOf(b.status) || (b.km ?? 0) - (a.km ?? 0));
-  if (!terms.length && !pipes.length) return '';
+  if (!terms.length && !pipes.length && !refs.length) return '';
   const st = (s: GasStatus) => `<span class="gr-st gr-st--${s}">${esc(tr(STATUS_KEY[s]))}</span>`;
   const termRows = terms
     .map((x) => {
@@ -912,9 +1051,10 @@ export function gasStatePanelHtml(d: GasRoutesData, code: string, _lang: Lang): 
   const rest = pipes.slice(6).map(pipeRow).join('');
   return `
     <header class="panel__head"><h2 id="sd-gas">${esc(tr('grLayer'))}</h2>
-      <span class="wpanel__count">${pipes.length} ${esc(tr('grPipelinesCount'))} · ${terms.length} ${esc(tr('grTerminalsCount'))}</span></header>
+      <span class="wpanel__count">${pipes.length} ${esc(tr('grPipelinesCount'))} · ${terms.length} ${esc(tr('grTerminalsCount'))}${refs.length ? ` · ${esc(TX.refsCount(refs.length))}` : ''}</span></header>
     <div class="panel__body gr-sd">
       ${terms.length ? `<h3>${esc(tr('grTerminalsHead'))}</h3><ul class="gr-units">${termRows}</ul>` : ''}
+      ${refs.length ? `<h3>${esc(TX.refsHead)}</h3><ul class="gr-units">${refs.map((r) => `<li><b>${esc(r.name)}</b> · ${st(r.status)}${r.mtpa ? ` · ${r.mtpa} ${esc(tr('grMtpa'))} (${r.mtpaYear})` : ''}${r.opened ? ` · <small>since ${r.opened}</small>` : ''}</li>`).join('')}</ul>` : ''}
       ${pipes.length ? `<h3>${esc(tr('grPipesHead'))}</h3><ul class="gr-units">${first}</ul>` : ''}
       ${rest ? `<details><summary>${esc(tr('grShowAll'))} (${pipes.length})</summary><ul class="gr-units">${rest}</ul></details>` : ''}
       ${(() => {
@@ -931,7 +1071,7 @@ export function gasStatePanelHtml(d: GasRoutesData, code: string, _lang: Lang): 
           : '';
       })()}
       <p class="sdash__note">${esc(tr('grSdNote'))}</p>
-      <p class="sdash__src">${credit(d)}</p>
+      <p class="sdash__src">${credit(d)}${refs.length && d.refinerySource ? ` · ${refCredit(d.refinerySource)}` : ''}</p>
     </div>`;
 }
 
@@ -970,7 +1110,10 @@ export async function findGas(query: string, max = 5): Promise<{ id: string; nam
   const terms = d.terminals
     .filter((x) => ok([x.name, x.owner, x.operator, x.place, ...states(x.st ? [x.st] : [])]))
     .map((x) => ({ id: x.id, name: x.name, what: `LNG terminal · ${tr(STATUS_KEY[x.status])}` }));
-  return [...terms, ...pipes].slice(0, max);
+  const refs = (d.refineries ?? [])
+    .filter((x) => ok([x.name, x.company, x.town, 'refinery', ...states([x.st])]))
+    .map((x) => ({ id: x.id, name: x.name, what: `Oil refinery · ${tr(STATUS_KEY[x.status])}${x.mtpa ? ` · ${x.mtpa} ${tr('grMtpa')}` : ''}` }));
+  return [...terms, ...refs, ...pipes].slice(0, max);
 }
 
 /** Remember which pipeline or terminal to open; the layer opens it once the map has loaded it. */
@@ -990,7 +1133,7 @@ export function fillGasSearch(root: HTMLElement): void {
       if (!box.isConnected || !found.length) return;
       box.innerHTML = `
         <section class="gr-search" aria-labelledby="gr-search-h">
-          <h2 id="gr-search-h">Pipelines and LNG terminals matching “${esc(q)}”</h2>
+          <h2 id="gr-search-h">Pipelines, LNG terminals and refineries matching “${esc(q)}”</h2>
           <ul>${found.map((f) => `<li><a href="#/" data-gas-open="${esc(f.id)}">${esc(f.name)}</a> <small>${esc(f.what)}</small></li>`).join('')}</ul>
         </section>`;
       box.addEventListener('click', (e) => {

@@ -146,3 +146,6 @@
 /* State page: route length by status */
 .gr-kmtable { width: auto; margin: 0.25rem 0; }
 .gr-kmtable th, .gr-kmtable td { padding: 0.2rem 0.6rem 0.2rem 0; }
+/* Refineries: orange ring (crude oil colour), tower sign */
+.gr-t--ref .gr-t__disc { stroke: #fb923c; }
+.gr-t--ref .gr-t__sign { fill: #fed7aa; }
