@@ -39,8 +39,6 @@ const STRINGS = {
   sdFullMap: { en: 'Open the full map', hi: 'पूरा नक्शा खोलें' },
   searchPlaceholder: { en: 'Search news', hi: 'ख़बरें खोजें' },
   searchLabel: { en: 'Search', hi: 'खोजें' },
-  langSwitch: { en: 'हिंदी', hi: 'English' },
-  langSwitchLabel: { en: 'Switch to Hindi', hi: 'अंग्रेज़ी में देखें' },
 
   alertTitle: { en: 'Official warning', hi: 'आधिकारिक चेतावनी' },
   alertIssuedBy: { en: 'Issued by', hi: 'जारीकर्ता' },

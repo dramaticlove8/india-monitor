@@ -23,9 +23,6 @@ export function topBar(lang: Lang, sample: boolean, query = '', theme: Theme = '
         <input id="q" name="q" type="search" value="${esc(query)}" placeholder="${esc(t('searchPlaceholder', lang))}" autocomplete="off" />
       </form>
       <button class="theme-btn" type="button" data-action="toggle-theme" aria-label="${esc(themeLabel)}" title="${esc(themeLabel)}">${toLight ? SUN : MOON}</button>
-      <button class="lang-btn" type="button" data-action="toggle-lang" aria-label="${esc(t('langSwitchLabel', lang))}" lang="${lang === 'en' ? 'hi' : 'en'}">
-        ${esc(t('langSwitch', lang))}
-      </button>
     </header>
     ${statusBar(lang, sample)}`;
 }

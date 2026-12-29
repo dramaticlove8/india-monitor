@@ -3,18 +3,13 @@ import type { AppData, Lang } from '../data/types';
 export type Theme = 'dark' | 'light';
 const THEME_KEY = 'im-theme';
 
-// Shared app state: chosen language and loaded data.
-
-const LANG_KEY = 'im-lang';
-
-function readLang(): Lang {
-  try {
-    const saved = localStorage.getItem(LANG_KEY);
-    if (saved === 'en' || saved === 'hi') return saved;
-  } catch {
-    /* storage may be blocked */
-  }
-  return navigator.language?.toLowerCase().startsWith('hi') ? 'hi' : 'en';
+// Shared app state: language and loaded data.
+// The site is English only (user's decision, 29 Dec 2026). Code still passes `lang` around and texts
+// keep their Hindi side for now, but the site always uses 'en'; a Hindi choice saved earlier is forgotten.
+try {
+  localStorage.removeItem('im-lang');
+} catch {
+  /* storage may be blocked */
 }
 
 /** Charcoal (dark) is the default; light only when the visitor chose it. index.html applies it before the page draws. */
@@ -27,20 +22,10 @@ function readTheme(): Theme {
 }
 
 export const store = {
-  lang: readLang(),
+  lang: 'en' as Lang,
   theme: readTheme(),
   data: null as AppData | null,
 };
-
-export function setLang(lang: Lang): void {
-  store.lang = lang;
-  try {
-    localStorage.setItem(LANG_KEY, lang);
-  } catch {
-    /* ignore */
-  }
-  document.documentElement.lang = lang;
-}
 
 export function setTheme(theme: Theme): void {
   store.theme = theme;

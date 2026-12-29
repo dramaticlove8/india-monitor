@@ -183,12 +183,7 @@ a { color: inherit; }
   border-radius: 999px; border: 1px solid var(--line); background: var(--btn); color: var(--ink);
 }
 .theme-btn svg { width: 18px; height: 18px; }
-.lang-btn {
-  flex: none; font: inherit; font-weight: 700; font-size: 0.9rem;
-  padding: 0.45rem 0.8rem; border-radius: 999px; cursor: pointer;
-  border: 1px solid var(--line); background: var(--btn); color: var(--ink);
-}
-.lang-btn:hover, .theme-btn:hover { background: var(--btn-hover); border-color: var(--btn-line); }
+.theme-btn:hover { background: var(--btn-hover); border-color: var(--btn-line); }
 
 @media (max-width: 480px) {
   .logo span { display: none; }

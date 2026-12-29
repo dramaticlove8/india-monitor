@@ -1,6 +1,6 @@
 # India Monitor
 
-What is happening across India, on one screen: news by state, disaster alerts and market news, in simple Hindi and English.
+What is happening across India, on one screen: news by state, disaster alerts and market news, in simple English. **English only since 29 Dec 2026** (the Hindi switch was removed; texts in the code still have a Hindi side, unused, to be cleaned up later).
 
 > **Promise:** understand India today in two minutes.
 

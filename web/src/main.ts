@@ -1,6 +1,6 @@
 import './styles/main.css';
 import { go, parseRoute } from './app/router';
-import { setLang, setTheme, store } from './app/store';
+import { setTheme, store } from './app/store';
 import { footer } from './components/footer';
 import { indiaMap } from './components/indiaMap';
 import { mountLiveMap } from './components/liveMap';
@@ -75,11 +75,6 @@ function render(): void {
 // One set of listeners for the whole page (the HTML is re-rendered often).
 root.addEventListener('click', (e) => {
   const target = e.target as HTMLElement;
-  if (target.closest('[data-action="toggle-lang"]')) {
-    setLang(store.lang === 'en' ? 'hi' : 'en');
-    render();
-    return;
-  }
   // Light/dark switch: colours change by CSS; only the button is redrawn, so the map keeps its zoom.
   const themeBtn = target.closest<HTMLElement>('[data-action="toggle-theme"]');
   if (themeBtn) {
