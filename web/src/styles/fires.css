@@ -37,3 +37,18 @@
 .pop__fihead { display: flex; align-items: center; gap: 0.45rem; }
 .pop__fihead svg { width: 18px; height: 18px; flex: none; overflow: visible; }
 .fi-pop__note { color: #d4d4d4; }
+
+/* Fires panel on state pages (firesLayer.ts fillFiresStateDash): page colours, both themes. */
+.sdash__fi { --fi-bar: #f97316; --fi-up: #fb923c; --fi-down: #4ade80; }
+:root[data-theme="light"] .sdash__fi { --fi-bar: #c2410c; --fi-up: #c2410c; --fi-down: #15803d; }
+.fi-sd__trend { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.25rem 1rem; margin: 0 0 0.75rem; font-size: 0.88rem; color: var(--ink-soft); }
+.fi-sd__trend b { color: var(--ink); font-size: 1.05rem; }
+.fi-sd__up { color: var(--fi-up); font-weight: 600; }
+.fi-sd__down { color: var(--fi-down); font-weight: 600; }
+.fi-sd__same { color: var(--muted); }
+.fi-sd__list { list-style: none; margin: 0 0 0.6rem; padding: 0; display: grid; gap: 0.55rem; }
+.fi-sd__row { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0.15rem 0.6rem; font-size: 0.88rem; }
+.fi-sd__name { min-width: 0; overflow-wrap: anywhere; }
+.fi-sd__bar { grid-column: 1 / -1; height: 4px; background: var(--line); border-radius: 2px; overflow: hidden; }
+.fi-sd__bar i { display: block; height: 100%; background: var(--fi-bar); border-radius: 2px; }
+.fi-sd__meta { grid-column: 1 / -1; color: var(--muted); font-size: 0.78rem; }

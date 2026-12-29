@@ -105,6 +105,21 @@ function stateName(code: string, lang: Lang): string {
   return s ? pick(s.name, lang) : code;
 }
 
+/** One fetch of fires.json, shared by the map layer and the state page panel. */
+let firesPromise: Promise<FiresData> | null = null;
+function loadFires(): Promise<FiresData> {
+  firesPromise ??= fetch('./data/fires.json')
+    .then((r) => {
+      if (!r.ok) throw new Error(`fires.json: ${r.status}`);
+      return r.json() as Promise<FiresData>;
+    })
+    .catch((err) => {
+      firesPromise = null; // try again next time
+      throw err;
+    });
+  return firesPromise;
+}
+
 /** Key, note and source line under the map. Filled in once the data has loaded. */
 export function firesShell(lang: Lang): string {
   const dot = (s: Strength, low = false) =>
@@ -214,11 +229,7 @@ export function createFiresLayer(o: {
   function ensure() {
     if (!layerOn.fires || requested) return;
     requested = true;
-    fetch('./data/fires.json')
-      .then((r) => {
-        if (!r.ok) throw new Error(`fires.json: ${r.status}`);
-        return r.json() as Promise<FiresData>;
-      })
+    loadFires()
       .then((d) => {
         if (!section.isConnected) return;
         data = d;
@@ -409,4 +420,69 @@ export function createFiresLayer(o: {
       return { html: dotCard(list, data), el: sel };
     },
   };
+}
+
+/**
+ * Fires panel on a state page: detections in this state in the file's 48 hours, the last
+ * 24 hours against the 24 hours before, and the busiest districts. Hidden when there were none.
+ * The two halves are counted back from the file's own time, so each holds the same satellite passes.
+ * stateDash.ts gives the empty <section data-sd-fi>; main.ts calls this after each render.
+ */
+export function fillFiresStateDash(root: HTMLElement, lang: Lang): void {
+  const panel = root.querySelector<HTMLElement>('[data-sd-fi]');
+  const code = root.querySelector<HTMLElement>('[data-state-dash]')?.dataset.stateDash;
+  if (!panel || !code) return;
+  loadFires()
+    .then((d) => {
+      if (!panel.isConnected) return;
+      const mine = new Map(d.districts.filter((r) => r[0] === code).map((r) => [r[2], r]));
+      if (!mine.size) return; // nothing seen in this state: the panel stays hidden
+      const base = new Date(d.timeBase).getTime();
+      const end = new Date(d.generatedAt).getTime();
+      let recent = 0;
+      let before = 0;
+      const recentBy = new Map<number, number>();
+      for (const p of d.points) {
+        if (!mine.has(p[7])) continue;
+        const at = base + p[2] * 60_000;
+        if (at > end - 24 * HOUR) {
+          recent++;
+          recentBy.set(p[7], (recentBy.get(p[7]) ?? 0) + 1);
+        } else if (at > end - 48 * HOUR) before++;
+      }
+      const total = [...mine.values()].reduce((s, r) => s + r[3], 0);
+      const fmt = (n: number) => n.toLocaleString('en-IN');
+      const diff = recent - before;
+      const same = Math.abs(diff) <= Math.max(2, 0.15 * before);
+      const trend = same
+        ? `<span class="fi-sd__same">${esc(t('fiSdSame', lang))}</span>`
+        : diff > 0
+          ? `<span class="fi-sd__up">↑ ${esc(t('fiSdMore', lang).replace('{n}', fmt(diff)))}</span>`
+          : `<span class="fi-sd__down">↓ ${esc(t('fiSdFewer', lang).replace('{n}', fmt(-diff)))}</span>`;
+      const top = [...mine.values()].sort((a, b) => b[3] - a[3] || b[4] - a[4]).slice(0, 6);
+      const max = top[0][3];
+      const row = ([, name, i, n, frp, last]: FiresData['districts'][number]) => {
+        const r24 = recentBy.get(i) ?? 0;
+        return `<li class="fi-sd__row">
+          <span class="fi-sd__name" lang="en">${esc(name)}</span>
+          <b>${fmt(n)}</b>
+          <span class="fi-sd__bar" aria-hidden="true"><i style="width:${Math.max(4, Math.round((n / max) * 100))}%"></i></span>
+          <span class="fi-sd__meta">${esc(t('fiSdIn24', lang).replace('{n}', fmt(r24)))} · ${esc(t('fiSdStrongest', lang))}: ${esc(t(STRENGTH_KEY[strength(frp)], lang).replace(/\s*\(.*\)$/, '').toLowerCase())} · ${esc(t('fiSdLast', lang))} ${esc(ago(new Date(last).getTime(), lang))}</span>
+        </li>`;
+      };
+      const rest = mine.size - top.length;
+      panel.innerHTML = `
+        <header class="panel__head"><h2 id="sd-fi">${esc(t('fiSdTitle', lang))}</h2>
+          <span class="wpanel__count">${d.sample ? '<span class="badge-sample">SAMPLE</span> ' : ''}${fmt(total)}</span></header>
+        <div class="panel__body fi-sd">
+          <p class="fi-sd__trend"><span>${esc(t('fiSdLast24', lang))}: <b>${fmt(recent)}</b></span><span>${esc(t('fiSdBefore', lang))}: <b>${fmt(before)}</b></span>${trend}</p>
+          <ul class="fi-sd__list">${top.map(row).join('')}</ul>
+          ${rest > 0 ? `<p class="sdash__note">${esc(t('fiSdRest', lang).replace('{n}', String(rest)))}</p>` : ''}
+          <p class="sdash__note">${esc(t('fiSdNote', lang))}</p>
+          <p class="sdash__src">${link(d.source.url, t('fiCredit', lang))} · ${esc(t('updated', lang))} ${esc(formatTime(d.generatedAt, lang))}</p>
+          <button type="button" class="wpanel__map" data-action="show-fires">${esc(t('fiSdMap', lang))} →</button>
+        </div>`;
+      panel.hidden = false;
+    })
+    .catch((err) => console.error(err));
 }

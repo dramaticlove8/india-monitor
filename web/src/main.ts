@@ -15,6 +15,7 @@ import { fillOilGasStateDash } from './components/oilGasLayer'; // oil & gas fie
 import { fillPowerStateDash } from './components/powerPlantsLayer'; // power plants: power mix panel on state pages
 import { fillFarmingStateDash } from './components/farmingLayer'; // farming panel on state pages
 import { fillQuakeStateDash } from './components/quakeLayer'; // earthquakes panel on state pages
+import { fillFiresStateDash } from './components/firesLayer'; // fires panel on state pages
 import { topBar } from './components/topBar';
 import { loadData } from './data/load';
 import { esc } from './lib/html';
@@ -65,6 +66,7 @@ function render(): void {
   fillPowerStateDash(root, lang); // power plants: power mix panel on state pages
   fillFarmingStateDash(root, lang); // farming panel (mandi crop prices) on state pages
   fillQuakeStateDash(root, lang); // earthquakes panel on state pages
+  fillFiresStateDash(root, lang); // fires panel on state pages
 
   const mapEl = root.querySelector<HTMLElement>('#india-map');
   if (mapEl) {
@@ -100,6 +102,13 @@ root.addEventListener('click', (e) => {
     if (parseRoute().name === 'home') render();
     else go('/');
     // After the re-render (and after hashchange's scroll-to-top when coming from another page).
+    setTimeout(() => root.querySelector('#india-map')?.scrollIntoView({ behavior: 'smooth', block: 'start' }), 80);
+  }
+  // Fires panel on a state page (firesLayer.ts): "See on the map" → the fires layer.
+  if (target.closest('[data-action="show-fires"]')) {
+    layerOn.fires = true;
+    if (parseRoute().name === 'home') render();
+    else go('/');
     setTimeout(() => root.querySelector('#india-map')?.scrollIntoView({ behavior: 'smooth', block: 'start' }), 80);
   }
   if (target.closest('[data-action="show-quakes"]')) {

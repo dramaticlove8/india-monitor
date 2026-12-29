@@ -328,6 +328,7 @@ Switch on **Forest and farm fires** in the map's Layers panel (group "Weather an
 - **Tap** a circle for the district's count, strongest fire and latest detection. Tap a dot for the time in IST (and day or night), the satellite, confidence, fire strength (FRP), the position, how many other detections are at the same spot, a link to NASA's FIRMS fire map, and the credit.
 - **A note under the map and in every card says what these are:** satellite heat detections, **not confirmed forest fires**. Many are farm burning; some are factories, steel plants or gas flares (Angul, Jajpur, Bharuch and Kutch show many). Clouds hide fires. NASA advises against using them for local decisions.
 - Fast on cheap phones: all dots together are 6 SVG paths, and a tap finds the nearest dot by distance.
+- **State pages** show a fires panel when satellites saw fire in that state: the 48-hour count, the last 24 hours against the 24 hours before (counted back from the data's own time, so both halves hold the same satellite passes; within about 15 % reads "about the same"), the six busiest districts (count, how many in the last 24 h, strongest fire, last seen), the note, the credit and a "See on the map" button. A state with no detections has no panel.
 - Data: `web/public/data/fires.json`, written by `pipeline/fires.mjs` from NASA FIRMS (VIIRS on NOAA-20 and NOAA-21, MODIS on Aqua) on every scheduled run. Needs the free `FIRMS_MAP_KEY` secret. Terms and credit: `docs/fire-sources.md`. First live run: 28 Dec 2026, 1,939 detections in 289 districts.
 
 ## Business news layer
