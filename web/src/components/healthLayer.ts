@@ -237,8 +237,7 @@ export function fillHealthStateDash(root: HTMLElement, lang: Lang): void {
         .join(', ');
       const row = (x: Outbreak) => `<li class="hl-sd__row">
           <svg viewBox="-8 -8 16 16" aria-hidden="true"><path class="hl__x${crossClass([x])}" d="${crossPath(R)}"/></svg>
-          <b>${esc(x.disease ?? '–')}</b>
-          <span class="hl-sd__place">${esc(x.district ?? '')}${x.atState ? ' *' : ''}${x.newDistrict ? ` (${esc(w('shownIn'))} ${esc(x.newDistrict.parent)})` : ''}</span>
+          <span class="hl-sd__what"><b>${esc(x.disease ?? '–')}</b> <span class="hl-sd__place">· ${esc(x.district ?? '')}${x.atState ? ' *' : ''}${x.newDistrict ? ` (${esc(w('shownIn'))} ${esc(x.newDistrict.parent)})` : ''}</span></span>
           <span class="hl-sd__facts">${esc(String(num(x.cases)))} ${esc(w(x.cases === 1 ? 'sdCase' : 'sdCases'))} · ${esc(String(num(x.deaths)))} ${esc(w(x.deaths === 1 ? 'sdDeath' : 'sdDeaths'))}${x.status ? ` · ${esc(x.status)}` : ''} · ${esc(weekText(x.week, x.year, lang))}</span>
           ${link(x.url, 'PDF', ` aria-label="${esc(w('pdf'))}: ${esc(x.id)}"`)}
         </li>`;
