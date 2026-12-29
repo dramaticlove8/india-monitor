@@ -211,7 +211,7 @@ node pipeline/earthquakes.mjs
 2. Keeps quakes inside the box 0–42° N, 60–100° E (India, its neighbours and the seas around it).
 3. Decides "inside India" with the site's own India outline (`web/public/data/india-states.topo.json`), not with the feed's place text, and notes the state code.
 4. Keeps **magnitude 3 and up inside India, 4.5 and up around it** (agreed with the user, 28 Dec 2026).
-5. Copies magnitude, depth, place text exactly as USGS gives it, time (UTC), position, review status and the link to the official USGS event page. Nothing is changed or invented. Newest first.
+5. Copies magnitude, depth, place text exactly as USGS gives it, time (UTC), position, review status and the link to the official USGS event page. When USGS has them, it also copies the number of "Did You Feel It?" reports (`felt`), the shaking those people reported (`cdi`) and the shaking estimated by USGS ShakeMap (`mmi`), both on the Modified Mercalli scale. Nothing is changed or invented. Newest first.
 6. If the feed cannot be read, the job stops with an error and the last `earthquakes.json` is kept.
 
 Runs on every workflow run (every 30 minutes). India's National Center for Seismology is not used: its terms disagree with each other and it has no feed.

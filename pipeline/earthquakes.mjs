@@ -19,8 +19,10 @@
 //   3. Decides "inside India" with the site's own India outline (india-states.topo.json,
 //      India's official boundaries), not with the feed's place text, and notes the state.
 //   4. Keeps magnitude 3 and up inside India, 4.5 and up around it (agreed with the user).
-//   5. Copies magnitude, depth, place text exactly as given, time, position and the link to
-//      the official USGS event page; nothing is changed or invented. Newest first.
+//   5. Copies magnitude, depth, place text exactly as given, time, position, the link to
+//      the official USGS event page, and (when USGS has them) the number of "Did You Feel It?"
+//      reports and the shaking level, reported (cdi) or estimated by ShakeMap (mmi);
+//      nothing is changed or invented. Newest first.
 //   6. If the feed cannot be read, the file from the last run is kept and the job fails.
 // Uses only Node 20+ built-ins: no packages.
 
@@ -152,6 +154,9 @@ async function main() {
       state, // our own map's state code, or null outside India
       status: p.status ?? null, // "automatic" or "reviewed"
       tsunami: p.tsunami === 1,
+      felt: num(p.felt), // number of "Did You Feel It?" reports sent to USGS
+      cdi: num(p.cdi), // shaking reported by those people (Community Decimal Intensity, MMI scale)
+      mmi: num(p.mmi), // shaking estimated by USGS ShakeMap (MMI scale), only for bigger quakes
       url: p.url ?? null, // official USGS event page
       net: p.net ?? null,
     });

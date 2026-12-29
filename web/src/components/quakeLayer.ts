@@ -26,6 +26,12 @@ export interface Quake {
   state: string | null;
   status: string | null;
   tsunami: boolean;
+  /** Number of "Did You Feel It?" reports sent to USGS (older files: missing). */
+  felt?: number | null;
+  /** Shaking reported by those people (Community Decimal Intensity, MMI scale). */
+  cdi?: number | null;
+  /** Shaking estimated by USGS ShakeMap (MMI scale). */
+  mmi?: number | null;
   /** Official USGS event page. */
   url: string | null;
   net: string | null;
@@ -78,6 +84,15 @@ export function quakeR(mag: number): number {
 const AGE_KEY: Record<QuakeAge, StringKey> = { hour: 'eqAgeHour', day: 'eqAgeDay', week: 'eqAgeWeek' };
 
 const mag1 = (m: number) => m.toFixed(1);
+
+/** USGS's own words for each level of the Modified Mercalli Intensity scale. */
+const MMI_WORDS = ['', 'Not felt', 'Weak', 'Weak', 'Light', 'Moderate', 'Strong', 'Very strong', 'Severe', 'Violent', 'Extreme'];
+const ROMAN = ['', 'I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X'];
+/** "IV · Light" from a decimal intensity (rounded to the nearest level; X and above = X). */
+function shakingText(v: number): string {
+  const n = Math.min(10, Math.max(1, Math.round(v)));
+  return `${ROMAN[n]} · ${MMI_WORDS[n]}`;
+}
 
 /** "Earthquake data: U.S. Geological Survey (public domain)", in the page's language. */
 const credit = (d: QuakesData, lang: Lang) => t('eqCredit', lang).replace('{source}', d.source.name);
@@ -143,7 +158,10 @@ export function quakePop(q: Quake, data: QuakesData, lang: Lang): string {
       ${row('eqTime', `${formatTime(q.time, lang)} (${ago(q.time, lang)})`)}
       ${q.depthKm != null ? row('eqDepth', `${Math.round(q.depthKm)} ${t('eqKm', lang)}`) : ''}
       ${status ? row('eqStatus', status) : ''}
+      ${q.felt ? row('eqFelt', `${q.felt} ${t(q.felt === 1 ? 'eqPerson' : 'eqPeople', lang)}`) : ''}
+      ${q.mmi != null ? row('eqShakeEst', shakingText(q.mmi)) : q.cdi != null && q.felt ? row('eqShakeFelt', shakingText(q.cdi)) : ''}
     </ul>
+    ${q.felt || q.mmi != null ? `<p class="pop__note">${esc(t('eqFeltNote', lang))}</p>` : ''}
     <div class="pop__meta">
       ${q.url ? link(q.url, t('eqUsgsPage', lang)) : ''}
       ${q.inIndia ? link(NCS_URL, t('eqNcsList', lang)) : ''}

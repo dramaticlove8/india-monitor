@@ -154,6 +154,11 @@ const r4 = (x) => Math.round(x * 1e4) / 1e4;
 const ports = [];
 const problems = [];
 
+// The site is in English: OSM's name when it is written in Latin letters, else its name:en.
+// A name in another script with no name:en gives no English name (the card then says just "Lighthouse").
+const LATIN = /^[\p{Script=Latin}\p{N}\p{P}\p{Zs}]*$/u;
+const enName = (t) => (t.name && LATIN.test(t.name) ? t.name : t['name:en'] || '');
+
 function add(ref, kind, authority, via) {
   const e = elements.get(ref);
   if (!e) return problems.push(`${ref}: not in the downloaded files`);
@@ -162,7 +167,7 @@ function add(ref, kind, authority, via) {
   const di = districtOf(c.lon, c.lat);
   if (di < 0) problems.push(`${ref}: no district found`);
   const [dt, st] = di >= 0 ? d.labels[di] : ['', ''];
-  const osmName = t.name || '';
+  const osmName = enName(t);
   const p = {
     id: ref.replace('/', '-'),
     // Major ports: the Ministry's official name without the word "Authority"/"Limited" for the map label.
@@ -249,7 +254,7 @@ for (const e of sorted) {
     const [dt, st] = di >= 0 ? d.labels[di] : ['', ''];
     if (!COASTAL.has(st)) { dropped.inland++; continue; }
     if (lights.some((l) => km(l, pos) < 0.3)) { dropped.dup++; continue; }
-    const l = { id: ref.replace('/', '-'), en: t.name || '', kind: 'light', st, dt, lat: r4(pos.lat), lon: r4(pos.lon), osm: ref };
+    const l = { id: ref.replace('/', '-'), en: enName(t), kind: 'light', st, dt, lat: r4(pos.lat), lon: r4(pos.lon), osm: ref };
     if (t['name:hi']) l.hi = t['name:hi'];
     if (t.operator) l.operator = t.operator.replace(/\.$/, '');
     if (t['seamark:light:range']) l.rangeNm = +t['seamark:light:range'] || undefined;
@@ -257,7 +262,7 @@ for (const e of sorted) {
     if (t.start_date) l.since = t.start_date;
     lights.push(l);
   } else {
-    const name = t.name || '';
+    const name = enName(t);
     if (!/fish(ing|eries)? (harbou?r|port|landing cent(re|er))/i.test(name) || /\b(road|lane|office|entrance|access|administrative)\b/i.test(name) || /^(old )?fish(ing)? (harbou?r|port|landing cent(re|er))$/i.test(name)) { dropped.notHarbour++; continue; }
     const same = (a) => a.toLowerCase().replace(/harbor/, 'harbour');
     if ([...ports, ...fishing].some((p) => km(p, pos) < 1.5 || same(p.en) === same(name))) { dropped.near++; continue; }
