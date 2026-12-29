@@ -1,0 +1,66 @@
+# Floods layer: manual test of the GloFAS river forecast step (pipeline/glofas.py).
+# Run it from the Actions tab ("GloFAS test" > Run workflow). It changes nothing on the site:
+# the result is kept as a downloadable file (artifact) and summed up on the run page.
+# The EWDS token is read from the EWDS_API_KEY secret and never printed.
+name: GloFAS test
+
+on:
+  workflow_dispatch:
+    inputs:
+      date:
+        description: "Forecast date YYYY-MM-DD (empty = today, else yesterday)"
+        required: false
+        default: ""
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install Python libraries
+        run: pip install --quiet numpy netCDF4 "cdsapi>=0.7.4"
+      - name: Keep the GloFAS threshold files between runs
+        uses: actions/cache@v4
+        with:
+          path: pipeline/.cache/glofas/flood_threshold_*.nc
+          key: glofas-thresholds-v5
+      - name: Read the forecast
+        env:
+          EWDS_API_KEY: ${{ secrets.EWDS_API_KEY }}
+          DATE: ${{ inputs.date }}
+        run: |
+          mkdir -p _out
+          if [ -n "$DATE" ]; then
+            python pipeline/glofas.py --out _out/glofas.json --force --date "$DATE"
+          else
+            python pipeline/glofas.py --out _out/glofas.json --force
+          fi
+      - name: Sum up
+        if: always()
+        run: |
+          if [ -f _out/glofas.json ]; then
+            python - <<'EOF' >> "$GITHUB_STEP_SUMMARY"
+          import json
+          d = json.load(open("_out/glofas.json", encoding="utf8"))
+          p = d["points"]
+          print(f"Forecast {d['forecastDate']} ({d['system']}): {len(p)} river points above the 2-year flow; {d['stats']}")
+          print()
+          for x in p[:15]:
+              print(f"- {x['lat']}, {x['lon']}: {x['level']}-year level, peak {x['q']} m3/s on day {x['peakDay']} (2y {x['rl2']}, 5y {x['rl5']}, 20y {x['rl20']})")
+          EOF
+          else
+            echo "No forecast file was written (see the Read the forecast step)." >> "$GITHUB_STEP_SUMMARY"
+          fi
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: glofas-test
+          path: _out/
+          if-no-files-found: ignore
