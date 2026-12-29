@@ -312,21 +312,25 @@ function findStates(text, places) {
 
 // ---------- topics (Topic type in web/src/data/types.ts)
 
+// English words are matched whole (\b…\b) so "strains" is not "rain" and "party" is not "art";
+// Hindi has no \b in JS regexes, so Hindi stems follow outside the group.
 const TOPICS = [
-  ['weather', /weather|rain|monsoon|cyclone|flood|fog|cold wave|heatwave|heat wave|snow|मौसम|बारिश|मानसून|चक्रवात|बाढ़|कोहरा|ठंड|शीतलहर|लू|बर्फ़|बर्फ/i],
+  ['weather', /\b(weather|rain(s|fall)?|monsoon|cyclones?|floods?|flooding|fog|cold wave|heat ?waves?|snow(fall)?|storm)\b|मौसम|बारिश|मानसून|चक्रवात|बाढ़|कोहरा|ठंड|शीतलहर|बर्फ़|बर्फ/i],
+  // Farming before economy, so a story about farmers' debt is farming.
+  ['agriculture', /\b(farmers?|farms?|farming|crops?|agricultur\w*|agrarian)\b|किसान|खेती|फ़सल|फसल|कृषि/i],
   // Business before economy: company and industry news (plants, investment, results, closures, big orders).
-  ['business', /\bcompan(y|ies)\b|\bfirms?\b|\bfactor(y|ies)\b|\bplants?\b|manufactur|\binvest(s|ed|ment|ments|or|ors)?\b|\bstartups?\b|\bipo\b|\bprofits?\b|\bquarterly results\b|\bearnings\b|\brevenue\b|\bmerger\b|\bacquisition\b|\blayoffs?\b|\bjob cuts\b|\bshut(s)? down\b|\bclosure\b|\bindustr(y|ies|ial)\b|\bconglomerate\b|\bbillionaire\b|adani|\btata\b|reliance|infosys|wipro|mahindra|maruti|vedanta|\bairtel\b|कंपनी|कंपनियों|कंपनियां|फ़ैक्ट्री|फैक्ट्री|कारखान|संयंत्र|प्लांट|निवेश|स्टार्टअप|मुनाफ़|मुनाफा|कारोबार|उद्योग|छंटनी|अदानी|अडानी|टाटा|रिलायंस|इंफ़ोसिस|इंफोसिस/i],
-  ['economy', /rbi|reserve bank|bank|economy|inflation|gdp|budget|tax|rupee|market|trade|export|import|repo|loan|अर्थव्यवस्था|महंगाई|बजट|टैक्स|रुपय|बाज़ार|बैंक|व्यापार|निर्यात|कर्ज़/i],
-  ['education', /school|college|university|exam|student|education|neet|jee|clat|cbse|स्कूल|कॉलेज|यूनिवर्सिटी|विश्वविद्यालय|परीक्षा|छात्र|शिक्षा|शिक्षक|भर्ती/i],
-  ['transport', /train|railway|flight|airport|road|highway|metro|bus|traffic|ट्रेन|रेल|उड़ान|हवाई|सड़क|हाईवे|मेट्रो|बस/i],
-  ['technology', /tech|internet|phone|app\b|cyber|ai\b|artificial intelligence|space|isro|satellite|तकनीक|इंटरनेट|फ़ोन|साइबर|अंतरिक्ष|इसरो|उपग्रह/i],
-  ['sports', /cricket|football|hockey|olympic|match|tournament|ipl|क्रिकेट|फ़ुटबॉल|हॉकी|ओलंपिक|मैच|टूर्नामेंट/i],
-  ['health', /health|hospital|doctor|disease|virus|medicine|पैथ|स्वास्थ्य|अस्पताल|डॉक्टर|बीमारी|वायरस|दवा/i],
-  ['environment', /pollution|air quality|climate|forest|wildlife|tiger|प्रदूषण|जलवायु|जंगल|वन्यजीव|बाघ/i],
-  ['agriculture', /farmer|farm|crop|agricultur|किसान|खेती|फ़सल|फसल|कृषि/i],
-  ['energy', /\b(power (cut|plant|supply|station|grid)s?|electricity|energy|coal|solar|petrol|diesel|fuels?)\b|बिजली|ऊर्जा|कोयला|सौर|पेट्रोल|डीज़ल/i],
-  ['politics', /election|minister|government|parliament|party|bjp|congress|vote|court|police|चुनाव|मंत्री|सरकार|संसद|पार्टी|भाजपा|कांग्रेस|वोट|अदालत|कोर्ट|पुलिस/i],
-  ['culture', /film|movie|music|festival|temple|art|book|culture|meme|फ़िल्म|फिल्म|संगीत|त्योहार|मंदिर|कला|किताब|संस्कृति/i],
+  ['business', /\b(compan(y|ies)|firms?|factor(y|ies)|plants?|manufactur\w*|invest(s|ed|ment|ments|or|ors)?|startups?|ipo|profits?|quarterly results|earnings|revenue|merger|acquisition|layoffs?|job cuts|shuts? down|closure|industr(y|ies|ial)|conglomerate|billionaire|pharmaceutical|adani|tata|reliance|infosys|wipro|mahindra|maruti|vedanta|airtel)\b|कंपनी|कंपनियों|कंपनियां|फ़ैक्ट्री|फैक्ट्री|कारखान|संयंत्र|प्लांट|निवेश|स्टार्टअप|मुनाफ़|मुनाफा|कारोबार|उद्योग|छंटनी|अदानी|अडानी|टाटा|रिलायंस|इंफ़ोसिस|इंफोसिस/i],
+  ['economy', /\b(rbi|reserve bank|banks?|banking|economy|economic|inflation|gdp|budget|tax(es)?|rupee|markets?|trade|exports?|imports?|repo|loans?|debt)\b|अर्थव्यवस्था|आर्थिक|महंगाई|बजट|टैक्स|रुपय|बाज़ार|बैंक|व्यापार|निर्यात|कर्ज़/i],
+  ['education', /\b(schools?|colleges?|universit(y|ies)|exams?|students?|education|teachers?|neet|jee|clat|cbse)\b|स्कूल|कॉलेज|यूनिवर्सिटी|विश्वविद्यालय|परीक्षा|छात्र|शिक्षा|शिक्षक|भर्ती/i],
+  ['transport', /\b(trains?|railways?|flights?|airports?|airlines?|roads?|highways?|metro|bus(es)?|traffic)\b|ट्रेन|रेल|उड़ान|हवाई|सड़क|हाईवे|मेट्रो/i],
+  ['technology', /\b(tech|technology|internet|phones?|apps?|cyber|ai|artificial intelligence|space|isro|satellites?)\b|तकनीक|इंटरनेट|फ़ोन|साइबर|अंतरिक्ष|इसरो|उपग्रह/i],
+  ['sports', /\b(cricket(ers?)?|football|hockey|olympics?|matches|match|tournament|ipl|kohli|chess)\b|क्रिकेट|फ़ुटबॉल|हॉकी|ओलंपिक|मैच|टूर्नामेंट|कोहली|कपिल देव|शमी/i],
+  ['health', /\b(health|hospitals?|doctors?|disease|virus|medicines?|patients?|paediatrician)\b|स्वास्थ्य|अस्पताल|डॉक्टर|बीमारी|वायरस|दवा|मरीज़/i],
+  ['environment', /\b(pollution|air quality|climate|forests?|wildlife|tigers?|biodiversity|rivers?)\b|प्रदूषण|जलवायु|जंगल|वन्यजीव|बाघ/i],
+  ['energy', /\b(power (cut|plant|supply|station|grid)s?|electricity|energy|coal|solar|hydropower|petrol|diesel|fuels?)\b|बिजली|ऊर्जा|कोयला|सौर|पेट्रोल|डीज़ल/i],
+  // Politics includes India's ties with neighbours and the border.
+  ['politics', /\b(elections?|minister|government|parliament|party|bjp|congress|votes?|courts?|police|border|bangladesh|pakistan|china|diplomatic|foreign policy|hasina|alliance)\b|चुनाव|मंत्री|सरकार|संसद|पार्टी|भाजपा|कांग्रेस|वोट|अदालत|कोर्ट|पुलिस|सीमा|बांग्लादेश|पाकिस्तान|चीन|गठबंधन|हसीना/i],
+  ['culture', /\b(films?|movies?|music|songs?|sing(s|ing)?|festivals?|temples?|art|artists?|books?|culture|memes?|photography|language|tribe|adivasi)\b|फ़िल्म|फिल्म|संगीत|गीत|त्योहार|मंदिर|कला|किताब|संस्कृति|फ़ोटोग्राफ़ी|भाषा|आदिवासी/i],
 ];
 /** Factly also writes data stories ("Gold loans increased…"): only real checks of a claim are "factcheck". */
 const CHECK = /\b(fact.?check|false(ly)?|fake|misleading|morphed|edited|doctored|ai[- ]generated|not (show|shows|related|true)|does not|did not|has not|isn'?t|unrelated|old (video|photo|image|clip)|viral|claim(s|ed)?)\b/i;
