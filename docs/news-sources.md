@@ -40,7 +40,7 @@ Notes:
 ## Need permission by email first
 
 Their copyright pages say content may be reproduced free of charge "after taking proper permission by sending a mail":
-NDMA, MEA, Assam, Uttar Pradesh, Karnataka, Rajasthan, Gujarat, Uttarakhand, Odisha, Jammu and Kashmir.
+NDMA, MEA, Competition Commission of India (mergers, penalties), Assam, Uttar Pradesh, Karnataka, Rajasthan, Gujarat, Uttarakhand, Odisha, Jammu and Kashmir.
 
 No copyright policy found (so permission is needed): Madhya Pradesh (has Hindi and English RSS feeds at mpinfo.org), Election Commission, Maharashtra, Telangana, Punjab, Andhra Pradesh, Chhattisgarh.
 
@@ -75,3 +75,7 @@ No copyright policy found (so permission is needed): Madhya Pradesh (has Hindi a
 | Dialogue Earth, Khabar Lahariya | Blocks automated visitors (Cloudflare) / all rights reserved. |
 | Supreme Court | Blocks automated reading. |
 | Times of India, Navbharat Times, Imphal Free Press, Nagaland Post | Not checked (site not reachable from our tools). |
+| MoSPI / NSO (GDP, IIP, CPI, PLFS) | Licence is open (free reuse, even commercial, with credit), but the release list loads only from `/api/`, which its robots.txt forbids. Checked 29 Dec 2026. |
+| Ministry of Commerce, DPIIT | Refuse our requests (403). |
+| Dept of Economic Affairs (Finance) | No copyright or reuse policy; "All rights reserved". finmin.gov.in did not answer. |
+| IRDAI, PFRDA | robots.txt forbids all automated reading; PFRDA also "All rights reserved". |

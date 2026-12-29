@@ -1,6 +1,8 @@
 /* Business news layer (components/businessLayer.ts). Map colours: the map is dark in both themes. */
 .biz { cursor: pointer; outline: none; }
+.biz__hit { fill: transparent; stroke: none; }
 .biz__box { fill: #facc15; stroke: #111111; stroke-width: 1.5; }
+.biz__new { fill: none; stroke: #facc15; stroke-width: 1.5; stroke-dasharray: 3 2; opacity: 0.9; }
 .biz__n { font-size: 9px; font-weight: 800; fill: #111111; pointer-events: none; font-family: system-ui, sans-serif; }
 .biz:hover .biz__box, .biz:focus-visible .biz__box, .biz.is-active .biz__box { fill: #fde68a; stroke: #ffffff; }
 
@@ -19,12 +21,22 @@
 .livemap__bizsub { margin: 0.15rem 0; font-weight: 600; color: #d4d4d4; }
 .livemap__bizempty { margin: 0; }
 .livemap__biznote { flex-basis: 100%; margin: 0; font-size: 0.78rem; color: #b5b5b5; }
+.biz-more { margin-top: 0.35rem; }
+.biz-more > summary { cursor: pointer; color: var(--m-dot); font-weight: 600; width: max-content; }
+.biz-more > .biz-list { margin-top: 0.35rem; }
 
-/* A story line: headline, then the source link right next to it, then the time */
-.biz-list { display: grid; gap: 0.35rem; }
+/* A story: headline, (card) summary, then source link right next to it, credit, kind, time */
+.biz-list { display: grid; gap: 0.45rem; }
 .biz-list li { line-height: 1.4; }
 .biz-h { color: var(--m-text); }
-.biz-src { margin-left: 0.35rem; color: var(--m-dot); font-weight: 600; text-decoration: none; white-space: nowrap; }
+.biz-sum { display: block; margin-top: 0.15rem; color: #c8c8c8; font-size: 0.8rem; }
+.biz-warn { display: block; color: #fbbf24; font-size: 0.76rem; }
+.biz-meta { display: inline-flex; flex-wrap: wrap; align-items: baseline; gap: 0 0.45rem; margin-left: 0.35rem; }
+.biz-list--card .biz-meta { display: flex; margin: 0.15rem 0 0; font-size: 0.78rem; }
+.biz-meta .story__byline, .biz-meta .story__licence, .biz-meta > span { color: var(--m-muted); }
+.biz-src { color: var(--m-dot); font-weight: 600; text-decoration: none; white-space: nowrap; }
 .biz-src:hover { text-decoration: underline; }
-.biz-time { margin-left: 0.35rem; color: var(--m-muted); white-space: nowrap; }
+.biz-time { color: var(--m-muted); white-space: nowrap; }
+.biz-kind { border: 1px solid #3a3a3a; border-radius: 3px; padding: 0 0.3rem; font-size: 0.7rem; }
+.biz-kind--official { border-color: #facc15; color: #facc15 !important; }
 .biz-list--card { list-style: none; margin: 0.3rem 0 0.5rem; padding: 0; font-size: 0.85rem; }

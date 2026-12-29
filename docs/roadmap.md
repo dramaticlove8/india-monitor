@@ -203,9 +203,12 @@ Follows the build plan in the project draft. Tick items as they are done.
   - [x] History filled from 1 Sep 2025 by `pipeline/fires-backfill.mjs` (run by the user, 29 Dec 2026): 477 days, 1.63 million detections; MODIS had no data for 31 Oct–4 Nov 2026, so those 6 days are gaps
   - [ ] FSI yearly forest-fire counts by state (data.gov.in, GODL) on state pages: needs a download, with the user's OK. Live FSI alerts have no public feed.
 - [x] Business news layer (reads `stories.json`; topic economy/business; done 28 Dec 2026)
-  - [x] Tiles with counts on states, "Across India" list under the map, tap card with each headline and its source link, English and Hindi
+  - [x] Tiles with counts on states, "Across India" list under the map, tap card with each headline and its source link
   - [x] BBC News Business feed tested by the news session (28 Dec 2026): no India stories, not added
   - [x] `business` topic split out of BBC India/Hindi stories (companies, plants, investment, results, closures; user said yes 28 Dec 2026). Few stories: about 1 a day today
+  - [x] Tiles at the named city (story place), 32 px tap area, "new in 24 h" ring, card with summary, writer/licence, Official/News outlet label, outlet count; "Show all" under the map; English only (29 Dec 2026)
+  - [ ] State shading (RBI Handbook of Statistics on Indian States): blocked by a bot check on rbidocs.rbi.org.in, not built
+  - [x] More official business sources checked by the news session (29 Dec 2026): MoSPI (robots.txt forbids its list), Commerce and DPIIT (403), DEA (all rights reserved), CCI (email permission), IRDAI/PFRDA (robots.txt). None usable; details in docs/news-sources.md
 - [x] Methane plumes layer (UNEP IMEO MARS, CC BY-NC-SA 4.0; sources in `docs/methane-sources.md`)
   - [x] Sources checked: UNEP IMEO Eye on Methane (used), GEM Global Methane Emitters Tracker (23 India plumes, CC BY-NC-SA + Carbon Mapper terms), Carbon Mapper (own revocable terms)
   - [x] `pipeline/methane.mjs` → `methane.json` every 3 hours, only when IMEO's file changed: 66 India sources, 409 plumes (sharp satellites only)

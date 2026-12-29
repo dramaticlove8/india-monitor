@@ -340,11 +340,13 @@ Switch on **Forest and farm fires** in the map's Layers panel (group "Weather an
 
 ## Business news layer
 
-Switch on **Business news** in the Layers panel (group "Economy"). A small **yellow square with a number** sits beside a state that has business or economy stories; tap it for the list. Stories not tied to one state are listed under the map as **"Across India"** (up to 5).
+Switch on **Business news** in the Layers panel (group "Economy"). A small **yellow square with a number** sits at the city the story names (from the news job's `place`), or else at the state's centre; tap it for the stories. A dashed ring means a story from the last 24 hours. Stories not tied to one state are listed under the map as **"Across India"** (5 shown, then "Show all").
 
-- **No new source and no new job:** the layer only reads `web/public/data/stories.json` (made by the news job, `pipeline/news.mjs`) and shows stories whose topic is `economy` (and `business`, if the news job ever adds that topic). BBC News Business was tested on 28 Dec 2026 and had no India stories, so it is not used. Expect few stories: mostly RBI releases and BBC India/Hindi economy stories.
-- **Headlines exactly as the source wrote them**, in the source's language (`lang` on the text), with the source's name and link right next to each one ("BBC News ↗", "Reserve Bank of India ↗"). Nothing is written by us.
+- **No new source and no new job:** the layer only reads `web/public/data/stories.json` (made by the news job, `pipeline/news.mjs`) and shows topics `economy` and `business`. BBC News Business was tested on 28 Dec 2026 and had no India stories, so it is not used. Other official business sources (MoSPI, Commerce, DPIIT, Finance, CCI, IRDAI, PFRDA) were checked on 29 Dec 2026 and none can be used (see docs/news-sources.md). Expect few stories.
+- **Headlines and summaries exactly as the source wrote them**, with the source's name and link right next to each one, the writer and licence when the source asks for them (PARI), an "Official" or "News outlet" label, the outlet count and the time. Newest first. Nothing is written by us.
 - Shown only with real news: with SAMPLE stories the layer shows nothing. With no stories it says so.
+- Tiles have a 32 px tap area for phones. The layer's own text is English only (rule 12).
+- State shading from RBI's Handbook of Statistics on Indian States was planned (user OK'd the download, 29 Dec 2026), but RBI's document server answered with a bot check, so nothing was downloaded and it is not built. GST state figures need permission by email first, so they are not used.
 - Code: `web/src/components/businessLayer.ts`, `web/src/styles/business.css`.
 
 ## Fuel and food prices layer

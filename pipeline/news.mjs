@@ -285,8 +285,9 @@ const TOPICS = [
   ['weather', /\b(weather|rain(s|fall)?|monsoon|cyclones?|floods?|flooding|fog|cold wave|heat ?waves?|snow(fall)?|storm)\b|मौसम|बारिश|मानसून|चक्रवात|बाढ़|कोहरा|ठंड|शीतलहर|बर्फ़|बर्फ/i],
   // Farming before economy, so a story about farmers' debt is farming.
   ['agriculture', /\b(farmers?|farms?|farming|crops?|agricultur\w*|agrarian)\b|किसान|खेती|फ़सल|फसल|कृषि/i],
-  // Business before economy: company and industry news (plants, investment, results, closures, big orders).
-  ['business', /\b(compan(y|ies)|firms?|factor(y|ies)|plants?|manufactur\w*|invest(s|ed|ment|ments|or|ors)?|startups?|ipo|profits?|quarterly results|earnings|revenue|merger|acquisition|layoffs?|job cuts|shuts? down|closure|industr(y|ies|ial)|conglomerate|billionaire|pharmaceutical|adani|tata|reliance|infosys|wipro|mahindra|maruti|vedanta|airtel)\b|कंपनी|कंपनियों|कंपनियां|फ़ैक्ट्री|फैक्ट्री|कारखान|संयंत्र|प्लांट|निवेश|स्टार्टअप|मुनाफ़|मुनाफा|कारोबार|उद्योग|छंटनी|अदानी|अडानी|टाटा|रिलायंस|इंफ़ोसिस|इंफोसिस/i],
+  // Business before economy: company and industry news (factories, industrial plants, investment, results, closures, big orders).
+  // A bare "plant" is not enough (trees, plant life): it needs an industry word next to it. Power plants go to energy.
+  ['business', /\b(compan(y|ies)|firms?|factor(y|ies)|(steel|cement|car|auto|chemical|fertili[sz]er|semiconductor|chip|pharma|bottling|processing|manufacturing|assembly) plants?|plants? (closure|expansion)|manufactur\w*|invest(s|ed|ment|ments|or|ors)?|startups?|ipo|profits?|quarterly results|earnings|revenue|merger|acquisition|layoffs?|job cuts|shuts? down|closure|industr(y|ies|ial)|conglomerate|billionaire|pharmaceutical|adani|tata|reliance|infosys|wipro|mahindra|maruti|vedanta|airtel)\b|कंपनी|कंपनियों|कंपनियां|फ़ैक्ट्री|फैक्ट्री|कारखान|संयंत्र|प्लांट|निवेश|स्टार्टअप|मुनाफ़|मुनाफा|कारोबार|उद्योग|छंटनी|अदानी|अडानी|टाटा|रिलायंस|इंफ़ोसिस|इंफोसिस/i],
   ['economy', /\b(rbi|reserve bank|banks?|banking|economy|economic|inflation|gdp|budget|tax(es)?|rupee|markets?|trade|exports?|imports?|repo|loans?|debt)\b|अर्थव्यवस्था|आर्थिक|महंगाई|बजट|टैक्स|रुपय|बाज़ार|बैंक|व्यापार|निर्यात|कर्ज़/i],
   ['education', /\b(schools?|colleges?|universit(y|ies)|exams?|students?|education|teachers?|neet|jee|clat|cbse)\b|स्कूल|कॉलेज|यूनिवर्सिटी|विश्वविद्यालय|परीक्षा|छात्र|शिक्षा|शिक्षक|भर्ती/i],
   ['transport', /\b(trains?|railways?|flights?|airports?|airlines?|roads?|highways?|metro|bus(es)?|traffic)\b|ट्रेन|रेल|उड़ान|हवाई|सड़क|हाईवे|मेट्रो/i],
@@ -312,7 +313,7 @@ const WP_FOOTER = /\s*The post .{1,400}? appeared first on [^.]{1,60}\.\s*$/;
 
 // ---------- RBI: keep notable releases, show the first sentences word for word
 
-const RBI_ROUTINE = /auction|statistical supplement|money market operations|treasury bill|cut-off|underwriting|reserve money|sale of|conversion|buyback|switch|ways and means|issuance calendar|lending rate|liquidity adjustment|variable rate|repo auction|reverse repo auction|result of|penalty|imposes|cancels|cancellation|certificate of registration|directions under section|35a|amalgamation|voluntary|extends.*directions|withdraws|lapse|reconstitut|appoint|digital lending apps|forex|reference rate|overnight|call money|weekly|monthly data|data on|sectoral deployment/i;
+const RBI_ROUTINE = /auction|statistical supplement|money market operations|treasury bill|cut-off|underwriting|reserve money|sale of|conversion|buyback|switch|ways and means|issuance calendar|lending rate|liquidity adjustment|variable rate|repo auction|reverse repo auction|result of|penalty|imposes|cancels|cancellation|certificate of registration|directions under section|35a|amalgamation|voluntary|extends.*directions|withdraws|lapse|reconstitut|appoint|digital lending apps|forex|reference rate|overnight|call money|weekly|monthly data|data on|sectoral deployment|scheme for writing|books originally in hindi|awards?|prizes?|competition for|quiz|essay|rajbhasha|hindi fortnight/i;
 function firstSentences(text, max = 240) {
   const t = text.replace(/\s+/g, ' ').trim();
   if (t.length <= max) return t;
