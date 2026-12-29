@@ -738,7 +738,17 @@ export async function mountLiveMap(
   // ---- health layer (healthLayer.ts): IDSP outbreak crosses, one per district
   const health = createHealthLayer({ section, svgEl, project, lang, redraw: () => scheduleUpdate() });
   // ---- floods layer (floodsLayer.ts): cyclone tracks/cones, flood signs, striped flood-alert districts
-  const floods = createFloodsLayer({ section, svgEl, project, lang, path: (f) => path(f), redraw: () => scheduleUpdate() });
+  const floods = createFloodsLayer({
+    section, svgEl, project, lang, path: (f) => path(f), redraw: () => scheduleUpdate(),
+    // floods layer: "Alerts near me" centres the map on the visitor's district (zb is set up further down)
+    focus: (x, y, k) => {
+      const r = svgEl.getBoundingClientRect();
+      const s = Math.min(r.width / W, r.height / H) || 1;
+      const visW = r.width / s;
+      const cx = r.width > 560 ? (W - visW) / 2 + visW * 0.72 : W / 2;
+      zb.transform(svg, zoomIdentity.translate(cx - x * k, H / 2 - y * k).scale(k));
+    },
+  });
   // ---- elections layer (electionsLayer.ts): states shaded by poll status, small tags with the next poll or last election year
   const elections = createElectionsLayer({
     section, svgEl, features, path, lang,

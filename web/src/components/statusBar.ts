@@ -5,6 +5,7 @@ import { activeWarnings, isStale, loadWeather } from './weatherLayer';
 import { bigQuakes, loadQuakes, quakeStatus, tsunamiAlerts, tsunamiStatus } from './quakeLayer';
 import { fillAirStatus } from './airLayer';
 import { fillFiresStatus } from './firesPanels'; // fires layer
+import { fillFloodsStatus } from './floodsLayer'; // floods layer: cyclone or alerts line
 
 // Thin bar under the top bar, World Monitor style: what is live right now,
 // plus the "Test version" note (always visible while news is SAMPLE).
@@ -17,6 +18,7 @@ export function statusBar(lang: Lang, sample: boolean): string {
         <span class="stat" data-stat="warn" hidden></span>
         <span class="stat stat--quake" data-stat="eq" hidden></span>
         <span class="stat stat--quake" data-stat="tsunami" hidden></span>
+        <span class="stat stat--fl" data-stat="fl" hidden></span>
         <span class="stat stat--air" data-stat="aq" hidden></span>
         <span class="stat stat--quake stat--fire" data-stat="fire" hidden></span>
         <span class="stat stat--muted" data-stat="wx" hidden></span>
@@ -90,4 +92,7 @@ export function fillStatusBar(root: HTMLElement, lang: Lang): void {
   fillAirStatus(root, lang);
   // Fires (firesPanels.ts): one line only for an unusually dense cluster of real fires in the last 24 hours.
   fillFiresStatus(root, lang);
+
+  // Floods and cyclones (floodsLayer.ts): a live cyclone, else the count of flood/avalanche/landslide/coast alerts.
+  fillFloodsStatus(root);
 }

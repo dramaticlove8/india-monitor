@@ -24,7 +24,7 @@ india monitor/
 │   ├── health.mjs         ← disease outbreaks from IDSP's weekly reports (health layer)
 │   ├── idsp-pdf.mjs       ← our own small PDF text reader for IDSP reports (used by health.mjs)
 │   ├── health-local.mjs   ← weekly health update on the owner's computer (IDSP blocks servers abroad)
-│   └── floods.mjs         ← cyclone tracks and flood events (GDACS) and official flood alerts (SACHET)
+│   └── floods.mjs         ← cyclone tracks and flood events (GDACS), official flood/avalanche/landslide/coast alerts (SACHET), season history
 ├── docs/
 │   ├── India Monitor project draft.docx   ← the original plan
 │   ├── India Monitor project draft (text).txt
@@ -64,6 +64,7 @@ india monitor/
     │       ├── methane.json   ← methane sources and their plumes (written by `pipeline/methane.mjs` from UNEP IMEO; CC BY-NC-SA 4.0)
     │       ├── health.json    ← disease outbreaks for the Health layer (written by `pipeline/health.mjs` from IDSP)
     │       ├── floods.json    ← cyclones, flood events and flood alerts for the Floods and cyclones layer (written by `pipeline/floods.mjs`)
+    │       ├── floods-history.json ← every cyclone, flood event and alert the floods job has seen, for the season counts
     │       └── market.json
     └── src/
         ├── main.ts        ← starts the app
@@ -415,13 +416,19 @@ Switch on **Health** in the map's Layers panel (group "Politics and society"). I
 
 ## Floods and cyclones layer
 
-Switch on **Floods and cyclones** in the map's Layers panel (group "Weather and environment"). It shows what is happening **right now** in and around India; most of the year the key says "No active cyclone, flood, avalanche or landslide alert near India right now".
+Switch on **Floods and cyclones** in the map's Layers panel (group "Weather and environment"). It shows what is happening **right now** in and around India; most of the year the key says "No active cyclone, flood, avalanche, landslide or coast alert near India right now".
 
 - **Cyclones (GDACS):** the spinning two-armed sign marks where the storm is now. The white line is its path so far (thicker when stronger), the dashed line its forecast path, the dashed outline the forecast cone (it may go anywhere inside), and the blue areas where winds of 60, 90 and 120 km/h or more are expected. The sign keeps its room like a story dot, so names move beside it.
 - **Flood events (GDACS):** a wave sign at the middle of the area (not the flooded land). GDACS adds these by hand from agency and news reports. Where a sign would cover a name or another marker, it becomes a small dot.
 - **Official flood alerts (SACHET):** districts under an active flood alert (river floods from CWC, state disaster agencies) get diagonal blue stripes.
 - **Official avalanche and landslide alerts (SACHET):** avalanche districts get icy white stripes the other way and a snow-capped mountain sign; landslide districts get earth-brown dots and a slope-with-rocks sign. Signs give way to names (a small dot instead). Avalanche alerts come mostly from DGRE via the J&K, Ladakh, Himachal and Uttarakhand disaster agencies (12 active on 28 Dec 2026). Tap for the alert exactly as issued, its issuer, end time and official link. The weather layer leaves flood alerts out on purpose, so nothing is shown twice. Cyclone warnings themselves stay in the Weather layer.
-- **Tap** a cyclone sign, its path or a track point for GDACS's level (Green/Orange/Red, its own scale, not an IMD colour), strongest wind, position and time, forecast times, GDACS's own summary as given, and the report link. Every GDACS card says it is an automatic estimate, not an official warning: follow IMD and the state's warnings.
+- **Coast alerts (INCOIS, via SACHET):** districts under a high wave or swell surge alert get teal waves and a breaking-wave sign. Alerts that name no district are listed in the key with their official link. Storm surge and tsunami stay in the Weather and Earthquakes layers.
+- **Severity:** a district's outline gets thicker when the issuer called the alert Severe or Extreme (the issuer's word; no colour is made up).
+- **Forecast times:** small IST times ("Wed 10:18") beside the cyclone's forecast points, where nothing else is.
+- **Season so far:** a line in the key counts the cyclones and flood events since GDACS records start in our history (28 Sep 2026) and the alerts since 25 Dec 2026 (`floods-history.json`, counts made by India Monitor).
+- **Alerts near me:** finds your district on your device (your location is never sent or saved), says which alerts are active there and how far any cyclone is, zooms the map there and opens the card.
+- **Top strip and state pages:** a live cyclone gets a line in the status bar ("Cyclone X · Very Severe Cyclonic Storm (about) · heading for …"), otherwise the count of active alerts; each state page has a Floods and cyclones panel with what is active there and the season's counts.
+- **Tap** a cyclone sign, its path or a track point for GDACS's level (Green/Orange/Red, its own scale, not an IMD colour), strongest wind, position and time, forecast times, the states its cone or winds reach, its wind read on IMD's scale ("about", because IMD measures wind differently), GDACS's own summary as given, and the report link. Every GDACS card says it is an automatic estimate, not an official warning: follow IMD and the state's warnings.
 - Data: `web/public/data/floods.json`, written by `pipeline/floods.mjs` on every run (GDACS 7-day cyclone and flood lists, each active cyclone's track from the GDACS geometry service; SACHET flood alerts from the same list and file cache as the weather job). GDACS = CC BY 4.0, credit GDACS. CWC, IMD/RSMC, ReliefWeb, JTWC and NASA EONET are not used (terms not met or not readable): `docs/flood-sources.md`.
 
 ## Rules we follow (from the draft)

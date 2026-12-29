@@ -107,3 +107,52 @@
 .fl-al--landslide { border-left-color: #d6a46b; }
 .fl-al p { margin: 0.15rem 0; font-size: 0.82rem; }
 .fl-al__ins { color: #bae6fd; }
+
+/* Coast alerts (INCOIS high waves / swell surge): teal waves; sign = a breaking wave */
+.fl-hatch__bg--co { fill: rgb(45 212 191 / 9%); }
+.fl-hatch__line--co { fill: none; stroke: #2dd4bf; stroke-width: 1.2; stroke-opacity: 0.75; }
+.fl-d--coast { fill: url(#fl-hatch-co); stroke: #2dd4bf; }
+.livemap__fl .fl-d--coast { fill: rgb(45 212 191 / 22%); }
+.fl-h__disc--coast { fill: #0f3b37; stroke: #2dd4bf; }
+.fl-h__co { fill: #99f6e4; }
+.fl-dot--coast { fill: #2dd4bf; }
+.fl-al--coast { border-left-color: #2dd4bf; }
+
+/* Severity as issued (Minor … Extreme): a thicker outline, never a new colour */
+.fl-d.fl-s--3 { stroke-width: 1.8; }
+.fl-d.fl-s--4 { stroke-width: 2.6; }
+.fl-sevkey { fill: none; stroke: #b5b5b5; vector-effect: non-scaling-stroke; }
+.fl-sevkey--1 { stroke-width: 0.8; }
+.fl-sevkey--3 { stroke-width: 2.2; }
+
+/* Forecast times beside the forecast points */
+.fl-t { fill: #7dd3fc; font-size: 10px; font-weight: 700; paint-order: stroke; stroke: #0a0a0a; stroke-width: 3px; stroke-linejoin: round; pointer-events: none; }
+
+/* Season line, coast list and "Alerts near me" in the key */
+.livemap__flseason, .livemap__flcoast { flex-basis: 100%; margin: 0; color: #d4d4d4; }
+.livemap__flseason[hidden], .livemap__flcoast[hidden] { display: none; }
+.livemap__flcoast a { color: var(--m-dot); text-decoration: none; }
+.fl-near { flex-basis: 100%; display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem 0.7rem; }
+.fl-near__btn {
+  font: inherit; font-weight: 600; color: #e0f2fe; background: rgb(56 189 248 / 12%);
+  border: 1px solid #38bdf8; border-radius: 999px; padding: 0.15rem 0.7rem; cursor: pointer;
+}
+.fl-near__btn:hover, .fl-near__btn:focus-visible { background: rgb(56 189 248 / 24%); }
+.fl-near__btn:disabled { opacity: 0.6; cursor: wait; }
+.fl-near__msg { color: #e5e5e5; }
+.fl-near__msg[hidden] { display: none; }
+
+/* State page panel (outside the map: follows the page theme) */
+.fl-sd__list { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.5rem; }
+.fl-sd__row { display: grid; grid-template-columns: 18px 1fr auto; column-gap: 0.5rem; align-items: start; font-size: 0.85rem; }
+.fl-sd__row > svg { width: 18px; height: 16px; overflow: visible; grid-row: span 2; margin-top: 0.1rem; }
+.fl-sd__row > span { grid-column: 2; color: var(--muted, #a3a3a3); font-size: 0.8rem; }
+.fl-sd__row > a { grid-column: 3; grid-row: 1; font-size: 0.78rem; white-space: nowrap; }
+.fl-sd__row .fl-d { stroke-dasharray: none; }
+.fl-sd__none { margin: 0; font-size: 0.85rem; }
+
+/* Status bar: a live cyclone gets the warning look; alerts a sky-blue dot */
+.stat--flcyc .stat__eq { color: #38bdf8; }
+.fl-stat__dot { display: inline-block; width: 0.5rem; height: 0.5rem; border-radius: 50%; background: #38bdf8; margin-right: 0.35rem; }
+/* The state page has no map, so no stripe pattern: plain tints there */
+.fl-sd .fl-d { fill: rgb(56 189 248 / 30%); stroke: #38bdf8; }

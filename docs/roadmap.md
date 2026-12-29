@@ -249,7 +249,8 @@ Follows the build plan in the project draft. Tick items as they are done.
   - [x] `pipeline/floods.mjs` → `floods.json` on every run: cyclones and floods near India from GDACS, each cyclone's track, cone and wind areas, SACHET flood alerts (reusing the CAP cache)
   - [x] Map: cyclone sign, path (past solid, forecast dashed), cone, wind areas, flood wave signs, striped flood-alert districts, tap cards, key with "none right now" line, source line; English and Hindi
   - [x] Avalanche and landslide alerts from SACHET with their own stripes and signs (user's choice, 28 Dec 2026)
-  - [ ] Later: CWC river levels (needs CWC's permission), status-bar line for a cyclone near India
+  - [x] Round 2 (29 Dec 2026): English only; coast alerts (INCOIS high waves / swell surge via SACHET); severity outlines; forecast times on the track; IMD scale (approximate) and states reached in the cyclone card; status-bar line; state page panel; season history (`floods-history.json`); "Alerts near me"
+  - [ ] Later: GloFAS river flood forecasts (needs a free Copernicus EWDS account, key as a GitHub secret), Copernicus EMS flood extent maps (free reuse with credit; feed to be checked with the user's OK), CWC river levels (needs CWC's permission)
 - [ ] Hindi names for districts (district names show in English for now)
 - [ ] More towns and famous places in `web/public/data/places.json`
 - [ ] More detailed borders for close zoom (the current source file is coarse)

@@ -2,9 +2,9 @@
 // flood alerts from SACHET (NDMA) → web/public/data/floods.json
 //
 //   node pipeline/floods.mjs                       read GDACS and SACHET and write the file
-//   node pipeline/floods.mjs --offline <dir> [--out <file>] [--now <ISO time>]
+//   node pipeline/floods.mjs --offline <dir> [--out <file>] [--history <file>] [--now <ISO time>]
 //        test on files already on disk: <dir>/rss_tc.xml, <dir>/rss_fl.xml, <dir>/geom-<eventid>.json,
-//        and CAP files in <dir>/cap/ (all optional)
+//        and CAP files in <dir>/cap/ (all optional). --history writes the season history there instead.
 //
 // What it does, step by step:
 //   1. GDACS (EU Joint Research Centre): reads the 7-day cyclone and flood lists. Keeps events whose
@@ -16,8 +16,15 @@
 //      same CAP files (pipeline/.cache/cap/, normally already fetched by the weather job). Keeps flood
 //      alerts (flood, flash flood, inundation, dam water release, cloudburst, glacial lake outburst)
 //      that are "Actual", for the public, and not expired; the weather layer leaves these out on purpose.
-//      Avalanche and landslide alerts are kept too (kind "avalanche" / "landslide"), for their own marker.
+//      Avalanche and landslide alerts are kept too (kind "avalanche" / "landslide"), for their own marker,
+//      and INCOIS's high wave and swell surge alerts for the coast (kind "coast"; storm surge and tsunami
+//      are left to the weather and earthquakes layers, which already show them).
 //      Text is copied exactly as issued, with issuer, link and end time.
+//   5. States: for each cyclone, the states with a district inside its forecast cone or wind areas, or
+//      near a forecast point; for each flood event in India, the states near its centre (worked out by us
+//      from the district label points in web/public/data/india-districts.json).
+//   6. Season history (web/public/data/floods-history.json): every cyclone, flood event and alert seen,
+//      once each, with first/last day and states, kept for 400 days. The layer counts from it.
 //   4. If GDACS cannot be read, the cyclones and floods from the last run are kept (and marked); same
 //      for SACHET's alerts. If both fail, the job fails and the old file stays.
 //
@@ -56,12 +63,16 @@ const FLOOD = /flood|inundat|water release|release of water|dam (?:break|burst|b
 /** Avalanche and landslide alerts (user's choice, 28 Dec 2026): shown with their own marker. */
 const AVALANCHE = /avalanche|हिमस्खलन/i;
 const LANDSLIDE = /land ?slide|mud ?slide|debris flow|भूस्खलन/i;
+/** INCOIS coastal alerts (high waves, swell surge). Storm surge / tsunami: other layers. */
+const COAST = /high waves?|swell surge|ऊंची लहर|ऊँची लहर|उच्च लहर/i;
+const NOT_COAST = /storm surge|tsunami|सुनामी/i;
 /** Which hazard an alert is about: the event name decides first, then the headline. */
 function kindOf(alert) {
   for (const words of [[alert.event.en, alert.event.hi], [alert.text.en, alert.text.hi]].map((w) => w.filter(Boolean).join(' '))) {
     if (AVALANCHE.test(words)) return 'avalanche';
     if (LANDSLIDE.test(words)) return 'landslide';
     if (FLOOD.test(words)) return 'flood';
+    if (COAST.test(words) && !NOT_COAST.test(words)) return 'coast';
   }
   return null;
 }
@@ -76,6 +87,7 @@ const opt = (name) => {
 const fileUrl = (p) => new URL(`file:///${p.replace(/\\/g, '/')}`);
 const offlineDir = opt('--offline') ? fileUrl(opt('--offline').replace(/\\/g, '/').replace(/\/?$/, '/')) : null;
 const outFile = opt('--out') ? fileUrl(opt('--out')) : new URL('web/public/data/floods.json', ROOT);
+const historyFile = opt('--history') ? fileUrl(opt('--history')) : new URL('web/public/data/floods-history.json', ROOT);
 const now = opt('--now') ? new Date(opt('--now')) : new Date();
 
 // ---------- small helpers
@@ -176,6 +188,43 @@ function centroid(ring) {
   return [r2(x / ring.length), r2(y / ring.length)];
 }
 
+// ---------- which states an event reaches (from district label points)
+
+const DIST_FILE = new URL('web/public/data/india-districts.json', ROOT);
+/** [name, state code, lon, lat] for every district on our map. */
+const districtPoints = existsSync(DIST_FILE) ? JSON.parse(readFileSync(DIST_FILE, 'utf8')).labels : [];
+function inRing([x, y], ring) {
+  let inside = false;
+  for (let i = 0, j = ring.length - 1; i < ring.length; j = i++) {
+    const [xi, yi] = ring[i];
+    const [xj, yj] = ring[j];
+    if (yi > y !== yj > y && x < ((xj - xi) * (y - yi)) / (yj - yi) + xi) inside = !inside;
+  }
+  return inside;
+}
+function km(lon1, lat1, lon2, lat2) {
+  const rad = Math.PI / 180;
+  const a = Math.sin(((lat2 - lat1) * rad) / 2) ** 2 + Math.cos(lat1 * rad) * Math.cos(lat2 * rad) * Math.sin(((lon2 - lon1) * rad) / 2) ** 2;
+  return 12742 * Math.asin(Math.sqrt(a));
+}
+/** States in the order they are first reached (west to east order is not implied). */
+function statesWhere(test) {
+  const out = [];
+  for (const [, st, lon, lat] of districtPoints) if (!out.includes(st) && test(lon, lat)) out.push(st);
+  return out;
+}
+/** A cyclone reaches a state when one of its districts is inside the cone or a wind area, or within 100 km of a forecast point. */
+function cycloneStates(c) {
+  const rs = [...c.cone, ...c.wind.flatMap((w) => w.rings)];
+  const fc = c.track.filter((p) => p.forecast);
+  return statesWhere((lon, lat) => rs.some((r) => inRing([lon, lat], r)) || fc.some((p) => km(lon, lat, p.lon, p.lat) < 100));
+}
+/** A flood event in India: states with a district within 150 km of its centre. */
+function floodStates(f) {
+  if (f.iso3 !== 'IND' && !/india/i.test(f.countries ?? '')) return [];
+  return statesWhere((lon, lat) => km(lon, lat, f.lon, f.lat) < 150);
+}
+
 // ---------- GDACS lists
 
 function readItems(xml) {
@@ -269,8 +318,11 @@ async function gdacs() {
   const tcXml = offlineDir ? readOffline('rss_tc.xml') ?? '' : await get(TC_FEED);
   const flXml = offlineDir ? readOffline('rss_fl.xml') ?? '' : await get(FL_FEED);
   if (!offlineDir && (!/<item>/.test(tcXml) && !/<channel>/.test(tcXml))) throw new Error('GDACS cyclone list looks empty or broken');
-  const tcs = readItems(tcXml).filter((e) => e.type === 'TC' && near(e) && recent(e));
-  const fls = readItems(flXml).filter((e) => e.type === 'FL' && near(e) && NEAR_COUNTRIES.has(e.iso3 ?? '') && recent(e));
+  const started = (e) => !e.from || Date.parse(e.from) <= now.getTime();
+  const allTcs = readItems(tcXml).filter((e) => e.type === 'TC' && near(e) && started(e));
+  const allFls = readItems(flXml).filter((e) => e.type === 'FL' && near(e) && NEAR_COUNTRIES.has(e.iso3 ?? '') && started(e));
+  const tcs = allTcs.filter(recent);
+  const fls = allFls.filter(recent);
   const cyclones = [];
   for (const e of tcs) {
     let shape = { segments: [], track: [], cone: [], wind: [], pos: { lon: e.lon, lat: e.lat, t: e.updated } };
@@ -282,11 +334,12 @@ async function gdacs() {
       console.warn(`  cyclone ${e.name ?? e.id}: no track (${err.message})`);
     }
     const { bbox, type, title, lat, lon, ...rest } = e;
-    cyclones.push({ ...rest, ...shape });
+    const c = { ...rest, ...shape };
+    cyclones.push({ ...c, states: cycloneStates(c) });
   }
-  const floods = fls.map(({ bbox, type, name, severityKmh, severityText, ...rest }) => rest);
+  const floods = fls.map(({ bbox, type, name, severityKmh, severityText, ...rest }) => ({ ...rest, states: floodStates(rest) }));
   console.log(`GDACS: ${cyclones.length} cyclone(s), ${floods.length} flood event(s) near India`);
-  return { cyclones, floods };
+  return { cyclones, floods, seen: { tcs: allTcs, fls: allFls } };
 }
 
 // ---------- SACHET flood alerts (same list and CAP cache as pipeline/weather-warnings.mjs)
@@ -399,7 +452,7 @@ async function sachet() {
     const exp = Date.parse(a.alert.expiresAt);
     if (Number.isNaN(exp) || exp <= now.getTime()) continue;
     if (Date.parse(a.alert.issuedAt) > now.getTime()) continue; // only for tests with --now
-    if (a.alert.districts.length === 0 && !a.alert.unmappedDistricts) continue;
+    if (a.alert.districts.length === 0 && !a.alert.unmappedDistricts && a.alert.kind !== 'coast') continue;
     kept.push(a);
   }
   // Same warning from IMD/CWC directly and via the state agency: keep the newest copy.
@@ -411,11 +464,64 @@ async function sachet() {
   }
   const alerts = [...unique.values()].map((a) => a.alert).sort((a, b) => b.issuedAt.localeCompare(a.issuedAt));
   const n = (k) => alerts.filter((a) => a.kind === k).length;
-  console.log(`SACHET: ${n('flood')} flood, ${n('avalanche')} avalanche, ${n('landslide')} landslide alert(s) active`);
-  return alerts;
+  console.log(`SACHET: ${n('flood')} flood, ${n('avalanche')} avalanche, ${n('landslide')} landslide, ${n('coast')} coast alert(s) active`);
+  // For the season history: every alert of ours in the list, also ended ones.
+  const seen = [...latest.values()]
+    .filter((a) => a.status === 'Actual' && (!a.scope || a.scope === 'Public') && a.msgType !== 'Cancel' && kindOf(a.alert) && Date.parse(a.alert.issuedAt) <= now.getTime())
+    .map((a) => ({ ...a, alert: { kind: kindOf(a.alert), ...a.alert } }));
+  return { alerts, seen };
 }
 
 // ---------- main
+
+// ---------- season history
+
+const DAY_IST = (t) => new Date(Date.parse(t) + 5.5 * 3600_000).toISOString().slice(0, 10);
+const KEEP_DAYS = 400;
+function updateHistory(seen) {
+  const h = existsSync(historyFile) ? JSON.parse(readFileSync(historyFile, 'utf8')) : { since: DAY_IST(now.toISOString()), cyclones: [], floods: [], alerts: [] };
+  const byId = (rows) => new Map(rows.map((r) => [String(r.id), r]));
+  const cyc = byId(h.cyclones);
+  for (const e of seen.tcs ?? []) {
+    const row = cyc.get(String(e.id)) ?? { id: e.id, name: e.name, first: DAY_IST(e.from ?? now.toISOString()) };
+    Object.assign(row, { name: e.name ?? row.name, last: DAY_IST(e.to ?? now.toISOString()), alert: e.alert ?? row.alert, maxKmh: Math.max(row.maxKmh ?? 0, e.severityKmh ?? 0) || undefined });
+    const live = (seen.cyclones ?? []).find((c) => c.id === e.id);
+    if (live?.states?.length) row.states = [...new Set([...(row.states ?? []), ...live.states])];
+    cyc.set(String(e.id), row);
+  }
+  const fl = byId(h.floods);
+  for (const e of seen.fls ?? []) {
+    const row = fl.get(String(e.id)) ?? { id: e.id, first: DAY_IST(e.from ?? now.toISOString()) };
+    const states = floodStates(e);
+    Object.assign(row, { countries: e.countries, last: DAY_IST(e.to ?? now.toISOString()), alert: e.alert ?? row.alert, ...(states.length ? { states } : {}) });
+    fl.set(String(e.id), row);
+  }
+  // Alerts: one row per warning per IST day (an alert re-issued every day counts once a day);
+  // the same warning sent by IMD/CWC and again by the state agency counts once.
+  const al = new Map(h.alerts.map((r) => [r.id, r]));
+  for (const a of seen.alerts ?? []) {
+    const day = DAY_IST(a.alert.issuedAt);
+    const key = [day, a.originator, (a.alert.event.en ?? a.alert.event.hi ?? '').toLowerCase(), a.alert.districts.map((d) => d.join('|')).sort().join(',')].join('#');
+    if (al.has(key)) continue;
+    al.set(key, { id: key, kind: a.alert.kind, day, states: [...new Set(a.alert.districts.map((d) => d[0]))], districts: a.alert.districts.length });
+  }
+  const cut = DAY_IST(new Date(now.getTime() - KEEP_DAYS * 86400_000).toISOString());
+  const keep = (rows, f) => [...rows.values()].filter((r) => (r[f] ?? r.first ?? r.day) >= cut);
+  const out = {
+    // GDACS events are complete from "since" on (an event that began earlier but lasted past it is listed too).
+    since: h.since && h.since >= cut ? h.since : cut,
+    alertsSince: [h.alertsSince, ...[...al.values()].map((r) => r.day)].filter((d) => d && d >= cut).sort()[0] ?? DAY_IST(now.toISOString()),
+    updated: now.toISOString().replace(/\.\d+Z$/, 'Z'),
+    note: 'Everything the floods job has seen, once each: GDACS events since "since", SACHET alerts since "alertsSince" (one row per warning per IST day). Counts made by India Monitor.',
+    cyclones: keep(cyc, 'last').sort((a, b) => a.first.localeCompare(b.first)),
+    floods: keep(fl, 'last').sort((a, b) => a.first.localeCompare(b.first)),
+    alerts: keep(al, 'day').sort((a, b) => a.day.localeCompare(b.day)),
+  };
+  const { cyclones, floods, alerts, ...head } = out;
+  const list = (name, rows, last = false) => `"${name}": [${rows.length ? `\n${rows.map((r) => ` ${JSON.stringify(r)}`).join(',\n')}\n` : ''}]${last ? '' : ','}`;
+  writeFileSync(historyFile, `${JSON.stringify(head, null, 1).replace(/\n}$/, ',')}\n${list('cyclones', cyclones)}\n${list('floods', floods)}\n${list('alerts', alerts, true)}\n}\n`);
+  console.log(`History: ${cyclones.length} cyclones, ${floods.length} floods, ${alerts.length} alert-days since ${out.since}`);
+}
 
 const old = existsSync(outFile) ? JSON.parse(readFileSync(outFile, 'utf8')) : null;
 const out = {
@@ -431,8 +537,12 @@ const out = {
   alerts: [],
 };
 let failures = 0;
+const seen = {};
 try {
-  Object.assign(out, await gdacs());
+  const g = await gdacs();
+  out.cyclones = g.cyclones;
+  out.floods = g.floods;
+  Object.assign(seen, g.seen, { cyclones: g.cyclones });
 } catch (err) {
   failures++;
   console.error(`GDACS failed: ${err.message}. Keeping the last cyclones and floods.`);
@@ -441,7 +551,9 @@ try {
   out.floods = old?.floods ?? [];
 }
 try {
-  out.alerts = await sachet();
+  const s = await sachet();
+  out.alerts = s.alerts;
+  seen.alerts = s.seen;
 } catch (err) {
   failures++;
   console.error(`SACHET failed: ${err.message}. Keeping the last alerts that have not ended.`);
@@ -451,6 +563,11 @@ try {
 if (failures === 2) {
   console.error('Both sources failed: the old file is kept.');
   process.exit(1);
+}
+try {
+  updateHistory(seen);
+} catch (err) {
+  console.error(`History not updated: ${err.message}`);
 }
 // One line per cyclone, flood and alert keeps the file small and readable.
 const { cyclones, floods, alerts, ...head } = out;

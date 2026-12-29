@@ -62,8 +62,8 @@ export const MAP_LAYERS: MapLayer[] = [
     about: { en: 'AQI at CPCB monitoring stations', hi: 'CPCB निगरानी स्टेशनों पर AQI' } },
   // floods layer (floodsLayer.ts)
   { id: 'floods', group: 'environment', ready: true, colour: '#38bdf8',
-    name: { en: 'Floods and cyclones', hi: 'बाढ़ और चक्रवात' },
-    about: { en: 'Cyclone paths, floods, and official flood, avalanche and landslide alerts', hi: 'चक्रवात के रास्ते, बाढ़, और आधिकारिक बाढ़, हिमस्खलन व भूस्खलन चेतावनियां' } },
+    name: { en: 'Floods and cyclones', hi: 'Floods and cyclones' },
+    about: { en: 'Cyclone paths, floods, and official flood, avalanche, landslide and coast alerts', hi: 'Cyclone paths, floods, and official flood, avalanche, landslide and coast alerts' } },
   { id: 'earthquakes', group: 'environment', ready: true, colour: '#f43f5e',
     name: { en: 'Earthquakes', hi: 'Earthquakes' },
     about: { en: 'Up to 30 days in and around India (USGS)', hi: 'Up to 30 days in and around India (USGS)' } },

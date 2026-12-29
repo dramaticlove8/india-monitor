@@ -351,10 +351,12 @@ node pipeline/floods.mjs
 
 1. Reads GDACS's 7-day cyclone and flood lists (EU Joint Research Centre, CC BY 4.0). Keeps events whose point is in the box around India (55–100° E, 0–38° N; floods only in India and its neighbours) that are still going or ended in the last 2 days.
 2. For each cyclone kept, one request to the GDACS geometry service: track (past and forecast, by strength), track points with times, forecast cone, and 60/90/120 km/h wind areas. Shapes are rounded to 0.01° and simplified.
-3. Reads SACHET's all-India alert list and the CAP files in `pipeline/.cache/cap/` (the weather job has normally fetched them already). Keeps flood alerts (flood, flash flood, inundation, dam water release, cloudburst, glacial lake outburst), and avalanche and landslide alerts (field `kind`), that are Actual, for the public, not cancelled and not expired; the newest copy when IMD/CWC and a state agency sent the same alert. Text is kept exactly as issued.
-4. If GDACS fails, the last run's cyclones and floods are kept (and `sources.gdacs.ok` is false); the same for SACHET's alerts. If both fail, the job stops with an error and the old file stays.
+3. Reads SACHET's all-India alert list and the CAP files in `pipeline/.cache/cap/` (the weather job has normally fetched them already). Keeps flood alerts (flood, flash flood, inundation, dam water release, cloudburst, glacial lake outburst), avalanche and landslide alerts, and INCOIS high wave / swell surge alerts (field `kind`: flood, avalanche, landslide, coast; coast alerts are kept even without districts), that are Actual, for the public, not cancelled and not expired; the newest copy when IMD/CWC and a state agency sent the same alert. Text is kept exactly as issued.
+4. Adds `states` to each cyclone (states with a district label point inside the cone or a wind area, or within 100 km of a forecast point) and to each flood in India (districts within 150 km), from `web/public/data/india-districts.json`.
+5. Updates `web/public/data/floods-history.json`: every cyclone, flood event and alert seen, once each (alerts: once per warning per IST day), kept 400 days. `since` = GDACS events complete from that day, `alertsSince` = alerts complete from that day.
+6. If GDACS fails, the last run's cyclones and floods are kept (and `sources.gdacs.ok` is false); the same for SACHET's alerts. If both fail, the job stops with an error and the old file stays.
 
-Test on saved files: `node pipeline/floods.mjs --offline C:\path\to\dir --out C:\path\to\copy.json --now 2026-11-02T12:00:00Z` (the folder holds `rss_tc.xml`, `rss_fl.xml`, `geom-<eventid>.json` and CAP files in `cap/`).
+Test on saved files: `node pipeline/floods.mjs --offline C:\path\to\dir --out C:\path\to\copy.json --now 2026-11-02T12:00:00Z` (the folder holds `rss_tc.xml`, `rss_fl.xml`, `geom-<eventid>.json` and CAP files in `cap/`). Add `--history C:\path\to\history.json` so a test does not change the real history file.
 
 ## elections.mjs
 

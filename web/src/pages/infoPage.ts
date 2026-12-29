@@ -355,32 +355,32 @@ const PAGES: Record<string, Info> = {
           },
         ],
       },
-      // ---- Floods and cyclones layer (GDACS, SACHET)
+      // ---- Floods and cyclones layer (GDACS, SACHET); English in both slots (rule 12)
       {
-        heading: { en: 'Floods and cyclones', hi: 'बाढ़ और चक्रवात' },
+        heading: { en: 'Floods and cyclones', hi: 'Floods and cyclones' },
         items: [
           {
             name: 'GDACS, Global Disaster Alert and Coordination System (European Union)',
             url: 'https://www.gdacs.org/',
             terms: 'https://commission.europa.eu/legal-notice_en#copyright-notice',
             what: {
-              en: 'Cyclone paths, forecast cones, wind areas and flood events near India. Automatic estimates, not official warnings. CC BY 4.0.',
-              hi: 'भारत के पास चक्रवात के रास्ते, अनुमान का दायरा, हवा के इलाके और बाढ़। स्वचालित अनुमान, आधिकारिक चेतावनी नहीं। CC BY 4.0।',
+              en: 'Cyclone paths, forecast cones, wind areas and flood events near India. Automatic estimates, not official warnings. CC BY 4.0. India Monitor works out which states a cyclone’s cone or winds reach, reads its wind on IMD’s scale (approximately), and keeps a season history of events seen.',
+              hi: 'Cyclone paths, forecast cones, wind areas and flood events near India. Automatic estimates, not official warnings. CC BY 4.0. India Monitor works out which states a cyclone’s cone or winds reach, reads its wind on IMD’s scale (approximately), and keeps a season history of events seen.',
             },
           },
           {
             name: 'SACHET, National Disaster Management Authority',
             url: 'https://sachet.ndma.gov.in/',
             what: {
-              en: 'Official flood, avalanche and landslide alerts by district, shown exactly as issued until they end.',
-              hi: 'ज़िलेवार आधिकारिक बाढ़, हिमस्खलन और भूस्खलन चेतावनियां, ख़त्म होने तक ठीक वैसे ही जैसे जारी हुईं।',
+              en: 'Official flood, avalanche and landslide alerts by district, and INCOIS’s high wave and swell surge alerts for the coast, shown exactly as issued until they end. INCOIS’s disclaimer allows non-commercial reproduction; India Monitor is non-commercial.',
+              hi: 'Official flood, avalanche and landslide alerts by district, and INCOIS’s high wave and swell surge alerts for the coast, shown exactly as issued until they end. INCOIS’s disclaimer allows non-commercial reproduction; India Monitor is non-commercial.',
             },
           },
         ],
         paragraphs: [
           {
-            en: 'Central Water Commission flood forecasts are not shown: its terms need permission. Its flood alerts still reach us through SACHET.',
-            hi: 'केंद्रीय जल आयोग के बाढ़ पूर्वानुमान नहीं दिखाए जाते: उसकी शर्तों में अनुमति चाहिए। उसकी बाढ़ चेतावनियां SACHET के ज़रिए फिर भी आती हैं।',
+            en: 'Central Water Commission flood forecasts are not shown: its terms need permission. Its flood alerts still reach us through SACHET. “Alerts near me” uses your location only on your device to find your district; it is never sent or saved.',
+            hi: 'Central Water Commission flood forecasts are not shown: its terms need permission. Its flood alerts still reach us through SACHET. “Alerts near me” uses your location only on your device to find your district; it is never sent or saved.',
           },
         ],
       },
@@ -648,7 +648,7 @@ const PAGES: Record<string, Info> = {
           {
             name: 'Flood and cyclone sources: terms and credit',
             url: `${REPO}/blob/main/docs/flood-sources.md`,
-            what: { en: 'Why GDACS and SACHET are used, and why CWC, IMD, ReliefWeb and JTWC are not.', hi: 'GDACS और SACHET क्यों इस्तेमाल होते हैं, और CWC, IMD, ReliefWeb व JTWC क्यों नहीं (अंग्रेज़ी में)।' },
+            what: { en: 'Why GDACS and SACHET are used, and why CWC, IMD, ReliefWeb and JTWC are not.', hi: 'Why GDACS and SACHET are used, and why CWC, IMD, ReliefWeb and JTWC are not.' },
           },
           // railways and flights layer
           {

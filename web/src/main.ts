@@ -20,6 +20,7 @@ import { fillNetStateDash } from './components/internetLayer'; // internet panel
 import { fillHealthStateDash } from './components/healthLayer'; // health layer: panel on state pages
 import { fillFiresStateDash, fillFiresToday } from './components/firesPanels'; // fires panels: state pages, home "Fires today"
 import { fillGovSearch, fillGovStateDash } from './components/governmentLayer'; // government updates: state page panel, search results
+import { fillFloodsStateDash } from './components/floodsLayer'; // floods panel on state pages
 import { topBar } from './components/topBar';
 import { loadData } from './data/load';
 import { esc } from './lib/html';
@@ -78,6 +79,7 @@ function render(): void {
   fillFiresToday(root, lang); // fires: home "Fires today" panel
   fillGovStateDash(root); // government updates panel on state pages
   if (route.name === 'search') fillGovSearch(root, route.query); // government updates in search results
+  fillFloodsStateDash(root, lang); // floods panel on state pages
 
   const mapEl = root.querySelector<HTMLElement>('#india-map');
   if (mapEl) {
@@ -134,6 +136,13 @@ root.addEventListener('click', (e) => {
   // health layer: "Show on the map" in the state page panel
   if (target.closest('[data-action="show-health"]')) {
     layerOn.health = true;
+    if (parseRoute().name === 'home') render();
+    else go('/');
+    setTimeout(() => root.querySelector('#india-map')?.scrollIntoView({ behavior: 'smooth', block: 'start' }), 80);
+  }
+  // Floods panel on a state page and the status-bar line (floodsLayer.ts): → the floods layer.
+  if (target.closest('[data-action="show-floods"]')) {
+    layerOn.floods = true;
     if (parseRoute().name === 'home') render();
     else go('/');
     setTimeout(() => root.querySelector('#india-map')?.scrollIntoView({ behavior: 'smooth', block: 'start' }), 80);

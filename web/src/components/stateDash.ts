@@ -82,6 +82,8 @@ export function stateDashShell(code: string, lang: Lang): string {
       <section class="panel sdash__eq" data-sd-eq hidden aria-labelledby="sd-eq"></section>
       <!-- government updates panel: official releases, last 7 days (filled by governmentLayer.ts fillGovStateDash) -->
       <section class="panel sdash__gov" data-sd-gov hidden aria-labelledby="sd-gov"></section>
+      <!-- floods panel: cyclones, floods and alerts for this state, plus the season (filled by floodsLayer.ts fillFloodsStateDash) -->
+      <section class="panel sdash__fl" data-sd-fl hidden aria-labelledby="sd-fl"></section>
       </div>
       <!-- fires panel: full width below both columns on wide screens (its charts are tall) -->
       <section class="panel sdash__fi" data-sd-fi hidden aria-labelledby="sd-fi"></section>

@@ -50,6 +50,29 @@ site with credit, and that we read honestly (no getting around blocks).
 - Avalanche and landslide alerts from SACHET are shown too, with their own stripes and signs (user's choice,
   28 Dec 2026). On 28 Dec: 12 avalanche alerts (DGRE via J&K, Ladakh, Himachal and Uttarakhand SDMAs).
 
+### Round 2 (29 Dec 2026)
+
+- **INCOIS coast alerts via SACHET** (kind `coast`): high wave and swell surge alerts that INCOIS files on SACHET.
+  INCOIS's disclaimer (https://incois.gov.in/site/disclaimer.jsp, read for the earthquakes layer on 29 Dec 2026)
+  forbids only commercial reproduction without permission; India Monitor is non-commercial. Storm surge stays in
+  the Weather layer (its job already shows it), tsunami in the Earthquakes layer. None were active in our saved
+  alerts (winter); the code was tested on a SAMPLE alert in the preview only.
+- **Season history** (`floods-history.json`): backfilled once from the GDACS 3-month lists downloaded with the
+  user's OK on 28 Dec 2026 (events complete from 28 Sep 2026) and the 152 saved SACHET files (alerts complete from
+  25 Dec 2026). MURASU-26's states (Andhra Pradesh, Telangana) come from its saved GDACS geometry; older
+  cyclones in the backfill have no states.
+- **Checked, not used yet:**
+  - **GloFAS** (Copernicus Emergency Management Service, river flood forecasts): data comes from the Early
+    Warning Data Store (https://ewds.climate.copernicus.eu/). Its terms (disclaimer-privacy page) say downloads
+    need a registered account, each dataset has its own licence that must be accepted, and no one may imply
+    ECMWF or EU endorsement. The API needs a personal access token. No public no-login feed was found.
+    Needs the user to make a free account; the token would be a GitHub secret.
+  - **Copernicus EMS mapping** (flood extent maps, https://mapping.emergency.copernicus.eu/terms-and-conditions/):
+    free access, with rights to reproduce, distribute and adapt, and recipients must be told the source per
+    its citation guidelines (that page returned 404 on 29 Dec 2026). Some products need registration. The
+    activations list loads by script; an RSS feed exists at /latest/feed/. Not downloaded yet (needs the
+    user's OK).
+
 ## Not usable now
 
 | Source | Why |
