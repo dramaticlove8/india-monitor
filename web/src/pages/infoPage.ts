@@ -68,7 +68,7 @@ const PAGES: Record<string, Info> = {
           },
           {
             // business news layer
-            en: 'The map’s “Business news” layer uses these same sources, no others: it shows the economy stories from this list.',
+            en: 'The map’s “Business news” layer uses these same sources for its stories: it shows the economy and business stories from this list. Its state shading uses RBI’s state statistics (listed under the map layers below).',
             hi: 'नक़्शे की “कारोबार की ख़बरें” परत यही स्रोत इस्तेमाल करती है, कोई और नहीं: यह इस सूची की अर्थव्यवस्था वाली ख़बरें दिखाती है।',
           },
           {
@@ -521,6 +521,16 @@ const PAGES: Record<string, Info> = {
             what: {
               en: 'Iron ore mines layer: India’s working and proposed iron ore mines, with output, capacity and reserves, from the Global Iron Ore Mines Tracker, September 2026 (V1) release (CC BY 4.0). Fixed places, not live output.',
               hi: 'Iron ore mines layer: India’s working and proposed iron ore mines, with output, capacity and reserves, from the Global Iron Ore Mines Tracker, September 2026 (V1) release (CC BY 4.0). Fixed places, not live output.',
+            },
+          },
+          // business news layer: state shading
+          {
+            name: 'Reserve Bank of India (state statistics)',
+            url: 'https://www.rbi.org.in/Scripts/AnnualPublications.aspx?head=Handbook+of+Statistics+on+Indian+States',
+            terms: 'https://www.rbi.org.in/Scripts/Disclaimer.aspx',
+            what: {
+              en: 'Business news layer: states shaded by per person income (Table 19, per capita NSDP) with state GDP (Table 21, GSDP), both at current prices, from the Handbook of Statistics on Indian States 2025-26 (30 Nov 2026). Figures exactly as RBI prints them; RBI gives the National Statistics Office (MoSPI) as the original source.',
+              hi: '',
             },
           },
           // heavy industry layer

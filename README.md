@@ -409,7 +409,7 @@ Switch on **Business news** in the Layers panel (group "Economy"). A small **yel
 - **Headlines and summaries exactly as the source wrote them**, with the source's name and link right next to each one, the writer and licence when the source asks for them (PARI), an "Official" or "News outlet" label, the outlet count and the time. Newest first. Nothing is written by us.
 - Shown only with real news: with SAMPLE stories the layer shows nothing. With no stories it says so.
 - Tiles have a 32 px tap area for phones. The layer's own text is English only (rule 12).
-- State shading from RBI's Handbook of Statistics on Indian States was planned (user OK'd the download, 29 Dec 2026), but RBI's document server answered with a bot check, so nothing was downloaded and it is not built. GST state figures need permission by email first, so they are not used.
+- **State shading:** states are shaded (five cool blue shades, lightest = lowest) by per person income, per capita NSDP at current prices, 2023-24, from RBI's *Handbook of Statistics on Indian States 2025-26* (Tables 19 and 21; original data NSO, MoSPI). Tap a state for its per person income and state GDP, exactly as RBI prints them, with year and credit. Data: `web/public/data/state-economy.json`, made by `pipeline/rbi-state-economy.mjs` from the two PDFs (downloaded by hand: RBI's document server answers our tools with a bot check). Terms and details: `docs/business-sources.md`. GST state figures need permission by email first, so they are not used.
 - Code: `web/src/components/businessLayer.ts`, `web/src/styles/business.css`.
 
 ## Fuel and food prices layer

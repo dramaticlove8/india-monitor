@@ -1,3 +1,5 @@
+import type { Feature, Geometry } from 'geojson';
+import type { GeoPath } from 'd3-geo';
 import type { Lang, Story } from '../data/types';
 import { getState } from '../data/states';
 import { esc, formatTime, safeUrl } from '../lib/html';
@@ -13,6 +15,10 @@ import '../styles/business.css';
 // Headlines and summaries are shown exactly as the source wrote them, with the source's name
 // and link right next to each one, plus writer and licence when the source asks for them (PARI).
 // The site is English only (user rule 12, 29 Dec 2026), so this layer's own text is English.
+//
+// Under the tiles, states are shaded by per person income (per capita NSDP, current prices) from RBI's
+// Handbook of Statistics on Indian States (data/state-economy.json, made by pipeline/rbi-state-economy.mjs;
+// original source NSO, MoSPI). Figures are shown exactly as RBI prints them, with the year and credit.
 
 /** Topics this layer shows. */
 const TOPICS = new Set(['economy', 'business']);
@@ -34,7 +40,55 @@ const TXT = {
   official: 'Official',
   outlet: 'News outlet',
   note: 'Business and economy stories from this site’s news sources, last 7 days. Headlines and summaries exactly as each source wrote them, with its link.',
+  shadeHead: (y: string) => `States shaded by per person income (per capita NSDP, current prices), ${y}:`,
+  perCapita: 'Per person income (per capita NSDP)',
+  gsdp: 'State GDP (GSDP)',
+  current: 'Current prices',
+  notGiven: 'not given',
+  econLoadError: 'State income figures could not be loaded.',
 };
+
+type EconState = { name: string; perCapita: Record<string, string>; gsdp: Record<string, string>; mapValue: number | null };
+type EconData = {
+  mapYear: string;
+  source: { name: string; publication: string; published: string; url: string; terms: string; original: string; notes: string[];
+    tables: { perCapita: { table: number; unit: string }; gsdp: { table: number; unit: string } } };
+  states: Record<string, EconState>;
+};
+/** Five shades, lightest = lowest per person income. */
+const SHADES = 5;
+let econFile: Promise<EconData | null> | undefined;
+function loadEcon(): Promise<EconData | null> {
+  econFile ??= fetch('./data/state-economy.json', { cache: 'no-cache' })
+    .then((r) => (r.ok ? (r.json() as Promise<EconData>) : null))
+    .catch(() => null);
+  return econFile;
+}
+/** The latest year with a figure, and that figure as printed. */
+function latest(rec: Record<string, string>): [string, string] | null {
+  const years = Object.keys(rec).sort();
+  const y = years[years.length - 1];
+  return y ? [y, rec[y]] : null;
+}
+function econCredit(d: EconData): string {
+  const s = d.source;
+  return `Source: <a href="${esc(safeUrl(s.url))}" target="_blank" rel="noopener noreferrer">${esc(s.name)}, ${esc(s.publication)} ↗</a>`
+    + ` (Tables ${s.tables.perCapita.table} and ${s.tables.gsdp.table}); original data: ${esc(s.original)}.`;
+}
+/** Figure lines for one state's card: per person income and GSDP, map year and latest year, as printed. */
+function econLines(d: EconData, code: string): string {
+  const st = d.states[code];
+  if (!st) return '';
+  const line = (label: string, rec: Record<string, string>, unit: string) => {
+    const map = rec[d.mapYear];
+    const last = latest(rec);
+    const parts = [map ? `${d.mapYear}: ${unit === '₹' ? '₹' + map : `₹${map} lakh`}` : `${d.mapYear}: ${TXT.notGiven}`];
+    if (last && last[0] !== d.mapYear) parts.push(`${last[0]}: ${unit === '₹' ? '₹' + last[1] : `₹${last[1]} lakh`}`);
+    return `<li><span class="biz-econ__k">${esc(label)}</span> ${esc(parts.join(' · '))}</li>`;
+  };
+  return `<ul class="biz-econ">${line(TXT.perCapita, st.perCapita, '₹')}${line(TXT.gsdp, st.gsdp, '₹ lakh')}</ul>
+    <p class="pop__note biz-econ__src">${esc(TXT.current)}. ${econCredit(d)}</p>`;
+}
 
 type Tile = { key: string; label: string; stories: Story[]; x: number; y: number; fresh: boolean; el: SVGGElement };
 
@@ -71,6 +125,7 @@ export function businessShell(_lang: Lang): string {
           <li><svg viewBox="-8 -8 16 16" aria-hidden="true"><g class="biz">${tileGlyph('3', false, false)}</g></svg>${esc(TXT.keyTile)}</li>
           <li><svg viewBox="-11 -11 22 22" aria-hidden="true"><g class="biz">${tileGlyph('1', true, false)}</g></svg>${esc(TXT.keyNew)}</li>
         </ul>
+        <div class="livemap__bizshade"></div>
         <div class="livemap__biznat"></div>
         <p class="livemap__biznote">${esc(TXT.note)}</p>
       </div>`;
@@ -118,6 +173,11 @@ export function createBusinessLayer(o: {
   /** True when stories.json is SAMPLE data: then the layer shows nothing. */
   sample: boolean;
   lang: Lang;
+  /** State shapes, for the income shading. */
+  features: Feature<Geometry, { code: string }>[];
+  path: GeoPath;
+  /** Called once the shading is drawn. */
+  redraw: () => void;
 }) {
   const { section, svgEl, lang } = o;
   const now = Date.now();
@@ -153,14 +213,17 @@ export function createBusinessLayer(o: {
   }
 
   const gs = [...groups.values()];
-  group.innerHTML = gs
+  group.innerHTML = `<g class="biz-shade"></g><g class="biz-tiles"></g>`;
+  const shadeG = group.querySelector<SVGGElement>('.biz-shade')!;
+  const tileG = group.querySelector<SVGGElement>('.biz-tiles')!;
+  tileG.innerHTML = gs
     .map((g, i) => {
       const n = g.stories.length;
       return `<g class="biz" data-biz="${i}" display="none" tabindex="0" role="button"
         aria-label="${esc(`${g.label}: ${n} ${n === 1 ? TXT.one : TXT.many}`)}">${tileGlyph(String(n), g.stories.some((s) => isFresh(s, now)))}</g>`;
     })
     .join('');
-  const els = group.querySelectorAll<SVGGElement>('.biz');
+  const els = tileG.querySelectorAll<SVGGElement>('.biz');
   const tiles: Tile[] = gs.map((g, i) => ({ ...g, fresh: g.stories.some((s) => isFresh(s, now)), el: els[i] }));
 
   const nat = section.querySelector<HTMLElement>('.livemap__biznat')!;
@@ -175,8 +238,51 @@ export function createBusinessLayer(o: {
         <ul class="biz-list">${rest.map((s) => storyItem(s, lang, false)).join('')}</ul></details>` : ''}`;
   } else nat.innerHTML = '';
 
+  // ---- state shading (RBI state income figures), loaded the first time the layer is on
+  let econ: EconData | null = null;
+  let econAsked = false;
+  function drawShade(d: EconData) {
+    const vals = Object.values(d.states).map((s) => s.mapValue).filter((v): v is number => v != null).sort((a, b) => a - b);
+    // Equal-count classes (quintiles): each shade holds about a fifth of the states and UTs.
+    const cut = (i: number) => vals[Math.min(vals.length - 1, Math.floor((i * vals.length) / SHADES))];
+    const lows = Array.from({ length: SHADES }, (_, i) => cut(i));
+    const classOf = (v: number) => { let c = 0; for (let i = 1; i < SHADES; i++) if (v >= lows[i]) c = i; return c; };
+    const printed = (v: number) => Object.values(d.states).find((s) => s.mapValue === v)!.perCapita[d.mapYear];
+    shadeG.innerHTML = o.features.map((f) => {
+      const code = f.properties.code;
+      const st = d.states[code];
+      if (!st || st.mapValue == null) return '';
+      const name = getState(code) ? pick(getState(code)!.name, lang) : st.name;
+      return `<path class="biz-st biz-st--${classOf(st.mapValue)}" d="${o.path(f) ?? ''}" data-bizst="${esc(code)}" tabindex="0" role="button"
+        aria-label="${esc(`${name}: ${TXT.perCapita} ${d.mapYear} ₹${st.perCapita[d.mapYear]}`)}"></path>`;
+    }).join('');
+    // Key: each shade with the lowest and highest state figure in it, exactly as printed.
+    const ranges = lows.map((_lo, i) => {
+      const inClass = vals.filter((v) => classOf(v) === i);
+      return inClass.length ? `₹${printed(inClass[0])} – ₹${printed(inClass[inClass.length - 1])}` : '';
+    });
+    section.querySelector<HTMLElement>('.livemap__bizshade')!.innerHTML = `
+      <p class="livemap__bizsub">${esc(TXT.shadeHead(d.mapYear))}</p>
+      <ul class="biz-shadekey">${ranges.map((r, i) => (r ? `<li><span class="biz-sw biz-st--${i}"></span>${esc(r)}</li>` : '')).join('')}</ul>
+      <p class="livemap__biznote">${esc(TXT.current)}. ${econCredit(d)} ${d.source.notes.map(esc).join(' ')}</p>`;
+    o.redraw();
+  }
+  function ensureEcon() {
+    if (!layerOn.business || econAsked) return;
+    econAsked = true;
+    void loadEcon().then((d) => {
+      if (!d) {
+        section.querySelector<HTMLElement>('.livemap__bizshade')!.innerHTML = `<p class="livemap__bizempty">${esc(TXT.econLoadError)}</p>`;
+        return;
+      }
+      econ = d;
+      drawShade(d);
+    });
+  }
+
   function sync() {
     section.querySelector<HTMLElement>('.livemap__biz')!.hidden = !layerOn.business;
+    ensureEcon();
   }
 
   /**
@@ -226,7 +332,17 @@ export function createBusinessLayer(o: {
     return i != null && i !== '' ? tiles[Number(i)] : undefined;
   }
 
+  function stateOf(target: Element): string | undefined {
+    return target.closest('.biz-st')?.getAttribute('data-bizst') ?? undefined;
+  }
+
   function tip(target: Element): string {
+    const code = stateOf(target);
+    if (code && econ?.states[code]) {
+      const st = econ.states[code];
+      const name = getState(code) ? pick(getState(code)!.name, lang) : st.name;
+      return `<strong>${esc(name)}</strong><span>${esc(TXT.perCapita)}, ${esc(econ.mapYear)}: ₹${esc(st.perCapita[econ.mapYear])}</span>`;
+    }
     const m = tileOf(target);
     if (!m) return '';
     const n = m.stories.length;
@@ -236,15 +352,32 @@ export function createBusinessLayer(o: {
   /** Tap on a tile: the place's business stories, newest first, each with its source link. */
   function card(target: Element): { html: string; el: Element } | null {
     if (!layerOn.business) return null;
+    const code = stateOf(target);
+    if (code && econ) {
+      const el = target.closest('.biz-st')!;
+      const name = getState(code) ? pick(getState(code)!.name, lang) : econ.states[code]?.name ?? code;
+      const own = tiles.filter((m) => m.stories.some((s) => s.state === code)).flatMap((m) => m.stories.filter((s) => s.state === code));
+      return {
+        el,
+        html: `<button type="button" class="pop__close" aria-label="${esc(t('close', lang))}">×</button>
+          <div class="pop__chips"><span>${esc(TXT.layer)}</span></div>
+          <h3>${esc(name)}</h3>
+          ${econLines(econ, code)}
+          ${own.length ? `<ul class="biz-list biz-list--card">${own.sort(newestFirst).map((s) => storyItem(s, lang, true)).join('')}</ul>` : ''}
+          <a class="pop__state" href="#/state/${esc(code)}">${esc(t('openState', lang))}: ${esc(name)} →</a>`,
+      };
+    }
     const m = tileOf(target);
     if (!m) return null;
+    const stCode = m.stories[0]?.state;
     return {
       el: m.el,
       html: `<button type="button" class="pop__close" aria-label="${esc(t('close', lang))}">×</button>
         <div class="pop__chips"><span>${esc(TXT.layer)}</span></div>
         <h3>${esc(m.label)}</h3>
         <ul class="biz-list biz-list--card">${m.stories.map((s) => storyItem(s, lang, true)).join('')}</ul>
-        <p class="pop__note">${esc(TXT.note)}</p>`,
+        <p class="pop__note">${esc(TXT.note)}</p>
+        ${econ && stCode && m.stories.every((s) => s.state === stCode) ? econLines(econ, stCode) : ''}`,
     };
   }
 

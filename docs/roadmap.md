@@ -253,7 +253,8 @@ Follows the build plan in the project draft. Tick items as they are done.
   - [x] BBC News Business feed tested by the news session (28 Dec 2026): no India stories, not added
   - [x] `business` topic split out of BBC India/Hindi stories (companies, plants, investment, results, closures; user said yes 28 Dec 2026). Few stories: about 1 a day today
   - [x] Tiles at the named city (story place), 32 px tap area, "new in 24 h" ring, card with summary, writer/licence, Official/News outlet label, outlet count; "Show all" under the map; English only (29 Dec 2026)
-  - [ ] State shading (RBI Handbook of Statistics on Indian States): blocked by a bot check on rbidocs.rbi.org.in, not built
+  - [x] State shading by per person income 2023-24 (RBI Handbook of Statistics on Indian States 2025-26, Tables 19 and 21; PDFs downloaded by hand by the owner because of a bot check), tap card with per capita NSDP and GSDP as printed (29 Dec 2026)
+  - [ ] Yearly: redo state-economy.json when the next handbook comes out (about Nov 2027)
   - [x] More official business sources checked by the news session (29 Dec 2026): MoSPI (robots.txt forbids its list), Commerce and DPIIT (403), DEA (all rights reserved), CCI (email permission), IRDAI/PFRDA (robots.txt). None usable; details in docs/news-sources.md
 - [x] Methane plumes layer (UNEP IMEO MARS, CC BY-NC-SA 4.0; sources in `docs/methane-sources.md`)
   - [x] Sources checked: UNEP IMEO Eye on Methane (used), GEM Global Methane Emitters Tracker (23 India plumes, CC BY-NC-SA + Carbon Mapper terms), Carbon Mapper (own revocable terms)
