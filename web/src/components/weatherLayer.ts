@@ -96,10 +96,26 @@ export function badgeSvg(c: CityWeather, i: number, w: number, stale: boolean, l
   return `<g class="wx wx--${tempBand(c.tempC)}${stale ? ' wx--old' : ''}" data-wx="${i}" display="none"
              tabindex="0" role="button" aria-label="${esc(label)}">
       <path class="wx__stem" d="M0 ${BADGE.bottom}V-3"/><circle class="wx__pin" r="2"/>
-      <rect class="wx__box" x="${x0}" y="${BADGE.top}" width="${w}" height="${BADGE.h}" rx="10"/>
+      <g class="wx__body"><rect class="wx__box" x="${x0}" y="${BADGE.top}" width="${w}" height="${BADGE.h}" rx="10"/>
       <g transform="translate(${x0 + 12},${BADGE.top + BADGE.h / 2})">${wxIcon(c.condition)}</g>
-      <text class="wx__t" x="${x0 + 21}" y="${BADGE.top + BADGE.h / 2}" dy="0.36em">${deg(c.tempC)}</text>
+      <text class="wx__t" x="${x0 + 21}" y="${BADGE.top + BADGE.h / 2}" dy="0.36em">${deg(c.tempC)}</text></g>
     </g>`;
+}
+
+/**
+ * Moves a badge's label off its usual spot above the place (dx, dy in screen pixels), keeping
+ * the pin on the place and pointing the stem at the moved label. 0, 0 puts it back.
+ */
+export function placeBadge(el: SVGGElement, dx: number, dy: number, w: number): void {
+  const body = el.querySelector('.wx__body');
+  const stem = el.querySelector('.wx__stem');
+  if (!body || !stem) return;
+  if (dx || dy) body.setAttribute('transform', `translate(${dx},${dy})`);
+  else body.removeAttribute('transform');
+  const d = !dx && !dy ? `M0 ${BADGE.bottom}V-3`
+    : !dx ? `M0 3V${BADGE.top + dy}` // below: from the pin down to the label's top
+      : dx < 0 ? `M${dx + w / 2} 0H-3` : `M${dx - w / 2} 0H3`; // beside: across to the label's edge
+  stem.setAttribute('d', d);
 }
 
 /** Short hover text (mouse only). */

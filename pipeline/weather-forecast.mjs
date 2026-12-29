@@ -14,7 +14,8 @@
 //    and sky right now; rain expected in the next 6 hours; and the high and low of the
 //    next 24 hours (worked out by us from the hourly values, so the card says so).
 //    Also, worked out by us: total rain in the next 24 hours (for the rain map) and a
-//    3-day outlook (today's remaining hours, tomorrow, the day after, by IST calendar day):
+//    3-day outlook (by IST calendar day: today, tomorrow and the day after, or from tomorrow
+//    once less than 12 hours of today are left, so a late-night row never shows one or two hours):
 //    low, high, total rain and the sky for the afternoon.
 // 4. Writes cities and districts into weather.json with sample: false, the source, the
 //    required credit ("Data from MET Norway", CC BY 4.0) and the time. Warnings and
@@ -180,12 +181,16 @@ function uvPeak(series, fromMs) {
   return v.length ? r1(Math.max(...v)) : undefined;
 }
 
-/** Which 3 days the outlook covers: today unless less than 3 hours of it are left. */
+/**
+ * Which 3 days the outlook covers: today unless less than 12 hours of it are left.
+ * Late in the day, "today" would cover only the last few hours (e.g. 15° / 15° at night,
+ * next to a card high/low of 22° / 13°), so the outlook starts from tomorrow instead.
+ */
 function outlookDays(now) {
   const today = istDay(now);
   const day = (n) => istDay(Date.parse(`${today}T12:00:00+05:30`) + n * 86400e3);
   const leftToday = Date.parse(`${day(1)}T00:00:00+05:30`) - now;
-  return leftToday < 3 * 3600e3 ? [day(1), day(2), day(3)] : [today, day(1), day(2)];
+  return leftToday < 12 * 3600e3 ? [day(1), day(2), day(3)] : [today, day(1), day(2)];
 }
 
 /** The numbers our card shows, from one forecast. */

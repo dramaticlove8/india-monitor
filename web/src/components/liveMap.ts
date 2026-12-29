@@ -16,7 +16,7 @@ import { internetLayer } from './internetLayer';
 import { governmentLayer, governmentShell } from './governmentLayer'; // government updates layer
 import { MAP_LAYERS, areaOwner, bindLayersControl, layerOn, layersControl } from './mapLayers';
 import {
-  BADGE, activeWarnings, badgeSvg, badgeWidth, isStale, levelRank, loadWeather, airportsHtml, mapControl, rainBand, tempStep, topLevel, windArrow, windBand, type WxView, warnLegend, warnPop,
+  BADGE, activeWarnings, badgeSvg, badgeWidth, placeBadge, isStale, levelRank, loadWeather, airportsHtml, mapControl, rainBand, tempStep, topLevel, windArrow, windBand, type WxView, warnLegend, warnPop,
   warnSourceLine, warnTip,
   wxLegend, wxPop, wxSourceLine, wxTip,
 } from './weatherLayer';
@@ -1248,20 +1248,44 @@ export async function mountLiveMap(
       } else m.el.setAttribute('display', 'none');
     }
 
+    // The map's own buttons and the zoom-level note sit over the map: a badge there would be hidden
+    // under them (Srinagar under the note, Itanagar under the zoom buttons on phones).
+    const overlayBoxes = new BoxGrid();
+    section.querySelectorAll<HTMLElement>('.livemap__zoom, .livemap__level').forEach((o) => {
+      if (o.hidden || !o.textContent?.trim() && !o.children.length) return;
+      const r = o.getBoundingClientRect();
+      if (r.width && r.height) overlayBoxes.add(r.left - rect.left - 2, r.top - rect.top - 2, r.right - rect.left + 2, r.bottom - rect.top + 2);
+    });
     for (const b of badges) {
       let show = layerOn.weather && k >= b.minK;
+      let dx = 0;
+      let dy = 0;
       if (show) {
         const [sx, sy] = toScreen(b.x, b.y);
-        const box: [number, number, number, number] = [sx - b.w / 2 - 1, sy + BADGE.top - 1, sx + b.w / 2 + 1, sy + BADGE.bottom];
-        const inView = box[2] > 0 && box[0] < viewW && box[3] > 0 && box[1] < viewH;
-        // Like capital names, a capital's badge may sit over a story dot if there is no other room
-        // (dots are drawn on top, so they stay clickable), but never over another marker.
-        const clear = !markBoxes.hits(...box) && !ogBoxes.hits(...box) && !portBoxes.hits(...box);
-        show = inView && clear && (free(box) || (b.c.tier <= 1 && !taken.hits(...box)));
-        if (show) taken.add(...box);
+        // Above the place first; only when the map's buttons or note are in the way, below it, then beside it.
+        const spots: [number, number][] = [[0, 0]];
+        const top: [number, number, number, number] = [sx - b.w / 2 - 1, sy + BADGE.top - 1, sx + b.w / 2 + 1, sy + BADGE.bottom];
+        if (overlayBoxes.hits(...top)) {
+          const mid = -BADGE.h / 2 - BADGE.top; // badge centred on the place's height
+          spots.push([0, 8 - BADGE.top], [-(b.w / 2 + 10), mid], [b.w / 2 + 10, mid]);
+        }
+        show = false;
+        for (const [ox, oy] of spots) {
+          const box: [number, number, number, number] = [top[0] + ox, top[1] + oy, top[2] + ox, top[3] + oy];
+          const inView = box[2] > 0 && box[0] < viewW && box[3] > 0 && box[1] < viewH;
+          // Like capital names, a capital's badge may sit over a story dot if there is no other room
+          // (dots are drawn on top, so they stay clickable), but never over another marker.
+          const clear = !markBoxes.hits(...box) && !ogBoxes.hits(...box) && !portBoxes.hits(...box) && !overlayBoxes.hits(...box);
+          if (inView && clear && (free(box) || (b.c.tier <= 1 && !taken.hits(...box)))) {
+            taken.add(...box);
+            [dx, dy, show] = [ox, oy, true];
+            break;
+          }
+        }
       }
       if (show) {
         b.el.setAttribute('transform', `translate(${b.x},${b.y}) ${scale}`);
+        placeBadge(b.el, dx, dy, b.w);
         b.el.removeAttribute('display');
       } else {
         b.el.setAttribute('display', 'none');
