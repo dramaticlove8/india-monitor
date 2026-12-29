@@ -35,6 +35,8 @@ export interface OilGasSite {
   /** Offshore only: km from that state's coast. */
   offKm?: number;
   wiki?: string;
+  /** Nearest operating pipeline within 50 km (GEM's mapped routes). Not necessarily connected to the field. */
+  nearPipe?: { id: string; name: string; fuel: 'gas' | 'oil' | 'ngl'; km: number };
   /** GEM's production figures: amount in million barrels (oil) or million m³ (gas) a year. */
   production?: OilGasFigure[];
   /** GEM's reserves figures: amount in million barrels (oil) or million m³ (gas). */
@@ -177,6 +179,16 @@ function figureRows(list: OilGasFigure[] | undefined, perYear: boolean, lang: La
   }).join('');
 }
 
+const PIPE_FUEL: Record<'gas' | 'oil' | 'ngl', StringKey> = { gas: 'grFuelGas', oil: 'grFuelOil', ngl: 'grFuelNgl' };
+
+/** "Nearest mapped pipeline: …, gas, about 3 km away", with the "not necessarily connected" note. */
+function pipeLine(s: OilGasSite, lang: Lang): string {
+  const p = s.nearPipe;
+  if (!p) return '';
+  const km = p.km < 1 ? t('ogUnder1Km', lang) : t('ogAboutKm', lang).replace('{n}', String(p.km));
+  return `<p class="og-near"><span>${esc(t('ogNearPipe', lang))}</span> <b>${esc(p.name)}</b> · ${esc(t(PIPE_FUEL[p.fuel], lang))} · ${esc(km)}<br><small>${esc(t('ogNearPipeNote', lang))}</small></p>`;
+}
+
 /** Production and reserves, when GEM gives them. */
 function figuresBlock(s: OilGasSite, lang: Lang): string {
   const prod = figureRows(s.production, true, lang);
@@ -204,7 +216,7 @@ function siteBlock(s: OilGasSite, lang: Lang): string {
         ${row('ogStarted', s.started)}
         ${s.started ? '' : row('ogDiscovered', s.discovered)}
         ${row('ogBasin', s.basin)}
-      </ul>${figuresBlock(s, lang)}
+      </ul>${figuresBlock(s, lang)}${pipeLine(s, lang)}
       <p class="og-acc${approx ? ' og-acc--approx' : ''}">${esc(t(approx ? 'ogApprox' : s.accuracy === 'exact' ? 'ogExact' : 'ogNoAcc', lang))}</p>
       ${s.wiki ? `<a class="og-wiki" href="${esc(safeUrl(s.wiki))}" target="_blank" rel="noopener noreferrer" title="${esc(s.fullName)}">${esc(t('ogMore', lang))} ↗</a>` : ''}
     </div>`;
@@ -220,6 +232,7 @@ export function ogPop(m: OilGasMarker, data: OilGasData, lang: Lang): string {
     </div>
     ${m.sites.length > 1 ? `<p class="og-same">${m.sites.length} ${esc(t('ogSameSpot', lang))}</p>` : ''}
     <div class="og-list">${m.sites.map((s) => siteBlock(s, lang)).join('')}</div>
+    <div class="og-ch4" data-og-ch4 hidden></div>
     <p class="pop__note">${esc(t('ogNote', lang))}${m.sites.some((s) => s.production || s.reserves) ? ` ${esc(t('ogFigNote', lang))}` : ''}</p>
     <div class="pop__meta">${ogCredit(data)}</div>`;
 }
@@ -241,4 +254,142 @@ export function ogLegend(lang: Lang): string {
 
 export function ogSourceLine(data: OilGasData, lang: Lang): string {
   return `${esc(t('layerOilGasName', lang))}: ${ogCredit(data)} · ${data.sites.length} ${esc(t('ogSitesCount', lang))}`;
+}
+
+// ---------- methane seen from space near a marker (UNEP IMEO, via the Methane layer's file) ----------
+
+interface MethaneSource { id: string; lat: number; lon: number; sector: string; maxRate?: number; plumes: [string, ...unknown[]][] }
+interface MethaneFile { source: { name: string; url: string; licence: string; licenceUrl: string }; sources: MethaneSource[] }
+
+/** Oil and gas plume sites this close to a field are mentioned in its card. */
+const CH4_KM = 25;
+let methaneFile: Promise<MethaneFile> | null = null;
+function loadMethane(): Promise<MethaneFile> {
+  if (!methaneFile) {
+    methaneFile = fetch('./data/methane.json').then((r) => {
+      if (!r.ok) throw new Error(`methane.json: ${r.status}`);
+      return r.json() as Promise<MethaneFile>;
+    });
+    methaneFile.catch(() => (methaneFile = null));
+  }
+  return methaneFile;
+}
+function km(aLat: number, aLon: number, bLat: number, bLon: number): number {
+  const r = Math.PI / 180;
+  const h = Math.sin(((bLat - aLat) * r) / 2) ** 2 + Math.cos(aLat * r) * Math.cos(bLat * r) * Math.sin(((bLon - aLon) * r) / 2) ** 2;
+  return 2 * 6371 * Math.asin(Math.sqrt(h));
+}
+
+/** Fills the card's methane line (`[data-og-ch4]`) when the Methane layer's file lists oil and gas plumes nearby. Shows nothing otherwise. */
+export function fillOgMethane(pop: HTMLElement, m: OilGasMarker, lang: Lang): void {
+  const box = pop.querySelector<HTMLElement>('[data-og-ch4]');
+  if (!box) return;
+  loadMethane()
+    .then((d) => {
+      if (!box.isConnected) return;
+      const near = d.sources
+        .filter((x) => x.sector === 'oilgas')
+        .map((x) => ({ x, d: km(m.lat, m.lon, x.lat, x.lon) }))
+        .filter((o) => o.d <= CH4_KM)
+        .sort((a, b) => (b.x.maxRate ?? 0) - (a.x.maxRate ?? 0));
+      if (!near.length) return;
+      const top = near[0].x;
+      // The biggest plume of the biggest source: its rate and the day it was seen (plume row: [time, satellite, kg/h, …]).
+      const big = [...top.plumes].sort((a, b) => Number(b[2] ?? 0) - Number(a[2] ?? 0))[0];
+      const when = big?.[0] ? new Date(big[0]).toLocaleDateString(lang === 'hi' ? 'hi-IN' : 'en-IN', { day: 'numeric', month: 'short', year: 'numeric' }) : '';
+      const rate = top.maxRate ? `${top.maxRate.toLocaleString(lang === 'hi' ? 'hi-IN' : 'en-IN')} ${t('ogKgH', lang)}` : '';
+      box.innerHTML = `
+        <h4>${esc(t('ogCh4Head', lang))}</h4>
+        <p>${esc(t(near.length === 1 ? 'ogCh4Line1' : 'ogCh4Line', lang).replace('{n}', String(near.length)).replace('{km}', String(CH4_KM)))}${rate ? ` ${esc(t('ogCh4Biggest', lang))} <b>${esc(rate)}</b>` : ''}${when ? ` (${esc(when)})` : ''}.</p>
+        <p class="og-ch4__note">${esc(t('ogCh4Note', lang))}</p>
+        <p class="og-ch4__src"><a href="${esc(safeUrl(d.source.url))}" target="_blank" rel="noopener noreferrer">${esc(d.source.name)} ↗</a> <a href="${esc(safeUrl(d.source.licenceUrl))}" target="_blank" rel="noopener noreferrer" lang="en">${esc(d.source.licence)}</a></p>`;
+      box.hidden = false;
+    })
+    .catch(() => {});
+}
+
+// ---------- biggest producers (under the map while the layer is on) ----------
+
+/** Top 5 oil and top 5 gas producers by GEM's figures. Groups and single fields are listed as GEM gives them. */
+export function ogTopHtml(data: OilGasData, lang: Lang): string {
+  const rows = (fuel: 'oil' | 'gas') =>
+    data.sites
+      .flatMap((s) => (s.production ?? []).filter((f) => f.fuel === fuel).map((f) => ({ s, f })))
+      .sort((a, b) => b.f.amount - a.f.amount)
+      .slice(0, 5)
+      .map(({ s, f }) => `<li><span>${esc(s.name)}</span><b>${esc(amountText(f, true, lang))}${f.year ? ` <small>(${f.year})</small>` : ''}</b></li>`)
+      .join('');
+  const oil = rows('oil');
+  const gas = rows('gas');
+  if (!oil && !gas) return '';
+  return `<details class="og-top"><summary>${esc(t('ogTopHead', lang))}</summary>
+    <div class="og-figs">
+      ${oil ? `<h4>${esc(t('ogFigOil', lang))}</h4><ol>${oil}</ol>` : ''}
+      ${gas ? `<h4>${esc(t('ogFigGas', lang))}</h4><ol>${gas}</ol>` : ''}
+    </div>
+    <p class="livemap__ognote">${esc(t('ogTopNote', lang))}</p></details>`;
+}
+
+// ---------- state pages: an "Oil & gas fields" panel ([data-sd-og]) ----------
+
+let oilGasFile: Promise<OilGasData> | null = null;
+function loadOilGas(): Promise<OilGasData> {
+  if (!oilGasFile) {
+    oilGasFile = fetch('./data/oil-gas.json').then((r) => {
+      if (!r.ok) throw new Error(`oil-gas.json: ${r.status}`);
+      return r.json() as Promise<OilGasData>;
+    });
+    oilGasFile.catch(() => (oilGasFile = null));
+  }
+  return oilGasFile;
+}
+
+/** A field's yearly output in one short line: "Oil 48.9 million barrels a year · Gas 13 billion m³ a year". */
+function prodShort(s: OilGasSite, lang: Lang): string {
+  return [...(s.production ?? [])]
+    .sort((a, b) => (a.fuel === b.fuel ? 0 : a.fuel === 'oil' ? -1 : 1))
+    .map((f) => `${t(f.fuel === 'oil' ? 'ogFigOil' : 'ogFigGas', lang)} ${amountText(f, true, lang)}${f.year ? ` (${f.year})` : ''}`)
+    .join(' · ');
+}
+const outputOf = (s: OilGasSite) => (s.production ?? []).reduce((n, f) => n + (f.fuel === 'oil' ? f.amount * 0.159 : f.amount / 1000), 0);
+
+/** The panel's HTML for one state, or '' when the state has no field (on land or off its coast). */
+export function ogStatePanelHtml(d: OilGasData, code: string, lang: Lang): string {
+  const sites = d.sites
+    .filter((s) => s.state === code)
+    .sort((a, b) => outputOf(b) - outputOf(a) || (a.kind === b.kind ? 0 : a.kind === 'project' ? -1 : 1) || a.name.localeCompare(b.name));
+  if (!sites.length) return '';
+  const row = (s: OilGasSite) => {
+    const out = prodShort(s, lang);
+    return `<li><b>${esc(s.name)}</b> · ${esc(t(s.kind === 'project' ? 'ogKindProject' : 'ogKindField', lang))} · ${esc(placeLine(s, lang))}
+      ${s.operator || s.status ? `<br><small>${esc([s.operator, statusName(s.status, lang)].filter(Boolean).join(' · '))}</small>` : ''}
+      ${out ? `<br><small>${esc(out)}</small>` : ''}</li>`;
+  };
+  const off = sites.filter((s) => s.setting === 'offshore').length;
+  const first = sites.slice(0, 6).map(row).join('');
+  const rest = sites.slice(6).map(row).join('');
+  return `
+    <header class="panel__head"><h2 id="sd-og">${esc(t('layerOilGasName', lang))}</h2>
+      <span class="wpanel__count">${sites.length} ${esc(t('ogSitesCount', lang))}${off ? ` · ${off} ${esc(t('ogOffshore', lang).toLowerCase())}` : ''}</span></header>
+    <div class="panel__body og-sd">
+      <ul class="og-units">${first}</ul>
+      ${rest ? `<details><summary>${esc(t('ogShowAll', lang))} (${sites.length})</summary><ul class="og-units">${rest}</ul></details>` : ''}
+      <p class="sdash__note">${esc(t('ogSdNote', lang))}</p>
+      <p class="sdash__src">${ogCredit(d)}</p>
+    </div>`;
+}
+
+/** Fills the oil & gas panel on a state page (`[data-sd-og]`). Safe to call after every render. */
+export function fillOilGasStateDash(root: HTMLElement, lang: Lang): void {
+  const panel = root.querySelector<HTMLElement>('[data-sd-og]');
+  const code = root.querySelector<HTMLElement>('[data-state-dash]')?.dataset.stateDash;
+  if (!panel || !code) return;
+  loadOilGas()
+    .then((d) => {
+      if (!panel.isConnected) return;
+      const html = ogStatePanelHtml(d, code, lang);
+      panel.innerHTML = html;
+      panel.hidden = !html;
+    })
+    .catch((err) => console.error(err));
 }

@@ -499,16 +499,17 @@ a { color: inherit; }
 /* State page block: capital weather, districts map, the state's warnings */
 .sdash { display: grid; gap: 1rem; margin: 0 0 1.25rem; }
 @media (min-width: 900px) {
-  .sdash { grid-template-columns: 1fr 1fr; grid-template-areas: "map wx" "map warn" "farm air" "farm gas" "farm pp" "farm ."; grid-template-rows: auto auto auto auto auto 1fr; align-items: start; } /* "pp": power mix panel; "farm": farming panel, left column under the districts map */
+  .sdash { grid-template-columns: 1fr 1fr; grid-template-areas: "map wx" "map warn" "farm air" "farm gas" "farm og" "farm pp" "farm ."; grid-template-rows: auto auto auto auto auto auto 1fr; align-items: start; } /* "pp": power mix panel; "farm": farming panel, left column under the districts map */
   .sdash__map { grid-area: map; }
   .sdash__wx { grid-area: wx; }
   .sdash__warn { grid-area: warn; }
   .sdash__air { grid-area: air; } /* air quality panel */
   .sdash__gas { grid-area: gas; } /* gas pipelines & LNG panel */
+  .sdash__og { grid-area: og; } /* oil & gas fields panel */
   .sdash__pp { grid-area: pp; } /* power plants: power mix panel */
   .sdash__farm { grid-area: farm; } /* farming panel: left column, under the districts map */
 }
-@media (max-width: 899px) { .sdash--calm .sdash__warn { order: 3; } .sdash__air { order: 4; } .sdash__gas { order: 5; } .sdash__pp { order: 6; } .sdash__farm { order: 7; } }
+@media (max-width: 899px) { .sdash--calm .sdash__warn { order: 3; } .sdash__air { order: 4; } .sdash__gas { order: 5; } .sdash__og { order: 5; } .sdash__pp { order: 6; } .sdash__farm { order: 7; } }
 .sdwx { display: flex; align-items: center; gap: 0.75rem; margin-bottom: 0.75rem; }
 .sdwx__icon { width: 40px; height: 40px; flex: none; }
 .sdwx__city { margin: 0; font-weight: 700; }
@@ -936,6 +937,23 @@ a { color: inherit; }
 .og-figs span { color: var(--m-muted); }
 .og-figs b { color: var(--m-text); font-weight: 600; }
 .og-figs small { color: var(--m-muted); font-weight: 400; }
+.og-figs ol { margin: 0 0 0.2rem; padding-left: 1.2rem; display: grid; gap: 0.2rem; }
+.og-figs ol li { display: list-item; font-size: 0.78rem; }
+.og-figs ol li b { float: right; margin-left: 0.75rem; }
+.og-near { margin: 0 0 0.35rem; font-size: 0.78rem; color: var(--m-text); }
+.og-near span, .og-near small { color: var(--m-muted); }
+.og-ch4 { margin: 0.4rem 0; padding: 0.4rem 0.55rem; border-left: 3px solid #f9a8d4; font-size: 0.78rem; }
+.og-ch4 h4 { margin: 0 0 0.2rem; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.03em; text-transform: uppercase; color: var(--m-muted); }
+.og-ch4 p { margin: 0 0 0.25rem; }
+.og-ch4__note { color: var(--m-muted); }
+.og-ch4__src a { color: var(--m-dot); text-decoration: none; margin-right: 0.4rem; }
+.og-top { margin: 0.35rem 0 0; font-size: 0.8rem; }
+.og-top summary { cursor: pointer; font-weight: 600; }
+.og-top .og-figs { margin-top: 0.35rem; }
+/* state page panel (page colours, not map colours) */
+.og-sd .og-units { list-style: none; margin: 0 0 0.5rem; padding: 0; display: grid; gap: 0.45rem; font-size: 0.88rem; }
+.og-sd small { color: var(--muted); }
+.og-sd details summary { cursor: pointer; font-weight: 600; margin-bottom: 0.4rem; }
 
 .livemap__hint, .livemap__src { margin: 0; padding: 0.5rem 1rem 0; font-size: 0.76rem; color: var(--m-muted); }
 .livemap__src { padding-bottom: 0.8rem; font-size: 0.7rem; opacity: 0.8; }

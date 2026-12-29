@@ -1,5 +1,5 @@
 {
- "_note": "Made by web/scripts/prepare-oil-gas.mjs from GEM GOGET (CC BY 4.0). Fixed locations of oil and gas fields, not live tracking. kind: field = one field; project = a group of fields GEM tracks together. Positions = about the middle of the field; accuracy as GEM gives it. production/reserves: GEM figures, amount in million barrels (oil) or million cubic metres (gas), production per year; year = GEM data year (missing at project level); reserves kind: remaining | recoverable (expected total) | inPlace (in the ground, not all recoverable) | probable, gemClass = GEM wording.",
+ "_note": "Made by web/scripts/prepare-oil-gas.mjs from GEM GOGET (CC BY 4.0). Fixed locations of oil and gas fields, not live tracking. kind: field = one field; project = a group of fields GEM tracks together. Positions = about the middle of the field; accuracy as GEM gives it. nearPipe: nearest operating pipeline within 50 km (GEM gas/oil infrastructure trackers, via gas-routes.json), not necessarily connected. production/reserves: GEM figures, amount in million barrels (oil) or million cubic metres (gas), production per year; year = GEM data year (missing at project level); reserves kind: remaining | recoverable (expected total) | inPlace (in the ground, not all recoverable) | probable, gemClass = GEM wording.",
  "source": {
   "name": "Global Energy Monitor",
   "dataset": "Global Oil and Gas Extraction Tracker",
@@ -9,7 +9,7 @@
   "licence": "CC BY 4.0",
   "licenceUrl": "https://creativecommons.org/licenses/by/4.0/"
  },
- "generatedAt": "2026-12-28T12:33:46.335Z",
+ "generatedAt": "2026-12-29T07:17:02.265Z",
  "sites": [
   {
    "id": "L100000304953",
@@ -30,6 +30,12 @@
    "state": "MH",
    "offKm": 70,
    "wiki": "https://www.gem.wiki/Bassein_&_Satellite_Oil_and_Gas_Project_(Mumbai,_India)",
+   "nearPipe": {
+    "id": "P0944",
+    "name": "Mumbai-Uran Trunk Line (MUT)",
+    "fuel": "gas",
+    "km": 10
+   },
    "production": [
     {
      "fuel": "oil",
@@ -66,6 +72,12 @@
    "state": "GJ",
    "offKm": 22,
    "wiki": "https://www.gem.wiki/GK-28/42_Gas_Project_(India)",
+   "nearPipe": {
+    "id": "P6092",
+    "name": "Mundra-Mithi Rohar LPG Pipeline",
+    "fuel": "ngl",
+    "km": 18
+   },
    "reserves": [
     {
      "fuel": "gas",
@@ -93,6 +105,12 @@
    "state": "MH",
    "offKm": 60,
    "wiki": "https://www.gem.wiki/Heera_&_Neelam_Oil_and_Gas_Project_(Mumbai,_India)",
+   "nearPipe": {
+    "id": "P0926",
+    "name": "Heera-Uran Trunk Line (HUT)",
+    "fuel": "gas",
+    "km": 0
+   },
    "production": [
     {
      "fuel": "gas",
@@ -168,6 +186,12 @@
    "state": "AP",
    "offKm": 29,
    "wiki": "https://www.gem.wiki/KG-DWN-98/2_Oil_and_Gas_Project_(India)",
+   "nearPipe": {
+    "id": "P0933",
+    "name": "KG Basin Gas Pipeline",
+    "fuel": "gas",
+    "km": 34
+   },
    "production": [
     {
      "fuel": "gas",
@@ -208,6 +232,12 @@
    "state": "MH",
    "offKm": 137,
    "wiki": "https://www.gem.wiki/Mumbai_High_Oil_and_Gas_Project_(Mumbai,_India)",
+   "nearPipe": {
+    "id": "P0944",
+    "name": "Mumbai-Uran Trunk Line (MUT)",
+    "fuel": "gas",
+    "km": 3
+   },
    "production": [
     {
      "fuel": "oil",
@@ -251,6 +281,12 @@
    "state": "MH",
    "offKm": 81,
    "wiki": "https://www.gem.wiki/Panna-Mukta_Oil_and_Gas_Project_(Mahrashtra,_India)",
+   "nearPipe": {
+    "id": "P0944",
+    "name": "Mumbai-Uran Trunk Line (MUT)",
+    "fuel": "gas",
+    "km": 23
+   },
    "production": [
     {
      "fuel": "oil",
@@ -286,7 +322,13 @@
    "basin": "Krishna-Godavari",
    "state": "AP",
    "offKm": 29,
-   "wiki": "https://www.gem.wiki/Cluster_1_Oil_and_Gas_Field_(India)"
+   "wiki": "https://www.gem.wiki/Cluster_1_Oil_and_Gas_Field_(India)",
+   "nearPipe": {
+    "id": "P0933",
+    "name": "KG Basin Gas Pipeline",
+    "fuel": "gas",
+    "km": 34
+   }
   },
   {
    "id": "L100000321269",
@@ -307,6 +349,12 @@
    "state": "AP",
    "offKm": 29,
    "wiki": "https://www.gem.wiki/Cluster_2_Oil_and_Gas_Field_(India)",
+   "nearPipe": {
+    "id": "P0933",
+    "name": "KG Basin Gas Pipeline",
+    "fuel": "gas",
+    "km": 34
+   },
    "production": [
     {
      "fuel": "gas",
@@ -406,6 +454,12 @@
    "state": "AP",
    "offKm": 22,
    "wiki": "https://www.gem.wiki/Deen_Dayal_West_Oil_and_Gas_Field_(India)",
+   "nearPipe": {
+    "id": "P0933",
+    "name": "KG Basin Gas Pipeline",
+    "fuel": "gas",
+    "km": 32
+   },
    "reserves": [
     {
      "fuel": "gas",
@@ -491,6 +545,12 @@
    "state": "MH",
    "offKm": 55,
    "wiki": "https://www.gem.wiki/Ratna_Oil_and_Gas_Field_(India)",
+   "nearPipe": {
+    "id": "P0926",
+    "name": "Heera-Uran Trunk Line (HUT)",
+    "fuel": "gas",
+    "km": 33
+   },
    "reserves": [
     {
      "fuel": "oil",
@@ -527,6 +587,12 @@
    "state": "MH",
    "offKm": 98,
    "wiki": "https://www.gem.wiki/Vasai_Oil_and_Gas_Field_(India)",
+   "nearPipe": {
+    "id": "P5191",
+    "name": "Mumbai High - Uran Trunk Oil Pipeline",
+    "fuel": "oil",
+    "km": 2
+   },
    "production": [
     {
      "fuel": "gas",
@@ -553,6 +619,12 @@
    "state": "AP",
    "offKm": 33,
    "wiki": "https://www.gem.wiki/Vasistha_Gas_Field_(India)",
+   "nearPipe": {
+    "id": "P0933",
+    "name": "KG Basin Gas Pipeline",
+    "fuel": "gas",
+    "km": 39
+   },
    "reserves": [
     {
      "fuel": "gas",
@@ -580,6 +652,12 @@
    "basin": "Rajasthan",
    "state": "RJ",
    "wiki": "https://www.gem.wiki/Aishwariya_Barmer_Hill_Oil_Project_(Rajasthan,_India)",
+   "nearPipe": {
+    "id": "P0946",
+    "name": "Mundra-Panipat Oil Pipeline",
+    "fuel": "oil",
+    "km": 41
+   },
    "production": [
     {
      "fuel": "oil",
@@ -607,6 +685,12 @@
    "accuracy": "approximate",
    "state": "AS",
    "wiki": "https://www.gem.wiki/Greater_Chandmari_Oil_and_Gas_Project_(Assam,_India)",
+   "nearPipe": {
+    "id": "P0948",
+    "name": "Naharkatiya-Barauni Crude Oil Pipeline",
+    "fuel": "oil",
+    "km": 2
+   },
    "production": [
     {
      "fuel": "gas",
@@ -643,6 +727,12 @@
    "accuracy": "exact",
    "state": "AS",
    "wiki": "https://www.gem.wiki/Greater_Hapjan_Oil_and_Gas_Project_(Assam,_India)",
+   "nearPipe": {
+    "id": "P0949",
+    "name": "Naharkatiya-Digboi Crude Oil Pipeline",
+    "fuel": "oil",
+    "km": 9
+   },
    "production": [
     {
      "fuel": "gas",
@@ -679,6 +769,12 @@
    "basin": "Rajasthan",
    "state": "RJ",
    "wiki": "https://www.gem.wiki/RJ-ON/6_Oil_and_Gas_Project_(Rajasthan,_India)",
+   "nearPipe": {
+    "id": "P0946",
+    "name": "Mundra-Panipat Oil Pipeline",
+    "fuel": "oil",
+    "km": 44
+   },
    "production": [
     {
      "fuel": "gas",
@@ -715,6 +811,12 @@
    "basin": "Cambay",
    "state": "GJ",
    "wiki": "https://www.gem.wiki/Ankleshwar_Oil_and_Gas_Field_(Gujarat,_India)",
+   "nearPipe": {
+    "id": "P0924",
+    "name": "Hazira-Ankleshwar Gas Pipeline",
+    "fuel": "gas",
+    "km": 4
+   },
    "production": [
     {
      "fuel": "oil",
@@ -745,6 +847,12 @@
    "basin": "Assam-Arakan",
    "state": "AS",
    "wiki": "https://www.gem.wiki/Geleki_Oil_and_Gas_Field_(Assam,_India)",
+   "nearPipe": {
+    "id": "P0948",
+    "name": "Naharkatiya-Barauni Crude Oil Pipeline",
+    "fuel": "oil",
+    "km": 23
+   },
    "production": [
     {
      "fuel": "oil",
@@ -806,6 +914,12 @@
    "basin": "Cauvery",
    "state": "TN",
    "wiki": "https://www.gem.wiki/Kuthalam_Oil_and_Gas_Field_(India)",
+   "nearPipe": {
+    "id": "P0911",
+    "name": "Cauvery Basin Gas Network",
+    "fuel": "gas",
+    "km": 23
+   },
    "production": [
     {
      "fuel": "oil",
@@ -837,6 +951,12 @@
    "basin": "Rajasthan Barmer",
    "state": "RJ",
    "wiki": "https://www.gem.wiki/Raageshwari_Deep_Gas_Oil_and_Gas_Field_(Rajasthan,_India)",
+   "nearPipe": {
+    "id": "P0941",
+    "name": "Mehsana-Bhatinda Gas Pipeline",
+    "fuel": "gas",
+    "km": 5
+   },
    "production": [
     {
      "fuel": "gas",
@@ -872,6 +992,12 @@
    "basin": "Rajasthan",
    "state": "RJ",
    "wiki": "https://www.gem.wiki/SSG/SSF_Oil_and_Gas_Asset_(Rajasthan,_India)",
+   "nearPipe": {
+    "id": "P0946",
+    "name": "Mundra-Panipat Oil Pipeline",
+    "fuel": "oil",
+    "km": 38
+   },
    "reserves": [
     {
      "fuel": "gas",

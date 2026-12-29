@@ -47,4 +47,16 @@ Last checked: 28 December 2026.
 - How the file is made: `npm run oilgas` (`web/scripts/prepare-oil-gas.mjs`) writes `web/public/data/oil-gas.json`. Details are in `web/map-source/gem/SOURCE.md`.
 - Credit shown under the map and in every card: "Global Energy Monitor, Global Oil and Gas Extraction Tracker (March 2026)", linked, plus "CC BY 4.0". The Sources page lists it too.
 
-Not used: OpenStreetMap (too few platforms) and DGH (allowed, but no field list with positions found yet; its National Data Repository map was not checked).
+Not used: OpenStreetMap (too few platforms) and DGH (see below).
+
+## Checked again on 29 December 2026
+
+- **GEM GOGET:** the project page still names **March 2026** as the latest release, so our data is current. Refresh when GEM publishes a newer one (same form, then `npm run oilgas`).
+- **DGH website policy** (https://www.dghindia.gov.in/website-policies?type=page&parentId=2, read in a browser): material "may be reproduced free of charge", accurately, not in a misleading context, with the source "prominently acknowledged"; third-party material excluded; no framing. So DGH text and tables could be used with credit.
+- **DGH National Data Repository:** the web map (https://ndr.dghindia.gov.in/webmap/index.html) needs an NDR account. NDR is for investors and operators; registration is not for a news website, and we do not sign up for one. No public list of fields with positions was found on DGH's own pages. Verdict: no extra fields from DGH for now.
+- **PPAC** (Petroleum Planning & Analysis Cell, ppac.gov.in): its website policy allows free reproduction only "after taking proper permission by sending a mail" (found by the pipelines session, `docs/gas-pipeline-sources.md`). India's monthly crude oil and gas production figures would need that permission. A draft request for the owner to send is in `docs/ppac-permission-request.md`. Nothing from PPAC is used until a written yes arrives.
+
+## Other data shown in the cards (not from GOGET)
+
+- **Nearest pipeline:** from the pipelines layer's file (`gas-routes.json`, GEM's gas and oil infrastructure trackers, CC BY 4.0). Only an operating pipeline within 50 km is named, with "not necessarily connected to this field".
+- **Methane seen from space:** from the Methane plumes layer's file (`methane.json`, UNEP IMEO Eye on Methane, CC BY-NC-SA 4.0). Only oil and gas plume sources within 25 km are counted. The card shows UNEP's credit and licence, and says a plume does not prove which field it came from.

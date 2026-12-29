@@ -21,7 +21,7 @@ import {
   wxLegend, wxPop, wxSourceLine, wxTip,
 } from './weatherLayer';
 import { PORT_R, PORT_SHOW_AT, PORT_SMALL_R, portKindsOff, togglePortKind, loadPortExtras, loadPorts, markPortAlerts, portAlerts, portPop, portSvg, portTip, portsLegend, portsSourceLine, type Port, type PortExtras, type PortsData } from './portsLayer';
-import { groupSites, markerLabel, markerRadius, markerSvg as ogMarkerSvg, ogLegend, ogPop, ogSourceLine, ogTip, type OilGasData, type OilGasMarker } from './oilGasLayer';
+import { fillOgMethane, groupSites, markerLabel, markerRadius, markerSvg as ogMarkerSvg, ogLegend, ogPop, ogSourceLine, ogTip, ogTopHtml, type OilGasData, type OilGasMarker } from './oilGasLayer';
 import { airShell, createAirLayer } from './airLayer'; // air quality layer
 import { createFiresLayer, firesShell } from './firesLayer'; // fires layer
 import { createGasLayer, gasShell } from './gasRoutesLayer'; // gas pipelines & LNG layer
@@ -168,6 +168,7 @@ export function liveMapShell(data: AppData, lang: Lang): string {
       <div class="livemap__og" hidden>
         ${ogLegend(lang)}
         <p class="livemap__ogsrc"></p>
+        <div class="livemap__ogtop"></div>
       </div>
       ${airShell(lang) /* air quality layer */}
       ${firesShell(lang) /* fires layer */}
@@ -869,6 +870,7 @@ export async function mountLiveMap(
           priority: m.big ? 4.8 : 6.8, minK: m.big ? SHOW_AT.oilGasGroupName : SHOW_AT.oilGasFieldName,
         })));
         section.querySelector('.livemap__ogsrc')!.innerHTML = ogSourceLine(d, lang);
+        section.querySelector('.livemap__ogtop')!.innerHTML = ogTopHtml(d, lang);
         scheduleUpdate();
       })
       .catch((err) => {
@@ -1704,6 +1706,7 @@ export async function mountLiveMap(
       hideTip();
       clearActive();
       pop.innerHTML = ogPop(og.m, oilGas, lang);
+      fillOgMethane(pop, og.m, lang);
       pop.hidden = false;
       pop.querySelector<HTMLButtonElement>('.pop__close')!.focus();
       ogEl.classList.add('is-active');

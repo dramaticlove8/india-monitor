@@ -2,6 +2,7 @@
 //   in:  map-source/gem/Global-Oil-and-Gas-Extraction-Tracker-*.xlsx   (GEM download, not in git; see map-source/gem/SOURCE.md)
 //        or, when that file is missing, map-source/gem/goget-india.csv (India rows only, made from it by this script)
 //        public/data/india-states.topo.json                            (to find the state each field is in or off)
+//        public/data/gas-routes.json  (optional; the pipelines layer's file, to name the nearest pipeline)
 //   out: map-source/gem/goget-india.csv   India rows of GEM's two "main data" sheets, values unchanged
 //        map-source/gem/goget-india-volumes.csv  India rows of GEM's production and reserves sheets, values unchanged
 //        public/data/oil-gas.json         { _note, source, generatedAt, sites: [...] }
@@ -23,6 +24,8 @@ const CSV = new URL('goget-india.csv', GEM_DIR);
 const VOL_CSV = new URL('goget-india-volumes.csv', GEM_DIR);
 const STATES = new URL('../public/data/india-states.topo.json', import.meta.url);
 const OUT = new URL('../public/data/oil-gas.json', import.meta.url);
+/** The pipelines layer's file (made by `npm run gas` from GEM's gas and oil infrastructure trackers). Optional. */
+const PIPES = new URL('../public/data/gas-routes.json', import.meta.url);
 
 const SOURCE = {
   name: 'Global Energy Monitor',
@@ -256,6 +259,30 @@ function nearestCoastalState(lon, lat) {
   return { code: best, km: Math.round(bestD * 6371) };
 }
 
+// ---------- 2b. nearest operating pipeline (from the pipelines layer's file) ----------
+
+/** Only pipelines this close are named in a card: farther ones say nothing useful about the field. */
+const NEAR_PIPE_KM = 50;
+const pipes = existsSync(PIPES) ? JSON.parse(readFileSync(PIPES, 'utf8')).pipelines.filter((p) => p.status === 'operating' && p.lines?.length) : [];
+if (!pipes.length) console.log('No gas-routes.json (or no operating pipelines): cards will name no nearby pipeline');
+/** km from a point to a line piece, on a flat local projection (good enough within ~100 km). */
+function segKm([lon, lat], [ax, ay], [bx, by]) {
+  const k = Math.cos((lat * Math.PI) / 180);
+  const x1 = (ax - lon) * k, y1 = ay - lat, x2 = (bx - lon) * k, y2 = by - lat;
+  const dx = x2 - x1, dy = y2 - y1;
+  const len = dx * dx + dy * dy;
+  const t = len ? Math.max(0, Math.min(1, -(x1 * dx + y1 * dy) / len)) : 0;
+  return Math.hypot(x1 + t * dx, y1 + t * dy) * 111.32;
+}
+function nearestPipe(lon, lat) {
+  let best = null;
+  for (const p of pipes) for (const line of p.lines) for (let i = 1; i < line.length; i++) {
+    const km = segKm([lon, lat], line[i - 1], line[i]);
+    if (!best || km < best.km) best = { id: p.id, name: p.name, fuel: p.fuel, km };
+  }
+  return best && best.km <= NEAR_PIPE_KM ? { ...best, km: Math.round(best.km) } : undefined;
+}
+
 // ---------- 3. sites ----------
 
 /** GEM's "Subnational unit" names → our state codes (only the ones GEM uses for India). */
@@ -309,6 +336,8 @@ for (const r of rows) {
     /** Offshore: km from the nearest point of that state's coast (rounded). */
     offKm,
     wiki: blank(v['Wiki URL']),
+    /** Nearest operating pipeline within NEAR_PIPE_KM, from GEM's mapped routes. Not necessarily connected to the field. */
+    nearPipe: nearestPipe(lon, lat),
     production: volumes.get(v.ID)?.production.length ? volumes.get(v.ID).production : undefined,
     reserves: volumes.get(v.ID)?.reserves.length ? volumes.get(v.ID).reserves : undefined,
   });
@@ -316,7 +345,7 @@ for (const r of rows) {
 sites.sort((a, b) => (a.setting === b.setting ? 0 : a.setting === 'offshore' ? -1 : 1) || (a.kind === b.kind ? 0 : a.kind === 'project' ? -1 : 1) || a.name.localeCompare(b.name));
 
 const out = {
-  _note: 'Made by web/scripts/prepare-oil-gas.mjs from GEM GOGET (CC BY 4.0). Fixed locations of oil and gas fields, not live tracking. kind: field = one field; project = a group of fields GEM tracks together. Positions = about the middle of the field; accuracy as GEM gives it. production/reserves: GEM figures, amount in million barrels (oil) or million cubic metres (gas), production per year; year = GEM data year (missing at project level); reserves kind: remaining | recoverable (expected total) | inPlace (in the ground, not all recoverable) | probable, gemClass = GEM wording.',
+  _note: 'Made by web/scripts/prepare-oil-gas.mjs from GEM GOGET (CC BY 4.0). Fixed locations of oil and gas fields, not live tracking. kind: field = one field; project = a group of fields GEM tracks together. Positions = about the middle of the field; accuracy as GEM gives it. nearPipe: nearest operating pipeline within 50 km (GEM gas/oil infrastructure trackers, via gas-routes.json), not necessarily connected. production/reserves: GEM figures, amount in million barrels (oil) or million cubic metres (gas), production per year; year = GEM data year (missing at project level); reserves kind: remaining | recoverable (expected total) | inPlace (in the ground, not all recoverable) | probable, gemClass = GEM wording.',
   source: SOURCE,
   generatedAt: new Date().toISOString(),
   sites,
@@ -328,6 +357,7 @@ console.log(`Wrote public/data/oil-gas.json: ${sites.length} sites`);
 console.log(`  offshore ${count((s) => s.setting === 'offshore')} (groups ${count((s) => s.setting === 'offshore' && s.kind === 'project')}), onshore ${count((s) => s.setting === 'onshore')}`);
 console.log(`  exact ${count((s) => s.accuracy === 'exact')}, approximate ${count((s) => s.accuracy === 'approximate')}, no accuracy given ${count((s) => !s.accuracy)}`);
 const placed = new Set(sites.map((s) => s.id));
+console.log(`  with a pipeline within ${NEAR_PIPE_KM} km ${count((s) => s.nearPipe)}`);
 console.log(`  with production figures ${count((s) => s.production)}, with reserves figures ${count((s) => s.reserves)}`);
 const lost = [...volumes].filter(([id]) => !placed.has(id)).map(([, v]) => v.name);
 if (lost.length) console.log(`  figures not shown (site has no coordinates): ${lost.join('; ')}`);

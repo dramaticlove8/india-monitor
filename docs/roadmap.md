@@ -107,6 +107,11 @@ Follows the build plan in the project draft. Tick items as they are done.
   - [x] `npm run oilgas` makes `oil-gas.json` from GEM's March 2026 release: 27 fields (17 offshore, 10 onshore)
   - [x] Map layer: offshore/onshore signs, bigger sign for groups of fields, names on zoom without overlaps, tap card with operator, status, accuracy and credit, key and source line, "fixed locations, not live" note, English and Hindi
   - [x] Production and reserves in the cards (GEM's own figures, with the year where GEM gives one): 19 sites with production, 18 with reserves
+  - [x] Cards name the nearest operating pipeline within 50 km (from the pipelines layer's file, "not necessarily connected") and oil and gas methane plumes seen by satellite within 25 km (from the Methane layer's file, UNEP credit)
+  - [x] "Biggest producers (GEM figures)" list under the map: top 5 oil and top 5 gas
+  - [x] State pages: "Oil & gas fields" panel (fields in the state or off its coast, with operator, status and production)
+  - [x] Checked 29 Dec 2026: GEM's March 2026 release is still the latest; DGH allows reuse with credit, but its NDR map needs an investor account and no public field list with positions was found
+  - [ ] PPAC monthly national production: needs PPAC's permission by email (draft for the owner in `docs/ppac-permission-request.md`)
   - [ ] Later: refresh when GEM publishes a new release; field outlines if GEM adds them for India
 - [x] Layers panel: new group "Energy and industry" after Economy (28 Dec 2026): Oil & gas fields and Oil & gas pipelines moved there; Power plants, Coal mines & terminals and Heavy industry added as "Soon" (GEM trackers, CC BY 4.0; one session per layer later). Economy keeps Business, Prices, Farming. "Methane plumes" added as "Soon" under Weather and environment (GEM, CC BY-NC; not decided)
 - [x] Oil & gas pipelines layer (was "Gas pipelines & LNG"; own layer, owner's decisions 28 Dec 2026)

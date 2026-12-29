@@ -11,6 +11,7 @@ import { fillStateDash } from './components/stateDash';
 import { fillAirStateDash, fillAirWorst } from './components/airLayer';
 import { fillBusiestPorts } from './components/portsLayer';
 import { fillGasStateDash } from './components/gasRoutesLayer'; // gas pipelines & LNG panel on state pages
+import { fillOilGasStateDash } from './components/oilGasLayer'; // oil & gas fields panel on state pages
 import { fillPowerStateDash } from './components/powerPlantsLayer'; // power plants: power mix panel on state pages
 import { fillFarmingStateDash } from './components/farmingLayer'; // farming panel on state pages
 import { topBar } from './components/topBar';
@@ -59,6 +60,7 @@ function render(): void {
   fillStateDash(root, lang);
   fillAirStateDash(root, lang); // air quality panel on state pages
   fillGasStateDash(root, lang); // gas pipelines & LNG panel on state pages
+  fillOilGasStateDash(root, lang); // oil & gas fields panel on state pages
   fillPowerStateDash(root, lang); // power plants: power mix panel on state pages
   fillFarmingStateDash(root, lang); // farming panel (mandi crop prices) on state pages
 
