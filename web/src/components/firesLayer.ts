@@ -32,11 +32,15 @@ export interface FiresData {
   total: number;
   truncated: boolean;
   timeBase: string;
-  /** [lat, lon, minutes after timeBase, satellite index, confidence (l/n/h or %), FRP MW or null, 1 = night, district index] */
-  points: [number, number, number, number, string | number | null, number | null, 0 | 1, number][];
+  /** [lat, lon, minutes after timeBase, satellite index, confidence (l/n/h or %), FRP MW or null, 1 = night, district index, site index or -1 (older files: none)] */
+  points: [number, number, number, number, string | number | null, number | null, 0 | 1, number, number?][];
+  /** Known industrial sites next to some points: [name, kind, state code]. Older files: none. */
+  sites?: [string, SiteKind, string][];
   /** [state code, district name, district index, detections, highest FRP, latest detection] */
   districts: [string, string, number, number, number, string][];
 }
+
+export type SiteKind = 'steel' | 'cement' | 'chem' | 'coal' | 'gas' | 'bio' | 'mine' | 'oilgas';
 
 interface Fire {
   lat: number;
@@ -47,6 +51,8 @@ interface Fire {
   frp: number | null;
   night: boolean;
   d: number;
+  /** Index in data.sites, or -1. */
+  site: number;
   x: number;
   y: number;
 }
@@ -72,17 +78,26 @@ export const FIRE_DOTS_AT = 2.8;
 const FIRE_WIDE_BELOW = 1.8;
 const WIDE_MIN = 5; // detections a district needs to show at India zoom
 const SMALL_R = 2.4; // tiny ring where a full circle would cover a name
-const HOUR = 3600_000;
+export const HOUR = 3600_000;
 const HIT_PX = 12;
+
+/** Map filters; kept while the page is open, so a re-render keeps the choice. */
+const filt = { hours: 48 as 24 | 48, when: 'all' as 'all' | 'day' | 'night', low: true, ind: true };
+const filtered = () => filt.hours !== 48 || filt.when !== 'all' || !filt.low || !filt.ind;
+
+export const SITE_KEY: Record<SiteKind, StringKey> = {
+  steel: 'fiSiteSteel', cement: 'fiSiteCement', chem: 'fiSiteChem', coal: 'fiSiteCoal',
+  gas: 'fiSiteGas', bio: 'fiSiteBio', mine: 'fiSiteMine', oilgas: 'fiSiteOilGas',
+};
 type Strength = 'weak' | 'mid' | 'strong';
 const STRENGTHS: Strength[] = ['weak', 'mid', 'strong'];
-const STRENGTH_KEY: Record<Strength, StringKey> = { weak: 'fiWeak', mid: 'fiMedium', strong: 'fiStrong' };
+export const STRENGTH_KEY: Record<Strength, StringKey> = { weak: 'fiWeak', mid: 'fiMedium', strong: 'fiStrong' };
 
-const strength = (frp: number | null): Strength => (frp == null || frp < 5 ? 'weak' : frp < 20 ? 'mid' : 'strong');
-const isLow = (c: Fire['conf']) => c === 'l' || (typeof c === 'number' && c < 30);
+export const strength = (frp: number | null): Strength => (frp == null || frp < 5 ? 'weak' : frp < 20 ? 'mid' : 'strong');
+export const isLow = (c: Fire['conf']) => c === 'l' || (typeof c === 'number' && c < 30);
 const bubbleR = (n: number, wide: boolean) => (wide ? Math.min(9, 2.5 + 0.8 * Math.sqrt(n)) : Math.min(13, 2.6 + 1.2 * Math.sqrt(n)));
 
-function ago(ms: number, lang: Lang, now = Date.now()): string {
+export function ago(ms: number, lang: Lang, now = Date.now()): string {
   const mins = Math.max(1, Math.round((now - ms) / 60000));
   if (mins < 60) return lang === 'hi' ? `${mins} मिनट पहले` : `${mins} min ago`;
   const h = Math.floor(mins / 60);
@@ -91,7 +106,7 @@ function ago(ms: number, lang: Lang, now = Date.now()): string {
   return lang === 'hi' ? `${d} दिन पहले` : `${d} day${d === 1 ? '' : 's'} ago`;
 }
 
-const link = (url: string, text: string) => `<a href="${esc(safeUrl(url))}" target="_blank" rel="noopener noreferrer">${esc(text)} ↗</a>`;
+export const link = (url: string, text: string) => `<a href="${esc(safeUrl(url))}" target="_blank" rel="noopener noreferrer">${esc(text)} ↗</a>`;
 
 function confText(c: Fire['conf'], lang: Lang): string {
   if (c === 'l') return t('fiConfLow', lang);
@@ -100,14 +115,14 @@ function confText(c: Fire['conf'], lang: Lang): string {
   return typeof c === 'number' ? `${c} %` : '–';
 }
 
-function stateName(code: string, lang: Lang): string {
+export function stateName(code: string, lang: Lang): string {
   const s = getState(code);
   return s ? pick(s.name, lang) : code;
 }
 
 /** One fetch of fires.json, shared by the map layer and the state page panel. */
 let firesPromise: Promise<FiresData> | null = null;
-function loadFires(): Promise<FiresData> {
+export function loadFires(): Promise<FiresData> {
   firesPromise ??= fetch('./data/fires.json')
     .then((r) => {
       if (!r.ok) throw new Error(`fires.json: ${r.status}`);
@@ -122,6 +137,8 @@ function loadFires(): Promise<FiresData> {
 
 /** Key, note and source line under the map. Filled in once the data has loaded. */
 export function firesShell(lang: Lang): string {
+  const btn = (k: string, v: string, label: string, on: boolean) =>
+    `<button type="button" class="livemap__eqbtn" data-fi-${k}="${v}" aria-pressed="${on}">${esc(label)}</button>`;
   const dot = (s: Strength, low = false) =>
     `<svg viewBox="-6 -6 12 12" aria-hidden="true"><path class="fi-d fi-d--${s}${low ? ' fi-d--low' : ''}" d="M0 0h0"/></svg>`;
   return `
@@ -130,14 +147,23 @@ export function firesShell(lang: Lang): string {
         <ul>
           ${STRENGTHS.map((s) => `<li>${dot(s)}${esc(t(STRENGTH_KEY[s], lang))}</li>`).join('')}
           <li>${dot('mid', true)}${esc(t('fiLowConf', lang))}</li>
+          <li><svg viewBox="-6 -6 12 12" aria-hidden="true"><path class="fi-d fi-d--ind" d="M0 0h0"/></svg>${esc(t('fiIndKey', lang))}</li>
           <li><svg viewBox="-9 -9 18 18" aria-hidden="true"><circle class="fi-b__c" r="7.5"/></svg>${esc(t('fiBubbleKey', lang))}</li>
         </ul>
+        <div class="livemap__eqper fi-filt" role="group" aria-label="${esc(t('fiFilterLabel', lang))}">
+          ${btn('h', '24', t('fiF24', lang), filt.hours === 24)}${btn('h', '48', t('fiF48', lang), filt.hours === 48)}
+          <span class="fi-filt__gap"></span>
+          ${btn('w', 'all', t('fiFAll', lang), filt.when === 'all')}${btn('w', 'day', t('fiFDay', lang), filt.when === 'day')}${btn('w', 'night', t('fiFNight', lang), filt.when === 'night')}
+          <span class="fi-filt__gap"></span>
+          <span class="livemap__wxrange">${esc(t('fiFShow', lang))}</span>
+          ${btn('low', '', t('fiFLow', lang), filt.low)}${btn('ind', '', t('fiFInd', lang), filt.ind)}
+        </div>
         <p class="livemap__finote">${esc(t('fiNote', lang))}</p>
         <p class="livemap__fisrc"></p>
       </div>`;
 }
 
-function sourceLine(d: FiresData, shown: number, districts: number, lang: Lang): string {
+function sourceLine(d: FiresData, shown: number, districts: number, lang: Lang, ind: number): string {
   const old = !d.sample && Date.now() - new Date(d.generatedAt).getTime() > 6 * HOUR;
   const count = shown
     ? `${shown.toLocaleString(lang === 'hi' ? 'hi-IN' : 'en-IN')} ${t(shown === 1 ? 'fiCountOne' : 'fiCount', lang)} · ${t('fiInDistricts', lang).replace('{n}', String(districts))}`
@@ -145,6 +171,9 @@ function sourceLine(d: FiresData, shown: number, districts: number, lang: Lang):
   const missing = d.satellites.filter((s) => !s.ok).map((s) => `${s.instrument} ${s.satellite}`);
   return [
     `${d.sample ? '<span class="badge-sample">SAMPLE</span> ' : ''}${esc(t('fiLayer', lang))}: ${esc(count)}`,
+    filt.hours === 24 ? esc(t('fiF24', lang)) : '',
+    filt.when !== 'all' ? esc(t(filt.when === 'day' ? 'fiFDayOnly' : 'fiFNightOnly', lang)) : '',
+    ind ? esc(t('fiIndCount', lang).replace('{n}', ind.toLocaleString('en-IN'))) : '',
     d.truncated ? esc(t('fiTruncated', lang).replace('{n}', String(d.points.length))) : '',
     missing.length ? esc(t('fiSatMissing', lang).replace('{sat}', missing.join(', '))) : '',
     link(d.source.url, t('fiCredit', lang)),
@@ -176,30 +205,50 @@ export function createFiresLayer(o: {
     if (!d) return;
     const now = Date.now();
     const base = new Date(d.timeBase).getTime();
-    const since = now - d.windowHours * HOUR;
+    const since = now - Math.min(d.windowHours, filt.hours) * HOUR;
     fires = d.points
-      .map(([lat, lon, min, sat, conf, frp, night, di]) => {
+      .map(([lat, lon, min, sat, conf, frp, night, di, site]) => {
         const [x, y] = project(lon, lat);
-        return { lat, lon, t: base + min * 60000, sat, conf, frp, night: night === 1, d: di, x, y };
+        return { lat, lon, t: base + min * 60000, sat, conf, frp, night: night === 1, d: di, site: site ?? -1, x, y };
       })
-      .filter((f) => f.t >= since);
+      .filter(
+        (f) =>
+          f.t >= since &&
+          (filt.when === 'all' || f.night === (filt.when === 'night')) &&
+          (filt.low || !isLow(f.conf)) &&
+          (filt.ind || f.site < 0),
+      );
 
     // Dots: one path per strength and confidence; weak first, so strong ones sit on top.
     const paths = new Map<string, string[]>();
+    // Likely industrial (next to a known plant, mine or field): grey, drawn first.
+    paths.set('ind', []);
     for (const s of STRENGTHS) for (const low of [true, false]) paths.set(`${s}${low ? ' fi-d--low' : ''}`, []);
-    for (const f of fires) paths.get(`${strength(f.frp)}${isLow(f.conf) ? ' fi-d--low' : ''}`)!.push(`M${f.x.toFixed(1)} ${f.y.toFixed(1)}h0`);
+    for (const f of fires)
+      paths.get(f.site >= 0 ? 'ind' : `${strength(f.frp)}${isLow(f.conf) ? ' fi-d--low' : ''}`)!.push(`M${f.x.toFixed(1)} ${f.y.toFixed(1)}h0`);
 
     // District circles: count from the job (covers every detection), placed at the
     // middle of the district's detections. Big circles first, so small ones stay visible.
-    const where = new Map<number, { x: number; y: number; n: number }>();
+    const where = new Map<number, { x: number; y: number; n: number; frp: number; last: number }>();
     for (const f of fires) {
-      const w = where.get(f.d) ?? { x: 0, y: 0, n: 0 };
+      const w = where.get(f.d) ?? { x: 0, y: 0, n: 0, frp: 0, last: 0 };
       w.x += f.x;
       w.y += f.y;
       w.n++;
+      if (f.frp && f.frp > w.frp) w.frp = f.frp;
+      if (f.t > w.last) w.last = f.t;
       where.set(f.d, w);
     }
-    const rows = d.districts.filter(([, , i]) => where.has(i)).sort((a, b) => b[3] - a[3]);
+    // The job's counts cover every detection (the point list may be cut); with a filter on,
+    // or when nothing was cut, the counts come from the detections shown.
+    const own = filtered() || !d.truncated;
+    const rows = d.districts
+      .filter(([, , i]) => where.has(i))
+      .map((r): FiresData['districts'][number] => {
+        const w = where.get(r[2])!;
+        return own ? [r[0], r[1], r[2], w.n, w.frp, new Date(w.last).toISOString()] : r;
+      })
+      .sort((a, b) => b[3] - a[3]);
 
     const g = svgEl.querySelector<SVGGElement>('.layer-fires')!;
     g.innerHTML = `
@@ -222,7 +271,7 @@ export function createFiresLayer(o: {
       const el = els[k];
       return { st, name, n, frp, last, x: w.x / w.n, y: w.y / w.n, el, circle: el.querySelector('circle')!, label: el.querySelector('text')!, r: 0 };
     });
-    section.querySelector('.livemap__fisrc')!.innerHTML = sourceLine(d, fires.length, rows.length, lang);
+    section.querySelector('.livemap__fisrc')!.innerHTML = sourceLine(d, fires.length, rows.length, lang, fires.filter((f) => f.site >= 0).length);
     o.redraw();
   }
 
@@ -247,6 +296,27 @@ export function createFiresLayer(o: {
     if (!section.isConnected) return window.clearInterval(timer);
     if (data && layerOn.fires) draw();
   }, 10 * 60_000);
+
+  // Filter buttons in the key.
+  section.querySelector('.fi-filt')!.addEventListener('click', (e) => {
+    const b = (e.target as Element).closest<HTMLButtonElement>('button');
+    if (!b) return;
+    if (b.dataset.fiH) filt.hours = b.dataset.fiH === '24' ? 24 : 48;
+    else if (b.dataset.fiW) filt.when = b.dataset.fiW as typeof filt.when;
+    else if (b.dataset.fiLow !== undefined) filt.low = !filt.low;
+    else if (b.dataset.fiInd !== undefined) filt.ind = !filt.ind;
+    const on: Record<string, boolean> = {
+      'h-24': filt.hours === 24, 'h-48': filt.hours === 48,
+      'w-all': filt.when === 'all', 'w-day': filt.when === 'day', 'w-night': filt.when === 'night',
+      'low-': filt.low, 'ind-': filt.ind,
+    };
+    for (const x of section.querySelectorAll<HTMLButtonElement>('.fi-filt button')) {
+      const [k, v] = Object.entries(x.dataset).find(([key]) => key.startsWith('fi'))!;
+      const key = `${k.slice(2).toLowerCase()}-${v}`;
+      x.setAttribute('aria-pressed', String(!!on[key]));
+    }
+    draw();
+  });
 
   function sync() {
     section.querySelector<HTMLElement>('.livemap__fi')!.hidden = !layerOn.fires;
@@ -363,7 +433,7 @@ export function createFiresLayer(o: {
     const [st, name] = districtOf(f);
     const s = strength(f.frp);
     return `${cardTop(d)}
-      <h3 class="pop__fihead"><svg viewBox="-7 -7 14 14" aria-hidden="true"><path class="fi-d fi-d--${s}${isLow(f.conf) ? ' fi-d--low' : ''}" d="M0 0h0"/></svg>${esc(st ? placeLine(st, name) : t('fiName', lang))}</h3>
+      <h3 class="pop__fihead"><svg viewBox="-7 -7 14 14" aria-hidden="true"><path class="fi-d fi-d--${f.site >= 0 ? 'ind' : `${s}${isLow(f.conf) ? ' fi-d--low' : ''}`}" d="M0 0h0"/></svg>${esc(st ? placeLine(st, name) : t('fiName', lang))}</h3>
       <ul class="pop__ptrows">
         ${row('fiTime', `${formatTime(new Date(f.t).toISOString(), lang)} (${ago(f.t, lang)}, ${t(f.night ? 'fiNight' : 'fiDay', lang)})`)}
         ${row('fiSatellite', satName(f), ' lang="en"')}
@@ -371,8 +441,15 @@ export function createFiresLayer(o: {
         ${row('fiStrength', f.frp != null ? `${f.frp} ${t('fiMW', lang)} · ${t(STRENGTH_KEY[s], lang)}` : '–')}
         ${row('fiPosition', `${f.lat.toFixed(3)}, ${f.lon.toFixed(3)}`)}
       </ul>
+      ${siteLine(f, d)}
       ${list.length > 1 ? `<p class="pop__note">${esc(t('fiNearby', lang).replace('{n}', String(list.length - 1)))}</p>` : ''}
       ${cardEnd(d)}`;
+  }
+
+  function siteLine(f: Fire, d: FiresData): string {
+    const s = f.site >= 0 ? d.sites?.[f.site] : undefined;
+    if (!s) return '';
+    return `<p class="pop__note fi-pop__site"><b>${esc(t('fiLikelyInd', lang))}</b> ${esc(t('fiNextTo', lang).replace('{name}', s[0]).replace('{kind}', t(SITE_KEY[s[1]], lang)))}</p>`;
   }
 
   function bubbleCard(b: Bubble, d: FiresData): string {
@@ -400,7 +477,7 @@ export function createFiresLayer(o: {
     tip(target: Element, clientX: number, clientY: number): string {
       if (!data || !layerOn.fires || otherMarker(target)) return '';
       const b = bubbleOf(target);
-      if (b) return `<strong>${esc(placeLine(b.st, b.name))}</strong><span>${b.n} ${esc(t(b.n === 1 ? 'fiCountOne' : 'fiCount', lang))} · 48 h</span>`;
+      if (b) return `<strong>${esc(placeLine(b.st, b.name))}</strong><span>${b.n} ${esc(t(b.n === 1 ? 'fiCountOne' : 'fiCount', lang))} · ${filt.hours} h</span>`;
       const list = near(clientX, clientY);
       if (!list.length) return '';
       const f = list[0];
@@ -420,69 +497,4 @@ export function createFiresLayer(o: {
       return { html: dotCard(list, data), el: sel };
     },
   };
-}
-
-/**
- * Fires panel on a state page: detections in this state in the file's 48 hours, the last
- * 24 hours against the 24 hours before, and the busiest districts. Hidden when there were none.
- * The two halves are counted back from the file's own time, so each holds the same satellite passes.
- * stateDash.ts gives the empty <section data-sd-fi>; main.ts calls this after each render.
- */
-export function fillFiresStateDash(root: HTMLElement, lang: Lang): void {
-  const panel = root.querySelector<HTMLElement>('[data-sd-fi]');
-  const code = root.querySelector<HTMLElement>('[data-state-dash]')?.dataset.stateDash;
-  if (!panel || !code) return;
-  loadFires()
-    .then((d) => {
-      if (!panel.isConnected) return;
-      const mine = new Map(d.districts.filter((r) => r[0] === code).map((r) => [r[2], r]));
-      if (!mine.size) return; // nothing seen in this state: the panel stays hidden
-      const base = new Date(d.timeBase).getTime();
-      const end = new Date(d.generatedAt).getTime();
-      let recent = 0;
-      let before = 0;
-      const recentBy = new Map<number, number>();
-      for (const p of d.points) {
-        if (!mine.has(p[7])) continue;
-        const at = base + p[2] * 60_000;
-        if (at > end - 24 * HOUR) {
-          recent++;
-          recentBy.set(p[7], (recentBy.get(p[7]) ?? 0) + 1);
-        } else if (at > end - 48 * HOUR) before++;
-      }
-      const total = [...mine.values()].reduce((s, r) => s + r[3], 0);
-      const fmt = (n: number) => n.toLocaleString('en-IN');
-      const diff = recent - before;
-      const same = Math.abs(diff) <= Math.max(2, 0.15 * before);
-      const trend = same
-        ? `<span class="fi-sd__same">${esc(t('fiSdSame', lang))}</span>`
-        : diff > 0
-          ? `<span class="fi-sd__up">↑ ${esc(t('fiSdMore', lang).replace('{n}', fmt(diff)))}</span>`
-          : `<span class="fi-sd__down">↓ ${esc(t('fiSdFewer', lang).replace('{n}', fmt(-diff)))}</span>`;
-      const top = [...mine.values()].sort((a, b) => b[3] - a[3] || b[4] - a[4]).slice(0, 6);
-      const max = top[0][3];
-      const row = ([, name, i, n, frp, last]: FiresData['districts'][number]) => {
-        const r24 = recentBy.get(i) ?? 0;
-        return `<li class="fi-sd__row">
-          <span class="fi-sd__name" lang="en">${esc(name)}</span>
-          <b>${fmt(n)}</b>
-          <span class="fi-sd__bar" aria-hidden="true"><i style="width:${Math.max(4, Math.round((n / max) * 100))}%"></i></span>
-          <span class="fi-sd__meta">${esc(t('fiSdIn24', lang).replace('{n}', fmt(r24)))} · ${esc(t('fiSdStrongest', lang))}: ${esc(t(STRENGTH_KEY[strength(frp)], lang).replace(/\s*\(.*\)$/, '').toLowerCase())} · ${esc(t('fiSdLast', lang))} ${esc(ago(new Date(last).getTime(), lang))}</span>
-        </li>`;
-      };
-      const rest = mine.size - top.length;
-      panel.innerHTML = `
-        <header class="panel__head"><h2 id="sd-fi">${esc(t('fiSdTitle', lang))}</h2>
-          <span class="wpanel__count">${d.sample ? '<span class="badge-sample">SAMPLE</span> ' : ''}${fmt(total)}</span></header>
-        <div class="panel__body fi-sd">
-          <p class="fi-sd__trend"><span>${esc(t('fiSdLast24', lang))}: <b>${fmt(recent)}</b></span><span>${esc(t('fiSdBefore', lang))}: <b>${fmt(before)}</b></span>${trend}</p>
-          <ul class="fi-sd__list">${top.map(row).join('')}</ul>
-          ${rest > 0 ? `<p class="sdash__note">${esc(t('fiSdRest', lang).replace('{n}', String(rest)))}</p>` : ''}
-          <p class="sdash__note">${esc(t('fiSdNote', lang))}</p>
-          <p class="sdash__src">${link(d.source.url, t('fiCredit', lang))} · ${esc(t('updated', lang))} ${esc(formatTime(d.generatedAt, lang))}</p>
-          <button type="button" class="wpanel__map" data-action="show-fires">${esc(t('fiSdMap', lang))} →</button>
-        </div>`;
-      panel.hidden = false;
-    })
-    .catch((err) => console.error(err));
 }

@@ -1,0 +1,214 @@
+// Shared by pipeline/fires.mjs (every run) and pipeline/fires-backfill.mjs (one-off history fill):
+// our district map, reading FIRMS CSV, "likely industrial" site tags, and the daily history file.
+
+import { existsSync, readFileSync, writeFileSync } from 'node:fs';
+
+const ROOT = new URL('..', import.meta.url);
+export const DATA = (name) => new URL(`web/public/data/${name}`, ROOT);
+
+// ---------- districts: decode the TopoJSON once, then point-in-polygon ----------
+
+const DISTRICTS = new URL('web/public/data/india-districts.json', ROOT);
+const dist = JSON.parse(readFileSync(DISTRICTS, 'utf8'));
+const topo = dist.topo;
+const [sx, sy] = topo.transform.scale;
+const [tx, ty] = topo.transform.translate;
+const arcs = topo.arcs.map((arc) => {
+  let x = 0;
+  let y = 0;
+  return arc.map(([dx, dy]) => {
+    x += dx;
+    y += dy;
+    return [x * sx + tx, y * sy + ty];
+  });
+});
+const arcPoints = (i) => (i >= 0 ? arcs[i] : arcs[~i].slice().reverse());
+const ring = (ids) => ids.flatMap((i, k) => (k ? arcPoints(i).slice(1) : arcPoints(i)));
+
+export const shapes = topo.objects.districts.geometries.map((g, i) => {
+  const polys = g.type === 'Polygon' ? [g.arcs] : g.type === 'MultiPolygon' ? g.arcs : [];
+  const rings = polys.flatMap((p) => p.map(ring));
+  let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
+  for (const r of rings) for (const [x, y] of r) {
+    if (x < x0) x0 = x;
+    if (x > x1) x1 = x;
+    if (y < y0) y0 = y;
+    if (y > y1) y1 = y;
+  }
+  const [name, st] = dist.labels[i];
+  return { i, name, st, rings, box: [x0, y0, x1, y1] };
+});
+
+export const bbox = topo.bbox.map((v, k) => (k < 2 ? Math.floor(v * 10) / 10 : Math.ceil(v * 10) / 10));
+
+function inRings(rings, x, y) {
+  let inside = false; // even-odd over all rings, so holes work
+  for (const r of rings) {
+    for (let a = 0, b = r.length - 1; a < r.length; b = a++) {
+      const [xa, ya] = r[a];
+      const [xb, yb] = r[b];
+      if (ya > y !== yb > y && x < ((xb - xa) * (y - ya)) / (yb - ya) + xa) inside = !inside;
+    }
+  }
+  return inside;
+}
+
+export function districtOf(lon, lat) {
+  for (const s of shapes) {
+    const [x0, y0, x1, y1] = s.box;
+    if (lon < x0 || lon > x1 || lat < y0 || lat > y1) continue;
+    if (inRings(s.rings, lon, lat)) return s;
+  }
+  return null;
+}
+
+// ---------- reading FIRMS CSV ----------
+
+export function parseCsv(text, mask) {
+  const lines = text.trim().split(/\r?\n/);
+  const head = lines.shift()?.split(',').map((h) => h.trim()) ?? [];
+  if (!head.includes('latitude') || !head.includes('acq_time')) {
+    // FIRMS answers errors as plain text (e.g. "Invalid MAP_KEY."); never echo the key.
+    throw new Error(`not a FIRMS CSV: ${text.slice(0, 80).replaceAll(mask || '\u0000', '***')}`);
+  }
+  return lines.filter(Boolean).map((l) => {
+    const cells = l.split(',');
+    return Object.fromEntries(head.map((h, k) => [h, cells[k]?.trim() ?? '']));
+  });
+}
+
+/** "2026-12-28" + "0745" (UTC) → ms */
+export function acqTime(date, hhmm) {
+  const t = hhmm.padStart(4, '0');
+  return Date.parse(`${date}T${t.slice(0, 2)}:${t.slice(2)}:00Z`);
+}
+
+/** VIIRS gives l / n / h; MODIS gives 0–100 (%). Kept as given. */
+export function confidence(v) {
+  const s = v.toLowerCase();
+  if (s === 'l' || s === 'low') return 'l';
+  if (s === 'n' || s === 'nominal') return 'n';
+  if (s === 'h' || s === 'high') return 'h';
+  const n = Number(v);
+  return Number.isFinite(n) ? Math.round(n) : null;
+}
+
+// ---------- "likely industrial": detections next to a known plant, mine or field ----------
+//
+// Heat spots that sit on a steel, cement or chemical plant, a coal/gas/biomass power plant,
+// an operating coal mine or an onshore oil & gas field are most likely industrial heat
+// (furnaces, flares, burning coal seams), not fires in forests or fields. The sites come
+// from Global Energy Monitor files the site already shows (CC BY 4.0; credited in those
+// layers): industry.json, powerplants.json, coal.json, oil-gas.json. Only operating sites,
+// and only those GEM places exactly (approximate places can be kilometres off).
+// NASA's own "static thermal anomalies" mask is experimental and has no download (Dec 2026).
+
+const SITE_KM = { steel: 1.5, cement: 1.5, chem: 1.5, coal: 1.5, gas: 1.5, bio: 1.5, mine: 3, oilgas: 3 };
+
+function readJson(name) {
+  const f = DATA(name);
+  return existsSync(f) ? JSON.parse(readFileSync(f, 'utf8')) : null;
+}
+
+/** Operating sites as { name, kind, st, lat, lon, km }; a missing file is skipped. */
+export function loadSites() {
+  const out = [];
+  const add = (name, kind, st, lat, lon) => {
+    if (Number.isFinite(lat) && Number.isFinite(lon)) out.push({ name, kind, st: st ?? '', lat, lon, km: SITE_KM[kind] });
+  };
+  for (const p of readJson('industry.json')?.plants ?? [])
+    if (p.status === 'operating' && p.accuracy === 'exact') add(p.name, p.sector, p.st, p.lat, p.lon);
+  for (const p of readJson('powerplants.json')?.plants ?? [])
+    if (p.status === 'operating' && ['coal', 'gas', 'bio'].includes(p.fuel)) add(p.name, p.fuel, p.st, p.lat, p.lon);
+  for (const m of readJson('coal.json')?.mines ?? [])
+    if (m.status === 'operating' && m.accuracy === 'exact') add(m.name, 'mine', m.st, m.lat, m.lon);
+  for (const f of readJson('oil-gas.json')?.sites ?? [])
+    if (f.status === 'operating' && f.setting !== 'offshore' && f.accuracy !== 'approximate') add(f.name, 'oilgas', '', f.lat, f.lon);
+  return out;
+}
+
+/** Nearest site within its distance, or -1. A 0.1° grid keeps it fast. */
+export function siteFinder(sites) {
+  const grid = new Map();
+  const cell = (lat, lon) => `${Math.floor(lat * 10)},${Math.floor(lon * 10)}`;
+  sites.forEach((s, i) => {
+    const k = cell(s.lat, s.lon);
+    if (!grid.has(k)) grid.set(k, []);
+    grid.get(k).push(i);
+  });
+  return (lat, lon) => {
+    let best = -1;
+    let bestKm = Infinity;
+    const cy = Math.floor(lat * 10);
+    const cx = Math.floor(lon * 10);
+    for (let dy = -1; dy <= 1; dy++)
+      for (let dx = -1; dx <= 1; dx++)
+        for (const i of grid.get(`${cy + dy},${cx + dx}`) ?? []) {
+          const s = sites[i];
+          const km = Math.hypot((s.lat - lat) * 111.2, (s.lon - lon) * 111.2 * Math.cos((lat * Math.PI) / 180));
+          if (km <= s.km && km < bestKm) {
+            best = i;
+            bestKm = km;
+          }
+        }
+    return best;
+  };
+}
+
+// ---------- daily history: detections per state per day (IST) ----------
+//
+// web/public/data/fires-history.json (kept on the data branch, like fires.json):
+//   days: { "2026-12-29": { done: true, st: { "PB": [all, industrial], ... } }, ... }
+// A day is "done" once a run's 48-hour window covers all of it; later runs still rewrite
+// it while it is inside the window (late detections), then it stays as it is.
+
+const IST = 5.5 * 3600_000;
+const DAY = 86400_000;
+const KEEP_DAYS = 800; // two crop-burning seasons and more, so one season can be set beside the one before
+export const istDay = (ms) => new Date(ms + IST).toISOString().slice(0, 10);
+const dayStart = (day) => Date.parse(`${day}T00:00:00Z`) - IST;
+
+export function readHistory() {
+  return readJson('fires-history.json') ?? { days: {} };
+}
+
+/**
+ * Puts counts from detections into the history. `from`..`to` is the time the detections
+ * cover: days fully inside are done; the day `to` falls in is partial (unless at its end).
+ * Each detection: { t, st, ind } (ind = true next to a known industrial site).
+ */
+export function mergeHistory(hist, dets, from, to) {
+  const counts = new Map();
+  for (const d of dets) {
+    if (d.t < from || d.t > to) continue;
+    const day = istDay(d.t);
+    if (!counts.has(day)) counts.set(day, {});
+    const c = counts.get(day);
+    c[d.st] ??= [0, 0];
+    c[d.st][0]++;
+    if (d.ind) c[d.st][1]++;
+  }
+  for (let day = istDay(from); dayStart(day) <= to; day = istDay(dayStart(day) + DAY + 3600_000)) {
+    const start = dayStart(day);
+    if (start < from) continue; // only part of this day is covered: keep what we had
+    const done = start + DAY <= to;
+    const old = hist.days[day];
+    if (old?.done && !done) continue;
+    hist.days[day] = { done, st: counts.get(day) ?? {} };
+  }
+  const keep = Object.keys(hist.days).sort().slice(-KEEP_DAYS);
+  hist.days = Object.fromEntries(keep.map((k) => [k, hist.days[k]]));
+  return hist;
+}
+
+export function writeHistory(hist, generatedAt, credit, sample = false) {
+  const out = {
+    _note: 'Satellite fire detections per state per day (IST), from NASA FIRMS (VIIRS NOAA-20/21, MODIS Aqua) inside our district map. [all, next to a known industrial site]. done = the whole day was covered.',
+    sample,
+    generatedAt,
+    credit,
+    days: hist.days,
+  };
+  const text = JSON.stringify(out).replace(/("\d{4}-\d{2}-\d{2}":)/g, '\n$1');
+  writeFileSync(DATA('fires-history.json'), text + '\n');
+}

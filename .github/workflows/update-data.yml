@@ -16,7 +16,7 @@
 #   - Ports: sea and coast alerts (SACHET) on every run; sea forecast at each port
 #     (Open-Meteo Marine, one request for all ports) and recent ship visits (Global Fishing Watch,
 #     needs the GFW_TOKEN secret) every 3 hours. Terms: docs/ports-sources.md
-#   - Forest and farm fires (NASA FIRMS satellite detections): on every run (3 requests;
+#   - Forest and farm fires (NASA FIRMS satellite detections, plus fires-history.json daily counts): on every run (3 requests;
 #     FIRMS allows 5000 per 10 minutes). Needs the FIRMS_MAP_KEY secret. Terms: docs/fire-sources.md
 #   - Government updates (state press release lists: Tripura, Meghalaya): every 3 hours
 #     (one page per source). Terms: docs/government-sources.md
@@ -154,6 +154,11 @@ jobs:
           if git show FETCH_HEAD:fires.json > /tmp/fires.json 2>/dev/null; then
             cp /tmp/fires.json web/public/data/fires.json
             echo "Restored fires.json from the data branch"
+          fi
+          # fires-history.json: daily counts per state; until the data branch has one, the file in main (backfilled) is used.
+          if git show FETCH_HEAD:fires-history.json > /tmp/fires-history.json 2>/dev/null; then
+            cp /tmp/fires-history.json web/public/data/fires-history.json
+            echo "Restored fires-history.json from the data branch"
           fi
 
       # Fuel and food prices: start from the last saved file, so the 6-hour gap is kept
@@ -332,6 +337,7 @@ jobs:
           cp web/public/data/air-estimate.json "$tmp/" 2>/dev/null || true # air quality estimates
           cp web/public/data/earthquakes.json "$tmp/"
           cp web/public/data/fires.json "$tmp/" # fires layer
+          cp web/public/data/fires-history.json "$tmp/" 2>/dev/null || true # fires layer: daily history
           cp web/public/data/port-alerts.json web/public/data/port-sea.json "$tmp/" 2>/dev/null || true # ports layer
           cp web/public/data/port-visits.json "$tmp/" 2>/dev/null || true # ports layer
           cp web/public/data/government.json "$tmp/" 2>/dev/null || true # government updates layer
@@ -351,6 +357,7 @@ jobs:
           if [ -f air-estimate.json ]; then git add air-estimate.json; fi # air quality estimates
           git add earthquakes.json
           git add fires.json # fires layer
+          if [ -f fires-history.json ]; then git add fires-history.json; fi # fires layer: daily history
           for f in port-alerts.json port-sea.json port-visits.json; do if [ -f $f ]; then git add $f; fi; done # ports layer
           if [ -f government.json ]; then git add government.json; fi # government updates layer
           if [ -f prices.json ]; then git add prices.json; fi # prices layer

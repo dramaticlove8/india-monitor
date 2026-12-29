@@ -8,6 +8,10 @@
 .fi-d--mid { stroke: var(--fi-mid, #fb923c); }
 .fi-d--strong { stroke: var(--fi-strong, #ef4444); stroke-width: 5.5; }
 .fi-d--low { stroke-opacity: 0.4; }
+.fi-d--ind { stroke: #9ca3af; stroke-width: 4; stroke-opacity: 0.75; } /* next to a known plant, mine or field */
+.fi-filt__gap { width: 0.4rem; }
+.fi-filt .livemap__eqbtn[aria-pressed="true"] { background: #7c2d12; border-color: #f97316; color: #ffffff; }
+.fi-pop__site b { color: #d1d5db; }
 .fi-sel { fill: none; stroke: #ffffff; stroke-linecap: round; stroke-width: 10; vector-effect: non-scaling-stroke; pointer-events: none; display: none; }
 .fi-sel.is-active { display: inline; }
 
@@ -52,3 +56,29 @@
 .fi-sd__bar { grid-column: 1 / -1; height: 4px; background: var(--line); border-radius: 2px; overflow: hidden; }
 .fi-sd__bar i { display: block; height: 100%; background: var(--fi-bar); border-radius: 2px; }
 .fi-sd__meta { grid-column: 1 / -1; color: var(--muted); font-size: 0.78rem; }
+
+/* Home "Fires today" panel and the charts (firesPanels.ts): page colours, both themes. */
+.fipanel { --fi-bar: #f97316; --fi-up: #fb923c; --fi-down: #4ade80; }
+:root[data-theme="light"] .fipanel { --fi-bar: #c2410c; --fi-up: #c2410c; --fi-down: #15803d; }
+.fipanel__top, .fipanel__week { padding: 0.6rem 0.9rem 0; }
+.fipanel__top .fi-sd__trend { margin-bottom: 0.35rem; }
+.fi-row { text-decoration: none; }
+.fi-row__n { min-width: 2.6em; font-size: 0.82rem; font-weight: 700; color: var(--fi-bar); text-align: right; }
+.fi-ch { margin: 0 0 0.25rem; }
+.fi-ch svg { display: block; width: 100%; height: 60px; }
+.fi-season .fi-ch svg { height: 90px; }
+.fi-ch__open { fill: var(--fi-bar); }
+.fi-ch__ind { fill: var(--muted); opacity: 0.55; }
+.fi-ch__base { stroke: var(--line); stroke-width: 1; vector-effect: non-scaling-stroke; }
+.fi-ch__ticks { position: relative; height: 1.1rem; font-size: 0.7rem; color: var(--muted); }
+.fi-ch__ticks span { position: absolute; top: 0.15rem; transform: translateX(-50%); white-space: nowrap; }
+.fi-ch__ticks span:first-child { transform: none; left: 0 !important; }
+.fi-ch__ticks span:last-child { transform: translateX(-100%); left: 100% !important; }
+.fi-ch__title { margin: 0.5rem 0 0.3rem; font-size: 0.8rem; font-weight: 600; color: var(--ink-soft); }
+.fi-ch__key { display: flex; align-items: center; gap: 0.35rem; margin: 0 0 0.6rem; font-size: 0.72rem; color: var(--muted); }
+.fi-ch__sw { display: inline-block; width: 10px; height: 10px; border-radius: 2px; }
+.fi-ch__sw--open { background: var(--fi-bar); }
+.fi-ch__sw--ind { background: var(--muted); opacity: 0.55; margin-left: 0.5rem; }
+.fi-season { border-top: 1px solid var(--line); margin-top: 0.6rem; padding-top: 0.6rem; }
+.fi-season__title { margin: 0 0 0.4rem; font-size: 0.9rem; }
+.fi-linkbtn { background: none; border: 0; padding: 0; font: inherit; color: var(--accent); cursor: pointer; text-decoration: underline; }

@@ -1,0 +1,310 @@
+// Fires panels outside the map (fires layer): the home page "Fires today" panel, the state
+// page panel, and the stubble-burning season chart for Punjab and Haryana.
+// Data: fires.json (last 48 hours, with "likely industrial" tags) and fires-history.json
+// (detections per state per day, IST), both written by pipeline/fires.mjs from NASA FIRMS.
+
+import type { Lang } from '../data/types';
+import { esc, formatTime } from '../lib/html';
+import { t } from '../lib/i18n';
+import { HOUR, STRENGTH_KEY, ago, link, loadFires, stateName, strength, type FiresData } from './firesLayer';
+
+interface FiresHistory {
+  sample?: boolean;
+  generatedAt: string;
+  /** "2026-12-29" (IST) → done = whole day covered; st = state code → [all, likely industrial] */
+  days: Record<string, { done: boolean; st: Record<string, [number, number]> }>;
+}
+
+let historyPromise: Promise<FiresHistory | null> | null = null;
+/** The daily history; null when the file is not there yet (the panels then leave the charts out). */
+function loadHistory(): Promise<FiresHistory | null> {
+  historyPromise ??= fetch('./data/fires-history.json')
+    .then((r) => (r.ok ? (r.json() as Promise<FiresHistory>) : null))
+    .catch(() => null);
+  return historyPromise;
+}
+
+const DAY = 86400_000;
+const fmt = (n: number) => n.toLocaleString('en-IN');
+const istToday = () => new Date(Date.now() + 5.5 * HOUR).toISOString().slice(0, 10);
+const addDays = (day: string, n: number) => new Date(Date.parse(`${day}T00:00:00Z`) + n * DAY).toISOString().slice(0, 10);
+const shortDate = (day: string) =>
+  new Date(`${day}T00:00:00Z`).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', timeZone: 'UTC' });
+
+/** Farm-fire season in Punjab and Haryana: paddy stubble is burnt from late September to November. */
+const SEASON = { from: '09-15', to: '11-30', states: ['PB', 'HR'] };
+const SEASON_PAGES = new Set(['PB', 'HR', 'DL', 'CH']);
+
+// ---------- counting ----------
+
+interface Counts {
+  /** last 24 hours (to the file's time) */
+  recent: number;
+  /** the 24 hours before */
+  before: number;
+  /** of `recent`, next to a known industrial site */
+  recentInd: number;
+  /** all 48 hours */
+  total: number;
+  totalInd: number;
+}
+
+/** Counts per state (and per district) from fires.json, split at the file's own time. */
+function countFires(d: FiresData) {
+  const base = new Date(d.timeBase).getTime();
+  const end = new Date(d.generatedAt).getTime();
+  const stOf = new Map(d.districts.map((r) => [r[2], r[0]]));
+  const blank = (): Counts => ({ recent: 0, before: 0, recentInd: 0, total: 0, totalInd: 0 });
+  const byState = new Map<string, Counts>();
+  const byDistrict = new Map<number, Counts>();
+  for (const p of d.points) {
+    const at = base + p[2] * 60_000;
+    if (at <= end - 48 * HOUR) continue;
+    const ind = (p[8] ?? -1) >= 0;
+    const st = stOf.get(p[7]) ?? '';
+    for (const [map, key] of [[byState, st], [byDistrict, p[7]]] as [Map<string | number, Counts>, string | number][]) {
+      const c = map.get(key) ?? blank();
+      c.total++;
+      if (ind) c.totalInd++;
+      if (at > end - 24 * HOUR) {
+        c.recent++;
+        if (ind) c.recentInd++;
+      } else c.before++;
+      map.set(key, c);
+    }
+  }
+  return { byState, byDistrict };
+}
+
+function trendHtml(recent: number, before: number, lang: Lang): string {
+  const diff = recent - before;
+  if (Math.abs(diff) <= Math.max(2, 0.15 * before)) return `<span class="fi-sd__same">${esc(t('fiSdSame', lang))}</span>`;
+  return diff > 0
+    ? `<span class="fi-sd__up">↑ ${esc(t('fiSdMore', lang).replace('{n}', fmt(diff)))}</span>`
+    : `<span class="fi-sd__down">↓ ${esc(t('fiSdFewer', lang).replace('{n}', fmt(-diff)))}</span>`;
+}
+
+// ---------- bar charts (page colours; drawn as SVG so they scale) ----------
+
+interface Bar {
+  day: string;
+  open: number;
+  ind: number;
+}
+
+function barChart(bars: Bar[], label: string, opts: { tall?: boolean; ticks?: number } = {}): string {
+  const W = 300;
+  const H = opts.tall ? 90 : 60;
+  const max = Math.max(1, ...bars.map((b) => b.open + b.ind));
+  const step = W / bars.length;
+  const bw = Math.max(1, step * (bars.length > 20 ? 0.8 : 0.66));
+  const y = (v: number) => (v / max) * (H - 4);
+  const rects = bars
+    .map((b, i) => {
+      const x = (i * step + (step - bw) / 2).toFixed(1);
+      const hOpen = y(b.open);
+      const hInd = y(b.ind);
+      const tip = `${shortDate(b.day)}: ${fmt(b.open)}${b.ind ? ` + ${fmt(b.ind)} industrial` : ''}`;
+      return `<g><title>${esc(tip)}</title>
+        ${b.ind ? `<rect class="fi-ch__ind" x="${x}" y="${(H - hInd).toFixed(1)}" width="${bw.toFixed(1)}" height="${hInd.toFixed(1)}"/>` : ''}
+        <rect class="fi-ch__open" x="${x}" y="${(H - hInd - hOpen).toFixed(1)}" width="${bw.toFixed(1)}" height="${Math.max(b.open ? 1 : 0, hOpen).toFixed(1)}"/></g>`;
+    })
+    .join('');
+  const tickEvery = opts.ticks ?? bars.length;
+  const ticks = bars
+    .map((b, i) => ((i % tickEvery === 0 && bars.length - 1 - i >= tickEvery / 2) || i === bars.length - 1 ? `<span style="left:${(((i + 0.5) * step) / W) * 100}%">${esc(shortDate(b.day))}</span>` : ''))
+    .join('');
+  return `<figure class="fi-ch">
+      <svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" role="img" aria-label="${esc(label)}">${rects}<line class="fi-ch__base" x1="0" x2="${W}" y1="${H}" y2="${H}"/></svg>
+      <figcaption class="fi-ch__ticks">${ticks}</figcaption>
+    </figure>`;
+}
+
+/** Daily bars for these states from the history: open fires (orange) and likely industrial (grey). */
+function daysFor(h: FiresHistory, states: string[] | null, from: string, to: string): { bars: Bar[]; missing: number } {
+  const bars: Bar[] = [];
+  let missing = 0;
+  for (let day = from; day <= to; day = addDays(day, 1)) {
+    const rec = h.days[day];
+    if (!rec?.done) missing++;
+    let all = 0;
+    let ind = 0;
+    for (const [st, c] of Object.entries(rec?.st ?? {})) {
+      if (states && !states.includes(st)) continue;
+      all += c[0];
+      ind += c[1];
+    }
+    bars.push({ day, open: all - ind, ind });
+  }
+  return { bars, missing };
+}
+
+/** The last 7 whole days (IST) before today; null if the history has fewer than 5 of them. */
+function lastWeek(h: FiresHistory, states: string[] | null): Bar[] | null {
+  const today = istToday();
+  const { bars, missing } = daysFor(h, states, addDays(today, -7), addDays(today, -1));
+  return missing > 2 ? null : bars;
+}
+
+function chartKey(lang: Lang, sample = false): string {
+  return `<p class="fi-ch__key">${sample ? '<span class="badge-sample">SAMPLE</span> ' : ''}<span class="fi-ch__sw fi-ch__sw--open"></span>${esc(t('fiChOpen', lang))}<span class="fi-ch__sw fi-ch__sw--ind"></span>${esc(t('fiChInd', lang))}</p>`;
+}
+
+/** Stubble-burning season block: the latest season with data, and the one before it if the history has it. */
+function seasonBlock(h: FiresHistory, lang: Lang): string {
+  const today = istToday();
+  const year = Number(today.slice(0, 4));
+  const thisFrom = `${year}-${SEASON.from}`;
+  const seasonYear = today >= thisFrom ? year : year - 1;
+  const from = `${seasonYear}-${SEASON.from}`;
+  const end = `${seasonYear}-${SEASON.to}`;
+  const to = end < today ? end : addDays(today, -1);
+  if (to < from) return '';
+  const cur = daysFor(h, SEASON.states, from, to);
+  const days = cur.bars.length;
+  if (cur.missing > days / 3) return ''; // not enough history yet for a fair picture
+  const sum = (b: Bar[]) => b.reduce((s, x) => s + x.open, 0);
+  const total = sum(cur.bars);
+  const prev = daysFor(h, SEASON.states, `${seasonYear - 1}-${SEASON.from}`, `${seasonYear - 1}-${to.slice(5)}`); // same dates, a year before
+  const prevOk = prev.missing <= prev.bars.length / 10;
+  const prevTotal = sum(prev.bars);
+  const running = to < end;
+  const peak = cur.bars.reduce((a, b) => (b.open > a.open ? b : a), cur.bars[0]);
+  const compare = prevOk && prevTotal
+    ? `${esc(t('fiSeasonVs', lang).replace('{n}', fmt(prevTotal)).replace('{year}', String(seasonYear - 1)))} ${total >= prevTotal ? '↑' : '↓'} ${Math.round((Math.abs(total - prevTotal) / prevTotal) * 100)} %`
+    : '';
+  return `<div class="fi-season">
+      <h3 class="fi-season__title">${h.sample ? '<span class="badge-sample">SAMPLE</span> ' : ''}${esc(t('fiSeasonTitle', lang).replace('{year}', String(seasonYear)))}</h3>
+      <p class="fi-sd__trend"><span>${esc(t(running ? 'fiSeasonSoFar' : 'fiSeasonTotal', lang).replace('{from}', shortDate(from)).replace('{to}', shortDate(to)))}: <b>${fmt(total)}</b></span>${compare ? `<span>${compare}</span>` : ''}</p>
+      ${barChart(cur.bars, t('fiSeasonTitle', lang).replace('{year}', String(seasonYear)), { tall: true, ticks: 15 })}
+      <p class="sdash__note">${esc(t('fiSeasonPeak', lang).replace('{day}', shortDate(peak.day)).replace('{n}', fmt(peak.open)))}${cur.missing ? ` ${esc(t('fiSeasonGaps', lang).replace('{n}', String(cur.missing)))}` : ''}</p>
+      <p class="sdash__note">${esc(t('fiSeasonNote', lang))} <button type="button" class="fi-linkbtn" data-action="show-air">${esc(t('fiSeasonAir', lang))} →</button></p>
+    </div>`;
+}
+
+function inSeason(): boolean {
+  const md = istToday().slice(5);
+  return md >= SEASON.from && md <= '12-15';
+}
+
+// ---------- home page: "Fires today" ----------
+
+export function firesTodayShell(lang: Lang): string {
+  return `
+    <section class="panel fipanel" aria-labelledby="fit-title" data-fi-today hidden>
+      <header class="panel__head">
+        <h2 id="fit-title">${esc(t('fiTodayTitle', lang))}</h2>
+        <span class="wpanel__count"></span>
+      </header>
+      <div class="fipanel__body"></div>
+    </section>`;
+}
+
+/** Top states by open fires (likely industrial left out) in the last 24 hours; hidden without real data. */
+export function fillFiresToday(root: HTMLElement, lang: Lang): void {
+  const panel = root.querySelector<HTMLElement>('[data-fi-today]');
+  if (!panel) return;
+  Promise.all([loadFires(), loadHistory()])
+    .then(([d, h]) => {
+      if (!panel.isConnected || d.sample) return;
+      if (Date.now() - new Date(d.generatedAt).getTime() > 12 * HOUR) return; // too old to call "today"
+      const { byState } = countFires(d);
+      let recent = 0;
+      let before = 0;
+      let ind = 0;
+      for (const c of byState.values()) {
+        recent += c.recent - c.recentInd;
+        before += c.before - (c.totalInd - c.recentInd);
+        ind += c.recentInd;
+      }
+      const top = [...byState.entries()]
+        .map(([st, c]) => ({ st, open: c.recent - c.recentInd, before: c.before - (c.totalInd - c.recentInd) }))
+        .filter((x) => x.open > 0)
+        .sort((a, b) => b.open - a.open)
+        .slice(0, 5);
+      const rows = top
+        .map(
+          (x) => `<li><a class="aqrow fi-row" href="#/state/${esc(x.st)}">
+              <span class="fi-row__n">${fmt(x.open)}</span>
+              <span class="aqrow__main"><b>${esc(stateName(x.st, lang))}</b></span>
+              <span class="aqrow__cat">${trendHtml(x.open, x.before, lang)}</span>
+            </a></li>`,
+        )
+        .join('');
+      const week = h ? lastWeek(h, null) : null;
+      panel.querySelector('.wpanel__count')!.textContent = formatTime(d.generatedAt, lang);
+      panel.querySelector('.fipanel__body')!.innerHTML = `
+        <div class="fipanel__top">
+          <p class="fi-sd__trend"><span>${esc(t('fiTodayOpen', lang))}: <b>${fmt(recent)}</b></span>${trendHtml(recent, before, lang)}</p>
+          ${ind ? `<p class="sdash__note">${esc(t('fiTodayInd', lang).replace('{n}', fmt(ind)))}</p>` : ''}
+        </div>
+        ${rows ? `<ul class="wpanel__list aqpanel__list">${rows}</ul>` : `<p class="wpanel__none">${esc(t('fiNone', lang))}</p>`}
+        ${week ? `<div class="fipanel__week"><p class="fi-ch__title">${esc(t('fiWeekIndia', lang))}</p>${barChart(week, t('fiWeekIndia', lang))}${chartKey(lang, !!h?.sample)}</div>` : ''}
+        ${h && inSeason() ? `<div class="fipanel__week">${seasonBlock(h, lang)}</div>` : ''}
+        <div class="wpanel__foot">
+          <p class="wpanel__src">${esc(t('fiTodayNote', lang))} ${link(d.source.url, 'NASA FIRMS')}</p>
+          <button type="button" class="wpanel__map" data-action="show-fires">${esc(t('statusSeeMap', lang))} →</button>
+        </div>`;
+      panel.hidden = false;
+    })
+    .catch((err) => console.error(err));
+}
+
+// ---------- state page panel ----------
+
+/**
+ * Fires panel on a state page: detections in this state in the file's 48 hours, the last
+ * 24 hours against the 24 hours before (counted back from the file's own time, so each half
+ * holds the same satellite passes), the busiest districts, the last 7 days from the history,
+ * and for Punjab, Haryana, Delhi and Chandigarh the stubble-burning season.
+ * Hidden when there is nothing to show. stateDash.ts gives the empty <section data-sd-fi>.
+ */
+export function fillFiresStateDash(root: HTMLElement, lang: Lang): void {
+  const panel = root.querySelector<HTMLElement>('[data-sd-fi]');
+  const code = root.querySelector<HTMLElement>('[data-state-dash]')?.dataset.stateDash;
+  if (!panel || !code) return;
+  Promise.all([loadFires(), loadHistory()])
+    .then(([d, h]) => {
+      if (!panel.isConnected) return;
+      const mine = new Map(d.districts.filter((r) => r[0] === code).map((r) => [r[2], r]));
+      const week = h ? lastWeek(h, [code]) : null;
+      const weekAny = week?.some((b) => b.open + b.ind > 0);
+      const season = h && SEASON_PAGES.has(code) ? seasonBlock(h, lang) : '';
+      if (!mine.size && !weekAny && !season) return; // nothing to show: the panel stays hidden
+      const { byState, byDistrict } = countFires(d);
+      const c = byState.get(code);
+      const top = [...mine.values()].sort((a, b) => b[3] - a[3] || b[4] - a[4]).slice(0, 6);
+      const max = top[0]?.[3] ?? 1;
+      const row = ([, name, i, n, frp, last]: FiresData['districts'][number]) => {
+        const dc = byDistrict.get(i);
+        const indNote = dc?.totalInd ? ` · ${t('fiSdIndShort', lang).replace('{n}', fmt(dc.totalInd))}` : '';
+        return `<li class="fi-sd__row">
+          <span class="fi-sd__name" lang="en">${esc(name)}</span>
+          <b>${fmt(n)}</b>
+          <span class="fi-sd__bar" aria-hidden="true"><i style="width:${Math.max(4, Math.round((n / max) * 100))}%"></i></span>
+          <span class="fi-sd__meta">${esc(t('fiSdIn24', lang).replace('{n}', fmt(dc?.recent ?? 0)))} · ${esc(t('fiSdStrongest', lang))}: ${esc(t(STRENGTH_KEY[strength(frp)], lang).replace(/\s*\(.*\)$/, '').toLowerCase())} · ${esc(t('fiSdLast', lang))} ${esc(ago(new Date(last).getTime(), lang))}${esc(indNote)}</span>
+        </li>`;
+      };
+      const total = [...mine.values()].reduce((s, r) => s + r[3], 0);
+      const rest = mine.size - top.length;
+      const now48 = mine.size
+        ? `<p class="fi-sd__trend"><span>${esc(t('fiSdLast24', lang))}: <b>${fmt(c?.recent ?? 0)}</b></span><span>${esc(t('fiSdBefore', lang))}: <b>${fmt(c?.before ?? 0)}</b></span>${trendHtml(c?.recent ?? 0, c?.before ?? 0, lang)}</p>
+          ${c?.totalInd ? `<p class="sdash__note">${esc(t('fiSdInd', lang).replace('{n}', fmt(c.totalInd)))}</p>` : ''}
+          <ul class="fi-sd__list">${top.map(row).join('')}</ul>
+          ${rest > 0 ? `<p class="sdash__note">${esc(t('fiSdRest', lang).replace('{n}', String(rest)))}</p>` : ''}`
+        : `<p class="sdash__note">${esc(t('fiNone', lang))}</p>`;
+      panel.innerHTML = `
+        <header class="panel__head"><h2 id="sd-fi">${esc(t('fiSdTitle', lang))}</h2>
+          <span class="wpanel__count">${d.sample ? '<span class="badge-sample">SAMPLE</span> ' : ''}${fmt(total)}</span></header>
+        <div class="panel__body fi-sd">
+          ${now48}
+          ${weekAny ? `<p class="fi-ch__title">${esc(t('fiWeekState', lang))}</p>${barChart(week!, t('fiWeekState', lang))}${chartKey(lang, !!h?.sample)}` : ''}
+          ${season}
+          <p class="sdash__note">${esc(t('fiSdNote', lang))}</p>
+          <p class="sdash__src">${link(d.source.url, t('fiCredit', lang))} · ${esc(t('updated', lang))} ${esc(formatTime(d.generatedAt, lang))}</p>
+          <button type="button" class="wpanel__map" data-action="show-fires">${esc(t('fiSdMap', lang))} →</button>
+        </div>`;
+      panel.hidden = false;
+    })
+    .catch((err) => console.error(err));
+}

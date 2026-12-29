@@ -230,13 +230,14 @@ a { color: inherit; }
 @media (min-width: 900px) {
   .dash__grid {
     grid-template-columns: minmax(0, 2fr) minmax(300px, 1fr);
-    grid-template-areas: "news warn" "news air" "news ports" "news market";
-    grid-template-rows: auto auto auto 1fr;
+    grid-template-areas: "news warn" "news air" "news fires" "news ports" "news market"; /* "fires": fires today (firesPanels.ts) */
+    grid-template-rows: auto auto auto auto 1fr;
   }
   .panel--news { grid-area: news; }
   .wpanel { grid-area: warn; }
   .aqpanel { grid-area: air; } /* air quality: worst cities */
   .ptpanel { grid-area: ports; } /* ports: busiest ports this week */
+  .fipanel { grid-area: fires; } /* fires today (firesPanels.ts) */
   .market { grid-area: market; }
   .dash .livemap__svg { height: min(74vh, 720px); max-height: none; }
 }
@@ -259,7 +260,7 @@ a { color: inherit; }
   /* right column: one column of panels — warnings first, then news, air, market */
   .dash__grid {
     grid-template-columns: minmax(0, 1fr);
-    grid-template-areas: "warn" "news" "air" "ports" "market";
+    grid-template-areas: "warn" "news" "air" "fires" "ports" "market"; /* "fires": fires today */
     grid-template-rows: none;
   }
   /* Clean desk view (ideas from World Monitor's dashboard, our own CSS): the right column scrolls on its
@@ -299,8 +300,8 @@ a { color: inherit; }
   .dash { grid-template-columns: minmax(0, 1.5fr) minmax(640px, 1fr); }
   .dash__grid {
     grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
-    grid-template-areas: "news warn" "news air" "news ports" "news market";
-    grid-template-rows: auto auto auto 1fr;
+    grid-template-areas: "news warn" "news air" "news fires" "news ports" "news market"; /* "fires": fires today (firesPanels.ts) */
+    grid-template-rows: auto auto auto auto 1fr;
   }
 }
 

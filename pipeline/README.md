@@ -180,7 +180,12 @@ node pipeline/fires.mjs
 4. Writes one short row per point (position rounded to 3 decimals, minutes after `timeBase`, satellite, confidence as given, FRP, day/night, district), a count per district, the source, NASA's credit and the time. At most 8000 points, newest first (`truncated` says if more were found); the district counts always cover every point.
 5. If one satellite fails, the others are still used and `satellites[].ok` says which failed. If all fail, the old file is kept.
 
+6. Marks detections next to a known industrial site (`fire-common.mjs`: GEM plants, power plants, coal mines, oil & gas fields from the site's own files) and writes those sites in `sites`.
+7. Adds the run's counts to `fires-history.json` (per state per day, IST; skipped when a satellite failed, so days are not counted short).
+
 Runs on every workflow run (every 30 minutes).
+
+**History backfill (once, by hand):** `node pipeline/fires-backfill.mjs --from 2025-09-01` (needs `FIRMS_MAP_KEY` in your terminal) fills `fires-history.json` for past days, 5 days per request per satellite, about 3 requests a chunk with a pause between.
 
 Test without the internet on CSV files already on disk (`VIIRS_NOAA20_NRT.csv`, `VIIRS_NOAA21_NRT.csv`, `MODIS_NRT.csv` in one folder). Made-up test files must use `--sample`, which marks the output SAMPLE:
 

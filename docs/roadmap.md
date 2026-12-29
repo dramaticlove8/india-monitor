@@ -197,7 +197,11 @@ Follows the build plan in the project draft. Tick items as they are done.
   - [x] `pipeline/fires.mjs` → `fires.json` on every run: VIIRS NOAA-20/21 + MODIS Aqua, last 48 h, inside India by our own district map, key only from the `FIRMS_MAP_KEY` secret. First live run 28 Dec 2026: 1,939 detections, 289 districts, 91 KB
   - [x] State page panel: 48 h count, last 24 h vs 24 h before, busiest districts, "See on the map" (29 Dec 2026)
   - [x] Map: district circles at India zoom, dots by strength from 2.8× (6 SVG paths, tap = nearest dot), tap card, key, note "not confirmed forest fires", source line; English and Hindi
-  - [ ] Later: grey out known steady industrial heat spots (FIRMS "static thermal anomalies"), 7-day view, Forest Survey of India alerts (check its terms first)
+  - [x] Likely industrial heat spots: grey, near GEM plants, power plants, coal mines and oil & gas fields (FIRMS's own mask is experimental with no download) (29 Dec 2026)
+  - [x] Map filters: 24/48 h, day/night, low confidence, likely industrial (29 Dec 2026)
+  - [x] Home "Fires seen today" panel; daily history file; 7-day charts; stubble-season chart for Punjab and Haryana (29 Dec 2026)
+  - [ ] Run `pipeline/fires-backfill.mjs` once (needs the user's key and OK) so the charts have past days
+  - [ ] FSI yearly forest-fire counts by state (data.gov.in, GODL) on state pages: needs a download, with the user's OK. Live FSI alerts have no public feed.
 - [x] Business news layer (reads `stories.json`; topic economy/business; done 28 Dec 2026)
   - [x] Tiles with counts on states, "Across India" list under the map, tap card with each headline and its source link, English and Hindi
   - [x] BBC News Business feed tested by the news session (28 Dec 2026): no India stories, not added

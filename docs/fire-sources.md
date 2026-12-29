@@ -50,6 +50,25 @@ Satellite heat detections ("hotspots") from VIIRS (375 m pixels, on NOAA-20 and 
 
 earthdata.nasa.gov refuses automated readers ("403 Forbidden"). With the user's OK we read the FAQ, the LANCE page, its disclaimer and the data policy in the built-in browser, slowly. The column list (https://www.earthdata.nasa.gov/data/tools/firms/active-fire-data-attributes-modis-viirs) answered "429 Too Many Requests" every time, so we stopped. The CSV's own column names and the FAQ answers above are enough for what we show.
 
-## Optional: Forest Survey of India (FSI) fire alerts
+## "Likely industrial" heat spots (checked 29 Dec 2026)
 
-Not checked yet. FSI's forest fire alerts are themselves built on the same satellite detections. Its reuse terms would need to be read on fsi.nic.in.
+NASA FIRMS has a **Static Thermal Anomalies** mask (places that show heat all year: plants, flares, volcanoes), described in the FIRMS blog of 28 Feb 2025. It is **experimental**, shown only inside NASA's own map viewer, and has **no download or API**, so we do not use it (we do not take data from a viewer's internal services).
+
+Instead `pipeline/fire-common.mjs` marks a detection **likely industrial** when it sits close to a site the site already shows from **Global Energy Monitor** (CC BY 4.0, credited in those layers):
+
+| Site (operating only) | File | Distance |
+|---|---|---|
+| Steel, cement and chemical plants (exact place only) | `industry.json` | 1.5 km |
+| Coal, gas and biomass power plants | `powerplants.json` | 1.5 km |
+| Coal mines (exact place only) | `coal.json` | 3 km |
+| Onshore oil and gas fields (not approximate) | `oil-gas.json` | 3 km |
+
+On 29 Dec 2026 this marked 581 of 3,184 detections (most at coal mines, steel and cement plants; 501 of the 827 night detections). Grey on the map, said in the card ("next to … (coal mine, Global Energy Monitor)"), and left out of the "Fires today" ranking and the history charts' orange bars. It is a hint, not a fact: a real fire can burn next to a plant, and plants missing from GEM (refineries, brick kilns) are not marked.
+
+## Daily history (fires-history.json)
+
+Each run also adds its counts to `fires-history.json`: detections per state per day (IST), `[all, likely industrial]`, and `done` once a run's 48-hour window covered the whole day. Kept 800 days (two stubble seasons). It lives on the `data` branch like `fires.json`. `pipeline/fires-backfill.mjs` fills past days once by hand from the same FIRMS area API (`/DAY_RANGE/DATE`, standard "SP" data where FIRMS has it, else NRT; same satellites, same district map, MODIS rows kept only for Aqua). Same terms and credit as above.
+
+## Forest Survey of India (FSI) fire alerts (checked 29 Dec 2026)
+
+FSI's alerts (fsiforestfire.gov.in) are sent by email and SMS to registered forest staff and are built on the same NASA satellite detections, processed by NRSC. The site is a login portal with **no public feed or API** and no reuse terms we could find, so live FSI alerts are **not used**. FSI's **yearly state counts** of forest fires (2019-20 onwards) are published on data.gov.in under the Government Open Data License – India; they could be added to state pages (not done yet: needs a download, with the user's OK).

@@ -25,10 +25,10 @@
 
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
+import { acqTime, bbox, confidence, districtOf, istDay, loadSites, mergeHistory, parseCsv, readHistory, shapes, siteFinder, writeHistory } from './fire-common.mjs';
 
 const API = 'https://firms.modaps.eosdis.nasa.gov/api/area/csv';
 const ROOT = new URL('..', import.meta.url);
-const DISTRICTS = new URL('web/public/data/india-districts.json', ROOT);
 const SOURCES = [
   { id: 'VIIRS_NOAA20_NRT', sat: 'NOAA-20', inst: 'VIIRS' },
   { id: 'VIIRS_NOAA21_NRT', sat: 'NOAA-21', inst: 'VIIRS' },
@@ -58,107 +58,26 @@ if (!offline && !KEY) {
   process.exit(1);
 }
 
-// ---------- districts: decode the TopoJSON once, then point-in-polygon ----------
-
-const dist = JSON.parse(readFileSync(DISTRICTS, 'utf8'));
-const topo = dist.topo;
-const [sx, sy] = topo.transform.scale;
-const [tx, ty] = topo.transform.translate;
-const arcs = topo.arcs.map((arc) => {
-  let x = 0;
-  let y = 0;
-  return arc.map(([dx, dy]) => {
-    x += dx;
-    y += dy;
-    return [x * sx + tx, y * sy + ty];
-  });
-});
-const arcPoints = (i) => (i >= 0 ? arcs[i] : arcs[~i].slice().reverse());
-const ring = (ids) => ids.flatMap((i, k) => (k ? arcPoints(i).slice(1) : arcPoints(i)));
-
-const shapes = topo.objects.districts.geometries.map((g, i) => {
-  const polys = g.type === 'Polygon' ? [g.arcs] : g.type === 'MultiPolygon' ? g.arcs : [];
-  const rings = polys.flatMap((p) => p.map(ring));
-  let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
-  for (const r of rings) for (const [x, y] of r) {
-    if (x < x0) x0 = x;
-    if (x > x1) x1 = x;
-    if (y < y0) y0 = y;
-    if (y > y1) y1 = y;
-  }
-  const [name, st] = dist.labels[i];
-  return { i, name, st, rings, box: [x0, y0, x1, y1] };
-});
-
-const bbox = topo.bbox.map((v, k) => (k < 2 ? Math.floor(v * 10) / 10 : Math.ceil(v * 10) / 10));
-
-function inRings(rings, x, y) {
-  let inside = false; // even-odd over all rings, so holes work
-  for (const r of rings) {
-    for (let a = 0, b = r.length - 1; a < r.length; b = a++) {
-      const [xa, ya] = r[a];
-      const [xb, yb] = r[b];
-      if (ya > y !== yb > y && x < ((xb - xa) * (y - ya)) / (yb - ya) + xa) inside = !inside;
-    }
-  }
-  return inside;
-}
-
-function districtOf(lon, lat) {
-  for (const s of shapes) {
-    const [x0, y0, x1, y1] = s.box;
-    if (lon < x0 || lon > x1 || lat < y0 || lat > y1) continue;
-    if (inRings(s.rings, lon, lat)) return s;
-  }
-  return null;
-}
-
-// ---------- reading FIRMS CSV ----------
-
-function parseCsv(text) {
-  const lines = text.trim().split(/\r?\n/);
-  const head = lines.shift()?.split(',').map((h) => h.trim()) ?? [];
-  if (!head.includes('latitude') || !head.includes('acq_time')) {
-    // FIRMS answers errors as plain text (e.g. "Invalid MAP_KEY."); never echo the key.
-    throw new Error(`not a FIRMS CSV: ${text.slice(0, 80).replaceAll(KEY ?? '\u0000', '***')}`);
-  }
-  return lines.filter(Boolean).map((l) => {
-    const cells = l.split(',');
-    return Object.fromEntries(head.map((h, k) => [h, cells[k]?.trim() ?? '']));
-  });
-}
+// ---------- reading FIRMS ----------
 
 async function readSource(src) {
   if (offline) {
     const file = join(offline, `${src.id}.csv`);
     if (!existsSync(file)) throw new Error(`missing ${file}`);
-    return parseCsv(readFileSync(file, 'utf8'));
+    return parseCsv(readFileSync(file, 'utf8'), KEY);
   }
   const url = `${API}/${encodeURIComponent(KEY)}/${src.id}/${bbox.join(',')}/${DAYS}`;
   const res = await fetch(url, { headers: { 'User-Agent': USER_AGENT } });
   const text = await res.text();
   if (!res.ok) throw new Error(`FIRMS answered ${res.status}`);
-  return parseCsv(text);
-}
-
-/** "2026-12-28" + "0745" (UTC) → ms */
-function acqTime(date, hhmm) {
-  const t = hhmm.padStart(4, '0');
-  return Date.parse(`${date}T${t.slice(0, 2)}:${t.slice(2)}:00Z`);
-}
-
-/** VIIRS gives l / n / h; MODIS gives 0–100 (%). Kept as given. */
-function confidence(v) {
-  const s = v.toLowerCase();
-  if (s === 'l' || s === 'low') return 'l';
-  if (s === 'n' || s === 'nominal') return 'n';
-  if (s === 'h' || s === 'high') return 'h';
-  const n = Number(v);
-  return Number.isFinite(n) ? Math.round(n) : null;
+  return parseCsv(text, KEY);
 }
 
 // ---------- run ----------
 
+const sites = loadSites();
+const siteNear = siteFinder(sites);
+const usedSites = new Map(); // site index → index in the output list
 const points = [];
 const failed = [];
 let outside = 0;
@@ -197,6 +116,7 @@ for (const [si, src] of SOURCES.entries()) {
       frp: Number.isFinite(frp) ? Math.round(frp * 10) / 10 : null,
       night: (r.daynight ?? '').toUpperCase() === 'N',
       d: d.i,
+      site: siteNear(lat, lon),
     });
     kept++;
   }
@@ -222,6 +142,12 @@ points.sort((a, b) => b.t - a.t);
 const shown = points.slice(0, MAX_POINTS);
 const base = shown.length ? Math.min(...shown.map((p) => p.t)) : now;
 
+function siteIndex(i) {
+  if (i < 0) return -1;
+  if (!usedSites.has(i)) usedSites.set(i, usedSites.size);
+  return usedSites.get(i);
+}
+
 const iso = (ms) => new Date(ms).toISOString().replace(/\.\d{3}Z$/, 'Z');
 const out = {
   sample,
@@ -230,24 +156,45 @@ const out = {
   source: { name: 'NASA FIRMS', url: 'https://firms.modaps.eosdis.nasa.gov/map/', terms: 'https://www.earthdata.nasa.gov/data/tools/firms/faq' },
   credit:
     "NASA FIRMS. We acknowledge the use of data and/or imagery from NASA's Land, Atmosphere Near real-time Capability for Earth observations (LANCE) (https://earthdata.nasa.gov/lance), part of NASA's Earth Science Data and Information System (ESDIS).",
+  // Points next to a known industrial site carry its index in `sites` (see fire-common.mjs).
+  sites: [],
   satellites: SOURCES.map((s) => ({ id: s.id, satellite: s.sat, instrument: s.inst, ok: !failed.includes(s.id) })),
   total: points.length,
   truncated: points.length > shown.length,
   // Each point: [lat, lon, minutes after timeBase, satellite index, confidence (l/n/h or %), FRP MW or null, 1 = night, district index]
   timeBase: iso(base),
-  columns: ['lat', 'lon', 'min', 'sat', 'conf', 'frp', 'night', 'district'],
-  points: shown.map((p) => [p.lat, p.lon, Math.round((p.t - base) / 60000), p.s, p.c, p.frp, p.night ? 1 : 0, p.d]),
+  columns: ['lat', 'lon', 'min', 'sat', 'conf', 'frp', 'night', 'district', 'site'],
+  points: shown.map((p) => [p.lat, p.lon, Math.round((p.t - base) / 60000), p.s, p.c, p.frp, p.night ? 1 : 0, p.d, siteIndex(p.site)]),
   // Each district: [state code, district name, district index, detections, highest FRP, latest detection]
   districts: [...byDistrict.entries()]
     .sort((a, b) => b[1].n - a[1].n)
     .map(([i, c]) => [shapes[i].st, shapes[i].name, i, c.n, c.frp, iso(c.last)]),
 };
 
+// Each site: [name, kind, state code]; kinds: steel, cement, chem, coal, gas, bio (power plants), mine, oilgas.
+out.sites = [...usedSites.keys()].map((i) => [sites[i].name, sites[i].kind, sites[i].st]);
+
+// Daily counts per state (fires-history.json), from every detection of this run, not only those written.
+const failedAll = failed.length > 0;
+if (!failedAll || sample) {
+  const hist = mergeHistory(
+    readHistory(),
+    points.map((p) => ({ t: p.t, st: shapes[p.d].st, ind: p.site >= 0 })),
+    now - 48 * 3600_000,
+    now,
+  );
+  if (!offline || sample) writeHistory(hist, out.generatedAt, out.credit, sample);
+  const today = hist.days[istDay(now)];
+  console.log(`History: ${Object.keys(hist.days).length} days; today so far ${Object.values(today?.st ?? {}).reduce((s, c) => s + c[0], 0)} detections.`);
+} else {
+  console.log('History not updated: a satellite source failed, so day counts would be short.');
+}
+
 // One point per line keeps the file readable and the diffs small.
 const text = JSON.stringify(out, null, 1)
   .replace(/\[\n\s+([^\[\]{}]*?)\n\s+\]/g, (_, inner) => `[${inner.replace(/,\n\s+/g, ',')}]`);
 writeFileSync(outFile, text + '\n');
 console.log(
-  `${points.length} detections in India (${shown.length} written), ${byDistrict.size} districts; ${outside} outside India, ${old} older than 48 h.` +
+  `${points.length} detections in India (${shown.length} written), ${byDistrict.size} districts, ${points.filter((p) => p.site >= 0).length} next to industrial sites (${sites.length} sites known); ${outside} outside India, ${old} older than 48 h.` +
     (failed.length ? ` Failed: ${failed.join(', ')}.` : ''),
 );
