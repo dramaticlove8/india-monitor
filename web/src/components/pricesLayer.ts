@@ -335,9 +335,22 @@ export function createPricesLayer(o: {
       let at: { dx: number; dy: number; left: boolean; small: boolean } | null = null;
       if (on) {
         const [sx, sy] = p.toScreen(m.x, m.y);
-        const tryAt = (w: number, small: boolean) => {
+        const tryAt = (w: number, small: boolean, far = false) => {
           // [gap from the city to the tag's point, centre line from the city, tag runs left?]
-          const spots: [number, number, boolean][] = [
+          // far: a metro whose close spots are all taken (often by its own news dots) tries a
+          // little further out, the tag still pointing at the city.
+          const spots: [number, number, boolean][] = far ? [
+            [16, 0, false],
+            [-16, 0, true],
+            [14, h * 2 + 6, false],
+            [-14, h * 2 + 6, true],
+            [14, -(h * 2 + 6), false],
+            [-14, -(h * 2 + 6), true],
+            [26, 0, false],
+            [-26, 0, true],
+            [-2, h + 16, false],
+            [2, -(h + 16), true],
+          ] : [
             [6, 0, false], // right of the city
             [6, h * 2 + 3, false], // below right
             [-6, 0, true], // left of the city
@@ -362,6 +375,8 @@ export function createPricesLayer(o: {
         };
         // Cities with vegetable prices only have no full tag (m.w is 0).
         at = (m.w ? tryAt(m.w, false) : null) ?? tryAt(SMALL_W, true);
+        // Metros (the cities with fuel prices) also try a little further out before giving up.
+        if (!at && m.w) at = tryAt(m.w, false, true) ?? tryAt(SMALL_W, true, true);
       }
       if (!at) {
         m.el.setAttribute('display', 'none');
