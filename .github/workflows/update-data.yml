@@ -17,7 +17,8 @@
 #     (Open-Meteo Marine, one request for all ports) and recent ship visits (Global Fishing Watch,
 #     needs the GFW_TOKEN secret) every 3 hours. Terms: docs/ports-sources.md
 #   - Forest and farm fires (NASA FIRMS satellite detections, plus fires-history.json daily counts): on every run (3 requests;
-#     FIRMS allows 5000 per 10 minutes). Needs the FIRMS_MAP_KEY secret. Terms: docs/fire-sources.md
+#     FIRMS allows 5000 per 10 minutes), plus one Open-Meteo request for Delhi PM2.5 and fires-hot.json (always-hot
+#     spots, kept on the data branch). Needs the FIRMS_MAP_KEY secret. Terms: docs/fire-sources.md
 #   - Government updates (state press release lists: Tripura, Meghalaya): every 3 hours
 #     (one page per source). Tripura refuses servers outside India, so its rows can also come from
 #     the government-data branch (written by the owner's computer). Terms: docs/government-sources.md
@@ -166,6 +167,11 @@ jobs:
           if git show FETCH_HEAD:fires-history.json > /tmp/fires-history.json 2>/dev/null; then
             cp /tmp/fires-history.json web/public/data/fires-history.json
             echo "Restored fires-history.json from the data branch"
+          fi
+          # fires-hot.json: always-hot spots (not served to visitors); until the data branch has one, the seed in main is used.
+          if git show FETCH_HEAD:fires-hot.json > /tmp/fires-hot.json 2>/dev/null; then
+            cp /tmp/fires-hot.json pipeline/data/fires-hot.json
+            echo "Restored fires-hot.json from the data branch"
           fi
 
       # Fuel and food prices: start from the last saved file, so the 6-hour gap is kept
@@ -384,6 +390,7 @@ jobs:
           cp web/public/data/earthquakes.json "$tmp/"
           cp web/public/data/fires.json "$tmp/" # fires layer
           cp web/public/data/fires-history.json "$tmp/" 2>/dev/null || true # fires layer: daily history
+          cp pipeline/data/fires-hot.json "$tmp/" 2>/dev/null || true # fires layer: always-hot spots
           cp web/public/data/port-alerts.json web/public/data/port-sea.json "$tmp/" 2>/dev/null || true # ports layer
           cp web/public/data/port-visits.json "$tmp/" 2>/dev/null || true # ports layer
           cp web/public/data/government.json "$tmp/" 2>/dev/null || true # government updates layer
@@ -406,6 +413,7 @@ jobs:
           git add earthquakes.json
           git add fires.json # fires layer
           if [ -f fires-history.json ]; then git add fires-history.json; fi # fires layer: daily history
+          if [ -f fires-hot.json ]; then git add fires-hot.json; fi # fires layer: always-hot spots
           for f in port-alerts.json port-sea.json port-visits.json; do if [ -f $f ]; then git add $f; fi; done # ports layer
           if [ -f government.json ]; then git add government.json; fi # government updates layer
           if [ -f prices.json ]; then git add prices.json; fi # prices layer

@@ -228,6 +228,33 @@ export function readHistory() {
   return readJson('fires-history.json') ?? { days: {} };
 }
 
+// pipeline/data/fires-history-fill.json: days the live history (on the data branch) is missing,
+// filled by hand later (fires-backfill.mjs --fill), and Delhi's PM2.5 before the live job had it.
+// The live job copies an entry from here only where its own history has none.
+const FILL = new URL('pipeline/data/fires-history-fill.json', ROOT);
+export function readFill() {
+  const f = existsSync(FILL) ? JSON.parse(readFileSync(FILL, 'utf8')) : {};
+  return { ...f, days: f.days ?? {}, delhiPm25: f.delhiPm25 ?? {} };
+}
+export function writeFill(fill, generatedAt) {
+  const out = {
+    _note: 'Entries for fires-history.json that the live history is missing: days NASA had no data for at the first fill (fires-backfill.mjs --fill), and Delhi PM2.5 daily means since Sep 2025 (CAMS via Open-Meteo, CC BY 4.0). The live job copies an entry only where its own history has none.',
+    generatedAt,
+    days: fill.days,
+    delhiPm25: fill.delhiPm25,
+  };
+  writeFileSync(FILL, JSON.stringify(out).replace(/("\d{4}-\d{2}-\d{2}":)/g, '\n$1') + '\n');
+}
+export function applyFill(hist) {
+  const fill = readFill();
+  const oldest = Object.keys(hist.days).sort()[0] ?? '';
+  let n = 0;
+  for (const [d, v] of Object.entries(fill.days)) if (!hist.days[d] && d >= oldest) { hist.days[d] = v; n++; }
+  hist.delhiPm25 ??= {};
+  for (const [d, v] of Object.entries(fill.delhiPm25)) if (hist.delhiPm25[d] == null) { hist.delhiPm25[d] = v; n++; }
+  return n;
+}
+
 /**
  * Puts counts from detections into the history. `from`..`to` is the time the detections
  * cover: days fully inside are done; the day `to` falls in is partial (unless at its end).
@@ -254,6 +281,10 @@ export function mergeHistory(hist, dets, from, to) {
   }
   const keep = Object.keys(hist.days).sort().slice(-KEEP_DAYS);
   hist.days = Object.fromEntries(keep.map((k) => [k, hist.days[k]]));
+  if (hist.delhiPm25) {
+    const k2 = Object.keys(hist.delhiPm25).sort().slice(-KEEP_DAYS);
+    hist.delhiPm25 = Object.fromEntries(k2.map((k) => [k, hist.delhiPm25[k]]));
+  }
   return hist;
 }
 
@@ -263,8 +294,82 @@ export function writeHistory(hist, generatedAt, credit, sample = false) {
     sample,
     generatedAt,
     credit,
+    // Delhi PM2.5, daily mean (IST) in µg/m³: CAMS global model estimate for the 0.4° square over
+    // central Delhi, via Open-Meteo (CC BY 4.0). A model estimate, not a measurement.
+    delhiPm25Source: { name: 'Open-Meteo Air Quality API (CAMS global)', url: 'https://open-meteo.com/', licence: 'CC BY 4.0' },
+    delhiPm25: hist.delhiPm25 ?? {},
     days: hist.days,
   };
   const text = JSON.stringify(out).replace(/("\d{4}-\d{2}-\d{2}":)/g, '\n$1');
   writeFileSync(DATA('fires-history.json'), text + '\n');
+}
+
+// ---------- always-hot spots (pipeline/data/fires-hot.json) ----------
+//
+// Our own version of NASA's experimental "static thermal anomalies" mask, which has no download.
+// For every square of 0.01° (about 1.1 km) we keep the IST nights, in the last HOT_KEEP days, on
+// which a satellite saw heat there at night. Crop burning happens by day and moves from field to
+// field; a forest fire burns for days, not months. Heat seen at the same spot on many nights,
+// spread over the months, is almost always a furnace, kiln, flare or plant missing from our
+// site lists. A detection is "always hot" when its square and the 8 around it together had heat
+// on at least HOT_NIGHTS nights, in at least HOT_BLOCKS of the three 30-day blocks.
+// The file is not served to visitors; it lives on the data branch (seeded once from main).
+
+const HOT_FILE = new URL('pipeline/data/fires-hot.json', ROOT);
+export const HOT_KEEP = 90;
+export const HOT_NIGHTS = 10;
+export const HOT_BLOCKS = 3;
+export const istNight = (ms) => Math.floor((ms + IST - 12 * 3600_000) / DAY); // a night belongs to the evening it starts on
+const cellKey = (lat, lon) => `${Math.round(lat * 100)},${Math.round(lon * 100)}`;
+
+export function readHot() {
+  if (!existsSync(HOT_FILE)) return { cells: {} };
+  try {
+    return JSON.parse(readFileSync(HOT_FILE, 'utf8'));
+  } catch {
+    return { cells: {} };
+  }
+}
+
+/** Adds night detections ({ lat, lon, t, night }) and drops nights older than HOT_KEEP before `now`. */
+export function addHot(hot, dets, now) {
+  const oldest = istNight(now) - HOT_KEEP + 1;
+  for (const d of dets) {
+    if (!d.night) continue;
+    const n = istNight(d.t);
+    if (n < oldest) continue;
+    const k = cellKey(d.lat, d.lon);
+    const list = (hot.cells[k] ??= []);
+    if (!list.includes(n)) list.push(n);
+  }
+  for (const [k, list] of Object.entries(hot.cells)) {
+    const kept = list.filter((n) => n >= oldest).sort((a, b) => a - b);
+    if (kept.length) hot.cells[k] = kept;
+    else delete hot.cells[k];
+  }
+  return hot;
+}
+
+/** (lat, lon) → nights hot in the 3×3 block if it passes the rule, else 0. */
+export function hotFinder(hot, now) {
+  const last = istNight(now);
+  return (lat, lon) => {
+    const y = Math.round(lat * 100);
+    const x = Math.round(lon * 100);
+    const nights = new Set();
+    for (let dy = -1; dy <= 1; dy++) for (let dx = -1; dx <= 1; dx++) for (const n of hot.cells[`${y + dy},${x + dx}`] ?? []) nights.add(n);
+    if (nights.size < HOT_NIGHTS) return 0;
+    const blocks = new Set([...nights].map((n) => Math.min(2, Math.floor((last - n) / 30))));
+    return blocks.size >= HOT_BLOCKS ? nights.size : 0;
+  };
+}
+
+export function writeHot(hot, generatedAt, firstNight) {
+  const out = {
+    _note: 'Always-hot spots: for each 0.01° square (key: round(lat*100),round(lon*100)), the IST nights (days since 1970-01-01, a night counted on the evening it starts) on which NASA FIRMS saw heat there at night, last 90 nights. Read only by pipeline/fires.mjs.',
+    generatedAt,
+    firstNight: hot.firstNight ?? firstNight,
+    cells: hot.cells,
+  };
+  writeFileSync(HOT_FILE, JSON.stringify(out).replace(/("-?\d+,-?\d+":)/g, '\n$1') + '\n');
 }

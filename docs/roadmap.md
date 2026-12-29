@@ -237,6 +237,8 @@ Follows the build plan in the project draft. Tick items as they are done.
   - [x] Refineries and kilns from OpenStreetMap count as likely industrial (30 Dec 2026)
   - [x] "Big fire" status-bar line: 30+ strong VIIRS detections in about 10 km in 24 h, set from busy past days (30 Dec 2026)
   - [x] "See on the map" from a state page zooms to that state (30 Dec 2026)
+  - [x] Always-hot spots from our own 90-night grid (seeded 29 Dec 2026), spring fire-season chart, Delhi PM2.5 (CAMS) under the stubble chart, fires in search, 5 Nov refilled (29 Dec 2026)
+  - [ ] Refill 31 Oct – 4 Nov 2026 once NASA has MODIS data again (`fires-backfill.mjs --fill --from 2026-10-30 --to 2026-11-05`)
   - [ ] More brick kilns: OSM has about 2,850, far from all; a credible open kiln map would help
 - [x] Business news layer (reads `stories.json`; topic economy/business; done 28 Dec 2026)
   - [x] Tiles with counts on states, "Across India" list under the map, tap card with each headline and its source link

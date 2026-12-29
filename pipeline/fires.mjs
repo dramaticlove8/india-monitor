@@ -25,7 +25,7 @@
 
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { acqTime, bbox, confidence, districtOf, istDay, loadSites, mergeHistory, parkFinder, parseCsv, readHistory, shapes, siteFinder, writeHistory } from './fire-common.mjs';
+import { acqTime, addHot, applyFill, bbox, confidence, districtOf, hotFinder, istDay, istNight, loadSites, mergeHistory, parkFinder, parseCsv, readHistory, readHot, shapes, siteFinder, writeHistory, writeHot } from './fire-common.mjs';
 
 const API = 'https://firms.modaps.eosdis.nasa.gov/api/area/csv';
 const ROOT = new URL('..', import.meta.url);
@@ -110,7 +110,8 @@ for (const [si, src] of SOURCES.entries()) {
       continue;
     }
     const site = siteNear(lat, lon);
-    histDets.push({ t, st: d.st, ind: site >= 0 }); // every detection of the fetch counts in the history
+    const night = (r.daynight ?? '').toUpperCase() === 'N';
+    histDets.push({ t, st: d.st, ind: site >= 0, lat, lon, night }); // every detection of the fetch counts in the history
     if (now - t > KEEP_MS) {
       old++;
       continue;
@@ -123,7 +124,7 @@ for (const [si, src] of SOURCES.entries()) {
       s: si,
       c: confidence(r.confidence ?? ''),
       frp: Number.isFinite(frp) ? Math.round(frp * 10) / 10 : null,
-      night: (r.daynight ?? '').toUpperCase() === 'N',
+      night,
       d: d.i,
       site,
       park: parkAt.find(lat, lon),
@@ -137,6 +138,14 @@ if (failed.length === SOURCES.length) {
   console.error('No source could be read; fires.json left unchanged.');
   process.exit(1);
 }
+
+// Always-hot spots (fire-common.mjs): add this fetch's night detections to the grid, then mark
+// detections at spots hot on many nights over the months as likely industrial too.
+const hot = addHot(readHot(), histDets, now);
+const hotAt = hotFinder(hot, now);
+for (const p of points) p.hot = p.site < 0 ? hotAt(p.lat, p.lon) : 0;
+for (const h of histDets) if (!h.ind && hotAt(h.lat, h.lon)) h.ind = true;
+if (!offline || sample) writeHot(hot, new Date(now).toISOString().replace(/\.\d{3}Z$/, 'Z'), istNight(now));
 
 // Counts per district cover every point, even when the list below is cut.
 const byDistrict = new Map();
@@ -182,8 +191,9 @@ const out = {
   truncated: points.length > shown.length,
   // Each point: [lat, lon, minutes after timeBase, satellite index, confidence (l/n/h or %), FRP MW or null, 1 = night, district index]
   timeBase: iso(base),
-  columns: ['lat', 'lon', 'min', 'sat', 'conf', 'frp', 'night', 'district', 'site', 'park', 'inPark'],
-  points: shown.map((p) => [p.lat, p.lon, Math.round((p.t - base) / 60000), p.s, p.c, p.frp, p.night ? 1 : 0, p.d, siteIndex(p.site), parkIndex(p.park), p.park?.inside ? 1 : 0]),
+  // hot: nights (of the last 90) heat was seen within about 1 km, when that marks an always-hot spot; else 0
+  columns: ['lat', 'lon', 'min', 'sat', 'conf', 'frp', 'night', 'district', 'site', 'park', 'inPark', 'hot'],
+  points: shown.map((p) => [p.lat, p.lon, Math.round((p.t - base) / 60000), p.s, p.c, p.frp, p.night ? 1 : 0, p.d, siteIndex(p.site), parkIndex(p.park), p.park?.inside ? 1 : 0, p.hot]),
   // Each district: [state code, district name, district index, detections, highest FRP, latest detection]
   districts: [...byDistrict.entries()]
     .sort((a, b) => b[1].n - a[1].n)
@@ -200,8 +210,12 @@ out.parks = [...usedParks.keys()].map((i) => [parkAt.parks[i].name, parkAt.parks
 const fetchFrom = Date.parse(`${new Date(now - (DAYS - 1) * 86400_000).toISOString().slice(0, 10)}T00:00:00Z`);
 const failedAll = failed.length > 0;
 if (!failedAll || sample) {
+  const before = readHistory();
+  const filled = applyFill(before); // days and Delhi PM2.5 filled by hand that the live history lacks
+  if (filled) console.log(`History: ${filled} entries copied from pipeline/data/fires-history-fill.json.`);
+  if (!offline) await addDelhiPm25(before);
   const hist = mergeHistory(
-    readHistory(),
+    before,
     histDets,
     fetchFrom,
     now,
@@ -213,11 +227,37 @@ if (!failedAll || sample) {
   console.log('History not updated: a satellite source failed, so day counts would be short.');
 }
 
+// Delhi PM2.5 (daily mean, IST) for the stubble-season chart: CAMS global model estimate for the
+// square over central Delhi, from the Open-Meteo Air Quality API (free for non-profit sites,
+// CC BY 4.0; terms in docs/air-quality-sources.md). One small request; whole past days only.
+async function addDelhiPm25(hist) {
+  try {
+    const url = 'https://air-quality-api.open-meteo.com/v1/air-quality?latitude=28.6139&longitude=77.2090&hourly=pm2_5&timezone=Asia%2FKolkata&past_days=3&forecast_days=1';
+    const res = await fetch(url, { headers: { 'User-Agent': USER_AGENT } });
+    if (!res.ok) throw new Error(`Open-Meteo answered ${res.status}`);
+    const h = (await res.json()).hourly;
+    const by = {};
+    h.time.forEach((t, i) => (by[t.slice(0, 10)] ??= []).push(h.pm2_5[i]));
+    const today = istDay(now);
+    hist.delhiPm25 ??= {};
+    let n = 0;
+    for (const [d, v] of Object.entries(by)) {
+      const ok = v.filter((x) => typeof x === 'number');
+      if (d >= today || ok.length < 24) continue;
+      hist.delhiPm25[d] = Math.round((ok.reduce((a, b) => a + b, 0) / ok.length) * 10) / 10;
+      n++;
+    }
+    console.log(`Delhi PM2.5: ${n} whole days from Open-Meteo.`);
+  } catch (e) {
+    console.log(`Delhi PM2.5 not updated: ${e.message}`);
+  }
+}
+
 // One point per line keeps the file readable and the diffs small.
 const text = JSON.stringify(out, null, 1)
   .replace(/\[\n\s+([^\[\]{}]*?)\n\s+\]/g, (_, inner) => `[${inner.replace(/,\n\s+/g, ',')}]`);
 writeFileSync(outFile, text + '\n');
 console.log(
-  `${points.length} detections in India (${shown.length} written), ${byDistrict.size} districts, ${points.filter((p) => p.site >= 0).length} next to industrial sites (${sites.length} sites known), ${points.filter((p) => p.park?.inside).length} inside parks; ${outside} outside India, ${old} older than 48 h.` +
+  `${points.length} detections in India (${shown.length} written), ${byDistrict.size} districts, ${points.filter((p) => p.site >= 0).length} next to industrial sites (${sites.length} sites known), ${points.filter((p) => p.park?.inside).length} inside parks, ${points.filter((p) => p.hot).length} at always-hot spots (${Object.keys(hot.cells).length} squares known); ${outside} outside India, ${old} older than 48 h.` +
     (failed.length ? ` Failed: ${failed.join(', ')}.` : ''),
 );

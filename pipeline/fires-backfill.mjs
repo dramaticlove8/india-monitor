@@ -2,6 +2,14 @@
 // days, from NASA FIRMS, so the history charts do not have to wait months. Run by hand:
 //
 //   node pipeline/fires-backfill.mjs --from 2025-09-01 [--to 2026-12-27]
+//   node pipeline/fires-backfill.mjs --fill --from 2026-10-30 --to 2026-11-05
+//   node pipeline/fires-backfill.mjs --hot
+//
+// --fill writes the days it covers to pipeline/data/fires-history-fill.json instead; the live job
+// copies from it any day its own history (on the data branch) is missing, e.g. days NASA had no
+// data for at the first fill.
+// --hot seeds pipeline/data/fires-hot.json (always-hot spots, see fire-common.mjs) from the night
+// detections of the last 90 days, and leaves the history alone. --from defaults to 90 days ago.
 //
 // (needs FIRMS_MAP_KEY in your own terminal; never written to a file or printed)
 //
@@ -15,7 +23,7 @@
 // Terms: as pipeline/fires.mjs (docs/fire-sources.md). Days already counted by the live job
 // are rewritten only if this run covers them fully.
 
-import { acqTime, districtOf, loadSites, mergeHistory, parseCsv, readHistory, siteFinder, writeHistory } from './fire-common.mjs';
+import { acqTime, addHot, districtOf, HOT_KEEP, istNight, loadSites, mergeHistory, parseCsv, readFill, readHistory, siteFinder, writeFill, writeHistory, writeHot } from './fire-common.mjs';
 import { bbox } from './fire-common.mjs';
 
 const API = 'https://firms.modaps.eosdis.nasa.gov/api';
@@ -35,10 +43,12 @@ const opt = (n) => {
 };
 const DAY = 86400_000;
 const day = (ms) => new Date(ms).toISOString().slice(0, 10);
-const from = opt('--from');
+const hotMode = args.includes('--hot');
+const fillMode = args.includes('--fill');
+const from = opt('--from') ?? (hotMode ? day(Date.now() - (HOT_KEEP + 1) * DAY) : undefined);
 const to = opt('--to') ?? day(Date.now() - 2 * DAY);
 if (!/^\d{4}-\d{2}-\d{2}$/.test(from ?? '') || !/^\d{4}-\d{2}-\d{2}$/.test(to)) {
-  console.error('Usage: node pipeline/fires-backfill.mjs --from YYYY-MM-DD [--to YYYY-MM-DD]');
+  console.error('Usage: node pipeline/fires-backfill.mjs [--fill] --from YYYY-MM-DD [--to YYYY-MM-DD]   or   --hot');
   process.exit(1);
 }
 const KEY = process.env.FIRMS_MAP_KEY?.trim();
@@ -104,7 +114,7 @@ for (let t = start; t < end; t += 5 * DAY) {
       if (!Number.isFinite(lat) || !Number.isFinite(lon) || !Number.isFinite(at)) continue;
       const dist = districtOf(lon, lat);
       if (!dist) continue;
-      dets.push({ t: at, st: dist.st, ind: siteNear(lat, lon) >= 0 });
+      dets.push({ t: at, st: dist.st, ind: siteNear(lat, lon) >= 0, lat, lon, night: (r.daynight ?? '').toUpperCase() === 'N' });
       kept++;
     }
     console.log(`${d0}..${d1} ${id}: ${rows.length} rows, ${kept} in India`);
@@ -113,6 +123,25 @@ for (let t = start; t < end; t += 5 * DAY) {
 }
 
 if (gaps) console.log(`${gaps} chunk(s) missing: those days will be counted short or empty.`);
+const stamp = new Date().toISOString().replace(/\.\d{3}Z$/, 'Z');
+if (hotMode) {
+  // A fresh grid from these nights only (the live job adds to it from then on).
+  const hot = addHot({ cells: {} }, dets, end);
+  writeHot(hot, stamp, istNight(start));
+  console.log(`fires-hot.json: ${Object.keys(hot.cells).length} squares from ${dets.filter((d) => d.night).length} night detections, ${from} to ${to}.`);
+  process.exit(0);
+}
+if (fillMode) {
+  const hist = mergeHistory({ days: {} }, dets, start, end);
+  for (const d of skip) delete hist.days[d];
+  for (const [d, v] of Object.entries(hist.days)) if (!v.done) delete hist.days[d];
+  const file = new URL('../pipeline/data/fires-history-fill.json', import.meta.url);
+  const fill = readFill(); // keeps what is already there (other days, Delhi PM2.5)
+  Object.assign(fill.days, hist.days);
+  writeFill(fill, stamp);
+  console.log(`fires-history-fill.json: ${Object.keys(hist.days).length} whole days (${Object.keys(hist.days).join(', ') || 'none'}).`);
+  process.exit(0);
+}
 const before = readHistory();
 const kept = Object.fromEntries([...skip].map((d) => [d, before.days[d]]));
 const hist = mergeHistory(before, dets, start, end);

@@ -5,14 +5,17 @@
 
 import type { Lang } from '../data/types';
 import { esc, formatTime } from '../lib/html';
-import { t } from '../lib/i18n';
-import { HOUR, STRENGTH_KEY, ago, link, loadFires, parkName, stateName, strength, type FiresData } from './firesLayer';
+import { t, type StringKey } from '../lib/i18n';
+import { HOUR, STRENGTH_KEY, ago, isIndRow, link, loadFires, parkName, stateName, strength, type FiresData } from './firesLayer';
 
 interface FiresHistory {
   sample?: boolean;
   generatedAt: string;
   /** "2026-12-29" (IST) → done = whole day covered; st = state code → [all, likely industrial] */
   days: Record<string, { done: boolean; st: Record<string, [number, number]> }>;
+  /** Delhi PM2.5, daily mean (IST) in µg/m³: CAMS model estimate via Open-Meteo. Older files: none. */
+  delhiPm25?: Record<string, number>;
+  delhiPm25Source?: { name: string; url: string; licence: string };
 }
 
 let historyPromise: Promise<FiresHistory | null> | null = null;
@@ -63,9 +66,22 @@ const addDays = (day: string, n: number) => new Date(Date.parse(`${day}T00:00:00
 const shortDate = (day: string) =>
   new Date(`${day}T00:00:00Z`).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', timeZone: 'UTC' });
 
+interface SeasonCfg {
+  from: string;
+  to: string;
+  states: string[];
+  title: StringKey;
+  note: StringKey;
+  /** the stubble season: link to air quality, and Delhi's PM2.5 under the chart on Delhi's page */
+  stubble?: boolean;
+}
 /** Farm-fire season in Punjab and Haryana: paddy stubble is burnt from late September to November. */
-const SEASON = { from: '09-15', to: '11-30', states: ['PB', 'HR'] };
+const SEASON: SeasonCfg = { from: '09-15', to: '11-30', states: ['PB', 'HR'], title: 'fiSeasonTitle', note: 'fiSeasonNote', stubble: true };
 const SEASON_PAGES = new Set(['PB', 'HR', 'DL', 'CH']);
+/** Spring fire season (February–June): forest fires, and wheat-stubble burning in the north. One state. */
+const spring = (code: string): SeasonCfg => ({ from: '02-01', to: '06-30', states: [code], title: 'fiSpringTitle', note: 'fiSpringNote' });
+/** A state gets the spring chart when its last spring had at least this many open fires (not likely industrial). */
+const SPRING_MIN = 300;
 
 // ---------- counting ----------
 
@@ -92,7 +108,7 @@ function countFires(d: FiresData) {
   for (const p of d.points) {
     const at = base + p[2] * 60_000;
     if (at <= end - 48 * HOUR) continue;
-    const ind = (p[8] ?? -1) >= 0;
+    const ind = isIndRow(p);
     const st = stOf.get(p[7]) ?? '';
     for (const [map, key] of [[byState, st], [byDistrict, p[7]]] as [Map<string | number, Counts>, string | number][]) {
       const c = map.get(key) ?? blank();
@@ -190,22 +206,23 @@ function chartKey(lang: Lang, sample = false): string {
   return `<p class="fi-ch__key">${sample ? '<span class="badge-sample">SAMPLE</span> ' : ''}<span class="fi-ch__sw fi-ch__sw--open"></span>${esc(t('fiChOpen', lang))}<span class="fi-ch__sw fi-ch__sw--ind"></span>${esc(t('fiChInd', lang))}</p>`;
 }
 
-/** Stubble-burning season block: the latest season with data, and the one before it if the history has it. */
-function seasonBlock(h: FiresHistory, lang: Lang): string {
+/** A season block (stubble or spring): the latest season with data, and the one before it if the history has it. */
+function seasonBlock(h: FiresHistory, lang: Lang, cfg: SeasonCfg = SEASON, opts: { delhi?: boolean; min?: number } = {}): string {
   const today = istToday();
   const year = Number(today.slice(0, 4));
-  const thisFrom = `${year}-${SEASON.from}`;
+  const thisFrom = `${year}-${cfg.from}`;
   const seasonYear = today >= thisFrom ? year : year - 1;
-  const from = `${seasonYear}-${SEASON.from}`;
-  const end = `${seasonYear}-${SEASON.to}`;
+  const from = `${seasonYear}-${cfg.from}`;
+  const end = `${seasonYear}-${cfg.to}`;
   const to = end < today ? end : addDays(today, -1);
   if (to < from) return '';
-  const cur = daysFor(h, SEASON.states, from, to);
+  const cur = daysFor(h, cfg.states, from, to);
   const days = cur.bars.length;
   if (cur.missing > days / 3) return ''; // not enough history yet for a fair picture
   const sum = (b: Bar[]) => b.reduce((s, x) => s + x.open, 0);
   const total = sum(cur.bars);
-  const prev = daysFor(h, SEASON.states, `${seasonYear - 1}-${SEASON.from}`, `${seasonYear - 1}-${to.slice(5)}`); // same dates, a year before
+  if (opts.min && total < opts.min) return '';
+  const prev = daysFor(h, cfg.states, `${seasonYear - 1}-${cfg.from}`, `${seasonYear - 1}-${to.slice(5)}`); // same dates, a year before
   // Compare only days both seasons have, so a gap in one does not tilt the comparison.
   const both = (i: number) => !cur.bars[i]?.none && !prev.bars[i]?.none;
   const prevOk = prev.bars.length === cur.bars.length && prev.missing <= prev.bars.length / 10;
@@ -216,13 +233,45 @@ function seasonBlock(h: FiresHistory, lang: Lang): string {
   const compare = prevOk && prevTotal
     ? `${esc(t('fiSeasonVs', lang).replace('{n}', fmt(prevTotal)).replace('{year}', String(seasonYear - 1)))} ${curSame >= prevTotal ? '↑' : '↓'} ${Math.round((Math.abs(curSame - prevTotal) / prevTotal) * 100)} %${cur.missing ? ` ${t('fiSeasonSameDays', lang)}` : ''}`
     : '';
+  const title = t(cfg.title, lang).replace('{year}', String(seasonYear));
   return `<div class="fi-season">
-      <h3 class="fi-season__title">${h.sample ? '<span class="badge-sample">SAMPLE</span> ' : ''}${esc(t('fiSeasonTitle', lang).replace('{year}', String(seasonYear)))}</h3>
+      <h3 class="fi-season__title">${h.sample ? '<span class="badge-sample">SAMPLE</span> ' : ''}${esc(title)}</h3>
       <p class="fi-sd__trend"><span>${esc(t(running ? 'fiSeasonSoFar' : 'fiSeasonTotal', lang).replace('{from}', shortDate(from)).replace('{to}', shortDate(to)))}: <b>${fmt(total)}</b></span>${compare ? `<span>${compare}</span>` : ''}</p>
-      ${barChart(cur.bars, t('fiSeasonTitle', lang).replace('{year}', String(seasonYear)), { tall: true, ticks: 15 })}
+      ${barChart(cur.bars, title, { tall: true, ticks: days > 100 ? 30 : 15 })}
       <p class="sdash__note">${esc(t('fiSeasonPeak', lang).replace('{day}', shortDate(peak.day)).replace('{n}', fmt(peak.open)))}${cur.missing ? ` ${esc(t('fiSeasonGaps', lang).replace('{n}', String(cur.missing)))}` : ''}</p>
-      <p class="sdash__note">${esc(t('fiSeasonNote', lang))} <button type="button" class="fi-linkbtn" data-action="show-air">${esc(t('fiSeasonAir', lang))} →</button></p>
+      ${opts.delhi ? delhiAirBlock(h, cur.bars, lang) : ''}
+      <p class="sdash__note">${esc(t(cfg.note, lang))}${cfg.stubble ? ` <button type="button" class="fi-linkbtn" data-action="show-air">${esc(t('fiSeasonAir', lang))} →</button>` : ''}</p>
     </div>`;
+}
+
+/** Delhi's PM2.5 (CAMS model estimate) on the same days as the stubble-season bars, as a line. */
+function delhiAirBlock(h: FiresHistory, bars: Bar[], lang: Lang): string {
+  const pm = h.delhiPm25;
+  if (!pm) return '';
+  const vals = bars.map((b) => pm[b.day] ?? null);
+  const known = vals.filter((v): v is number => v != null);
+  if (known.length < bars.length / 2) return '';
+  const W = 300;
+  const H = 60;
+  const max = Math.max(...known);
+  const step = W / bars.length;
+  let d = '';
+  let pen = false;
+  vals.forEach((v, i) => {
+    if (v == null) {
+      pen = false;
+      return;
+    }
+    d += `${pen ? 'L' : 'M'}${((i + 0.5) * step).toFixed(1)} ${(H - (v / max) * (H - 4)).toFixed(1)}`;
+    pen = true;
+  });
+  const peakI = vals.indexOf(max);
+  const src = h.delhiPm25Source;
+  return `<p class="fi-ch__title">${esc(t('fiDelhiPm', lang))}</p>
+      <figure class="fi-ch">
+        <svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" role="img" aria-label="${esc(t('fiDelhiPm', lang))}"><path class="fi-ch__line" d="${d}"/><line class="fi-ch__base" x1="0" x2="${W}" y1="${H}" y2="${H}"/></svg>
+      </figure>
+      <p class="sdash__note">${esc(t('fiDelhiPmPeak', lang).replace('{n}', String(Math.round(max))).replace('{day}', shortDate(bars[peakI].day)))} ${esc(t('fiDelhiPmNote', lang))}${src ? ` ${link(src.url, t('fiDelhiPmCredit', lang))}` : ''}</p>`;
 }
 
 function inSeason(): boolean {
@@ -323,7 +372,7 @@ export function fillFiresStateDash(root: HTMLElement, lang: Lang): void {
         : '';
       const week = h ? lastWeek(h, [code]) : null;
       const weekAny = week?.some((b) => b.open + b.ind > 0);
-      const season = h && SEASON_PAGES.has(code) ? seasonBlock(h, lang) : '';
+      const season = !h ? '' : SEASON_PAGES.has(code) ? seasonBlock(h, lang, SEASON, { delhi: code === 'DL' }) : seasonBlock(h, lang, spring(code), { min: SPRING_MIN });
       if (!mine.size && !weekAny && !season && !fsiHtml) return; // nothing to show: the panel stays hidden
       const { byState, byDistrict } = countFires(d);
       const c = byState.get(code);
@@ -394,7 +443,7 @@ export function bigFires(d: FiresData): BigFire[] {
   const dist = new Map(d.districts.map((r) => [r[2], r]));
   const cells = new Map<string, { n: number; strong: number; d: number; parks: Map<number, number> }>();
   for (const p of d.points) {
-    if (end - (base + p[2] * 60000) > 24 * HOUR || (p[8] ?? -1) >= 0) continue;
+    if (end - (base + p[2] * 60000) > 24 * HOUR || isIndRow(p)) continue;
     const k = `${Math.floor(p[0] / CELL)},${Math.floor(p[1] / CELL)}`;
     const c = cells.get(k) ?? { n: 0, strong: 0, d: p[7], parks: new Map() };
     c.n++;
@@ -435,4 +484,56 @@ export function fillFiresStatus(root: HTMLElement, lang: Lang): void {
     .catch(() => {
       /* no fires file: no fire line */
     });
+}
+
+// ---------- search page ----------
+
+/**
+ * Search page: districts, parks and states with satellite fire detections in the last 48 hours
+ * whose name has every word of the query. searchPage.ts gives the empty <div data-search-fires>.
+ */
+export function fillFiresSearch(root: HTMLElement, query: string, lang: Lang): void {
+  const box = root.querySelector<HTMLElement>('[data-search-fires]');
+  const words = query.toLowerCase().split(/\s+/).filter(Boolean);
+  if (!box || !words.length) return;
+  const hit = (s: string) => words.every((w) => s.toLowerCase().includes(w));
+  loadFires()
+    .then((d) => {
+      if (!box.isConnected || d.sample) return;
+      const rows: { html: string; st: string }[] = [];
+      // Parks: count the points inside (or within 2 km of) each park whose name matches.
+      const parks = new Map<number, { inside: number; near: number; st: string }>();
+      const stOf = new Map(d.districts.map((r) => [r[2], r[0]]));
+      for (const p of d.points) {
+        const i = p[9] ?? -1;
+        if (i < 0 || !d.parks?.[i] || !hit(parkName(d.parks[i][0], d.parks[i][1], lang))) continue;
+        const c = parks.get(i) ?? { inside: 0, near: 0, st: stOf.get(p[7]) ?? '' };
+        if (p[10] === 1) c.inside++;
+        else c.near++;
+        parks.set(i, c);
+      }
+      for (const [i, c] of [...parks].sort((a, b) => b[1].inside - a[1].inside)) {
+        const name = parkName(d.parks![i][0], d.parks![i][1], lang);
+        rows.push({
+          st: c.st,
+          html: `<b lang="en">${esc(name)}</b> · ${esc(t('fiSearchPark', lang).replace('{in}', fmt(c.inside)).replace('{near}', fmt(c.near)))}`,
+        });
+      }
+      for (const [st, name, , n, frp, last] of d.districts) {
+        if (!hit(`${name} ${stateName(st, lang)}`) || rows.length >= 12) continue;
+        rows.push({
+          st,
+          html: `<b lang="en">${esc(name)}</b>, ${esc(stateName(st, lang))} · ${esc(t('fiSearchDistrict', lang).replace('{n}', fmt(n)))} · ${esc(t('fiSdStrongest', lang))}: ${esc(t(STRENGTH_KEY[strength(frp)], lang).replace(/\s*\(.*\)$/, '').toLowerCase())} · ${esc(t('fiSdLast', lang))} ${esc(ago(new Date(last).getTime(), lang))}`,
+        });
+      }
+      if (!rows.length) return;
+      box.innerHTML = `
+        <h2 class="section-title">${esc(t('fiSearchTitle', lang))} · ${rows.length}</h2>
+        <ul class="fi-search">${rows
+          .map((r) => `<li>${r.html} <button type="button" class="fi-linkbtn" data-action="show-fires" data-state="${esc(r.st)}">${esc(t('fiSeeMap', lang))} →</button></li>`)
+          .join('')}</ul>
+        <p class="sdash__note">${esc(t('fiSearchNote', lang))} ${link(d.source.url, t('fiCredit', lang))}</p>`;
+      box.hidden = false;
+    })
+    .catch((err) => console.error(err));
 }

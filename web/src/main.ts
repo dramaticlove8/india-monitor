@@ -22,7 +22,7 @@ import { fillHealthStateDash } from './components/healthLayer'; // health layer:
 import { fillMethaneStateDash } from './components/methaneLayer'; // methane plumes panel on state pages
 import { fillRoadsStateDash, findRoadOnMap } from './components/roadsLayer'; // roads panel on state pages
 import { fillElectionsStateDash } from './components/electionsLayer'; // elections panel on state pages
-import { fillFiresStateDash, fillFiresToday } from './components/firesPanels'; // fires panels: state pages, home "Fires today"
+import { fillFiresSearch, fillFiresStateDash, fillFiresToday } from './components/firesPanels'; // fires panels: state pages, home "Fires today", search
 import { fillGovSearch, fillGovStateDash } from './components/governmentLayer'; // government updates: state page panel, search results
 import { fillFloodsStateDash } from './components/floodsLayer'; // floods panel on state pages
 import { fillPowerCutsStateDash } from './components/powerCutsLayer'; // power cuts panel on state pages
@@ -88,6 +88,7 @@ function render(): void {
   fillFiresToday(root, lang); // fires: home "Fires today" panel
   fillGovStateDash(root); // government updates panel on state pages
   if (route.name === 'search') fillGovSearch(root, route.query); // government updates in search results
+  if (route.name === 'search') fillFiresSearch(root, route.query, lang); // fires layer: districts and parks with fires
   fillFloodsStateDash(root, lang); // floods panel on state pages
   fillElectionsStateDash(root, lang); // elections panel on state pages
 

@@ -98,3 +98,10 @@
   .sdash__fi .fi-sd > :not(.fi-sd__a):not(.fi-sd__b) { grid-column: 1 / -1; }
   .sdash__fi .fi-sd__b > :first-child { margin-top: 0; }
 }
+
+/* Delhi PM2.5 line under the stubble chart (Delhi page) */
+.fi-ch__line { fill: none; stroke: var(--muted); stroke-width: 1.5; vector-effect: non-scaling-stroke; stroke-linejoin: round; }
+/* Search page: places with fire detections */
+.fi-search-box { margin-top: 1.5rem; }
+.fi-search { list-style: none; margin: 0.5rem 0; padding: 0; display: grid; gap: 0.4rem; }
+.fi-search li { line-height: 1.45; }

@@ -26,5 +26,7 @@ export function searchPage(data: AppData, query: string, lang: Lang): string {
     ${results.length ? storyList(results, lang, { sample: data.storiesSample }) : `<p class="empty">${esc(t('searchNone', lang))}</p>`}
     <div data-search-gas="${esc(query)}"></div>
     <!-- government updates: matching official releases (filled by governmentLayer.ts fillGovSearch) -->
-    <div class="gov-search-box" data-search-gov hidden></div>`; // oil & gas pipelines layer (filled by fillGasSearch) above
+    <div class="gov-search-box" data-search-gov hidden></div>
+    <!-- fires layer: districts and parks with satellite fire detections (filled by firesPanels.ts fillFiresSearch) -->
+    <div class="fi-search-box" data-search-fires hidden></div>`; // oil & gas pipelines layer (filled by fillGasSearch) above
 }

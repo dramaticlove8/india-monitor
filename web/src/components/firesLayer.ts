@@ -34,7 +34,7 @@ export interface FiresData {
   timeBase: string;
   /** [lat, lon, minutes after timeBase, satellite index, confidence (l/n/h or %), FRP MW or null, 1 = night, district index,
    *  site index or -1, park index or -1, 1 = inside the park (0 = within 2 km)]; older files stop earlier. */
-  points: [number, number, number, number, string | number | null, number | null, 0 | 1, number, number?, number?, (0 | 1)?][];
+  points: [number, number, number, number, string | number | null, number | null, 0 | 1, number, number?, number?, (0 | 1)?, number?][];
   /** Known industrial sites next to some points: [name (may be empty for a kiln), kind, state code]. Older files: none. */
   sites?: [string, SiteKind, string][];
   /** Parks some points are in or near: [name, kind], from OpenStreetMap. Older files: none. */
@@ -60,6 +60,8 @@ interface Fire {
   /** Index in data.parks, or -1; inPark = inside it (else within 2 km). */
   park: number;
   inPark: boolean;
+  /** Nights (of the last 90) heat was seen within about 1 km, when that marks an always-hot spot; else 0. */
+  hot: number;
   x: number;
   y: number;
 }
@@ -109,6 +111,10 @@ const STRENGTHS: Strength[] = ['weak', 'mid', 'strong'];
 export const STRENGTH_KEY: Record<Strength, StringKey> = { weak: 'fiWeak', mid: 'fiMedium', strong: 'fiStrong' };
 
 export const strength = (frp: number | null): Strength => (frp == null || frp < 5 ? 'weak' : frp < 20 ? 'mid' : 'strong');
+/** Likely industrial: next to a known site, or at a spot hot on many nights over the months. */
+export const isInd = (f: { site: number; hot: number }) => f.site >= 0 || f.hot > 0;
+/** The same for a raw row of fires.json. */
+export const isIndRow = (p: FiresData['points'][number]) => (p[8] ?? -1) >= 0 || (p[11] ?? 0) > 0;
 export const isLow = (c: Fire['conf']) => c === 'l' || (typeof c === 'number' && c < 30);
 const bubbleR = (n: number, wide: boolean) => (wide ? Math.min(9, 2.5 + 0.8 * Math.sqrt(n)) : Math.min(13, 2.6 + 1.2 * Math.sqrt(n)));
 
@@ -222,16 +228,16 @@ export function createFiresLayer(o: {
     const base = new Date(d.timeBase).getTime();
     const since = now - Math.min(d.windowHours, filt.hours) * HOUR;
     fires = d.points
-      .map(([lat, lon, min, sat, conf, frp, night, di, site, park, inPark]) => {
+      .map(([lat, lon, min, sat, conf, frp, night, di, site, park, inPark, hot]) => {
         const [x, y] = project(lon, lat);
-        return { lat, lon, t: base + min * 60000, sat, conf, frp, night: night === 1, d: di, site: site ?? -1, park: park ?? -1, inPark: inPark === 1, x, y };
+        return { lat, lon, t: base + min * 60000, sat, conf, frp, night: night === 1, d: di, site: site ?? -1, park: park ?? -1, inPark: inPark === 1, hot: hot ?? 0, x, y };
       })
       .filter(
         (f) =>
           f.t >= since &&
           (filt.when === 'all' || f.night === (filt.when === 'night')) &&
           (filt.low || !isLow(f.conf)) &&
-          (filt.ind || f.site < 0),
+          (filt.ind || !isInd(f)),
       );
 
     // Dots: one path per strength and confidence; weak first, so strong ones sit on top.
@@ -240,7 +246,7 @@ export function createFiresLayer(o: {
     paths.set('ind', []);
     for (const s of STRENGTHS) for (const low of [true, false]) paths.set(`${s}${low ? ' fi-d--low' : ''}`, []);
     for (const f of fires)
-      paths.get(f.site >= 0 ? 'ind' : `${strength(f.frp)}${isLow(f.conf) ? ' fi-d--low' : ''}`)!.push(`M${f.x.toFixed(1)} ${f.y.toFixed(1)}h0`);
+      paths.get(isInd(f) ? 'ind' : `${strength(f.frp)}${isLow(f.conf) ? ' fi-d--low' : ''}`)!.push(`M${f.x.toFixed(1)} ${f.y.toFixed(1)}h0`);
 
     // District circles: count from the job (covers every detection), placed at the
     // middle of the district's detections. Big circles first, so small ones stay visible.
@@ -286,7 +292,7 @@ export function createFiresLayer(o: {
       const el = els[k];
       return { st, name, n, frp, last, x: w.x / w.n, y: w.y / w.n, el, circle: el.querySelector('circle')!, label: el.querySelector('text')!, r: 0 };
     });
-    section.querySelector('.livemap__fisrc')!.innerHTML = sourceLine(d, fires.length, rows.length, lang, fires.filter((f) => f.site >= 0).length);
+    section.querySelector('.livemap__fisrc')!.innerHTML = sourceLine(d, fires.length, rows.length, lang, fires.filter(isInd).length);
     o.redraw();
   }
 
@@ -448,7 +454,7 @@ export function createFiresLayer(o: {
     const [st, name] = districtOf(f);
     const s = strength(f.frp);
     return `${cardTop(d)}
-      <h3 class="pop__fihead"><svg viewBox="-7 -7 14 14" aria-hidden="true"><path class="fi-d fi-d--${f.site >= 0 ? 'ind' : `${s}${isLow(f.conf) ? ' fi-d--low' : ''}`}" d="M0 0h0"/></svg>${esc(st ? placeLine(st, name) : t('fiName', lang))}</h3>
+      <h3 class="pop__fihead"><svg viewBox="-7 -7 14 14" aria-hidden="true"><path class="fi-d fi-d--${isInd(f) ? 'ind' : `${s}${isLow(f.conf) ? ' fi-d--low' : ''}`}" d="M0 0h0"/></svg>${esc(st ? placeLine(st, name) : t('fiName', lang))}</h3>
       <ul class="pop__ptrows">
         ${row('fiTime', `${formatTime(new Date(f.t).toISOString(), lang)} (${ago(f.t, lang)}, ${t(f.night ? 'fiNight' : 'fiDay', lang)})`)}
         ${row('fiSatellite', satName(f), ' lang="en"')}
@@ -464,6 +470,7 @@ export function createFiresLayer(o: {
 
   function siteLine(f: Fire, d: FiresData): string {
     const s = f.site >= 0 ? d.sites?.[f.site] : undefined;
+    if (!s && f.hot) return `<p class="pop__note fi-pop__site"><b>${esc(t('fiLikelyInd', lang))}</b> ${esc(t('fiHotSpot', lang).replace('{n}', String(f.hot)))}</p>`;
     if (!s) return '';
     const src = OSM_SITES.has(s[1]) ? 'OpenStreetMap' : 'Global Energy Monitor';
     const name = s[0] || t('fiUnnamedSite', lang);
