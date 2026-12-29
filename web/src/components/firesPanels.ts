@@ -274,6 +274,65 @@ function delhiAirBlock(h: FiresHistory, bars: Bar[], lang: Lang): string {
       <p class="sdash__note">${esc(t('fiDelhiPmPeak', lang).replace('{n}', String(Math.round(max))).replace('{day}', shortDate(bars[peakI].day)))} ${esc(t('fiDelhiPmNote', lang))}${src ? ` ${link(src.url, t('fiDelhiPmCredit', lang))}` : ''}</p>`;
 }
 
+/**
+ * Fire calendar: open fires (likely industrial left out) per month for one state, the last 12
+ * months to this one, as shaded cells. A month with under half its days covered shows "–".
+ */
+function calendarBlock(h: FiresHistory, code: string, lang: Lang): string {
+  const today = istToday();
+  const months: { key: string; open: number; done: number; days: number; partial: boolean }[] = [];
+  const [y0, m0] = today.split('-').map(Number);
+  for (let i = 11; i >= 0; i--) {
+    const d = new Date(Date.UTC(y0, m0 - 1 - i, 1));
+    const key = d.toISOString().slice(0, 7);
+    const days = new Date(Date.UTC(d.getUTCFullYear(), d.getUTCMonth() + 1, 0)).getUTCDate();
+    let open = 0;
+    let done = 0;
+    let span = 0;
+    for (let k = 1; k <= days; k++) {
+      const day = `${key}-${String(k).padStart(2, '0')}`;
+      if (day >= today) break;
+      span++;
+      const rec = h.days[day];
+      if (!rec?.done) continue;
+      done++;
+      const c = rec.st[code];
+      if (c) open += c[0] - c[1];
+    }
+    months.push({ key, open, done, days: span, partial: span < days });
+  }
+  const ok = months.filter((m) => m.done >= m.days / 2 && m.days > 0);
+  if (ok.length < 6 || !ok.some((m) => m.open > 0)) return '';
+  const max = Math.max(...ok.map((m) => m.open));
+  const busiest = ok.reduce((a, b) => (b.open > a.open ? b : a));
+  const name = (key: string, style: 'short' | 'long') =>
+    new Date(`${key}-01T00:00:00Z`).toLocaleDateString('en-IN', { month: style, year: style === 'long' ? 'numeric' : undefined, timeZone: 'UTC' });
+  const cells = months
+    .map((m) => {
+      const fine = m.done >= m.days / 2 && m.days > 0;
+      const share = fine && max ? m.open / max : 0;
+      const tip = fine
+        ? `${name(m.key, 'long')}: ${fmt(m.open)}${m.partial ? ` (${t('fiCalSoFar', lang)})` : ''}${m.done < m.days ? ` · ${t('fiCalGaps', lang).replace('{n}', String(m.days - m.done))}` : ''}`
+        : `${name(m.key, 'long')}: ${t('fiCalNoData', lang)}`;
+      return `<li title="${esc(tip)}"><span class="fi-cal__c${fine ? '' : ' fi-cal__c--none'}" style="--fi-cal:${share.toFixed(2)}"><b>${fine ? esc(short(m.open)) : '–'}</b></span><span class="fi-cal__m">${esc(name(m.key, 'short').slice(0, 3))}</span></li>`;
+    })
+    .join('');
+  return `<div class="fi-cal">
+      <p class="fi-ch__title">${esc(t('fiCalTitle', lang))}</p>
+      <ol class="fi-cal__row" aria-label="${esc(t('fiCalTitle', lang))}">${cells}</ol>
+      <p class="sdash__note">${esc(t('fiCalBusiest', lang).replace('{month}', name(busiest.key, 'long')).replace('{n}', fmt(busiest.open)))}</p>
+    </div>`;
+}
+/** 1234 → "1.2k", for small calendar cells. */
+const short = (n: number) => (n >= 10000 ? `${Math.round(n / 1000)}k` : n >= 1000 ? `${(n / 1000).toFixed(1)}k` : String(n));
+
+/** WhatsApp link with a short, plain summary of the state's fires and a link to its page. */
+function shareLink(code: string, recent: number, before: number, lang: Lang): string {
+  const page = `${location.origin}${location.pathname}#/state/${code}`;
+  const text = `${t('fiShareText', lang).replace('{state}', stateName(code, lang)).replace('{n}', fmt(recent)).replace('{before}', fmt(before))}\n${page}`;
+  return `<a class="fi-share" href="https://wa.me/?text=${encodeURIComponent(text)}" target="_blank" rel="noopener noreferrer">${esc(t('fiShare', lang))}</a>`;
+}
+
 function inSeason(): boolean {
   const md = istToday().slice(5);
   return md >= SEASON.from && md <= '12-15';
@@ -404,12 +463,16 @@ export function fillFiresStateDash(root: HTMLElement, lang: Lang): void {
           <div class="fi-sd__a">${now48}</div>
           <div class="fi-sd__b">
             ${weekAny ? `<p class="fi-ch__title">${esc(t('fiWeekState', lang))}</p>${barChart(week!, t('fiWeekState', lang))}${chartKey(lang, !!h?.sample)}` : ''}
+            ${h ? calendarBlock(h, code, lang) : ''}
             ${season}
             ${fsiHtml}
           </div>
           <p class="sdash__note">${esc(t('fiSdNote', lang))}</p>
           <p class="sdash__src">${link(d.source.url, t('fiCredit', lang))} · ${esc(t('updated', lang))} ${esc(formatTime(d.generatedAt, lang))}</p>
-          <button type="button" class="wpanel__map" data-action="show-fires" data-state="${esc(code ?? '')}">${esc(t('fiSdMap', lang))} →</button>
+          <div class="fi-sd__actions">
+            <button type="button" class="wpanel__map" data-action="show-fires" data-state="${esc(code ?? '')}">${esc(t('fiSdMap', lang))} →</button>
+            ${mine.size && !d.sample ? shareLink(code, c?.recent ?? 0, c?.before ?? 0, lang) : ''}
+          </div>
         </div>`;
       panel.hidden = false;
     })

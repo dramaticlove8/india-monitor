@@ -699,7 +699,17 @@ export async function mountLiveMap(
     },
   });
   // ---- fires layer (firesLayer.ts): district circles, dots when zoomed in
-  const fires = createFiresLayer({ section, svgEl, project, lang, getTransform: () => transform, redraw: () => scheduleUpdate() });
+  const fires = createFiresLayer({
+    section, svgEl, project, lang, getTransform: () => transform, redraw: () => scheduleUpdate(),
+    // fires layer: "Fires near me" centres the map on the reader's spot, as air's "near me" does
+    focus: (x, y, k) => {
+      const r = svgEl.getBoundingClientRect();
+      const s = Math.min(r.width / W, r.height / H) || 1;
+      const visW = r.width / s;
+      const cx = r.width > 560 ? (W - visW) / 2 + visW * 0.72 : W / 2;
+      zb.transform(svg, zoomIdentity.translate(cx - x * k, H / 2 - y * k).scale(k));
+    },
+  });
   // ---- gas pipelines & LNG layer (gasRoutesLayer.ts): pipeline lines under everything, LNG terminal markers
   const gas = createGasLayer({
     section, svgEl, project, lang, redraw: () => scheduleUpdate(),

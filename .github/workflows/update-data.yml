@@ -320,6 +320,11 @@ jobs:
           FIRMS_MAP_KEY: ${{ secrets.FIRMS_MAP_KEY }}
         run: node pipeline/fires.mjs
 
+      # Fires layer: warns in the run summary if the fire files look wrong; changes nothing, never fails the run.
+      - name: Fires self-check
+        continue-on-error: true
+        run: node pipeline/fires-check.mjs
+
       - name: Fuel and food prices (PPAC, Agmarknet on data.gov.in)
         continue-on-error: true # a PPAC or data.gov.in outage keeps the last prices.json
         env:

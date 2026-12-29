@@ -111,6 +111,20 @@ const STRENGTHS: Strength[] = ['weak', 'mid', 'strong'];
 export const STRENGTH_KEY: Record<Strength, StringKey> = { weak: 'fiWeak', mid: 'fiMedium', strong: 'fiStrong' };
 
 export const strength = (frp: number | null): Strength => (frp == null || frp < 5 ? 'weak' : frp < 20 ? 'mid' : 'strong');
+// "Fires near me": how far to look, and the zoom the map moves to (dots show from FIRE_DOTS_AT).
+const NEAR_KM = 25;
+const NEAR_ZOOM = 6;
+function kmBetween(lat1: number, lon1: number, lat2: number, lon2: number): number {
+  const r = Math.PI / 180;
+  const a = Math.sin(((lat2 - lat1) * r) / 2) ** 2 + Math.cos(lat1 * r) * Math.cos(lat2 * r) * Math.sin(((lon2 - lon1) * r) / 2) ** 2;
+  return 12742 * Math.asin(Math.sqrt(a));
+}
+/** Direction from the first point to the second, as N, NE, E … */
+function compass(lat1: number, lon1: number, lat2: number, lon2: number): string {
+  const deg = (Math.atan2((lon2 - lon1) * Math.cos((lat1 * Math.PI) / 180), lat2 - lat1) * 180) / Math.PI;
+  return ['N', 'NE', 'E', 'SE', 'S', 'SW', 'W', 'NW'][Math.round(((deg + 360) % 360) / 45) % 8];
+}
+
 /** Likely industrial: next to a known site, or at a spot hot on many nights over the months. */
 export const isInd = (f: { site: number; hot: number }) => f.site >= 0 || f.hot > 0;
 /** The same for a raw row of fires.json. */
@@ -179,6 +193,11 @@ export function firesShell(lang: Lang): string {
           <span class="livemap__wxrange">${esc(t('fiFShow', lang))}</span>
           ${btn('low', '', t('fiFLow', lang), filt.low)}${btn('ind', '', t('fiFInd', lang), filt.ind)}
         </div>
+        <div class="aq-near fi-near">
+          <button type="button" class="aq-near__btn" data-fi-near>${esc(t('fiNearBtn', lang))}</button>
+          <span class="aq-near__note">${esc(t('fiNearNote', lang))}</span>
+          <div class="fi-near__out" aria-live="polite" hidden></div>
+        </div>
         <p class="livemap__finote">${esc(t('fiNote', lang))}</p>
         <p class="livemap__fisrc"></p>
       </div>`;
@@ -212,6 +231,8 @@ export function createFiresLayer(o: {
   getTransform: () => ZoomTransform;
   /** Called when the layer is drawn, so the map places it. */
   redraw: () => void;
+  /** "Fires near me": centre the map on a point at zoom k. */
+  focus?: (x: number, y: number, k: number) => void;
 }) {
   const { section, svgEl, project, lang } = o;
   let data: FiresData | null = null;
@@ -337,6 +358,45 @@ export function createFiresLayer(o: {
       x.setAttribute('aria-pressed', String(!!on[key]));
     }
     draw();
+  });
+
+  // ---- Fires near me: the location is used only here, on this device; it is never sent or saved.
+  const nearOut = section.querySelector<HTMLElement>('.fi-near__out')!;
+  const nearBtn = section.querySelector<HTMLButtonElement>('[data-fi-near]')!;
+  const sayNear = (html: string) => {
+    nearOut.innerHTML = html;
+    nearOut.hidden = !html;
+  };
+  nearBtn.addEventListener('click', () => {
+    if (!('geolocation' in navigator)) return sayNear(esc(t('aqNearNoSupport', lang)));
+    if (!data) return sayNear(esc(t('fiNearWait', lang)));
+    nearBtn.disabled = true;
+    sayNear(esc(t('aqNearFinding', lang)));
+    navigator.geolocation.getCurrentPosition(
+      (pos) => {
+        nearBtn.disabled = false;
+        const { latitude: lat, longitude: lon } = pos.coords;
+        // The fires shown now (the filters apply), nearest first.
+        const hits = fires
+          .map((f) => ({ f, km: kmBetween(lat, lon, f.lat, f.lon) }))
+          .filter((h) => h.km <= NEAR_KM)
+          .sort((a, b) => a.km - b.km);
+        const [x, y] = project(lon, lat);
+        o.focus?.(x, y, NEAR_ZOOM);
+        if (!hits.length) return sayNear(esc(t('fiNearNone', lang).replace('{km}', String(NEAR_KM)).replace('{h}', String(filt.hours))));
+        const rows = hits.slice(0, 5).map(({ f, km }) => {
+          const k = km < 10 ? km.toFixed(1) : String(Math.round(km));
+          const what = isInd(f) ? t('fiNearInd', lang) : t(STRENGTH_KEY[strength(f.frp)], lang).replace(/\s*\(.*\)$/, '').toLowerCase();
+          return `<li><b>${esc(k)} km ${esc(compass(lat, lon, f.lat, f.lon))}</b> · ${esc(what)} · ${esc(ago(f.t, lang))}</li>`;
+        });
+        sayNear(`<p>${esc(t('fiNearFound', lang).replace('{n}', String(hits.length)).replace('{km}', String(NEAR_KM)).replace('{h}', String(filt.hours)))}</p><ul>${rows.join('')}</ul>`);
+      },
+      (err) => {
+        nearBtn.disabled = false;
+        sayNear(esc(t(err.code === err.PERMISSION_DENIED ? 'aqNearDenied' : 'aqNearFail', lang)));
+      },
+      { enableHighAccuracy: false, timeout: 15000, maximumAge: 5 * 60 * 1000 },
+    );
   });
 
   function sync() {
