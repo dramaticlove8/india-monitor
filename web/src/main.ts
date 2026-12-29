@@ -10,6 +10,8 @@ import { fillWarningsPanel } from './components/warningsPanel';
 import { fillStateDash } from './components/stateDash';
 import { fillAirStateDash, fillAirWorst } from './components/airLayer';
 import { fillGasStateDash } from './components/gasRoutesLayer'; // gas pipelines & LNG panel on state pages
+import { fillPowerStateDash } from './components/powerPlantsLayer'; // power plants: power mix panel on state pages
+import { fillFarmingStateDash } from './components/farmingLayer'; // farming panel on state pages
 import { topBar } from './components/topBar';
 import { loadData } from './data/load';
 import { esc } from './lib/html';
@@ -55,6 +57,8 @@ function render(): void {
   fillStateDash(root, lang);
   fillAirStateDash(root, lang); // air quality panel on state pages
   fillGasStateDash(root, lang); // gas pipelines & LNG panel on state pages
+  fillPowerStateDash(root, lang); // power plants: power mix panel on state pages
+  fillFarmingStateDash(root, lang); // farming panel (mandi crop prices) on state pages
 
   const mapEl = root.querySelector<HTMLElement>('#india-map');
   if (mapEl) {

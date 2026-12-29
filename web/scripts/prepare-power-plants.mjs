@@ -31,6 +31,8 @@ import { geoBounds, geoContains, geoDistance } from 'd3-geo';
 const GEM_DIR = new URL('../map-source/gem/', import.meta.url);
 const DL_DIR = new URL('power/', GEM_DIR);
 const CSV = new URL('power-india.csv', GEM_DIR);
+// State totals (all sizes the trackers list, not only the plants on the map), for the state page panel.
+const STATES_CSV = new URL('power-india-states.csv', GEM_DIR);
 const STATES = new URL('../public/data/india-states.topo.json', import.meta.url);
 const OUT = new URL('../public/data/powerplants.json', import.meta.url);
 
@@ -298,6 +300,54 @@ for (const u of units) {
   groups.set(key, [...(groups.get(key) ?? []), u]);
 }
 
+// ---------- 3b. state totals: every grouped plant, whatever its size ----------
+// [working MW, being built MW, planned MW, working plants]; tz = working solar MW from TransitionZero rows.
+const stateTotals = {}; // code or 'IN' -> fuel -> [op, build, plan, opPlants]
+const tzTotals = {}; // code or 'IN' -> MW
+let noStateMw = 0;
+const addTo = (code, fuel, mw, tzMw) => {
+  const row = ((stateTotals[code] ??= {})[fuel] ??= [0, 0, 0, 0]);
+  row[0] += mw.operating; row[1] += mw.construction; row[2] += mw.proposed;
+  if (mw.operating > 0) row[3]++;
+  if (tzMw) tzTotals[code] = (tzTotals[code] ?? 0) + tzMw;
+};
+if (fromXlsx) {
+  for (const list of groups.values()) {
+    const fuel = list[0].Tracker;
+    const mw = { operating: 0, construction: 0, proposed: 0 };
+    let tzMw = 0;
+    for (const u of list) {
+      const cap = num(u['Capacity (MW)']) ?? 0;
+      const s = STATUS[u.Status.toLowerCase()];
+      mw[s] += cap;
+      if (s === 'operating' && /\bTZ:/.test(u['Other IDs'])) tzMw += cap;
+    }
+    addTo('IN', fuel, mw, tzMw);
+    const withPos = list.find((u) => num(u.Latitude) != null && num(u.Longitude) != null);
+    const lon = withPos && num(withPos.Longitude);
+    const lat = withPos && num(withPos.Latitude);
+    const code = withPos ? stateIn(lon, lat) ?? nearestState(lon, lat) : null;
+    if (code) addTo(code, fuel, mw, tzMw);
+    else noStateMw += mw.operating + mw.construction + mw.proposed;
+  }
+  const rows = [['state', 'fuel', 'mw_operating', 'mw_construction', 'mw_proposed', 'plants_operating', 'mw_operating_tz']];
+  for (const [code, fuels] of Object.entries(stateTotals)) {
+    for (const [fuel, r] of Object.entries(fuels)) rows.push([code, fuel, Math.round(r[0]), Math.round(r[1]), Math.round(r[2]), r[3], fuel === 'solar' ? Math.round(tzTotals[code] ?? 0) : 0]);
+  }
+  writeFileSync(STATES_CSV, rows.map((r) => r.map(csvCell).join(',')).join('\n') + '\n');
+  console.log(`Wrote map-source/gem/power-india-states.csv (${rows.length - 1} rows); ${Math.round(noStateMw)} MW in plants with no place, in the India total only`);
+} else {
+  const [, ...body] = parseCsv(readFileSync(STATES_CSV, 'utf8')).filter((r) => r.length > 1);
+  for (const [code, fuel, op, build, plan, n, tz] of body) {
+    ((stateTotals[code] ??= {})[fuel] = [Number(op), Number(build), Number(plan), Number(n)]);
+    if (Number(tz)) tzTotals[code] = Number(tz);
+  }
+}
+const states = Object.fromEntries(Object.entries(stateTotals).sort(([a], [b]) => a.localeCompare(b)).map(([code, fuels]) => [code, Object.fromEntries(
+  Object.entries(fuels).map(([f, r]) => [f, [Math.round(r[0]), Math.round(r[1]), Math.round(r[2]), r[3]]]),
+)]));
+const statesTz = Object.fromEntries(Object.entries(tzTotals).sort(([a], [b]) => a.localeCompare(b)).map(([c, v]) => [c, Math.round(v)]));
+
 const plants = [];
 const noPlace = [];
 const kept = [];
@@ -369,6 +419,10 @@ const out = {
   generatedAt: new Date().toISOString(),
   minMw: MIN_MW,
   plants,
+  // State page panel: per state code (IN = all India), per fuel: [MW working, MW being built, MW planned, working plants].
+  // Every plant the trackers list, of any size they cover (not only the map's 50 MW plants).
+  states,
+  statesTz,
 };
 writeFileSync(OUT, JSON.stringify(out));
 

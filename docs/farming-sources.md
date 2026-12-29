@@ -34,7 +34,7 @@ data.gov.in Terms of Use (https://www.data.gov.in/terms-of-use): reproduced data
 data.gov.in has blocked heavy use before, so `pipeline/farming.mjs`:
 - reads at most once every **6 hours** (the last read time is kept in `farming.json`); on the other runs it does nothing;
 - makes **one small filtered request per crop** (`filters[commodity]=…`, up to 1,000 records, at most 4 pages), one at a time, 1.5 seconds apart: 15 requests per read. The filter is a loose word match (a query for "Onion" also brings "Onion Green"), so the job keeps only the exact commodity names it wants and drops duplicate records. First real read, 28 Dec 2026: 6,044 records, 20 states;
-- **ready to share**: the same read also covers onion, potato and tomato. The raw records (no key) are saved to `pipeline/.cache/mandi-records.json`, so the "Fuel and food prices" layer could read them instead of making its own requests. For now it keeps its own small requests, one per metro.
+- **shared with the prices layer**: the same read also covers onion, potato and tomato. The raw records (no key) are saved to `pipeline/.cache/mandi-records.json`, and the "Fuel and food prices" job reads them first, so data.gov.in is not asked twice. It makes its own small requests (one per metro) only when the file is older than 7 hours or those vegetables failed.
 
 Not found on the site: a stated rate limit for the API.
 

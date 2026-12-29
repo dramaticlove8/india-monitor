@@ -119,8 +119,9 @@ Follows the build plan in the project draft. Tick items as they are done.
   - [x] Sources checked (`docs/power-plant-sources.md`): seven GEM trackers (CC BY 4.0) from the bundle already downloaded; solar's TransitionZero rows are CC BY-NC (kept by owner's choice, but all under 20 MW so none shown); CEA terms unreadable, data.gov.in blocked
   - [x] `npm run powerplants` makes `powerplants.json`: 2,093 plants of 50 MW or more (working, being built, planned)
   - [x] Map layer: cyan markers, shape per fuel, size by capacity, filled/dashed/dotted by status; gives way to all names and markers; only 1,000 MW+ at all-India view; names on zoom; tap card with capacity, owner, status, accuracy, credit; key with fuel and status switches; English and Hindi
-  - [ ] Live check on india-monitor.pages.dev
-  - [ ] Later: state page panel (plants in the state, capacity by fuel); refresh when GEM publishes new releases
+  - [x] Live check on india-monitor.pages.dev (28 Dec 2026: desktop with all layers, phone 375 px, Hindi)
+  - [x] State page panel "Power plants" (29 Dec 2026): working capacity by fuel (one bar per fuel), share that is non-fossil, share of India, MW being built and planned; every plant the trackers list, of any size; English and Hindi
+  - [ ] Later: refresh when GEM publishes new releases
 - [x] Coal mines & terminals layer (28 Dec 2026)
   - [x] Sources checked (`docs/coal-sources.md`): GEM's Global Coal Mine Tracker and Global Coal Terminals Tracker (CC BY 4.0) chosen; Ministry of Coal and Coal India need permission; data.gov.in blocked our tools
   - [x] `npm run coal` makes `coal.json`: 489 mines and 39 terminals (working, being built, planned)
@@ -183,7 +184,8 @@ Follows the build plan in the project draft. Tick items as they are done.
   - [x] `pipeline/farming.mjs` → `farming.json`: 12 crops by state (median of mandis' modal prices, range, mandis, date), at most every 6 h, one filtered request per commodity; raw records shared with the prices layer via `pipeline/.cache/mandi-records.json`
   - [x] Map: lime leaf per state (only in free room), crop switches in the key turn markers into price badges, tap card with crops and latest mandis, credit, English and Hindi
   - [x] First real read 28 Dec 2026 (user OK): 15 requests, 6,044 records, 20 states, 114 state-crop prices. The filter is a loose word match, so the job keeps only exact commodity names (e.g. "Paddy(Common)", "Red gram/Arhar/Tur(whole)") and drops duplicates
-  - [ ] Later: state page panel; sowing progress once its terms allow reuse
+  - [x] State page panel (29 Dec 2026): the state's crops with price, range, mandis and date (tap a crop for mandis near the state price), note and credit; under the districts map on desktop. Same file as the map, fetched once
+  - [ ] Later: sowing progress once its terms allow reuse
 - [x] Health layer (IDSP weekly outbreak reports; terms in `docs/health-sources.md`)
   - [x] Sources checked: IDSP (copyright policy: reproduce with prominent credit) used; WHO DON (licence covers publications only), MoHFW and PIB (block automated readers), data.gov.in (not checked yet) not used
   - [x] `pipeline/health.mjs` + own PDF reader `pipeline/idsp-pdf.mjs` → `health.json` every 3 hours: newest 3 weekly reports, every field as written, district matched to our map

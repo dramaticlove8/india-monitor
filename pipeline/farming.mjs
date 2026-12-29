@@ -18,10 +18,13 @@
 //  - one small filtered request per commodity (filters[commodity]=…), one at a time,
 //    GAP_MS apart, at most MAX_PAGES pages of PAGE records each
 //
-// READY TO SHARE: the same dataset also feeds the "Fuel and food prices" layer
+// SHARED WITH THE PRICES LAYER: the same dataset also feeds the "Fuel and food prices" layer
 // (onion, tomato, potato). This script reads those commodities too and saves every raw
-// record it read (no key) to pipeline/.cache/mandi-records.json, with the read time,
-// so that layer can read the file instead of calling the API (for now it keeps its own requests).
+// record it read (no key) to pipeline/.cache/mandi-records.json as { resource, readAt,
+// failed, records }. pipeline/prices.mjs reads that file first (when readAt is under 7 h old
+// and `failed` has no onion/tomato/potato) and calls the API itself only otherwise.
+// Keep stable: the path, those fields, the crop ids in `failed`, the raw field names, and
+// this job's step running before the prices step in update-data.yml.
 //
 // 1. For each commodity: reads its records (state, district, market, variety, arrival
 //    date, min / max / modal price in ₹ per quintal).

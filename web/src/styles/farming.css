@@ -56,3 +56,12 @@
 .fm-tops { list-style: none; margin: 0 0 0.35rem; padding: 0 0 0 0.9rem; display: grid; gap: 0.12rem; font-size: 0.76rem; color: var(--m-muted); }
 .fm-tops b { color: var(--m-text); font-weight: 600; }
 .fm-var { margin: 0 0 0.35rem 0.9rem; font-size: 0.72rem; color: var(--m-muted); }
+
+/* Farming panel on a state page (stateDash.ts). This follows the page theme, not the
+   always-dark map, so the card's map colours are swapped for the page's own. */
+.sdash__farm { --m-line: var(--line); --m-text: var(--ink); --m-muted: var(--muted); --fm-line: #84cc16; --fm-light: #a3e635; }
+:root[data-theme="light"] .sdash__farm { --fm-line: #4d7c0f; --fm-light: #3f6212; }
+:root[data-theme="light"] .sdash__farm .fm-old { color: #b45309; }
+.fm-sd .fm-list { margin-top: 0; }
+.fm-sd .fm-row summary { min-height: 44px; }
+.fm-sd__none { margin: 0 0 0.5rem; color: var(--muted); }

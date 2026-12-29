@@ -75,6 +75,7 @@ const S = {
   markets: { en: 'mandis', hi: 'मंडियां' },
   market: { en: 'mandi', hi: 'मंडी' },
   crops: { en: 'crops', hi: 'फ़सलें' },
+  crop: { en: 'crop', hi: 'फ़सल' },
   range: { en: 'Range', hi: 'दायरा' },
   latest: { en: 'Latest', hi: 'ताज़ा' },
   top: { en: 'Mandis near the state price', hi: 'राज्य के भाव के आसपास की मंडियां' },
@@ -87,6 +88,7 @@ const S = {
   noFile: { en: 'Farming: no mandi prices yet (the first update has not run).', hi: 'खेती: अभी मंडी भाव नहीं हैं (पहला अपडेट नहीं चला)।' },
   licence: { en: 'Licence', hi: 'लाइसेंस' },
   sampleNote: { en: 'SAMPLE: made-up prices for testing the look, not real.', hi: 'नमूना: रूप जांचने के लिए बनाए गए भाव, असली नहीं।' },
+  tapRow: { en: 'Tap a crop to see mandis near the state price.', hi: 'राज्य के भाव के आसपास की मंडियां देखने के लिए फ़सल पर टैप करें।' },
 } satisfies Record<string, Bilingual>;
 const s = (key: keyof typeof S, lang: Lang) => pick(S[key], lang);
 
@@ -134,6 +136,74 @@ function credit(d: FarmingData): string {
     + ` <a href="${esc(safeUrl(src.licenceUrl))}" target="_blank" rel="noopener noreferrer" lang="en">${esc(src.licence)}</a>`;
 }
 
+let loading: Promise<FarmingData> | null = null;
+/** farming.json, fetched once and shared by the map layer and the state page panel.
+ *  Rejects with Error('nofile') while there is no file yet (the first update has not run). */
+function loadFarming(): Promise<FarmingData> {
+  loading ??= fetch('./data/farming.json')
+    .then((r) => {
+      // No file yet: 404, or the dev server's page instead of JSON.
+      if (r.status === 404 || !(r.headers.get('content-type') ?? '').includes('json')) throw new Error('nofile');
+      if (!r.ok) throw new Error(`farming.json: ${r.status}`);
+      return r.json() as Promise<FarmingData>;
+    })
+    .catch((err: Error) => {
+      loading = null; // try again next time
+      throw err;
+    });
+  return loading;
+}
+
+/** A state's crops with recent prices, in the shown order. */
+function cropsIn(d: FarmingData, code: string): [CropId, CropPrice][] {
+  const st = d.states[code];
+  if (!st) return [];
+  return CROPS.filter((c) => st[c.id] && daysOld(st[c.id]!.date) <= d.maxAgeDays + 1).map((c) => [c.id, st[c.id]!]);
+}
+
+/** One crop: state price, range, mandis, date; opens to the example mandis. */
+function cropRow([id, p]: [CropId, CropPrice], lang: Lang): string {
+  const old = daysOld(p.date) > OLD_DAYS;
+  const tops = p.top
+    .map(([market, district, variety, modal, date]) =>
+      `<li><b>${esc(market)}</b>${district && district !== market ? `, ${esc(district)}` : ''}${variety ? ` · <span lang="en">${esc(variety)}</span>` : ''} · ${esc(rupees(modal, lang))} · ${esc(formatDate(date, lang))}</li>`)
+    .join('');
+  return `<li class="fm-row${id === picked ? ' is-picked' : ''}">
+      <details>
+        <summary><span class="fm-row__name">${esc(cropName(id, lang))}</span><b class="fm-row__price">${esc(rupees(p.modal, lang))}</b>
+          <small class="fm-row__sub${old ? ' fm-old' : ''}">${esc(`${s('range', lang)} ${rupees(p.min, lang)}–${rupees(p.max, lang)} · ${p.markets} ${s(p.markets === 1 ? 'market' : 'markets', lang)} · ${formatDate(p.date, lang)}`)}</small></summary>
+        <p class="fm-tophead">${esc(s('top', lang))}</p>
+        <ul class="fm-tops">${tops}</ul>
+        ${p.varieties > 1 ? `<p class="fm-var">${p.varieties} ${esc(s('varieties', lang))}</p>` : ''}
+      </details></li>`;
+}
+
+/** Farming panel on a state page (`[data-sd-farm]`, in stateDash.ts). Safe to call after every render.
+ *  Hidden while there is no file yet or it cannot be loaded. */
+export function fillFarmingStateDash(root: HTMLElement, lang: Lang): void {
+  const panel = root.querySelector<HTMLElement>('[data-sd-farm]');
+  const code = root.querySelector<HTMLElement>('[data-state-dash]')?.dataset.stateDash;
+  if (!panel || !code) return;
+  loadFarming()
+    .then((d) => {
+      if (!panel.isConnected) return;
+      const list = cropsIn(d, code);
+      const old = !!d.newestArrival && daysOld(d.newestArrival) > OLD_DAYS;
+      panel.innerHTML = `
+        <header class="panel__head"><h2 id="sd-farm">${esc(s('layer', lang))}: ${esc(s('chip', lang))}</h2>
+          <span class="wpanel__count">${d.sample ? '<span class="badge-sample">SAMPLE</span> ' : ''}${list.length ? `${list.length} ${esc(s(list.length === 1 ? 'crop' : 'crops', lang))} · ₹${esc(s('perQ', lang))}` : ''}</span></header>
+        <div class="panel__body fm-sd">
+          ${list.length ? `<ul class="fm-list">${list.map((c) => cropRow(c, lang)).join('')}</ul>` : `<p class="fm-sd__none">${esc(s('noData', lang))}</p>`}
+          <p class="sdash__note">${d.sample ? `${esc(s('sampleNote', lang))} ` : ''}${esc(s('note', lang))}${list.length ? ` ${esc(s('tapRow', lang))}` : ''}</p>
+          <p class="sdash__src">${credit(d)} · ${esc(s('read', lang))} ${esc(formatTime(d.readAt, lang))}${old ? ` · <b class="fm-old">${esc(s('old', lang))}</b>` : ''}</p>
+        </div>`;
+      panel.hidden = false;
+    })
+    .catch((err: Error) => {
+      if (err.message !== 'nofile') console.error(err);
+    });
+}
+
 /** Key, crop switches, note and source under the map (shown while the layer is on). */
 export function farmingShell(lang: Lang): string {
   const chip = (id: CropId | '', label: string) =>
@@ -166,11 +236,7 @@ export function createFarmingLayer(o: {
   let marks: Mark[] = [];
 
   /** Crops of a state still within the data's age limit. */
-  function cropsOf(code: string): [CropId, CropPrice][] {
-    const st = data?.states[code];
-    if (!st || !data) return [];
-    return CROPS.filter((c) => st[c.id] && daysOld(st[c.id]!.date) <= data!.maxAgeDays + 1).map((c) => [c.id, st[c.id]!]);
-  }
+  const cropsOf = (code: string): [CropId, CropPrice][] => (data ? cropsIn(data, code) : []);
 
   section.querySelector('.livemap__fm')?.addEventListener('click', (e) => {
     const b = (e.target as Element).closest<HTMLButtonElement>('.fm-sw');
@@ -225,13 +291,7 @@ export function createFarmingLayer(o: {
   function ensure() {
     if (!layerOn.farming || requested) return;
     requested = true;
-    fetch('./data/farming.json')
-      .then((r) => {
-        // No file yet (the first update has not run): 404, or the dev server's page instead of JSON.
-        if (r.status === 404 || !(r.headers.get('content-type') ?? '').includes('json')) throw new Error('nofile');
-        if (!r.ok) throw new Error(`farming.json: ${r.status}`);
-        return r.json() as Promise<FarmingData>;
-      })
+    loadFarming()
       .then((d) => {
         if (!section.isConnected) return;
         data = d;
@@ -303,23 +363,7 @@ export function createFarmingLayer(o: {
     const list = cropsOf(code);
     const p = picked ? list.find(([id]) => id === picked) : list[0];
     const line = p ? `${cropName(p[0], lang)} ${rupees(p[1].modal, lang)}${s('perQ', lang)}` : '';
-    return `<strong>${esc(st ? pick(st.name, lang) : code)}</strong><span>${esc([`${list.length} ${s('crops', lang)}`, line].filter(Boolean).join(' · '))}</span>`;
-  }
-
-  function cropRow([id, p]: [CropId, CropPrice]): string {
-    const old = daysOld(p.date) > OLD_DAYS;
-    const tops = p.top
-      .map(([market, district, variety, modal, date]) =>
-        `<li><b>${esc(market)}</b>${district && district !== market ? `, ${esc(district)}` : ''}${variety ? ` · <span lang="en">${esc(variety)}</span>` : ''} · ${esc(rupees(modal, lang))} · ${esc(formatDate(date, lang))}</li>`)
-      .join('');
-    return `<li class="fm-row${id === picked ? ' is-picked' : ''}">
-      <details>
-        <summary><span class="fm-row__name">${esc(cropName(id, lang))}</span><b class="fm-row__price">${esc(rupees(p.modal, lang))}</b>
-          <small class="fm-row__sub${old ? ' fm-old' : ''}">${esc(`${s('range', lang)} ${rupees(p.min, lang)}–${rupees(p.max, lang)} · ${p.markets} ${s(p.markets === 1 ? 'market' : 'markets', lang)} · ${formatDate(p.date, lang)}`)}</small></summary>
-        <p class="fm-tophead">${esc(s('top', lang))}</p>
-        <ul class="fm-tops">${tops}</ul>
-        ${p.varieties > 1 ? `<p class="fm-var">${p.varieties} ${esc(s('varieties', lang))}</p>` : ''}
-      </details></li>`;
+    return `<strong>${esc(st ? pick(st.name, lang) : code)}</strong><span>${esc([`${list.length} ${s(list.length === 1 ? 'crop' : 'crops', lang)}`, line].filter(Boolean).join(' · '))}</span>`;
   }
 
   /** Tap on a state's marker: its card. */
@@ -333,8 +377,8 @@ export function createFarmingLayer(o: {
     const html = `<button type="button" class="pop__close" aria-label="${esc(t('close', lang))}">×</button>
       <div class="pop__chips">${data.sample ? '<span class="badge-sample">SAMPLE</span>' : ''}<span>${esc(s('layer', lang))}</span><span>${esc(s('chip', lang))}</span></div>
       <h3>${esc(st ? pick(st.name, lang) : code)}</h3>
-      <p class="pop__place">₹${esc(s('perQ', lang))} · ${list.length} ${esc(s('crops', lang))}</p>
-      ${list.length ? `<ul class="fm-list">${list.map(cropRow).join('')}</ul>` : `<p>${esc(s('noData', lang))}</p>`}
+      <p class="pop__place">₹${esc(s('perQ', lang))} · ${list.length} ${esc(s(list.length === 1 ? 'crop' : 'crops', lang))}</p>
+      ${list.length ? `<ul class="fm-list">${list.map((c) => cropRow(c, lang)).join('')}</ul>` : `<p>${esc(s('noData', lang))}</p>`}
       <p class="pop__note">${data.sample ? `${esc(s('sampleNote', lang))} ` : ''}${esc(s('note', lang))}</p>
       <div class="pop__meta">${credit(data)}</div>`;
     return { html, el: target.closest('.fm') };

@@ -55,6 +55,7 @@ Used by the **Power plants** map layer. Full source check: `docs/power-plant-sou
   - `Global-Wind-Power-Tracker-February-2026.xlsx` (sheet "Data"): "Global Energy Monitor, Global Wind Power Tracker, February 2026 release."
   - `Global Bioenergy Power Tracker (GBPT) - v4.xlsx` (sheet "Data"): "Global Energy Monitor, Global Bioenergy Power Tracker, September 2026 release."
   - (`Geothermal-Power-Tracker-March-2026-Final.xlsx` was also copied; it has no plant in India and is not used.)
+- `power-india-states.csv`: per state (and `IN` for all India) and fuel: MW working, being built and planned, working plants, and working solar MW from TransitionZero rows. Counts every plant of any size the trackers list, for the state page panel. Made by `npm run powerplants` from the xlsx files; without them the script reads this file back.
 - `power-india.csv`: the India unit rows of the plants shown (3,158 rows), with values unchanged and the columns of all seven trackers put under one set of names. Made by `npm run powerplants`.
 - `npm run powerplants` (`scripts/prepare-power-plants.mjs`) writes `public/data/powerplants.json`. It reads the seven xlsx files if they are all in `power/`, otherwise the CSV.
 
