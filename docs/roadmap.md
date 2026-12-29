@@ -94,6 +94,8 @@ Follows the build plan in the project draft. Tick items as they are done.
   - [x] Map layer: states shaded (ongoing / ended in the last 7 days) with an icon, tap card with the source's own words and link, national/network notice under the map, legend and source line, English and Hindi
   - [x] Cloudflare Radar token added as a GitHub secret by the owner (28 Dec 2026)
   - [x] Round 2 (29 Dec 2026): English only; SFLC.in "Active" entries over a year old leave the map; Cloudflare network names labelled "Networks affected", SFLC.in's as "Connection"; Cloudflare traffic line (7 days, relative) with verified dips; SFLC.in history since 2012 (`outages-history.json`: all 94 list pages read once, then only new ones) with a bar chart per year and the count in each state's card; "Internet shutdowns" panel on state pages; IODA permission email drafted (`docs/ioda-permission-email.md`)
+  - [x] Round 3 (29 Dec 2026): history on the map ("Since 2012" and one year at a time, tap a year bar), split by connection and nature, lengths of shutdowns (all 936 entry pages read once with the owner's OK), traffic chooser (all India, Jio, Airtel, Vi, BSNL, states), state traffic line on state pages
+  - [ ] Home page line when a shutdown is ongoing (waiting for the UI session's OK on home.ts and main.ts)
   - [ ] IODA (Georgia Tech): the owner sends the permission email; use its signals only if they say yes
 - [ ] Government updates layer
   - [x] Sources checked (`docs/government-sources.md`): PIB allows reuse but blocks automated readers; Gazette, MyGov not usable; Tripura and Meghalaya allow reuse without asking; most states need emailed permission

@@ -27,6 +27,9 @@ Notes:
 - **SFLC.in history (29 Dec 2026):** the list page embeds SFLC.in's own chart data (totals per year since 2012 and the top 10 states) as JSON; we copy those numbers as they are. The owner OK'd reading all 94 list pages once (about 3.7 MB, 1.5 s apart): 936 entries, matching SFLC.in's count, and our per-year counts match its chart exactly. SFLC.in's state chart lists "Jammu and Kashmir" (449) and "Jammu & Kashmir" (5) apart; we count both as one state (454).
 - **Cloudflare traffic (29 Dec 2026):** `GET /radar/netflows/timeseries?location=IN&dateRange=7d&aggInterval=1h&normalization=MIN0_MAX` and `GET /radar/traffic_anomalies?location=IN&dateRange=7d&status=VERIFIED`, same "Radar Read" token and the same CC BY-NC 4.0 data licence. The values are relative, not user counts, and a dip is not proof of a shutdown; the site says so.
 
+- **SFLC.in lengths (29 Dec 2026):** SFLC.in's GitLab repository (gitlab.com/sflcin/internetshutdowns.in, GPL-3.0 website code) holds no data, and the site has no public export, so the length of each shutdown comes from its own entry page ("Duration (hours)", else the "Shutdown Window"). The owner OK'd reading all 936 entry pages once (about 14 MB, 1.5 s apart).
+- **Cloudflare per company and per state (29 Dec 2026):** netflows takes `asn` (one or more AS numbers, combined into one line) and `geoId` (GeoNames ids; `/radar/geolocations?location=IN` lists India's regions as `ADM1`). Same token and licence. The lines are relative to themselves, not user counts.
+
 ## Not usable without permission
 
 | Source | Reason |

@@ -16,6 +16,8 @@ export function homePage(data: AppData, lang: Lang): string {
   const top10 = inPageLanguageFirst(data.stories, lang).slice(0, 10);
   return `
     ${alertStrip(activeAlerts(data.alerts), lang)}
+    <!-- internet layer: ongoing shutdown line (filled by internetLayer.ts fillNetAlert; hidden most days) -->
+    <div class="netalert" data-net-alert hidden></div>
     <div class="dash">
       ${liveMapShell(data, lang)}
       <div class="dash__grid">

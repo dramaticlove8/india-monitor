@@ -125,6 +125,11 @@ jobs:
               cp /tmp/outages-history.json web/public/data/outages-history.json
               echo "Restored outages-history.json from the data branch"
             fi
+            # outages-traffic.json: Cloudflare traffic per state; kept if a run cannot read it.
+            if git show FETCH_HEAD:outages-traffic.json > /tmp/outages-traffic.json 2>/dev/null; then
+              cp /tmp/outages-traffic.json web/public/data/outages-traffic.json
+              echo "Restored outages-traffic.json from the data branch"
+            fi
             if git show FETCH_HEAD:earthquakes.json > /tmp/earthquakes.json 2>/dev/null; then
               cp /tmp/earthquakes.json web/public/data/earthquakes.json
               echo "Restored earthquakes.json from the data branch"
@@ -390,6 +395,7 @@ jobs:
           cp web/public/data/weather.json web/public/data/stories.json "$tmp/"
           cp web/public/data/outages.json "$tmp/" # internet layer
           cp web/public/data/outages-history.json "$tmp/" # internet layer history
+          cp web/public/data/outages-traffic.json "$tmp/" 2>/dev/null || true # internet layer state traffic
           cp web/public/data/air-quality.json "$tmp/" 2>/dev/null || true # air quality
           cp web/public/data/air-estimate.json "$tmp/" 2>/dev/null || true # air quality estimates
           cp web/public/data/earthquakes.json "$tmp/"
@@ -413,6 +419,7 @@ jobs:
           git add weather.json stories.json
           git add outages.json # internet layer
           git add outages-history.json # internet layer history
+          if [ -f outages-traffic.json ]; then git add outages-traffic.json; fi # internet layer state traffic
           if [ -f air-quality.json ]; then git add air-quality.json; fi # air quality
           if [ -f air-estimate.json ]; then git add air-estimate.json; fi # air quality estimates
           git add earthquakes.json

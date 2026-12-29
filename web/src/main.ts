@@ -18,7 +18,7 @@ import { fillPowerStateDash } from './components/powerPlantsLayer'; // power pla
 import { fillCoalStateDash } from './components/coalLayer'; // coal mines & terminals: panel on state pages
 import { fillFarmingStateDash } from './components/farmingLayer'; // farming panel on state pages
 import { fillQuakeStateDash } from './components/quakeLayer'; // earthquakes panel on state pages
-import { fillNetStateDash } from './components/internetLayer'; // internet panel on state pages
+import { fillNetAlert, fillNetStateDash } from './components/internetLayer'; // internet panel on state pages; internet layer: ongoing shutdown line
 import { fillHealthStateDash } from './components/healthLayer'; // health layer: panel on state pages
 import { fillMethaneStateDash } from './components/methaneLayer'; // methane plumes panel on state pages
 import { fillRoadsStateDash, findRoadOnMap } from './components/roadsLayer'; // roads panel on state pages
@@ -86,6 +86,7 @@ function render(): void {
   fillRoadsStateDash(root, lang); // roads and highways panel on state pages
   fillFiresStateDash(root, lang); // fires panel on state pages
   fillNetStateDash(root, lang); // internet panel on state pages
+  fillNetAlert(root, lang); // internet layer: ongoing shutdown line on the home page
   fillPowerCutsStateDash(root, lang, data.stories, !!data.storiesSample); // power cuts panel on state pages
   fillFiresToday(root, lang); // fires: home "Fires today" panel
   fillGovStateDash(root); // government updates panel on state pages
@@ -186,6 +187,13 @@ root.addEventListener('click', (e) => {
   // Elections panel on a state page (electionsLayer.ts): "See on the map" → the elections layer.
   if (target.closest('[data-action="show-elections"]')) {
     switchLayerOn('elections'); // area layer: it takes over the state shading
+    if (parseRoute().name === 'home') render();
+    else go('/');
+    setTimeout(() => root.querySelector('#india-map')?.scrollIntoView({ behavior: 'smooth', block: 'start' }), 80);
+  }
+  // internet layer: ongoing shutdown line on the home page → the Internet layer.
+  if (target.closest('[data-action="show-internet"]')) {
+    switchLayerOn('internet'); // area layer: it takes over the state shading
     if (parseRoute().name === 'home') render();
     else go('/');
     setTimeout(() => root.querySelector('#india-map')?.scrollIntoView({ behavior: 'smooth', block: 'start' }), 80);

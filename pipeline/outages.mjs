@@ -10,6 +10,9 @@
 //   node pipeline/outages.mjs --full-history    also read every page of the SFLC.in list (94 pages in Dec 2026,
 //                                               about 3.7 MB, one every 1.5 s) to rebuild outages-history.json.
 //                                               Without it, only new pages are read (usually just page 1).
+//   node pipeline/outages.mjs --full-durations  also read the page of every history entry that has no length yet
+//                                               (936 pages in Dec 2026, about 14 MB, one every 1.5 s, cached in
+//                                               pipeline/.cache/sflc/). Without it, only new entries' pages are read.
 //
 // Sources (terms checked on each source's own pages, 28 Dec 2026; see docs/outage-sources.md):
 //   - SFLC.in Internet Shutdowns Tracker (internetshutdowns.in): shutdowns ordered in India, with
@@ -89,6 +92,20 @@ const outFile = opt('--out') ? toUrl(opt('--out')) : new URL('web/public/data/ou
 const now = opt('--now') ? new Date(opt('--now')) : new Date();
 const historyFile = opt('--history') ? toUrl(opt('--history')) : new URL('web/public/data/outages-history.json', ROOT);
 const FULL_HISTORY = args.includes('--full-history');
+const FULL_DURATIONS = args.includes('--full-durations');
+/** Entry pages read per normal run for the history (new entries, and recent ones without a length yet). */
+const DURATION_PAGES_PER_RUN = 15;
+const trafficFile = opt('--traffic-out') ? toUrl(opt('--traffic-out')) : new URL('web/public/data/outages-traffic.json', ROOT);
+/**
+ * The four big mobile companies, by their networks (AS numbers). Several AS numbers of one company are
+ * asked together, so Cloudflare gives one line for the company.
+ */
+const COMPANIES = [
+  { id: 'jio', name: 'Jio', asns: [55836] },
+  { id: 'airtel', name: 'Airtel', asns: [9498, 45609, 24560] },
+  { id: 'vi', name: 'Vi (Vodafone Idea)', asns: [38266, 55410] },
+  { id: 'bsnl', name: 'BSNL', asns: [9829] },
+];
 const CACHE = new URL('pipeline/.cache/sflc/', ROOT);
 
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
@@ -315,10 +332,9 @@ async function cfGet(path, offlineName) {
 
 const asnName = (d) => (d?.name ? `${d.name} (AS${d.asn})` : `AS${d.asn}`);
 
-/** India's internet traffic over 7 days (relative, 0–1) and the dips Cloudflare verified. */
-async function trafficFromCloudflare() {
-  const series = await cfGet('/netflows/timeseries?location=IN&dateRange=7d&aggInterval=1h&normalization=MIN0_MAX&format=json', 'cloudflare-traffic.json');
-  const r = series.result ?? {};
+/** One netflows answer → [[time, 0–1], …] (hourly, 7 days). */
+function seriesPoints(answer) {
+  const r = answer.result ?? {};
   const s = r.serie_0 ?? Object.values(r).find((v) => v && Array.isArray(v.timestamps));
   if (!s || !Array.isArray(s.timestamps) || !Array.isArray(s.values)) throw new Error('no time series in the traffic answer');
   const points = [];
@@ -328,6 +344,23 @@ async function trafficFromCloudflare() {
     if (Number.isFinite(v) && !Number.isNaN(d.getTime())) points.push([d.toISOString(), Math.round(v * 1000) / 1000]);
   });
   if (points.length < 24) throw new Error(`only ${points.length} traffic points`);
+  return points;
+}
+const NETFLOWS = '/netflows/timeseries?dateRange=7d&aggInterval=1h&normalization=MIN0_MAX&format=json';
+
+/** India's internet traffic over 7 days (relative, 0–1), per mobile company, and the dips Cloudflare verified. */
+async function trafficFromCloudflare() {
+  const points = seriesPoints(await cfGet(`${NETFLOWS}&location=IN`, 'cloudflare-traffic.json'));
+  // Per company: one line each. A company that fails is left out; the rest still show.
+  const networks = [];
+  for (const c of COMPANIES) {
+    try {
+      await sleep(300);
+      networks.push({ id: c.id, name: c.name, asns: c.asns, points: seriesPoints(await cfGet(`${NETFLOWS}&asn=${c.asns.join(',')}`, `cloudflare-traffic-${c.id}.json`)) });
+    } catch (err) {
+      console.log(`Cloudflare traffic ${c.name}: ${String(err.message ?? err)}`);
+    }
+  }
   await sleep(500);
   const an = await cfGet('/traffic_anomalies?location=IN&dateRange=7d&status=VERIFIED&limit=50&format=json', 'cloudflare-anomalies.json');
   const dips = [];
@@ -344,8 +377,47 @@ async function trafficFromCloudflare() {
     });
   }
   dips.sort((a, b) => Date.parse(b.start) - Date.parse(a.start));
-  console.log(`Cloudflare traffic: ${points.length} points, ${dips.length} verified dips`);
-  return { points, dips };
+  console.log(`Cloudflare traffic: ${points.length} points, ${networks.length}/${COMPANIES.length} companies, ${dips.length} verified dips`);
+  return { points, dips, networks };
+}
+
+/**
+ * Traffic per state: Cloudflare's regions for India (GeoNames ADM1 ids from /radar/geolocations), one
+ * netflows line each. Written to outages-traffic.json (values only, hourly from `start`), read by the
+ * Internet panel's chooser and the state pages. States Cloudflare has no line for are left out.
+ */
+async function stateTrafficFromCloudflare() {
+  const geo = await cfGet('/geolocations?location=IN&limit=100&format=json', 'cloudflare-geolocations.json');
+  const regions = (geo.result?.geolocations ?? []).filter((g) => g.type === 'ADM1' && g.geoId);
+  if (!regions.length) throw new Error('Cloudflare lists no regions for India');
+  const states = {};
+  const unmatched = [];
+  let start = null;
+  for (const g of regions) {
+    const code = STATE_NAMES.get(norm(g.name ?? '')) ?? statesInText(g.name)[0];
+    if (!code) {
+      unmatched.push(g.name);
+      continue;
+    }
+    try {
+      await sleep(300);
+      const pts = seriesPoints(await cfGet(`${NETFLOWS}&geoId=${g.geoId}`, `cloudflare-traffic-geo-${g.geoId}.json`));
+      start ??= pts[0][0];
+      // Align on the shared start hour: values only, one per hour (null where an hour is missing).
+      const t0 = Date.parse(start);
+      const vals = [];
+      for (const [tm, v] of pts) {
+        const i = Math.round((Date.parse(tm) - t0) / 3600000);
+        if (i >= 0 && i < 24 * 8) vals[i] = v;
+      }
+      states[code] = { name: g.name, geoId: String(g.geoId), values: Array.from(vals, (v) => (v === undefined ? null : v)) };
+    } catch (err) {
+      console.log(`  ${g.name}: ${String(err.message ?? err)}`);
+    }
+  }
+  if (!Object.keys(states).length) throw new Error('no state line could be read');
+  console.log(`Cloudflare state traffic: ${Object.keys(states).length} states${unmatched.length ? `; not matched: ${unmatched.join(', ')}` : ''}`);
+  return { start, stepMinutes: 60, states };
 }
 
 async function fromCloudflare() {
@@ -434,10 +506,43 @@ function chartData(html, id) {
   return null;
 }
 const clean = (v) => (v && !/^na$/i.test(v) ? v : null);
-/** One history row: [id, state code or null, state as written, date listed (India), connection, nature]. */
+/**
+ * One history row: [id, state code or null, state as written, date listed (India), connection, nature, hours].
+ * hours (7th value): the shutdown's length as SFLC.in gives it ("Duration (hours)", else worked out from its
+ * window); null = the page was read but gives no length; missing = the page has not been read yet.
+ */
 function histRow(r) {
   const p = parseIst(r.published);
   return [Number(r.id), STATE_NAMES.get(norm(r.state)) ?? null, r.state, p ? new Date(p.getTime() + 5.5 * 3600000).toISOString().slice(0, 10) : null, clean(r.network), clean(r.nature)];
+}
+
+/** The length in hours from an entry page, or null. Only SFLC.in's own figures: its duration, else its window. */
+function hoursOf(entry) {
+  const d = entry.duration || '';
+  let m = d.match(/(\d+(?:\.\d+)?)\s*(?:hours?|hrs?)\b/i);
+  if (m) return Number(m[1]);
+  m = d.match(/(\d+(?:\.\d+)?)\s*days?\b/i);
+  if (m) return Number(m[1]) * 24;
+  if (/^\s*\d+(?:\.\d+)?\s*$/.test(d)) return Number(d);
+  const a = parseIst(entry.from);
+  const b = /present/i.test(entry.to || '') ? null : parseIst(entry.to);
+  if (a && b && b > a && b - a < 400 * DAY) return Math.round(((b - a) / 3600000) * 10) / 10;
+  return null;
+}
+
+/** An entry's own page, for the history (cached; SFLC.in redirects /india-shutdowns/<id>/x/ to the right address). */
+async function historyEntryPage(id) {
+  if (offlineDir) {
+    const f = new URL(`sflc-${id}.html`, offlineDir);
+    return existsSync(f) ? readFileSync(f, 'utf8') : null;
+  }
+  const cached = new URL(`hist-${id}.html`, CACHE);
+  if (existsSync(cached)) return readFileSync(cached, 'utf8');
+  await sleep(SFLC_GAP_MS);
+  const html = await getText(`${SFLC_LIST}${id}/x/`);
+  mkdirSync(CACHE, { recursive: true });
+  writeFileSync(cached, html);
+  return html;
 }
 
 async function buildHistory(page1) {
@@ -455,8 +560,12 @@ async function buildHistory(page1) {
   const add = (html) => {
     let fresh = 0;
     for (const r of readList(html)) {
-      if (!known.has(Number(r.id))) fresh++;
-      known.set(Number(r.id), histRow(r));
+      const id = Number(r.id);
+      const old = known.get(id);
+      if (!old) fresh++;
+      const row = histRow(r);
+      if (old && old.length > 6) row.push(old[6]); // keep the length already read
+      known.set(id, row);
     }
     return fresh;
   };
@@ -477,6 +586,24 @@ async function buildHistory(page1) {
     fresh = add(html);
   }
   const rows = [...known.values()].sort((a, b) => b[0] - a[0]);
+  // Lengths: read the pages of entries without one. Normally only new entries (and those listed in the last
+  // 30 days whose page gave no length yet); with --full-durations, every entry not read before.
+  const recent = new Date(now.getTime() - 30 * DAY).toISOString().slice(0, 10);
+  const todo = rows.filter((r) => r.length < 7 || (r[6] === null && r[3] && r[3] >= recent));
+  const batch = FULL_DURATIONS ? todo : todo.slice(0, DURATION_PAGES_PER_RUN);
+  let pagesRead = 0;
+  for (const r of batch) {
+    try {
+      const html = await historyEntryPage(r[0]);
+      if (!html) continue;
+      r[6] = hoursOf(readEntry(html));
+      pagesRead++;
+    } catch (err) {
+      console.log(`  entry ${r[0]}: ${String(err.message ?? err)}`);
+      if (!FULL_DURATIONS) break; // try again next run
+    }
+  }
+  if (pagesRead) console.log(`SFLC.in history: ${pagesRead} entry pages read for lengths, ${rows.filter((r) => r.length < 7).length} still without`);
   const out = {
     sample: false,
     generatedAt: now.toISOString(),
@@ -489,7 +616,7 @@ async function buildHistory(page1) {
     topStates: chartData(page1, 'state-graph-data') ?? prev?.topStates ?? null,
     // Our copy of the list: complete when it holds (nearly) every entry SFLC.in counts.
     complete: total ? rows.length >= total * 0.98 : false,
-    columns: ['id', 'state', 'stateText', 'listedOn', 'connection', 'nature'],
+    columns: ['id', 'state', 'stateText', 'listedOn', 'connection', 'nature', 'hours'],
     rows,
   };
   writeFileSync(historyFile, `${JSON.stringify(out)}\n`);
@@ -506,7 +633,7 @@ if (sflcPage1) {
 
 // ---------- Cloudflare traffic
 
-let traffic = { ok: true, checkedAt: now.toISOString(), points: [], dips: [] };
+let traffic = { ok: true, checkedAt: now.toISOString(), points: [], dips: [], networks: [] };
 try {
   traffic = { ...traffic, ...(await trafficFromCloudflare()) };
 } catch (err) {
@@ -514,7 +641,17 @@ try {
   console.log(`Cloudflare traffic: ${error}`);
   const p = previous?.sample === false ? previous.traffic : null;
   // Keep the last good line (with its own time) so the panel can say how old it is.
-  traffic = p?.points?.length ? { ...p, ok: false, error } : { ok: false, error, checkedAt: now.toISOString(), points: [], dips: [] };
+  traffic = p?.points?.length ? { ...p, ok: false, error } : { ok: false, error, checkedAt: now.toISOString(), points: [], dips: [], networks: [] };
+}
+
+// ---------- Cloudflare traffic per state (own file, so outages.json stays small)
+
+try {
+  const st = await stateTrafficFromCloudflare();
+  writeFileSync(trafficFile, `${JSON.stringify({ sample: false, generatedAt: now.toISOString(), ok: true, licence: SOURCES.cloudflare.licence, credit: 'Cloudflare Radar (CC BY-NC 4.0)', note: 'Relative traffic per state: 1 = the busiest hour of these 7 days in that state. Not user counts. A dip is not proof of a shutdown.', ...st })}\n`);
+} catch (err) {
+  // Keep the last good file as it is; it carries its own time.
+  console.log(`Cloudflare state traffic: ${String(err.message ?? err)}${existsSync(trafficFile) ? ' (previous file kept)' : ''}`);
 }
 
 events.sort((a, b) => Number(b.ongoing) - Number(a.ongoing) || (Date.parse(b.start ?? b.listedOn ?? 0) || 0) - (Date.parse(a.start ?? a.listedOn ?? 0) || 0));
