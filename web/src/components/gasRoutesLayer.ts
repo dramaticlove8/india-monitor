@@ -43,6 +43,8 @@ export interface GasPipeline {
   wiki?: string;
   /** States the mapped route passes through (worked out by India Monitor from GEM's route). */
   states?: string[];
+  /** Mapped route length (km) per state code, worked out by India Monitor from the route. */
+  stateKm?: Record<string, number>;
   /** Route parts, each a list of [lon, lat]. */
   lines: [number, number][][];
 }
@@ -106,6 +108,27 @@ const ACC_KEY: Record<string, StringKey> = {
 const link = (url: string, text: string, attrs = '') =>
   `<a href="${esc(safeUrl(url))}" target="_blank" rel="noopener noreferrer"${attrs}>${esc(text)} ↗</a>`;
 
+/** Texts for the newer parts of this layer (English only, project rule 12). */
+const TX = {
+  thicker: 'Thicker line = more capacity',
+  listOpen: 'List of all pipelines',
+  listFind: 'Find a pipeline, owner, place or state',
+  listName: 'Pipeline',
+  listCarries: 'Carries',
+  listStatus: 'Status',
+  listLength: 'Length',
+  listCapacity: 'Capacity',
+  listStates: 'States',
+  listShow: 'Show on map',
+  listNone: 'No pipeline matches.',
+  listShown: (n: number, all: number) => (n === all ? `${all} pipelines` : `${n} of ${all} pipelines`),
+  connected: 'Gas pipelines starting or ending here',
+  connectedNote: 'Worked out by India Monitor: gas pipelines the source says start or end in this town, or whose mapped route ends within about 15 km of the terminal.',
+  sdKmHead: 'Mapped route length in this state',
+  sdKmNote: 'Worked out by India Monitor from the mapped routes. Branches the source does not map are not counted, so real lengths can be longer.',
+  source: 'source',
+};
+
 /** Which statuses are shown (switches in the key). Kept while the visitor moves between pages. */
 export const gasShow: Record<GasStatus, boolean> = { operating: true, construction: true, proposed: true };
 const STATUSES: GasStatus[] = ['operating', 'construction', 'proposed'];
@@ -134,6 +157,42 @@ const pipeShort = (p: GasPipeline) => {
   const name = /[-–]|\bto\b|Network|Grid|Line|Basin/i.test(short) ? short : full;
   return name + (p.segment ? ` (${p.segment})` : '');
 };
+
+/** Capacity in plain words, plus GEM's own figure ("107 MMSCMD"). Gas in bcm/y is also shown per day (÷ 365, rounded). */
+function capacityText(p: GasPipeline): { plain: string; source: string } | null {
+  if (p.capacity == null) return null;
+  const n = (x: number) => x.toLocaleString('en-IN', { maximumFractionDigits: x < 10 ? 2 : 1 });
+  const u = (p.capacityUnits ?? '').toLowerCase();
+  const source = `${p.capacity} ${p.capacityUnits ?? ''}`.trim();
+  const what = fuelOf(p) === 'oil' ? 'crude oil' : fuelOf(p) === 'ngl' ? 'LPG' : 'gas';
+  if (u === 'mmscmd') return { plain: `${n(p.capacity)} million cubic metres of gas a day`, source };
+  if (u === 'bcm/y') return { plain: `${n(p.capacity)} billion cubic metres of gas a year (about ${n((p.capacity * 1000) / 365)} million a day)`, source };
+  if (u === 'mtpa') return { plain: `${n(p.capacity)} million tonnes of ${what} a year`, source };
+  return { plain: source, source };
+}
+/** Gas capacity in million cubic metres a day, or oil/LPG in million tonnes a year (for line width). */
+function capacityNorm(p: GasPipeline): number | undefined {
+  if (p.capacity == null) return undefined;
+  const u = (p.capacityUnits ?? '').toLowerCase();
+  if (u === 'bcm/y') return (p.capacity * 1000) / 365;
+  if (u === 'mmscmd' || u === 'mtpa') return p.capacity;
+  return undefined;
+}
+/** Line width class: 1 small, 2 medium, 3 big (gas: under 10 / 10–30 / over 30 million m³ a day;
+ *  oil and LPG: under 3 / 3–10 / over 10 million tonnes a year). Unknown capacity: medium-thin (0). */
+function widthClass(p: GasPipeline): number {
+  const c = capacityNorm(p);
+  if (c == null) return 0;
+  const [a, b] = fuelOf(p) === 'gas' ? [10, 30] : [3, 10];
+  return c < a ? 1 : c <= b ? 2 : 3;
+}
+
+/** Great-circle distance in km. */
+function kmBetween([lon1, lat1]: [number, number], [lon2, lat2]: [number, number]): number {
+  const r = Math.PI / 180;
+  const a = Math.sin(((lat2 - lat1) * r) / 2) ** 2 + Math.cos(lat1 * r) * Math.cos(lat2 * r) * Math.sin(((lon2 - lon1) * r) / 2) ** 2;
+  return 2 * 6371 * Math.asin(Math.sqrt(a));
+}
 
 /** Name on the map: "Dahej LNG Terminal" → "Dahej LNG"; FSRUs keep their name. */
 const shortName = (n: string) => n.replace(/\s+LNG Terminal$/i, ' LNG');
@@ -173,7 +232,15 @@ export function gasShell(lang: Lang): string {
           ${line('operating')}${line('construction')}${line('proposed')}
           ${term('operating')}${term('construction')}${term('proposed')}
         </ul>
-        <p class="livemap__grnote">${esc(t('grNote', lang))}</p>
+        <p class="livemap__grnote">${esc(t('grNote', lang))} <span class="gr-thick"><svg viewBox="0 -4 30 8" aria-hidden="true"><path class="gr-l gr-l--key gr-w1" d="M1 0H9"/><path class="gr-l gr-l--key gr-w3" d="M13 0H29"/></svg>${esc(TX.thicker)}</span></p>
+        <details class="gr-list">
+          <summary>${esc(TX.listOpen)}</summary>
+          <div class="gr-list__body">
+            <input type="search" class="gr-list__find" placeholder="${esc(TX.listFind)}" aria-label="${esc(TX.listFind)}">
+            <p class="gr-list__count" aria-live="polite"></p>
+            <div class="gr-list__wrap"></div>
+          </div>
+        </details>
         <p class="livemap__grsrc"></p>
       </div>`;
 }
@@ -193,6 +260,10 @@ export function createGasLayer(o: {
   lang: Lang;
   /** Called when the layer is drawn, so the map places it. */
   redraw: () => void;
+  /** Zoom the map to a box in map coordinates (for "Show on map"). */
+  focus?: (x0: number, y0: number, x1: number, y1: number) => void;
+  /** Open the card of a map element, as a tap would. */
+  open?: (el: Element) => void;
 }) {
   const { section, svgEl, project, lang } = o;
   const group = svgEl.querySelector<SVGGElement>('.layer-gasroutes')!;
@@ -202,10 +273,11 @@ export function createGasLayer(o: {
 
   let data: GasRoutesData | null = null;
   let requested = false;
-  let sel: SVGPathElement | null = null;
+  let sel: SVGGElement | null = null;
   type Term = { t: GasTerminal; x: number; y: number; el: SVGGElement; name: SVGTextElement; w: number; side?: Side; sx: number; sy: number; shown: boolean };
   let terms: Term[] = [];
-  type PipeName = { p: GasPipeline; el: SVGTextElement; w: number; pts: [number, number][] };
+  /** pts: route points in map coordinates; part: which route part each point is on (for the line's direction). */
+  type PipeName = { p: GasPipeline; el: SVGTextElement; w: number; pts: [number, number][]; part: number[] };
   let pipeNames: PipeName[] = [];
   let lastToScreen: ((x: number, y: number) => [number, number]) | null = null;
   let lastScale = '';
@@ -239,8 +311,8 @@ export function createGasLayer(o: {
     // Planned first, working last, so working pipelines are drawn (and tapped) on top.
     const order = d.pipelines.map((p, i) => ({ p, i, d: pathOf(p) })).reverse();
     group.innerHTML = `
-      <g class="gr-lines">${order.map(({ p, d: dd }) => `<path class="gr-l gr-l--${p.status} gr-l--f-${fuelOf(p)}" d="${dd}"/>`).join('')}</g>
-      <path class="gr-sel" d=""/>
+      <g class="gr-lines">${order.map(({ p, d: dd }) => `<path class="gr-l gr-l--${p.status} gr-l--f-${fuelOf(p)} gr-w${widthClass(p)}" d="${dd}"/>`).join('')}</g>
+      <g class="gr-sel"></g>
       <g class="gr-hits">${order
         .map(({ p, i, d: dd }) =>
           `<path class="gr-hit gr-hit--${p.status} gr-hit--f-${fuelOf(p)}" data-gr="${i}" d="${dd}" tabindex="0" role="button" aria-label="${esc(`${p.name} (${t(FUEL_KEY[fuelOf(p)], lang)}, ${t(STATUS_KEY[p.status], lang)})`)}"/>`)
@@ -260,11 +332,118 @@ export function createGasLayer(o: {
     // Names: tried at points along the pipeline (the part in view, middle first) until one has room.
     const nameEls = group.querySelectorAll<SVGTextElement>('.gr-n');
     pipeNames = d.pipelines
-      .map((p, i) => ({ p, el: nameEls[i], w: textWidth(pipeShort(p)), pts: p.lines.flat().map(([lon, lat]) => project(lon, lat)) }))
+      .map((p, i) => ({
+        p, el: nameEls[i], w: textWidth(pipeShort(p)),
+        pts: p.lines.flat().map(([lon, lat]) => project(lon, lat)),
+        part: p.lines.flatMap((l, j) => l.map(() => j)),
+      }))
       .sort((a, b) => (b.p.km ?? 0) - (a.p.km ?? 0));
+    renderList();
     section.querySelector('.livemap__grsrc')!.innerHTML =
       `${esc(t('grLayer', lang))}: ${credit(d)} · ${d.pipelines.length} ${esc(t('grPipelinesCount', lang))} · ${d.terminals.length} ${esc(t('grTerminalsCount', lang))}`;
     o.redraw();
+    // A search result asked to open a pipeline or terminal ("gas:<id>", set by openGasFromSearch).
+    const want = sessionStorage.getItem(OPEN_KEY);
+    if (want) {
+      sessionStorage.removeItem(OPEN_KEY);
+      requestAnimationFrame(() => showOnMap(want));
+    }
+  }
+
+  // ---------- "List of all pipelines" (under the map): find, sort, show on map ----------
+  let sortBy: 'name' | 'carries' | 'status' | 'km' | 'cap' = 'km';
+  let sortDesc = true;
+  const listEl = section.querySelector<HTMLElement>('.gr-list__wrap');
+  const findEl = section.querySelector<HTMLInputElement>('.gr-list__find');
+  const countEl = section.querySelector<HTMLElement>('.gr-list__count');
+  const stateNames = (p: GasPipeline) => (p.states ?? []).map((c) => getState(c)?.name.en ?? c);
+  function renderList() {
+    if (!data || !listEl) return;
+    const words = (findEl?.value ?? '').toLowerCase().split(/\s+/).filter(Boolean);
+    const rows = data.pipelines
+      .map((p, i) => ({ p, i }))
+      .filter(({ p }) => {
+        if (!words.length) return true;
+        const hay = [p.name, p.segment, p.owner, p.parent, p.from, p.to, t(FUEL_KEY[fuelOf(p)], lang), ...stateNames(p)].join(' ').toLowerCase();
+        return words.every((w) => hay.includes(w));
+      });
+    const key = ({ p }: { p: GasPipeline }): string | number => {
+      switch (sortBy) {
+        case 'name': return pipeShort(p).toLowerCase();
+        case 'carries': return FUELS.indexOf(fuelOf(p));
+        case 'status': return STATUSES.indexOf(p.status);
+        case 'km': return p.km ?? -1;
+        case 'cap': return capacityNorm(p) ?? -1;
+      }
+    };
+    rows.sort((a, b) => {
+      const x = key(a);
+      const y = key(b);
+      const c = typeof x === 'string' ? x.localeCompare(String(y)) : x - (y as number);
+      return sortDesc ? -c : c;
+    });
+    const th = (k: typeof sortBy, label: string) =>
+      `<th scope="col" aria-sort="${sortBy === k ? (sortDesc ? 'descending' : 'ascending') : 'none'}"><button type="button" data-grsort="${k}">${esc(label)}${sortBy === k ? (sortDesc ? ' ↓' : ' ↑') : ''}</button></th>`;
+    if (countEl) countEl.textContent = TX.listShown(rows.length, data.pipelines.length);
+    listEl.innerHTML = rows.length
+      ? `<table class="gr-table">
+          <thead><tr>${th('name', TX.listName)}${th('carries', TX.listCarries)}${th('status', TX.listStatus)}${th('km', TX.listLength)}${th('cap', TX.listCapacity)}<th scope="col">${esc(TX.listStates)}</th><th scope="col"><span class="visually-hidden">${esc(TX.listShow)}</span></th></tr></thead>
+          <tbody>${rows.map(({ p, i }) => {
+            const cap = capacityText(p);
+            return `<tr>
+              <th scope="row"><button type="button" class="gr-name" data-grshow="${i}" title="${esc(TX.listShow)}"><i class="gr-fdot gr-fdot--${fuelOf(p)}" aria-hidden="true"></i>${esc(pipeShort(p))}</button></th>
+              <td>${esc(t(FUEL_KEY[fuelOf(p)], lang))}</td>
+              <td><span class="gr-st gr-st--${p.status}">${esc(t(STATUS_KEY[p.status], lang))}</span></td>
+              <td class="gr-num">${esc(km(p))}</td>
+              <td>${cap ? `<span title="${esc(TX.source)}: ${esc(cap.source)}">${esc(cap.source)}</span>` : ''}</td>
+              <td>${esc(stateNames(p).join(', '))}</td>
+              <td><button type="button" class="gr-show" data-grshow="${i}">${esc(TX.listShow)}</button></td>
+            </tr>`;
+          }).join('')}</tbody>
+        </table>`
+      : `<p>${esc(TX.listNone)}</p>`;
+  }
+  findEl?.addEventListener('input', renderList);
+  listEl?.addEventListener('click', (e) => {
+    const sortBtn = (e.target as Element).closest<HTMLButtonElement>('[data-grsort]');
+    if (sortBtn) {
+      const k = sortBtn.dataset.grsort as typeof sortBy;
+      sortDesc = sortBy === k ? !sortDesc : k === 'km' || k === 'cap';
+      sortBy = k;
+      renderList();
+      return;
+    }
+    const show = (e.target as Element).closest<HTMLButtonElement>('[data-grshow]');
+    if (show && data) showOnMap(data.pipelines[Number(show.dataset.grshow)].id);
+  });
+
+  /** Zoom to a pipeline or terminal (by GEM id) and open its card. Switches that hide it are turned back on. */
+  function showOnMap(id: string) {
+    if (!data) return;
+    const pi = data.pipelines.findIndex((p) => p.id === id);
+    const ti = pi < 0 ? data.terminals.findIndex((x) => x.id === id) : -1;
+    if (pi < 0 && ti < 0) return;
+    if (pi >= 0) {
+      const p = data.pipelines[pi];
+      gasShow[p.status] = true;
+      gasShowFuel[fuelOf(p)] = true;
+    } else {
+      gasShow[data.terminals[ti].status] = true;
+      gasShowFuel.gas = true;
+    }
+    section.querySelectorAll<HTMLButtonElement>('.gr-sw').forEach((b) =>
+      b.setAttribute('aria-pressed', String(b.dataset.grf ? gasShowFuel[b.dataset.grf as GasFuel] : gasShow[b.dataset.grs as GasStatus])));
+    applyShow();
+    const pts = pi >= 0
+      ? data.pipelines[pi].lines.flat().map(([lon, lat]) => project(lon, lat))
+      : [project(data.terminals[ti].lon, data.terminals[ti].lat)];
+    const xs = pts.map((q) => q[0]);
+    const ys = pts.map((q) => q[1]);
+    o.focus?.(Math.min(...xs), Math.min(...ys), Math.max(...xs), Math.max(...ys));
+    section.querySelector('.livemap__stage, svg')?.scrollIntoView({ block: 'center', behavior: 'smooth' });
+    o.redraw();
+    const el = pi >= 0 ? group.querySelector(`.gr-hit[data-gr="${pi}"]`) : group.querySelector(`.gr-t[data-gt="${ti}"]`);
+    if (el && o.open) setTimeout(() => o.open!(el), 350);
   }
 
   function ensure() {
@@ -358,27 +537,50 @@ export function createGasLayer(o: {
     const toScreen = lastToScreen;
     for (const n of pipeNames) {
       const minK = (n.p.km ?? 0) >= PIPE_LONG_KM ? PIPE_NAME_AT : PIPE_NAME_AT_SHORT;
-      let at: [number, number] | undefined;
+      let at: [number, number, number] | undefined;
       if (toScreen && layerOn.gasroutes && pipeShown(n.p) && n.p.status !== 'proposed' && p.k >= minK) {
-        const boxAt = ([x, y]: [number, number]): Box => {
-          const [sx, sy] = toScreen(x, y);
-          return [sx - n.w / 2 - 3, sy - h / 2, sx + n.w / 2 + 3, sy + h / 2];
+        // The name follows the line: turned to the line's direction at that point (kept upright),
+        // and its room is the box around the turned name.
+        const angleAt = (i: number): number => {
+          const a = n.part[i - 1] === n.part[i] ? i - 1 : i;
+          const b = n.part[i + 1] === n.part[i] ? i + 1 : i;
+          if (a === b) return 0;
+          const [x0, y0] = toScreen(...n.pts[a]);
+          const [x1, y1] = toScreen(...n.pts[b]);
+          let deg = (Math.atan2(y1 - y0, x1 - x0) * 180) / Math.PI;
+          if (deg > 90) deg -= 180;
+          if (deg < -90) deg += 180;
+          return deg;
         };
-        const inView = n.pts.filter((pt) => {
-          const b = boxAt(pt);
+        const boxAt = (i: number, deg: number): Box => {
+          const [sx, sy] = toScreen(...n.pts[i]);
+          const r = (deg * Math.PI) / 180;
+          const hw = (n.w / 2 + 3) * Math.abs(Math.cos(r)) + (h / 2) * Math.abs(Math.sin(r));
+          const hh = (n.w / 2 + 3) * Math.abs(Math.sin(r)) + (h / 2) * Math.abs(Math.cos(r));
+          return [sx - hw, sy - hh, sx + hw, sy + hh];
+        };
+        const inView = n.pts.map((_, i) => i).filter((i) => {
+          const b = boxAt(i, 0);
           return b[0] >= 0 && b[2] <= lastView.w && b[1] >= 0 && b[3] <= lastView.h;
         });
-        // At most 9 tries, spread over the part in view, starting from its middle.
-        const tries = [0.5, 0.4, 0.6, 0.3, 0.7, 0.2, 0.8, 0.1, 0.9].map((f) => inView[Math.round(f * (inView.length - 1))]).filter(Boolean);
-        at = tries.find((pt) => {
-          const b = boxAt(pt);
-          if (p.taken.hits(...b) || p.dotBoxes.hits(...b)) return false;
-          p.taken.add(...b);
-          return true;
-        });
+        // Up to 15 tries, spread over the part in view, starting from its middle; at each point the name
+        // first follows the line, and lies flat if the turned name has no room.
+        const FR = [0.5, 0.43, 0.57, 0.36, 0.64, 0.29, 0.71, 0.22, 0.78, 0.15, 0.85, 0.08, 0.92, 0.02, 0.98];
+        const tries = [...new Set(FR.map((f) => inView[Math.round(f * (inView.length - 1))]).filter((i) => i != null))];
+        const fits = (b: Box) => b[0] >= 0 && b[2] <= lastView.w && b[1] >= 0 && b[3] <= lastView.h && !p.taken.hits(...b) && !p.dotBoxes.hits(...b);
+        search: for (const i of tries) {
+          const deg = angleAt(i);
+          for (const a of Math.abs(deg) > 3 ? [deg, 0] : [0]) {
+            const b = boxAt(i, a);
+            if (!fits(b)) continue;
+            p.taken.add(...b);
+            at = [n.pts[i][0], n.pts[i][1], a];
+            break search;
+          }
+        }
       }
       if (at) {
-        n.el.setAttribute('transform', `translate(${at[0]},${at[1]}) ${lastScale}`);
+        n.el.setAttribute('transform', `translate(${at[0]},${at[1]}) ${lastScale} rotate(${at[2].toFixed(1)})`);
         n.el.removeAttribute('display');
       } else {
         n.el.setAttribute('display', 'none');
@@ -395,7 +597,7 @@ export function createGasLayer(o: {
     return el && data ? (data.terminals[Number(el.getAttribute('data-gt'))] ?? null) : null;
   };
 
-  const km = (p: GasPipeline) => (p.km != null ? `${p.kmEstimated ? '~' : ''}${p.km.toLocaleString(lang === 'hi' ? 'hi-IN' : 'en-IN')} km` : '');
+  const km = (p: GasPipeline) => (p.km != null ? `${p.kmEstimated ? '~' : ''}${p.km.toLocaleString('en-IN')} km` : '');
 
   function tip(target: Element): string {
     const p = pipeOf(target);
@@ -431,12 +633,25 @@ export function createGasLayer(o: {
         ${row('grFrom', p.from)}
         ${row('grTo', p.to)}
         ${row('grLength', km(p))}
-        ${row('grCapacity', p.capacity != null ? `${p.capacity} ${p.capacityUnits ?? ''}`.trim() : undefined, ' lang="en"')}
+        ${row('grCapacity', capacityText(p)?.plain)}
         ${row('grStarted', p.started)}
         ${row('grCountries', p.countries, ' lang="en"')}
       </ul>
+      ${capacityText(p) ? `<p class="gr-capsrc">${esc(TX.source)}: ${esc(capacityText(p)!.source)}</p>` : ''}
       <p class="og-acc${rough ? ' og-acc--approx' : ''}">${esc(t('grRouteAcc', lang))}: ${esc(acc ? (ACC_KEY[acc] ? t(ACC_KEY[acc], lang) : acc) : t('grAccNone', lang))}</p>
       ${end(d, p.wiki, 'grPipeNote', fuelOf(p) === 'gas' ? 'gas' : 'oil')}`;
+  }
+
+  /** Pipelines that start or end at the terminal: GEM names the terminal's town as the start or end
+   *  place ("Dahej, Gujarat"), or the mapped route ends within about 15 km of it. */
+  function connectedTo(tm: GasTerminal, d: GasRoutesData): number[] {
+    const town = tm.name.split(/\s+/)[0].toLowerCase();
+    const named = (place?: string) => !!place && place.toLowerCase().split(/[,(]/)[0].trim().split(/\s+/)[0] === town;
+    const near = ([lon, lat]: [number, number]) => kmBetween([lon, lat], [tm.lon, tm.lat]) <= 15;
+    return d.pipelines.map((p, i) => ({ p, i }))
+      .filter(({ p }) => fuelOf(p) === 'gas') // LNG terminals handle gas; oil and LPG lines at the same port are other facilities
+      .filter(({ p }) => named(p.from) || named(p.to) || p.lines.some((l) => near(l[0]) || near(l[l.length - 1])))
+      .map(({ i }) => i);
   }
 
   function termCard(tm: GasTerminal, d: GasRoutesData): string {
@@ -459,6 +674,14 @@ export function createGasLayer(o: {
         ${row('grStarted', tm.started)}
       </ul>
       ${units}
+      ${(() => {
+        const linked = connectedTo(tm, d);
+        if (!linked.length) return '';
+        return `<p class="gr-unitshead">${esc(TX.connected)}</p><ul class="gr-units">${linked
+          .map((i) => d.pipelines[i])
+          .map((p) => `<li><i class="gr-fdot gr-fdot--${fuelOf(p)}" aria-hidden="true"></i><b>${esc(pipeShort(p))}</b> · ${esc(t(STATUS_KEY[p.status], lang))}</li>`)
+          .join('')}</ul><p class="gr-small">${esc(TX.connectedNote)}</p>`;
+      })()}
       <p class="og-acc${approx ? ' og-acc--approx' : ''}">${esc(t(approx ? 'grApprox' : tm.accuracy === 'exact' ? 'grExact' : 'grNoAcc', lang))}</p>
       ${end(d, tm.wiki, 'grTermNote', 'gas')}`;
   }
@@ -468,11 +691,16 @@ export function createGasLayer(o: {
     if (!data || !layerOn.gasroutes) return null;
     const p = pipeOf(target);
     if (p) {
-      if (sel) sel.setAttribute('d', target.closest('.gr-hit')!.getAttribute('d') ?? '');
+      if (sel) sel.innerHTML = `<path d="${target.closest('.gr-hit')!.getAttribute('d') ?? ''}"/>`;
       return { html: pipeCard(p, data), el: sel };
     }
     const tm = termOf(target);
-    if (tm) return { html: termCard(tm, data), el: target.closest('.gr-t') };
+    if (tm) {
+      // The terminal's card also lights up the pipelines that start or end there.
+      const linked = connectedTo(tm, data);
+      if (sel) sel.innerHTML = linked.map((i) => `<path d="${group.querySelector(`.gr-hit[data-gr="${i}"]`)?.getAttribute('d') ?? ''}"/>`).join('');
+      return { html: termCard(tm, data), el: linked.length ? sel : target.closest('.gr-t') };
+    }
     return null;
   }
 
@@ -517,7 +745,7 @@ export function gasStatePanelHtml(d: GasRoutesData, code: string, lang: Lang): s
     return a && b ? 'grSdWithin' : a ? 'grSdStarts' : b ? 'grSdEnds' : 'grSdCrosses';
   };
   const pipeRow = (p: GasPipeline) =>
-    `<li><i class="gr-fdot gr-fdot--${fuelOf(p)}" title="${esc(t(FUEL_KEY[fuelOf(p)], lang))}"></i><b>${esc(pipeShort(p))}</b> · ${esc(t(FUEL_KEY[fuelOf(p)], lang))} · ${st(p.status)} · <small>${esc(t(kind(p), lang))}</small>${p.km != null ? ` · ${p.kmEstimated ? '~' : ''}${p.km.toLocaleString(lang === 'hi' ? 'hi-IN' : 'en-IN')} km` : ''}</li>`;
+    `<li><i class="gr-fdot gr-fdot--${fuelOf(p)}" title="${esc(t(FUEL_KEY[fuelOf(p)], lang))}"></i><b>${esc(pipeShort(p))}</b> · ${esc(t(FUEL_KEY[fuelOf(p)], lang))} · ${st(p.status)} · <small>${esc(t(kind(p), lang))}</small>${p.km != null ? ` · ${p.kmEstimated ? '~' : ''}${p.km.toLocaleString('en-IN')} km` : ''}</li>`;
   const first = pipes.slice(0, 6).map(pipeRow).join('');
   const rest = pipes.slice(6).map(pipeRow).join('');
   return `
@@ -527,6 +755,12 @@ export function gasStatePanelHtml(d: GasRoutesData, code: string, lang: Lang): s
       ${terms.length ? `<h3>${esc(t('grTerminalsHead', lang))}</h3><ul class="gr-units">${termRows}</ul>` : ''}
       ${pipes.length ? `<h3>${esc(t('grPipesHead', lang))}</h3><ul class="gr-units">${first}</ul>` : ''}
       ${rest ? `<details><summary>${esc(t('grShowAll', lang))} (${pipes.length})</summary><ul class="gr-units">${rest}</ul></details>` : ''}
+      ${(() => {
+        const tot: Record<GasFuel, number> = { gas: 0, oil: 0, ngl: 0 };
+        for (const p of pipes) tot[fuelOf(p)] += p.stateKm?.[code] ?? 0;
+        const parts = FUELS.filter((f) => tot[f] > 0).map((f) => `<li><i class="gr-fdot gr-fdot--${f}" aria-hidden="true"></i>${esc(t(FUEL_KEY[f], lang))}: <b>about ${tot[f].toLocaleString('en-IN')} km</b></li>`);
+        return parts.length ? `<h3>${esc(TX.sdKmHead)}</h3><ul class="gr-units gr-kms">${parts.join('')}</ul><p class="sdash__note">${esc(TX.sdKmNote)}</p>` : '';
+      })()}
       <p class="sdash__note">${esc(t('grSdNote', lang))}</p>
       <p class="sdash__src">${credit(d)}</p>
     </div>`;
@@ -543,6 +777,57 @@ export function fillGasStateDash(root: HTMLElement, lang: Lang): void {
       const html = gasStatePanelHtml(d, code, lang);
       panel.innerHTML = html;
       panel.hidden = !html;
+    })
+    .catch((err) => console.error(err));
+}
+
+// ---------- search: pipelines and terminals matching the search words ----------
+
+const OPEN_KEY = 'gas-open';
+
+/** Up to `max` pipelines and LNG terminals whose name, owner, places or states contain every search word. */
+export async function findGas(query: string, max = 5): Promise<{ id: string; name: string; what: string }[]> {
+  const words = query.toLowerCase().split(/\s+/).filter(Boolean);
+  if (!words.length) return [];
+  const d = await loadGas();
+  const ok = (parts: (string | undefined)[]) => {
+    const hay = parts.join(' ').toLowerCase();
+    return words.every((w) => hay.includes(w));
+  };
+  const states = (codes: string[] | undefined) => (codes ?? []).map((c) => getState(c)?.name.en ?? c);
+  const pipes = d.pipelines
+    .filter((p) => ok([p.name, p.segment, p.owner, p.from, p.to, ...states(p.states)]))
+    .map((p) => ({ id: p.id, name: p.name, what: `${t(FUEL_KEY[fuelOf(p)], 'en')} pipeline · ${t(STATUS_KEY[p.status], 'en')}` }));
+  const terms = d.terminals
+    .filter((x) => ok([x.name, x.owner, x.operator, x.place, ...states(x.st ? [x.st] : [])]))
+    .map((x) => ({ id: x.id, name: x.name, what: `LNG terminal · ${t(STATUS_KEY[x.status], 'en')}` }));
+  return [...terms, ...pipes].slice(0, max);
+}
+
+/** Remember which pipeline or terminal to open; the layer opens it once the map has loaded it. */
+export function openGasFromSearch(id: string): void {
+  sessionStorage.setItem(OPEN_KEY, id);
+  layerOn.gasroutes = true;
+}
+
+/** Search page: "Pipelines and LNG terminals matching …" with up to 5 links that open them on the map.
+ *  Stays empty (no heading) when nothing matches. */
+export function fillGasSearch(root: HTMLElement): void {
+  const box = root.querySelector<HTMLElement>('[data-search-gas]');
+  const q = box?.dataset.searchGas ?? '';
+  if (!box || !q.trim()) return;
+  findGas(q)
+    .then((found) => {
+      if (!box.isConnected || !found.length) return;
+      box.innerHTML = `
+        <section class="gr-search" aria-labelledby="gr-search-h">
+          <h2 id="gr-search-h">Pipelines and LNG terminals matching “${esc(q)}”</h2>
+          <ul>${found.map((f) => `<li><a href="#/" data-gas-open="${esc(f.id)}">${esc(f.name)}</a> <small>${esc(f.what)}</small></li>`).join('')}</ul>
+        </section>`;
+      box.addEventListener('click', (e) => {
+        const a = (e.target as Element).closest<HTMLAnchorElement>('[data-gas-open]');
+        if (a) openGasFromSearch(a.dataset.gasOpen!);
+      });
     })
     .catch((err) => console.error(err));
 }

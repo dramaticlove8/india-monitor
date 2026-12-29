@@ -270,6 +270,26 @@ const STATE_CODES = {
   gujarat: 'GJ', maharashtra: 'MH', karnataka: 'KA', kerala: 'KL', 'tamil nadu': 'TN', puducherry: 'PY',
   'andhra pradesh': 'AP', odisha: 'OD', 'west bengal': 'WB', 'andaman and nicobar islands': 'AN', goa: 'GA',
 };
+/** Great-circle length of a segment in km. */
+function segKm([lon1, lat1], [lon2, lat2]) {
+  const R = 6371;
+  const toR = Math.PI / 180;
+  const a = Math.sin(((lat2 - lat1) * toR) / 2) ** 2 + Math.cos(lat1 * toR) * Math.cos(lat2 * toR) * Math.sin(((lon2 - lon1) * toR) / 2) ** 2;
+  return 2 * R * Math.asin(Math.sqrt(a));
+}
+/** Length of the mapped route in each state (km, rounded), each segment counted in the state of its middle.
+ *  Worked out by India Monitor from GEM's route; routes can be approximate, so these are too. */
+function routeKmByState(lines) {
+  const km = {};
+  for (const l of lines) {
+    for (let i = 1; i < l.length; i++) {
+      const c = stateIn((l[i - 1][0] + l[i][0]) / 2, (l[i - 1][1] + l[i][1]) / 2);
+      if (c) km[c] = (km[c] ?? 0) + segKm(l[i - 1], l[i]);
+    }
+  }
+  for (const c of Object.keys(km)) km[c] = Math.round(km[c]);
+  return km;
+}
 /** Adds the points halfway along each segment, so short state crossings are not missed. */
 function routeStates(lines) {
   const seen = [];
@@ -329,6 +349,8 @@ for (const f of pipeFeatures) {
     wiki: blank(p.Wiki),
     /** States the mapped route passes through (worked out by India Monitor from the route), in route order. */
     states: routeStates(lines),
+    /** Mapped route length (km) per state, worked out by India Monitor; see routeKmByState. */
+    stateKm: routeKmByState(lines),
     lines,
   });
 }

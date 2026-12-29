@@ -82,3 +82,54 @@
 .gr-fdot { display: inline-block; width: 0.55em; height: 0.55em; border-radius: 50%; margin-right: 0.35em; vertical-align: 0.05em; background: #a78bfa; }
 .gr-fdot--oil { background: #fb923c; }
 .gr-fdot--ngl { background: #ca8a04; }
+
+/* Line width by capacity (gasRoutesLayer widthClass): 0 unknown, 1 small, 2 medium, 3 big */
+.gr-l.gr-w0 { stroke-width: 1.5; }
+.gr-l.gr-w1 { stroke-width: 1.2; }
+.gr-l.gr-w2 { stroke-width: 2; }
+.gr-l.gr-w3 { stroke-width: 3; }
+.gr-thick { display: inline-flex; align-items: center; gap: 0.35rem; margin-left: 0.4rem; white-space: nowrap; }
+.gr-thick svg { width: 30px; height: 10px; overflow: visible; }
+/* Highlight: one pipeline, or the pipelines of a terminal */
+.gr-sel path { fill: none; vector-effect: non-scaling-stroke; }
+.gr-capsrc, .gr-small { margin: 0.2rem 0 0; font-size: 0.72rem; color: var(--m-muted, #8b8b8b); }
+
+/* "List of all pipelines" under the map (inside the always-dark map box) */
+.gr-list { flex-basis: 100%; margin: 0.25rem 0 0; }
+.gr-list > summary { cursor: pointer; color: var(--m-text, #e5e5e5); font-weight: 600; padding: 0.3rem 0; min-height: 28px; }
+.gr-list__body { margin-top: 0.4rem; }
+.gr-list__find {
+  width: 100%; max-width: 26rem; padding: 0.4rem 0.6rem; font: inherit; font-size: 0.82rem;
+  color: var(--m-text, #e5e5e5); background: #141414; border: 1px solid var(--m-line, #262626); border-radius: 6px;
+}
+.gr-list__count { margin: 0.35rem 0; }
+.gr-list__wrap { max-height: 22rem; overflow: auto; border: 1px solid var(--m-line, #262626); border-radius: 6px; }
+.gr-table { width: 100%; border-collapse: collapse; font-size: 0.78rem; color: var(--m-text, #e5e5e5); }
+.gr-table th, .gr-table td { padding: 0.35rem 0.5rem; text-align: left; vertical-align: top; border-bottom: 1px solid #1f1f1f; }
+.gr-table thead th { position: sticky; top: 0; background: #141414; z-index: 1; white-space: nowrap; }
+.gr-table thead button { font: inherit; font-weight: 700; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
+.gr-table tbody th { font-weight: 600; }
+.gr-table .gr-num { white-space: nowrap; text-align: right; }
+.gr-show {
+  font: inherit; font-size: 0.74rem; white-space: nowrap; color: var(--m-text, #e5e5e5); background: transparent;
+  border: 1px solid var(--m-line, #333); border-radius: 999px; padding: 0.15rem 0.55rem; cursor: pointer; min-height: 26px;
+}
+.gr-show:hover, .gr-show:focus-visible { border-color: #a78bfa; }
+.gr-kms { list-style: none; padding: 0; }
+/* Phones: names get the room; capacity and states stay in the card */
+@media (max-width: 600px) {
+  .gr-table th:nth-child(5), .gr-table td:nth-child(5),
+  .gr-table th:nth-child(6), .gr-table td:nth-child(6),
+  .gr-table th:nth-child(7), .gr-table td:nth-child(7) { display: none; }
+  .gr-table tbody th { min-width: 9rem; }
+}
+/* The pipeline name is also the "show on map" button */
+.gr-name { font: inherit; font-weight: 600; color: inherit; text-align: left; background: none; border: 0; padding: 0; cursor: pointer; }
+.gr-name:hover, .gr-name:focus-visible { text-decoration: underline; }
+/* Search page: matching pipelines and terminals (outside the map: theme colours) */
+.gr-search { margin: 1.5rem 0 0; }
+.gr-search h2 { font-size: 1rem; margin: 0 0 0.5rem; }
+.gr-search ul { margin: 0; padding-left: 1.1rem; }
+.gr-search li { margin: 0.3rem 0; }
+.gr-search a { color: var(--accent); }
+.gr-search small { color: var(--muted); margin-left: 0.3rem; }

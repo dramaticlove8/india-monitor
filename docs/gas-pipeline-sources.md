@@ -46,3 +46,12 @@ So the tap card will say: "Mapped route, not exact. Not live gas flow."
 - GGIT tracks gas transmission pipelines, so local city gas distribution pipes are not in it.
 - How the file is made: `npm run gasroutes` (`web/scripts/prepare-gas-routes.mjs`) writes `web/public/data/gas-routes.json`. Details are in `web/map-source/gem/SOURCE.md`.
 - Credit shown under the map and in every card: "Global Energy Monitor, Global Gas Infrastructure Tracker (October 2026)", linked, plus "CC BY 4.0". The Sources page lists it too.
+
+## Monthly release check (checked 29 Dec 2026)
+
+`web/scripts/check-gem-release.mjs` reads GEM's two tracker pages (`/projects/global-gas-infrastructure-tracker/` and `/projects/global-oil-infrastructure-tracker/`) once a month, with one plain GET each and the User-Agent `IndiaMonitor-gem-check/0.1 (+https://github.com/dramaticlove8/india-monitor)`. It only prints a warning when a newer release is named, and changes no files. It runs in the 30-minute workflow on the 1st of the month (00:23 UTC run) only, with continue-on-error.
+
+Allowed? Checked on globalenergymonitor.org:
+- `robots.txt` (`User-agent: *`) disallows only admin, search, user, core/profiles folders and README files. `/projects/` is not disallowed.
+- GEM has no terms-of-use page (`/terms-of-use/`, `/terms/` and `/about/terms-of-use/` answer 404). The privacy policy covers data GEM collects from visitors and says nothing against automated reading. The site's content licence page is the CC BY 4.0 public licence.
+- So one request per page per month is fine. If GEM later publishes terms that forbid it, remove the workflow step.

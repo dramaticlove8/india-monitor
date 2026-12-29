@@ -695,7 +695,20 @@ export async function mountLiveMap(
   // ---- fires layer (firesLayer.ts): district circles, dots when zoomed in
   const fires = createFiresLayer({ section, svgEl, project, lang, getTransform: () => transform, redraw: () => scheduleUpdate() });
   // ---- gas pipelines & LNG layer (gasRoutesLayer.ts): pipeline lines under everything, LNG terminal markers
-  const gas = createGasLayer({ section, svgEl, project, lang, redraw: () => scheduleUpdate() });
+  const gas = createGasLayer({
+    section, svgEl, project, lang, redraw: () => scheduleUpdate(),
+    // oil & gas pipelines layer: "Show on map" zooms to the pipeline's box (at most zoom 6, as air's
+    // "near me"; on wide maps right of centre, so the card does not cover it) and opens its card
+    focus: (x0, y0, x1, y1) => {
+      const r = svgEl.getBoundingClientRect();
+      const s = Math.min(r.width / W, r.height / H) || 1;
+      const visW = r.width / s;
+      const k = Math.max(1, Math.min(6, 0.8 * Math.min(visW / Math.max(x1 - x0, 1), H / Math.max(y1 - y0, 1))));
+      const cx = r.width > 560 ? (W - visW) / 2 + visW * 0.72 : W / 2;
+      zb.transform(svg, zoomIdentity.translate(cx - ((x0 + x1) / 2) * k, H / 2 - ((y0 + y1) / 2) * k).scale(k));
+    },
+    open: (el) => activate(el), // oil & gas pipelines layer
+  });
   // ---- heavy industry layer (industryLayer.ts): steel, cement and chemical plants
   const industry = createIndustryLayer({ section, svgEl, project, lang, redraw: () => scheduleUpdate() });
   // ---- business news layer (businessLayer.ts): tiles on states, read from stories.json

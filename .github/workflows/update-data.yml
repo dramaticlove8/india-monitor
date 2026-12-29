@@ -333,6 +333,14 @@ jobs:
         continue-on-error: true # an ECI outage keeps the last elections.json (elections layer)
         run: node pipeline/elections.mjs
 
+      # Oil & gas pipelines layer: once a month (the 00:23 UTC forecast run on the 1st), warn when GEM
+      # names a newer tracker release than the one in gas-routes.json. One GET per page; changes no files.
+      - name: GEM tracker release check (oil & gas pipelines)
+        if: (steps.what.outputs.job == 'forecast' || steps.what.outputs.job == 'both') && github.event.schedule == '23 */3 * * *'
+        continue-on-error: true # only prints a warning
+        run: |
+          if [ "$(date -u +%d%H)" = "0100" ]; then node web/scripts/check-gem-release.mjs; else echo "Not the 1st at 00 UTC: skipped"; fi
+
       - name: Save the data on the data branch
         run: |
           tmp=$(mktemp -d)

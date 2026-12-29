@@ -14,6 +14,7 @@
     "ports": "node scripts/prepare-ports.mjs",
     "oilgas": "node scripts/prepare-oil-gas.mjs",
     "gasroutes": "node scripts/prepare-gas-routes.mjs",
+    "checkgas": "node scripts/check-gas-routes.mjs",
     "industry": "node scripts/prepare-industry.mjs",
     "powerplants": "node scripts/prepare-power-plants.mjs",
     "coal": "node scripts/prepare-coal.mjs",
