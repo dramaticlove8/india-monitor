@@ -102,7 +102,7 @@ Follows the build plan in the project draft. Tick items as they are done.
   - [x] Map layer: yellow dot screens by peak shortage %, badges in free room, tap card, key with All India figures and biggest shortages, credit, English and Hindi
   - [ ] First live run checked on the site
   - [ ] Later: ask Grid-India for written consent to use its daily PSP report (more detail, its own figures)
-- [ ] Oil & gas fields layer (was "Oil & gas")
+- [x] Oil & gas fields layer (was "Oil & gas"; done 29 Dec 2026, optional extras below)
   - [x] Sources checked (`docs/oil-gas-sources.md`): OpenStreetMap too thin for platforms; ONGC does not allow reuse; GEM's tracker (CC BY 4.0) chosen for named fields
   - [x] `npm run oilgas` makes `oil-gas.json` from GEM's March 2026 release: 27 fields (17 offshore, 10 onshore)
   - [x] Map layer: offshore/onshore signs, bigger sign for groups of fields, names on zoom without overlaps, tap card with operator, status, accuracy and credit, key and source line, "fixed locations, not live" note, English and Hindi
