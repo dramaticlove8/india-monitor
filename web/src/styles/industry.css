@@ -100,7 +100,6 @@
 .indsd details summary { cursor: pointer; font-size: 0.82rem; color: var(--accent); margin: 0 0 0.4rem; }
 .indsd { --ind-steel: #d4a373; --ind-cement: #b9c3cf; --ind-chem: #a3c585; }
 .indsd .ind__disc { fill: #141414; }
-@media (max-width: 899px) { .sdash__ind { order: 6; } }
 
 /* "In the news" block in the plant card (story line markup from businessLayer.ts / business.css) */
 .livemap__pop .ind-sub + .biz-list--card { margin-top: 0; }
