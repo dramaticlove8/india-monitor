@@ -67,6 +67,14 @@ site with credit, and that we read honestly (no getting around blocks).
     need a registered account, each dataset has its own licence that must be accepted, and no one may imply
     ECMWF or EU endorsement. The API needs a personal access token. No public no-login feed was found.
     Needs the user to make a free account; the token would be a GitHub secret.
+    Licence read 29 Dec 2026 (CEMS-FLOODS datasets licence, linked from the public catalogue entry
+    `/api/catalogue/v1/collections/cems-glofas-forecast`): free reproduction, distribution, communication
+    to the public and adaptation. Credit must say "Generated using Copernicus Emergency Management Service
+    information 2026" ("Contains modified ..." when adapted). The data is "for information purposes only" and
+    "does not constitute in any way a flood warning" (only national/regional bodies may warn), so the map must
+    say so. Some data is restricted to registered users; the licence must be accepted on the dataset page by
+    the account holder. Plan: daily run (the forecast is daily; requests queue), control forecast only, India
+    box only, compared with GloFAS return-period thresholds, drawn as river points "above 2 / 5 / 20-year flow".
   - **Copernicus EMS mapping** (flood extent maps, https://mapping.emergency.copernicus.eu/terms-and-conditions/):
     free access, with rights to reproduce, distribute and adapt, and recipients must be told the source per
     its citation guidelines (that page returned 404 on 29 Dec 2026). Some products need registration. The
