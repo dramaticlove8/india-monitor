@@ -4,7 +4,7 @@ import type { Lang, Story } from '../data/types';
 import { getState } from '../data/states';
 import { esc, formatTime, safeUrl } from '../lib/html';
 import { pick, t } from '../lib/i18n';
-import { layerOn } from './mapLayers';
+import { areaOwner, layerOn } from './mapLayers';
 import { credit } from './storyCard';
 import '../styles/business.css';
 
@@ -282,6 +282,9 @@ export function createBusinessLayer(o: {
 
   function sync() {
     section.querySelector<HTMLElement>('.livemap__biz')!.hidden = !layerOn.business;
+    // One area-colour layer at a time (mapLayers AREA_LAYERS): the shading and its key show only while
+    // this layer owns the area colours; the tiles and story list stay either way.
+    section.querySelector<HTMLElement>('.livemap__bizshade')!.hidden = areaOwner() !== 'business';
     ensureEcon();
   }
 

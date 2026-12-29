@@ -603,6 +603,7 @@ a { color: inherit; }
 .livemap__svg:not([data-area="air"]) .aqd,
 .livemap__svg:not([data-area="elections"]) .el-st,
 .livemap__svg:not([data-area="power"]) .pw-st,
+.livemap__svg:not([data-area="business"]) .biz-st, /* business news layer: RBI state shading */
 .livemap__svg:not([data-area="internet"]) .net-st { display: none; }
 /* No stacking (liveMap.ts unstack): an icon that would sit on another layer's icon waits for zoom */
 .livemap__svg .is-crowded { display: none; }
