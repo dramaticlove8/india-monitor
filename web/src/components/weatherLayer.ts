@@ -241,7 +241,7 @@ export function wxPop(c: CityWeather, data: WeatherData, lang: Lang): string {
     ${c.hourly?.length ? hourlyHtml(c.hourly, lang) : ''}
     ${c.days?.length && data.outlookDays ? outlookHtml(c.days, data.outlookDays, lang) : ''}
     ${isStale(data) ? `<p class="pop__warn">${esc(t('wxOld', lang))}</p>` : ''}
-    ${data.highLowNote ? `<p class="pop__note">${esc(data.highLowNote)}</p>` : ''}
+    ${data.highLowNote ? `<p class="pop__note">${esc(lang === 'en' ? data.highLowNote : t('wxDerivedNote', lang))}</p>` : ''}
     <p class="pop__note">${esc(t('wxSunNote', lang))}</p>
     <div class="pop__meta">
       <a href="${esc(safeUrl(data.source.url))}" target="_blank" rel="noopener noreferrer">${esc(data.credit ?? data.source.name)} ↗</a>

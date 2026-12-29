@@ -161,6 +161,7 @@ const STRINGS = {
   wxRainHeavy: { en: 'Heavy', hi: 'भारी' },
   wxRainVHeavy: { en: 'Very heavy', hi: 'बहुत भारी' },
   wxRainExtreme: { en: 'Extremely heavy', hi: 'अत्यधिक भारी' },
+  wxDerivedNote: { en: 'High and low, 24-hour rain, "feels like", the 24-hour chart and the 3-day outlook: worked out by India Monitor from MET Norway\'s forecast (not the responsibility of MET Norway).', hi: 'अधिकतम-न्यूनतम, 24 घंटे की बारिश, "महसूस होता है", 24 घंटे का चार्ट और 3 दिन का पूर्वानुमान: India Monitor ने MET Norway के पूर्वानुमान से निकाला है (इसकी ज़िम्मेदारी MET Norway की नहीं है)।' },
   wxFeels: { en: 'Feels like', hi: 'महसूस होता है' },
   wxSun: { en: 'Sunrise / sunset', hi: 'सूर्योदय / सूर्यास्त' },
   wxUv: { en: 'UV index, peak (clear sky)', hi: 'UV सूचकांक, अधिकतम (साफ़ आसमान)' },
