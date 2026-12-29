@@ -10,7 +10,7 @@
 //     show its RSS feed if it is not changed and BBC News is credited with a link nearby
 //     (bbc.co.uk/usingthebbc/terms/can-i-use-bbc-content/). So BBC headlines and summaries
 //     are copied exactly; nothing is rewritten, translated or summarised by us.
-//   - Reserve Bank of India press releases (official). RBI allows its material to be
+//   - Reserve Bank of India press releases and speeches (official). RBI allows its material to be
 //     "reproduced accurately and without modification" with RBI credited
 //     (rbi.org.in/Scripts/Disclaimer.aspx). We show the title and the first sentences
 //     of the release, word for word.
@@ -79,6 +79,21 @@ const SOURCES = [
     name: 'Reserve Bank of India',
     home: 'https://www.rbi.org.in/',
     terms: 'https://www.rbi.org.in/Scripts/Disclaimer.aspx',
+    rbi: true,
+  },
+  {
+    // Speeches by the Governor and Deputy Governors, and the press conference after each
+    // policy decision: about two a week, so kept for 14 days. Same RBI terms as above.
+    id: 'rbi-speeches',
+    file: 'rbi-speeches.xml',
+    url: 'https://rbi.org.in/speeches_rss.xml',
+    lang: 'en',
+    kind: 'official',
+    keepDays: 14,
+    name: 'Reserve Bank of India',
+    home: 'https://www.rbi.org.in/',
+    terms: 'https://www.rbi.org.in/Scripts/Disclaimer.aspx',
+    rbi: true,
   },
   {
     id: 'pari',
@@ -210,7 +225,7 @@ function readItems(xml) {
 function parseDate(s, sourceId) {
   if (!s) return null;
   const hasZone = /GMT|UTC|[+-]\d{4}\s*$|Z$/.test(s);
-  const d = new Date(hasZone || sourceId !== 'rbi' ? s : `${s} +0530`);
+  const d = new Date(hasZone || !sourceId.startsWith('rbi') ? s : `${s} +0530`); // RBI's times are IST without a zone
   return Number.isNaN(d.getTime()) ? null : d;
 }
 
@@ -316,7 +331,7 @@ const TOPICS = [
 /** Factly also writes data stories ("Gold loans increased…"): only real checks of a claim are "factcheck". */
 const CHECK = /\b(fact.?check|false(ly)?|fake|misleading|morphed|edited|doctored|ai[- ]generated|not (show|shows|related|true)|does not|did not|has not|isn'?t|unrelated|old (video|photo|image|clip)|viral|claim(s|ed)?)\b/i;
 const topicOf = (text, source) =>
-  source.id === 'rbi' ? 'economy'
+  source.rbi ? 'economy'
   : source.factCheck && (source.id !== 'factly' || CHECK.test(text)) ? 'factcheck'
   : TOPICS.find(([, re]) => re.test(text))?.[0] ?? 'general';
 /** At most this many fact checks in the file (newest first), so they do not crowd out the news. */
@@ -430,22 +445,27 @@ for (const source of SOURCES) {
       dropped.abroad++;
       continue;
     }
-    const summary = source.id === 'rbi' ? firstSentences(it.description) : it.description.replace(WP_FOOTER, '');
+    // RBI podcasts are audio, not a speech or release.
+    if (source.id === 'rbi-speeches' && /\bpodcast\b/i.test(it.title)) {
+      dropped.routine++;
+      continue;
+    }
+    const summary = source.rbi ? firstSentences(it.description) : it.description.replace(WP_FOOTER, '');
     const text = `${it.title} ${summary}`;
     const pari = source.type === 'pari'; // PARI is about rural India only, and names the state itself
     // Fact checks: no state and no map dot. The places in them are often the false claim's
     // ("video from Tamil Nadu falsely shared as Bangladesh"), so a pin could mislead.
-    const st = source.id === 'rbi' || source.factCheck ? [] : pari ? (it.state ? [it.state] : []) : findStates(text, places);
-    let spot = pari ? it.spot : source.id === 'rbi' || source.factCheck ? null : findStates.where;
+    const st = source.rbi || source.factCheck ? [] : pari ? (it.state ? [it.state] : []) : findStates(text, places);
+    let spot = pari ? it.spot : source.rbi || source.factCheck ? null : findStates.where;
     // "Jammu" inside "Jammu and Kashmir" / "जम्मू-कश्मीर", or "Delhi": that names the state, not a place in it.
     const stateOf = spot && states.find((x) => x.code === spot.code);
     if (stateOf && [stateOf.en, stateOf.hi].some((n) => n.toLowerCase().includes(spot.en.toLowerCase()) || n.includes(spot.hi))) spot = null;
     // Indian fact checkers check claims spread in India, even when the claim is about Bangladesh: no India filter.
-    if (!pari && !source.factCheck && source.id !== 'rbi' && !INDIA.test(text) && st.length === 0) {
+    if (!pari && !source.factCheck && !source.rbi && !INDIA.test(text) && st.length === 0) {
       dropped.abroad++;
       continue;
     }
-    if (!pari && !source.factCheck && source.id !== 'rbi' && ABROAD.test(it.title) && !INDIA.test(it.title) && st.length === 0) {
+    if (!pari && !source.factCheck && !source.rbi && ABROAD.test(it.title) && !INDIA.test(it.title) && st.length === 0) {
       dropped.abroad++;
       continue;
     }
@@ -467,7 +487,7 @@ for (const source of SOURCES) {
       ...(source.licence ? { licence: source.licence } : {}),
       sourceId: source.id,
       sourceKind: source.kind,
-      ...(args.includes("--debug") && source.id !== "rbi" && !pari ? { _matched: findStates.matched } : {}),
+      ...(args.includes("--debug") && !source.rbi && !pari ? { _matched: findStates.matched } : {}),
       outlets: 1,
       confirmed: true,
       updatedAt: date.toISOString(),
