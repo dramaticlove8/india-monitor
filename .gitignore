@@ -10,6 +10,9 @@ Thumbs.db
 # weather-warnings job: downloaded CAP alert files
 pipeline/.cache/
 
+# health layer: marks the weekly health job's own clone (pipeline/health-local.mjs); never commit it
+.health-local
+
 # app-local settings for Claude Code (personal, not for the repo)
 .claude/settings.local.json
 
