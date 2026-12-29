@@ -47,7 +47,8 @@ export function stateDashShell(code: string, lang: Lang): string {
     <div class="sdash" data-state-dash="${esc(code)}" hidden>
       <!-- Two columns on wide screens, each stacking its own panels, so a short panel never leaves a gap
            beside a long one. On phones the columns dissolve (display: contents) and CSS "order" sets the sequence.
-           Left: districts map, farming, power plants, coal, internet. Right: everything else. Fires: full width below both. -->
+           Which column each panel ends up in is set by balanceStateCols (below), not by where it sits here:
+           map top left; weather, warnings, floods top right; the rest fill the shorter column. Fires: full width below both. -->
       <div class="sdash__col sdash__col--l">
       <section class="panel sdash__map" aria-labelledby="sd-map">
         <header class="panel__head"><h2 id="sd-map">${esc(t('sdMapTitle', lang))}</h2></header>
@@ -184,11 +185,63 @@ function warnBody(d: WeatherData, mine: WeatherWarning[], lang: Lang): string {
 }
 
 /** Fills the block on a state page. Safe to call after every render. */
+/* Column balance (wide screens): the districts map stays at the top left, and weather, warnings and floods at
+   the top right. Every other panel goes, in the order below, into whichever column is shorter once the panels
+   have filled. A panel not in this list (a new layer) follows in its page order, so a new layer needs no change
+   here. Phones are untouched: there the columns dissolve and CSS "order" sets the sequence. */
+const SD_PIN_L = ['sdash__map'];
+const SD_PIN_R = ['sdash__wx', 'sdash__warn', 'sdash__fl'];
+const SD_ORDER = ['sdash__air', 'sdash__el', 'sdash__farm', 'sdash__pp', 'sdash__coal', 'sdash__ind', 'sdash__mth',
+  'sdash__io', 'sdash__gas', 'sdash__og', 'sdash__eq', 'sdash__pw', 'sdash__net', 'sdash__gov', 'sdash__hl', 'sdash__rd'];
+
+function balanceStateCols(box: HTMLElement): void {
+  if (!box.isConnected || !matchMedia('(min-width: 900px)').matches) return;
+  const colL = box.querySelector<HTMLElement>(':scope > .sdash__col--l');
+  const colR = box.querySelector<HTMLElement>(':scope > .sdash__col--r');
+  if (!colL || !colR) return;
+  const panels = [...colL.children, ...colR.children].filter((e): e is HTMLElement => e instanceof HTMLElement);
+  const key = (p: HTMLElement) => [...p.classList].find((c) => c.startsWith('sdash__')) ?? '';
+  const rank = (p: HTMLElement) => { const i = SD_ORDER.indexOf(key(p)); return i < 0 ? SD_ORDER.length : i; };
+  const pinL = panels.filter((p) => SD_PIN_L.includes(key(p)));
+  const pinR = panels.filter((p) => SD_PIN_R.includes(key(p)));
+  const rest = panels.filter((p) => !pinL.includes(p) && !pinR.includes(p))
+    .map((p, i) => ({ p, i })).sort((a, b) => rank(a.p) - rank(b.p) || a.i - b.i).map((x) => x.p);
+  const gap = parseFloat(getComputedStyle(colL).rowGap) || 16;
+  const h = (p: HTMLElement) => (p.hidden ? 0 : p.offsetHeight + gap);
+  const wantL = [...pinL];
+  const wantR = [...pinR];
+  let hL = pinL.reduce((s, p) => s + h(p), 0);
+  let hR = pinR.reduce((s, p) => s + h(p), 0);
+  for (const p of rest) {
+    if (p.hidden) { wantL.push(p); continue; } // hidden panels take no room; parked at the end of the left
+    if (hL <= hR) { wantL.push(p); hL += h(p); } else { wantR.push(p); hR += h(p); }
+  }
+  // Move nodes only when the arrangement changes (moving a panel would drop keyboard focus inside it).
+  const same = (col: HTMLElement, want: HTMLElement[]) =>
+    col.children.length === want.length && want.every((p, i) => col.children[i] === p);
+  if (same(colL, wantL) && same(colR, wantR)) return;
+  colL.append(...wantL);
+  colR.append(...wantR);
+}
+
+/** Rebalance whenever a panel fills, empties or changes size; stops when the page is left. */
+function watchStateCols(box: HTMLElement): void {
+  let timer = 0;
+  const ro = new ResizeObserver(() => {
+    if (!box.isConnected) { ro.disconnect(); return; }
+    clearTimeout(timer);
+    timer = window.setTimeout(() => balanceStateCols(box), 120);
+  });
+  box.querySelectorAll<HTMLElement>(':scope > .sdash__col > .panel').forEach((p) => ro.observe(p));
+  ro.observe(box);
+}
+
 export function fillStateDash(root: HTMLElement, lang: Lang): void {
   const box = root.querySelector<HTMLElement>('[data-state-dash]');
   if (!box) return;
   const code = box.dataset.stateDash!;
   if (!getState(code)) return;
+  watchStateCols(box); // column balance on wide screens
   loadWeather()
     .then(async (d) => {
       if (!box.isConnected) return;
