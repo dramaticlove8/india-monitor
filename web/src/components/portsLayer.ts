@@ -407,6 +407,15 @@ function seaBlock(p: Port, x: PortExtras, lang: Lang, now: number): string {
     </section>`;
 }
 
+/** The 7 whole days (India time) the counts cover; an older file without them: the 7 days up to dataUntil. */
+function visitsDays(v: PortVisitsData, lang: Lang): { from: string; to: string } {
+  const day = (t: number) => new Date(t).toLocaleDateString(lang === 'hi' ? 'hi-IN' : 'en-IN', { day: 'numeric', month: 'short', timeZone: 'Asia/Kolkata' });
+  const until = Date.parse(v.dataUntil ?? '');
+  const from = v.daysFrom ? Date.parse(`${v.daysFrom}T12:00:00+05:30`) : until - 6 * 86_400_000;
+  const to = v.daysTo ? Date.parse(`${v.daysTo}T12:00:00+05:30`) : until;
+  return { from: day(from), to: day(to) };
+}
+
 function visitsBlock(p: Port, x: PortExtras, lang: Lang): string {
   const v = x.visits;
   if (!v || !v.dataUntil || p.kind === 'light') return '';
@@ -415,7 +424,8 @@ function visitsBlock(p: Port, x: PortExtras, lang: Lang): string {
   const n = pv?.visits7d ?? 0;
   const ships = (pv?.latest ?? []).map((s) => `
         <li><b>${esc(s.ship || t('portShipNoName', lang))}</b><span>${esc(t('portArrived', lang))} ${esc(day(s.arrived))}${s.hours !== null ? ` · ${esc(s.hours.toLocaleString(lang === 'hi' ? 'hi-IN' : 'en-IN'))} ${esc(t('portHours', lang))}` : ''}</span></li>`).join('');
-  const count = t('portVisitsCount', lang).replace('{n}', n.toLocaleString(lang === 'hi' ? 'hi-IN' : 'en-IN')).replace('{date}', day(v.dataUntil));
+  const days = visitsDays(v, lang);
+  const count = t('portVisitsCount', lang).replace('{n}', n.toLocaleString(lang === 'hi' ? 'hi-IN' : 'en-IN')).replace('{from}', days.from).replace('{to}', days.to);
   const body = `
       <p class="pop__ptbig">${esc(count)}</p>
       ${dayBars(pv?.perDay, v.daysFrom, lang)}
@@ -425,7 +435,7 @@ function visitsBlock(p: Port, x: PortExtras, lang: Lang): string {
   return fold(esc(t('portVisitsHead', lang)), t('portVisitsTeaser', lang).replace('{n}', n.toLocaleString(lang === 'hi' ? 'hi-IN' : 'en-IN')), body, false);
 }
 
-/** Our own bar chart of ships arriving on each day (India time). '' when the file has no daily counts. */
+/** Our own bar chart of ships leaving on each day (India time). '' when the file has no daily counts. */
 function dayBars(perDay: number[] | undefined, from: string | null | undefined, lang: Lang): string {
   if (!perDay?.length || !from || !perDay.some((x) => x > 0)) return '';
   const W = 280, H = 70, T = 12, B = 14;
@@ -632,8 +642,8 @@ export function fillBusiestPorts(root: HTMLElement, lang: Lang): void {
               <i class="ptrow__bar" style="--w:${((n / max) * 100).toFixed(1)}%"></i></span>
           </button></li>`;
       }).join('');
-      const until = new Date(v.dataUntil).toLocaleDateString(loc, { day: 'numeric', month: 'short', timeZone: 'Asia/Kolkata' });
-      panel.querySelector('.wpanel__count')!.textContent = t('portBusiestUntil', lang).replace('{date}', until);
+      const days = visitsDays(v, lang);
+      panel.querySelector('.wpanel__count')!.textContent = t('portBusiestUntil', lang).replace('{from}', days.from).replace('{to}', days.to);
       panel.querySelector('.ptpanel__body')!.innerHTML = `
         <ul class="wpanel__list aqpanel__list">${rows}</ul>
         <div class="wpanel__foot">

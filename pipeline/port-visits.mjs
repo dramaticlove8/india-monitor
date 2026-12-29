@@ -132,7 +132,7 @@ const iso = (s) => new Date(s).toISOString().replace(/\.\d+Z$/, 'Z');
 const byPort = new Map();
 let foreign = 0;
 let unmatched = 0;
-let newest = 0;
+let newest = 0; // newest end of a visit: GFW lists a visit only once the ship has left
 let older = 0;
 const since = now.getTime() - DAYS * 86_400_000;
 for (const e of entries) {
@@ -157,8 +157,8 @@ for (const e of entries) {
     unmatched++;
     continue;
   }
-  const start = Date.parse(e.start);
-  if (Number.isFinite(start)) newest = Math.max(newest, start);
+  const end = Date.parse(e.end);
+  if (Number.isFinite(end)) newest = Math.max(newest, end);
   if (!byPort.has(best.id)) byPort.set(best.id, []);
   byPort.get(best.id).push({
     ship: e.vessel?.name || null,
@@ -169,11 +169,11 @@ for (const e of entries) {
   });
 }
 
-// "Last 7 days" ends at the newest visit in the data (GFW is about 3 days behind).
+// Ships LEAVING each day (India time), for the count and the chart in the card. GFW lists a visit only once
+// the ship has left, so counting arrivals makes the last days look too quiet (ships that arrived then and are
+// still in port are missing). Departures are complete for every whole day before the newest departure in the
+// data: the 7 whole days (COUNT_DAYS) before that day. (GFW is about 3 days behind.)
 const out = {};
-const countFrom = newest - COUNT_DAYS * 86_400_000;
-// Ships arriving each day (India time) for the chart in the card: the 7 whole days (COUNT_DAYS) before the
-// day of the newest visit (that last day is only partly in the data, so it is left out).
 const IST = 5.5 * 3600_000;
 const DAY = 86_400_000;
 const istDay = (t) => Math.floor((t + IST) / DAY); // day number in India time
@@ -184,11 +184,12 @@ for (const [id, list] of byPort) {
   list.sort((a, b) => b.arrived.localeCompare(a.arrived));
   const perDay = Array(COUNT_DAYS).fill(0);
   for (const v of list) {
-    const d = istDay(Date.parse(v.arrived)) - firstDay;
+    if (!v.left) continue;
+    const d = istDay(Date.parse(v.left)) - firstDay;
     if (d >= 0 && d < COUNT_DAYS) perDay[d]++;
   }
   out[id] = {
-    visits7d: list.filter((v) => Date.parse(v.arrived) >= countFrom).length,
+    visits7d: perDay.reduce((a, b) => a + b, 0),
     perDay,
     latest: list.slice(0, LATEST),
   };
@@ -198,14 +199,14 @@ const data = {
   _note:
     'Recent ship visits at India\'s ports for the Ports layer (pipeline/port-visits.mjs); do not edit by hand. ' +
     'Port visits worked out by Global Fishing Watch from AIS ship signals (high confidence only), matched to the nearest ' +
-    `port within ${MATCH_KM} km by India Monitor. visits7d = visits that started in the ${COUNT_DAYS} days up to dataUntil. ` +
+    `port within ${MATCH_KM} km by India Monitor. perDay = ships that left on each day (India time) from daysFrom to daysTo; visits7d = their sum. dataUntil = the newest departure. ` +
     'complete = false: not all pages were read, do not show.',
   sample: false,
   complete: complete && !testRun,
   test: testRun || undefined,
   generatedAt: new Date(now.getTime() + 5.5 * 3600_000).toISOString().replace(/\.\d+Z$/, '+05:30'),
   dataUntil: newest ? iso(newest) : null,
-  // perDay[i] = ships that arrived on day i (India time) from daysFrom to daysTo, both included.
+  // perDay[i] = ships that left on day i (India time) from daysFrom to daysTo, both included.
   daysFrom: newest ? dayStr(firstDay) : null,
   daysTo: newest ? dayStr(lastDay) : null,
   source: SOURCE,
