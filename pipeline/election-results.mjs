@@ -16,7 +16,7 @@
 // Nothing here says who formed a government or which parties were allied: ECI does not report that.
 
 import { execFileSync } from 'node:child_process';
-import { readFileSync, writeFileSync, existsSync } from 'node:fs';
+import { readFileSync, writeFileSync, existsSync, readdirSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -216,6 +216,58 @@ function lokSabha(dir) {
   return { year: 2024, url: LS_URL, states };
 }
 
+// ---- Bye-elections since each assembly's general election: one ECI "Index Card" report per seat
+// (old.eci.gov.in half-year pages; ECI's newest is July–Dec 2024). Files: <dir>/bye/<page id>-<nn>-<STATE>.xlsx.
+// We keep the seat, the date the result was declared and the winning party, never candidate names.
+const BYE_PAGES = {
+  14395: `${OLD}/14395-bye-elections-2022-parliamentary-and-assemblies/`,
+  14777: `${OLD}/14777-bye-elections-2022-july-to-december-2022parliamentary-and-assemblies/`,
+  15328: `${OLD}/15328-bye-elections-2023-jan-to-june2023/`,
+  15610: `${OLD}/15610-bye-elections-2023-july-to-december2023/`,
+  15621: `${OLD}/15621-bye-elections-2024-jan-to-june2024/`,
+  15622: `${OLD}/15622-bye-elections-july-to-dec-2024/`,
+};
+/** Date each assembly's latest general election was declared: a bye-election before it belongs to the old house. */
+const DECLARED = {
+  UK: '2022-03-10', UP: '2022-03-10', PB: '2022-03-10', GA: '2022-03-10', MN: '2022-03-10', GJ: '2022-12-08', HP: '2022-12-08',
+  TR: '2023-03-02', ML: '2023-03-02', NL: '2023-03-02', KA: '2023-05-13', MP: '2023-12-03', RJ: '2023-12-03', CG: '2023-12-03',
+  TS: '2023-12-03', MZ: '2023-12-04', AP: '2024-06-04', OD: '2024-06-04', AR: '2024-06-02', SK: '2024-06-02', HR: '2024-10-08',
+  JK: '2024-10-08', MH: '2024-11-23', JH: '2024-11-23', DL: '2025-02-08', BR: '2025-11-14',
+  AS: '2026-05-01', KL: '2026-05-01', PY: '2026-05-01', TN: '2026-05-01', WB: '2026-05-01',
+};
+function byeElections(dir) {
+  const bd = join(dir, 'bye');
+  if (!existsSync(bd)) return null;
+  const dmy = (v) => { const m = clean(String(v ?? '')).match(/(\d{1,2})[-./](\d{1,2})[-./](\d{4})/); return m ? `${m[3]}-${m[2].padStart(2, '0')}-${m[1].padStart(2, '0')}` : null; };
+  const out = [];
+  for (const f of readdirSync(bd).filter((x) => x.endsWith('.xlsx')).sort()) {
+    const [, page, state] = f.match(/^(\d+)-\d+-([A-Z]{2})\.xlsx$/) ?? [];
+    if (!BYE_PAGES[page]) throw new Error(`bye/${f}: unknown page`);
+    const r = rows(join(bd, f)).map((x) => x.map((c) => clean(String(c ?? ''))));
+    const line = r.map((x) => x.join(' ')).find((l) => /Name of Assembly/i.test(l)) ?? '';
+    const m = line.replace(/^.*?Constitu\w*\s*:?\s*/i, '').match(/^(\d+)\s*(?:-\s*)?(?:\((?:GEN|SC|ST)\)\s*)?(.+?)\s*(?:\((?:GEN|SC|ST)\))?$/i);
+    if (!m) throw new Error(`bye/${f}: no seat line`);
+    const last = (re) => { const x = r.find((y) => re.test(y.join(' '))); return x ? x.filter(Boolean).pop() : null; };
+    const date = dmy(last(/Date Of Declaration/i)) ?? dmy(last(/Date\(s\) Of counting/i));
+    const head = r.findIndex((x) => x.some((c) => /party/i.test(c)) && x.some((c) => /votes/i.test(c)));
+    const iParty = r[head]?.findIndex((c) => /party/i.test(c)) ?? -1;
+    if (!date || iParty < 0) throw new Error(`bye/${f}: no date or candidate table`);
+    const cands = [];
+    for (const x of r.slice(head + 1)) {
+      if (!/^\d+(\.0)?$/.test(x[0])) { if (cands.length && /total/i.test(x.join(' '))) break; continue; }
+      const nums = x.map((c, i) => (i > iParty && c !== '' && Number.isFinite(Number(c)) ? Number(c) : null)).filter((n) => n != null);
+      cands.push({ party: x[iParty], votes: nums[nums.length - 1] ?? 0 });
+    }
+    if (!cands.length) throw new Error(`bye/${f}: no candidates`);
+    cands.sort((a, b) => b.votes - a.votes);
+    if (DECLARED[state] && date <= DECLARED[state]) continue; // the house that was later re-elected
+    const ac = m[2].replace(/\s*-\s*/g, ' - ').replace(/\s+/g, ' ').trim();
+    out.push({ state, no: Number(m[1]), ac: ac === ac.toUpperCase() ? ac.toLowerCase().replace(/\b\w/g, (ch) => ch.toUpperCase()) : ac,
+      date, party: cands[0].party, ...(cands.length === 1 ? { unopposed: true } : {}), url: BYE_PAGES[page] });
+  }
+  return out.sort((a, b) => b.date.localeCompare(a.date) || a.state.localeCompare(b.state) || a.no - b.no);
+}
+
 const dir = process.argv[2];
 if (!dir || !existsSync(dir)) {
   console.error('usage: node pipeline/election-results.mjs <dir with perf/ and parties/>');
@@ -230,14 +282,17 @@ for (const [code, e] of Object.entries(ELECTIONS)) {
   console.log(`${code} ${e.year}: ${r.seats} seats; most: ${top.abbr} ${top.won}${t ? `; turnout ${t.pct}% (women ${t.women}%)` : ''}`);
 }
 const ls = lokSabha(dir);
+const byes = byeElections(dir);
+if (byes) console.log(`Bye-elections: ${byes.length} seats (${byes.filter((b) => b.unopposed).length} unopposed)`);
 if (ls) console.log(`Lok Sabha ${ls.year}: ${Object.keys(ls.states).length} states and UTs`);
 const prev = existsSync(OUT) ? JSON.parse(readFileSync(OUT, 'utf8')) : null;
 writeFileSync(OUT, `${JSON.stringify({
-  source: 'Election Commission of India, Statistical Reports: "Performance of Political Parties", "List Of Political Parties Participated" and "Highlight"',
+  source: 'Election Commission of India, Statistical Reports: "Performance of Political Parties", "List Of Political Parties Participated", "Highlight" and bye-election "Index Card" reports',
   sourceUrl: 'https://www.eci.gov.in/statistical-reports',
-  readOn: prev?.readOn && JSON.stringify(prev.states) === JSON.stringify(states) && JSON.stringify(prev.lokSabha ?? null) === JSON.stringify(ls ?? prev.lokSabha ?? null) ? prev.readOn : new Date().toISOString().slice(0, 10),
+  readOn: prev?.readOn && JSON.stringify(prev.states) === JSON.stringify(states) && JSON.stringify(prev.lokSabha ?? null) === JSON.stringify(ls ?? prev.lokSabha ?? null) && JSON.stringify(prev.byeElections ?? null) === JSON.stringify(byes ?? prev.byeElections ?? null) ? prev.readOn : new Date().toISOString().slice(0, 10),
   note: 'Seats won in the latest general election to each assembly, as ECI reports them. Party names as ECI writes them. Bye-elections since then are not counted.',
   states,
   lokSabha: ls ?? prev?.lokSabha ?? null,
+  byeElections: byes ?? prev?.byeElections ?? null,
 }, null, 1)}\n`);
 console.log(`wrote ${OUT}`);

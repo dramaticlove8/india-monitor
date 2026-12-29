@@ -278,6 +278,14 @@ if (live?.kind === 'bye') {
 }
 byeResults.sort((a, b) => String(b.date).localeCompare(String(a.date)) || a.state.localeCompare(b.state) || a.no - b.no);
 
+// ECI's bye-election reports (read by election-results.mjs; newest July–Dec 2024) go in the same list:
+// round 'report', title null. A seat the results site also recorded on the same date keeps the results-site row.
+for (const b of results.byeElections ?? []) {
+  if (byeResults.some((y) => y.state === b.state && y.no === b.no && y.date === b.date)) continue;
+  byeResults.push({ round: 'report', title: null, date: b.date, state: b.state, ac: b.ac, no: b.no, party: b.party, ...(b.unopposed ? { unopposed: true } : {}), url: b.url });
+}
+byeResults.sort((a, b) => String(b.date).localeCompare(String(a.date)) || a.state.localeCompare(b.state) || a.no - b.no);
+
 const states = {};
 // Union territories without an assembly (Ladakh, Chandigarh, ...) come in through the Lok Sabha results only.
 for (const code of new Set([...Object.keys(terms), ...Object.keys(results.states), ...Object.keys(results.lokSabha?.states ?? {})])) {

@@ -127,7 +127,10 @@ const S = {
   womenElected: 'Women elected',
   turnoutNote: 'Turnout: share of electors who voted, without postal ballots (ECI report “Highlight”).',
   byeWinners: 'Bye-elections since then: winning party',
-  byeWinnersNote: 'From ECI’s results site. This map records each round from October 2026; earlier bye-elections are not listed here.',
+  byeWinnersNote: 'From ECI’s bye-election reports up to December 2024 and its results site from October 2026. ECI has published no reports for January 2025 to September 2026, so bye-elections in that time are missing.',
+  wonUnopposed: 'won unopposed',
+  byeMore: '{n} earlier ones are on the state page.',
+  byeReports: 'ECI report',
   lsTitle: 'Lok Sabha',
   lsNote: 'Seats won in this state by party, and the party’s share of valid votes in the state (ECI).',
   lsUnopposed: 'won unopposed, so not in ECI’s tables.',
@@ -363,7 +366,7 @@ export function createElectionsLayer(ctx: ElectionsLayerContext) {
       rows.push(`<div class="elc__poll elc__poll--bye"><p class="elc__what">${esc(c('bye'))}</p><p class="elc__title" lang="en">${esc(b.title ?? '')}</p><ul>${phaseRows(b)}</ul>
         <p class="pop__meta"><a href="${esc(safeUrl(b.url))}" target="_blank" rel="noopener noreferrer">${esc(c('schedule'))} ↗</a></p></div>`);
     }
-    const x = extras(code, d, lang);
+    const x = extras(code, d, lang, 5);
     if (x.counting) rows.push(x.counting);
     if (st.termTo) {
       rows.push(`<p><strong>${esc(c('assembly'))}:</strong> ${st.seats ? `${nf.format(st.seats)} ${esc(c('seats'))} · ` : ''}${esc(c('term'))} ${st.termFrom ? esc(formatDate(st.termFrom, lang)) : ''} – ${esc(formatDate(st.termTo, lang))}</p>`);
@@ -574,7 +577,7 @@ export interface ElLive {
   kind: 'general' | 'bye' | 'other';
   states?: Record<string, { state: string; parties: ElLiveParty[]; seats: number }>;
 }
-export interface ElByeResult { round: string; title: string | null; date: string | null; state: string; ac: string; no: number; party: string; url: string }
+export interface ElByeResult { round: string; title: string | null; date: string | null; state: string; ac: string; no: number; party: string; unopposed?: boolean; url: string }
 export interface ElLokSabha {
   seats: number;
   turnout?: number;
@@ -592,7 +595,7 @@ const ext = (url: string, label: string) => `<a href="${esc(safeUrl(url))}" targ
  * (until ECI's report for that election is read), turnout, bye-election winners recorded from the
  * results site, and Lok Sabha 2024 seats. Same markup in both places; elections.css styles it per place.
  */
-function extras(code: string, d: ElectionsData, lang: Lang): { counting: string; turnout: string; byes: string; lokSabha: string } {
+function extras(code: string, d: ElectionsData, lang: Lang, maxByes = Infinity): { counting: string; turnout: string; byes: string; lokSabha: string } {
   const st = d.states[code];
   const out = { counting: '', turnout: '', byes: '', lokSabha: '' };
   const live = d.live;
@@ -622,8 +625,14 @@ function extras(code: string, d: ElectionsData, lang: Lang): { counting: string;
   if (byes.length) {
     out.byes = `<div class="el-x">
       <p class="el-x__head"><strong>${esc(S.byeWinners)}</strong></p>
-      <ul class="el-x__list">${byes.map((b) => row(`<span lang="en">${esc(b.ac)}</span> (${b.no})`, `<span lang="en">${esc(b.party)}</span>`, b.date ? formatDate(b.date, lang) : '')).join('')}</ul>
-      <p class="el-x__note">${esc(S.byeWinnersNote)}</p></div>`;
+      <ul class="el-x__list">${byes.slice(0, maxByes).map((b) => row(`<span lang="en">${esc(b.ac)}</span> (${b.no})`, `<span lang="en">${esc(b.party)}</span>`, [b.date ? formatDate(b.date, lang) : '', b.unopposed ? S.wonUnopposed : ''].filter(Boolean).join(' · '))).join('')}</ul>
+      ${byes.length > maxByes ? `<p class="el-x__sub">${esc(S.byeMore.replace('{n}', String(byes.length - maxByes)))}</p>` : ''}
+      <p class="el-x__note">${esc(S.byeWinnersNote)}</p>
+      <p class="el-x__src">${[...new Set(byes.slice(0, maxByes).map((b) => b.url))].map((u) => {
+        if (u.includes('results.eci')) return ext(u, S.resultsSite);
+        const months = [...new Set(byes.slice(0, maxByes).filter((b) => b.url === u && b.date).map((b) => monthYear(b.date!, lang)))].reverse();
+        return ext(u, `${S.byeReports}, ${months.join(', ')}`);
+      }).join(' · ')}</p></div>`;
   }
 
   const ls = st?.lokSabha;

@@ -1,6 +1,6 @@
 {
  "sample": false,
- "generatedAt": "2026-12-29T17:03:45.094Z",
+ "generatedAt": "2026-12-29T17:34:07.625Z",
  "recentDays": 30,
  "credit": "Source: Election Commission of India (eci.gov.in). Party names as ECI writes them.",
  "resultsReadOn": "2026-12-29",
@@ -15,28 +15,28 @@
    "name": "ECI: Terms of the Houses",
    "url": "https://www.eci.gov.in/term-of-the-houses",
    "ok": true,
-   "checkedAt": "2026-12-29T17:03:45.094Z"
+   "checkedAt": "2026-12-29T17:34:07.625Z"
   },
   {
    "id": "general",
    "name": "ECI: Assembly elections",
    "url": "https://www.eci.gov.in/assembly-elections-new",
    "ok": true,
-   "checkedAt": "2026-12-29T17:03:45.094Z"
+   "checkedAt": "2026-12-29T17:34:07.625Z"
   },
   {
    "id": "bye",
    "name": "ECI: Bye-elections",
    "url": "https://www.eci.gov.in/bye-elections",
    "ok": true,
-   "checkedAt": "2026-12-29T17:03:45.094Z"
+   "checkedAt": "2026-12-29T17:34:07.625Z"
   },
   {
    "id": "live",
    "name": "ECI: Results site (counting)",
    "url": "https://results.eci.gov.in/",
    "ok": true,
-   "checkedAt": "2026-12-29T17:03:45.094Z"
+   "checkedAt": "2026-12-29T17:34:07.625Z"
   }
  ],
  "states": {
@@ -3042,7 +3042,7 @@
   "title": "Bye Election to Assembly Constituencies: Results October-2026",
   "url": "https://results.eci.gov.in/ResultAcByeOct2026/index.htm",
   "updated": "2026-10-09T23:06:00+05:30",
-  "checkedAt": "2026-12-29T17:03:45.094Z",
+  "checkedAt": "2026-12-29T17:34:07.625Z",
   "kind": "bye",
   "seats": [
    {
@@ -3132,6 +3132,688 @@
    "no": 210,
    "party": "Bharatiya Janata Party",
    "url": "https://results.eci.gov.in/ResultAcByeOct2026/index.htm"
+  },
+  {
+   "round": "report",
+   "title": null,
+   "date": "2024-11-23",
+   "state": "CG",
+   "ac": "Raipur City South",
+   "no": 51,
+   "party": "Bharatiya Janata Party",
+   "url": "https://old.eci.gov.in/files/file/15622-bye-elections-july-to-dec-2024/"
+  },
+  {
+   "round": "report",
+   "title": null,
+   "date": "2024-11-23",
+   "state": "GJ",
+   "ac": "Vav",
+   "no": 7,
+   "party": "Bharatiya Janata Party",
+   "url": "https://old.eci.gov.in/files/file/15622-bye-elections-july-to-dec-2024/"
+  },
+  {
+   "round": "report",
+   "title": null,
+   "date": "2024-11-23",
+   "state": "KA",
+   "ac": "Shiggaon",
+   "no": 83,
+   "party": "Indian National Congress",
+   "url": "https://old.eci.gov.in/files/file/15622-bye-elections-july-to-dec-2024/"
+  },
+  {
+   "round": "report",
+   "title": null,
+   "date": "2024-11-23",
+   "state": "KA",
+   "ac": "Sandur",
+   "no": 95,
+   "party": "Indian National Congress",
+   "url": "https://old.eci.gov.in/files/file/15622-bye-elections-july-to-dec-2024/"
+  },
+  {
+   "round": "report",
+   "title": null,
+   "date": "2024-11-23",
+   "state": "KA",
+   "ac": "Channapatna",
+   "no": 185,
+   "party": "Indian National Congress",
+   "url": "https://old.eci.gov.in/files/file/15622-bye-elections-july-to-dec-2024/"
+  },
+  {
+   "round": "report",
+   "title": null,
+   "date": "2024-11-23",
+   "state": "ML",
+   "ac": "Gambegre",
+   "no": 56,
+   "party": "National People's Party",
+   "url": "https://old.eci.gov.in/files/file/15622-bye-elections-july-to-dec-2024/"
+  },
+  {
+   "round": "report",
+   "title": null,
+   "date": "2024-11-23",
+   "state": "MP",
+   "ac": "Vijaypur",
+   "no": 2,
+   "party": "Indian National Congress",
+   "url": "https://old.eci.gov.in/files/file/15622-bye-elections-july-to-dec-2024/"
+  },
+  {
+   "round": "report",
+   "title": null,
+   "date": "2024-11-23",
+   "state": "MP",
+   "ac": "Budhni",
+   "no": 156,
+   "party": "Bharatiya Janata Party",
+   "url": "https://old.eci.gov.in/files/file/15622-bye-elections-july-to-dec-2024/"
+  },
+  {
+   "round": "report",
+   "title": null,
+   "date": "2024-11-23",
+   "state": "PB",
+   "ac": "Dera Baba Nanak",
+   "no": 10,
+   "party": "Aam Aadmi Party",
+   "url": "https://old.eci.gov.in/files/file/15622-bye-elections-july-to-dec-2024/"
+  },
+  {
+   "round": "report",
+   "title": null,
+   "date": "2024-11-23",
+   "state": "PB",
+   "ac": "Chabbewal",
+   "no": 44,
+   "party": "Aam Aadmi Party",
+   "url": "https://old.eci.gov.in/files/file/15622-bye-elections-july-to-dec-2024/"
+  },
+  {
+   "round": "report",
+   "title": null,
+   "date": "2024-11-23",
+   "state": "PB",
+   "ac": "Gidderbaha",
+   "no": 84,
+   "party": "Aam Aadmi Party",
+   "url": "https://old.eci.gov.in/files/file/15622-bye-elections-july-to-dec-2024/"
+  },
+  {
+   "round": "report",
+   "title": null,
+   "date": "2024-11-23",
+   "state": "PB",
+   "ac": "Barnala",
+   "no": 103,
+   "party": "Indian National Congress",
+   "url": "https://old.eci.gov.in/files/file/15622-bye-elections-july-to-dec-2024/"
+  },
+  {
+   "round": "report",
+   "title": null,
+   "date": "2024-11-23",
+   "state": "RJ",
+   "ac": "Jhunjhunu",
+   "no": 27,
+   "party": "Bharatiya Janata Party",
+   "url": "https://old.eci.gov.in/files/file/15622-bye-elections-july-to-dec-2024/"
+  },
+  {
+   "round": "report",
+   "title": null,
+   "date": "2024-11-23",
+   "state": "RJ",
+   "ac": "Ramgarh",
+   "no": 67,
+   "party": "Bharatiya Janata Party",
+   "url": "https://old.eci.gov.in/files/file/15622-bye-elections-july-to-dec-2024/"
+  },
+  {
+   "round": "report",
+   "title": null,
+   "date": "2024-11-23",
+   "state": "RJ",
+   "ac": "Dausa",
+   "no": 88,
+   "party": "Indian National Congress",
+   "url": "https://old.eci.gov.in/files/file/15622-bye-elections-july-to-dec-2024/"
+  },
+  {
+   "round": "report",
+   "title": null,
+   "date": "2024-11-23",
+   "state": "RJ",
+   "ac": "Deoli - Uniara",
+   "no": 97,
+   "party": "Bharatiya Janata Party",
+   "url": "https://old.eci.gov.in/files/file/15622-bye-elections-july-to-dec-2024/"
+  },
+  {
+   "round": "report",
+   "title": null,
+   "date": "2024-11-23",
+   "state": "RJ",
+   "ac": "Khinwsar",
+   "no": 110,
+   "party": "Bharatiya Janata Party",
+   "url": "https://old.eci.gov.in/files/file/15622-bye-elections-july-to-dec-2024/"
+  },
+  {
+   "round": "report",
+   "title": null,
+   "date": "2024-11-23",
+   "state": "RJ",
+   "ac": "Salumber",
+   "no": 156,
+   "party": "Bharatiya Janata Party",
+   "url": "https://old.eci.gov.in/files/file/15622-bye-elections-july-to-dec-2024/"
+  },
+  {
+   "round": "report",
+   "title": null,
+   "date": "2024-11-23",
+   "state": "RJ",
+   "ac": "Chorasi",
+   "no": 161,
+   "party": "Bharat Adivasi Party",
+   "url": "https://old.eci.gov.in/files/file/15622-bye-elections-july-to-dec-2024/"
+  },
+  {
+   "round": "report",
+   "title": null,
+   "date": "2024-11-23",
+   "state": "UK",
+   "ac": "Kedarnath",
+   "no": 7,
+   "party": "Bharatiya Janata Party",
+   "url": "https://old.eci.gov.in/files/file/15622-bye-elections-july-to-dec-2024/"
+  },
+  {
+   "round": "report",
+   "title": null,
+   "date": "2024-11-23",
+   "state": "UP",
+   "ac": "Meerapur",
+   "no": 16,
+   "party": "Rashtriya Lok Dal",
+   "url": "https://old.eci.gov.in/files/file/15622-bye-elections-july-to-dec-2024/"
+  },
+  {
+   "round": "report",
+   "title": null,
+   "date": "2024-11-23",
+   "state": "UP",
+   "ac": "Kundarki",
+   "no": 29,
+   "party": "Bharatiya Janata Party",
+   "url": "https://old.eci.gov.in/files/file/15622-bye-elections-july-to-dec-2024/"
+  },
+  {
+   "round": "report",
+   "title": null,
+   "date": "2024-11-23",
+   "state": "UP",
+   "ac": "Ghaziabad",
+   "no": 56,
+   "party": "Bharatiya Janata Party",
+   "url": "https://old.eci.gov.in/files/file/15622-bye-elections-july-to-dec-2024/"
+  },
+  {
+   "round": "report",
+   "title": null,
+   "date": "2024-11-23",
+   "state": "UP",
+   "ac": "Khair",
+   "no": 71,
+   "party": "Bharatiya Janata Party",
+   "url": "https://old.eci.gov.in/files/file/15622-bye-elections-july-to-dec-2024/"
+  },
+  {
+   "round": "report",
+   "title": null,
+   "date": "2024-11-23",
+   "state": "UP",
+   "ac": "Karhal",
+   "no": 110,
+   "party": "Samajwadi Party",
+   "url": "https://old.eci.gov.in/files/file/15622-bye-elections-july-to-dec-2024/"
+  },
+  {
+   "round": "report",
+   "title": null,
+   "date": "2024-11-23",
+   "state": "UP",
+   "ac": "Sishamau",
+   "no": 213,
+   "party": "Samajwadi Party",
+   "url": "https://old.eci.gov.in/files/file/15622-bye-elections-july-to-dec-2024/"
+  },
+  {
+   "round": "report",
+   "title": null,
+   "date": "2024-11-23",
+   "state": "UP",
+   "ac": "Phulpur",
+   "no": 256,
+   "party": "Bharatiya Janata Party",
+   "url": "https://old.eci.gov.in/files/file/15622-bye-elections-july-to-dec-2024/"
+  },
+  {
+   "round": "report",
+   "title": null,
+   "date": "2024-11-23",
+   "state": "UP",
+   "ac": "Katehari",
+   "no": 277,
+   "party": "Bharatiya Janata Party",
+   "url": "https://old.eci.gov.in/files/file/15622-bye-elections-july-to-dec-2024/"
+  },
+  {
+   "round": "report",
+   "title": null,
+   "date": "2024-11-23",
+   "state": "UP",
+   "ac": "Majhawan",
+   "no": 397,
+   "party": "Bharatiya Janata Party",
+   "url": "https://old.eci.gov.in/files/file/15622-bye-elections-july-to-dec-2024/"
+  },
+  {
+   "round": "report",
+   "title": null,
+   "date": "2024-10-30",
+   "state": "SK",
+   "ac": "Soreng - Chakung",
+   "no": 7,
+   "party": "Sikkim Krantikari Morcha",
+   "unopposed": true,
+   "url": "https://old.eci.gov.in/files/file/15622-bye-elections-july-to-dec-2024/"
+  },
+  {
+   "round": "report",
+   "title": null,
+   "date": "2024-10-30",
+   "state": "SK",
+   "ac": "Namchi - Singhithang",
+   "no": 11,
+   "party": "Sikkim Krantikari Morcha",
+   "unopposed": true,
+   "url": "https://old.eci.gov.in/files/file/15622-bye-elections-july-to-dec-2024/"
+  },
+  {
+   "round": "report",
+   "title": null,
+   "date": "2024-07-13",
+   "state": "HP",
+   "ac": "Dehra",
+   "no": 10,
+   "party": "Indian National Congress",
+   "url": "https://old.eci.gov.in/files/file/15622-bye-elections-july-to-dec-2024/"
+  },
+  {
+   "round": "report",
+   "title": null,
+   "date": "2024-07-13",
+   "state": "HP",
+   "ac": "Hamirpur",
+   "no": 38,
+   "party": "Bharatiya Janata Party",
+   "url": "https://old.eci.gov.in/files/file/15622-bye-elections-july-to-dec-2024/"
+  },
+  {
+   "round": "report",
+   "title": null,
+   "date": "2024-07-13",
+   "state": "HP",
+   "ac": "Nalagarh",
+   "no": 51,
+   "party": "Indian National Congress",
+   "url": "https://old.eci.gov.in/files/file/15622-bye-elections-july-to-dec-2024/"
+  },
+  {
+   "round": "report",
+   "title": null,
+   "date": "2024-07-13",
+   "state": "MP",
+   "ac": "Amarwara",
+   "no": 123,
+   "party": "Bharatiya Janata Party",
+   "url": "https://old.eci.gov.in/files/file/15622-bye-elections-july-to-dec-2024/"
+  },
+  {
+   "round": "report",
+   "title": null,
+   "date": "2024-07-13",
+   "state": "PB",
+   "ac": "Jalandhar West",
+   "no": 34,
+   "party": "Aam Aadmi Party",
+   "url": "https://old.eci.gov.in/files/file/15622-bye-elections-july-to-dec-2024/"
+  },
+  {
+   "round": "report",
+   "title": null,
+   "date": "2024-07-13",
+   "state": "UK",
+   "ac": "Badrinath",
+   "no": 4,
+   "party": "Indian National Congress",
+   "url": "https://old.eci.gov.in/files/file/15622-bye-elections-july-to-dec-2024/"
+  },
+  {
+   "round": "report",
+   "title": null,
+   "date": "2024-07-13",
+   "state": "UK",
+   "ac": "Manglaur",
+   "no": 33,
+   "party": "Indian National Congress",
+   "url": "https://old.eci.gov.in/files/file/15622-bye-elections-july-to-dec-2024/"
+  },
+  {
+   "round": "report",
+   "title": null,
+   "date": "2024-06-04",
+   "state": "GJ",
+   "ac": "Vijapur",
+   "no": 26,
+   "party": "Bharatiya Janata Party",
+   "url": "https://old.eci.gov.in/files/file/15621-bye-elections-2024-jan-to-june2024/"
+  },
+  {
+   "round": "report",
+   "title": null,
+   "date": "2024-06-04",
+   "state": "GJ",
+   "ac": "Porbandar",
+   "no": 83,
+   "party": "Bharatiya Janata Party",
+   "url": "https://old.eci.gov.in/files/file/15621-bye-elections-2024-jan-to-june2024/"
+  },
+  {
+   "round": "report",
+   "title": null,
+   "date": "2024-06-04",
+   "state": "GJ",
+   "ac": "Manavadar",
+   "no": 85,
+   "party": "Bharatiya Janata Party",
+   "url": "https://old.eci.gov.in/files/file/15621-bye-elections-2024-jan-to-june2024/"
+  },
+  {
+   "round": "report",
+   "title": null,
+   "date": "2024-06-04",
+   "state": "GJ",
+   "ac": "Khambhat",
+   "no": 108,
+   "party": "Bharatiya Janata Party",
+   "url": "https://old.eci.gov.in/files/file/15621-bye-elections-2024-jan-to-june2024/"
+  },
+  {
+   "round": "report",
+   "title": null,
+   "date": "2024-06-04",
+   "state": "GJ",
+   "ac": "Vaghodia",
+   "no": 136,
+   "party": "Bharatiya Janata Party",
+   "url": "https://old.eci.gov.in/files/file/15621-bye-elections-2024-jan-to-june2024/"
+  },
+  {
+   "round": "report",
+   "title": null,
+   "date": "2024-06-04",
+   "state": "HP",
+   "ac": "Dharamshala",
+   "no": 18,
+   "party": "Bharatiya Janata Party",
+   "url": "https://old.eci.gov.in/files/file/15621-bye-elections-2024-jan-to-june2024/"
+  },
+  {
+   "round": "report",
+   "title": null,
+   "date": "2024-06-04",
+   "state": "HP",
+   "ac": "Lahaul & Spiti",
+   "no": 21,
+   "party": "Indian National Congress",
+   "url": "https://old.eci.gov.in/files/file/15621-bye-elections-2024-jan-to-june2024/"
+  },
+  {
+   "round": "report",
+   "title": null,
+   "date": "2024-06-04",
+   "state": "HP",
+   "ac": "Sujanpur",
+   "no": 37,
+   "party": "Indian National Congress",
+   "url": "https://old.eci.gov.in/files/file/15621-bye-elections-2024-jan-to-june2024/"
+  },
+  {
+   "round": "report",
+   "title": null,
+   "date": "2024-06-04",
+   "state": "HP",
+   "ac": "Barsar",
+   "no": 39,
+   "party": "Bharatiya Janata Party",
+   "url": "https://old.eci.gov.in/files/file/15621-bye-elections-2024-jan-to-june2024/"
+  },
+  {
+   "round": "report",
+   "title": null,
+   "date": "2024-06-04",
+   "state": "HP",
+   "ac": "Gagret",
+   "no": 42,
+   "party": "Indian National Congress",
+   "url": "https://old.eci.gov.in/files/file/15621-bye-elections-2024-jan-to-june2024/"
+  },
+  {
+   "round": "report",
+   "title": null,
+   "date": "2024-06-04",
+   "state": "HP",
+   "ac": "Kutlehar",
+   "no": 45,
+   "party": "Indian National Congress",
+   "url": "https://old.eci.gov.in/files/file/15621-bye-elections-2024-jan-to-june2024/"
+  },
+  {
+   "round": "report",
+   "title": null,
+   "date": "2024-06-04",
+   "state": "KA",
+   "ac": "Shorapur",
+   "no": 36,
+   "party": "Indian National Congress",
+   "url": "https://old.eci.gov.in/files/file/15621-bye-elections-2024-jan-to-june2024/"
+  },
+  {
+   "round": "report",
+   "title": null,
+   "date": "2024-06-04",
+   "state": "RJ",
+   "ac": "Bagidora",
+   "no": 165,
+   "party": "Bharat Adivasi Party",
+   "url": "https://old.eci.gov.in/files/file/15621-bye-elections-2024-jan-to-june2024/"
+  },
+  {
+   "round": "report",
+   "title": null,
+   "date": "2024-06-04",
+   "state": "TR",
+   "ac": "Ramnagar",
+   "no": 7,
+   "party": "Bharatiya Janata Party",
+   "url": "https://old.eci.gov.in/files/file/15621-bye-elections-2024-jan-to-june2024/"
+  },
+  {
+   "round": "report",
+   "title": null,
+   "date": "2024-06-04",
+   "state": "TS",
+   "ac": "Secunderabad Cantt",
+   "no": 71,
+   "party": "Indian National Congress",
+   "url": "https://old.eci.gov.in/files/file/15621-bye-elections-2024-jan-to-june2024/"
+  },
+  {
+   "round": "report",
+   "title": null,
+   "date": "2024-06-04",
+   "state": "UP",
+   "ac": "Dadraul",
+   "no": 136,
+   "party": "Bharatiya Janata Party",
+   "url": "https://old.eci.gov.in/files/file/15621-bye-elections-2024-jan-to-june2024/"
+  },
+  {
+   "round": "report",
+   "title": null,
+   "date": "2024-06-04",
+   "state": "UP",
+   "ac": "Lucknow East",
+   "no": 173,
+   "party": "Bharatiya Janata Party",
+   "url": "https://old.eci.gov.in/files/file/15621-bye-elections-2024-jan-to-june2024/"
+  },
+  {
+   "round": "report",
+   "title": null,
+   "date": "2024-06-04",
+   "state": "UP",
+   "ac": "Gainsari",
+   "no": 292,
+   "party": "Samajwadi Party",
+   "url": "https://old.eci.gov.in/files/file/15621-bye-elections-2024-jan-to-june2024/"
+  },
+  {
+   "round": "report",
+   "title": null,
+   "date": "2024-06-04",
+   "state": "UP",
+   "ac": "Duddhi",
+   "no": 403,
+   "party": "Samajwadi Party",
+   "url": "https://old.eci.gov.in/files/file/15621-bye-elections-2024-jan-to-june2024/"
+  },
+  {
+   "round": "report",
+   "title": null,
+   "date": "2023-12-03",
+   "state": "NL",
+   "ac": "Tapi",
+   "no": 43,
+   "party": "Nationalist Democratic Progressive Party",
+   "url": "https://old.eci.gov.in/files/file/15610-bye-elections-2023-july-to-december2023/"
+  },
+  {
+   "round": "report",
+   "title": null,
+   "date": "2023-09-08",
+   "state": "TR",
+   "ac": "Boxanagar",
+   "no": 20,
+   "party": "Bharatiya Janata Party",
+   "url": "https://old.eci.gov.in/files/file/15610-bye-elections-2023-july-to-december2023/"
+  },
+  {
+   "round": "report",
+   "title": null,
+   "date": "2023-09-08",
+   "state": "TR",
+   "ac": "Dhanpur",
+   "no": 23,
+   "party": "Bharatiya Janata Party",
+   "url": "https://old.eci.gov.in/files/file/15610-bye-elections-2023-july-to-december2023/"
+  },
+  {
+   "round": "report",
+   "title": null,
+   "date": "2023-09-08",
+   "state": "UK",
+   "ac": "Bageshwar",
+   "no": 47,
+   "party": "Bharatiya Janata Party",
+   "url": "https://old.eci.gov.in/files/file/15610-bye-elections-2023-july-to-december2023/"
+  },
+  {
+   "round": "report",
+   "title": null,
+   "date": "2023-09-08",
+   "state": "UP",
+   "ac": "Ghosi",
+   "no": 354,
+   "party": "Samajwadi Party",
+   "url": "https://old.eci.gov.in/files/file/15610-bye-elections-2023-july-to-december2023/"
+  },
+  {
+   "round": "report",
+   "title": null,
+   "date": "2023-05-13",
+   "state": "UP",
+   "ac": "Suar",
+   "no": 34,
+   "party": "Apna Dal (Soneylal)",
+   "url": "https://old.eci.gov.in/files/file/15328-bye-elections-2023-jan-to-june2023/"
+  },
+  {
+   "round": "report",
+   "title": null,
+   "date": "2023-05-13",
+   "state": "UP",
+   "ac": "Chhanbey",
+   "no": 395,
+   "party": "Apna Dal (Soneylal)",
+   "url": "https://old.eci.gov.in/files/file/15328-bye-elections-2023-jan-to-june2023/"
+  },
+  {
+   "round": "report",
+   "title": null,
+   "date": "2022-12-08",
+   "state": "UP",
+   "ac": "Khatauli",
+   "no": 15,
+   "party": "Rashtriya Lok Dal",
+   "url": "https://old.eci.gov.in/files/file/14777-bye-elections-2022-july-to-december-2022parliamentary-and-assemblies/"
+  },
+  {
+   "round": "report",
+   "title": null,
+   "date": "2022-12-08",
+   "state": "UP",
+   "ac": "Rampur",
+   "no": 37,
+   "party": "Bharatiya Janata Party",
+   "url": "https://old.eci.gov.in/files/file/14777-bye-elections-2022-july-to-december-2022parliamentary-and-assemblies/"
+  },
+  {
+   "round": "report",
+   "title": null,
+   "date": "2022-11-06",
+   "state": "UP",
+   "ac": "Gola Gokrannath",
+   "no": 139,
+   "party": "Bharatiya Janata Party",
+   "url": "https://old.eci.gov.in/files/file/14777-bye-elections-2022-july-to-december-2022parliamentary-and-assemblies/"
+  },
+  {
+   "round": "report",
+   "title": null,
+   "date": "2022-06-03",
+   "state": "UK",
+   "ac": "Champawat",
+   "no": 55,
+   "party": "Bharatiya Janata Party",
+   "url": "https://old.eci.gov.in/files/file/14395-bye-elections-2022-parliamentary-and-assemblies/"
   }
  ]
 }
