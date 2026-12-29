@@ -22,8 +22,9 @@
 #     The job stops at once when power.json already has yesterday; a partial read is retried
 #     every 3 hours at most. Terms: docs/power-cut-sources.md
 #   - Fuel and food prices (PPAC petrol/diesel PDF; Agmarknet mandi prices on data.gov.in):
-#     at most every 6 hours (the script skips the run otherwise). Needs the DATA_GOV_IN_KEY
-#     secret for the mandi prices. Terms: docs/price-sources.md
+#     at most every 6 hours (the script skips the run otherwise). The mandi prices come from the
+#     farming step's shared rows (pipeline/.cache/mandi-records.json); DATA_GOV_IN_KEY is used only
+#     when those are missing or old. Terms: docs/price-sources.md
 #   - Methane plumes (UNEP IMEO, Eye on Methane): every 3 hours, and the ~12 MB file is downloaded
 #     only when it has changed (If-Modified-Since). Terms: docs/methane-sources.md
 #   - Farming: crop prices in the mandis (Agmarknet on data.gov.in): the job runs every time but

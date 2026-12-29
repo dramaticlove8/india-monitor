@@ -148,6 +148,14 @@ const TAIL = [13, 18, 24]; // wisp length in screen pixels
 const HALF = [4, 5.2, 6.6]; // wisp half-width at its widest
 const CORE = 3;
 const YEAR = 365 * 86400_000;
+/** How far (screen pixels) a sign may move off its real spot when a name or marker is there. */
+const NUDGE_MAX = 15;
+/** Spots tried in turn: the real place, then rings of 7, 11 and 15 px (up first, then around). */
+const NUDGES: [number, number][] = [[0, 0]];
+for (const r of [7, 11, 15]) for (let a = 0; a < 8; a++) {
+  const t = -Math.PI / 2 + (a * Math.PI) / 4;
+  NUDGES.push([Math.round(r * Math.cos(t)), Math.round(r * Math.sin(t))]);
+}
 
 /** A soft tear-drop from the source (0,0) along +x; the group is rotated to the wind. */
 function wispPath(c: 0 | 1 | 2): string {
@@ -226,7 +234,7 @@ export function createMethaneLayer(o: {
 
   let data: MethaneData | null = null;
   let requested = false;
-  type Mark = { src: MthSource; x: number; y: number; c: 0 | 1 | 2; el: SVGGElement };
+  type Mark = { src: MthSource; x: number; y: number; c: 0 | 1 | 2; el: SVGGElement; at: SVGGElement; lead: SVGLineElement; dx: number; dy: number };
   let marks: Mark[] = [];
 
   section.querySelector('.livemap__mth')?.addEventListener('click', (e) => {
@@ -251,14 +259,15 @@ export function createMethaneLayer(o: {
     const list = d.sources.map((src) => ({ src, c: sizeClass(src.maxRate) }));
     group.innerHTML = list
       .map(({ src, c }, i) => `<g class="mth mth--${src.sector}${isPale(src, now) ? ' mth--pale' : ''}" data-mth="${i}" display="none" tabindex="0" role="button"
-          aria-label="${esc(`${s('layer', lang)}: ${typeName(src)}, ${where(src)}`)}">${markSvg(src, c, windAngle(src))}</g>`)
+          aria-label="${esc(`${s('layer', lang)}: ${typeName(src)}, ${where(src)}`)}"><g class="mth__at"><line class="mth__lead" x1="0" y1="0" x2="0" y2="0" display="none"/>${markSvg(src, c, windAngle(src))}</g></g>`)
       .reverse()
       .join('');
     const byIndex = new Map<number, SVGGElement>();
     group.querySelectorAll<SVGGElement>('.mth').forEach((el) => byIndex.set(Number(el.dataset.mth), el));
     marks = list.map(({ src, c }, i) => {
       const [x, y] = project(src.lon, src.lat);
-      return { src, x, y, c, el: byIndex.get(i)! };
+      const el = byIndex.get(i)!;
+      return { src, x, y, c, el, at: el.querySelector<SVGGElement>('.mth__at')!, lead: el.querySelector<SVGLineElement>('.mth__lead')!, dx: 0, dy: 0 };
     });
     const plumes = d.sources.reduce((n, x) => n + x.n, 0);
     section.querySelector('.livemap__mthsrc')!.innerHTML =
@@ -294,8 +303,11 @@ export function createMethaneLayer(o: {
 
   /**
    * After every name and every other layer's marker: a source shows only where its core
-   * covers no name, badge, story dot or other marker. The faint tail may lie over things.
-   * Its box then goes into dotBoxes, so fire circles (placed after) keep off it.
+   * covers no name, badge, story dot, other marker or other methane sign. Most sources are
+   * in big cities (landfills), right under a city's name, so when its own spot is taken the
+   * sign may move up to NUDGE_MAX screen pixels to the nearest free spot, with a thin line
+   * back to the real place. The faint tail may lie over things. Its box then goes into
+   * dotBoxes, so later layers (farming, floods, fire circles) keep off it.
    */
   function place(p: { toScreen: (x: number, y: number) => [number, number]; scale: string; viewW: number; viewH: number; k: number; taken: Boxes; dotBoxes: Boxes; own: Boxes }) {
     if (!layerOn.methane) {
@@ -309,22 +321,35 @@ export function createMethaneLayer(o: {
       const r = el.getBoundingClientRect();
       if (r.width || r.height) p.own.add(r.left - rect.left, r.top - rect.top, r.right - rect.left, r.bottom - rect.top);
     });
-    const R = CORE + 3;
+    const R = CORE + 2;
     const shownBoxes: [number, number, number, number][] = [];
     for (const m of marks) {
-      let show = !!mthShowSector[m.src.sector];
-      if (show) {
+      let at: [number, number] | undefined;
+      if (mthShowSector[m.src.sector]) {
         const [sx, sy] = p.toScreen(m.x, m.y);
-        const box: [number, number, number, number] = [sx - R, sy - R, sx + R, sy + R];
-        show = box[2] > 0 && box[0] < p.viewW && box[3] > 0 && box[1] < p.viewH &&
-          !p.taken.hits(...box) && !p.dotBoxes.hits(...box) && !p.own.hits(sx - 2, sy - 2, sx + 2, sy + 2);
-        if (show) {
-          p.own.add(...box);
-          shownBoxes.push(box);
+        if (sx > -NUDGE_MAX && sx < p.viewW + NUDGE_MAX && sy > -NUDGE_MAX && sy < p.viewH + NUDGE_MAX) {
+          at = NUDGES.find(([dx, dy]) => {
+            const b: [number, number, number, number] = [sx + dx - R, sy + dy - R, sx + dx + R, sy + dy + R];
+            return b[2] > 0 && b[0] < p.viewW && b[3] > 0 && b[1] < p.viewH && !p.taken.hits(...b) && !p.dotBoxes.hits(...b) && !p.own.hits(...b);
+          });
+          if (at) {
+            const b: [number, number, number, number] = [sx + at[0] - R, sy + at[1] - R, sx + at[0] + R, sy + at[1] + R];
+            p.own.add(...b);
+            shownBoxes.push(b);
+          }
         }
       }
-      if (show) {
+      if (at) {
         m.el.setAttribute('transform', `translate(${m.x},${m.y}) ${p.scale}`);
+        if (m.dx !== at[0] || m.dy !== at[1]) {
+          m.dx = at[0];
+          m.dy = at[1];
+          m.at.setAttribute('transform', `translate(${at[0]},${at[1]})`);
+          m.lead.setAttribute('x1', String(-at[0]));
+          m.lead.setAttribute('y1', String(-at[1]));
+          if (at[0] || at[1]) m.lead.removeAttribute('display');
+          else m.lead.setAttribute('display', 'none');
+        }
         m.el.removeAttribute('display');
       } else {
         m.el.setAttribute('display', 'none');

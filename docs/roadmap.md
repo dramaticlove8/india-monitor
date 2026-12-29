@@ -135,6 +135,7 @@ Follows the build plan in the project draft. Tick items as they are done.
   - [x] Job `pipeline/prices.mjs` with our own PDF reader `pipeline/pdf-text.mjs`: 4-metro petrol/diesel + onion, tomato, potato at the main mandis; skips when read under 6 h ago; first live run 28 Dec 2026
   - [x] Map: orange price tags (P / D in ₹ a litre) at the 4 metros, small ₹ tag where crowded, tap card with vegetables in ₹ a kg, key, credits, English and Hindi
   - [x] Chennai: Koyambedu is not in the Agmarknet data; Chennai uses farmers' markets (Uzhavar Sandhai) inside the city (Ambattur, then Pallavaram, Nanganallur, Medavakkam, Jameenrayapettai), clearly labelled (owner's choice, 28 Dec 2026)
+  - [x] Vegetables read from the farming job's shared raw rows (`pipeline/.cache/mandi-records.json`), own requests only as a fallback, so data.gov.in is not asked twice (owner's choice, 28 Dec 2026)
   - [ ] Later: more cities; DoCA retail prices only with emailed permission
 - [x] Elections layer (28 Dec 2026)
   - [x] Sources checked (`docs/election-sources.md`): ECI (facts with credit and link; no reuse policy beyond its app terms), PIB (free with credit, for checking dates only); data.gov.in has no assembly results; TCPD/Lok Dhaba unreachable, not used
