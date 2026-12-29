@@ -73,8 +73,8 @@ export const MAP_LAYERS: MapLayer[] = [
     about: { en: 'Satellite heat detections, last 48 hours (NASA)', hi: 'सैटेलाइट से दिखी आग, पिछले 48 घंटे (NASA)' } },
   // methane plumes layer (methaneLayer.ts; UNEP IMEO MARS, CC BY-NC-SA 4.0)
   { id: 'methane', group: 'environment', ready: true, colour: '#f9a8d4',
-    name: { en: 'Methane plumes', hi: 'मीथेन उत्सर्जन' },
-    about: { en: 'Big methane leaks seen by satellites (UNEP)', hi: 'उपग्रहों से दिखे बड़े मीथेन रिसाव (UNEP)' } },
+    name: { en: 'Methane plumes', hi: 'Methane plumes' },
+    about: { en: 'Big methane leaks seen by satellites (UNEP)', hi: 'Big methane leaks seen by satellites (UNEP)' } },
 
   // elections layer (electionsLayer.ts)
   { id: 'elections', group: 'society', ready: true, colour: '#f472b6',
