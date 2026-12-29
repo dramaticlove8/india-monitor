@@ -3,10 +3,11 @@
 //   node pipeline/news.mjs                      fetch the feeds live and write the file
 //   node pipeline/news.mjs --offline <dir> [--out <file>] [--now <ISO time>]
 //                                               test on feed files already on disk
-//                                               (<dir> holds bbc-india.xml, bbc-hindi.xml, rbi-press.xml, pari.json)
+//                                               (<dir> holds bbc-india.xml, rbi-press.xml, pari.json, …)
 //
 // Sources (terms checked on each source's own pages, 27 Dec 2026):
-//   - BBC News, India page (English) and BBC News Hindi. BBC lets a non-business website
+// The site is English only (user's decision, 29 Dec 2026), so only English feeds are read.
+//   - BBC News, India page (English). BBC lets a non-business website
 //     show its RSS feed if it is not changed and BBC News is credited with a link nearby
 //     (bbc.co.uk/usingthebbc/terms/can-i-use-bbc-content/). So BBC headlines and summaries
 //     are copied exactly; nothing is rewritten, translated or summarised by us.
@@ -19,9 +20,9 @@
 //     site may share them unchanged, crediting the writers and PARI and naming the licence
 //     with a link. Its robots.txt allows all reading. PARI has no RSS feed, so we read the
 //     same public list its own pages load (/api-proxy/api/articles), one request per run.
-//     Each story comes with its village/district/state, and often PARI's own Hindi version.
-//   - Fact checkers Factly (CC BY 4.0), Alt News and Alt News Hindi (CC BY 3.0), BOOM and
-//     BOOM Hindi (CC BY-ND; no edits, writer and BOOM credited with a link), checked 29 Dec 2026
+//     Each story comes with its village/district/state, (PARI's Hindi versions are not used).
+//   - Fact checkers Factly (CC BY 4.0), Alt News (CC BY 3.0) and BOOM
+//     (CC BY-ND; no edits, writer and BOOM credited with a link), checked 29 Dec 2026
 //     on each one's own site. Shown under the topic "factcheck", with writer and licence.
 // Most other Indian outlets allow personal use only, or block automated reading, so they
 // are not used. See docs/news-sources.md for the full list and what each one says.
@@ -58,16 +59,6 @@ const SOURCES = [
     kind: 'outlet',
     name: 'BBC News',
     home: 'https://www.bbc.co.uk/news',
-    terms: 'https://www.bbc.co.uk/usingthebbc/terms/can-i-use-bbc-content/',
-  },
-  {
-    id: 'bbc-hindi',
-    file: 'bbc-hindi.xml',
-    url: 'https://feeds.bbci.co.uk/hindi/rss.xml',
-    lang: 'hi',
-    kind: 'outlet',
-    name: 'BBC News हिंदी',
-    home: 'https://www.bbc.com/hindi',
     terms: 'https://www.bbc.co.uk/usingthebbc/terms/can-i-use-bbc-content/',
   },
   {
@@ -141,18 +132,6 @@ const SOURCES = [
     licence: { name: 'CC BY 3.0', url: 'https://creativecommons.org/licenses/by/3.0/' },
   },
   {
-    id: 'altnews-hi',
-    file: 'altnews-hi.xml',
-    url: 'https://hindi.altnews.in/feed/',
-    lang: 'hi',
-    kind: 'outlet',
-    factCheck: true,
-    name: 'Alt News हिंदी',
-    home: 'https://hindi.altnews.in/',
-    terms: 'https://www.altnews.in/terms-and-conditions/',
-    licence: { name: 'CC BY 3.0', url: 'https://creativecommons.org/licenses/by/3.0/' },
-  },
-  {
     id: 'boom',
     file: 'boom.xml',
     url: 'https://www.boomlive.in/feed',
@@ -161,18 +140,6 @@ const SOURCES = [
     factCheck: true,
     name: 'BOOM',
     home: 'https://www.boomlive.in/',
-    terms: 'https://www.boomlive.in/republishing-guidelines',
-    licence: { name: 'CC BY-ND', url: 'https://www.boomlive.in/republishing-guidelines' },
-  },
-  {
-    id: 'boom-hi',
-    file: 'boom-hi.xml',
-    url: 'https://hindi.boomlive.in/feed',
-    lang: 'hi',
-    kind: 'outlet',
-    factCheck: true,
-    name: 'BOOM हिंदी',
-    home: 'https://hindi.boomlive.in/',
     terms: 'https://www.boomlive.in/republishing-guidelines',
     licence: { name: 'CC BY-ND', url: 'https://www.boomlive.in/republishing-guidelines' },
   },
@@ -404,8 +371,7 @@ function pariItems(json, states, places) {
     const cats = (a.categories?.data ?? []).map((c) => c.attributes?.Title ?? '').join(' ');
     const base = { pubDate: date, state: code, spot, byline: names.join(', '), twin: `pari-${row.id}`, cats };
     out.push({ ...base, lang: 'en', title: a.Title.trim(), description: (a.Strap ?? '').trim(), link: `https://ruralindiaonline.org/article/${a.slug}` });
-    const hi = (a.localizations?.data ?? []).map((l) => l.attributes ?? l).find((l) => l.locale === 'hi');
-    if (hi?.Title && hi.slug) out.push({ ...base, lang: 'hi', title: hi.Title.trim(), description: (hi.Strap ?? '').trim(), link: `https://ruralindiaonline.org/article/${hi.slug}` });
+    // The site is English only (user's decision, 29 Dec 2026): PARI's Hindi versions are not used.
   }
   return out;
 }
@@ -444,7 +410,7 @@ for (const source of SOURCES) {
       dropped.routine++;
       continue;
     }
-    // Factly's feed also carries its Telugu fact checks; the site is English and Hindi.
+    // Factly's feed also carries its Telugu fact checks; the site is English only.
     if (source.id === 'factly' && /[\u0C00-\u0C7F]/.test(it.title)) {
       dropped.abroad++;
       continue;
@@ -510,6 +476,7 @@ const seen = new Set();
 let checks = 0;
 const final = stories
   .filter((s) => !seen.has(s.source.url) && seen.add(s.source.url))
+  .filter((s) => s.lang === 'en') // English only, also for stories kept from an earlier run
   .filter((s) => s.topic !== 'factcheck' || ++checks <= MAX_FACT_CHECKS)
   .slice(0, MAX_STORIES);
 final.forEach((s, i) => (s.rank = i + 1));

@@ -51,12 +51,6 @@ const PAGES: Record<string, Info> = {
             what: { en: 'India news in English. Headline and summary exactly as in the BBC feed, with credit and a link.', hi: 'अंग्रेज़ी में भारत की ख़बरें। शीर्षक और सार ठीक वैसे ही जैसे BBC की फ़ीड में, श्रेय और लिंक के साथ।' },
           },
           {
-            name: 'BBC News हिंदी',
-            url: 'https://www.bbc.com/hindi',
-            terms: 'https://www.bbc.co.uk/usingthebbc/terms/can-i-use-bbc-content/',
-            what: { en: 'India news in Hindi, shown the same way.', hi: 'हिंदी में भारत की ख़बरें, उसी तरह।' },
-          },
-          {
             name: 'Reserve Bank of India',
             url: 'https://www.rbi.org.in/',
             terms: 'https://www.rbi.org.in/Scripts/Disclaimer.aspx',

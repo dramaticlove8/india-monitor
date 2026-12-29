@@ -15,12 +15,6 @@ function whatsappLink(story: Story, lang: Lang): string {
   return `https://wa.me/?text=${encodeURIComponent(text)}`;
 }
 
-/** Real stories are shown in the one language the source wrote them in, never translated. */
-const WRITTEN_IN: Record<Lang, { en: string; hi: string }> = {
-  hi: { en: 'In Hindi', hi: 'हिंदी में' },
-  en: { en: 'In English', hi: 'अंग्रेज़ी में' },
-};
-
 /** "25 min ago" / "3 h ago" for today's news; the date after a day. Full time is in the title. */
 function shortTime(iso: string, lang: Lang, now = Date.now()): string {
   const mins = Math.round((now - new Date(iso).getTime()) / 60000);
@@ -48,7 +42,6 @@ export function storyCard(story: Story, lang: Lang, opts: { showRank?: boolean; 
   const url = safeUrl(story.source.url);
   // `lang` on the text so screen readers and fonts use the story's own language.
   const textLang = story.lang ? ` lang="${story.lang}"` : '';
-  const otherLang = story.lang && story.lang !== lang ? `<span class="chip chip--lang">${esc(WRITTEN_IN[story.lang][lang])}</span>` : '';
   return `
     <article class="story" id="story-${esc(story.id)}">
       ${opts.showRank ? `<span class="story__rank" aria-hidden="true">${story.rank}</span>` : ''}
@@ -59,7 +52,6 @@ export function storyCard(story: Story, lang: Lang, opts: { showRank?: boolean; 
         <div class="story__meta">
           ${stateLabel(story.state, lang)}
           <span class="story__topic">${esc(topicName(story.topic, lang))}</span>
-          ${otherLang}
           ${opts.sample ? '<span class="chip chip--sample">SAMPLE</span>' : ''}
           <a class="story__source" href="${esc(url)}" target="_blank" rel="noopener noreferrer">${esc(story.source.name)} ↗</a>
           ${credit(story)}

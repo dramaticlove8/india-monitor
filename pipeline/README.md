@@ -85,16 +85,16 @@ Real news stories → `web/public/data/stories.json`. Sources and why: [docs/new
 node pipeline/news.mjs
 ```
 
-1. Reads ten free sources, one request each, with a User-Agent that names this project: **BBC News** India page (English), **BBC News हिंदी**, **Reserve Bank of India** press releases and speeches, and **PARI** (People's Archive of Rural India; JSON list of its 20 newest stories, with PARI's own Hindi versions), and the fact checkers **Factly**, **Alt News** (English, Hindi) and **BOOM** (English, Hindi).
+1. Reads seven free English sources, one request each, with a User-Agent that names this project: **BBC News** India page, **Reserve Bank of India** press releases and speeches, **PARI** (People's Archive of Rural India; JSON list of its 20 newest stories), and the fact checkers **Factly**, **Alt News** and **BOOM**. The site is English only since 29 Dec 2026, so Hindi feeds (BBC Hindi, Alt News Hindi, BOOM Hindi) and PARI's Hindi versions are not used, and any non-English story is dropped.
 2. Keeps India stories only (BBC's feeds also cover other countries) and drops routine RBI notices (auctions, weekly figures, penalties…).
 3. Finds the state from place names in the headline and summary: state names (English and Hindi, from `web/src/data/states.ts`), big cities (`places.json`) and district names. Exactly one state found → that state; none or several → "national" (no dot on the map). A place name found in two states (Aurangabad, Bilaspur…) is not used. When a city or district is named, the dot goes there (`place`) instead of the state centre (not when the name is part of the state's own name, like Jammu in Jammu and Kashmir). PARI gives its own state and district.
 4. Picks a topic from simple word lists (RBI is always "economy"; company and industry news such as plants, investment, results and closures is "business"; otherwise "general" if nothing fits).
 5. Keeps the last 7 days (PARI: 14), newest first, at most 60 (of which at most 12 fact checks), and writes `sample: false`, the list of sources with their terms pages, and the stories.
 6. If a feed cannot be read, that source's stories from the last run are kept.
 
-What it never does: rewrite, shorten (BBC), translate or summarise a story. BBC's terms require the feed unchanged; RBI's allow reproduction "without modification". Each story is shown in the one language its source wrote it in; `lang` says which. PARI's English and Hindi versions of one story share a `twin` key, and the site shows only the one in the page's language. PARI stories also carry `byline` (the writers) and `licence` (CC BY-NC-ND 4.0), shown on the card.
+What it never does: rewrite, shorten (BBC), translate or summarise a story. BBC's terms require the feed unchanged; RBI's allow reproduction "without modification". Each story is shown in the one language its source wrote it in; `lang` says which. PARI stories also carry `byline` (the writers) and `licence` (CC BY-NC-ND 4.0), shown on the card.
 
-Test without the internet on feed files already on disk (`bbc-india.xml`, `bbc-hindi.xml`, `rbi-press.xml`, `pari.json` in one folder):
+Test without the internet on feed files already on disk (`bbc-india.xml`, `rbi-press.xml`, `pari.json`, … in one folder):
 
 ```powershell
 node pipeline/news.mjs --offline C:\path\to\feeds --out C:\path\to\copy-of-stories.json --now 2026-12-27T17:00:00Z
