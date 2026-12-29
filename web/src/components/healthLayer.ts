@@ -105,6 +105,7 @@ const W = {
   legend: { en: 'Disease outbreaks reported by states to IDSP:', hi: 'राज्यों द्वारा IDSP को बताए गए रोग प्रकोप:' },
   surveillance: { en: 'Under surveillance', hi: 'निगरानी में (Under Surveillance)' },
   control: { en: 'Under control', hi: 'नियंत्रण में (Under Control)' },
+  completed: { en: 'Completed (IDSP)', hi: 'पूरा (IDSP: Completed)' },
   older: { en: 'Earlier weeks', hi: 'पिछले हफ़्ते' },
   several: { en: '2 or more in one district', hi: 'एक ज़िले में 2 या ज़्यादा' },
   hint: {
@@ -155,7 +156,12 @@ const R = 6;
 const link = (url: string, text: string, attrs = '') =>
   `<a href="${esc(safeUrl(url))}" target="_blank" rel="noopener noreferrer"${attrs}>${esc(text)} ↗</a>`;
 
-const isControlled = (o: Outbreak) => /control/i.test(o.status ?? '') && !/surveillance/i.test(o.status ?? '');
+// IDSP's status words: "Under Surveillance", "Under Control", and (from week 42 of 2026) "Completed".
+const isCompleted = (o: Outbreak) => /complet/i.test(o.status ?? '');
+const isControlled = (o: Outbreak) => /control/i.test(o.status ?? '') && !/surveillance/i.test(o.status ?? '') && !isCompleted(o);
+/** Cross style for one outbreak or a district's group: completed only if all are; then under control; else active. */
+const crossClass = (items: Outbreak[]) =>
+  items.every(isCompleted) ? ' hl__x--done' : items.every((i) => isControlled(i) || isCompleted(i)) ? ' hl__x--ctl' : '';
 
 /** A plus-shaped path, centred on 0,0, arms `a` wide. */
 function crossPath(r: number, a = r * 0.42): string {
@@ -185,6 +191,7 @@ export function healthShell(lang: Lang): string {
         <ul>
           <li>${mark('')}${esc(w('surveillance', lang))}</li>
           <li>${mark('hl__x--ctl')}${esc(w('control', lang))}</li>
+          <li>${mark('hl__x--done')}${esc(w('completed', lang))}</li>
           <li>${mark('hl__x--old')}${esc(w('older', lang))}</li>
           <li><svg viewBox="-8 -8 16 16" aria-hidden="true"><path class="hl__x" d="${crossPath(R)}"/><circle class="hl__nb" cx="6" cy="-6" r="3.6"/></svg>${esc(w('several', lang))}</li>
         </ul>
@@ -233,7 +240,9 @@ export function createHealthLayer(o: {
     const rankOf = (items: Outbreak[]) => {
       const newestHere = items.some((i) => reportKey(i.week, i.year) === newestKey) ? 1 : 0;
       const cases = Math.max(0, ...items.map((i) => (typeof i.cases === 'number' ? i.cases : 0)));
-      return newestHere * 1e7 + cases + items.length * 0.5;
+      // completed outbreaks give way to active ones in the no-overlap order
+      const active = items.every(isCompleted) ? 0 : 2e7;
+      return active + newestHere * 1e7 + cases + items.length * 0.5;
     };
     list.sort((a, b) => rankOf(b) - rankOf(a));
 
@@ -242,11 +251,10 @@ export function createHealthLayer(o: {
       .map((items, i) => {
         const first = items[0];
         const old = !items.some((x) => reportKey(x.week, x.year) === newestKey);
-        const ctl = items.every(isControlled);
         const label = `${w('name', lang)}: ${diseaseList(items)} · ${placeLine(first, lang)}`;
         return `<g class="hl${old ? ' hl--old' : ''}" data-hl="${i}" display="none" tabindex="0" role="button" aria-label="${esc(label)}">
             <circle class="hl__hit" r="11"/>
-            <path class="hl__x${ctl ? ' hl__x--ctl' : ''}${old ? ' hl__x--old' : ''}" d="${crossPath(R)}"/>
+            <path class="hl__x${crossClass(items)}${old ? ' hl__x--old' : ''}" d="${crossPath(R)}"/>
             ${items.length > 1 ? `<circle class="hl__nb" cx="6" cy="-6" r="4.4"/><text class="hl__n" x="6" y="-6" dy="0.35em">${items.length > 9 ? '9+' : items.length}</text>` : ''}
           </g>`;
       })
@@ -267,7 +275,7 @@ export function createHealthLayer(o: {
     const el = section.querySelector('.livemap__hlsrc');
     if (!d || !el) return;
     const total = d.items.length;
-    const old = Date.now() - new Date(d.updated).getTime() > 48 * HOUR;
+    const old = Date.now() - new Date(d.updated).getTime() > 9 * 24 * HOUR; // updated once a week (pipeline/health-local.mjs)
     const weeks = [...d.reports]
       .sort((a, b) => (a.year ?? 0) * 100 + (a.week ?? 0) - ((b.year ?? 0) * 100 + (b.week ?? 0)))
       .map((r) => (r.week != null ? String(r.week) : '?'))
@@ -388,7 +396,7 @@ export function createHealthLayer(o: {
       .filter(Boolean)
       .join(', ');
     return `
-      <h3 class="pop__hlhead"><svg viewBox="-8 -8 16 16" aria-hidden="true"><path class="hl__x${isControlled(x) ? ' hl__x--ctl' : ''}" d="${crossPath(R)}"/></svg><span lang="en">${esc(x.disease ?? '–')}</span></h3>
+      <h3 class="pop__hlhead"><svg viewBox="-8 -8 16 16" aria-hidden="true"><path class="hl__x${crossClass([x])}" d="${crossPath(R)}"/></svg><span lang="en">${esc(x.disease ?? '–')}</span></h3>
       <ul class="pop__ptrows">
         ${withPlace ? row('district', placeLine(x, lang)) : ''}
         ${row('cases', num(x.cases, lang))}

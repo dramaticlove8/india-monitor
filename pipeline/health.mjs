@@ -283,11 +283,23 @@ function readReport(buf, url) {
         continue;
       }
       if (!cols) continue;
+      // The Unique ID is often drawn in two pieces, "BH/SUP/2026/42/" and "1709"; the number
+      // can start just past the ID column's limit (week 42 of 2026), so join the two first.
+      for (let ci = 0; ci + 1 < cells.length; ci++) {
+        if (/^[A-Z]{2}\/[A-Z]{2,4}\/\d{4}\/\d{1,2}\/\s*$/.test(cells[ci].text) && /^\s*\d+\s*$/.test(cells[ci + 1].text)) {
+          const a = cells[ci], b = cells.splice(ci + 1, 1)[0];
+          cells[ci] = { x: a.x, w: b.x + b.w - a.x, text: a.text.trim() + b.text.trim() };
+        }
+      }
       // one text per column on this line; a cell Word drew in two pieces is joined back
       const perCol = new Map();
       let prevEnd = new Map();
+      let prevKey = null;
       for (const cell of cells) {
-        const key = colOf(cols, cell);
+        // a lone "-", "/" or "." belongs with the piece before it: in "09-10-" the last "-"
+        // can sit just past the Start column's limit (week 42 of 2026)
+        const key = prevKey && /^\s*[-/.]\s*$/.test(cell.text) ? prevKey : colOf(cols, cell);
+        prevKey = key;
         const had = perCol.get(key);
         const gap = cell.x - (prevEnd.get(key) ?? -1e9);
         perCol.set(key, had == null ? cell.text : had + (gap > 4 && !/\s$/.test(had) && !/^\s/.test(cell.text) ? ' ' : '') + cell.text);

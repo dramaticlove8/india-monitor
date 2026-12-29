@@ -8,6 +8,8 @@
 .hl__x { fill: var(--hl, #4ade80); stroke: #0a0a0a; stroke-width: 1.2; stroke-linejoin: round; }
 .hl__x--ctl { fill: var(--hl-dark, #0b1f12); stroke: var(--hl, #4ade80); stroke-width: 1.6; }
 .hl__x--old { opacity: 0.6; }
+/* IDSP status "Completed": muted grey, so it doesn't read as an active outbreak */
+.hl__x--done { fill: #1c1c1c; stroke: #8a8a8a; stroke-width: 1.4; }
 .hl:hover .hl__x, .hl:focus-visible .hl__x, .hl.is-active .hl__x { stroke: #ffffff; stroke-width: 1.8; opacity: 1; }
 .hl__nb { fill: #0a0a0a; stroke: var(--hl, #4ade80); stroke-width: 1; }
 .hl__n { fill: #d1fae5; font-size: 6.5px; font-weight: 700; text-anchor: middle; pointer-events: none; font-variant-numeric: tabular-nums; }

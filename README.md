@@ -23,6 +23,7 @@ india monitor/
 │   ├── farming.mjs        ← crop prices in the mandis (Agmarknet), from data.gov.in
 │   ├── health.mjs         ← disease outbreaks from IDSP's weekly reports (health layer)
 │   ├── idsp-pdf.mjs       ← our own small PDF text reader for IDSP reports (used by health.mjs)
+│   ├── health-local.mjs   ← weekly health update on the owner's computer (IDSP blocks servers abroad)
 │   └── floods.mjs         ← cyclone tracks and flood events (GDACS) and official flood alerts (SACHET)
 ├── docs/
 │   ├── India Monitor project draft.docx   ← the original plan
@@ -377,7 +378,7 @@ Switch on **Health** in the map's Layers panel (group "Politics and society"). I
 - **Tap** a cross for the disease, district, cases, deaths, the date the outbreak began and the date it was reported, the status, the IDSP week, IDSP's Unique ID, IDSP's own comment and action taken (opens on tap, unchanged), a link to that week's report (PDF) and the credit. Values are exactly as the report gives them; nothing is worked out by us.
 - **No medical advice:** every card says the facts are as reported by IDSP and India Monitor adds no medical advice. Disease names and IDSP's comments stay in IDSP's English (Hindi pages say so).
 - **Not live:** IDSP publishes each report some weeks after the week it covers (on 28 Dec 2026 the newest was week 41: 5–11 Oct 2026, 41 outbreaks).
-- Data: `web/public/data/health.json`, written by `pipeline/health.mjs` every 3 hours (each PDF read once, with our own reader `pipeline/idsp-pdf.mjs`). Terms and credit: `docs/health-sources.md`. Health campaigns (MoHFW, PIB) are not shown: both sites block automated readers.
+- Data: `web/public/data/health.json`, written by `pipeline/health.mjs` once a week on the owner's computer (`pipeline/health-local.mjs`, because IDSP refuses servers outside India; the workflow takes it from the `health-data` branch) (each PDF read once, with our own reader `pipeline/idsp-pdf.mjs`). Terms and credit: `docs/health-sources.md`. Health campaigns (MoHFW, PIB) are not shown: both sites block automated readers.
 
 ## Floods and cyclones layer
 

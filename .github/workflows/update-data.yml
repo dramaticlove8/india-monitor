@@ -194,12 +194,20 @@ jobs:
             echo "Restored farming.json from the data branch"
           fi
 
-      # health layer
+      # health layer: health.json comes from the health-data branch, which the owner's computer
+      # updates once a week (pipeline/health-local.mjs). IDSP refuses servers outside India
+      # (HTTP 403 to GitHub and Cloudflare), so no IDSP step runs here.
       - name: Start from the latest health data
         run: |
           if git show FETCH_HEAD:health.json > /tmp/health.json 2>/dev/null; then
             cp /tmp/health.json web/public/data/health.json
             echo "Restored health.json from the data branch"
+          fi
+          # a named ref, not FETCH_HEAD: the steps after this one still read the data branch from FETCH_HEAD
+          if git fetch --depth 1 --no-write-fetch-head origin +health-data:refs/remotes/origin/health-data 2>/dev/null \
+            && git show origin/health-data:health.json > /tmp/health.json 2>/dev/null; then
+            cp /tmp/health.json web/public/data/health.json
+            echo "Took health.json from the health-data branch"
           fi
 
       # Floods layer: start from the last saved file, so a failed update keeps the last cyclones and alerts
@@ -305,13 +313,6 @@ jobs:
         if: steps.what.outputs.job == 'forecast' || steps.what.outputs.job == 'both'
         continue-on-error: true # an IMEO outage keeps the last methane.json
         run: node pipeline/methane.mjs
-
-      # health layer: IDSP publishes one report a week, so every 3 hours is plenty.
-      # Each report PDF is downloaded once (kept in pipeline/.cache/idsp/).
-      - name: Health, disease outbreaks (IDSP)
-        if: steps.what.outputs.job == 'forecast' || steps.what.outputs.job == 'both'
-        continue-on-error: true # an IDSP outage or a report we can't read keeps the last health.json
-        run: node pipeline/health.mjs
 
       - name: Floods and cyclones (GDACS, SACHET)
         continue-on-error: true # a GDACS or SACHET outage keeps that part of the last floods.json

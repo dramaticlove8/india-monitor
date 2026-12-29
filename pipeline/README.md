@@ -156,7 +156,15 @@ node pipeline/health.mjs --offline C:\path\to\report.pdf --report-url <the repor
 4. Copies every field as written; only plain numbers become numbers; dates (day first) become YYYY-MM-DD. The district is matched to `india-districts.json` (exact, a few official renamings, or a spelling within 2 letters); otherwise the state middle, marked `atState`.
 5. If the page or a report can't be read, the job fails and the last file is kept.
 
-Runs on the 3-hourly workflow runs (IDSP publishes one report a week).
+Not run on GitHub: IDSP refuses servers outside India (HTTP 403). It runs once a week on the owner's computer through `health-local.mjs`.
+
+## health-local.mjs
+
+```powershell
+node pipeline/health-local.mjs --dry-run
+```
+
+The weekly health update on the owner's computer, in its own clone (marked by a `.health-local` file; without it the job does nothing). It resets that clone to `origin/main`, starts from the last `health.json` on the `health-data` branch, runs `health.mjs`, and pushes the new file as one commit on `health-data` (never forced). The workflow reads `health.json` from there. Setup and the scheduled task: [docs/health-sources.md](../docs/health-sources.md#weekly-update-on-the-owners-computer).
 
 ## fires.mjs
 

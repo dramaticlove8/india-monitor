@@ -215,7 +215,7 @@ Follows the build plan in the project draft. Tick items as they are done.
   - [ ] Later: sowing progress once its terms allow reuse
 - [x] Health layer (IDSP weekly outbreak reports; terms in `docs/health-sources.md`)
   - [x] Sources checked: IDSP (copyright policy: reproduce with prominent credit) used; WHO DON (licence covers publications only), MoHFW and PIB (block automated readers), data.gov.in (not checked yet) not used
-  - [x] `pipeline/health.mjs` + own PDF reader `pipeline/idsp-pdf.mjs` → `health.json` every 3 hours: newest 3 weekly reports, every field as written, district matched to our map
+  - [x] `pipeline/health.mjs` + own PDF reader `pipeline/idsp-pdf.mjs` → `health.json` once a week on the owner's computer (`health-local.mjs`; IDSP refuses servers outside India): newest 3 weekly reports, every field as written, district matched to our map
   - [x] Map: green crosses by district (filled = under surveillance, outlined = under control, faded = earlier week), tap card with IDSP's words and PDF link, key, source line, credit, English and Hindi
   - [ ] Later: health campaigns (needs a source whose terms and access allow it: data.gov.in in the browser with the user's OK, or MoHFW/PIB permission)
 - [x] Floods and cyclones layer (GDACS + SACHET; terms in `docs/flood-sources.md`)

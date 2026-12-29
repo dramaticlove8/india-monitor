@@ -32,13 +32,50 @@ wording.
   (`pipeline/idsp-pdf.mjs`), and copies every field as written. Only plain numbers become
   numbers. The district is matched to our own map (a few official renamings such as
   Dharashiv → Osmanabad); if no match, the cross sits at the middle of the state and the
-  card says so. Runs every 3 hours (continue-on-error; the last good file is kept).
+  card says so. Runs **once a week on the owner's computer** (see below); the last good
+  file is kept if a run fails.
+- **Why not on GitHub:** IDSP's site refuses servers outside India with HTTP 403 (found
+  29 Dec 2026: GitHub's runners in the US, and a test Cloudflare Worker that ran from Paris).
+  The same request, with the same User-Agent naming this project, gets the page from the
+  owner's connection in India. This is a location block, not a block on automated readers,
+  so reading from India is ordinary access, not a workaround.
 - **Credit shown:** "Outbreak reports: Integrated Disease Surveillance Programme (IDSP),
   NCDC, Ministry of Health & Family Welfare", in the key's source line, in every card, and
   on the Sources page. Each card links to that week's PDF and to the Weekly Outbreaks page.
 - **No advice:** cards say "As reported by IDSP. India Monitor adds no medical advice of its
   own." Disease names, status and IDSP's comment are shown in IDSP's English words (Hindi
   pages say so).
+
+## Weekly update on the owner's computer
+
+`pipeline/health-local.mjs` runs `health.mjs` in its own clone of the repository and saves
+`health.json` as a new commit on the **`health-data`** branch (a normal push, never forced;
+only this job writes that branch). The "Update data" workflow takes `health.json` from
+`health-data` on every run, so the site has it within 30 minutes. Each run reads IDSP's list
+page once and downloads only reports it hasn't got (about 1 MB each; IDSP adds one a week).
+If the computer is off, the run happens the next time it is on. A log is kept in
+`pipeline/.cache/health-local.log` in that clone.
+
+Setup (once, in PowerShell):
+
+```powershell
+git clone --depth 1 https://github.com/dramaticlove8/india-monitor.git "$env:USERPROFILE\india-monitor-health"
+New-Item -ItemType File "$env:USERPROFILE\india-monitor-health\.health-local"
+node "$env:USERPROFILE\india-monitor-health\pipeline\health-local.mjs" --dry-run
+```
+
+The weekly task (Mondays 11:00, or as soon as the computer is on after that):
+
+```powershell
+$a = New-ScheduledTaskAction -Execute (Get-Command node).Source -Argument "`"$env:USERPROFILE\india-monitor-health\pipeline\health-local.mjs`""
+$t = New-ScheduledTaskTrigger -Weekly -DaysOfWeek Monday -At 11:00
+$s = New-ScheduledTaskSettingsSet -StartWhenAvailable -RunOnlyIfNetworkAvailable -ExecutionTimeLimit (New-TimeSpan -Minutes 30)
+Register-ScheduledTask -TaskName "India Monitor health update" -Action $a -Trigger $t -Settings $s
+```
+
+To stop it: `Unregister-ScheduledTask -TaskName "India Monitor health update"`. To run it now:
+`Start-ScheduledTask -TaskName "India Monitor health update"`. The push uses the computer's
+own GitHub sign-in (Git Credential Manager); no key is written anywhere.
 
 ## Checked, not used (yet)
 
