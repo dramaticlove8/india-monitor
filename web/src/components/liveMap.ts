@@ -734,7 +734,17 @@ export async function mountLiveMap(
   });
   // ---- coal mines & terminals layer (coalLayer.ts): markers that give way to everything but fires
   const coal = createCoalLayer({ section, svgEl, project, lang, redraw: () => scheduleUpdate() });
-  const rail = createRailLayer({ section, svgEl, project, lang, redraw: () => scheduleUpdate() }); // railways and flights layer
+  // railways and flights layer: the finder centres the map on a station or airport (same as "Air near me")
+  const rail = createRailLayer({
+    section, svgEl, project, lang, redraw: () => scheduleUpdate(),
+    focus: (x, y, k) => {
+      const r = svgEl.getBoundingClientRect();
+      const s = Math.min(r.width / W, r.height / H) || 1;
+      const visW = r.width / s;
+      const cx = r.width > 560 ? (W - visW) / 2 + visW * 0.72 : W / 2;
+      zb.transform(svg, zoomIdentity.translate(cx - x * k, H / 2 - y * k).scale(k));
+    },
+  });
   // ---- roads and highways layer (roadsLayer.ts): highway lines under everything, pipelines included
   const roads = createRoadsLayer({
     section, svgEl, project, lang, redraw: () => scheduleUpdate(),
@@ -1194,7 +1204,7 @@ export async function mountLiveMap(
       };
       if (layerOn.earthquakes) svgEl.querySelectorAll('.layer-earthquakes .eq__c').forEach(addEl);
       svgEl.querySelectorAll('.net-ic').forEach(addEl);
-      if (layerOn.rail) svgEl.querySelectorAll('.layer-rail :is(.rl-a__disc, .rl-s__sq)').forEach(addEl); // railways and flights layer
+      if (layerOn.rail) svgEl.querySelectorAll('.layer-rail :is(.rl-a__disc, .rl-s__sq, .rl-ms__dot)').forEach(addEl); // railways and flights layer
     }
     // Wind arrows: a fixed screen size, at least 20 px apart, under the badges.
     const windGrid = new BoxGrid();
@@ -1874,7 +1884,7 @@ export async function mountLiveMap(
     el?.classList.add('is-active');
   }
   function clearActive() {
-    svgEl.querySelectorAll('.dot.is-active, .wx.is-active, .wxw-d.is-active, .pt.is-active, .net-st.is-active, .og.is-active, .aq.is-active, .aqp.is-active, .eq.is-active, .fi-b.is-active, .fi-sel.is-active, .gr-t.is-active, .gr-sel.is-active, .ind.is-active, .biz.is-active, .pp.is-active, .cl-m.is-active, .cl-t.is-active, .cl-f.is-active, .rl-a.is-active, .rl-s.is-active, .rd-sel.is-active, .mth.is-active, .mth-coarse__cell.is-active, .fm.is-active, .hl.is-active, [data-fl].is-active, .el-st.is-active, .el-tag.is-active' /* methane plumes layer, health layer; elections layer */).forEach((d) => d.classList.remove('is-active'));
+    svgEl.querySelectorAll('.dot.is-active, .wx.is-active, .wxw-d.is-active, .pt.is-active, .net-st.is-active, .og.is-active, .aq.is-active, .aqp.is-active, .eq.is-active, .fi-b.is-active, .fi-sel.is-active, .gr-t.is-active, .gr-sel.is-active, .ind.is-active, .biz.is-active, .pp.is-active, .cl-m.is-active, .cl-t.is-active, .cl-f.is-active, .rl-a.is-active, .rl-s.is-active, .rl-ms.is-active, .rd-sel.is-active, .mth.is-active, .mth-coarse__cell.is-active, .fm.is-active, .hl.is-active, [data-fl].is-active, .el-st.is-active, .el-tag.is-active' /* methane plumes layer, health layer; elections layer */).forEach((d) => d.classList.remove('is-active'));
   }
 
   pop.addEventListener('click', (e) => {

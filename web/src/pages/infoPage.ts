@@ -576,7 +576,7 @@ const PAGES: Record<string, Info> = {
             url: 'https://www.openstreetmap.org/',
             terms: 'https://www.openstreetmap.org/copyright',
             what: {
-              en: 'Railways and flights layer: main and branch railway lines and big stations (junctions, termini, main city stations) in India (© OpenStreetMap contributors, ODbL). Read once and simplified; our rail file is shared under the same licence. Fixed map: no live trains or delays.',
+              en: 'Railways and flights layer: main and branch railway lines, lines being built, big stations (junctions, termini, main city stations) and metro lines and stations in India (© OpenStreetMap contributors, ODbL). Read about once a quarter and simplified; our rail files are shared under the same licence. Fixed map: no live trains or delays.',
               hi: 'रेल और उड़ानें परत: भारत की मुख्य और शाखा रेल लाइनें और बड़े स्टेशन (जंक्शन, टर्मिनस, शहरों के मुख्य स्टेशन) (© OpenStreetMap contributors, ODbL)। एक बार पढ़कर सरल किया गया; हमारी रेल फ़ाइल भी इसी लाइसेंस के तहत है। तय नक़्शा: लाइव ट्रेनें या देरी नहीं।',
             },
           },
@@ -585,8 +585,17 @@ const PAGES: Record<string, Info> = {
             url: 'https://ourairports.com/data/',
             terms: 'https://ourairports.com/about.html',
             what: {
-              en: 'Railways and flights layer: India’s airports with scheduled flights (name, IATA/ICAO codes, city, height). Public domain. Fixed places: no live flights or delays.',
+              en: 'Railways and flights layer: India’s airports with scheduled flights (name, IATA/ICAO codes, city, height, runways, website). Public domain. Fixed places: no live flights or delays.',
               hi: 'रेल और उड़ानें परत: नियमित उड़ानों वाले भारत के हवाई अड्डे (नाम, IATA/ICAO कोड, शहर, ऊंचाई)। सार्वजनिक डोमेन। तय जगहें: लाइव उड़ानें या देरी नहीं।',
+            },
+          },
+          {
+            name: 'Wikidata',
+            url: 'https://www.wikidata.org/',
+            terms: 'https://www.wikidata.org/wiki/Wikidata:Licensing',
+            what: {
+              en: 'Railways and flights layer: number of platforms of Indian Railways stations, used only to pick big stations (CC0).',
+              hi: 'Railways and flights layer: number of platforms of Indian Railways stations, used only to pick big stations (CC0).',
             },
           },
           // elections layer

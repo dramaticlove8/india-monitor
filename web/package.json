@@ -20,6 +20,7 @@
     "powerplants:check": "node scripts/check-power-releases.mjs",
     "coal": "node scripts/prepare-coal.mjs",
     "rail": "node scripts/prepare-rail.mjs",
+    "rail:fetch": "node scripts/fetch-rail.mjs",
     "roads": "node scripts/prepare-roads.mjs",
     "nh-length": "node scripts/prepare-nh-length.mjs"
   },
