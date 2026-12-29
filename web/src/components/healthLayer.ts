@@ -79,6 +79,22 @@ interface Mark {
   el: SVGGElement;
   /** newest report, most cases first: wins room on the map */
   rank: number;
+  /** screen box of the shown cross and its number bubble (set by place) */
+  box?: [number, number, number, number];
+}
+
+/** Disease names of a place, each once (IDSP writes the same disease in different cases: "fever", "Fever"). */
+function diseaseList(items: Outbreak[]): string {
+  const seen = new Set<string>();
+  const out: string[] = [];
+  for (const x of items) {
+    const name = (x.disease ?? '').trim();
+    const key = name.toLowerCase().replace(/\s+/g, ' ');
+    if (!name || seen.has(key)) continue;
+    seen.add(key);
+    out.push(name);
+  }
+  return out.join(', ');
 }
 
 // ---------- words (English / Hindi)
@@ -191,6 +207,7 @@ export function createHealthLayer(o: {
   let marks: Mark[] = [];
   let newestKey = '';
   let lastHidden = -1;
+  let placeHidden = 0;
 
   const reportKey = (week: number | null, year: number | null) => `${year}-${week}`;
 
@@ -226,7 +243,7 @@ export function createHealthLayer(o: {
         const first = items[0];
         const old = !items.some((x) => reportKey(x.week, x.year) === newestKey);
         const ctl = items.every(isControlled);
-        const label = `${w('name', lang)}: ${items.map((x) => x.disease ?? '').join(', ')} · ${placeLine(first, lang)}`;
+        const label = `${w('name', lang)}: ${diseaseList(items)} · ${placeLine(first, lang)}`;
         return `<g class="hl${old ? ' hl--old' : ''}" data-hl="${i}" display="none" tabindex="0" role="button" aria-label="${esc(label)}">
             <circle class="hl__hit" r="11"/>
             <path class="hl__x${ctl ? ' hl__x--ctl' : ''}${old ? ' hl__x--old' : ''}" d="${crossPath(R)}"/>
@@ -309,17 +326,21 @@ export function createHealthLayer(o: {
   }) {
     let hiddenItems = 0;
     for (const m of marks) {
+      m.box = undefined;
       let show = !!layerOn.health;
       if (show) {
         const [sx, sy] = p.toScreen(m.x, m.y);
         const r = R + 1;
-        const box: [number, number, number, number] = [sx - r, sy - r, sx + r, sy + r];
+        // the number bubble (2 or more outbreaks) sits up and right of the cross: its room counts too
+        const nb = m.items.length > 1 ? 11 : r;
+        const box: [number, number, number, number] = [sx - r, sy - nb, sx + nb, sy + r];
         const inView = box[2] > 0 && box[0] < p.viewW && box[3] > 0 && box[1] < p.viewH;
         show = inView && !p.own.hits(...box) && !p.dotBoxes.hits(...box) && !p.taken.hits(...box);
         if (inView && !show) hiddenItems += m.items.length;
         if (show) {
           p.own.add(...box);
           p.dotBoxes.add(...box);
+          m.box = box;
         }
       }
       if (show) {
@@ -327,10 +348,30 @@ export function createHealthLayer(o: {
         m.el.removeAttribute('display');
       } else m.el.setAttribute('display', 'none');
     }
+    placeHidden = hiddenItems; // the source line is written by yieldTo, which runs after the names
+  }
+
+  /**
+   * After the place names: a cross (or its number) that a name still landed on gives way, as a
+   * capital's name may sit over markers when it has no other room. It shows again on zoom.
+   */
+  function yieldTo(names: Boxes) {
+    if (!layerOn.health || !data) return;
+    let gave = 0;
+    const t = 1; // a little margin: name boxes are estimates
+    for (const m of marks) {
+      if (!m.box || m.el.hasAttribute('display')) continue;
+      const [x0, y0, x1, y1] = m.box;
+      if (names.hits(x0 - t, y0 - t, x1 + t, y1 + t)) {
+        m.el.setAttribute('display', 'none');
+        gave += m.items.length;
+      }
+    }
     // the source line says how many wait for more zoom (only rewritten when that changes)
-    if (layerOn.health && data && hiddenItems !== lastHidden) {
-      lastHidden = hiddenItems;
-      sourceLine(hiddenItems);
+    const hidden = placeHidden + gave;
+    if (hidden !== lastHidden) {
+      lastHidden = hidden;
+      sourceLine(hidden);
     }
   }
 
@@ -380,6 +421,7 @@ export function createHealthLayer(o: {
   return {
     sync,
     place,
+    yieldTo,
     /** Hover text, or '' if the pointer is not on a health cross. */
     tip(target: Element): string {
       if (!data || !layerOn.health) return '';
