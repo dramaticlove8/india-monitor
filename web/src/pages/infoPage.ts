@@ -586,8 +586,8 @@ const PAGES: Record<string, Info> = {
             url: 'https://climatetrace.org/',
             terms: 'https://climatetrace.org/terms',
             what: {
-              en: 'Power plants layer and state pages: estimated CO₂ equivalent emitted in 2025 by India’s coal, gas and biomass power plants, from the Climate TRACE Emissions Inventory v5.10.0 (August 2026), CC BY 4.0. India Monitor adds up the monthly estimates to one year and matches them to GEM plants by name, place and capacity; a plant with no sure match shows no figure. Model estimates, not measurements.',
-              hi: 'Power plants layer and state pages: estimated CO₂ equivalent emitted in 2025 by India’s coal, gas and biomass power plants, from the Climate TRACE Emissions Inventory v5.10.0 (August 2026), CC BY 4.0. India Monitor adds up the monthly estimates to one year and matches them to GEM plants by name, place and capacity; a plant with no sure match shows no figure. Model estimates, not measurements.',
+              en: 'Power plants layer and state pages: estimated CO₂ equivalent emitted and electricity made by India’s coal, gas and biomass power plants, 2021 to 2025, from the Climate TRACE Emissions Inventory v5.14.0 (December 2026, from its Zenodo archive), CC BY 4.0. India Monitor adds up the monthly estimates to years, shows output as a share of what each plant could make, and matches plants to GEM’s by name, place and capacity; a plant with no sure match shows no figure. Model estimates, not measurements.',
+              hi: 'Power plants layer and state pages: estimated CO₂ equivalent emitted and electricity made by India’s coal, gas and biomass power plants, 2021 to 2025, from the Climate TRACE Emissions Inventory v5.14.0 (December 2026, from its Zenodo archive), CC BY 4.0. India Monitor adds up the monthly estimates to years, shows output as a share of what each plant could make, and matches plants to GEM’s by name, place and capacity; a plant with no sure match shows no figure. Model estimates, not measurements.',
             },
           },
           // coal mines & terminals layer

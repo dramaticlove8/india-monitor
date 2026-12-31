@@ -171,6 +171,8 @@ Follows the build plan in the project draft. Tick items as they are done.
   - [x] Live check on india-monitor.pages.dev (28 Dec 2026: desktop with all layers, phone 375 px, Hindi)
   - [x] State page panel "Power plants" (29 Dec 2026): working capacity by fuel (one bar per fuel), share that is non-fossil, share of India, MW being built and planned; every plant the trackers list, of any size; English and Hindi
   - [x] Improvements (29 Dec 2026, owner: "do all of them in order"): CEA official totals linked from the state panel (CEA wants permission by email to reuse its numbers; owner chose link only, no email); "Data as of" line on every card; CO₂ in 2025 per plant and per state from Climate TRACE (CC BY 4.0, India package downloaded with the owner's OK); "Find a power plant" search; weekly release check (`power-releases.yml`)
+  - [x] Round 3 (31 Dec 2026, owner: "do all in order"): output as a share of capacity and a 2021 to 2025 CO₂ trend on cards (Climate TRACE estimates); unit list on cards; five largest plants and five biggest emitters on state pages, tap to open on the map; find by owner; "zoom in to see smaller plants" hint; Climate TRACE v5.14.0 from Zenodo (downloaded with the owner's OK; release check now watches Zenodo)
+  - [ ] Skipped for now (owner, 31 Dec 2026): water stress at each plant (WRI Aqueduct 4.0 asks for registration before download)
   - [ ] Not possible for now: live output per plant (only in CEA/NPP reports, which need CEA's permission; owner chose not to ask)
   - [ ] Later: refresh when GEM or Climate TRACE publish new releases (the weekly check says when; downloading needs the owner's OK)
 - [x] Coal mines & terminals layer (28 Dec 2026)

@@ -73,8 +73,39 @@
 .pp-find__msg:empty { display: none; }
 
 /* Card: how old the tracker data is */
-.pp-asof { margin: 0.35rem 0 0; font-size: 0.76rem; color: var(--muted); }
+.pp-asof { margin: 0.35rem 0 0; font-size: 0.76rem; color: var(--m-muted); }
 
 /* State panel: CO2 line */
 .ppsd__co2 { margin: 0.5rem 0 0.25rem; font-size: 0.85rem; color: var(--muted); }
 .ppsd__co2 b { color: var(--ink); font-weight: 700; }
+
+/* Owner search: marked plants get a white ring; the Clear button sits beside the message */
+.pp--marked .pp__s { stroke: #ffffff; stroke-width: 2px; stroke-dasharray: none; }
+.pp-find__clear { min-height: 32px; padding: 0.2rem 0.7rem; border: 1px solid #3a3a3a; border-radius: 6px; background: #1d1d1d; color: #ececec; font: inherit; font-size: 0.8rem; cursor: pointer; }
+.pp-find__clear[hidden] { display: none; }
+
+/* Card: CO2 by year (bars) with output % under each */
+.pp-trend { margin: 0.5rem 0 0.25rem; }
+.pp-trend__head { margin: 0 0 0.3rem; font-size: 0.78rem; color: var(--m-muted); }
+.pp-trend__cols { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(5, 1fr); gap: 4px; max-width: 16rem; }
+.pp-trend__col { display: flex; flex-direction: column; align-items: center; gap: 2px; }
+.pp-trend__bar { display: flex; align-items: flex-end; width: 100%; height: 40px; border-bottom: 1px solid #333333; }
+.pp-trend__bar i { display: block; width: 70%; margin: 0 auto; background: #22d3ee; border-radius: 4px 4px 0 0; }
+.pp-trend__col b { font-size: 0.74rem; font-weight: 700; color: var(--m-text); }
+.pp-trend__col small { font-size: 0.68rem; color: var(--m-muted); }
+.pp-trend__key { margin: 0.25rem 0 0; font-size: 0.7rem; color: var(--m-muted); }
+
+/* Card: unit list (fold-out) */
+.pp-units { margin: 0.4rem 0; font-size: 0.8rem; }
+.pp-units summary { cursor: pointer; color: var(--m-text); font-weight: 600; min-height: 28px; display: flex; align-items: center; }
+.pp-units table { width: 100%; border-collapse: collapse; margin-top: 0.3rem; font-size: 0.76rem; }
+.pp-units th { text-align: left; font-weight: 600; color: var(--m-muted); border-bottom: 1px solid #333333; padding: 0.15rem 0.3rem 0.15rem 0; }
+.pp-units td { padding: 0.15rem 0.3rem 0.15rem 0; border-bottom: 1px solid #333333; color: var(--m-text); vertical-align: top; }
+.pp-units td:nth-child(2), .pp-units td:nth-child(4), .pp-units th:nth-child(2), .pp-units th:nth-child(4) { white-space: nowrap; }
+
+/* State panel: top lists */
+.ppsd__h { margin: 0.6rem 0 0.25rem; font-size: 0.8rem; font-weight: 700; color: var(--ink); }
+.ppsd__top { list-style: none; margin: 0; padding: 0; }
+.ppsd__top a { display: grid; grid-template-columns: 16px 1fr auto; align-items: center; gap: 0.45rem; min-height: 32px; padding: 0.15rem 0; color: var(--ink); text-decoration: none; border-bottom: 1px solid var(--line); font-size: 0.82rem; }
+.ppsd__top a:hover span, .ppsd__top a:focus-visible span { text-decoration: underline; }
+.ppsd__top b { font-weight: 600; white-space: nowrap; color: var(--muted); }

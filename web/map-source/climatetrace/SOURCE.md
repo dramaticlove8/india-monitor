@@ -1,13 +1,13 @@
-# Climate TRACE: power plant emissions (India)
+# Climate TRACE: power plant emissions and output (India)
 
-`power-india-co2.csv`: India's power plants in Climate TRACE, with their total emissions in 2025.
+`power-india-co2.csv`: India's power plants in Climate TRACE, with their yearly emissions, output and possible output for 2021 to 2025.
 
-- From: Climate TRACE Emissions Inventory, India country package `IND.zip` (co2e_100yr), https://downloads.climatetrace.org/latest/country_packages/co2e_100yr/IND.zip
-- File: 154 MB, dated 26 Aug 2026 on Climate TRACE's server, inventory version **v5.10.0**. Downloaded 29 Dec 2026 with the owner's OK into `raw/` (not in git; see `.gitignore`).
-- Used: `DATA/power/electricity-generation_emissions_sources_v5_10_0.csv` only (612 plants, monthly rows from 2021).
-- Licence: **CC BY 4.0** (climatetrace.org/terms and `ABOUT_THE_DATA/about_the_data_v5_10_0.pdf` in the package; power plants are not among the exceptions).
-- Citation: "Climate TRACE (2026), Climate TRACE Emissions Inventory v5.10.0, https://climatetrace.org". The power sector data is by WattTime, Pixel Scientia Labs and Global Energy Monitor.
+- From: Climate TRACE Emissions Inventory **V5.14.0** (published 22 Dec 2026) on Zenodo, Climate TRACE's own archive: https://zenodo.org/records/25504601 (DOI 10.5281/zenodo.25504601), file `power_electricity-generation.zip` (92.8 MB, every country's power plants, Apache Parquet; md5 065399e7c250df71b44fa31b223e46a1).
+- Downloaded 31 Dec 2026 with the owner's OK into `raw/` (not in git; see `.gitignore`). `python -P web/scripts/climatetrace-parquet-to-csv.py` keeps India's CO₂e (100-year) rows as CSV in `raw/DATA/power/` (needs pyarrow, installed on the owner's computer with their OK; the site build does not need it).
+- Earlier: v5.10.0 (August 2026), from the India package `IND.zip` on Climate TRACE's download server (29 Dec 2026). The build uses the newest version present in `raw/`.
+- Licence: **CC BY 4.0** (the Zenodo record, climatetrace.org/terms and the data guide in the package; power plants are not among the exceptions).
+- Citation: "Climate TRACE (2026), Climate TRACE Emissions Inventory v5.14.0, https://doi.org/10.5281/zenodo.25504601". The power sector data is by WattTime, Pixel Scientia Labs and Global Energy Monitor.
 
-Columns: `source_id`, `source_name`, `source_type` (fuels), `lat`, `lon`, `capacity_mw` (largest monthly value), `co2e_t_2025` (the 12 months of 2025 added up, tonnes CO₂ equivalent, 100-year warming potential). Values are otherwise as Climate TRACE gives them.
+Columns: `source_id`, `source_name`, `source_type` (fuels), `lat`, `lon`, `capacity_mw` (largest monthly value in 2025), then for each year 2021 to 2025: `co2e_t_<year>` (the 12 months added up, tonnes CO₂ equivalent, 100-year warming potential), `mwh_<year>` (estimated electricity made, Climate TRACE's activity column) and `capacity_mwh_<year>` (capacity × hours in each month: what the plant could have made running all year). Output as a share of capacity = `mwh` ÷ `capacity_mwh`. Values are otherwise as Climate TRACE gives them.
 
-`npm run powerplants` writes this file when `raw/` is there and reads it back when it is not, so the site can be rebuilt without the big download. `npm run powerplants:check` says when Climate TRACE's file is newer.
+`npm run powerplants` writes this file when `raw/` is there and reads it back when it is not, so the site can be rebuilt without the big download. `npm run powerplants:check` says when Zenodo has a newer version.

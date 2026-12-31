@@ -877,6 +877,25 @@ const STRINGS = {
   ppSdCo2: { en: 'CO₂ equivalent from power plants here in {y}: {p} of India’s power sector (Climate TRACE estimate; all fossil and biomass plants it lists, captive plants included).', hi: 'CO₂ equivalent from power plants here in {y}: {p} of India’s power sector (Climate TRACE estimate; all fossil and biomass plants it lists, captive plants included).' },
   ppSdOfficial: { en: 'Official totals, including rooftop solar and small plants, are in the Central Electricity Authority’s monthly report:', hi: 'Official totals, including rooftop solar and small plants, are in the Central Electricity Authority’s monthly report:' },
   ppSdOfficialLink: { en: 'CEA installed capacity', hi: 'CEA installed capacity' },
+  // Round 3 (English only, rule 12): output share and trend (Climate TRACE), unit list, top lists, owner search, zoom hint
+  ppLoad: { en: 'Output in {y} (estimate)', hi: 'Output in {y} (estimate)' },
+  ppLoadVal: { en: 'about {p}% of what it could make', hi: 'about {p}% of what it could make' },
+  ppLoadNote: { en: 'Output is Climate TRACE’s estimate of the electricity made, as a share of what the plant could make running all year.', hi: 'Output is Climate TRACE’s estimate of the electricity made, as a share of what the plant could make running all year.' },
+  ppTrendHead: { en: 'CO₂ by year, and output as % of capacity (Climate TRACE estimates)', hi: 'CO₂ by year, and output as % of capacity (Climate TRACE estimates)' },
+  ppTrendCol: { en: '{y}: about {t} CO₂, output about {p}% of capacity', hi: '{y}: about {t} CO₂, output about {p}% of capacity' },
+  ppTrendKey: { en: 'Bar: CO₂. Number: output as % of capacity.', hi: 'Bar: CO₂. Number: output as % of capacity.' },
+  ppUnitsHead: { en: '{n} units and phases', hi: '{n} units and phases' },
+  ppUnitWord: { en: 'Unit', hi: 'Unit' },
+  ppUnitName: { en: 'Unit', hi: 'Unit' },
+  ppUnitStatus: { en: 'Status', hi: 'Status' },
+  ppUnitYear: { en: 'Year', hi: 'Year' },
+  ppSdTopMw: { en: 'Largest working plants', hi: 'Largest working plants' },
+  ppSdTopCo2: { en: 'Biggest CO₂ emitters, {y} (estimate)', hi: 'Biggest CO₂ emitters, {y} (estimate)' },
+  ppSdTopNote: { en: 'Tap a plant to open it on the map. Plants of 50 MW or more.', hi: 'Tap a plant to open it on the map. Plants of 50 MW or more.' },
+  ppFindOwner: { en: 'Owner: {o} ({n} plants)', hi: 'Owner: {o} ({n} plants)' },
+  ppOwnerShown: { en: '{n} plants owned by {o} are shown alone on the map. Zoom in to see them all; Clear brings the others back.', hi: '{n} plants owned by {o} are shown alone on the map. Zoom in to see them all; Clear brings the others back.' },
+  ppOwnerClear: { en: 'Clear', hi: 'Clear' },
+  ppZoomMore: { en: 'zoom in to see smaller plants', hi: 'zoom in to see smaller plants' },
 } satisfies Record<string, Bilingual>;
 
 export type StringKey = keyof typeof STRINGS;

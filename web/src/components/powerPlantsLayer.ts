@@ -2,7 +2,7 @@ import type { Lang } from '../data/types';
 import { getState } from '../data/states';
 import { esc, safeUrl } from '../lib/html';
 import { pick, t, type StringKey } from '../lib/i18n';
-import { layerOn } from './mapLayers';
+import { layerOn, switchLayerOn } from './mapLayers';
 import '../styles/powerplants.css';
 
 // The "Power plants" map layer: India's coal, gas & oil, hydro, nuclear, solar,
@@ -58,11 +58,16 @@ export interface PowerPlant {
   wiki?: string;
   /** Climate TRACE estimate: tonnes CO2e emitted in sources.co2.year (to the nearest 1,000 t). Only where a match was sure. */
   co2?: number;
+  /** Climate TRACE, per year in sources.co2.years: tonnes CO2e, and estimated output as % of capacity (null: no full year). */
+  co2Years?: (number | null)[];
+  loadYears?: (number | null)[];
+  /** Units or phases (plants with more than one): [name as GEM gives it, MW, 'o' | 'c' | 'p' status, start or planned year]. */
+  unitList?: [string, number, 'o' | 'c' | 'p', number | null][];
 }
 
 type Source = { name: string; dataset: string; release: string; citation: string; url: string; licence: string; licenceUrl: string };
 /** Climate TRACE (CC BY 4.0): the year its CO2 figures are for, and what we changed. */
-type Co2Source = Source & { year: number; changes: string };
+type Co2Source = Source & { year: number; years?: number[]; changes: string };
 export interface PowerPlantsData {
   sources: Record<PlantFuel | 'solarTz', Source> & { co2?: Co2Source };
   generatedAt: string;
@@ -169,6 +174,14 @@ function tonnesText(tn: number, lang: Lang): string {
   return t('ppTonnes', lang).replace('{n}', (Math.round(tn / 1000) * 1000).toLocaleString(loc));
 }
 
+/** Owner names in a plant's owner text: "NTPC Ltd [50%]; X Ltd [50%]" -> ["NTPC Ltd", "X Ltd"]. */
+const ownersOf = (p: PowerPlant) =>
+  (p.owner ?? '').split(/;\s*/).map((o) => o.replace(/\s*\[[^\]]*\]\s*/g, '').replace(/\s*\(\+\d+\)$/, '').trim()).filter((o) => o && !/^(unknown|n\/a)$/i.test(o));
+
+/** A state page asked the map to open a plant (set by the panel's links, read once the layer has loaded). */
+const OPEN_KEY = 'pp-open';
+const plantKey = (p: PowerPlant) => `${p.name}|${p.lat}|${p.lon}`;
+
 /** The official national figures (CEA, Ministry of Power). Linked only: CEA asks for permission before its numbers are reused. */
 const CEA_URL = 'https://cea.nic.in/reports/dashboardView?headingId=107&subHeadingId=1003&subSubHeadingId=10014&title=Installed%20Capacity&lang=en';
 
@@ -200,6 +213,7 @@ export function powerPlantsShell(lang: Lang): string {
           <datalist id="pp-find-list"></datalist>
           <button type="submit">${esc(t('ppFindGo', lang))}</button>
           <span class="pp-find__msg" role="status"></span>
+          <button type="button" class="pp-find__clear" hidden>${esc(t('ppOwnerClear', lang))}</button>
         </form>
         <ul>${FUELS.map(fuel).join('')}</ul>
         <ul>${STATUSES.map(status).join('')}
@@ -224,7 +238,7 @@ function co2Credit(s: Co2Source): string {
 }
 
 /** Under the map: every tracker used, linked, and the licences. */
-function sourceLine(d: PowerPlantsData, shown: number, lang: Lang): string {
+function sourceLine(d: PowerPlantsData, shown: number, lang: Lang, more = false): string {
   const gem = FUELS.map((f) => link(d.sources[f].url, `${t(FUEL_KEY[f], lang)} (${d.sources[f].release})`)).join(', ');
   // TransitionZero (CC BY-NC) only when a shown solar plant uses its rows (today none do: all are under 20 MW).
   const tz = d.plants.some((p) => p.tz) ? d.sources.solarTz : null;
@@ -232,7 +246,7 @@ function sourceLine(d: PowerPlantsData, shown: number, lang: Lang): string {
   return `${esc(t('ppLayer', lang))}: <span lang="en">Global Energy Monitor</span> ${esc(t('ppTrackers', lang))}: ${gem} ${licence(d.sources.coal)}
     ${tz ? `· ${esc(t('ppSomeSolar', lang))}: ${link(tz.url, `${tz.name}, ${tz.dataset}`, ' lang="en"')} ${licence(tz)}` : ''}
     ${d.sources.co2 ? `· ${co2Credit(d.sources.co2)}` : ''}
-    · ${esc(t('ppCount', lang).replace('{n}', String(shown)).replace('{total}', total))}`.replace(/\s+/g, ' ');
+    · ${esc(t('ppCount', lang).replace('{n}', String(shown)).replace('{total}', total))}${more ? ` (${esc(t('ppZoomMore', lang))})` : ''}`.replace(/\s+/g, ' ');
 }
 
 export function createPowerPlantsLayer(o: {
@@ -254,6 +268,7 @@ export function createPowerPlantsLayer(o: {
   type Mark = { p: PowerPlant; x: number; y: number; r: number; el: SVGGElement; name: SVGTextElement; label: string; w: number; side?: Side; shown: boolean; sx: number; sy: number };
   let marks: Mark[] = [];
   let lastShown = -1;
+  let lastMore = false;
 
   section.querySelector('.livemap__pp')?.addEventListener('click', (e) => {
     const b = (e.target as Element).closest<HTMLButtonElement>('.pp-sw');
@@ -275,6 +290,10 @@ export function createPowerPlantsLayer(o: {
   const findIn = section.querySelector<HTMLInputElement>('#pp-find-in');
   const findMsg = section.querySelector<HTMLElement>('.pp-find__msg');
   let findKeys: { key: string; i: number }[] = [];
+  let ownerKeys: { key: string; owner: string; list: number[] }[] = [];
+  /** Plants marked by an owner search (indexes into data.plants); shown first and at every zoom. */
+  let marked = new Set<number>();
+  const clearBtn = section.querySelector<HTMLButtonElement>('.pp-find__clear');
   /** Search list: plant names; a name used twice gets its state added so each option is one plant. */
   function fillFind(d: PowerPlantsData) {
     const count = new Map<string, number>();
@@ -284,8 +303,15 @@ export function createPowerPlantsLayer(o: {
       const key = (count.get(p.name) ?? 0) > 1 ? `${p.name} (${[st ? pick(st.name, lang) : '', t(FUEL_KEY[p.fuel], lang)].filter(Boolean).join(', ')})` : p.name;
       return { key, i };
     });
+    // Owners with two plants or more: "Owner: NTPC Ltd (31 plants)".
+    const byOwner = new Map<string, number[]>();
+    d.plants.forEach((p, i) => { for (const o of new Set(ownersOf(p))) byOwner.set(o, [...(byOwner.get(o) ?? []), i]); });
+    ownerKeys = [...byOwner].filter(([, l]) => l.length > 1)
+      .map(([owner, l]) => ({ key: t('ppFindOwner', lang).replace('{o}', owner).replace('{n}', String(l.length)), owner, list: l }))
+      .sort((a, b) => b.list.length - a.list.length);
     const list = section.querySelector('#pp-find-list');
-    if (list) list.innerHTML = [...findKeys].sort((a, b) => a.key.localeCompare(b.key)).map((k) => `<option value="${esc(k.key)}"></option>`).join('');
+    if (list) list.innerHTML = [...findKeys].sort((a, b) => a.key.localeCompare(b.key)).map((k) => `<option value="${esc(k.key)}"></option>`).join('')
+      + ownerKeys.map((k) => `<option value="${esc(k.key)}"></option>`).join('');
   }
   function findPlant(q: string): number | null {
     const n = q.trim().toLowerCase();
@@ -309,10 +335,46 @@ export function createPowerPlantsLayer(o: {
     o.redraw();
     o.openPop(plantCard(p, data), group.querySelector(`.pp[data-pp="${i}"]`));
   }
+  /** Owner search: mark all its plants and fit the map around them. */
+  function markOwner(k: { owner: string; list: number[] }) {
+    if (!data) return;
+    marked = new Set(k.list);
+    for (const i of k.list) {
+      const p = data.plants[i];
+      if (!ppShowFuel[p.fuel]) { ppShowFuel[p.fuel] = true; section.querySelector(`.pp-sw[data-ppf="${p.fuel}"]`)?.setAttribute('aria-pressed', 'true'); }
+      if (!ppShow[p.status]) { ppShow[p.status] = true; section.querySelector(`.pp-sw[data-pps="${p.status}"]`)?.setAttribute('aria-pressed', 'true'); }
+    }
+    group.querySelectorAll('.pp--marked').forEach((el) => el.classList.remove('pp--marked'));
+    for (const i of k.list) group.querySelector(`.pp[data-pp="${i}"]`)?.classList.add('pp--marked');
+    const pts = k.list.map((i) => project(data!.plants[i].lon, data!.plants[i].lat));
+    const xs = pts.map((q) => q[0]), ys = pts.map((q) => q[1]);
+    const vb = svgEl.viewBox.baseVal;
+    const w = Math.max(...xs) - Math.min(...xs), h = Math.max(...ys) - Math.min(...ys);
+    const kz = Math.max(1, Math.min(6, 0.7 * Math.min(vb.width / Math.max(w, 1), vb.height / Math.max(h, 1))));
+    o.focus((Math.max(...xs) + Math.min(...xs)) / 2, (Math.max(...ys) + Math.min(...ys)) / 2, kz);
+    if (findMsg) findMsg.textContent = t('ppOwnerShown', lang).replace('{n}', String(k.list.length)).replace('{o}', k.owner);
+    if (clearBtn) clearBtn.hidden = false;
+    o.redraw();
+  }
+  function clearMarks() {
+    marked = new Set();
+    group.querySelectorAll('.pp--marked').forEach((el) => el.classList.remove('pp--marked'));
+    if (clearBtn) clearBtn.hidden = true;
+    if (findMsg) findMsg.textContent = '';
+    o.redraw();
+  }
+  clearBtn?.addEventListener('click', () => { clearMarks(); if (findIn) findIn.value = ''; });
+  const ownerOf = (q: string) => {
+    const n = q.trim().toLowerCase();
+    return n ? ownerKeys.find((k) => k.key.toLowerCase() === n || k.owner.toLowerCase() === n) : undefined;
+  };
   findForm?.addEventListener('submit', (e) => {
     e.preventDefault();
     if (!findIn || !findMsg) return;
+    const ow = ownerOf(findIn.value);
+    if (ow) { markOwner(ow); return; }
     const i = findPlant(findIn.value);
+    if (marked.size) clearMarks();
     findMsg.textContent = i == null ? t('ppFindNone', lang) : '';
     if (i != null) goTo(i);
   });
@@ -320,8 +382,10 @@ export function createPowerPlantsLayer(o: {
   findIn?.addEventListener('input', () => {
     if (findMsg) findMsg.textContent = '';
     const v = findIn.value.trim().toLowerCase();
+    const ow = v ? ownerKeys.find((x) => x.key.toLowerCase() === v) : undefined;
+    if (ow) { markOwner(ow); return; }
     const k = v && findKeys.find((x) => x.key.toLowerCase() === v);
-    if (k) goTo(k.i);
+    if (k) { if (marked.size) clearMarks(); goTo(k.i); }
   });
 
   function draw(d: PowerPlantsData) {
@@ -356,6 +420,12 @@ export function createPowerPlantsLayer(o: {
         data = d;
         fillFind(d);
         draw(d);
+        const want = sessionStorage.getItem(OPEN_KEY);
+        if (want) {
+          sessionStorage.removeItem(OPEN_KEY);
+          const i = d.plants.findIndex((p) => plantKey(p) === want);
+          if (i >= 0) requestAnimationFrame(() => goTo(i));
+        }
       })
       .catch((err) => {
         console.error(err);
@@ -377,8 +447,11 @@ export function createPowerPlantsLayer(o: {
     const on = !!layerOn.powerplants;
     const minMw = minMwAt(p.k);
     let shown = 0;
-    for (const m of marks) {
-      let show = on && ppShowFuel[m.p.fuel] && ppShow[m.p.status] && m.p.mw >= minMw && (m.p.status !== 'proposed' || p.k >= PROPOSED_AT);
+    const order = marked.size ? [...marks.filter((_, i) => marked.has(i)), ...marks.filter((_, i) => !marked.has(i))] : marks;
+    for (const m of order) {
+      const isMarked = marked.size > 0 && marked.has(marks.indexOf(m));
+      // While an owner is picked, only its plants show (at every zoom), so they are not crowded out.
+      let show = on && ppShowFuel[m.p.fuel] && ppShow[m.p.status] && (marked.size ? isMarked : m.p.mw >= minMw && (m.p.status !== 'proposed' || p.k >= PROPOSED_AT));
       if (show) {
         const [sx, sy] = p.toScreen(m.x, m.y);
         m.sx = sx;
@@ -443,9 +516,11 @@ export function createPowerPlantsLayer(o: {
       m.name.removeAttribute('display');
     }
 
-    if (data && shown !== lastShown) {
+    const more = p.k < MIN_MW_AT[0][0];
+    if (data && (shown !== lastShown || more !== lastMore)) {
       lastShown = shown;
-      section.querySelector('.livemap__ppsrc')!.innerHTML = sourceLine(data, shown, lang);
+      lastMore = more;
+      section.querySelector('.livemap__ppsrc')!.innerHTML = sourceLine(data, shown, lang, more);
     }
   }
 
@@ -470,7 +545,37 @@ export function createPowerPlantsLayer(o: {
   const row = (key: StringKey, value: string | number | undefined, attrs = '') =>
     value == null || value === '' ? '' : `<li><span>${esc(t(key, lang))}</span><b${attrs}>${esc(String(value))}</b></li>`;
 
+  /** Five small bars: CO2 per year, with the year and how hard the plant ran under each. */
+  function trendHtml(p: PowerPlant, d: PowerPlantsData): string {
+    const years = d.sources.co2?.years;
+    const co2 = p.co2Years, load = p.loadYears;
+    if (!years || !co2 || co2.filter((v) => v != null).length < 2) return '';
+    const max = Math.max(...co2.map((v) => v ?? 0), 1);
+    const label = years.map((y, i) => (co2[i] == null ? '' : t('ppTrendCol', lang).replace('{y}', String(y)).replace('{t}', tonnesText(co2[i]!, lang)).replace('{p}', String(load?.[i] ?? '–'))));
+    const cols = years.map((y, i) => {
+      const v = co2[i];
+      return `<li class="pp-trend__col" title="${esc(label[i] || String(y))}">
+        <span class="pp-trend__bar"><i style="height:${v == null ? 0 : Math.max(3, (v / max) * 100).toFixed(0)}%"></i></span>
+        <b>${load?.[i] != null ? `${load[i]}%` : '–'}</b><small>${y}</small></li>`;
+    }).join('');
+    return `<div class="pp-trend"><p class="pp-trend__head">${esc(t('ppTrendHead', lang))}</p>
+      <ol class="pp-trend__cols" aria-label="${esc(label.filter(Boolean).join('; '))}">${cols}</ol>
+      <p class="pp-trend__key">${esc(t('ppTrendKey', lang))}</p></div>`;
+  }
+
+  /** The units or phases GEM lists, in a fold-out table. */
+  function unitsHtml(p: PowerPlant): string {
+    const u = p.unitList;
+    if (!u || u.length < 2) return '';
+    const st = { o: t('ppStOperating', lang), c: t('ppStConstruction', lang), p: t('ppStProposed', lang) };
+    const name = (n: string) => (/^\d+$/.test(n) ? `${t('ppUnitWord', lang)} ${n}` : n || '–');
+    const rows = u.map(([n, mw, s, y]) => `<tr><td lang="en">${esc(name(n))}</td><td>${esc(mwText(mw, lang))}</td><td>${esc(st[s])}</td><td>${y ?? '–'}</td></tr>`).join('');
+    return `<details class="pp-units"><summary>${esc(t('ppUnitsHead', lang).replace('{n}', String(u.length)))}</summary>
+      <table><thead><tr><th>${esc(t('ppUnitName', lang))}</th><th>${esc(t('ppMW', lang))}</th><th>${esc(t('ppUnitStatus', lang))}</th><th>${esc(t('ppUnitYear', lang))}</th></tr></thead><tbody>${rows}</tbody></table></details>`;
+  }
+
   function plantCard(p: PowerPlant, d: PowerPlantsData): string {
+    const load = p.loadYears?.[p.loadYears.length - 1] ?? null;
     const mw = (n: number | undefined) => (n ? mwText(n, lang) + (p.rating ? ` (${p.rating})` : '') : undefined);
     return `
       <button type="button" class="pop__close" aria-label="${esc(t('close', lang))}">×</button>
@@ -494,10 +599,13 @@ export function createPowerPlantsLayer(o: {
         ${row('ppRiver', p.river, ' lang="en"')}
         ${row('ppShared', p.shared, ' lang="en"')}
         ${p.co2 && d.sources.co2 ? row('ppCo2', `${t('ppAbout', lang)} ${tonnesText(p.co2, lang)}`).replace('{y}', String(d.sources.co2.year)) : ''}
+        ${load != null && d.sources.co2 ? row('ppLoad', t('ppLoadVal', lang).replace('{p}', String(load))).replace('{y}', String(d.sources.co2.year)) : ''}
       </ul>
+      ${trendHtml(p, d)}
+      ${unitsHtml(p)}
       <p class="og-acc${p.approx ? ' og-acc--approx' : ''}">${esc(t(p.approx ? 'ppApprox' : 'ppExact', lang))}</p>
       ${p.wiki ? `<p>${link(`https://www.gem.wiki/${p.wiki}`, t('ppMore', lang), ' class="og-wiki"')}</p>` : ''}
-      <p class="pop__note">${esc(t('ppCardNote', lang))}${p.co2 && d.sources.co2 ? ` ${esc(t('ppCo2Note', lang))}` : ''}</p>
+      <p class="pop__note">${esc(t('ppCardNote', lang))}${p.co2 && d.sources.co2 ? ` ${esc(t('ppCo2Note', lang))}` : ''}${p.loadYears && d.sources.co2 ? ` ${esc(t('ppLoadNote', lang))}` : ''}</p>
       <p class="pp-asof">${esc(t('ppAsOf', lang).replace('{date}', d.sources[p.fuel].release).replace('{dataset}', d.sources[p.fuel].dataset))}</p>
       <div class="pop__meta">${credit(d, p)}${p.co2 && d.sources.co2 ? ` · ${co2Credit(d.sources.co2)}` : ''}</div>`;
   }
@@ -549,6 +657,15 @@ export function powerStatePanelHtml(d: PowerPlantsData, code: string, lang: Lang
   const tzMw = d.statesTz?.[code] ?? 0;
   const co2 = d.statesCo2?.[code];
   const co2In = d.statesCo2?.IN;
+  // Largest working plants and biggest emitters in the state (plants on the map); each opens on the home map.
+  const inState = d.plants.filter((p) => p.st === code);
+  const openLink = (p: PowerPlant, value: string) =>
+    `<li><a href="#/" data-pp-open="${esc(plantKey(p))}"><svg class="ppsd__ico pp" viewBox="-7 -7 14 14" aria-hidden="true">${shape(p.fuel, 5)}</svg><span>${esc(p.name)}</span><b>${esc(value)}</b></a></li>`;
+  const topMw = inState.filter((p) => p.mwOperating).sort((a, b) => b.mwOperating! - a.mwOperating!).slice(0, 5);
+  const topCo2 = inState.filter((p) => p.co2).sort((a, b) => b.co2! - a.co2!).slice(0, 5);
+  const topLists = (topMw.length > 1 ? `<h3 class="ppsd__h">${esc(t('ppSdTopMw', lang))}</h3><ol class="ppsd__top">${topMw.map((p) => openLink(p, mwText(p.mwOperating!, lang))).join('')}</ol>` : '')
+    + (topCo2.length > 1 && d.sources.co2 ? `<h3 class="ppsd__h">${esc(t('ppSdTopCo2', lang).replace('{y}', String(d.sources.co2.year)))}</h3><ol class="ppsd__top">${topCo2.map((p) => openLink(p, tonnesText(p.co2!, lang))).join('')}</ol>` : '')
+    + (topMw.length > 1 ? `<p class="sdash__note">${esc(t('ppSdTopNote', lang))}</p>` : '');
   const co2Line = co2 && co2In && d.sources.co2
     ? `<p class="ppsd__co2"><b>${esc(t('ppAbout', lang))} ${esc(tonnesText(co2, lang))}</b> ${esc(t('ppSdCo2', lang).replace('{y}', String(d.sources.co2.year)).replace('{p}', pct((co2 / co2In) * 100)))}</p>`
     : '';
@@ -561,6 +678,7 @@ export function powerStatePanelHtml(d: PowerPlantsData, code: string, lang: Lang
       <p class="sdash__note">${esc(t('ppSdShare', lang).replace('{p}', pct((working / indiaWorking) * 100)))}</p>` : `<p class="sdash__note">${esc(t('ppSdNoneWorking', lang))}</p>`}
       <ul class="ppsd__rows">${rows.map(row).join('')}</ul>
       ${co2Line}
+      ${topLists}
       <p class="sdash__note">${esc(t('ppSdNote', lang))}</p>
       <p class="sdash__note">${esc(t('ppSdOfficial', lang))} ${link(CEA_URL, t('ppSdOfficialLink', lang))}</p>
       <p class="sdash__src"><span lang="en">Global Energy Monitor</span> ${esc(t('ppTrackers', lang))}: ${gem} ${licence(d.sources.coal)}${
@@ -579,6 +697,13 @@ export function fillPowerStateDash(root: HTMLElement, lang: Lang): void {
       const html = powerStatePanelHtml(d, code, lang);
       panel.innerHTML = html;
       panel.hidden = !html;
+      // A plant in the top lists: remember it, switch the layer on, and let the home map open it.
+      panel.onclick = (e) => {
+        const a = (e.target as Element).closest<HTMLAnchorElement>('a[data-pp-open]');
+        if (!a) return;
+        sessionStorage.setItem(OPEN_KEY, a.dataset.ppOpen!);
+        switchLayerOn('powerplants');
+      };
     })
     .catch((err) => console.error(err));
 }

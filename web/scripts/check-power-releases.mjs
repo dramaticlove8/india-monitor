@@ -2,7 +2,7 @@
 // "Power plants" layer uses, so the owner knows when to download again.
 //   in:  public/data/powerplants.json   (the release each source was taken from)
 //        each GEM tracker's project page  (one request each; robots.txt allows /projects/)
-//        Climate TRACE's India package     (HEAD request only: its date, nothing downloaded)
+//        Climate TRACE on Zenodo           (its newest version's details only, nothing downloaded)
 //   out: a line per source; exit code 1 if anything is newer (the weekly GitHub job then
 //        fails, and GitHub emails the repository owner)
 // Run with:  npm run powerplants:check
@@ -11,7 +11,6 @@
 import { readFileSync } from 'node:fs';
 
 const DATA = new URL('../public/data/powerplants.json', import.meta.url);
-const CT_PACKAGE = 'https://downloads.climatetrace.org/latest/country_packages/co2e_100yr/IND.zip';
 const UA = 'Mozilla/5.0 (compatible; IndiaMonitor power plants release check; weekly)';
 const MONTHS = ['january', 'february', 'march', 'april', 'may', 'june', 'july', 'august', 'september', 'october', 'november', 'december'];
 
@@ -50,16 +49,15 @@ for (const [fuel, s] of Object.entries(d.sources)) {
 }
 
 const ct = d.sources.co2;
-if (ct?.fileDate) {
+if (ct?.zenodo) {
   try {
-    const res = await fetch(CT_PACKAGE, { method: 'HEAD', headers: { 'User-Agent': UA } });
+    // Zenodo's newest version of the Climate TRACE inventory (the record of all versions).
+    const res = await fetch(`https://zenodo.org/api/records/${ct.zenodo.concept}/versions/latest`, { headers: { 'User-Agent': UA, Accept: 'application/json' } });
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
-    const theirs = new Date(res.headers.get('last-modified') ?? '');
-    const ours = new Date(`${ct.fileDate}T23:59:59Z`);
-    if (Number.isNaN(theirs.getTime())) throw new Error('no date on the file');
-    const isNewer = theirs > ours;
-    console.log(`Climate TRACE India package: we use ${ct.release} (file of ${ct.fileDate}), server file is from ${theirs.toISOString().slice(0, 10)}: ${isNewer ? 'NEWER FILE' : 'up to date'}`);
-    if (isNewer) newer.push(`Climate TRACE India package: file of ${theirs.toISOString().slice(0, 10)} (we use ${ct.release}) - https://climatetrace.org/data`);
+    const j = await res.json();
+    const isNewer = String(j.id) !== ct.zenodo.record;
+    console.log(`Climate TRACE (Zenodo): we use ${ct.zenodo.version}, newest is ${j.metadata?.version} of ${j.metadata?.publication_date}: ${isNewer ? 'NEWER RELEASE' : 'up to date'}`);
+    if (isNewer) newer.push(`Climate TRACE ${j.metadata?.version} (we use ${ct.zenodo.version}) - ${j.links?.self_html} (power_electricity-generation.zip, then python -P scripts/climatetrace-parquet-to-csv.py)`);
   } catch (err) {
     console.log(`Climate TRACE: could not check (${err.message})`);
     failed.push('Climate TRACE');

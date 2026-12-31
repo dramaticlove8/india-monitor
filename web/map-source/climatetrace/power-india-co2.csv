@@ -1,613 +1,612 @@
-source_id,source_name,source_type,lat,lon,capacity_mw,co2e_t_2025
-46885434,Adani Godda power station,coal,24.8141,87.1355,1600,7349000
-718368,Adani Raigarh Thermal Power Plant,coal,21.7485,83.2764,600,3363800
-451549,Aditya Aluminium power station,"coal, oil",21.7401,84.0606,924,5482100
-25453302,ADITYA CEMENT WORKS,"coal, oil, other_fossil",24.7663,74.609,120,665950
-25453307,ADITYAPUR WORKS,"coal, gas",22.8034,86.0913,103.3,679050
-448749,Agartala power plant,"gas, other_fossil",23.8698,91.3602,135,448270
-49701582,Ajinkyatara Sugar power station,biomass,17.6247,74.0218,24,0
-25455056,Ajmer power station,coal,26.0739,74.385,300,1372181
-25450991,Akrimota Power Project,coal,23.7725,68.6456,250,122368
-4407215,Aland Sugar power station,biomass,17.4622,76.5651,34,0
-49701579,Alathukombai Mill power station,biomass,11.4864,77.2715,20,0
-49700841,Ambasamudram power station,biomass,8.7716,77.4722,0,0
-714936,Ambuja Cements Limited power station,"coal, oil",21.6701,82.0834,67,433090
-450638,Ambujanagar Cement Plant power station,"coal, oil",20.8355,70.6955,120,618560
-25454160,Amravati Thermal Power Project,coal,21.0803,77.9012,1350,9689300
-25454372,Angul power station,coal,21.127,84.9806,1200,8513500
-25451445,Angul Smelter power station,coal,20.849,85.1902,1200,7535000
-25454469,Angul Steel power station,coal,20.8925,84.9904,810,4974500
-57027897,ANJANI CEMENT,coal,16.77,80.014,16,107663
-449613,Ankleshwar Caustic Plant power station,"gas, other_fossil",21.6387,73.183,61.6,49036
-25452419,Anpara power station,coal,24.2031,82.7883,3830,24163000
-448672,Anta power plant,"gas, other_fossil, oil",25.1797,76.3188,419.4,118935
-25454656,Anuppur Thermal Power Project,coal,23.0664,81.7901,1260,8356600
-49701371,Arag Sugar power station,biomass,16.8199,74.7824,15,0
-49701373,Aranthangi 2 power station,biomass,10.2513,78.9638,18,0
-49701372,Aranthangi Empee power station,biomass,10.2048,79.0097,10,0
-25453630,Arasmeta Cement Plant power station,coal,21.9622,82.3543,86,661400
-450633,Arkay Energy Rameswarm power station,"gas, other_fossil",9.3285,78.9233,158.1,2451
-4409256,ARS Metals Gummidipoondi captive power station,coal,13.4239,80.0661,60,415040
-25454849,ARVINDNAGAR SUGAR,biomass,18.0845,76.1851,10,0
-25454744,Asansol Crescent power station,coal,23.7844,87.0469,40,315470
-25454276,ASHOKNAGAR MILL,biomass,19.5867,74.7061,18.5,0
-4404431,Asmoli power station,biomass,28.706,78.5446,51,0
-448750,Assam Gas Based power station,"gas, other_fossil",27.341,95.4064,291,618850
-25455129,ATHANI SUGAR,biomass,16.7708,74.9191,24,0
-51757484,Athena Chhattisgarh power station,coal,21.9068,83.129,600,1227967
-49533912,Atul power station,coal,20.5371,72.9333,84,562060
-448673,Auraiya Combined Cycle power plant,"gas, other_fossil",26.6282,79.5286,652,171932
-49701379,Auro Tirunelveli power station,biomass,9.0352,77.5511,18.5,0
-25453301,AWARPUR CEMENT PLANT,"coal, other_fossil",19.7881,79.1518,59,313620
-49701443,Baba Bakala Sugar power station,biomass,31.6427,75.2768,34,0
-41629035,Badarpur power station,coal,28.5054,77.3074,0,0
-25454274,BAGALKOT ICP,biomass,16.2804,75.225,28,0
-25452485,Bakreswar Thermal Power Station,coal,23.8292,87.451,1050,8440400
-452311,Balaji Cement power station,"coal, oil",16.8705,80.022,53,242340
-25451484,BALCO Korba Phase 1 power station,coal,22.3951,82.6769,270,1765400
-25454364,BALCO Korba Phases 2 & 3 power station,coal,22.399,82.74,1740,10652000
-451704,Ballarpur Bilt Power power station,coal,19.8605,79.3394,67.5,456250
-57027319,BALRAMPUR MILL,biomass,27.4054,82.1593,19.6,0
-25454513,BAMANIA CEMENT,"coal, other_fossil",24.6929,74.689,35,177330
-25452486,Bandel Thermal Power Station,coal,22.9957,88.4038,270,2144100
-25454564,Bander power station,coal,14.3293,80.1406,1320,7218600
-25454499,BANSWARA CEMENT,coal,23.6026,74.2562,20,139336
-25454507,Baradarha power station,coal,21.9114,83.1889,1200,8529800
-25453040,BARAMURA,gas,23.807,91.565,42,539
-25454115,Bara Thermal Power Project,coal,25.1963,81.6585,1980,11384900
-25450307,Barauni power station,coal,25.3914,86.0235,500,3413800
-25455304,Barbil Jagannath power station,coal,22.1327,85.383,30,203390
-25452938,Barh I & II power stations,coal,25.4865,85.7452,3300,14807600
-25455019,Barkhera IPP power station,coal,28.4725,79.8069,90,361650
-25450276,Barsingsar Thermal Power Project,coal,27.845,73.1994,250,1932200
-25452245,BASIN BRIDGE GT,gas,13.0985,80.2697,124,2236
-452142,BCPL Captive power plant,"gas, other_fossil",27.371,94.8808,86.5,80646
-25454344,Bela power station,coal,20.8098,79.0551,270,1928800
-25452978,BELGAUM UGAR,"biomass, oil",16.6505,74.8209,32.4,447
-25454586,BELLAD-BAGEWADI,"biomass, oil",16.2774,74.7111,16,279
-25454358,BELLARY HOTHUR,other_fossil,15.1831,76.7909,10,3154
-25454707,BELLARY JANKI,coal,15.1777,77.1036,18,121139
-25453120,Bellary Thermal Power Station,coal,15.1932,76.7195,1700,7328100
-25455341,Bhadradri power station,coal,18.0275,80.7356,1080,5001900
-25452956,BHADRAVATI MILL,coal,13.8274,75.7131,41,275890
-25454051,Bhadreshwar power station (OPG),coal,22.8962,69.8963,300,2169700
-25453304,BHANDARA STEEL MILL,coal,21.232,79.6311,15,104496
-25453645,BHANDARA VARAM,biomass,21.0813,79.7708,10,0
-448111,Bhander power station,"gas, other_fossil",21.1144,72.6562,500,376980
-25454677,Bhandhakhar power station,coal,22.341,82.4306,300,2053300
-25454591,Bhavnagar power station,coal,21.5832,72.2222,500,1819140
-450255,Bhigwan Mill power station,coal,18.2422,74.7526,37.5,253850
-25450304,Bhilai Steel power station,coal,21.184,81.4237,500,3562400
-25452634,Bhilai Steel power station,coal,21.1789,81.3952,89,601940
-25454183,Bhubaneshwar Jasper power station,coal,20.4784,85.7476,135,885530
-25451341,Bhusawal Thermal Power Station,coal,21.0498,75.8477,1870,8308300
-49701441,Bidadi WtE power station,biomass,12.7984,77.4017,11.5,0
-49701474,Bikaner Biomass power station,biomass,27.6923,73.8219,15,0
-49701442,Bilai Mill Sugar power station,biomass,29.325,78.291,10,0
-25454279,BILIYAKALAN PLANT,biomass,25.2267,74.6216,10,0
-25450311,BINANI CEMENT PLANT,"coal, oil",24.8263,73.0901,75.6,527160
-25453829,BINA REFINERY,other_fossil,24.2548,78.1535,99,40202
-25450310,Bina Thermal Power Project,coal,24.3172,78.1336,500,3446600
-25454963,Binjkote power station,coal,22.0104,83.2058,600,4159500
-449831,Bokaro Steel City Thermal Power Station,coal,23.6859,86.0929,381,2529500
-447517,Bokaro Thermal Power Station,coal,23.7829,85.8834,500,2658497
-25453636,Bongaigaon power station,coal,26.4444,90.3672,750,3400800
-4402647,Brahmapuram Diesel power station,oil,9.9974,76.3732,64,132
-449800,BSES Kerala power station,"gas, other_fossil",10.0745,76.3191,173,1623
-25450401,Budge Budge Generating Station,coal,22.4703,88.1399,750,5348600
-25451096,BUTIBORI PLANT,"coal, oil",20.9245,78.9506,97.5,301420
-717596,Butibori Power Project,coal,20.9286,78.9333,600,1674525
-51758974,Buxar Thermal Power Station,coal,25.4623,83.8826,660,298494
-25455110,Cauvery Power Gummidipoondi captive power station,coal,13.4232,80.0663,63,419010
-49701444,Chadha Sugar power station,biomass,31.7644,75.5308,28.5,0
-25454548,Chakabura power station,coal,22.3937,82.5532,30,248487
-25453303,CHANDA CEMENT WORKS,coal,19.9213,79.1133,40,278650
-49701453,Chandanpur Cogen power station,biomass,28.5708,78.2901,10,0
-25454492,CHANDERIA CEMENT WORKS,"coal, other_fossil",24.9293,74.6367,50,278730
-450035,Chanderiya Smelter power station,coal,24.9632,74.6685,234,1510100
-714506,Chandrapura power station,coal,23.7413,86.1202,860,3919700
-49700593,Chandrapur (Assam) power station,coal,26.1926,91.92,0,0
-25453527,CHANDRAPUR MANIKGHAR,coal,19.7218,79.1757,10,69663
-25451342,Chandrapur Thermal Power Station,coal,20.0063,79.29,2920,13328200
-25454969,Chandrapur Works power station,coal,20.3694,78.8829,40,271200
-49701446,Channu Biomass power station,biomass,30.1215,74.6146,14.5,0
-25454157,Chennai power station,coal,13.4374,80.0979,414,2201250
-25453594,Chhabra Thermal Power Station,coal,24.6274,77.0376,2320,12524800
-49701448,Chittor SNJ power station,biomass,13.3247,79.3944,20,0
-25451094,Choudwar power station,coal,20.5348,85.9079,258,1860900
-25455117,Chunar Cement power station,coal,25.0909,82.8973,38,257630
-25455431,Churk captive power station,coal,24.6391,83.1011,180,1180150
-49701476,Churu Biomass power station,biomass,28.5807,74.397,15,0
-49701450,Clarion Biomass power station,biomass,15.3682,80.0388,12,0
-25455429,CORE GREEN SUGAR,biomass,16.5471,77.0825,24,0
-25454216,Cuddalore IL&FS power station,coal,11.5216,79.7518,1200,5438500
-25455072,Cuttack Works power station,coal,20.5159,85.7231,110,732270
-448679,Dadri Combined Cycle power plant,"coal, gas, other_fossil",28.603,77.6078,2640,9335100
-25450312,Dahanu power station,coal,19.9535,72.7487,500,2958000
-25455621,DAHEJ COGEN,coal,21.6863,72.5815,186,1171870
-452077,Dahej OPAL Captive power plant,"gas, other_fossil",21.6934,72.6243,210,169260
-25454416,Danapuram BMM power station,coal,15.1709,76.3776,235,1459200
-25453305,Dandeli Mill,"biomass, oil",15.253,74.6297,17.3,1956
-25454678,Darlipali power station,coal,21.9636,83.8919,1600,10410300
-25455425,DAUND SUGAR,biomass,18.4271,74.6338,18,0
-4405122,Daurala Sugar Works power station,"biomass, oil",29.1217,77.7029,52,1956
-25453568,DAVANGERE MILL,biomass,14.3277,75.8808,24,0
-25453973,DCM BHARUCH,"coal, oil",21.6565,73.1366,136,772110
-4407211,Dcm Hariawan Sugar power station,biomass,27.5305,80.1542,52.9,0
-25450637,Deenbandhu Chhotu Ram Thermal Power Plant,coal,30.1075,77.3268,600,3502900
-49701451,Deoband Sugar power station,biomass,29.6759,77.6695,22,0
-49701459,Deoli Biomass power station,biomass,20.6591,78.491,10,0
-25453336,DGEN Mega Combined Cycle power plant,gas,21.7057,72.6127,1200,416607
-4401974,Dhampur power station,biomass,29.2895,78.5156,105.5,0
-49701460,Dharani Sugar power station,biomass,12.3245,78.074,15,0
-25454430,Dhariwal power station,coal,20.0106,79.2034,600,4384900
-449787,Dholpur Combined Cycle power plant,"gas, other_fossil",26.7018,77.8479,330,7139
-448180,Dhuvaran Combined Cycle power plant,"gas, other_fossil",22.2396,72.752,595.4,45098
-25453071,DIGHE WORKS,oil,19.1896,73.004,22,6146
-57024125,DISHERGARH,coal,23.6893,86.8544,12,35530
-25454997,DLF,gas,24.8271,92.9737,17.4,29373
-25453072,DNYANESHWAR MILL,biomass,19.4496,75.0382,14.5,0
-25452831,DOLVI ISPAT,"gas, oil",18.6858,73.0437,74.1,116298
-25454926,Dongamahua Captive Power Plant,coal,22.1279,83.5359,540,3289000
-25450213,Dr. Narla Tata Rao Thermal power station,coal,16.5952,80.5393,2560,14159200
-25455224,Dr. Shyama Prasad Mukherjee Thermal Power Station,coal,22.3682,82.722,500,4084000
-49701581,DSCL Ajbapur Sugar power station,biomass,27.7826,80.2022,77,0
-450602,Duburi Steel power station,"coal, other_fossil",20.9602,86.0503,288,1558000
-25452726,DUGGAVATHI MILL,biomass,14.6284,75.8448,22,0
-447756,Durgapur DVC power station,coal,23.5315,87.2499,0,0
-25452487,Durgapur Projects Limited power station,coal,23.5211,87.3023,550,3663100
-25455119,DURGAPUR RAMRUPAI,coal,23.4827,87.3584,35,235510
-25454474,Durgapur SAIL power station,coal,23.5518,87.2485,120,468940
-25453274,Durgapur Steel City Andal power station,coal,23.58,87.2043,1000,5838700
-25453310,DURG SPONGE IRON,other_fossil,21.1878,81.2099,12.8,4037
-49701464,Dwarikesh Dham Biomass power station,biomass,28.1566,79.5799,36,0
-49701466,Dwarikesh Puram power station,biomass,29.5256,78.3847,33,0
-450511,East Godavari Mill power station,coal,17.0299,81.7725,51,344900
-41630771,Ennore Thermal Power Station,coal,13.198,80.3104,0,0
-25451477,Farakka power station,coal,24.7727,87.8937,2100,12597600
-449922,Faridabad Combined Cycle power plant,"gas, other_fossil",28.3465,77.359,430,83480
-41629489,Faridabad power station,"oil, coal",28.3744,77.3055,2,559
-49701470,Faridkot Biomass power station,biomass,30.4554,74.9375,18,0
-25451488,Feroze Gandhi Unchahar Power Station,coal,25.914,81.3239,1550,9571300
-49701469,Ferozepur Biomass power station,biomass,30.8643,74.8331,18,0
-448179,GACL Dahej Caustic Captive power plant,"gas, other_fossil",21.7038,72.6003,178,162220
-453065,GACL-NALCO Dahej Caustic captive power station,"coal, oil",21.7102,72.6904,133,853670
-52977878,Gadarwara power station (BLA),coal,22.9582,78.7329,90,644330
-25454553,Gadarwara Super Thermal Power Project,coal,22.8618,78.8661,1600,8704300
-25452762,GADEPAN WORKS,"gas, oil",25.1521,76.182,36.6,64149
-25452763,GANDHAR PETROCHEM,"gas, other_fossil",21.6825,72.5746,154.5,141705
-25450983,Gandhinagar Thermal Power Station,coal,23.2497,72.6739,630,1469097
-57028110,Ganeshpahad Cement power station,"coal, other_fossil",16.7148,79.6927,84,524250
-49701483,Ghanour Biomass power station,biomass,30.3493,76.6045,12,0
-40695792,Ghatampur power station,coal,25.975,80.1889,1320,4860400
-49701484,Ghazipur Biomass power station,biomass,25.5811,83.486,15,0
-49701485,Ghazipur WtE power station,biomass,28.623,77.3242,12,0
-25454539,GHUGUS LMEL,other_fossil,19.9306,79.12,30,9461
-25454383,Ghugus power station,coal,19.9295,79.1332,120,6300
-25453309,Giral power station,coal,26.0457,71.2541,250,12473
-4404338,GMR Energy Limited Combined Cycle power plant,gas,16.9501,82.2702,0,0
-25454185,GMR Warora Energy power station,coal,20.2797,78.9754,600,4511400
-49700835,GM Sugars power station,biomass,12.976,77.5791,18,0
-41630272,GNDTP Bathinda power station,coal,30.2339,74.9244,0,0
-719939,Godavari Combined Cycle power plant,"gas, other_fossil",17.0587,82.3097,208,1676
-25452614,Goindwal Sahib Thermal Power Plant,coal,31.3841,75.1465,540,2509700
-719930,Gola power station,coal,23.4836,85.6575,63,484200
-25455428,GRACE INDUSTRIES,"coal, other_fossil",20.0058,79.1845,33,176680
-448503,Gujarat Cement Works Combined Cycle power station,"coal, gas, oil, other_fossil",20.8366,70.6918,203.5,985700
-25452761,GUJARAT REFINERY,gas,22.3704,73.12,234.3,293620
-4406307,Gularia Mill power station,biomass,28.2311,80.6334,31,0
-25455070,Gulbarga power station,coal,17.1853,76.795,55,383140
-25454357,Gummidipoondi Kamachi power station,coal,13.424,80.0875,70,474570
-25454771,Gummidipoondi Suryadev power station,coal,13.3848,80.1074,160,1050600
-49701497,Guntur WtE power station,biomass,16.2821,80.3404,15,0
-450003,Guru Gobind Singh Refinery power station,"other_fossil, oil",29.9265,74.9609,184,48274
-25450349,Guru Hargobind Lehra Mohabbat Power Station,coal,30.2666,75.1661,920,5704700
-25453772,Haldia Energy power station,coal,22.1059,88.1773,600,4921300
-25453698,HALDIA POWER,other_fossil,22.0542,88.1219,120,37844
-49701475,Hanumangarh Biomass power station,biomass,29.0517,75.1324,15,0
-25453108,HAPURI MILL,biomass,16.6038,74.4045,25.5,0
-449620,Harduaganj power station,coal,28.0175,78.13,1270,4641600
-49701560,Hargaon Avadh Sugar power station,biomass,27.7741,80.7293,15,0
-25451334,Hasdeo Thermal Power Station,coal,22.4125,82.6822,1340,8395000
-49701561,Hata Avadh Sugar power station,biomass,26.7402,83.6927,35,0
-450656,Hathneora Captive Power Plant,"coal, other_fossil",21.9962,82.6701,100,364080
-25455128,HAVALGA SUGAR,biomass,17.1202,76.4004,25.5,0
-49701491,Haveri Biomass power station,biomass,14.8107,75.6176,10,0
-25450915,Hazira (Essar) power station,"gas, other_fossil",21.1104,72.6545,515,4016
-49534117,Hazira Gas Processing Complex Captive Power station,gas,21.161,72.7394,51,51100
-450166,Hazira (GSEG) power station,"gas, other_fossil",21.1652,72.6613,498,101157
-25454912,Hazira power station (Essar),coal,21.1191,72.6405,270,1658200
-452812,Hazira power station (Reliance),"coal, gas",21.1592,72.6871,682.2,2721900
-25454277,HINGOLI MILL,biomass,19.2829,77.1384,20.4,0
-25452975,Hirakud Smelter power station,coal,21.5297,83.9046,367.5,2334100
-25454958,Hiranmaye Haldia power station,coal,22.077,88.0984,300,1898850
-25453600,HIRIYUR BIOMASS,biomass,13.9808,76.6279,25,0
-448221,HPCL Vizag Refinery power station,"gas, other_fossil, oil",17.7024,83.2326,178.4,171010
-448195,HPL Cogeneration power station,"gas, other_fossil",22.0665,88.1029,125.6,91887
-25452955,HWP Manuguru power station,coal,17.8783,80.8486,90,610180
-25451620,Ib Valley Thermal Power Station,coal,21.6898,83.8602,1740,11390300
-25451077,IFFCO AONLA WORKS,"gas, oil",28.2289,79.2483,126.4,229570
-25453858,Indira Gandhi Super Thermal Power Project,coal,28.4851,76.3732,1500,7358200
-447760,Indraprastha Gas power station,"gas, other_fossil",28.6196,77.2504,282,141533
-448294,IOCL Panipat cogeneration power plant,"gas, oil",29.4673,76.8754,195,154220
-450997,IOCL Panipat Naphtha Cracker Captive cogeneration power plant,"gas, other_fossil",29.4556,76.858,237,175130
-49701472,Jalkheri Biomass power station,biomass,30.4836,76.3367,10,0
-49701467,Jalpur WtE power station,biomass,23.2136,79.9175,11.5,0
-25452760,JAMNAGAR COMPLEX,"coal, gas",22.3452,69.8596,258.6,773650
-449457,Jamshedpur Works power station,"coal, oil",22.7874,86.2001,175.3,1150070
-49701496,Jawaharnagar WtE power station,biomass,17.518,78.5867,15,0
-4404100,Jawaharpur Thermal Project,coal,27.4966,78.8236,1320,2370440
-25452995,JAYKAYPURAM PLANT,"coal, other_fossil",24.6963,73.0017,66,367130
-4407217,Jay Mahesh power station,biomass,19.147,76.2689,49,0
-25451167,JAYPEE BELA CEMENT,"coal, oil",24.5286,81.1698,76.1,445900
-25454215,Jaypee Nigrie Super Thermal Power Project,coal,24.15,81.9045,1320,10688600
-25451151,JAYPEE REWA CEMENT,"coal, oil",24.5637,81.1701,83.9,387880
-57024110,Jegurupadu Combined Cycle power plant,gas,16.9312,81.86,235,2558
-448675,Jhanor Gandhar Combined Cycle power plant,"gas, other_fossil",21.8242,73.1136,618,218408
-25454503,Jharsuguda CPP power station,coal,21.788,84.054,1215,7461700
-25454431,Jharsuguda Ind-Barath power station,coal,21.6579,83.9195,700,3394000
-25453681,Jharsuguda Sterlite power station,coal,21.8157,84.042,2400,2935620
-49700591,Jojobera Cement Plant power station,coal,22.7531,86.2452,30,201880
-25451149,Jojobera Power Plant,coal,22.7554,86.2491,547.5,2235000
-25453853,JSW Barmer Jalipa Kapurdi power station,coal,25.8949,71.3256,1080,7843600
-718730,JSW Ispat Raigarh power station,coal,21.9864,83.2303,151,918090
-452316,JSW Tarapur power station,coal,19.7945,72.7405,37.5,253850
-448357,JSW Vijayanagar Toranagallu power station,coal,15.1839,76.6622,860,5447700
-450172,Kagithapuram Mill power station,coal,11.0529,77.9958,100.5,678280
-25451479,Kahalgaon Super Thermal Power Plant,coal,25.2369,87.2656,2340,18068000
-49701471,Kaithal Biomass power station,biomass,29.9453,76.359,15,0
-25453433,Kakatiya Thermal Power Project,coal,18.3832,79.8272,1100,6998500
-25455124,Kalinganagar Maithan power station,coal,20.9227,86.0424,30,203390
-25455514,KALINGANAGAR STEEL,"gas, oil",20.9736,86.0005,189,284920
-25454021,Kalisindh Thermal Power Station,coal,24.5325,76.1004,1200,6241200
-25455434,KALLUR GRINDING,coal,17.3821,77.4389,30,208990
-25453817,Kamalanga power station,coal,20.8706,85.267,1050,7913500
-25455422,KAMAL SPONGE,other_fossil,24.6266,80.831,12,3784
-25454278,KARAD MILL,biomass,17.1657,74.2459,16,0
-25452912,KARAIKAL,"gas, other_fossil",10.9325,79.8216,32.5,81913
-450334,Karappur Combined Cycle power plant,"gas, other_fossil",11.1208,79.529,119.8,788
-25454473,Kasaipalli power station,coal,22.389,82.5549,270,1891680
-451815,Kashipur (Gama) power station,"gas, other_fossil",29.1417,78.9635,214,64997
-451873,Kashipur Sravanthi power station,"gas, other_fossil",29.1547,78.974,450,128964
-25454737,KASRAWAD FACTORY,"coal, oil",22.1335,75.4568,18,71899
-452210,Katghora power station,"coal, other_fossil",22.4872,82.6266,43,1318
-25454267,Kawai Thermal Power Project,coal,24.778,76.7371,1320,7358300
-448677,Kawas Combined Cycle power plant,"gas, other_fossil",21.175,72.6879,645,214069
-715033,Kayamkulam Gas power plant,gas,9.2405,76.4287,350,3661
-25455876,KCIL CAPTIVE,"coal, oil",23.1717,70.1881,102,690850
-25455433,KCSF SANGUR,biomass,14.7753,75.3131,18,0
-25455018,Khamberkhera IPP power station,coal,28.0169,80.8305,90,340692
-448540,Khaperkheda power station,coal,21.2818,79.116,1340,7872900
-25453915,Kharagprasad power station,coal,20.8094,85.2886,94,623860
-25454554,Khargone power station,coal,22.0652,75.8519,1320,5485500
-49701454,Khatauli Mill power station,biomass,29.2746,77.7402,46,0
-25454414,Khopoli Works power station,coal,18.7709,73.2593,60,406770
-44372618,Khurja power station,coal,28.1583,77.9083,1320,4470950
-49701508,Kinauni Mill power station,biomass,29.0497,77.4687,16,0
-25455126,KM DODDI SUGAR,biomass,12.4806,77.0411,26,0
-25450481,KOCHI REFINERY,"gas, oil",9.9722,76.378,180.3,179950
-25453275,Koderma Thermal Power Station,coal,24.3915,85.5619,1000,6196200
-25452488,Kolaghat Thermal Power Station,coal,22.4166,87.871,840,5649800
-49701510,Kolhapur Gaganbawda Biomass power station,biomass,16.5859,73.8804,20,0
-25455420,KOLHAPUR HEMARUS,biomass,16.0327,74.4583,20,0
-25455426,KOLHAPUR KAGAL,biomass,16.589,74.2993,20,0
-25455096,KOLHAPUR KUMBHI,biomass,16.689,74.1201,19.5,0
-25453039,KOLLEGAL SUGAR,biomass,12.1056,76.7606,16,0
-450634,Konaseema Combined Cycle power plant,"gas, other_fossil",16.7346,81.8622,445,3316
-449808,Kondapalli Combined Cycle power plant,"gas, other_fossil",16.64,80.5504,1462,126550
-25454758,KOPPAL HKMP,coal,15.316,76.2507,12,83597
-25454272,KOPPA SUGAR,biomass,12.702,76.9787,26,0
-25451344,Koradi Thermal Power Station,coal,21.2421,79.095,2190,11865600
-25453405,Korba Power Thermal Power Plant (Adani),coal,22.2454,82.7246,600,4512000
-25451481,Korba Super Thermal Power Station (NTPC),coal,22.3881,82.6858,2600,19923000
-448530,Korba Thermal power station,coal,22.3834,82.7195,0,0
-451166,Kota Complex power station,"coal, other_fossil",25.1286,75.8835,135.3,962240
-25451762,Kota power station,coal,25.171,75.817,1240,7811000
-25450209,Kothagudem Thermal Power Station,coal,17.6219,80.6936,1800,9034400
-49701374,Kothari Sugar Mill power station,biomass,11.0072,79.0838,33,0
-25452974,KRIBHCO HAZIRA,"coal, gas",21.1663,72.7052,102,280550
-25453958,KSK Mahanadi Power Project,coal,21.9603,82.4091,1800,10509900
-451683,Kudgi Super Thermal Power Project,"coal, gas, other_fossil",16.4995,75.8346,2435,9115900
-25453306,KUNDARGI MILL,biomass,16.2651,75.5302,16.5,0
-25454442,Kundarki Ipp power station,coal,27.0788,82.0836,90,354999
-25450984,Kutch GSECL power station,coal,23.6639,68.7841,150,441160
-25455071,Kutch Welspun power station,coal,23.1175,70.0822,80,515060
-450635,Kuttalam Combined Cycle power plant,"gas, other_fossil",11.0343,79.5852,96,233136
-25452819,KYMORE,coal,24.0529,80.6144,50,336440
-25454147,LAKHERI CEMENT PLANT,coal,25.6732,76.1901,25,168220
-25450239,LAKWA GT,"gas, other_fossil",26.9853,94.9313,97.2,178081
-452536,Lakwa Replacement power station,gas,26.9852,94.9298,69.8,315070
-25454391,Lalitpur power project,coal,24.7958,78.6469,1980,10525100
-450168,Lal Kuan Mill power station,coal,29.0665,79.5189,85,574140
-25454052,Lanjigarh Refinery power station,coal,19.7111,83.4013,90,610180
-25454369,Lara Integrated Thermal Power Project,coal,21.7577,83.4575,1600,10920000
-57027154,LEIMAKHONG,oil,24.9403,93.839,36,77
-25454772,LODHIVALI,oil,18.9002,73.2032,40,11175
-452613,Lokmangal Sugar Ethanol power station,biomass,17.4474,75.7161,31.5,0
-57027177,LVS POWER,oil,17.846,83.2371,36.8,79
-49699728,Maadurga Thermal power station,coal,20.5762,86.0207,60,421660
-25452986,Madhekar power station,gas,18.6995,72.8732,80,110402
-49701506,Madhucon Sugar power station,biomass,17.1323,80.007,24,0
-25454373,Mahadev Prasad Super Thermal Power Plant,coal,22.8365,86.0613,540,3731700
-25454355,Mahan Aluminium power station,coal,24.2226,82.4544,900,5475400
-25453582,Mahan Super Thermal Power Project,coal,24.0087,82.417,1200,7895200
-25454202,Mahatma Gandhi power station,coal,28.4881,76.3525,1320,6733200
-25455445,MAHATMA SUGAR,biomass,20.8558,78.5814,20,0
-25453333,MAHUL REFINERY,oil,19.0162,72.8963,23.5,4599
-25453526,MAIHAR CEMENT PLANT,coal,24.2021,80.7997,31.4,211290
-25452613,Maithon Right Bank Thermal Power Station,coal,23.8209,86.76,1050,6540600
-49701518,Makavalli Sugar power station,biomass,12.7008,76.4211,30,0
-25454620,Makavarapalem Smelter power station,coal,17.5937,82.7436,90,610180
-25451337,MANALI REFINERY,"gas, oil",13.1679,80.2825,127.9,100685
-25453370,MANDIDEEP GRAPHITE,coal,23.0985,77.5299,45,302800
-49701473,Mandrella Biomass power station,biomass,28.2892,75.4308,15,0
-451816,Manesar Captive power plant,gas,28.367,76.8952,117.5,126872
-448553,Mangalore Refinery power plant,"gas, other_fossil, oil",12.9839,74.8442,166.5,86251
-25454514,MANGLAM CEMENT,coal,24.7176,75.9522,25,174170
-452253,Manikgarh Cement power station,coal,19.7212,79.1746,75,512130
-25454441,Maqsoodpur power station,coal,28.2445,79.9974,90,364526
-25453313,MARATHA CEMENT PLANT,coal,19.703,79.2206,45,319240
-25454254,Marwa power station,coal,22.0708,82.6022,1000,6262600
-49701519,Mathura Usher Agro power station,biomass,27.7517,77.4868,16,0
-452896,Matix Fertilisers Captive power plant,"gas, other_fossil",23.4448,87.4915,84,60908
-25453947,Mauda power station,coal,21.1807,79.3965,2320,14110000
-25454518,Meenakshi Energy Thermal Power Project,coal,14.2112,80.0901,1000,1313633
-25454022,Meja Thermal Power Project,coal,25.1459,81.9401,1320,6901800
-25450558,Mejia power station,coal,23.4639,87.1311,2340,15011000
-4409503,Mellacheruvu Cement power station,coal,16.8097,79.9151,60,393410
-25453916,Meramandali power station,coal,20.8064,85.2536,300,1817600
-25452830,METTUR MALCO,coal,11.8127,77.8273,100,672900
-25454356,Mettur Siscol power station,coal,11.814,77.9191,60,406770
-25452246,Mettur Thermal Power Station,coal,11.7692,77.8102,1440,7070000
-450926,MIHAN Power Project,coal,21.0377,78.9334,246,11435
-49701455,Milak Narayanpur power station,biomass,29.0316,78.9903,13,0
-450409,Monarchak Combined Cycle power plant,"gas, other_fossil",23.438,91.274,101,219650
-25453665,MORDI PLANT,coal,23.5496,74.4072,46,320440
-49701520,Motinagar Mill power station,biomass,26.7052,82.1293,25,0
-448529,MP Amarkantak power station,coal,23.1621,81.6328,210,1317210
-25454493,MUDHOL CEMENT,coal,16.2017,75.3005,57.5,400580
-49701521,Mukhed Biomass power station,biomass,18.7367,77.4345,20,0
-25455430,MUL GRETA,coal,20.0805,79.7148,15,100932
-25450303,MUMBAI BPCL,gas,19.016,72.8948,38.4,70232
-25451159,MUMBAI JINDAL,oil,18.5309,72.9465,25.2,7040
-25451601,MUMBAI ONGC,gas,18.9988,72.8997,75,78264
-25453453,Mundra Thermal Power Project (Adani),coal,22.8235,69.5535,4620,24292000
-25455127,MUNOLI DISTILLERY,biomass,15.8555,75.1002,20.5,0
-25454248,MURBAD PLANT,coal,19.261,73.3638,15,104496
-25454670,Muthukur Mandal power station (Painampuram),coal,14.3518,80.1451,1320,6627000
-25454148,Mutiara Coastal Energen Thermal Power Plant,coal,8.9127,78.145,1200,4423700
-25450309,Muzaffarpur power station,coal,26.1948,85.3033,390,2451200
-25454007,Nabinagar Super Thermal Power Project,coal,24.776,84.158,1980,11517800
-25453517,Nabinagar Thermal Power Project,coal,24.7051,84.0887,1000,6571200
-451850,Nagai Nagapattinam Power Project,coal,10.8241,79.7538,150,940590
-25453344,NAGDA GRASIM,coal,23.4469,75.408,81.5,548410
-25450972,NAGDA WORKS,coal,23.4472,75.4073,105.9,737390
-25451093,NAGOTHANE COMPLEX,oil,18.5576,73.1126,78.9,14980
-25454275,NAGPUR GMT,biomass,21.0582,79.485,10,0
-25454273,NAGPUR MILL,biomass,20.8062,79.0548,24,0
-25454517,NAGPUR SPONGE IRON,coal,20.9276,79.2455,100,696630
-49701524,Naidupet Biomass power station,biomass,13.9585,79.8935,20,0
-49701526,Naini Tissues power station,biomass,29.2003,78.8934,16,0
-25450240,NAMRUP GT,"gas, other_fossil, oil",27.1858,95.376,178.4,108920
-49701511,Nandi Sahakari Sakkare Karkhane Niyamit power station,biomass,16.4494,75.4772,18,0
-25454621,NARASINGPUR,biomass,22.9649,78.8132,10,0
-25454824,Nardana Vaghode power station,coal,21.151,74.8542,300,1721820
-49700834,Narela Waste to Energy power station,biomass,28.7973,77.0671,24,0
-25451345,Nasik MAHAGENCO Thermal Power Station,coal,19.9815,73.8921,630,2972100
-25454374,Nasik RattanIndia Thermal Power Project,coal,19.8667,74.0817,1350,114147
-49701534,Nellikuppam Sugar power station,biomass,11.7711,79.6655,24.5,0
-25450210,Nellore power station,coal,14.4906,79.9869,30,214340
-25455403,New Neyveli Thermal Power Station,coal,11.59,79.4542,1000,6409700
-715475,Neyveli Thermal Power Station I & II,coal,11.5573,79.4415,2390,16817000
-25450474,Neyveli Zero power station,coal,11.5401,79.4159,250,1814800
-49701537,Nigohi Sugar power station,biomass,28.0559,79.8709,27,0
-25454512,NIMBAHERA JK CEMENT,"coal, oil, other_fossil",24.6428,74.6843,53.2,149070
-25455094,NITIN PLANT,"coal, oil",25.2042,74.6092,18.2,75299
-25452247,North Chennai Thermal Power Station,coal,13.253,80.3278,1830,10958500
-3900,North Karanpura power station,coal,23.8508,85.0124,1980,9935100
-1753085,NTPC Seoni power station,coal,22.7355,79.9123,600,3669100
-25452421,Obra Thermal Power Station,coal,24.4446,82.9803,2320,10198100
-49701538,Okhla WtE power station,biomass,28.5531,77.2794,23,0
-448190,Paguthan Combined Cycle power plant,"gas, other_fossil",21.78,72.979,655,16250
-450458,Palamau Plant power station,coal,24.229,83.8858,60,405250
-25451500,Paloncha power station,coal,17.5735,80.6649,244,1567600
-4406836,Panchganga power station,biomass,16.7668,74.1356,30,0
-25451003,Panipat power station,coal,29.3975,76.8763,710,3419500
-41630949,Panki Thermal Power Station,coal,26.4766,80.241,660,1303480
-25452658,Paradip Oswal power station,coal,20.3124,86.6596,55,366280
-25454972,Paradip power station,coal,20.3122,86.6458,120,842070
-4405666,Paradip Refinery Captive power station,gas,20.2563,86.5918,366,525660
-448543,Paras power station,coal,20.7147,76.7948,500,2967500
-25455122,Parbhani Gangakhed power station,biomass,18.9048,76.7275,50,0
-25455069,Parbhani Renuka power station,coal,19.2679,76.4357,30,203390
-25452422,Parichha power station,coal,25.5136,78.7579,920,5114600
-715312,Parli Thermal Power Station,coal,18.9076,76.543,750,3058365
-25451890,PATALGANGA,gas,18.8834,73.1814,66,74053
-57023514,PATA PETROCHEM,"gas, oil",26.6439,79.4894,54.2,85086
-41628795,Patratu JSEB power station,coal,23.64,85.2931,0,0
-51757706,Patratu Super Thermal Power Plant,coal,23.645,85.2891,800,767639
-25454264,Pegadapalli (Jaipur Mandal) power station,coal,18.8271,79.5703,1200,7501700
-450038,Pipavav Combined Cycle power plant,"gas, other_fossil",20.8986,71.4693,702,38398
-25451113,P.Nallur Combined Cycle power plant,gas,11.0749,79.834,331,3135
-49701548,Pollachi Gayatri Biomass power station,biomass,10.569,77.0055,10,0
-49701541,Ponni Sugar power station,biomass,11.3428,77.758,19,0
-450686,Pragati Combined Cycle Gas Turbine-III power station,"gas, other_fossil",28.7962,77.0709,1500,572670
-450199,Pragati Combined Cycle power plant,"gas, other_fossil",28.6146,77.2528,330.4,439498
-49701549,Prathyusha Powergen Biomass power station,biomass,8.7435,77.6183,10,0
-4404869,Pravara Nagar Mill power station,biomass,19.5713,74.5016,47,0
-57026828,PRODAIR KOCHI,gas,9.9722,76.3865,20,21363
-25452060,PUNE MILL,coal,18.2417,74.7531,30,201880
-49701550,Purkhali Biomass power station,biomass,30.9309,76.6349,12,0
-25454511,RABRIYAWAS CEMENT,"coal, other_fossil",26.2984,74.1234,29,135915
-25453949,Raghunathpur Thermal Power Station,coal,23.6219,86.6607,1200,6189300
-49701522,Raghu Rama power station,biomass,9.4777,78.5614,18,0
-49701551,Rahon SEL Factory Biomass power station,biomass,31.0195,76.1279,10,0
-25451195,Raichur Thermal Power Station,coal,16.3532,77.3422,1720,7607700
-25454706,Raigarh Ind Power power station,coal,21.8718,83.4973,65,441830
-450121,Raigarh Jindal power station,"coal, other_fossil",21.925,83.3454,286.7,2060700
-25454800,Raigarh TRN Power Project,coal,22.131,83.2639,600,3887700
-25454271,Raikheda power station,coal,21.4499,81.8525,1370,7554500
-451611,Raipur Jain power station,coal,21.3119,81.6131,65,439680
-451937,Raipur Neco power station,coal,21.344,81.6726,59,411030
-448606,Raipur Sponge Iron power station,coal,21.9878,83.2313,53,358540
-25453332,RAJASHREE CEMENT,"coal, other_fossil",17.1427,77.1749,79.2,480580
-41629037,Rajghat power station,coal,28.6358,77.2542,0,0
-25453754,Rajiv Gandhi Thermal Power Project,coal,29.347,75.8575,1200,3924800
-25454134,Rajpura Dariba Mine power station,coal,24.967,74.1214,160,1030160
-49701552,Rajpura Distillery Biomass power station,biomass,30.4021,76.6664,11,0
-25453902,Rajpura Thermal Power Project,coal,30.559,76.5776,1400,8448200
-25451483,Ramagundam power station,coal,18.7565,79.4601,4200,22313000
-25454280,RAMANAGARAM MILL,biomass,12.7145,77.4524,11,0
-448962,Ramgarh Combined Cycle power plant,"gas, other_fossil",27.3359,70.5375,75,47017
-25454020,Randia power station,coal,21.0673,86.4548,100,671650
-25455065,RANJANI MILL,biomass,18.5354,76.245,12.5,0
-25454489,RAS CEMENT PLANT,coal,26.263,74.1878,138,955040
-25454549,Ratija Power Project,coal,22.34,82.4928,100,761990
-447750,Ratnagiri Combined Cycle power plant,"gas, other_fossil, oil",17.5597,73.1664,2154,364861
-25453753,Ratnagiri Power Plant,coal,17.2964,73.2131,1200,2261740
-451940,Rawan Cement power station,"coal, oil",24.7649,74.6096,42,206750
-25455340,Rayagada Paper power station,coal,19.2462,83.4124,55,366280
-25450212,Rayalaseema Thermal Power Project,coal,14.704,78.4577,1650,9056800
-42304126,RELIANCE ENERGY,gas,15.3771,73.877,0,0
-453066,Rengali Bhushan power station,"coal, other_fossil",21.7705,84.019,541,3287700
-25451914,Renusagar power station,coal,24.1811,82.7913,725.7,4806200
-448682,Rihand power station,"coal, oil",24.027,82.7915,3002.6,21262000
-451247,Rithala Gas power plant,gas,28.7327,77.1016,108,1175
-25450302,ROKHIA GT,gas,23.626,91.1948,71,101282
-25451756,Ropar power station,coal,31.0418,76.5845,840,4540700
-25452773,Rosa Thermal Power Plant,coal,27.8194,79.9372,1200,7035400
-25454475,Rourkela Works-2 power station,coal,22.221,84.8806,370,818380
-25455432,RUNGTA KAMANDA,"coal, other_fossil",21.9295,85.2232,40,145630
-49701554,Rupnagar Biomass power station,biomass,31.0364,76.5691,24,0
-25455868,Sabarmati power station,coal,23.0706,72.5939,362,2686200
-49701456,Sabitgarh power station,biomass,28.1963,78.0054,13.5,0
-25453084,Sagardighi Thermal Power Station,coal,24.3688,88.104,1600,6731200
-49699545,Saggonda power station,coal,17.178,81.6114,33,231560
-25455451,SAHAKAR SHIROMANI,biomass,17.708,75.1361,18,0
-450746,Sai Regency Power power plant,gas,9.3656,78.8951,97.3,106827
-4404521,Sakthi Mill power station,biomass,9.8257,78.3645,40,0
-49699814,Sakthinagar Sugar Mill power station,biomass,11.4746,77.572,32,0
-25454017,Salaya power plant,coal,22.3049,69.7101,1200,5155600
-451202,Salem Siscol power station,"coal, other_fossil",11.814,77.9191,60,212870
-718583,Salora power station,coal,22.49,82.6062,135,5978
-450200,Samalkot Combined Cycle power plant,"gas, other_fossil",17.0387,82.1379,220,1694
-41631361,SAMALPATTI DG,oil,12.2995,78.4038,0,0
-41631195,SAMAYANALLUR DG,oil,9.9751,78.0445,0,0
-25453315,SAMEERWADI MILL,biomass,16.3918,75.0411,24,0
-449154,Sanghipuram Cement power station,"coal, oil",23.4017,68.5708,135,503700
-25454281,SANGLI KRANTI,biomass,17.1354,74.4272,28.7,0
-25455435,SANGLI MIRAJ BIOMASS,biomass,16.9171,74.4821,10,0
-25453109,SANGLI VASANTDADA,biomass,16.881,74.5898,12.5,0
-25451335,Sanjay Gandhi power station,coal,23.3057,81.0648,1340,7972600
-25455114,SANKESHWAR MILL,biomass,16.2478,74.5003,26,0
-49701555,Sankili Sugar Biomass power station,biomass,18.5545,83.7399,16,0
-25452489,Santaldih Thermal Power Station,coal,23.6013,86.4666,500,4277300
-25453691,Sasan Ultra Mega Power Project,coal,23.9775,82.6265,3960,26991000
-49701557,Sathyam Biomass power station,biomass,26.7556,73.9258,20,0
-25453317,SATNA CEMENT PLANT,"coal, oil, other_fossil",24.5977,80.8568,79.5,347070
-25451336,Satpura Thermal Power Station,coal,22.1081,78.1771,500,3461200
-49701558,Sattur Biomass power station,biomass,9.2396,77.883,10,0
-25455453,SBT SUGAR,biomass,19.6125,74.1924,24,0
-4407441,Seksaria Biswan power station,biomass,27.484,80.996,32,0
-49701559,Seohara Avadh Sugar power station,biomass,29.1986,78.5839,25,0
-25452143,SEPC Tuticorin power station,coal,8.7553,78.158,525,2760734
-25454882,Seraikela power station,coal,23.0187,85.9438,67.5,453900
-25455424,SEWAGRAM CEMENT PLANT,coal,23.4308,68.7125,57.5,452940
-49701568,Shahjanpur Paper power station,biomass,27.8423,79.8543,14.5,0
-49701570,Shalivahana Nagpur power station,biomass,21.3977,79.2373,10,0
-49701571,Shalivahana Nimidha power station,biomass,20.769,85.329,20,0
-49701569,Shalivahana Wani Yavatmal power station,biomass,19.8393,79.0554,10,0
-49701556,Sharda Ambika power station,biomass,20.4996,79.3573,10,0
-450256,Shirol Cogen power station,"biomass, oil",16.7491,74.5849,48.1,168
-49701572,Shree Nakoda Ispat power station,biomass,21.3608,81.653,12,0
-25453565,Shree Singaji Thermal Power Project,coal,22.0991,76.5317,2520,12991800
-49701573,Shrigonda Sugar power station,biomass,18.59,74.621,26,0
-25455450,SHRI MALAPRABHA,biomass,15.6933,74.7162,22,0
-4407212,Shri Sai Priya Sugars power station,biomass,16.5741,75.2085,65,0
-25455448,SHRI SHANKAR,biomass,17.8676,74.8405,20,0
-25455120,Sidhi Cement Plant power station,coal,24.3293,81.3287,155,1030210
-49701574,Sidhwalia Sugar power station,biomass,26.332,84.6641,18,0
-49701477,Sikhar Biomass power station,biomass,27.5168,74.9852,15,0
-25450985,Sikka Thermal Power Station,coal,22.4208,69.8276,500,695953
-451613,Siltara SKS power station,"coal, other_fossil",21.3914,81.6464,85,413150
-450999,Siltara Works power station,"coal, other_fossil",21.375,81.6814,75,281720
-25452724,Simhadri power station,coal,17.591,83.0917,2000,11187900
-718231,Simhapuri Thamminapatnam power station,coal,14.2046,80.0866,600,2992900
-25451486,Singrauli Super Thermal Power Station,coal,24.1042,82.7064,2000,14418200
-25452937,Sipat power station,coal,22.1317,82.2904,2980,19581000
-49701575,Sirohi Sambhav power station,biomass,24.8727,72.8383,20,0
-25453657,Sitapuram Cement power station,coal,16.8301,80.0408,43,301750
-25454186,Solapur power station,coal,17.5513,75.9832,1320,5959500
-25453572,SONAI MILL,biomass,19.3804,74.8397,16,0
-447604,Southern CESC power station,coal,22.5496,88.2915,135,931940
-25453709,Sri Damodaram Sanjeevaiah Thermal Power Station,coal,14.3276,80.1221,2400,10818100
-25453335,Sugen Combined Cycle power plant,gas,21.3404,72.989,1532,1130698
-25451764,Suratgarh Super Thermal Power Station,coal,29.1754,74.0199,2820,12557000
-25450990,Surat Lignite Power Plant,coal,21.3973,73.107,500,3838900
-25453861,SVPL power station,coal,22.292,82.5254,63,456215
-25455057,SWASTIK KORBA,coal,22.3005,82.7047,25,891
-25454253,TADALI SPONGE IRON,"coal, other_fossil",20.0123,79.1863,25,107652
-25453799,Talcher Kaniha Super Thermal Power Station,coal,21.0971,85.075,3000,20259000
-25451487,Talcher power station,coal,20.9111,85.2072,0,0
-25453903,Talwandi Sabo Power Project,coal,29.9246,75.2389,1980,9647600
-25453047,Tamnar power station,coal,22.0987,83.4513,3400,24780000
-25452423,Tanda power station,coal,26.5892,82.6004,1760,9103800
-25453692,Tata Mundra Ultra Mega Power Project,coal,22.8158,69.5281,4000,11661420
-49701539,Tehkhand WtE power station,biomass,28.5094,77.2807,25,0
-25452747,Tenughat power station,coal,23.7277,85.7652,420,2107400
-25451490,THANE PLANT,oil,19.0875,73.0258,22.5,8136
-450196,Thirumakotai Combined Cycle power plant,"gas, other_fossil",10.5415,79.4507,108,779
-57023196,THIRUMANDANGUDI MILL,biomass,10.961,79.2967,28.4,0
-25454050,Tiroda Thermal Power Project,coal,21.4125,79.9673,3300,19051000
-25450403,Titagarh power station,coal,22.732,88.3703,240,11389
-49701576,TMC Daigar power station,biomass,19.148,73.0617,24,0
-450724,Tripura Combined Cycle power plant,"gas, other_fossil",23.4987,91.4385,726,1474090
-449456,Trombay Combined Cycle power plant,"coal, gas, other_fossil, oil",19.0027,72.8979,932.7,4023700
-25453073,TROMBAY WORKS,gas,19.0366,72.8892,68,87013
-25454970,Tulsyan Steel Gummidipoondi captive power station,coal,13.4164,80.0569,70,474570
-25455449,TUNGABHADRA SUGAR,biomass,15.6609,76.8756,28,0
-25451150,Tuticorin NTPL power station,coal,8.7604,78.1711,1000,5608500
-25452248,Tuticorin Thermal Power Station,coal,8.7625,78.176,1050,4216600
-25454286,Uchpinda power station,coal,21.8864,83.1208,1440,7941300
-25451354,Udupi power station,coal,13.1596,74.8002,1200,4813860
-25450986,Ukai Thermal Power Station,coal,21.2093,73.5574,1110,5747500
-448545,Uran Combined Cycle power plant,"gas, other_fossil",18.8816,72.9697,672,1158010
-25451602,URAN ONGC,gas,18.8681,72.9293,62.6,70458
-25454434,Utkal Smelter power station,coal,19.195,83.0299,90,610180
-448185,Utran Combined Cycle power plant,"gas, other_fossil",21.2285,72.8705,375,124128
-25454443,Utraula power station,coal,27.3454,82.3165,90,334633
-451743,Vadinar P1 power station,"coal, gas, oil",22.3243,69.7377,599.5,2152800
-25454251,Vadlur power station,coal,16.3016,77.3615,35,237300
-448187,Vadodara Combined Cycle power plant,"gas, other_fossil",22.3767,73.1013,310,2505
-25453948,Vallur Thermal Power Plant,coal,13.2371,80.3018,1500,7865400
-450186,Valuthur Combined Cycle power plant,"gas, other_fossil",9.3484,78.9235,184.4,302140
-25455130,VARDHAM BUDNI,coal,22.7808,77.6515,25.8,179730
-25455121,VARDHAM SATLAPUR,coal,23.0752,77.5526,30.8,214220
-25451210,VASAVADATTA CEMENT,coal,17.1643,77.2942,77.7,541290
-49701578,Vayunandana power station,biomass,20.1332,79.9427,10,0
-25455452,VENUNAGAR SUGAR,biomass,17.7382,75.3218,19.8,0
-25451451,VIJAIPUR WORKS,"gas, oil",24.4978,77.1513,76.6,137863
-49701482,Vijayanagar Sugar power station,biomass,15.0876,75.8718,32,0
-447424,Vijjeswaram Combined Cycle power plant,"gas, other_fossil",16.9335,81.7243,281.5,2271
-25454712,VIKRAM CEMENT,coal,24.5753,74.8012,46,320440
-25454883,Vilayat Caustic power station,coal,21.7778,72.9025,60,406770
-25451489,Vindhyachal power station,coal,24.0983,82.6719,4760,33408000
-25454888,Visakhapatnam Sarda power station,coal,17.9415,83.2232,84,538460
-452394,Vizag Simhadri power station,"coal, other_fossil",17.6369,83.1931,80,345280
-449995,Vizag Steel Plant power station,"coal, gas, other_fossil",17.6065,83.1967,408.6,2174200
-25455877,Vizag Steel Plant power station,gas,17.6176,83.1656,120,190680
-25451021,Vizag Thermal Power Plant,coal,17.5636,83.1389,1040,4561700
-25453860,VS Lignite Plant,coal,27.8567,72.8577,135,984120
-25452818,WADI CEMENT PLANT,coal,17.0552,76.9775,75,504660
-25450988,Wanakbori Thermal Power Station,coal,22.8776,73.3605,2270,7892500
-4406831,Warana Sugar power station,biomass,16.8622,74.1984,44,0
-25454124,Wardha Warora Power Plant,coal,20.2724,78.9789,540,4115200
-25452657,Wardha Works power station,coal,20.7093,78.6282,80,542380
-25454802,Welspun Maxsteel power station,"gas, oil",18.5304,72.9204,27.2,29805
-25455870,WONDER CEMENT,"coal, other_fossil, oil",24.6567,74.6359,100,563560
-40697975,Yadadri power station,coal,16.7082,79.5812,1600,3186470
-25455447,YASHWANTRAO MOHITE,biomass,17.1653,74.2456,16,0
-57023765,YELAHANKA DG PLANT,gas,13.1158,77.5837,0,0
-452715,Yelahanka Raichur power station,"gas, other_fossil",13.1176,77.5819,370,204557
-25454351,Yermarus power station,coal,16.2953,77.3561,1600,5522700
-451041,Zawar Mines power station,"coal, oil",24.3499,73.7482,86,516740
+source_id,source_name,source_type,lat,lon,capacity_mw,co2e_t_2021,mwh_2021,capacity_mwh_2021,co2e_t_2022,mwh_2022,capacity_mwh_2022,co2e_t_2023,mwh_2023,capacity_mwh_2023,co2e_t_2024,mwh_2024,capacity_mwh_2024,co2e_t_2025,mwh_2025,capacity_mwh_2025
+3900,North Karanpura power station,coal,23.8508,85.0124,1980,0,0,0,0,0,0,3790566,4258853,5781600,8016000,9006000,11594880,9926400,11154000,17344800
+447424,Vijjeswaram Combined Cycle power plant,"gas, other_fossil",16.9335,81.7243,281.5,508040,1105950,2465940,267329,581955,2465940,2295,4997,2465940,2632,5730,2472696,2277,4956,2465940
+447517,Bokaro Thermal Power Station,coal,23.7829,85.8834,500,3124900,3213440,4380000,3562200,3662800,4380000,3527000,3626400,4380000,3279100,3371600,4392000,2656926,2732073,4380000
+447604,Southern CESC power station,coal,22.5496,88.2915,135,778420,683580,1182600,834980,733240,1182600,906360,795910,1182600,927540,814530,1185840,863250,758060,1182600
+447750,Ratnagiri Combined Cycle power plant,"gas, other_fossil, oil",17.5597,73.1664,2154,1366530,3372100,18869040,536721,1324967,18869040,377987,933144,18869040,776896,1916985,18920736,365336,901878,18869040
+447756,Durgapur DVC power station,coal,23.5315,87.2499,0,74503,72005,1839600,0,0,0,0,0,0,0,0,0,0,0,0
+447760,Indraprastha Gas power station,"gas, other_fossil",28.6196,77.2504,282,104377,226112,2470320,156850,339750,2470320,145257,314640,2470320,104898,227193,2477088,141583,306664,2470320
+448111,Bhander power station,"gas, other_fossil",21.1144,72.6562,500,389660,864300,4380000,304440,675260,4380000,384870,853590,4380000,442690,981870,4392000,383830,851330,4380000
+448179,GACL Dahej Caustic Captive power plant,"gas, other_fossil",21.7038,72.6003,178,169140,374690,1559280,130836,289810,1559280,156380,346440,1559280,176810,391670,1563552,151110,334650,1559280
+448180,Dhuvaran Combined Cycle power plant,"gas, other_fossil",22.2396,72.752,595.4,186714,493550,5215704,3980,10521,5215704,82590,218342,5215704,163977,433443,5229994,44628,117969,5215704
+448185,Utran Combined Cycle power plant,"gas, other_fossil",21.2285,72.8705,375,175411,440304,3285000,1939,4944,3285000,85450,214530,3285000,141525,355233,3294000,124244,311847,3285000
+448187,Vadodara Combined Cycle power plant,"gas, other_fossil",22.3767,73.1013,310,45918,100081,2715600,2545,5546,2715600,2529,5512,2715600,2900,6320,2723040,2508,5464,2715600
+448190,Paguthan Combined Cycle power plant,"gas, other_fossil",21.78,72.979,655,7571,16727,5737800,7029,15533,5737800,7853,17352,5737800,8885,19628,5753520,16437,36317,5737800
+448195,HPL Cogeneration power station,"gas, other_fossil",22.0665,88.1029,125.6,94761,207000,1100081,74237,162160,1100081,95213,208000,1100081,109989,240290,1103095,95707,209080,1100081
+448221,HPCL Vizag Refinery power station,"gas, other_fossil, oil",17.7024,83.2326,178.4,178770,410160,1562434,137875,316020,1562434,162160,369180,1562434,182370,414320,1566714,155120,351690,1562434
+448294,IOCL Panipat cogeneration power plant,"gas, oil",29.4673,76.8754,195,156810,326010,1708200,124834,255190,1708200,173650,325880,1708200,205170,375980,1712880,181820,326800,1708200
+448357,JSW Vijayanagar Toranagallu power station,coal,15.1839,76.6622,860,3070000,3153000,7533600,3716600,3791800,7533600,4285400,4394600,7533600,3980200,4101300,7554240,5443900,5603800,7533600
+448503,Gujarat Cement Works Combined Cycle power station,"coal, gas, oil, other_fossil",20.8366,70.6918,203.5,830730,740820,1782660,878630,767680,1782660,969800,857460,1782660,1002910,894790,1787544,931260,827160,1782660
+448529,MP Amarkantak power station,coal,23.1621,81.6328,210,1100240,1063290,1839600,1180120,1140450,1839600,1281000,1238070,1839600,1311010,1267150,1844640,1220200,1179300,1839600
+448530,Korba Thermal power station,coal,22.3834,82.7195,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+448540,Khaperkheda power station,coal,21.2818,79.116,1340,7098900,7027600,11738400,7786500,7709400,11738400,8142100,8060500,11738400,8897700,8805500,11770560,7867200,7774600,11738400
+448543,Paras power station,coal,20.7147,76.7948,500,2681800,2628100,4380000,3025900,2965200,4380000,3522800,3452400,4380000,3238600,3173500,4392000,2966100,2906600,4380000
+448545,Uran Combined Cycle power plant,"gas, other_fossil",18.8816,72.9697,672,974600,2127000,5886720,734510,1602850,5886720,666158,1453796,5886720,1139920,2487700,5902848,1158060,2527200,5886720
+448553,Mangalore Refinery power plant,"gas, other_fossil, oil",12.9839,74.8442,166.5,85354,179380,1458540,70087,144880,1458540,111810,215410,1458540,136507,258760,1462536,124122,232360,1458540
+448606,Raipur Sponge Iron power station,coal,21.9878,83.2313,53,299410,268370,464280,321150,287860,464280,348610,312470,464280,356750,319780,465552,332030,297600,464280
+448672,Anta power plant,"gas, other_fossil, oil",25.1797,76.3188,419.4,53474,117297,3673944,54590,119736,3673944,164813,361397,3673944,192359,421825,3684010,119006,260991,3673944
+448673,Auraiya Combined Cycle power plant,"gas, other_fossil",26.6282,79.5286,652,207876,454233,5711520,98632,215509,5711520,325763,711729,5711520,258381,564515,5727168,171876,375561,5711520
+448675,Jhanor Gandhar Combined Cycle power plant,"gas, other_fossil",21.8242,73.1136,618,125015,274727,5413680,94199,207031,5413680,273164,600458,5413680,313027,687947,5428512,218511,480250,5413680
+448677,Kawas Combined Cycle power plant,"gas, other_fossil",21.175,72.6879,645,122005,266096,5650200,108603,236868,5650200,268858,586404,5650200,293045,639123,5665680,214108,466980,5650200
+448679,Dadri Combined Cycle power plant,"coal, gas, other_fossil",28.603,77.6078,2660,6207320,6781960,23301600,9883300,10375300,23301600,10606900,11225400,23301600,9999500,10515900,23365440,9322300,9682500,23301600
+448682,Rihand power station,"coal, oil",24.027,82.7915,3002.6,21695000,22311000,26302776,22622000,23263000,26302776,22926000,23575000,26302776,22514000,23149000,26374838,21249000,21850000,26302776
+448749,Agartala power plant,"gas, other_fossil",23.8698,91.3602,135,781870,944790,1182600,700180,846050,1182600,591870,715160,1182600,449960,543720,1185840,448410,541820,1182600
+448750,Assam Gas Based power station,"gas, other_fossil",27.341,95.4064,291,829200,1798800,2549160,784100,1700800,2549160,760120,1649000,2549160,742460,1610400,2556144,618810,1342260,2549160
+448962,Ramgarh Combined Cycle power plant,"gas, other_fossil",27.3359,70.5375,75,48082,105452,657000,38031,83442,657000,51253,112683,657000,60037,132065,658800,52844,116289,657000
+449154,Sanghipuram Cement power station,"coal, oil",23.4017,68.5708,135,419910,337280,1182600,449790,361100,1182600,519230,426940,1182600,547130,454720,1185840,511980,426310,1182600
+449456,Trombay Combined Cycle power plant,"coal, gas, other_fossil, oil",19.0027,72.8979,932.7,4829200,5476000,8170452,4483000,4880600,8170452,4341700,4871900,8170452,4027400,4857000,8192837,4022200,4677600,8170452
+449457,Jamshedpur Works power station,"coal, oil",22.7874,86.2001,175.3,960130,862120,1535628,1029830,924730,1535628,1120240,1006340,1535628,1147540,1031190,1539835,1068220,959960,1535628
+449613,Ankleshwar Caustic Plant power station,"gas, other_fossil",21.6387,73.183,61.6,50720,107805,539616,39598,84168,539616,49871,106005,539616,57303,121799,541094,49638,105509,539616
+449620,Harduaganj power station,coal,28.0175,78.13,1270,1797281,1744025,5343600,4695490,4855350,11125200,5790900,5978300,11125200,5679300,5869900,11155680,4636500,4800100,11125200
+449787,Dholpur Combined Cycle power plant,"gas, other_fossil",26.7018,77.8479,330,2705,6009,2890800,2109,4686,2890800,14216,31574,2890800,26557,59003,2898720,7145,15870,2890800
+449800,BSES Kerala power station,"gas, other_fossil",10.0745,76.3191,173,1690,3611,1515480,1309,2797,1515480,1576,3366,1515480,1785,3814,1519632,1528,3265,1515480
+449808,Kondapalli Combined Cycle power plant,"gas, other_fossil",16.64,80.5504,1462,278375,642605,12807120,11168,27881,12807120,14092,35183,12807120,22901,57473,12842208,126766,321592,12807120
+449831,Bokaro Steel City Thermal Power Station,coal,23.6859,86.0929,381,2112400,1929300,3337560,2265900,2069300,3337560,2459700,2246100,3337560,2517000,2298800,3346704,2342600,2139600,3337560
+449922,Faridabad Combined Cycle power plant,"gas, other_fossil",28.3465,77.359,430,178633,395922,3766800,4509,9994,3766800,64683,143372,3766800,99593,220738,3777120,83487,185054,3766800
+449995,Vizag Steel Plant power station,"coal, gas, other_fossil",17.6065,83.1967,408.6,1835100,1752200,3579336,1939000,1834100,3579336,2126000,2014200,3579336,2191800,2081800,3589142,2033300,1926000,3579336
+450003,Guru Gobind Singh Refinery power station,"other_fossil, oil",29.9265,74.9609,184,38887,46747,1611840,40226,48358,1611840,117992,141840,1611840,158620,190680,1616256,154220,185360,1611840
+450035,Chanderiya Smelter power station,coal,24.9632,74.6685,234,1261160,1184870,2049840,1352810,1270990,2049840,1468400,1379600,2049840,1502900,1411800,2055456,1398840,1314040,2049840
+450038,Pipavav Combined Cycle power plant,"gas, other_fossil",20.8986,71.4693,702,74874,193788,6149520,4946,12800,6149520,84063,217548,6149520,166646,431345,6166368,38506,99644,6149520
+450121,Raigarh Jindal power station,"coal, other_fossil",21.925,83.3454,286.7,1721100,1427600,2511492,1846000,1531300,2511492,2006400,1664700,2511492,2054500,1704700,2518373,1912200,1586700,2511492
+450166,Hazira (GSEG) power station,"gas, other_fossil",21.1652,72.6613,498,42221,106802,4362480,3140,7920,4362480,9379,23875,4362480,78729,201594,4374432,101158,259091,4362480
+450168,Lal Kuan Mill power station,coal,29.0665,79.5189,85,479390,430380,744600,514220,461660,744600,558170,501130,744600,571230,512850,746640,531640,477310,744600
+450172,Kagithapuram Mill power station,coal,11.0529,77.9958,100.5,566290,508870,880380,607430,545850,880380,659370,592520,880380,674800,606370,882792,628010,564340,880380
+450186,Valuthur Combined Cycle power plant,"gas, other_fossil",9.3484,78.9235,184.4,336010,777220,1615344,459700,1063300,1615344,475110,1098940,1615344,459690,1063270,1619770,302110,698770,1615344
+450196,Thirumakotai Combined Cycle power plant,"gas, other_fossil",10.5415,79.4507,108,65372,155846,946080,69653,166060,946080,40483,96518,946080,910,2171,948672,789,1880,946080
+450199,Pragati Combined Cycle power plant,"gas, other_fossil",28.6146,77.2528,330.4,700860,1541500,2894129,487821,1072935,2894129,391049,860095,2894129,358679,788868,2902058,439562,966829,2894129
+450200,Samalkot Combined Cycle power plant,"gas, other_fossil",17.0387,82.1379,220,1751,3897,1927200,1368,3043,1927200,1725,3838,1927200,1983,4412,1932480,1718,3824,1927200
+450255,Bhigwan Mill power station,coal,18.2422,74.7526,37.5,212000,189870,328500,227410,203690,328500,246850,221080,328500,252620,226250,329400,235090,210580,328500
+450256,Shirol Cogen power station,"biomass, oil",16.7491,74.5849,48.1,135,147460,421356,140,162030,421356,410,154840,421356,551,159960,422510,535,179120,421356
+450334,Karappur Combined Cycle power plant,"gas, other_fossil",11.1208,79.529,119.8,109754,263817,1049448,33116,79589,1049448,824,1981,1049448,955,2295,1052323,833,2001,1049448
+450409,Monarchak Combined Cycle power plant,"gas, other_fossil",23.438,91.274,101,315750,727950,884760,309380,713260,884760,306640,706890,884760,215025,495721,887184,219600,506240,884760
+450458,Palamau Plant power station,coal,24.229,83.8858,60,338370,303800,525600,362940,325880,525600,393980,353740,525600,403200,362010,527040,375250,336920,525600
+450511,East Godavari Mill power station,coal,17.0299,81.7725,51,288010,258230,446760,308940,277000,446760,335340,300690,446760,343180,307720,447984,319410,286380,446760
+450602,Duburi Steel power station,"coal, other_fossil",20.9602,86.0503,288,1301010,1275550,2522880,1394990,1367970,2522880,1532700,1503100,2522880,1578100,1547800,2529792,1470200,1442000,2522880
+450633,Arkay Energy Rameswarm power station,"gas, other_fossil",9.3285,78.9233,158.1,84360,125953,1384956,1975,3016,1384956,2945,4452,1384956,2560,3878,1388750,2168,3278,1384956
+450634,Konaseema Combined Cycle power plant,"gas, other_fossil",16.7346,81.8622,445,3426,7712,3898200,2679,6031,3898200,3401,7657,3898200,3917,8819,3908880,3400,7655,3898200
+450635,Kuttalam Combined Cycle power plant,"gas, other_fossil",11.0343,79.5852,96,131367,313609,840960,192507,459570,840960,281730,672580,840960,295740,706020,843264,233161,556570,840960
+450638,Ambujanagar Cement Plant power station,"coal, oil",20.8355,70.6955,120,516380,463330,1051200,553650,496710,1051200,613870,553730,1051200,634790,574100,1054080,591950,535610,1051200
+450656,Hathneora Captive Power Plant,"coal, other_fossil",21.9962,82.6701,100,303440,265860,876000,325000,284710,876000,377050,333320,876000,398260,353490,878400,372790,331120,876000
+450686,Pragati Combined Cycle Gas Turbine-III power station,"gas, other_fossil",28.7962,77.0709,1500,1282950,3333500,13140000,1086650,2823300,13140000,968180,2515310,13140000,1234329,3206890,13176000,572688,1487911,13140000
+450724,Tripura Combined Cycle power plant,"gas, other_fossil",23.4987,91.4385,726,1575590,4111400,6359760,1821500,4753400,6359760,1856600,4844800,6359760,1485200,3875900,6377184,1474090,3846600,6359760
+450746,Sai Regency Power power plant,gas,9.3656,78.8951,97.3,112209,248760,851910,86075,190840,851910,97988,217240,851910,109020,241720,854244,91840,203610,851910
+450926,MIHAN Power Project,coal,21.0377,78.9334,246,9550,8476,2154960,10244,9092,2154960,11120,9869,2154960,11379,10100,2160864,10591,9400,2154960
+450997,IOCL Panipat Naphtha Cracker Captive cogeneration power plant,"gas, other_fossil",29.4556,76.858,237,180890,405810,2076120,141393,317220,2076120,179280,402140,2076120,206370,462950,2081808,179070,401700,2076120
+450999,Siltara Works power station,"coal, other_fossil",21.375,81.6814,75,234940,211430,657000,251650,226450,657000,290170,262800,657000,305620,277620,658800,285950,259880,657000
+451041,Zawar Mines power station,"coal, oil",24.3499,73.7482,86,431540,406610,753360,462840,436090,753360,505000,476290,753360,518110,488920,755424,482430,455270,753360
+451166,Kota Complex power station,"coal, other_fossil",25.1286,75.8835,135.3,803630,635550,1185228,861930,681600,1185228,940610,744910,1185228,965130,764860,1188475,898700,712300,1185228
+451202,Salem Siscol power station,"coal, other_fossil",11.814,77.9191,60,177500,159540,525600,190100,170810,525600,220930,200000,525600,233520,212090,527040,218630,198690,525600
+451549,Aditya Aluminium power station,"coal, oil",21.7401,84.0606,924,4578500,4563300,8094240,4911100,4894400,8094240,5341000,5324500,8094240,5471200,5455000,8116416,5092900,5078100,8094240
+451611,Raipur Jain power station,coal,21.3119,81.6131,65,367130,329120,569400,393810,353030,569400,427480,383220,569400,437480,392170,570960,407170,364970,569400
+451613,Siltara SKS power station,"coal, other_fossil",21.3914,81.6464,85,344710,310150,744600,369520,332460,744600,413260,373020,744600,429100,387900,746640,400440,362120,744600
+451683,Kudgi Super Thermal Power Project,"coal, gas, other_fossil",16.4995,75.8346,2435,6356770,7210590,21330600,10046100,11382700,21330600,10617800,12029800,21330600,10775500,12211400,21389040,9111800,10324700,21330600
+451704,Ballarpur Bilt Power power station,coal,19.8605,79.3394,67.5,380940,341780,591300,408640,366630,591300,443550,397960,591300,453940,407250,592920,422480,379040,591300
+451743,Vadinar P1 power station,"coal, gas, oil",22.3243,69.7377,599.5,1847600,2114100,5251620,1904400,2094800,5251620,2110700,2334100,5251620,2196700,2451700,5266008,2025900,2236800,5251620
+451815,Kashipur (Gama) power station,"gas, other_fossil",29.1417,78.9635,214,225397,558179,1874640,1222,3027,1874640,75061,185885,1874640,144680,358242,1879776,65013,160991,1874640
+451816,Manesar Captive power plant,gas,28.367,76.8952,117.5,133275,300570,1029300,102230,230560,1029300,116374,262490,1029300,129479,292030,1032120,109073,246000,1029300
+451850,Nagai Nagapattinam Power Project,coal,10.8241,79.7538,150,785010,759520,1314000,842060,814710,1314000,914040,884350,1314000,935410,905020,1317600,870590,842320,1314000
+451873,Kashipur Sravanthi power station,"gas, other_fossil",29.1547,78.974,450,305220,768680,3942000,111015,279581,3942000,87261,219760,3942000,287700,724577,3952800,128967,324828,3942000
+451937,Raipur Neco power station,coal,21.344,81.6726,59,343070,298740,516840,368000,320440,516840,399440,347830,516840,408780,355960,518256,380470,331320,516840
+451940,Rawan Cement power station,"coal, oil",24.7649,74.6096,42,172580,154930,367920,185000,166100,367920,205980,186140,367920,213430,193420,368928,199090,180540,367920
+452077,Dahej OPAL Captive power plant,"gas, other_fossil",21.6934,72.6243,210,175760,398950,1839600,136615,310130,1839600,168000,381310,1839600,191620,434980,1844640,164980,374510,1839600
+452142,BCPL Captive power plant,"gas, other_fossil",27.371,94.8808,86.5,84246,190180,757740,65034,146790,757740,76853,173490,757740,86576,195430,759816,73736,166450,757740
+452210,Katghora power station,"coal, other_fossil",22.4872,82.6266,43,1100,938,376680,1179,1005,376680,1338,1150,376680,1400,1207,377712,1308,1128,376680
+452253,Manikgarh Cement power station,coal,19.7212,79.1746,75,427480,379720,657000,458540,407350,657000,497720,442180,657000,509360,452520,658800,474070,421140,657000
+452311,Balaji Cement power station,"coal, oil",16.8705,80.022,53,202240,181790,464280,216780,194840,464280,243040,220230,464280,252670,229840,465552,235840,214660,464280
+452316,JSW Tarapur power station,coal,19.7945,72.7405,37.5,212000,189870,328500,227410,203690,328500,246850,221080,328500,252620,226250,329400,235090,210580,328500
+452394,Vizag Simhadri power station,"coal, other_fossil",17.6369,83.1931,80,288100,260800,700800,308740,279450,700800,349720,317900,700800,365300,332750,702720,341280,311000,700800
+452536,Lakwa Replacement power station,gas,26.9852,94.9298,69.8,337890,517820,611448,321620,492880,611448,319030,488920,611448,299460,458940,613123,314930,482650,611448
+452613,Lokmangal Sugar Ethanol power station,biomass,17.4474,75.7161,31.5,0,97687,275940,0,107347,275940,0,102376,275940,0,105677,276696,0,118392,275940
+452715,Yelahanka Raichur power station,"gas, other_fossil",13.1176,77.5819,370,2390,6488,3241200,1868,5069,3241200,2363,6414,3241200,2719,7380,3250080,204596,555311,3241200
+452812,Hazira power station (Reliance),"coal, gas",21.1592,72.6871,682.2,2365400,2647100,5976072,2399800,2587600,5976072,2623200,2842200,5976072,2719700,2972800,5992445,2492500,2696000,5976072
+452896,Matix Fertilisers Captive power plant,"gas, other_fossil",23.4448,87.4915,84,62950,145760,735840,49171,113849,735840,62088,143760,735840,71395,165290,737856,61885,143290,735840
+453065,GACL-NALCO Dahej Caustic captive power station,"coal, oil",21.7102,72.6904,133,0,0,0,382710,353840,595680,831410,768750,1165080,851480,787460,1168272,792590,733010,1165080
+453066,Rengali Bhushan power station,"coal, other_fossil",21.7705,84.019,541,2744800,2662400,4739160,2944000,2855600,4739160,3203400,3107600,4739160,3282400,3184300,4752144,3055500,2964100,4739160
+714506,Chandrapura power station,coal,23.7413,86.1202,860,4736100,4561000,7533600,5002100,4817100,7533600,4730400,4555300,7533600,4809100,4631200,7554240,3913800,3768700,7533600
+714936,Ambuja Cements Limited power station,"coal, oil",21.6701,82.0834,67,361480,320000,586920,387710,343240,586920,422560,374510,586920,433330,384260,588528,403450,357780,586920
+715312,Parli Thermal Power Station,coal,18.9076,76.543,750,3219050,3154400,6570000,4076000,3994100,6570000,4010600,3930300,6570000,3988900,3909200,6588000,3056205,2994929,6570000
+715475,Neyveli Thermal Power Station I & II,coal,11.5573,79.4415,2390,14049800,12103000,20936400,15070000,12979900,20936400,16359000,14090800,20936400,16738000,14423000,20993760,15580000,13419500,20936400
+717596,Butibori Power Project,coal,20.9286,78.9333,600,20367,20673,5256000,21847,22175,5256000,23715,24071,5256000,24268,24635,5270400,1672374,1697812,5256000
+718231,Simhapuri Thamminapatnam power station,coal,14.2046,80.0866,600,21554,20673,5256000,23123,22175,5256000,2386660,2289040,5256000,3506100,3362520,5270400,2990600,2868100,5256000
+718368,Adani Raigarh Thermal Power Plant,coal,21.7485,83.2764,600,2575100,2673600,5256000,2633400,2734200,5256000,2855500,2964800,5256000,3017000,3132100,5270400,2803300,2910600,5256000
+718583,Salora power station,coal,22.49,82.6062,135,4993,4652,1182600,5356,4989,1182600,5814,5416,1182600,5949,5543,1185840,5537,5159,1182600
+718730,JSW Ispat Raigarh power station,coal,21.9864,83.2303,151,766820,764600,1322760,822520,820130,1322760,892840,890260,1322760,913700,911060,1326384,850390,847910,1322760
+719930,Gola power station,coal,23.4836,85.6575,63,404440,319000,551880,433840,342170,551880,470910,371420,551880,481920,380120,553392,448530,353760,551880
+719939,Godavari Combined Cycle power plant,"gas, other_fossil",17.0587,82.3097,208,99085,219274,1822080,1353,2994,1822080,1686,3730,1822080,1930,4271,1827072,1667,3690,1822080
+1753085,NTPC Seoni power station,coal,22.7355,79.9123,600,4719400,5010100,5256000,4806300,5102100,5256000,4192600,4450900,5256000,3008582,3193954,5270400,3667000,3892900,5256000
+4401974,Dhampur power station,biomass,29.2895,78.5156,105.5,0,327160,924180,0,359530,924180,0,342880,924180,0,353920,926712,0,396490,924180
+4402647,Brahmapuram Diesel power station,oil,9.9974,76.3732,64,107,124,560640,110,129,560640,323,378,560640,435,508,562176,422,494,560640
+4404100,Jawaharpur Thermal Project,coal,27.4966,78.8236,1320,0,0,0,0,0,0,0,0,0,1770613,1943200,11594880,2365646,2596054,11563200
+4404338,GMR Energy Limited Combined Cycle power plant,gas,16.9501,82.2702,0,2436,5725,1927200,1868,4392,1927200,2127,4999,1927200,0,0,0,0,0,0
+4404431,Asmoli power station,biomass,28.706,78.5446,51,0,158150,446760,0,173790,446760,0,165750,446760,0,171110,447984,0,191660,446760
+4404521,Sakthi Mill power station,biomass,9.8257,78.3645,40,0,124037,350400,0,136294,350400,0,130012,350400,0,134179,351360,0,150310,350400
+4404869,Pravara Nagar Mill power station,biomass,19.5713,74.5016,47,0,145760,411720,0,160170,411720,0,152730,411720,0,157670,412848,0,176640,411720
+4405122,Daurala Sugar Works power station,"biomass, oil",29.1217,77.7029,52,1575,141338,455520,1629,155180,455520,4781,151650,455520,6426,158220,456768,6247,176180,455520
+4405666,Paradip Refinery Captive power station,gas,20.2563,86.5918,366,552040,936220,3206160,423470,718210,3206160,482090,817580,3206160,536370,909640,3214944,451830,766290,3206160
+4406307,Gularia Mill power station,biomass,28.2311,80.6334,20,0,62022,175200,0,68156,175200,0,65000,175200,0,67098,175680,0,75161,175200
+4406831,Warana Sugar power station,biomass,16.8622,74.1984,44,0,136443,385440,0,149930,385440,0,143000,385440,0,147630,386496,0,165380,385440
+4406836,Panchganga power station,biomass,16.7668,74.1356,30,0,93035,262800,0,102231,262800,0,97502,262800,0,100645,263520,0,112755,262800
+4407211,Dcm Hariawan Sugar power station,biomass,27.5305,80.1542,52.9,0,164060,463404,0,180260,463404,0,171940,463404,0,177470,464674,0,198830,463404
+4407212,Shri Sai Priya Sugars power station,biomass,16.5741,75.2085,65,0,201570,569400,0,221500,569400,0,211250,569400,0,218050,570960,0,244270,569400
+4407215,Aland Sugar power station,biomass,17.4622,76.5651,34,0,105439,297840,0,115853,297840,0,110505,297840,0,114068,298656,0,127773,297840
+4407217,Jay Mahesh power station,biomass,19.147,76.2689,49,0,151950,429240,0,166970,429240,0,159240,429240,0,164390,430416,0,184140,429240
+4407441,Seksaria Biswan power station,biomass,27.484,80.996,32,0,99236,280320,0,109049,280320,0,104001,280320,0,107353,281088,0,120258,280320
+4409256,ARS Metals Gummidipoondi captive power station,coal,13.4239,80.0661,60,346680,303800,525600,371880,325880,525600,403670,353740,525600,413100,362010,527040,384480,336920,525600
+4409503,Mellacheruvu Cement power station,coal,16.8097,79.9151,60,328360,303800,525600,352200,325880,525600,382350,353740,525600,391270,362010,527040,364140,336920,525600
+25450209,Kothagudem Thermal Power Station,coal,17.6219,80.6936,1800,6469200,6864500,15768000,6645500,7051600,15768000,7088500,7521700,15768000,7704900,8175600,15811200,8708800,9240900,15768000
+25450210,Nellore power station,coal,14.4906,79.9869,30,179050,151910,262800,192030,162940,262800,208470,176860,262800,213330,181000,263520,198560,168460,262800
+25450212,Rayalaseema Thermal Power Project,coal,14.704,78.4577,1650,6691670,6637300,14454000,8917200,8834000,14454000,10246600,10153300,14454000,9520800,9427800,14493600,9050000,8971700,14454000
+25450213,Dr. Narla Tata Rao Thermal power station,coal,16.5952,80.5393,2560,11684600,11481900,15417600,11009500,10828700,15417600,11629800,11709900,22425600,13228900,13410200,22487040,14148300,14384800,22425600
+25450239,LAKWA GT,"gas, other_fossil",26.9853,94.9313,97.2,207490,448810,851472,233510,505050,851472,215350,465770,851472,181290,392129,853805,178096,385220,851472
+25450240,NAMRUP GT,"gas, other_fossil, oil",27.1858,95.376,178.4,109048,241730,1562346,88362,191760,1562346,133302,262200,1562346,160710,308380,1566626,144700,272280,1562346
+25450276,Barsingsar Thermal Power Project,coal,27.845,73.1994,250,1937300,1601750,2190000,2015650,1666560,2190000,2037600,1684680,2190000,2151800,1779260,2196000,1931200,1596660,2190000
+25450302,ROKHIA GT,gas,23.626,91.1948,71,231120,336290,621960,164691,239650,621960,215740,313940,621960,152889,222450,623664,101154,147190,621960
+25450303,MUMBAI BPCL,gas,19.016,72.8948,38.4,73772,98175,336209,56590,75315,336209,64421,85736,336209,71674,95390,337130,60379,80357,336209
+25450304,Bhilai Steel power station,coal,21.184,81.4237,500,3383200,3523600,4380000,3577600,3726200,4380000,3867100,4028000,4380000,3349700,3488800,4392000,3560600,3708700,4380000
+25450307,Barauni power station,coal,25.3914,86.0235,500,2266200,2187400,6307200,3551100,3428900,6307200,3307700,3193000,6307200,3821300,3744700,4392000,3412200,3343800,4380000
+25450309,Muzaffarpur power station,coal,26.1948,85.3033,390,2046600,1974800,3416400,2195300,2118000,3416400,2383100,2299200,3416400,2438600,2353000,3425760,2269800,2190000,3416400
+25450310,Bina Thermal Power Project,coal,24.3172,78.1336,500,2961700,2576100,4380000,3163900,2752200,4380000,3794500,3300600,4380000,3770800,3279800,4392000,3444800,2996700,4380000
+25450311,BINANI CEMENT PLANT,"coal, oil",24.8263,73.0901,75.6,439990,353950,662256,471910,379600,662256,514840,414970,662256,528200,426140,664070,491830,396860,662256
+25450312,Dahanu power station,coal,19.9535,72.7487,500,3515800,3476500,4380000,3433900,3395400,4380000,3406200,3367800,4380000,3195500,3159700,4392000,2956500,2923400,4380000
+25450349,Guru Hargobind Lehra Mohabbat Power Station,coal,30.2666,75.1661,920,1528715,1489365,8059200,3481000,3391200,8059200,4551300,4435000,8059200,4992500,4864700,8081280,5701800,5552900,8059200
+25450401,Budge Budge Generating Station,coal,22.4703,88.1399,750,5595200,5599200,6570000,5304700,5308600,6570000,5827000,5831400,6570000,5383900,5388000,6588000,5345900,5349900,6570000
+25450403,Titagarh power station,coal,22.732,88.3703,240,9512,8270,2102400,10203,8871,2102400,11076,9629,2102400,11334,9854,2108160,10549,9171,2102400
+25450474,Neyveli Zero power station,coal,11.5401,79.4159,250,1787250,1554730,2190000,1514356,1317005,2190000,1440803,1253270,2190000,1965020,1709180,2196000,1814030,1578010,2190000
+25450481,KOCHI REFINERY,"gas, oil",9.9722,76.378,180.3,187610,414420,1579428,145150,319310,1579428,173770,373060,1579428,196580,418710,1583755,168040,355450,1579428
+25450558,Mejia power station,coal,23.4639,87.1311,2340,14252700,14491000,20498400,14993900,15243000,20498400,15247000,15507000,20498400,15771000,16029000,20554560,15003000,15250000,20498400
+25450637,Deenbandhu Chhotu Ram Thermal Power Plant,coal,30.1075,77.3268,600,2497020,2534580,5256000,4176000,4239000,5256000,3479790,3532380,5256000,3460430,3512400,5270400,3500900,3553600,5256000
+25450915,Hazira (Essar) power station,"gas, other_fossil",21.1104,72.6545,515,4151,9066,4511400,3243,7082,4511400,4314,9420,4511400,4714,10294,4523760,4087,8924,4511400
+25450972,NAGDA WORKS,coal,23.4472,75.4073,105.9,615490,535960,927246,660210,574930,927246,716650,624070,927246,733410,638650,929786,682560,594370,927246
+25450983,Gandhinagar Thermal Power Station,coal,23.2497,72.6739,630,3355800,3243000,5518800,4075800,3939200,5518800,3124120,3019410,5518800,2893430,2796370,5533920,1467298,1418174,5518800
+25450984,Kutch GSECL power station,coal,23.6639,68.7841,150,734860,584270,1314000,720610,572960,1314000,706770,561900,1314000,494754,393389,1317600,440592,350322,1314000
+25450985,Sikka Thermal Power Station,coal,22.4208,69.8276,500,1458771,1459944,4380000,1217259,1218132,4380000,936346,936980,4380000,841734,842347,4392000,694324,694930,4380000
+25450986,Ukai Thermal Power Station,coal,21.2093,73.5574,1110,4930200,4889400,9723600,5852700,5808700,9723600,5200900,5160800,9723600,5611400,5581300,9750240,5743100,5707800,9723600
+25450988,Wanakbori Thermal Power Station,coal,22.8776,73.3605,2270,10954600,11355600,19885200,10531500,10886000,19885200,11509400,11915700,19885200,10564300,10975700,19939680,7882400,8199400,19885200
+25450990,Surat Lignite Power Plant,coal,21.3973,73.107,500,3299700,2728100,4380000,3511000,2902900,4380000,3664200,3029600,4380000,3860500,3191700,4392000,3837200,3172500,4380000
+25450991,Akrimota Power Project,coal,23.7725,68.6456,250,491451,406299,2190000,1022240,845210,2190000,706400,584030,2190000,217478,179781,2196000,121440,100416,2190000
+25451003,Panipat power station,coal,29.3975,76.8763,710,2381700,2327550,6219600,5064200,4943400,6219600,3759300,3668500,6219600,4579000,4470600,6236640,3417300,3336900,6219600
+25451021,Vizag Thermal Power Plant,coal,17.5636,83.1389,1040,47609,49531,9110400,3715953,3865750,9110400,5321800,5536300,9110400,4042100,4205000,9135360,4557500,4741700,9110400
+25451077,IFFCO AONLA WORKS,"gas, oil",28.2289,79.2483,126.4,241010,318270,1107264,185000,244290,1107264,211530,279140,1107264,235670,310960,1110298,198830,262270,1107264
+25451093,NAGOTHANE COMPLEX,oil,18.5576,73.1126,78.9,12067,20044,691164,12483,20736,691164,36616,60826,691164,49221,81766,693058,47851,79486,691164
+25451094,Choudwar power station,coal,20.5348,85.9079,258,1554400,1306220,2260080,1667300,1401330,2260080,1809800,1521200,2260080,1852200,1556500,2266272,1723800,1448800,2260080
+25451096,BUTIBORI PLANT,"coal, oil",20.9245,78.9506,97.5,251120,221960,854100,268890,237530,854100,316170,285270,854100,335960,305930,856440,314810,287150,854100
+25451113,P.Nallur Combined Cycle power plant,gas,11.0749,79.834,331,3294,8613,2899560,28684,75006,2899560,2954,7725,2899560,3200,8369,2907504,2696,7050,2899560
+25451149,Jojobera Power Plant,coal,22.7554,86.2491,547.5,2134000,2073900,4796100,2388900,2322000,4796100,2446000,2377100,4796100,2333100,2267100,4809240,2231800,2168900,4796100
+25451150,Tuticorin NTPL power station,coal,8.7604,78.1711,1000,5112700,4641000,8760000,5743100,5213300,8760000,6299700,5718700,8760000,5842200,5303500,8784000,5603900,5087000,8760000
+25451151,JAYPEE REWA CEMENT,"coal, oil",24.5637,81.1701,83.9,323520,283430,734964,346790,303740,734964,389060,343970,734964,404610,359290,736978,377680,335640,734964
+25451159,MUMBAI JINDAL,oil,18.5309,72.9465,25.2,5671,6402,220752,5867,6623,220752,17209,19427,220752,23134,26115,221357,22491,25388,220752
+25451167,JAYPEE BELA CEMENT,"coal, oil",24.5286,81.1698,76.1,372080,324740,666636,399010,348190,666636,438530,384110,666636,451560,396190,668462,420710,369240,666636
+25451195,Raichur Thermal Power Station,coal,16.3532,77.3422,1720,6644170,6489360,15067200,6694600,6542100,15067200,7810700,7631600,15067200,8638000,8440200,15108480,7600600,7428000,15067200
+25451210,VASAVADATTA CEMENT,coal,17.1643,77.2942,77.7,451800,393430,680652,484620,422030,680652,526050,458100,680652,538370,468800,682517,501060,436300,680652
+25451334,Hasdeo Thermal Power Station,coal,22.4125,82.6822,1340,8744800,8656100,11738400,9481600,9381100,11738400,9499200,9394000,11738400,8563800,8476400,11770560,8389600,8302200,11738400
+25451335,Sanjay Gandhi power station,coal,23.3057,81.0648,1340,7080000,7002100,11738400,8586600,8503700,11738400,8679700,8586200,11738400,8023300,7942100,11770560,7966800,7879200,11738400
+25451336,Satpura Thermal Power Station,coal,22.1081,78.1771,500,3923500,3819000,11650800,4039900,3934300,11650800,4076100,3969200,11650800,3984000,3879700,11682720,3459800,3390300,4380000
+25451337,MANALI REFINERY,"gas, oil",13.1679,80.2825,127.9,102297,211450,1120229,81516,165630,1120229,113917,212240,1120229,134747,245110,1123298,119525,213220,1120229
+25451341,Bhusawal Thermal Power Station,coal,21.0498,75.8477,1870,6669600,6795400,10599600,6137500,6250700,10599600,7584400,7719500,10599600,6804100,6923400,10628640,8300800,8680600,16381200
+25451342,Chandrapur Thermal Power Station,coal,20.0063,79.29,2920,14763400,15053800,25579200,15124900,15415000,25579200,15468100,15763500,25579200,15572200,15866700,25649280,13316400,13568000,25579200
+25451344,Koradi Thermal Power Station,coal,21.2421,79.095,2190,10389300,11268800,19184400,11417100,12363000,19184400,11981800,12974700,19184400,12915900,13990600,19236960,11856100,12850900,19184400
+25451345,Nasik MAHAGENCO Thermal Power Station,coal,19.9815,73.8921,630,1912100,1847820,5518800,2663600,2574300,5518800,2727900,2636400,5518800,2880400,2783500,5533920,2970200,2870500,5518800
+25451354,Udupi power station,coal,13.1596,74.8002,1200,1804753,1971407,10512000,933723,1020008,10512000,4378850,4783650,10512000,4912510,5366650,10540800,4809160,5253870,10512000
+25451445,Angul Smelter power station,coal,20.849,85.1902,1200,6293700,6076200,10512000,6751100,6517700,10512000,7328200,7074900,10512000,7499500,7240200,10540800,6979700,6738200,10512000
+25451451,VIJAIPUR WORKS,"gas, oil",24.4978,77.1513,76.6,144670,192260,671016,111094,147620,671016,127131,168780,671016,141700,188060,672854,119563,158640,671016
+25451477,Farakka power station,coal,24.7727,87.8937,2100,12174900,12395600,18396000,12207300,12415600,18396000,13683000,13927000,18396000,13604800,13844000,18446400,12588900,12813800,18396000
+25451479,Kahalgaon Super Thermal Power Plant,coal,25.2369,87.2656,2340,17865000,15895000,20498400,17676000,15725000,20498400,17580000,15646000,20498400,18775000,16701000,20554560,18057000,16070000,20498400
+25451481,Korba Super Thermal Power Station (NTPC),coal,22.3881,82.6858,2600,21146000,21408000,22776000,20357000,20599000,22776000,20425000,20678000,22776000,19865000,20106000,22838400,19912000,20161000,22776000
+25451483,Ramagundam power station,coal,18.7565,79.4601,4200,17288000,17526000,22776000,15672000,15875000,22776000,17677000,18004000,24542400,23765000,25046000,36892800,22297000,23589000,36792000
+25451484,BALCO Korba Phase 1 power station,coal,22.3951,82.6769,270,1474100,1367020,2365200,1581500,1466500,2365200,1716800,1591900,2365200,1756600,1629200,2371680,1635000,1516200,2365200
+25451486,Singrauli Super Thermal Power Station,coal,24.1042,82.7064,2000,14650800,14556600,17520000,15795000,15709000,17520000,15203400,15104000,17520000,15749000,15662000,17568000,14410400,14319100,17520000
+25451487,Talcher power station,coal,20.9111,85.2072,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+25451488,Feroze Gandhi Unchahar Power Station,coal,25.914,81.3239,1550,8257900,8140700,13578000,8539000,8414300,13578000,9100700,8967900,13578000,9358400,9221100,13615200,9564700,9430400,13578000
+25451489,Vindhyachal power station,coal,24.0983,82.6719,4760,35265000,35649000,41697600,36541000,36951000,41697600,36519000,36932000,41697600,36246000,36652000,41811840,33388000,33763000,41697600
+25451490,THANE PLANT,oil,19.0875,73.0258,22.5,6554,5716,197100,6780,5913,197100,19888,17345,197100,26736,23316,197640,25990,22668,197100
+25451500,Paloncha power station,coal,17.5735,80.6649,244,1309500,1235580,2137440,1404560,1325180,2137440,1524600,1438800,2137440,1560300,1472100,2143296,1452100,1370230,2137440
+25451601,MUMBAI ONGC,gas,18.9988,72.8997,75,82208,191870,657000,63065,147170,657000,71790,167540,657000,79874,186390,658800,67286,157030,657000
+25451602,URAN ONGC,gas,18.8681,72.9293,62.6,74008,160120,548376,56773,122847,548376,64631,139853,548376,71907,155590,549878,60575,131067,548376
+25451620,Ib Valley Thermal Power Station,coal,21.6898,83.8602,1740,9046800,9817400,15242400,10626600,11552700,15242400,10841700,11791700,15242400,11547100,12566600,15284160,11382400,12382100,15242400
+25451756,Ropar power station,coal,31.0418,76.5845,840,1182955,1143259,7358400,3337230,3225040,7358400,3952300,3819700,7358400,4680400,4523400,7378560,4538000,4385800,7358400
+25451762,Kota power station,coal,25.171,75.817,1240,6749600,6582100,10862400,8061700,7859600,10862400,8539500,8329400,10862400,8999400,8777500,10892160,7805100,7612200,10862400
+25451764,Suratgarh Super Thermal Power Station,coal,29.1754,74.0199,2820,7013700,7351000,24703200,10608000,11082800,24703200,12782300,13469100,24703200,13353200,13988400,24770880,12547200,13274800,24703200
+25451890,PATALGANGA,gas,18.8834,73.1814,66,77783,168820,578160,59669,129523,578160,67928,147410,578160,75574,164030,579744,63665,138186,578160
+25451914,Renusagar power station,coal,24.1811,82.7913,725.7,4014300,3674500,6357132,4306100,3941600,6357132,4674000,4278300,6357132,4783200,4378400,6374549,4452000,4075100,6357132
+25452060,PUNE MILL,coal,18.2417,74.7531,30,168490,151910,262800,180740,162940,262800,196190,176860,262800,200780,181000,263520,186860,168460,262800
+25452143,SEPC Tuticorin power station,coal,8.7553,78.158,525,85679,91204,4599000,877786,934313,4599000,2097343,2232135,4599000,2841620,3024230,4611600,2756987,2934367,4599000
+25452245,BASIN BRIDGE GT,gas,13.0985,80.2697,124,2348,3227,1086240,2345,3223,1086240,2051,2818,1086240,2292,3150,1089216,1922,2641,1086240
+25452246,Mettur Thermal Power Station,coal,11.7692,77.8102,1440,6963800,7016400,12614400,8088600,8148300,12614400,8820500,8889500,12614400,8130000,8180900,12648960,7064100,7145300,12614400
+25452247,North Chennai Thermal Power Station,coal,13.253,80.3278,1830,7494900,7553000,16030800,8114400,8198700,16030800,9450800,9540900,16030800,9441100,9538400,16074720,7541500,7620600,16030800
+25452248,Tuticorin Thermal Power Station,coal,8.7625,78.176,1050,4808500,4647200,9198000,5370800,5190600,9198000,6693600,6468900,9198000,6605700,6384200,9223200,4212100,4070800,9198000
+25452419,Anpara power station,coal,24.2031,82.7883,3830,23964000,24472000,33550800,27158000,27712000,33550800,24557000,25087000,33550800,25766000,26307000,33642720,24147000,24644000,33550800
+25452421,Obra Thermal Power Station,coal,24.4446,82.9803,2320,4889500,4688900,9583440,5635600,5425000,8760000,5197900,5003600,8760000,7493000,7863500,14581440,10188000,11051600,20323200
+25452422,Parichha power station,coal,25.5136,78.7579,920,3786792,3674552,9986400,5297500,5140400,9986400,5226100,5109800,8059200,5377800,5258100,8081280,5111700,4997900,8059200
+25452423,Tanda power station,coal,26.5892,82.6004,1760,7410300,7918400,15417600,8919800,9525500,15417600,10119800,10825800,15417600,9699000,10377900,15459840,9096200,9745400,15417600
+25452485,Bakreswar Thermal Power Station,coal,23.8292,87.451,1050,8381200,8269300,9198000,8553000,8438700,9198000,8303500,8192500,9198000,8646400,8531200,9223200,8435300,8322700,9198000
+25452486,Bandel Thermal Power Station,coal,22.9957,88.4038,270,1874500,1754400,2890800,1805600,1705790,2365200,1944900,1839600,2365200,2133950,2014430,2371680,2143200,2026700,2365200
+25452487,Durgapur Projects Limited power station,coal,23.5211,87.3023,550,2875300,2837100,4818000,2623100,2587700,4818000,2357890,2327040,4818000,3610700,3563900,4831200,3661500,3614600,4818000
+25452488,Kolaghat Thermal Power Station,coal,22.4166,87.871,840,3919700,3788100,11037600,4964500,4797900,7358400,5459700,5276400,7358400,5896900,5699200,7378560,5647200,5457700,7358400
+25452489,Santaldih Thermal Power Station,coal,23.6013,86.4666,500,4216200,4131600,4380000,3808000,3731700,4380000,4183000,4098900,4380000,4040400,3959600,4392000,4275800,4190100,4380000
+25452613,Maithon Right Bank Thermal Power Station,coal,23.8209,86.76,1050,7254800,7647500,9198000,7233700,7625300,9198000,7182800,7571600,9198000,7122300,7507600,9223200,6536100,6889600,9198000
+25452614,Goindwal Sahib Thermal Power Plant,coal,31.3841,75.1465,540,1723779,1735579,4730400,1879500,1892400,4730400,2525700,2543200,4730400,3172900,3194700,4743360,2507900,2525000,4730400
+25452634,Bhilai Steel power station,coal,21.1789,81.3952,89,502620,450650,779640,539150,483390,779640,585230,524710,779640,598920,536980,781776,557390,499770,779640
+25452657,Wardha Works power station,coal,20.7093,78.6282,80,453000,405080,700800,485910,434510,700800,527460,471660,700800,539790,482680,702720,502370,449240,700800
+25452658,Paradip Oswal power station,coal,20.3124,86.6596,55,305900,278500,481800,328130,298720,481800,356180,324270,481800,364530,331840,483120,339270,308840,481800
+25452724,Simhadri power station,coal,17.591,83.0917,2000,11007500,11372500,17520000,12273700,12679900,17520000,11340900,11718500,17520000,11707300,12094600,17568000,11175700,11546400,17520000
+25452726,DUGGAVATHI MILL,biomass,14.6284,75.8448,22,0,68225,192720,0,74969,192720,0,71503,192720,0,73808,193248,0,82680,192720
+25452747,Tenughat power station,coal,23.7277,85.7652,420,1736600,1678400,3679200,2725700,2634500,3679200,2368400,2289200,3679200,2453500,2371500,3689280,2106100,2035300,3679200
+25452760,JAMNAGAR COMPLEX,"coal, gas",22.3452,69.8596,258.6,685440,895990,2265336,676100,832150,2265336,741780,920430,2265336,774200,974830,2271542,703930,871050,2265336
+25452761,Gujarat Refinery captive power plant,gas,22.3704,73.12,234.3,308410,599440,2052818,236610,459860,2052818,269330,523490,2052818,299660,582430,2058443,252420,490640,2052818
+25452762,GADEPAN WORKS,"gas, oil",25.1521,76.182,36.6,67268,89936,320616,51699,69100,320616,59525,79419,320616,66479,88647,321494,56192,74892,320616
+25452763,GANDHAR PETROCHEM,"gas, other_fossil",21.6825,72.5746,154.5,147620,316890,1353420,114330,245410,1353420,137606,295400,1353420,155950,334720,1357128,133509,286540,1353420
+25452773,Rosa Thermal Power Plant,coal,27.8194,79.9372,1200,5978700,5941300,10512000,7295600,7249500,10512000,7330300,7284200,10512000,7570800,7523100,10540800,7030400,6985900,10512000
+25452818,WADI CEMENT PLANT,coal,17.0552,76.9775,75,421230,379720,657000,451830,407350,657000,490460,442180,657000,501910,452520,658800,467160,421140,657000
+25452819,KYMORE,coal,24.0529,80.6144,50,280820,253190,438000,301220,271570,438000,326980,294790,438000,334610,301670,439200,311430,280780,438000
+25452830,METTUR MALCO,coal,11.8127,77.8273,100,561640,506340,876000,602450,543130,876000,653950,589550,876000,669220,603340,878400,622850,561530,876000
+25452831,DOLVI ISPAT,"gas, oil",18.6858,73.0437,74.1,121313,160540,649116,93816,123991,649116,112060,147080,649116,126677,165920,650894,108215,141457,649116
+25452912,KARAIKAL,"gas, other_fossil",10.9325,79.8216,32.5,108737,235850,284700,109317,237090,284700,110514,239710,284700,98792,214270,285480,81908,177655,284700
+25452937,Sipat power station,coal,22.1317,82.2904,2980,20139000,22110000,26104800,18523000,20312000,26104800,19912000,21862000,26104800,20975000,23025000,26176320,19567000,21496000,26104800
+25452938,Barh I & II power stations,coal,25.4865,85.7452,3300,6985200,7847800,17344800,11548300,12975900,17344800,12095000,13589400,23126400,14708000,16522000,23189760,14793700,16624000,28908000
+25452955,HWP Manuguru power station,coal,17.8783,80.8486,90,509630,455700,788400,546660,488810,788400,593410,530600,788400,607270,543020,790560,565170,505390,788400
+25452956,BHADRAVATI MILL,coal,13.8274,75.7131,41,230280,207600,359160,246990,222690,359160,268120,241730,359160,274380,247360,360144,255370,230230,359160
+25452974,KRIBHCO HAZIRA,"coal, gas",21.1663,72.7052,102,249590,336080,893520,244770,304220,893520,268740,337710,893520,280880,359960,895968,254960,319200,893520
+25452975,Hirakud Smelter power station,coal,21.5297,83.9046,367.5,1949600,1860700,3219300,2091200,1996100,3219300,2270000,2166600,3219300,2323100,2217500,3228120,2162100,2063500,3219300
+25452978,BELGAUM UGAR,"biomass, oil",16.6505,74.8209,32.4,360,95921,283824,372,105377,283824,1093,101336,283824,1469,104988,284602,1428,117364,283824
+25452986,Madhekar power station,gas,18.6995,72.8732,80,115959,204630,700800,88958,156980,700800,101269,178710,700800,112668,198840,702720,94915,167480,700800
+25452995,JAYKAYPURAM PLANT,"coal, other_fossil",24.6963,73.0017,66,306330,276470,578160,328480,296470,578160,362390,327610,578160,373830,338250,579744,348430,315320,578160
+25453039,KOLLEGAL SUGAR,biomass,12.1056,76.7606,16,0,49619,140160,0,54522,140160,0,52000,140160,0,53678,140544,0,60132,140160
+25453040,BARAMURA,gas,23.807,91.565,42,149475,217128,367920,219660,319110,367920,124825,181320,367920,25957,37712,368928,463,673,367920
+25453047,Tamnar power station,coal,22.0987,83.4513,3400,13718900,14231100,29784000,16354000,17031000,29784000,23781000,24781000,29784000,24736000,25818000,29865600,24765000,25833000,29784000
+25453071,DIGHE WORKS,oil,19.1896,73.004,22,4951,5589,192720,5122,5782,192720,15025,16961,192720,20198,22799,193248,19634,22163,192720
+25453072,DNYANESHWAR MILL,biomass,19.4496,75.0382,14.5,0,44842,126670,0,49276,126670,0,46996,126670,0,48513,127017,0,54345,126670
+25453073,TROMBAY WORKS,gas,19.0366,72.8892,68,91393,173950,595680,70111,133430,595680,79814,151910,595680,88800,169000,597312,74807,142370,595680
+25453084,Sagardighi Thermal Power Station,coal,24.3688,88.104,1600,11036200,11447600,14016000,11984200,12433800,14016000,11092500,11505200,14016000,12609500,13079000,14054400,11493900,11918500,14016000
+25453108,HAPURI MILL,biomass,16.6038,74.4045,25.5,0,79077,223380,0,86898,223380,0,82878,223380,0,85547,223992,0,95835,223380
+25453109,SANGLI VASANTDADA,biomass,16.881,74.5898,12.5,0,38764,109500,0,42596,109500,0,40626,109500,0,41934,109800,0,46977,109500
+25453120,Bellary Thermal Power Station,coal,15.1932,76.7195,1700,6356300,6875900,14892000,5966100,6447200,14892000,7519300,8130300,14892000,7656100,8274000,14932800,7321100,7890400,14892000
+25453274,Durgapur Steel City Andal power station,coal,23.58,87.2043,1000,5812400,6227800,8760000,6362600,6817400,8760000,6964500,7462200,8760000,6278500,6726900,8784000,5834900,6251800,8760000
+25453275,Koderma Thermal Power Station,coal,24.3915,85.5619,1000,6627500,6966400,8760000,6879000,7230900,8760000,6682300,7024200,8760000,7053300,7413800,8784000,6191900,6508900,8760000
+25453301,AWARPUR CEMENT PLANT,"coal, other_fossil",19.7881,79.1518,59,261660,236210,516840,280550,253270,516840,310840,281230,516840,321320,291010,518256,299600,271410,516840
+25453302,ADITYA CEMENT WORKS,"coal, oil, other_fossil",24.7663,74.609,120,555640,501810,1051200,595820,538060,1051200,656780,594740,1051200,677220,614070,1054080,631190,572460,1051200
+25453303,CHANDA CEMENT WORKS,coal,19.9213,79.1133,40,232580,202540,350400,249500,217250,350400,270830,235830,350400,277140,241340,351360,257930,224580,350400
+25453304,BHANDARA STEEL MILL,coal,21.232,79.6311,15,87219,75952,131400,93557,81471,131400,101557,88435,131400,103931,90502,131760,96727,84232,131400
+25453305,Dandeli Mill,"biomass, oil",15.253,74.6297,17.3,1575,33721,151548,1629,36939,151548,4781,38872,151548,6426,41810,151963,6247,45759,151548
+25453306,KUNDARGI MILL,biomass,16.2651,75.5302,16.5,0,51168,144540,0,56228,144540,0,53627,144540,0,55355,144936,0,62008,144540
+25453307,ADITYAPUR WORKS,"coal, gas",22.8034,86.0913,103.3,568090,514780,904908,607400,549610,904908,659590,596940,904908,675520,611550,907387,628130,568440,904908
+25453309,Giral power station,coal,26.0457,71.2541,250,10419,8614,2190000,11176,9240,2190000,12131,10030,2190000,12416,10265,2196000,11554,9553,2190000
+25453310,DURG SPONGE IRON,other_fossil,21.1878,81.2099,12.8,3252,3252,112128,3364,3364,112128,9868,9868,112128,13264,13264,112435,12895,12895,112128
+25453313,MARATHA CEMENT PLANT,coal,19.703,79.2206,45,266480,227870,394200,285850,244400,394200,310280,265310,394200,317550,271520,395280,295540,252690,394200
+25453315,SAMEERWADI MILL,biomass,16.3918,75.0411,24,0,74427,210240,0,81788,210240,0,78000,210240,0,80517,210816,0,90196,210240
+25453317,SATNA CEMENT PLANT,"coal, oil, other_fossil",24.5977,80.8568,79.5,289430,253450,696420,310180,271570,696420,350870,309840,696420,366280,324740,698328,342150,303560,696420
+25453332,RAJASHREE CEMENT,"coal, other_fossil",17.1427,77.1749,79.2,401020,349550,693792,430060,374860,693792,472020,412090,693792,485700,424370,695693,452490,395400,693792
+25453333,MAHUL REFINERY,oil,19.0162,72.8963,23.5,3704,5970,205860,3832,6176,205860,11241,18117,205860,15112,24353,206424,14689,23675,205860
+25453335,Sugen Combined Cycle power plant,gas,21.3404,72.989,1532,2610860,7098600,13420320,603271,1635890,13420320,1606620,4367050,13420320,1806524,4907440,13457088,1127999,3061860,13420320
+25453336,DGEN Mega Combined Cycle power plant,gas,21.7057,72.6127,1200,23132,64095,10512000,11934,33068,10512000,208349,577286,10512000,755317,2093152,10540800,414544,1148717,10512000
+25453344,NAGDA GRASIM,coal,23.4469,75.408,81.5,457720,412660,713940,491010,442660,713940,532970,480500,713940,545420,491740,715896,507610,457660,713940
+25453370,MANDIDEEP GRAPHITE,coal,23.0985,77.5299,45,252730,227870,394200,271090,244400,394200,294270,265310,394200,301140,271520,395280,280290,252690,394200
+25453405,Korba Power Thermal Power Plant (Adani),coal,22.2454,82.7246,600,4011800,3986500,5256000,3447100,3425200,5256000,3728700,3705200,5256000,4189400,4163000,5270400,4510300,4482100,5256000
+25453433,Kakatiya Thermal Power Project,coal,18.3832,79.8272,1100,6808100,7103400,9636000,7135100,7447200,9636000,7849600,8191200,9636000,6274100,6547200,9662400,6993900,7299200,9636000
+25453453,Mundra Thermal Power Project (Adani),coal,22.8235,69.5535,4620,14761600,15656900,40471200,8934200,9494200,40471200,16747300,17998500,40471200,26444000,28225000,40582080,24274000,25983000,40471200
+25453517,Nabinagar Thermal Power Project,coal,24.7051,84.0887,1000,5436000,5439600,8760000,7056000,7061100,8760000,6742100,6747000,8760000,7029700,7034800,8784000,6566200,6570900,8760000
+25453526,MAIHAR CEMENT PLANT,coal,24.2021,80.7997,31.4,176340,159000,275064,189170,170560,275064,205330,185120,275064,210130,189460,275818,195580,176320,275064
+25453527,CHANDRAPUR MANIKGHAR,coal,19.7218,79.1757,10,58148,50634,87600,62374,54313,87600,67704,58955,87600,69286,60334,87840,64486,56153,87600
+25453565,Shree Singaji Thermal Power Project,coal,22.0991,76.5317,2520,7791200,8384100,22075200,11713800,12632500,22075200,13278500,14322400,22075200,13990400,15097400,22135680,12983300,14019000,22075200
+25453568,DAVANGERE MILL,biomass,14.3277,75.8808,24,0,74427,210240,0,81788,210240,0,78000,210240,0,80517,210816,0,90196,210240
+25453572,SONAI MILL,biomass,19.3804,74.8397,16,0,49619,140160,0,54522,140160,0,52000,140160,0,53678,140544,0,60132,140160
+25453582,Mahan Super Thermal Power Project,coal,24.0087,82.417,1200,2802840,2975580,10512000,3527400,3744800,10512000,5873600,6235100,10512000,7232400,7677900,10540800,7889700,8375500,10512000
+25453594,Chhabra Thermal Power Station,coal,24.6274,77.0376,2320,10266900,10774100,20323200,12346300,13036600,20323200,11964400,12565800,20323200,14099200,14792300,20378880,12515100,13116000,20323200
+25453600,HIRIYUR BIOMASS,biomass,13.9808,76.6279,25,0,77529,219000,0,85194,219000,0,81249,219000,0,83873,219600,0,93952,219000
+25453630,Arasmeta Cement Plant power station,coal,21.9622,82.3543,86,552420,435450,753360,592570,467100,753360,643240,507030,753360,658260,518890,755424,612640,482920,753360
+25453636,Bongaigaon power station,coal,26.4444,90.3672,750,3012100,2951900,6570000,3421800,3353300,6570000,3544000,3473100,6570000,3539700,3468900,6588000,3300700,3234700,6570000
+25453645,BHANDARA VARAM,biomass,21.0813,79.7708,10,0,31013,87600,0,34076,87600,0,32501,87600,0,33548,87840,0,37582,87600
+25453657,Sitapuram Cement power station,coal,16.8301,80.0408,43,252010,217730,376680,270350,233540,376680,293440,253520,376680,300300,259440,377712,279470,241470,376680
+25453665,MORDI PLANT,coal,23.5496,74.4072,46,267470,232910,402960,286920,249850,402960,311430,271200,402960,318720,277520,404064,296620,258300,402960
+25453681,Jharsuguda Sterlite power station,coal,21.8157,84.042,2400,6173000,6680900,21024000,3189160,3451510,21024000,3644800,3944700,21024000,3757400,4066400,21081600,2921610,3161850,21024000
+25453691,Sasan Ultra Mega Power Project,coal,23.9775,82.6265,3960,29247000,32420000,34689600,27978000,31014000,34689600,27993000,31031000,34689600,29136000,32298000,34784640,26976000,29905000,34689600
+25453692,Tata Mundra Ultra Mega Power Project,coal,22.8158,69.5281,4000,12118200,13532500,35040000,11911400,13302500,35040000,13986640,15617860,35040000,20238530,22600500,35136000,11645930,13005420,35040000
+25453698,HALDIA POWER,other_fossil,22.0542,88.1219,120,30485,30485,1051200,31535,31535,1051200,92508,92508,1051200,124349,124349,1054080,120902,120902,1051200
+25453709,Sri Damodaram Sanjeevaiah Thermal Power Station,coal,14.3276,80.1221,2400,5210700,5759500,14016000,5765100,6372500,14016000,7880100,8710200,21024000,10062000,11120800,21081600,10810500,11948400,21024000
+25453753,Ratnagiri Power Plant,coal,17.2964,73.2131,1200,4437000,4587586,10512000,525790,543723,10512000,2409880,2491730,10512000,2548430,2634910,10540800,2252600,2329080,10512000
+25453754,Rajiv Gandhi Thermal Power Project,coal,29.347,75.8575,1200,2144662,2276880,10512000,5648600,5996400,10512000,4690300,4979100,10512000,5057400,5368900,10540800,3919652,4161263,10512000
+25453772,Haldia Energy power station,coal,22.1059,88.1773,600,4273000,4337200,5256000,4114500,4176600,5256000,4259100,4323200,5256000,4584500,4653500,5270400,4919200,4993400,5256000
+25453799,Talcher Kaniha Super Thermal Power Station,coal,21.0971,85.075,3000,20694000,21281000,26280000,22515000,23152000,26280000,22108000,22732000,26280000,21139000,21736000,26352000,20247000,20822000,26280000
+25453817,Kamalanga power station,coal,20.8706,85.267,1050,7332900,7368800,9198000,6804500,6837900,9198000,7549000,7585800,9198000,7713000,7750700,9223200,7909200,7948000,9198000
+25453829,BINA REFINERY,other_fossil,24.2548,78.1535,99,32384,25150,867240,33500,26018,867240,98272,76319,867240,132101,102596,869616,128435,99736,867240
+25453853,JSW Barmer Jalipa Kapurdi power station,coal,25.8949,71.3256,1080,8495900,7065200,9460800,8571000,7127500,9460800,8476000,7048600,9460800,8349800,6943900,9486720,7838100,6518200,9460800
+25453858,Indira Gandhi Super Thermal Power Project,coal,28.4851,76.3732,1500,6728500,6918600,13140000,8143000,8373000,13140000,7954300,8179600,13140000,8589600,8832800,13176000,7352400,7560200,13140000
+25453860,VS Lignite Plant,coal,27.8567,72.8577,135,821990,683580,1182600,881700,733240,1182600,957080,795910,1182600,979470,814530,1185840,911590,758060,1182600
+25453861,SVPL power station,coal,22.292,82.5254,63,2070,1633,551880,2220,1751,551880,296358,233741,551880,488870,385590,553392,456019,359663,551880
+25453902,Rajpura Thermal Power Project,coal,30.559,76.5776,1400,8897100,9887700,12264000,9212900,10238700,12264000,9189900,10212800,12264000,9326500,10364800,12297600,8442900,9382900,12264000
+25453903,Talwandi Sabo Power Project,coal,29.9246,75.2389,1980,7982200,8759800,17344800,10343800,11350800,17344800,10512000,11535000,17344800,9880200,10843100,17392320,9641000,10579100,17344800
+25453915,Kharagprasad power station,coal,20.8094,85.2886,94,521050,475970,823440,558890,510560,823440,606660,554190,823440,620860,567170,825696,577830,527860,823440
+25453916,Meramandali power station,coal,20.8064,85.2536,300,1517400,1519100,2628000,1627700,1629400,2628000,1766800,1768600,2628000,1808000,1810000,2635200,1682900,1684600,2628000
+25453947,Mauda power station,coal,21.1807,79.3965,2320,11468500,12345800,20323200,12547200,13508000,20323200,13842200,14900700,20323200,13419600,14452200,20378880,14099000,15188000,20323200
+25453948,Vallur Thermal Power Plant,coal,13.2371,80.3018,1500,7351300,7727500,13140000,8941500,9399100,13140000,7846300,8247700,13140000,6663900,7005000,13176000,7859000,8260900,13140000
+25453949,Raghunathpur Thermal Power Station,coal,23.6219,86.6607,1200,5433800,6076800,10512000,5035700,5631200,10512000,6231400,6968400,10512000,5549800,6206700,10540800,6184400,6916000,10512000
+25453958,KSK Mahanadi Power Project,coal,21.9603,82.4091,1800,8778500,9114100,15768000,9416300,9776600,15768000,10221100,10611900,15768000,10460200,10860100,15811200,9735100,10107600,15768000
+25453973,DCM BHARUCH,"coal, oil",21.6565,73.1366,136,644250,573190,1191360,690850,614630,1191360,760240,678820,1191360,783270,700620,1194624,729910,653090,1191360
+25454007,Nabinagar Super Thermal Power Project,coal,24.776,84.158,1980,5928100,6660500,11563200,10438400,11727600,17344800,13361900,15011000,17344800,12133700,13632200,17392320,11508400,12929700,17344800
+25454017,Salaya power plant,coal,22.3049,69.7101,1200,769554,852302,10512000,1149939,1273833,10512000,3703690,4102510,10512000,4717700,5225700,10540800,5150400,5704900,10512000
+25454020,Randia power station,coal,21.0673,86.4548,100,560970,506340,876000,601720,543130,876000,653180,589550,876000,668430,603340,878400,622100,561530,876000
+25454021,Kalisindh Thermal Power Station,coal,24.5325,76.1004,1200,6320400,6974300,10512000,5843100,6447400,10512000,6368400,7027200,10512000,6587200,7268700,10540800,6236900,6882100,10512000
+25454022,Meja Thermal Power Project,coal,25.1459,81.9401,1320,6807800,7648600,11563200,5928600,6660700,11563200,7274500,8173000,11563200,8103000,9103700,11594880,6896100,7747800,11563200
+25454050,Tiroda Thermal Power Project,coal,21.4125,79.9673,3300,18424000,20217000,28908000,20711000,22731000,28908000,19733000,21654000,28908000,19429000,21322000,28987200,19039000,20895000,28908000
+25454051,Bhadreshwar power station (OPG),coal,22.8962,69.8963,300,1812200,1519100,2628000,1943900,1629400,2628000,2110200,1768600,2628000,2159500,1810000,2635200,2009600,1684600,2628000
+25454052,Lanjigarh Refinery power station,coal,19.7111,83.4013,90,509630,455700,788400,546660,488810,788400,593410,530600,788400,607270,543020,790560,565170,505390,788400
+25454115,Bara Thermal Power Project,coal,25.1963,81.6585,1980,10484900,11779500,17344800,10880500,12224400,17344800,11141900,12517000,17344800,11316400,12714800,17392320,11375200,12781100,17344800
+25454124,Wardha Warora Power Plant,coal,20.2724,78.9789,540,2409500,2330000,4730400,2701900,2612700,4730400,3665200,3544000,4730400,4049900,3916000,4743360,4113700,3977700,4730400
+25454134,Rajpura Dariba Mine power station,coal,24.967,74.1214,160,860370,810160,1401600,922900,869030,1401600,1001780,943300,1401600,1025210,965350,1405440,954160,898460,1401600
+25454147,LAKHERI CEMENT PLANT,coal,25.6732,76.1901,25,140403,126567,219000,150610,135786,219000,163490,147400,219000,167300,150850,219600,155710,140381,219000
+25454148,Moxie Power Melamaruthur Thermal Power Plant,coal,8.9127,78.145,1200,1703940,1808860,10512000,1825522,1937993,10512000,4138060,4392680,10512000,5455000,5790800,10540800,4418700,4690700,10512000
+25454157,Chennai power station,coal,13.4374,80.0979,414,2287700,2096200,3626640,2454000,2248500,3626640,2453650,2249850,3626640,2368000,2171740,3636576,2199940,2017650,3626640
+25454160,Amravati Thermal Power Project,coal,21.0803,77.9012,1350,8957100,9018400,11826000,8802800,8862700,11826000,9587000,9652500,11826000,9169700,9232500,11858400,9682900,9749000,11826000
+25454183,Bhubaneshwar Jasper power station,coal,20.4784,85.7476,135,739160,683580,1182600,792870,733240,1182600,860660,795910,1182600,880750,814530,1185840,819720,758060,1182600
+25454185,GMR Warora Energy power station,coal,20.2797,78.9754,600,3507200,3485100,5256000,4294900,4267900,5256000,4507600,4479200,5256000,4327100,4300300,5270400,4509400,4481100,5256000
+25454186,Solapur power station,coal,17.5513,75.9832,1320,4768359,5357539,11563200,4959100,5571670,11563200,6520500,7325700,11563200,5969500,6706700,11594880,5954100,6689700,11563200
+25454202,Mahatma Gandhi power station,coal,28.4881,76.3525,1320,7146400,7842500,11563200,7075700,7764900,11563200,7643700,8388300,11563200,7136700,7831900,11594880,6728500,7383700,11563200
+25454215,Jaypee Nigrie Super Thermal Power Project,coal,24.15,81.9045,1320,8822600,8480300,11563200,8726500,8387800,11563200,9013600,8663800,11563200,9534800,9164600,11594880,10682300,10267900,11563200
+25454216,Cuddalore IL&FS power station,coal,11.5216,79.7518,1200,3572105,3902466,10512000,2223088,2428314,10512000,5054206,5521488,10512000,7031900,7682100,10540800,5433900,5936200,10512000
+25454248,MURBAD PLANT,coal,19.261,73.3638,15,87219,75952,131400,93557,81471,131400,101557,88435,131400,103931,90502,131760,96727,84232,131400
+25454251,Vadlur power station,coal,16.3016,77.3615,35,198180,177230,306600,212600,190090,306600,230750,206330,306600,236150,211170,307440,219800,196540,306600
+25454253,TADALI SPONGE IRON,"coal, other_fossil",20.0123,79.1863,25,89762,78493,219000,96189,84099,219000,109267,96145,219000,114303,100864,219600,106805,94305,219000
+25454254,Marwa power station,coal,22.0708,82.6022,1000,4385000,4552200,8760000,4568300,4742100,8760000,6358100,6599700,8760000,6903300,7165700,8784000,6258600,6496700,8760000
+25454264,Pegadapalli (Jaipur Mandal) power station,coal,18.8271,79.5703,1200,8457400,8865000,10512000,9193700,9636900,10512000,8193200,8588200,10512000,7597400,7963600,10540800,7497000,7858100,10512000
+25454267,Kawai Thermal Power Project,coal,24.778,76.7371,1320,7362200,8161300,11563200,8338900,9243900,11563200,7567100,8388700,11563200,8463400,9382100,11594880,7353400,8151400,11563200
+25454271,Raikheda power station,coal,21.448,81.8475,1370,7389200,8122000,12001200,6674200,7336400,12001200,7751400,8520200,12001200,8478100,9318800,12034080,7570800,8321900,12001200
+25454272,KOPPA SUGAR,biomass,12.702,76.9787,26,0,80631,227760,0,88602,227760,0,84502,227760,0,87227,228384,0,97713,227760
+25454273,NAGPUR MILL,biomass,20.8062,79.0548,24,0,74427,210240,0,81788,210240,0,78000,210240,0,80517,210816,0,90196,210240
+25454274,BAGALKOT ICP,biomass,16.2804,75.225,28,0,86830,245280,0,95417,245280,0,91000,245280,0,93935,245952,0,105228,245280
+25454275,NAGPUR GMT,biomass,21.0582,79.485,10,0,31013,87600,0,34076,87600,0,32501,87600,0,33548,87840,0,37582,87600
+25454276,ASHOKNAGAR MILL,biomass,19.5867,74.7061,18.5,0,57371,162060,0,63043,162060,0,60127,162060,0,62064,162504,0,69525,162060
+25454277,HINGOLI MILL,biomass,19.2829,77.1384,20.4,0,63265,178704,0,69519,178704,0,66301,178704,0,68440,179194,0,76666,178704
+25454278,KARAD MILL,biomass,17.1657,74.2459,16,0,49619,140160,0,54522,140160,0,52000,140160,0,53678,140544,0,60132,140160
+25454279,BILIYAKALAN PLANT,biomass,25.2267,74.6216,10,0,31013,87600,0,34076,87600,0,32501,87600,0,33548,87840,0,37582,87600
+25454280,RAMANAGARAM MILL,biomass,12.7145,77.4524,11,0,34113,96360,0,37486,96360,0,35749,96360,0,36904,96624,0,41339,96360
+25454281,SANGLI KRANTI,biomass,17.1354,74.4272,28.7,0,89003,251412,0,97803,251412,0,93277,251412,0,96285,252101,0,107863,251412
+25454286,Uchpinda power station,coal,21.8864,83.1208,1440,6495100,6539800,12614400,6054500,6096100,12614400,7560200,7612200,12614400,7466400,7517900,12648960,7935500,7990100,12614400
+25454344,Bela power station,coal,20.8098,79.0551,270,9437,9303,2365200,258313,254703,2365200,1762600,1737700,2365200,1898540,1871460,2371680,1928100,1900500,2365200
+25454351,Yermarus power station,coal,16.2953,77.3561,1600,4438060,4905540,14016000,4337710,4794760,14016000,5661300,6257700,14016000,4957000,5479200,14054400,5516700,6097800,14016000
+25454355,Mahan Aluminium power station,coal,24.2226,82.4544,900,4573100,4557000,7884000,4905400,4888100,7884000,5324700,5306000,7884000,5449300,5430200,7905600,5071600,5053900,7884000
+25454356,Mettur Siscol power station,coal,11.814,77.9191,60,339750,303800,525600,364440,325880,525600,395610,353740,525600,404820,362010,527040,376760,336920,525600
+25454357,Gummidipoondi Kamachi power station,coal,13.424,80.0875,70,396390,354440,613200,425160,380190,613200,461530,412700,613200,472300,422330,614880,439570,393080,613200
+25454358,BELLARY HOTHUR,other_fossil,15.1831,76.7909,10,2541,2541,87600,2628,2628,87600,7709,7709,87600,10363,10363,87840,10074,10074,87600
+25454364,BALCO Korba Phases 2 & 3 power station,coal,22.399,82.74,1740,9164800,9286600,15242400,8695100,8787200,15242400,9799100,9911200,15242400,10617500,10752400,15284160,10140800,10274900,15242400
+25454369,Lara Integrated Thermal Power Project,coal,21.7577,83.4575,1600,9268800,10490700,14016000,10224000,11572900,14016000,10104000,11436900,14016000,11057200,12515100,14054400,10913700,12353300,14016000
+25454372,Angul power station,coal,21.127,84.9806,1200,7693100,8166800,10512000,7475400,7935900,10512000,7991100,8483500,10512000,8136000,8636900,10540800,8508100,9032300,10512000
+25454373,Mahadev Prasad Super Thermal Power Plant,coal,22.8365,86.0613,540,3579800,3604100,4730400,3683600,3708700,4730400,3550300,3574200,4730400,3799800,3825900,4743360,3730000,3755300,4730400
+25454374,Nasik RattanIndia Thermal Power Project,coal,19.8667,74.0817,1350,95339,95991,11826000,102267,102966,11826000,111003,111773,11826000,113608,114392,11858400,105731,106450,11826000
+25454383,Ghugus power station,coal,19.9295,79.1332,120,5262,4135,1051200,5645,4435,1051200,6127,4814,1051200,6270,4927,1054080,5836,4586,1051200
+25454391,Lalitpur power project,coal,24.7958,78.6469,1980,7900700,8758000,17344800,9912700,10989000,17344800,10807600,11981700,17344800,11419800,12659000,17392320,10517000,11659900,17344800
+25454414,Khopoli Works power station,coal,18.7709,73.2593,60,339750,303800,525600,364440,325880,525600,395610,353740,525600,404820,362010,527040,376760,336920,525600
+25454416,Danapuram BMM power station,coal,15.1709,76.3776,235,1218780,1189940,2058600,1307330,1276300,2058600,1419100,1385610,2058600,1452300,1418000,2064240,1351520,1319560,2058600
+25454430,Dhariwal power station,coal,20.0106,79.2034,600,3983700,4043700,5256000,4151300,4213800,5256000,4207100,4270500,5256000,4607800,4677300,5270400,4382800,4448700,5256000
+25454431,Jharsuguda Ind-Barath power station,coal,21.6579,83.9195,700,17776,18028,3066000,19068,19338,3066000,20699,20991,3066000,1580733,1603050,3074400,3395300,3443600,6132000
+25454434,Utkal Smelter power station,coal,19.195,83.0299,90,509630,455700,788400,546660,488810,788400,593410,530600,788400,607270,543020,790560,565170,505390,788400
+25454441,Maqsoodpur power station,coal,28.2445,79.9974,90,249052,220339,788400,238761,211233,788400,433170,383230,788400,436040,385750,790560,364289,322274,788400
+25454442,Kundarki Ipp power station,coal,27.0788,82.0836,90,347321,307271,788400,242250,214315,788400,449850,397990,788400,398836,352849,790560,354750,313831,788400
+25454443,Utraula power station,coal,27.3454,82.3165,90,301500,266727,788400,238787,211252,788400,399160,353120,788400,425549,376508,790560,334387,295826,788400
+25454469,Angul Steel power station,coal,20.8925,84.9904,810,4154700,4101500,7095600,4456600,4399500,7095600,4837600,4775500,7095600,4950700,4887000,7115040,4607600,4548500,7095600
+25454473,Kasaipalli power station,coal,22.389,82.5549,270,1464050,1224390,2365200,1343886,1123850,2365200,2116800,1770410,2365200,1390520,1162920,2371680,1890700,1581120,2365200
+25454474,Durgapur SAIL power station,coal,23.5518,87.2485,120,447970,411030,1051200,452450,415120,1051200,478840,439360,1051200,475040,435840,1054080,450560,413370,1051200
+25454475,Rourkela Works-2 power station,coal,22.221,84.8806,370,675120,607620,1051200,733240,661000,3241200,795910,717510,3241200,814530,734280,3250080,758060,683400,3241200
+25454489,RAS CEMENT PLANT,coal,26.263,74.1878,138,797150,698740,1208880,855070,749530,1208880,928170,813600,1208880,949850,832630,1212192,884020,774900,1208880
+25454492,CHANDERIA CEMENT WORKS,"coal, other_fossil",24.9293,74.6367,50,232560,209890,438000,249370,225050,438000,275060,248660,438000,283710,256680,439200,264430,239290,438000
+25454493,MUDHOL CEMENT,coal,16.2017,75.3005,57.5,334330,291150,503700,358640,312310,503700,389310,339010,503700,398390,346940,505080,370790,322860,503700
+25454499,BANSWARA CEMENT,coal,23.6026,74.2562,20,116289,101269,175200,124746,108628,175200,135400,117906,175200,138580,120669,175680,128979,112312,175200
+25454503,Jharsuguda CPP power station,coal,21.788,84.054,1215,6232000,6152100,10643400,6684700,6599100,10643400,7256300,7163100,10643400,7426100,7330800,10672560,6911300,6822600,10643400
+25454507,Baradarha power station,coal,21.9114,83.1889,1200,8081900,8471500,10512000,7598400,7964700,10512000,8259100,8657000,10512000,8402400,8807500,10540800,8525000,8935800,10512000
+25454511,RABRIYAWAS CEMENT,"coal, other_fossil",26.2984,74.1234,29,113364,97303,254040,121493,104274,254040,136884,118186,254040,142640,123501,254736,133184,115380,254040
+25454512,NIMBAHERA JK CEMENT,"coal, oil, other_fossil",24.6428,74.6843,53.2,124138,109704,466032,132868,117349,466032,159240,143510,466032,170610,155070,467309,160110,145760,466032
+25454513,BAMANIA CEMENT,"coal, other_fossil",24.6929,74.689,35,147920,129115,306600,158540,138422,306600,176970,155130,306600,183580,161200,307440,171290,150470,306600
+25454514,MANGLAM CEMENT,coal,24.7176,75.9522,25,145360,126567,219000,155930,135786,219000,169260,147400,219000,173220,150850,219600,161220,140381,219000
+25454517,NAGPUR SPONGE IRON,coal,20.9276,79.2455,100,581480,506340,876000,623740,543130,876000,677040,589550,876000,692860,603340,878400,644860,561530,876000
+25454518,Meenakshi Energy Thermal Power Project,coal,14.2112,80.0901,1000,540673,518484,2628000,11562,11088,2628000,12550,12036,2628000,179326,171992,2635200,1309371,1312352,8760000
+25454539,GHUGUS LMEL,other_fossil,19.9306,79.12,30,7622,7622,262800,7884,7884,262800,23128,23128,262800,31091,31091,263520,30224,30224,262800
+25454548,Chakabura power station,coal,22.3937,82.5532,30,131222,100855,262800,231294,177777,262800,297140,228360,262800,262960,202110,263520,248400,190915,262800
+25454549,Ratija Power Project,coal,22.34,82.4928,100,771940,598130,876000,721793,559278,876000,872110,675730,876000,776650,601780,878400,761610,590140,876000
+25454553,Gadarwara Super Thermal Power Project,coal,22.8618,78.8661,1600,6929529,7417000,14016000,8902100,9529000,14016000,8924400,9553200,14016000,8501000,9099600,14054400,8691300,9303200,14016000
+25454554,Khargone power station,coal,22.0652,75.8519,1320,4516657,5910402,11563200,4722980,6180900,11563200,5534500,7242200,11563200,5759700,7537300,11594880,5480700,7172000,11563200
+25454564,Bander power station,coal,14.3293,80.1406,1320,6029300,6683700,11563200,6467400,7169300,11563200,7020500,7782400,11563200,7184500,7964200,11594880,6686700,7412300,11563200
+25454586,BELLAD-BAGEWADI,"biomass, oil",16.2774,74.7111,16,225,46771,140160,233,51380,140160,683,49521,140160,918,51359,140544,892,57379,140160
+25454591,Bhavnagar power station,coal,21.5832,72.2222,500,1709860,1487290,4380000,1541110,1340450,4380000,1985880,1727340,4380000,2100050,1826590,4392000,1817560,1581040,4380000
+25454620,Makavarapalem Smelter power station,coal,17.5937,82.7436,90,509630,455700,788400,546660,488810,788400,593410,530600,788400,607270,543020,790560,565170,505390,788400
+25454621,NARASINGPUR,biomass,22.9649,78.8132,10,0,31013,87600,0,34076,87600,0,32501,87600,0,33548,87840,0,37582,87600
+25454656,Anuppur Thermal Power Project (MB Power),coal,23.0664,81.7901,1260,7022700,7378000,11037600,7318900,7689300,11037600,7901400,8301100,11037600,7774200,8167600,11067840,8351500,8774300,11037600
+25454670,Muthukur Mandal power station (Painampuram),coal,14.3518,80.1451,1320,5988200,6638100,11563200,6134000,6799800,11563200,6720800,7450300,11563200,6579200,7293500,11594880,6422200,7119400,11563200
+25454677,Bhandhakhar power station,coal,22.341,82.4306,300,2196900,2229800,2628000,1510872,1533653,2628000,2050970,2081700,2628000,1966480,1996160,2635200,2052300,2083100,2628000
+25454678,Darlipali power station,coal,21.9636,83.8919,1600,6666300,7545900,14016000,9635500,10905500,14016000,10394400,11764100,14016000,10612800,12011800,14054400,10402000,11774000,14016000
+25454706,Raigarh Ind Power power station,coal,21.8718,83.4973,65,369020,329120,569400,395850,353030,569400,429700,383220,569400,439750,392170,570960,409270,364970,569400
+25454707,BELLARY JANKI,coal,15.1777,77.1036,18,101095,91141,157680,108440,97766,157680,117723,106119,157680,120462,108601,158112,112113,101076,157680
+25454712,VIKRAM CEMENT,coal,24.5753,74.8012,46,267470,232910,402960,286920,249850,402960,311430,271200,402960,318720,277520,404064,296620,258300,402960
+25454737,KASRAWAD FACTORY,"coal, oil",22.1335,75.4568,18,59948,52666,157680,64235,56417,157680,73168,65124,157680,76632,68624,158112,71625,64214,157680
+25454744,Asansol Crescent power station,coal,23.7844,87.0469,40,263520,202540,350400,282660,217250,350400,306840,235830,350400,314000,241340,351360,292240,224580,350400
+25454758,KOPPAL HKMP,coal,15.316,76.2507,12,69778,60762,105120,74847,65177,105120,81246,70749,105120,83144,72402,105408,77381,67382,105120
+25454771,Gummidipoondi Suryadev power station,coal,13.3848,80.1074,160,877530,810160,1401600,941300,869030,1401600,1021750,943300,1401600,1045640,965350,1405440,973180,898460,1401600
+25454772,LODHIVALI,oil,18.9002,73.2032,40,9002,10162,350400,9312,10512,350400,27317,30837,350400,36721,41451,351360,35697,40298,350400
+25454800,Raigarh TRN Power Project,coal,22.131,83.2639,600,1045752,1061662,5256000,1852776,1880582,5256000,3364000,3414500,5256000,3646500,3701300,5270400,3885700,3944000,5256000
+25454802,Welspun Maxsteel power station,"gas, oil",18.5304,72.9204,27.2,30453,40778,238272,24113,32131,238272,32673,42475,238272,38332,49488,238925,33779,43370,238272
+25454824,Nardana Vaghode power station,coal,21.151,74.8542,300,5451,5169,1314000,5847,5544,1314000,102073,96779,2628000,1520200,1441240,2635200,1720890,1631590,2628000
+25454849,ARVINDNAGAR SUGAR,biomass,18.0845,76.1851,10,0,31013,87600,0,34076,87600,0,32501,87600,0,33548,87840,0,37582,87600
+25454882,Seraikela power station,coal,23.0187,85.9438,67.5,378850,341780,591300,406400,366630,591300,441120,397960,591300,451440,407250,592920,420160,379040,591300
+25454883,Vilayat Caustic power station,coal,21.7778,72.9025,60,339750,303800,525600,364440,325880,525600,395610,353740,525600,404820,362010,527040,376760,336920,525600
+25454888,Visakhapatnam Sarda power station,coal,17.9415,83.2232,84,449700,425340,735840,482380,456240,735840,523620,495230,735840,535850,506810,737856,498710,471680,735840
+25454912,Hazira power station (Essar),coal,21.1191,72.6405,270,1384870,1367020,2365200,1485500,1466500,2365200,1612400,1591900,2365200,1650300,1629200,2371680,1535800,1516200,2365200
+25454926,Dongamahua Captive Power Plant,coal,22.1279,83.5359,540,2744800,2734200,4730400,2944500,2932900,4730400,3196000,3183500,4730400,3270700,3258100,4743360,3044200,3032300,4730400
+25454958,Hiranmaye Haldia power station,coal,22.077,88.0984,300,862747,825212,2628000,1936200,1851800,2628000,1927640,1843570,2628000,2004300,1916700,2635200,1896440,1813890,2628000
+25454963,Binjkote power station,coal,22.0104,83.2058,600,1786870,1813540,5256000,969615,984147,5256000,2550300,2588900,5256000,3555700,3609400,5270400,4157300,4219800,5256000
+25454969,Chandrapur Works power station,coal,20.3694,78.8829,40,226500,202540,350400,242960,217250,350400,263740,235830,350400,269880,241340,351360,251190,224580,350400
+25454970,Tulsyan Steel Gummidipoondi captive power station,coal,13.4164,80.0569,70,396390,354440,613200,425160,380190,613200,461530,412700,613200,472300,422330,614880,359831,321766,613200
+25454972,Paradip power station,coal,20.3122,86.6458,120,351670,303800,525600,754420,651770,1051200,818910,707490,1051200,838060,724020,1054080,779970,673820,1051200
+25454997,DLF,gas,24.8271,92.9737,17.4,30853,44611,152774,23670,34223,152774,26944,38959,152774,29978,43344,153193,25253,36514,152774
+25455018,Khamberkhera IPP power station,coal,28.0169,80.8305,90,241197,213369,788400,235379,208244,788400,405990,359150,788400,416263,368236,790560,340467,301199,788400
+25455019,Barkhera IPP power station,coal,28.4725,79.8069,90,239587,211962,788400,246828,218378,788400,419560,371150,788400,425624,376551,790560,361422,319725,788400
+25455056,Ajmer power station,coal,26.0739,74.385,300,1524500,1519100,2628000,1157070,1153220,2628000,929669,926410,2628000,1281254,1276634,2635200,1371062,1366229,2628000
+25455057,SWASTIK KORBA,coal,22.3005,82.7047,25,744,648,219000,798,695,219000,866,754,219000,886,772,219600,825,718,219000
+25455065,RANJANI MILL,biomass,18.5354,76.245,12.5,0,38764,109500,0,42596,109500,0,40626,109500,0,41934,109800,0,46977,109500
+25455069,Parbhani Renuka power station,coal,19.2679,76.4357,30,169880,151910,262800,182210,162940,262800,197790,176860,262800,202420,181000,263520,188390,168460,262800
+25455070,Gulbarga power station,coal,17.1853,76.795,55,319810,278500,481800,343030,298720,481800,372370,324270,481800,381090,331840,483120,354670,308840,481800
+25455071,Kutch Welspun power station,coal,23.1175,70.0822,80,430190,405080,700800,461430,434510,700800,500880,471660,700800,512600,482680,702720,477090,449240,700800
+25455072,Cuttack Works power station,coal,20.5159,85.7231,110,611580,556970,963600,656040,597440,963600,712120,648540,963600,728780,663680,966240,678280,617670,963600
+25455094,NITIN PLANT,"coal, oil",25.2042,74.6092,18.2,62787,55122,159432,67282,59053,159432,76348,67840,159432,79819,71330,159869,74580,66718,159432
+25455096,KOLHAPUR KUMBHI,biomass,16.689,74.1201,19.5,0,60473,170820,0,66453,170820,0,63376,170820,0,65420,171288,0,73286,170820
+25455110,Cauvery Power Gummidipoondi captive power station,coal,13.4232,80.0663,63,349980,319000,551880,375430,342170,551880,407530,371420,551880,417060,380120,553392,388140,353760,551880
+25455114,SANKESHWAR MILL,biomass,16.2478,74.5003,26,0,80631,227760,0,88602,227760,0,84502,227760,0,87227,228384,0,97713,227760
+25455117,Chunar Cement power station,coal,25.0909,82.8973,38,215180,192410,332880,230800,206390,332880,250540,224040,332880,256390,229280,333792,238640,213380,332880
+25455119,DURGAPUR RAMRUPAI,coal,23.4827,87.3584,35,196560,177230,306600,210850,190090,306600,228880,206330,306600,234250,211170,307440,217990,196540,306600
+25455120,Sidhi Cement Plant power station,coal,24.3293,81.3287,155,860430,784830,1357800,922950,841860,1357800,1001870,913810,1357800,1025250,935180,1361520,954210,870380,1357800
+25455121,VARDHAM SATLAPUR,coal,23.0752,77.5526,30.8,178810,155700,269370,191790,167010,269370,208190,181300,269370,213050,185530,270108,198290,172680,269370
+25455122,Parbhani Gangakhed power station,biomass,18.9048,76.7275,50,0,155040,438000,0,170390,438000,0,162510,438000,0,167750,439200,0,187900,438000
+25455124,Kalinganagar Maithan power station,coal,20.9227,86.0424,30,169880,151910,262800,182210,162940,262800,197790,176860,262800,202420,181000,263520,188390,168460,262800
+25455126,KM DODDI SUGAR,biomass,12.4806,77.0411,26,0,80631,227760,0,88602,227760,0,84502,227760,0,87227,228384,0,97713,227760
+25455127,MUNOLI DISTILLERY,biomass,15.8555,75.1002,20.5,0,63574,179580,0,69859,179580,0,66626,179580,0,68773,180072,0,77044,179580
+25455128,HAVALGA SUGAR,biomass,17.1202,76.4004,25.5,0,79077,223380,0,86898,223380,0,82878,223380,0,85547,223992,0,95835,223380
+25455129,ATHANI SUGAR,biomass,16.7708,74.9191,24,0,74427,210240,0,81788,210240,0,78000,210240,0,80517,210816,0,90196,210240
+25455130,VARDHAM BUDNI,coal,22.7808,77.6515,25.8,150030,130622,226008,160910,140133,226008,174680,152120,226008,178750,155650,226627,166370,144880,226008
+25455224,Dr. Shyama Prasad Mukherjee Thermal Power Station,coal,22.3682,82.722,500,3654900,3581700,4380000,3817800,3741100,4380000,4081200,3999600,4380000,3756900,3681500,4392000,4082600,4000800,4380000
+25455304,Barbil Jagannath power station,coal,22.1327,85.383,30,169880,151910,262800,182210,162940,262800,197790,176860,262800,202420,181000,263520,188390,168460,262800
+25455340,Rayagada Paper power station,coal,19.2462,83.4124,55,305900,278500,481800,328130,298720,481800,356180,324270,481800,364530,331840,483120,339270,308840,481800
+25455341,Bhadradri power station,coal,18.0275,80.7356,1080,4199100,4228000,7095600,5925700,5965900,9460800,6787800,6834000,9460800,5847100,5887100,9486720,4996800,5030900,9460800
+25455403,New Neyveli Thermal Power Station,coal,11.59,79.4542,1000,5827900,5334300,8760000,7641000,6993900,8760000,7684200,7033300,8760000,7543300,6904400,8784000,6400800,5858800,8760000
+25455420,KOLHAPUR HEMARUS,biomass,16.0327,74.4583,20,0,62022,175200,0,68156,175200,0,65000,175200,0,67098,175680,0,75161,175200
+25455422,KAMAL SPONGE,other_fossil,24.6266,80.831,12,3049,3049,105120,3154,3154,105120,9251,9251,105120,12435,12435,105408,12090,12090,105120
+25455424,SEWAGRAM CEMENT PLANT,coal,23.4308,68.7125,57.5,378100,291150,503700,405580,312310,503700,440250,339010,503700,450550,346940,505080,419330,322860,503700
+25455425,DAUND SUGAR,biomass,18.4271,74.6338,18,0,55821,157680,0,61338,157680,0,58501,157680,0,60388,158112,0,67647,157680
+25455426,KOLHAPUR KAGAL,biomass,16.589,74.2993,20,0,62022,175200,0,68156,175200,0,65000,175200,0,67098,175680,0,75161,175200
+25455428,GRACE INDUSTRIES,"coal, other_fossil",20.0058,79.1845,33,147400,128624,289080,158040,137875,289080,175430,153570,289080,181510,159140,289872,169260,148440,289080
+25455429,CORE GREEN SUGAR,biomass,16.5471,77.0825,24,0,74427,210240,0,81788,210240,0,78000,210240,0,80517,210816,0,90196,210240
+25455430,MUL GRETA,coal,20.0805,79.7148,15,84246,75952,131400,90366,81471,131400,98093,88435,131400,100385,90502,131760,93428,84232,131400
+25455431,Churk captive power station,coal,24.6391,83.1011,180,985060,911410,1576800,1056640,977660,1576800,1146950,1061190,1576800,1173750,1086010,1581120,1092460,1010760,1576800
+25455432,RUNGTA KAMANDA,"coal, other_fossil",21.9295,85.2232,40,121377,106347,350400,130002,113889,350400,150840,133324,350400,159290,141390,351360,149110,132458,350400
+25455433,KCSF SANGUR,biomass,14.7753,75.3131,18,0,55821,157680,0,61338,157680,0,58501,157680,0,60388,158112,0,67647,157680
+25455434,KALLUR GRINDING,coal,17.3821,77.4389,30,174430,151910,262800,187130,162940,262800,203110,176860,262800,207870,181000,263520,193460,168460,262800
+25455435,SANGLI MIRAJ BIOMASS,biomass,16.9171,74.4821,10,0,31013,87600,0,34076,87600,0,32501,87600,0,33548,87840,0,37582,87600
+25455445,MAHATMA SUGAR,biomass,20.8558,78.5814,20,0,62022,175200,0,68156,175200,0,65000,175200,0,67098,175680,0,75161,175200
+25455447,YASHWANTRAO MOHITE,biomass,17.1653,74.2456,16,0,49619,140160,0,54522,140160,0,52000,140160,0,53678,140544,0,60132,140160
+25455448,SHRI SHANKAR,biomass,17.8676,74.8405,20,0,62022,175200,0,68156,175200,0,65000,175200,0,67098,175680,0,75161,175200
+25455449,TUNGABHADRA SUGAR,biomass,15.6609,76.8756,28,0,86830,245280,0,95417,245280,0,91000,245280,0,93935,245952,0,105228,245280
+25455450,SHRI MALAPRABHA,biomass,15.6933,74.7162,22,0,68225,192720,0,74969,192720,0,71503,192720,0,73808,193248,0,82680,192720
+25455451,SAHAKAR SHIROMANI,biomass,17.708,75.1361,18,0,55821,157680,0,61338,157680,0,58501,157680,0,60388,158112,0,67647,157680
+25455452,VENUNAGAR SUGAR,biomass,17.7382,75.3218,19.8,0,61403,173448,0,67475,173448,0,64350,173448,0,66426,173923,0,74411,173448
+25455453,SBT SUGAR,biomass,19.6125,74.1924,24,0,74427,210240,0,81788,210240,0,78000,210240,0,80517,210816,0,90196,210240
+25455514,Kalinganagar IEL Tata Steel power plant,"gas, oil",20.9736,86.0005,189,296530,391320,1655640,229890,302890,1655640,278420,363670,1655640,316110,411770,1660176,271050,352260,1655640
+25455621,DAHEJ COGEN,coal,21.6863,72.5815,186,978070,941800,1629360,1049130,1010250,1629360,1138890,1096650,1629360,1165480,1122200,1633824,1084650,1044450,1629360
+25455868,Sabarmati power station,coal,23.0706,72.5939,362,2529800,2334600,3171120,2921600,2696300,3171120,3084700,2846800,3171120,2994800,2763500,3179808,2685100,2477900,3171120
+25455870,WONDER CEMENT,"coal, other_fossil, oil",24.6567,74.6359,100,470210,410160,876000,504170,439750,876000,556860,487070,876000,574780,503400,878400,535810,469370,876000
+25455876,KCIL CAPTIVE,"coal, oil",23.1717,70.1881,102,576640,506850,893520,618510,543660,893520,672230,591110,893520,688410,605420,895968,640770,563560,893520
+25455877,Vizag Steel Plant power station,gas,17.6176,83.1656,120,200310,306960,1051200,153660,235490,1051200,174900,268080,1051200,194620,298240,1054080,163950,251250,1051200
+40695792,Ghatampur power station,coal,25.975,80.1889,1320,0,0,0,0,0,0,0,0,0,282388,271420,5797440,3678810,3536280,11563200
+40697975,Yadadri power station,coal,16.7082,79.5812,1600,0,0,0,0,0,0,0,0,0,0,0,0,3180500,3551620,14016000
+41628795,Patratu JSEB power station,coal,23.64,85.2931,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+41629035,Badarpur power station,coal,28.5054,77.3074,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+41629037,Rajghat power station,coal,28.6358,77.2542,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+41629489,Faridabad power station,"oil, coal",28.3744,77.3055,2,450,508,17520,466,526,17520,1366,1542,17520,1836,2073,17568,1785,2015,17520
+41630272,GNDTP Bathinda power station,coal,30.2339,74.9244,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+41630771,Ennore Thermal Power Station,coal,13.198,80.3104,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+41630949,Panki Thermal Power Station,coal,26.4766,80.241,660,0,0,0,0,0,0,0,0,0,0,0,0,1301793,1428725,5781600
+41631195,SAMAYANALLUR DG,oil,9.9751,78.0445,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+41631361,SAMALPATTI DG,oil,12.2995,78.4038,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+42304126,RELIANCE ENERGY,gas,15.3771,73.877,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+44372618,Khurja power station,coal,28.1583,77.9083,1320,0,0,0,0,0,0,0,0,0,0,0,0,4465900,5017310,11563200
+46885434,Adani Godda power station,coal,24.8141,87.1355,1600,0,0,0,0,0,0,7146700,9433000,14016000,7313900,9653500,14054400,6807100,8984600,14016000
+49533912,Atul power station,coal,20.5371,72.9333,84,190960,172160,297840,204830,184650,297840,222340,200440,297840,559010,506810,737856,520250,471680,735840
+49534117,Hazira Gas Processing Complex Captive Power station,gas,21.161,72.7394,51,0,0,0,0,0,0,46853,113923,446760,52129,126751,447984,43914,106775,446760
+49699545,Saggonda power station,coal,17.178,81.6114,33,193420,167080,289080,207470,179240,289080,225200,194550,289080,230460,199110,289872,214490,185320,289080
+49699728,Maadurga Thermal power station,coal,20.5762,86.0207,60,0,0,0,0,0,0,0,0,0,224409,195410,527040,421180,366760,525600
+49699814,Sakthinagar Sugar Mill power station,biomass,11.4746,77.572,32,0,99236,280320,0,109049,280320,0,104001,280320,0,107353,281088,0,120258,280320
+49700591,Jojobera Cement Plant power station,coal,22.7531,86.2452,30,168490,151910,262800,180740,162940,262800,196190,176860,262800,200780,181000,263520,186860,168460,262800
+49700593,Chandrapur (Assam) power station,coal,26.1926,91.92,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+49700834,Narela Waste to Energy power station,biomass,28.7973,77.0671,24,0,74427,210240,0,81788,210240,0,78000,210240,0,80517,210816,0,90196,210240
+49700835,GM Sugars power station,biomass,12.976,77.5791,18,0,55821,157680,0,61338,157680,0,58501,157680,0,60388,158112,0,67647,157680
+49700841,Ambasamudram power station,biomass,8.7716,77.4722,0,0,155040,438000,0,170390,438000,0,162510,438000,0,167750,439200,0,0,0
+49701371,Arag Sugar power station,biomass,16.8199,74.7824,15,0,46517,131400,0,51117,131400,0,48751,131400,0,50324,131760,0,56372,131400
+49701372,Aranthangi Empee power station,biomass,10.2048,79.0097,10,0,31013,87600,0,34076,87600,0,32501,87600,0,33548,87840,0,37582,87600
+49701373,Aranthangi 2 power station,biomass,10.2513,78.9638,18,0,55821,157680,0,61338,157680,0,58501,157680,0,60388,158112,0,67647,157680
+49701374,Kothari Sugar Mill power station,biomass,11.0072,79.0838,33,0,102339,289080,0,112451,289080,0,107252,289080,0,110713,289872,0,124019,289080
+49701379,Auro Tirunelveli power station,biomass,9.0352,77.5511,18.5,0,57371,162060,0,63043,162060,0,60127,162060,0,62064,162504,0,69525,162060
+49701441,Bidadi WtE power station,biomass,12.7984,77.4017,11.5,0,0,0,0,0,0,0,0,0,0,38579,101016,0,43220,100740
+49701442,Bilai Mill Sugar power station,biomass,29.325,78.291,10,0,31013,87600,0,34076,87600,0,32501,87600,0,33548,87840,0,37582,87600
+49701443,Baba Bakala Sugar power station,biomass,31.6427,75.2768,34,0,105439,297840,0,115853,297840,0,110505,297840,0,114068,298656,0,127773,297840
+49701444,Chadha Sugar power station,biomass,31.7644,75.5308,28.5,0,88384,249660,0,97122,249660,0,92627,249660,0,95613,250344,0,107112,249660
+49701446,Channu Biomass power station,biomass,30.1215,74.6146,14.5,0,44967,127020,0,49413,127020,0,47126,127020,0,48646,127368,0,54491,127020
+49701448,Chittor SNJ power station,biomass,13.3247,79.3944,20,0,62022,175200,0,68156,175200,0,65000,175200,0,67098,175680,0,75161,175200
+49701450,Clarion Biomass power station,biomass,15.3682,80.0388,12,0,37212,105120,0,40893,105120,0,39001,105120,0,40257,105408,0,45097,105120
+49701451,Deoband Sugar power station,biomass,29.6759,77.6695,22,0,68225,192720,0,74969,192720,0,71503,192720,0,73808,193248,0,82680,192720
+49701453,Chandanpur Cogen power station,biomass,28.5708,78.2901,10,0,31013,87600,0,34076,87600,0,32501,87600,0,33548,87840,0,37582,87600
+49701454,Khatauli Mill power station,biomass,29.2746,77.7402,46,0,142640,402960,0,156740,402960,0,149510,402960,0,154320,404064,0,172880,402960
+49701455,Milak Narayanpur power station,biomass,29.0316,78.9903,13,0,40313,113880,0,44300,113880,0,42252,113880,0,43614,114192,0,48857,113880
+49701456,Sabitgarh power station,biomass,28.1963,78.0054,13.5,0,41866,118260,0,46005,118260,0,43877,118260,0,45291,118584,0,50734,118260
+49701459,Deoli Biomass power station,biomass,20.6591,78.491,10,0,31013,87600,0,34076,87600,0,32501,87600,0,33548,87840,0,37582,87600
+49701460,Dharani Sugar power station,biomass,12.3245,78.0739,15,0,46517,131400,0,51117,131400,0,48751,131400,0,50324,131760,0,56372,131400
+49701464,Dwarikesh Dham Biomass power station,biomass,28.1566,79.5799,36,0,111642,315360,0,122679,315360,0,116997,315360,0,120778,316224,0,135282,315360
+49701466,Dwarikesh Puram power station,biomass,29.5256,78.3847,33,0,102339,289080,0,112451,289080,0,107252,289080,0,110713,289872,0,124019,289080
+49701467,Jalpur WtE power station,biomass,23.2136,79.9175,11.5,0,35663,100740,0,39188,100740,0,37377,100740,0,38579,101016,0,43220,100740
+49701469,Ferozepur Biomass power station,biomass,30.8643,74.8331,18,0,55821,157680,0,61338,157680,0,58501,157680,0,60388,158112,0,67647,157680
+49701470,Faridkot Biomass power station,biomass,30.4554,74.9375,18,0,55821,157680,0,61338,157680,0,58501,157680,0,60388,158112,0,67647,157680
+49701471,Kaithal Biomass power station,biomass,29.9453,76.359,15,0,46517,131400,0,51117,131400,0,48751,131400,0,50324,131760,0,56372,131400
+49701472,Jalkheri Biomass power station,biomass,30.4836,76.3367,10,0,31013,87600,0,34076,87600,0,32501,87600,0,33548,87840,0,37582,87600
+49701473,Mandrella Biomass power station,biomass,28.2892,75.4308,15,0,46517,131400,0,51117,131400,0,48751,131400,0,50324,131760,0,56372,131400
+49701474,Bikaner Biomass power station,biomass,27.6923,73.8219,15,0,46517,131400,0,51117,131400,0,48751,131400,0,50324,131760,0,56372,131400
+49701475,Hanumangarh Biomass power station,biomass,29.0517,75.1324,15,0,46517,131400,0,51117,131400,0,48751,131400,0,50324,131760,0,56372,131400
+49701476,Churu Biomass power station,biomass,28.5807,74.397,15,0,46517,131400,0,51117,131400,0,48751,131400,0,50324,131760,0,56372,131400
+49701477,Sikhar Biomass power station,biomass,27.5168,74.9852,15,0,46517,131400,0,51117,131400,0,48751,131400,0,50324,131760,0,56372,131400
+49701482,Vijayanagar Sugar power station,biomass,15.0876,75.8718,32,0,99236,280320,0,109049,280320,0,104001,280320,0,107353,281088,0,120258,280320
+49701483,Ghanour Biomass power station,biomass,30.3493,76.6045,12,0,37212,105120,0,40893,105120,0,39001,105120,0,40257,105408,0,45097,105120
+49701484,Ghazipur Biomass power station,biomass,25.5811,83.486,15,0,46517,131400,0,51117,131400,0,48751,131400,0,50324,131760,0,56372,131400
+49701485,Ghazipur WtE power station,biomass,28.623,77.3242,12,0,37212,105120,0,40893,105120,0,39001,105120,0,40257,105408,0,45097,105120
+49701491,Haveri Biomass power station,biomass,14.8107,75.6176,10,0,31013,87600,0,34076,87600,0,32501,87600,0,33548,87840,0,37582,87600
+49701496,Jawaharnagar WtE power station,biomass,17.518,78.5867,39,0,46517,131400,0,51117,131400,0,48751,131400,0,50324,131760,0,146570,341640
+49701497,Guntur WtE power station,biomass,16.2821,80.3404,15,0,46517,131400,0,51117,131400,0,48751,131400,0,50324,131760,0,56372,131400
+49701506,Madhucon Sugar power station,biomass,17.1323,80.007,24,0,74427,210240,0,81788,210240,0,78000,210240,0,80517,210816,0,90196,210240
+49701508,Kinauni Mill power station,biomass,29.0497,77.4687,16,0,49619,140160,0,54522,140160,0,52000,140160,0,53678,140544,0,60132,140160
+49701510,Kolhapur Gaganbawda Biomass power station,biomass,16.5859,73.8804,20,0,62022,175200,0,68156,175200,0,65000,175200,0,67098,175680,0,75161,175200
+49701511,Nandi Sahakari Sakkare Karkhane Niyamit power station,biomass,16.4494,75.4772,18,0,55821,157680,0,61338,157680,0,58501,157680,0,60388,158112,0,67647,157680
+49701518,Makavalli Sugar power station,biomass,12.7008,76.4211,30,0,93035,262800,0,102231,262800,0,97502,262800,0,100645,263520,0,112755,262800
+49701519,Mathura Usher Agro power station,biomass,27.7517,77.4868,16,0,49619,140160,0,54522,140160,0,52000,140160,0,53678,140544,0,60132,140160
+49701520,Motinagar Mill power station,biomass,26.7052,82.1293,25,0,77529,219000,0,85194,219000,0,81249,219000,0,83873,219600,0,93952,219000
+49701521,Mukhed Biomass power station,biomass,18.7367,77.4345,20,0,62022,175200,0,68156,175200,0,65000,175200,0,67098,175680,0,75161,175200
+49701522,Raghu Rama power station,biomass,9.4777,78.5614,18,0,55821,157680,0,61338,157680,0,58501,157680,0,60388,158112,0,67647,157680
+49701524,Naidupet Biomass power station,biomass,13.9585,79.8935,20,0,62022,175200,0,68156,175200,0,65000,175200,0,67098,175680,0,75161,175200
+49701526,Naini Tissues power station,biomass,29.2003,78.8934,16,0,49619,140160,0,54522,140160,0,52000,140160,0,53678,140544,0,60132,140160
+49701534,Nellikuppam Sugar power station,biomass,11.7711,79.6655,24.5,0,75977,214620,0,83491,214620,0,79628,214620,0,82193,215208,0,92076,214620
+49701537,Nigohi Sugar power station,biomass,28.0559,79.8709,27,0,83731,236520,0,92009,236520,0,87751,236520,0,90582,237168,0,101470,236520
+49701538,Okhla WtE power station,biomass,28.5531,77.2794,23,0,71326,201480,0,78378,201480,0,74751,201480,0,77162,202032,0,86436,201480
+49701539,Tehkhand WtE power station,biomass,28.5094,77.2807,25,0,0,0,0,0,0,0,81249,219000,0,83873,219600,0,93952,219000
+49701541,Ponni Sugar power station,biomass,11.3428,77.758,19,0,58923,166440,0,64746,166440,0,61751,166440,0,63743,166896,0,71404,166440
+49701548,Pollachi Gayatri Biomass power station,biomass,10.569,77.0055,10,0,31013,87600,0,34076,87600,0,32501,87600,0,33548,87840,0,37582,87600
+49701549,Prathyusha Powergen Biomass power station,biomass,8.7435,77.6183,10,0,31013,87600,0,34076,87600,0,32501,87600,0,33548,87840,0,37582,87600
+49701550,Purkhali Biomass power station,biomass,30.9309,76.6349,12,0,37212,105120,0,40893,105120,0,39001,105120,0,40257,105408,0,45097,105120
+49701551,Rahon SEL Factory Biomass power station,biomass,31.0195,76.1279,10,0,31013,87600,0,34076,87600,0,32501,87600,0,33548,87840,0,37582,87600
+49701552,Rajpura Distillery Biomass power station,biomass,30.4021,76.6664,11,0,34113,96360,0,37486,96360,0,35749,96360,0,36904,96624,0,41339,96360
+49701554,Rupnagar Biomass power station,biomass,31.0364,76.5691,24,0,74427,210240,0,81788,210240,0,78000,210240,0,80517,210816,0,90196,210240
+49701555,Sankili Sugar Biomass power station,biomass,18.5545,83.7399,16,0,49619,140160,0,54522,140160,0,52000,140160,0,53678,140544,0,60132,140160
+49701556,Sharda Ambika power station,biomass,20.4996,79.3573,10,0,31013,87600,0,34076,87600,0,32501,87600,0,33548,87840,0,37582,87600
+49701557,Sathyam Biomass power station,biomass,26.7556,73.9258,20,0,62022,175200,0,68156,175200,0,65000,175200,0,67098,175680,0,75161,175200
+49701558,Sattur Biomass power station,biomass,9.2396,77.883,10,0,31013,87600,0,34076,87600,0,32501,87600,0,33548,87840,0,37582,87600
+49701559,Seohara Avadh Sugar power station,biomass,29.1986,78.5839,25,0,77529,219000,0,85194,219000,0,81249,219000,0,83873,219600,0,93952,219000
+49701560,Hargaon Avadh Sugar power station,biomass,27.7741,80.7293,15,0,46517,131400,0,51117,131400,0,48751,131400,0,50324,131760,0,56372,131400
+49701561,Hata Avadh Sugar power station,biomass,26.7402,83.6927,35,0,108539,306600,0,119267,306600,0,113757,306600,0,117409,307440,0,131524,306600
+49701568,Shahjanpur Paper power station,biomass,27.8423,79.8543,14.5,0,44967,127020,0,49413,127020,0,47126,127020,0,48646,127368,0,54491,127020
+49701569,Shalivahana Wani Yavatmal power station,biomass,19.8393,79.0554,10,0,31013,87600,0,34076,87600,0,32501,87600,0,33548,87840,0,37582,87600
+49701570,Shalivahana Nagpur power station,biomass,21.3977,79.2373,10,0,31013,87600,0,34076,87600,0,32501,87600,0,33548,87840,0,37582,87600
+49701571,Shalivahana Nimidha power station,biomass,20.769,85.329,20,0,62022,175200,0,68156,175200,0,65000,175200,0,67098,175680,0,75161,175200
+49701572,Shree Nakoda Ispat power station,biomass,21.3608,81.653,12,0,37212,105120,0,40893,105120,0,39001,105120,0,40257,105408,0,45097,105120
+49701573,Shrigonda Sugar power station,biomass,18.59,74.621,26,0,80631,227760,0,88602,227760,0,84502,227760,0,87227,228384,0,97713,227760
+49701574,Sidhwalia Sugar power station,biomass,26.332,84.6641,18,0,55821,157680,0,61338,157680,0,58501,157680,0,60388,158112,0,67647,157680
+49701575,Sirohi Sambhav power station,biomass,24.8727,72.8383,20,0,62022,175200,0,68156,175200,0,65000,175200,0,67098,175680,0,75161,175200
+49701576,TMC Daigar power station,biomass,19.148,73.0617,24,0,74427,210240,0,81788,210240,0,78000,210240,0,80517,210816,0,90196,210240
+49701578,Vayunandana power station,biomass,20.1332,79.9427,10,0,31013,87600,0,34076,87600,0,32501,87600,0,33548,87840,0,37582,87600
+49701579,Alathukombai Mill power station,biomass,11.4864,77.2715,20,0,62022,175200,0,68156,175200,0,65000,175200,0,67098,175680,0,75161,175200
+49701581,DSCL Ajbapur Sugar power station,biomass,27.7826,80.2022,77,0,238780,674520,0,262390,674520,0,250260,674520,0,258330,676368,0,289370,674520
+49701582,Ajinkyatara Sugar power station,biomass,17.6247,74.0218,24,0,74427,210240,0,81788,210240,0,78000,210240,0,80517,210816,0,90196,210240
+51757484,Athena Chhattisgarh power station,coal,21.9068,83.129,600,0,0,0,0,0,0,0,0,0,0,0,0,1213666,1357296,5256000
+51757706,Patratu Super Thermal Power Plant,coal,23.645,85.2891,800,0,0,0,0,0,0,0,0,0,0,0,0,765412,866285,7008000
+51758974,Buxar Thermal Power Station,coal,25.4623,83.8826,660,0,0,0,0,0,0,0,0,0,0,0,0,2384500,2679000,5781600
+52977878,Gadarwara power station (BLA),coal,22.9582,78.7329,90,186516,161145,788400,312497,269976,788400,595510,514530,788400,598740,517260,790560,644060,556410,788400
+57023196,THIRUMANDANGUDI MILL,biomass,10.961,79.2967,28.4,0,88134,248959,0,96847,248959,0,92365,248959,0,95347,249641,0,106811,248959
+57023514,PATA PETROCHEM,"gas, oil",26.6439,79.4894,54.2,89271,134968,474792,68577,103637,474792,78737,118735,474792,87856,132382,476093,74201,111734,474792
+57023765,YELAHANKA DG PLANT,gas,13.1158,77.5837,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+57024110,Jegurupadu Combined Cycle power plant,gas,16.9312,81.86,235,223370,508350,2058600,168909,384366,2058600,2347,5340,2058600,17443,39691,2064240,2200,5005,2058600
+57024125,DISHERGARH,coal,23.6893,86.8544,12,15553,13543,105120,26859,23388,105120,59280,51626,105120,62276,54230,105408,34710,30226,105120
+57026828,PRODAIR KOCHI,gas,9.9722,76.3865,20,22430,51159,175200,17207,39244,175200,19588,44678,175200,21793,49711,175680,18360,41874,175200
+57027154,LEIMAKHONG,oil,24.9403,93.839,36,62,70,315360,64,72,315360,188,213,315360,253,286,316224,246,278,315360
+57027177,LVS POWER,oil,17.846,83.2371,36.8,63,72,322368,66,74,322368,192,217,322368,259,292,323251,251,284,322368
+57027319,BALRAMPUR MILL,biomass,27.4054,82.1593,19.6,0,60629,171258,0,66622,171258,0,63540,171258,0,65587,171727,0,73473,171258
+57027897,ANJANI CEMENT,coal,16.77,80.014,16,89862,81016,140160,96389,86903,140160,104630,94330,140160,107080,96535,140544,99657,89846,140160
+57028110,Ganeshpahad Cement power station,"coal, other_fossil",16.7148,79.6927,84,437800,391650,735840,469520,420050,735840,513070,459350,735840,526800,471850,737856,490590,439440,735840
+61584247,Ramagundam-B power station,coal,18.7699,79.4493,62.5,331370,289086,547500,326167,284536,547500,291247,254084,547500,104083,90799,549000,2853,2489,547500

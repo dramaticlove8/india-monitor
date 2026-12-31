@@ -399,6 +399,8 @@ for (const [key, list] of groups) {
     place: [blank(withPos.City), blank(withPos.District), blank(withPos.State)].filter(Boolean).filter((v, i, a) => a.indexOf(v) === i).join(', ') || undefined,
     st: stateIn(lon, lat) ?? nearestState(lon, lat) ?? undefined,
     ...(fuel === 'solar' && list.some((u) => /\bTZ:/.test(u['Other IDs'])) ? { tz: true } : {}),
+    // Each unit or phase as GEM lists it (plants with more than one): [name, MW, o/c/p status, start year or planned year].
+    ...(list.length > 1 ? { unitList: list.map((u) => [u.Unit || '', round1(num(u['Capacity (MW)']) ?? 0), STATUS[u.Status.toLowerCase()][0], year(u['Start year']) ?? null]) } : {}),
     // GEM wiki page, kept as the part after https://www.gem.wiki/ (the card adds it back).
     ...(list[0]['Wiki URL'] ? { wiki: list[0]['Wiki URL'].replace(/^https?:\/\/(www\.)?gem\.wiki\//, '') } : {}),
   };
@@ -418,37 +420,56 @@ if (fromXlsx) {
 const CT_RAW = new URL('../map-source/climatetrace/raw/DATA/power/', import.meta.url);
 const CT_CSV = new URL('../map-source/climatetrace/power-india-co2.csv', import.meta.url);
 const CT_YEAR = '2025';
+// Years kept for the card's trend; CT_YEAR (the last full year) is the one matched and shown in words.
+const CT_YEARS = ['2021', '2022', '2023', '2024', '2025'];
 const CT_SOURCE = {
-  name: 'Climate TRACE', dataset: 'Emissions Inventory, power sector (electricity generation)', release: 'v5.10.0, August 2026',
-  citation: 'Climate TRACE (2026), Climate TRACE Emissions Inventory v5.10.0, https://climatetrace.org',
-  url: 'https://climatetrace.org/', year: Number(CT_YEAR),
-  // Date of the IND.zip file on Climate TRACE's server when it was downloaded (Last-Modified); check-power-releases.mjs compares it.
-  fileDate: '2026-08-26',
-  changes: 'monthly estimates added up to one year; matched to GEM plants by name, place and capacity',
+  name: 'Climate TRACE', dataset: 'Emissions Inventory, power sector (electricity generation)', release: 'v5.14.0, December 2026',
+  citation: 'Climate TRACE (2026), Climate TRACE Emissions Inventory v5.14.0, https://doi.org/10.5281/zenodo.25504601',
+  url: 'https://climatetrace.org/', year: Number(CT_YEAR), years: CT_YEARS.map(Number),
+  // From Climate TRACE's Zenodo archive (newer than its download server): the power package, Parquet, turned into
+  // CSV by scripts/climatetrace-parquet-to-csv.py. check-power-releases.mjs compares this version with Zenodo's latest.
+  zenodo: { concept: '15014790', record: '25504601', version: 'V5.14.0', published: '2026-12-22' },
+  changes: 'monthly estimates added up to years; output shown as a share of capacity; matched to GEM plants by name, place and capacity',
   ...CC_BY,
 };
-let ctSources = []; // { id, name, type, lat, lon, cap, t }
-const ctFile = existsSync(CT_RAW) && readdirSync(CT_RAW).find((f) => /^electricity-generation_emissions_sources_v[\d_]+\.csv$/.test(f));
+let ctSources = []; // { id, name, type, lat, lon, cap, t, y: { year: { t, mwh, capMwh } } }
+// The newest release present (v5_14_0 after v5_10_0: compared as numbers, not as text).
+const ctVer = (f) => f.match(/_v([\d_]+)\.csv$/)[1].split('_').map(Number);
+const ctFile = existsSync(CT_RAW) && readdirSync(CT_RAW).filter((f) => /^electricity-generation_emissions_sources_v[\d_]+\.csv$/.test(f))
+  .sort((a, b) => { const x = ctVer(a), y = ctVer(b); return x[0] - y[0] || x[1] - y[1] || x[2] - y[2]; }).pop();
 if (ctFile) {
   const [head, ...body] = parseCsv(readFileSync(new URL(ctFile, CT_RAW), 'utf8')).filter((r) => r.length > 1);
   const ix = Object.fromEntries(head.map((k, i) => [k, i]));
   const byId = new Map();
   for (const r of body) {
-    if (r[ix.iso3_country] !== 'IND' || !r[ix.start_time].startsWith(CT_YEAR) || r[ix.gas] !== 'co2e_100yr') continue;
-    const s = byId.get(r[ix.source_id]) ?? { id: r[ix.source_id], name: r[ix.source_name], type: r[ix.source_type], lat: Number(r[ix.lat]), lon: Number(r[ix.lon]), cap: 0, t: 0, months: 0 };
-    s.t += Number(r[ix.emissions_quantity]) || 0;
-    s.cap = Math.max(s.cap, Number(r[ix.capacity]) || 0);
-    s.months++;
+    const yr = r[ix.start_time].slice(0, 4);
+    if (r[ix.iso3_country] !== 'IND' || !CT_YEARS.includes(yr) || r[ix.gas] !== 'co2e_100yr') continue;
+    const s = byId.get(r[ix.source_id]) ?? { id: r[ix.source_id], name: r[ix.source_name], type: r[ix.source_type], lat: Number(r[ix.lat]), lon: Number(r[ix.lon]), cap: 0, t: 0, months: 0, y: {} };
+    const y = (s.y[yr] ??= { t: 0, mwh: 0, capMwh: 0 });
+    const cap = Number(r[ix.capacity]) || 0;
+    // Hours in the month, from the row's own start and end dates (end is the month's last day).
+    const hours = ((Date.parse(`${r[ix.end_time].slice(0, 10)}T00:00:00Z`) - Date.parse(`${r[ix.start_time].slice(0, 10)}T00:00:00Z`)) / 3.6e6) + 24;
+    y.t += Number(r[ix.emissions_quantity]) || 0;
+    y.mwh += Number(r[ix.activity]) || 0; // estimated electricity made that month, MWh
+    y.capMwh += cap * hours; // what the plant could make running flat out
+    if (yr === CT_YEAR) { s.t += Number(r[ix.emissions_quantity]) || 0; s.cap = Math.max(s.cap, cap); s.months++; }
     byId.set(s.id, s);
   }
   ctSources = [...byId.values()].filter((s) => s.months === 12 && Number.isFinite(s.lat) && Number.isFinite(s.lon));
-  const rows = [['source_id', 'source_name', 'source_type', 'lat', 'lon', 'capacity_mw', `co2e_t_${CT_YEAR}`],
-    ...ctSources.map((s) => [s.id, s.name, s.type, s.lat, s.lon, round1(s.cap), Math.round(s.t)])];
+  const yearCols = CT_YEARS.flatMap((y) => [`co2e_t_${y}`, `mwh_${y}`, `capacity_mwh_${y}`]);
+  const rows = [['source_id', 'source_name', 'source_type', 'lat', 'lon', 'capacity_mw', ...yearCols],
+    ...ctSources.map((s) => [s.id, s.name, s.type, s.lat, s.lon, round1(s.cap),
+      ...CT_YEARS.flatMap((y) => (s.y[y] ? [Math.round(s.y[y].t), Math.round(s.y[y].mwh), Math.round(s.y[y].capMwh)] : ['', '', '']))])];
   writeFileSync(CT_CSV, rows.map((r) => r.map((v) => csvCell(String(v))).join(',')).join('\n') + '\n');
-  console.log(`Wrote map-source/climatetrace/power-india-co2.csv (${ctSources.length} Climate TRACE plants, ${CT_YEAR})`);
+  console.log(`Wrote map-source/climatetrace/power-india-co2.csv (${ctSources.length} Climate TRACE plants, ${CT_YEARS[0]}-${CT_YEAR})`);
 } else if (existsSync(CT_CSV)) {
-  const [, ...body] = parseCsv(readFileSync(CT_CSV, 'utf8')).filter((r) => r.length > 1);
-  ctSources = body.map(([id, name, type, lat, lon, cap, t]) => ({ id, name, type, lat: Number(lat), lon: Number(lon), cap: Number(cap), t: Number(t) }));
+  const [head, ...body] = parseCsv(readFileSync(CT_CSV, 'utf8')).filter((r) => r.length > 1);
+  const ix = Object.fromEntries(head.map((k, i) => [k, i]));
+  ctSources = body.map((r) => {
+    const y = {};
+    for (const yr of CT_YEARS) if (r[ix[`co2e_t_${yr}`]] !== '') y[yr] = { t: Number(r[ix[`co2e_t_${yr}`]]), mwh: Number(r[ix[`mwh_${yr}`]]), capMwh: Number(r[ix[`capacity_mwh_${yr}`]]) };
+    return { id: r[ix.source_id], name: r[ix.source_name], type: r[ix.source_type], lat: Number(r[ix.lat]), lon: Number(r[ix.lon]), cap: Number(r[ix.capacity_mw]), t: y[CT_YEAR]?.t ?? 0, y };
+  });
 }
 
 const ctFuel = (type) => (/coal/.test(type) ? 'coal' : /biomass/.test(type) ? 'bio' : 'gas');
@@ -495,6 +516,12 @@ for (const [i, list] of ctByPlant) {
   const t = keep.reduce((a, c) => a + c.s.t, 0);
   if (t <= 0) continue;
   p.co2 = Math.round(t / 1000) * 1000; // tonnes CO2e in CT_YEAR, to the nearest 1,000 t
+  // Trend and how hard it ran, per year (same order as sources.co2.years); null where Climate TRACE has no full year.
+  const sum = (yr, k) => keep.reduce((a, c) => a + (c.s.y[yr]?.[k] ?? 0), 0);
+  const full = (yr) => keep.every((c) => c.s.y[yr] && c.s.y[yr].capMwh > 0);
+  p.co2Years = CT_YEARS.map((yr) => (full(yr) ? Math.round(sum(yr, 't') / 1000) * 1000 : null));
+  // Share of the year's possible output (capacity x hours) that Climate TRACE estimates it made, in %.
+  p.loadYears = CT_YEARS.map((yr) => (full(yr) ? Math.round((sum(yr, 'mwh') / sum(yr, 'capMwh')) * 100) : null));
   ctMatched += keep.length;
 }
 // State totals: every Climate TRACE plant in the state, matched or not (tonnes CO2e in CT_YEAR).
