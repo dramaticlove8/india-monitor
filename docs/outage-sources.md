@@ -30,7 +30,12 @@ Notes:
 - **SFLC.in lengths (29 Dec 2026):** SFLC.in's GitLab repository (gitlab.com/sflcin/internetshutdowns.in, GPL-3.0 website code) holds no data, and the site has no public export, so the length of each shutdown comes from its own entry page ("Duration (hours)", else the "Shutdown Window"). The owner OK'd reading all 936 entry pages once (about 14 MB, 1.5 s apart).
 - **Cloudflare per company and per state (29 Dec 2026):** netflows takes `asn` (one or more AS numbers, combined into one line) and `geoId` (GeoNames ids; `/radar/geolocations?location=IN` lists India's regions as `ADM1`). Same token and licence. The lines are relative to themselves, not user counts.
 
+- **Cloudflare outages of the last 12 months and speed tests (31 Dec 2026):** the same outage annotations with `dateStart` a year back, and `/radar/quality/speed/summary` (medians from people who ran Cloudflare's speed test, not a survey). Same token and licence.
+- **SFLC.in orders and districts (31 Dec 2026):** taken from the entry pages already read for lengths (no new download). The order link points to the PDF SFLC.in hosts; we link it, we do not copy it.
+
 ## Not usable without permission
+
+- **TRAI** (internet subscribers by service area): its Copyright Policy (https://www.trai.gov.in/website-policy, read 31 Dec 2026) allows free reproduction only after asking permission by email, accurately and with the source acknowledged. Draft request: `docs/trai-permission-email.md`. data.gov.in refused our reader (HTTP 403), so its licence for TRAI data is unchecked.
 
 | Source | Reason |
 |---|---|

@@ -93,6 +93,7 @@ const now = opt('--now') ? new Date(opt('--now')) : new Date();
 const historyFile = opt('--history') ? toUrl(opt('--history')) : new URL('web/public/data/outages-history.json', ROOT);
 const FULL_HISTORY = args.includes('--full-history');
 const FULL_DURATIONS = args.includes('--full-durations');
+const CACHE_ONLY = args.includes('--cache-only');
 /** Entry pages read per normal run for the history (new entries, and recent ones without a length yet). */
 const DURATION_PAGES_PER_RUN = 15;
 const trafficFile = opt('--traffic-out') ? toUrl(opt('--traffic-out')) : new URL('web/public/data/outages-traffic.json', ROOT);
@@ -200,6 +201,11 @@ function readList(html) {
 }
 
 /** From an entry page: the shutdown window and duration, exactly as written. */
+/** SFLC.in's "District(s)" as a plain comma list (a few entries are written like ['A', 'B']). */
+function cleanDistricts(v) {
+  return v.replace(/[[\]'"]/g, ' ').split(',').map((x) => x.replace(/\s+/g, ' ').trim()).filter((x) => x && x !== '-').join(', ');
+}
+
 function readEntry(html) {
   const field = (label) => {
     const m = html.match(new RegExp(`<th>\\s*${label}\\s*</th>\\s*<td>([\\s\\S]*?)</td>`, 'i'));
@@ -209,7 +215,10 @@ function readEntry(html) {
   const [from, to] = window.split(/\s+-\s+/);
   // Some entries have no times at all ("- - Present"): then there is no window to show.
   const hasTime = /\d/.test(window);
-  return { window: hasTime ? window : '', from: hasTime ? from?.trim() || '' : '', to: hasTime ? to?.trim() || '' : '', duration: field('Duration \\(hours\\)'), status: field('Status') };
+  // The official order, when SFLC.in links one (a PDF it hosts under /media/).
+  const src = html.match(/<th>\s*Source\s*<\/th>\s*<td>([\s\S]*?)<\/td>/i)?.[1] ?? '';
+  const order = src.match(/href="(\/media\/[^"]+\.pdf)"/i)?.[1] ?? null;
+  return { window: hasTime ? window : '', from: hasTime ? from?.trim() || '' : '', to: hasTime ? to?.trim() || '' : '', duration: field('Duration \\(hours\\)'), status: field('Status'), districts: cleanDistricts(field('District\\(s\\)')), order };
 }
 
 async function entryPage(row, live, stale) {
@@ -460,6 +469,52 @@ async function fromCloudflare() {
   return events;
 }
 
+/** Cloudflare's confirmed outages for India over the last 12 months (its own words and labels only). */
+async function pastFromCloudflare() {
+  const start = new Date(now.getTime() - 365 * DAY).toISOString().slice(0, 19) + 'Z';
+  const body = await cfGet(`/annotations/outages?location=IN&dateStart=${start}&limit=500&format=json`, 'cloudflare-past.json');
+  const list = body.result?.annotations ?? [];
+  const past = [];
+  for (const a of list) {
+    const locs = (a.locations ?? []).map((l) => String(l).toUpperCase());
+    if (locs.length && !locs.includes('IN')) continue;
+    past.push({
+      id: `cf-${a.id}`,
+      start: a.startDate ? new Date(a.startDate).toISOString() : null,
+      end: a.endDate ? new Date(a.endDate).toISOString() : null,
+      scope: a.scope || null,
+      states: statesInText(a.scope),
+      networks: (a.asnsDetails ?? []).map(asnName),
+      type: CF_TYPES.has(a.outage?.outageType) ? a.outage.outageType : null,
+      cause: a.outage?.outageCause || null,
+      text: a.description || '',
+      url: a.linkedUrl || null,
+    });
+  }
+  past.sort((x, y) => Date.parse(y.start ?? 0) - Date.parse(x.start ?? 0));
+  console.log(`Cloudflare past outages: ${past.length} in the last 12 months`);
+  return past;
+}
+
+/** Cloudflare's speed-test summary for India (median download/upload in Mbps, latency and jitter in ms). */
+async function qualityFromCloudflare() {
+  const body = await cfGet('/quality/speed/summary?location=IN&format=json', 'cloudflare-quality.json');
+  const sum = body.result?.summary_0 ?? {};
+  const num = (k) => (sum[k] !== undefined && Number.isFinite(Number(sum[k])) ? Math.round(Number(sum[k]) * 10) / 10 : null);
+  const q = {
+    download: num('bandwidthDownload'),
+    upload: num('bandwidthUpload'),
+    latency: num('latencyIdle'),
+    latencyLoaded: num('latencyLoaded'),
+    jitter: num('jitterIdle'),
+    from: body.result?.meta?.dateRange?.[0]?.startTime ?? null,
+    to: body.result?.meta?.dateRange?.[0]?.endTime ?? null,
+  };
+  if (q.download === null && q.latency === null) throw new Error('no speed figures in the answer');
+  console.log(`Cloudflare quality: ${q.download} Mbps down, ${q.upload} up, ${q.latency} ms`);
+  return q;
+}
+
 // ---------- main
 
 let previous = null;
@@ -510,6 +565,8 @@ const clean = (v) => (v && !/^na$/i.test(v) ? v : null);
  * One history row: [id, state code or null, state as written, date listed (India), connection, nature, hours].
  * hours (7th value): the shutdown's length as SFLC.in gives it ("Duration (hours)", else worked out from its
  * window); null = the page was read but gives no length; missing = the page has not been read yet.
+ * order (8th): the path of the order PDF SFLC.in hosts (/media/...), or null. districts (9th): SFLC.in's
+ * "District(s)" as written, or null. A row shorter than 9 has not had its page read since these were added.
  */
 function histRow(r) {
   const p = parseIst(r.published);
@@ -564,7 +621,7 @@ async function buildHistory(page1) {
       const old = known.get(id);
       if (!old) fresh++;
       const row = histRow(r);
-      if (old && old.length > 6) row.push(old[6]); // keep the length already read
+      if (old && old.length > 6) row.push(...old.slice(6, 9)); // keep the length, order and districts already read
       known.set(id, row);
     }
     return fresh;
@@ -589,21 +646,24 @@ async function buildHistory(page1) {
   // Lengths: read the pages of entries without one. Normally only new entries (and those listed in the last
   // 30 days whose page gave no length yet); with --full-durations, every entry not read before.
   const recent = new Date(now.getTime() - 30 * DAY).toISOString().slice(0, 10);
-  const todo = rows.filter((r) => r.length < 7 || (r[6] === null && r[3] && r[3] >= recent));
-  const batch = FULL_DURATIONS ? todo : todo.slice(0, DURATION_PAGES_PER_RUN);
+  const todo = rows.filter((r) => r.length < 9 || (r[6] === null && r[3] && r[3] >= recent));
+  // --cache-only: fill from pages already saved on this computer, never fetching (used once to add orders and districts).
+  const batch = FULL_DURATIONS ? todo : CACHE_ONLY ? todo.filter((r) => existsSync(new URL(`hist-${r[0]}.html`, CACHE))) : todo.slice(0, DURATION_PAGES_PER_RUN);
   let pagesRead = 0;
   for (const r of batch) {
     try {
       const html = await historyEntryPage(r[0]);
       if (!html) continue;
-      r[6] = hoursOf(readEntry(html));
+      const e = readEntry(html);
+      r.length = 6;
+      r.push(hoursOf(e), e.order, e.districts || null);
       pagesRead++;
     } catch (err) {
       console.log(`  entry ${r[0]}: ${String(err.message ?? err)}`);
       if (!FULL_DURATIONS) break; // try again next run
     }
   }
-  if (pagesRead) console.log(`SFLC.in history: ${pagesRead} entry pages read for lengths, ${rows.filter((r) => r.length < 7).length} still without`);
+  if (pagesRead) console.log(`SFLC.in history: ${pagesRead} entry pages read for lengths, ${rows.filter((r) => r.length < 9).length} still without`);
   const out = {
     sample: false,
     generatedAt: now.toISOString(),
@@ -616,7 +676,8 @@ async function buildHistory(page1) {
     topStates: chartData(page1, 'state-graph-data') ?? prev?.topStates ?? null,
     // Our copy of the list: complete when it holds (nearly) every entry SFLC.in counts.
     complete: total ? rows.length >= total * 0.98 : false,
-    columns: ['id', 'state', 'stateText', 'listedOn', 'connection', 'nature', 'hours'],
+    columns: ['id', 'state', 'stateText', 'listedOn', 'connection', 'nature', 'hours', 'order', 'districts'],
+    orderBase: SFLC_BASE,
     rows,
   };
   writeFileSync(historyFile, `${JSON.stringify(out)}\n`);
@@ -644,15 +705,38 @@ try {
   traffic = p?.points?.length ? { ...p, ok: false, error } : { ok: false, error, checkedAt: now.toISOString(), points: [], dips: [], networks: [] };
 }
 
-// ---------- Cloudflare traffic per state (own file, so outages.json stays small)
+// ---------- Cloudflare extras (own file, so outages.json stays small): traffic per state, past outages, quality.
+// Each part is kept from the last file when a run cannot read it; each carries its own time.
 
+let extra = null;
+try {
+  extra = JSON.parse(readFileSync(trafficFile, 'utf8'));
+  if (extra.sample !== false) extra = null;
+} catch {
+  /* first run */
+}
+extra = { ...(extra ?? {}), sample: false, licence: SOURCES.cloudflare.licence, credit: 'Cloudflare Radar (CC BY-NC 4.0)' };
+let extraOk = false;
 try {
   const st = await stateTrafficFromCloudflare();
-  writeFileSync(trafficFile, `${JSON.stringify({ sample: false, generatedAt: now.toISOString(), ok: true, licence: SOURCES.cloudflare.licence, credit: 'Cloudflare Radar (CC BY-NC 4.0)', note: 'Relative traffic per state: 1 = the busiest hour of these 7 days in that state. Not user counts. A dip is not proof of a shutdown.', ...st })}\n`);
+  Object.assign(extra, { generatedAt: now.toISOString(), ok: true, note: 'Relative traffic per state: 1 = the busiest hour of these 7 days in that state. Not user counts. A dip is not proof of a shutdown.', ...st });
+  extraOk = true;
 } catch (err) {
-  // Keep the last good file as it is; it carries its own time.
-  console.log(`Cloudflare state traffic: ${String(err.message ?? err)}${existsSync(trafficFile) ? ' (previous file kept)' : ''}`);
+  console.log(`Cloudflare state traffic: ${String(err.message ?? err)}${extra.states ? ' (previous kept)' : ''}`);
 }
+try {
+  extra.past = { checkedAt: now.toISOString(), items: await pastFromCloudflare() };
+  extraOk = true;
+} catch (err) {
+  console.log(`Cloudflare past outages: ${String(err.message ?? err)}${extra.past ? ' (previous kept)' : ''}`);
+}
+try {
+  extra.quality = { checkedAt: now.toISOString(), ...(await qualityFromCloudflare()) };
+  extraOk = true;
+} catch (err) {
+  console.log(`Cloudflare quality: ${String(err.message ?? err)}${extra.quality ? ' (previous kept)' : ''}`);
+}
+if (extraOk) writeFileSync(trafficFile, `${JSON.stringify(extra)}\n`);
 
 events.sort((a, b) => Number(b.ongoing) - Number(a.ongoing) || (Date.parse(b.start ?? b.listedOn ?? 0) || 0) - (Date.parse(a.start ?? a.listedOn ?? 0) || 0));
 

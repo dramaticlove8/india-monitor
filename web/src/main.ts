@@ -18,7 +18,7 @@ import { fillPowerStateDash } from './components/powerPlantsLayer'; // power pla
 import { fillCoalStateDash } from './components/coalLayer'; // coal mines & terminals: panel on state pages
 import { fillFarmingStateDash } from './components/farmingLayer'; // farming panel on state pages
 import { fillQuakeStateDash } from './components/quakeLayer'; // earthquakes panel on state pages
-import { fillNetAlert, fillNetStateDash } from './components/internetLayer'; // internet panel on state pages; internet layer: ongoing shutdown line
+import { fillNetAlert, fillNetStateDash, sharedNetView } from './components/internetLayer'; // internet panel on state pages; internet layer: ongoing shutdown line
 import { fillHealthStateDash } from './components/healthLayer'; // health layer: panel on state pages
 import { fillMethaneStateDash } from './components/methaneLayer'; // methane plumes panel on state pages
 import { fillRoadsStateDash, findRoadOnMap } from './components/roadsLayer'; // roads panel on state pages
@@ -250,6 +250,9 @@ window.addEventListener('hashchange', () => {
 });
 
 async function start(): Promise<void> {
+  // internet layer: shared link. /?net=all or /?net=2019 opens the Internet history view, so the layer is
+  // switched on before the first render; a value the layer does not accept does nothing, other layers stay as they are.
+  if (sharedNetView()) switchLayerOn('internet');
   try {
     store.data = await loadData();
     render();

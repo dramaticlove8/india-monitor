@@ -1,5 +1,7 @@
-import type { Feature, Geometry } from 'geojson';
-import type { GeoPath } from 'd3-geo';
+import type { Feature, FeatureCollection, Geometry } from 'geojson';
+import { geoMercator, geoPath, type GeoPath } from 'd3-geo';
+import { feature } from 'topojson-client';
+import type { Topology } from 'topojson-specification';
 import type { Lang } from '../data/types';
 import { getState } from '../data/states';
 import { esc, formatDate, formatTime, safeUrl } from '../lib/html';
@@ -91,14 +93,31 @@ export interface Traffic {
   networks?: { id: string; name: string; asns: number[]; points: [string, number][] }[];
 }
 
-/** outages-traffic.json: one relative line per state (Cloudflare regions), values hourly from `start`. */
+/** A Cloudflare-confirmed outage in India over the last 12 months (its own words and labels). */
+export interface PastOutage {
+  id: string;
+  start: string | null;
+  end: string | null;
+  scope: string | null;
+  states: string[];
+  networks: string[];
+  type: string | null;
+  cause: string | null;
+  text: string;
+  url: string | null;
+}
+
+/** outages-traffic.json: Cloudflare extras. One relative line per state (values hourly from `start`),
+ *  the confirmed outages of the last 12 months, and the speed-test summary. Each part may be missing. */
 export interface StateTraffic {
   sample: boolean;
-  generatedAt: string;
-  start: string;
-  stepMinutes: number;
-  note: string;
-  states: Record<string, { name: string; geoId: string; values: (number | null)[] }>;
+  generatedAt?: string;
+  start?: string;
+  stepMinutes?: number;
+  note?: string;
+  states?: Record<string, { name: string; geoId: string; values: (number | null)[] }>;
+  past?: { checkedAt: string; items: PastOutage[] };
+  quality?: { checkedAt: string; download: number | null; upload: number | null; latency: number | null; latencyLoaded: number | null; jitter: number | null; from: string | null; to: string | null };
 }
 
 export interface OutageData {
@@ -112,7 +131,7 @@ export interface OutageData {
 }
 
 /** [id, state code or null, state as written, date listed (YYYY-MM-DD), connection, nature, length in hours (null = none given; missing = not read yet)] */
-export type HistoryRow = [number, string | null, string, string | null, string | null, string | null, (number | null)?];
+export type HistoryRow = [number, string | null, string, string | null, string | null, string | null, (number | null)?, (string | null)?, (string | null)?];
 
 export interface OutageHistory {
   sample: boolean;
@@ -125,6 +144,8 @@ export interface OutageHistory {
   topStates: [string, number][] | null;
   /** True when our copy holds (nearly) every entry SFLC.in counts. */
   complete: boolean;
+  /** Prefix for the order paths in the rows (SFLC.in's address). */
+  orderBase?: string;
   rows: HistoryRow[];
 }
 
@@ -180,9 +201,21 @@ const TXT = {
   sdTitle: 'Internet shutdowns',
   sdNow: (name: string) => `No internet shutdown or outage reported in ${name} in the last 7 days.`,
   sdRecent: 'Listed by SFLC.in in the last 12 months',
-  sdNote: 'Each line is one SFLC.in entry (date listed · connection · nature); one entry can cover several districts or days.',
+  sdNote: 'Each line is one SFLC.in entry (date listed · districts · connection · nature · order, as SFLC.in gives them); one entry can cover several districts or days. The district map counts entries naming each district.',
   sdMore: 'Show on the map',
   alertMap: 'Map',
+  byMonth: 'By month (the month each entry was listed)',
+  orders: (n: number, all: number) => `${n} of ${all} entries link the official order (as a PDF on SFLC.in).`,
+  share: 'Share on WhatsApp',
+  shareText: (what: string) => `${what}: internet shutdowns in India listed by SFLC.in, on India Monitor`,
+  pastTitle: (n: number) => `Outages confirmed by Cloudflare in India, last 12 months: ${n}`,
+  pastNone: 'Cloudflare confirmed no outages in India in the last 12 months.',
+  pastMore: (n: number) => `and ${n} more`,
+  qualityLine: (dl: string, ul: string, lat: string) => `Speed tests on Cloudflare from India (median): download ${dl}, upload ${ul}, latency ${lat}.`,
+  qualityNote: 'From people who ran Cloudflare’s speed test; not a survey of every connection.',
+  districtsTitle: 'Districts named by SFLC.in, since 2012',
+  districtsNote: (n: number) => `${n} district name${n === 1 ? '' : 's'} as SFLC.in wrote ${n === 1 ? 'it' : 'them'} could not be matched to our map:`,
+  districtsLegend: 'Entries naming the district',
   mapNow: 'Last 7 days',
   mapHistory: 'Since 2012',
   mapLabel: 'Show on the map',
@@ -225,12 +258,12 @@ export function loadStateTraffic(): Promise<StateTraffic> {
 
 /** A state's line as [time, value] points (missing hours left out). */
 function statePoints(st: StateTraffic, code: string): [string, number][] {
-  const s = st.states[code];
-  if (!s) return [];
+  const s = st.states?.[code];
+  if (!s || !st.start || !st.stepMinutes) return [];
   const t0 = Date.parse(st.start);
   const out: [string, number][] = [];
   s.values.forEach((v, i) => {
-    if (v !== null && v !== undefined) out.push([new Date(t0 + i * st.stepMinutes * 60000).toISOString(), v]);
+    if (v !== null && v !== undefined) out.push([new Date(t0 + i * st.stepMinutes! * 60000).toISOString(), v]);
   });
   return out;
 }
@@ -377,7 +410,7 @@ function breakdownHtml(rows: HistoryRow[], lang: Lang, oneState: boolean, cls: s
 }
 
 /** A small bar chart: one bar per year, the count above it, the year (2 digits) below. Bars can be buttons. */
-function barsSvg(pairs: [string, number][], label: string, pick?: { selected: string | null }): string {
+function barsSvg(pairs: [string, number][], label: string, pick?: { selected: string | null }, tick: (k: string) => string = (y) => `'${y.slice(-2)}`): string {
   if (!pairs.length) return '';
   const W = 320;
   const H = 92;
@@ -395,7 +428,7 @@ function barsSvg(pairs: [string, number][], label: string, pick?: { selected: st
         <rect class="net-bar__hit" x="${(i * bw).toFixed(1)}" y="0" width="${bw.toFixed(1)}" height="${H}"></rect>
         <rect class="net-bar" x="${x.toFixed(1)}" y="${base - h}" width="${(bw * 0.7).toFixed(1)}" height="${Math.max(h, v ? 1 : 0)}" rx="1.5"></rect>
         ${v ? `<text class="net-bar__v" x="${cx.toFixed(1)}" y="${base - h - 3}">${v}</text>` : ''}
-        <text class="net-bar__y" x="${cx.toFixed(1)}" y="${H - 4}">${esc(`'${y.slice(-2)}`)}</text></g>`;
+        <text class="net-bar__y" x="${cx.toFixed(1)}" y="${H - 4}">${esc(tick(y))}</text></g>`;
     })
     .join('');
   const aria = `${label}: ${pairs.map(([y, v]) => `${y} ${v}`).join(', ')}`;
@@ -450,7 +483,7 @@ function trafficHtml(d: OutageData, lang: Lang, sel: string, st: StateTraffic | 
   if (!tr || !tr.points?.length) body = `<p class="livemap__netnone">${esc(TXT.trafficNone)}</p>`;
   else {
     const nets = tr.networks ?? [];
-    const stateCodes = st ? Object.keys(st.states).sort((a, b) => stateName(a, lang).localeCompare(stateName(b, lang))) : [];
+    const stateCodes = st?.states ? Object.keys(st.states).sort((a, b) => stateName(a, lang).localeCompare(stateName(b, lang))) : [];
     const opt = (v: string, label: string) => `<option value="${esc(v)}"${v === sel ? ' selected' : ''}>${esc(label)}</option>`;
     const chooser = nets.length || stateCodes.length
       ? `<label class="livemap__nettr"><span>${esc(TXT.trafficFor)}</span>
@@ -488,11 +521,72 @@ function trafficHtml(d: OutageData, lang: Lang, sel: string, st: StateTraffic | 
         ? `<p class="livemap__netsub">${esc(TXT.dipsTitle)}</p><ul class="net-dips">${dipsShown.map((dp) => `<li>${esc(dipText(dp, lang))}</li>`).join('')}</ul>`
         : '';
     body = `${chooser}${trafficSvg(pts, dipsShown, `${TXT.trafficLabel}: ${label}`)}
+      ${sel === 'in' ? qualityHtml(st) : ''}
       ${tr.ok ? '' : `<p class="livemap__netfail">${esc(TXT.trafficOld)} ${esc(formatTime(tr.checkedAt, lang))}.</p>`}
       ${dips}
       <p class="netc__note">${esc(note)} ${ext(CF_TRAFFIC_URL, 'Cloudflare Radar')}</p>`;
   }
   return `<details class="livemap__netbox" open><summary>${esc(TXT.trafficTitle)}</summary>${body}</details>`;
+}
+
+const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+
+/** Entries per calendar month (the month each was listed), for the rows shown. */
+function monthsSvg(rows: HistoryRow[]): string {
+  const n = new Array<number>(12).fill(0);
+  for (const r of rows) if (r[3]) n[Number(r[3].slice(5, 7)) - 1]++;
+  if (!n.some(Boolean)) return '';
+  return `<p class="livemap__netsub">${esc(TXT.byMonth)}</p>${barsSvg(MONTHS.map((m, i) => [m, n[i]]), TXT.byMonth, undefined, (m) => m.slice(0, 1))}`;
+}
+
+/** The order PDF of a history row, as a full SFLC.in address, or null. */
+function orderUrl(h: OutageHistory, r: HistoryRow): string | null {
+  return r[7] ? `${h.orderBase ?? 'https://internetshutdowns.in'}${r[7]}` : null;
+}
+
+/** The page address for a map view (kept in ?net=…; the hash route is left alone). */
+function viewUrl(mode: MapMode): string {
+  const u = new URL(location.href);
+  if (mode.kind === 'hist') u.searchParams.set('net', mode.year ?? 'all');
+  else u.searchParams.delete('net');
+  return u.href;
+}
+
+/** The view a shared link asks for: ?net=all (since 2012) or ?net=2019 (one year). */
+export function sharedNetView(): MapMode | null {
+  const v = new URLSearchParams(location.search).get('net');
+  if (!v) return null;
+  if (v === 'all') return { kind: 'hist', year: null };
+  return /^(20\d\d)$/.test(v) ? { kind: 'hist', year: v } : null;
+}
+
+function shareHtml(mode: MapMode, total: number): string {
+  const what = mode.kind === 'hist' && mode.year ? `${mode.year}: ${total}` : `Since 2012: ${total}`;
+  const text = `${TXT.shareText(what)} ${viewUrl(mode.kind === 'hist' ? mode : { kind: 'hist', year: null })}`;
+  return `<a class="net-share" href="https://wa.me/?text=${encodeURIComponent(text)}" target="_blank" rel="noopener noreferrer">${esc(TXT.share)}</a>`;
+}
+
+/** Cloudflare's confirmed outages of the last 12 months, newest first (8 shown, the rest counted). */
+function pastHtml(st: StateTraffic | null, lang: Lang): string {
+  const p = st?.past;
+  if (!p) return '';
+  const items = p.items ?? [];
+  const li = items.slice(0, 8).map((o) => {
+    const where = o.scope || (o.networks.length ? o.networks.join(', ') : 'India');
+    const cause = o.cause ? ` · ${CAUSE_NAME[o.cause] ?? o.cause}` : '';
+    const when = o.start ? formatDate(o.start.slice(0, 10), lang) : '';
+    return `<li>${esc(when)} · ${esc(where)}${esc(cause)}${o.url ? ` ${ext(o.url, 'Source')}` : ''}</li>`;
+  }).join('');
+  return `<details class="livemap__netbox"><summary>${esc(items.length ? TXT.pastTitle(items.length) : TXT.pastNone)}</summary>
+    ${items.length ? `<ul class="net-dips">${li}${items.length > 8 ? `<li>${esc(TXT.pastMore(items.length - 8))}</li>` : ''}</ul>` : ''}
+    <p class="netc__note">${esc(TXT.noCause)} ${ext('https://radar.cloudflare.com/outage-center', 'Cloudflare Radar Outage Center')}</p></details>`;
+}
+
+function qualityHtml(st: StateTraffic | null): string {
+  const q = st?.quality;
+  if (!q || (q.download === null && q.latency === null)) return '';
+  const f = (v: number | null, u: string) => (v === null ? '–' : `${v} ${u}`);
+  return `<p class="livemap__netbd">${esc(TXT.qualityLine(f(q.download, 'Mbps'), f(q.upload, 'Mbps'), f(q.latency, 'ms')))} <span class="netc__note">${esc(TXT.qualityNote)}</span></p>`;
 }
 
 /** Map mode: the last 7 days, or the history (all years or one year). */
@@ -518,6 +612,9 @@ function historyHtml(h: OutageHistory | null, mode: MapMode, lang: Lang): string
     ${barsSvg(h.yearTotals, TXT.historyTitle, { selected: year })}
     ${year ? `<p class="livemap__netsub">${esc(TXT.histLegend(year))}: ${rows.length}</p>` : top ? `<p class="livemap__netsub">${esc(TXT.topStates)}: ${top}</p>` : ''}
     ${breakdownHtml(rows, lang, false, 'livemap__netbd')}
+    ${monthsSvg(rows)}
+    ${rows.some((r) => r[7]) ? `<p class="livemap__netbd">${esc(TXT.orders(rows.filter((r) => r[7]).length, rows.length))}</p>` : ''}
+    <p class="livemap__netshare">${shareHtml(mode, year ? rows.length : total)}</p>
     <p class="netc__note">${esc(TXT.historyNote)} ${esc(TXT.lengthNote)} ${ext(h.source.url, h.source.name)} (<a href="${esc(safeUrl(h.source.licenceUrl))}" target="_blank" rel="noopener noreferrer">${esc(h.licence)}</a>)</p>
   </details>`;
 }
@@ -535,7 +632,10 @@ function popHtml(title: string, events: OutageEvent[], d: OutageData, lang: Lang
 function histPopHtml(h: OutageHistory, code: string, year: string | null, lang: Lang): string {
   const all = historyFor(h, code);
   const rows = year ? all.filter((r) => r[3]?.startsWith(year)) : all;
-  const latest = rows.slice(0, 3).map((r) => `<li>${r[3] ? esc(formatDate(r[3], lang)) : ''}${r[4] ? ` · ${esc(r[4])}` : ''}${r[5] ? ` · ${esc(r[5])}` : ''}${typeof r[6] === 'number' ? ` · ${esc(fmtHours(r[6]))}` : ''}</li>`).join('');
+  const latest = rows.slice(0, 3).map((r) => {
+    const o = orderUrl(h, r);
+    return `<li>${r[3] ? esc(formatDate(r[3], lang)) : ''}${r[8] ? ` · ${esc(r[8])}` : ''}${r[4] ? ` · ${esc(r[4])}` : ''}${r[5] ? ` · ${esc(r[5])}` : ''}${typeof r[6] === 'number' ? ` · ${esc(fmtHours(r[6]))}` : ''}${o ? ` · ${ext(o, TXT.order)}` : ''}</li>`;
+  }).join('');
   return `
     <button type="button" class="pop__close" aria-label="${esc(t('close', lang))}">×</button>
     <h3>${esc(stateName(code, lang))}</h3>
@@ -603,7 +703,7 @@ export function internetLayer(ctx: InternetLayerContext): InternetLayer {
   let histCounts = new Map<string, number>();
   let requested = false;
   let lastScale = 1;
-  let mode: MapMode = { kind: 'now' };
+  let mode: MapMode = sharedNetView() ?? { kind: 'now' };
   let trSel = 'in';
 
   function draw(d: OutageData) {
@@ -680,6 +780,7 @@ export function internetLayer(ctx: InternetLayerContext): InternetLayer {
       </div>`);
     }
     parts.push(trafficHtml(d, lang, trSel, stTraffic));
+    parts.push(pastHtml(stTraffic, lang));
     parts.push(historyHtml(history, mode, lang));
     const srcs = d.sources.map((s) => `${ext(s.url, s.name)} (<a href="${esc(safeUrl(s.licenceUrl))}" target="_blank" rel="noopener noreferrer">${esc(s.licence)}</a>)${s.ok ? '' : ` <span class="livemap__netfail">${esc(TXT.notChecked)}</span>`}`);
     parts.push(`<p class="livemap__netsrc">${d.sample ? '<span class="badge-sample">SAMPLE</span> ' : ''}${TXT.sources}: ${srcs.join(' · ')} · ${esc(t('updated', lang))} ${esc(formatTime(d.generatedAt, lang))}. ${esc(TXT.windowNote)}</p>`);
@@ -688,6 +789,12 @@ export function internetLayer(ctx: InternetLayerContext): InternetLayer {
 
   function setMode(m: MapMode) {
     mode = m;
+    // Keep the view in the address, so it can be copied or shared (the hash route is not touched).
+    try {
+      window.history.replaceState(window.history.state, '', viewUrl(m));
+    } catch {
+      /* some embedded views do not allow it */
+    }
     if (data) {
       draw(data);
       ctx.onDrawn();
@@ -753,7 +860,12 @@ export function internetLayer(ctx: InternetLayerContext): InternetLayer {
       loadOutageHistory()
         .then((h) => {
           history = h;
-          if (section.isConnected) renderPanel();
+          if (!section.isConnected) return;
+          // A shared link may open on the history view: the map can only shade it once the history is here.
+          if (mode.kind === 'hist' && data) {
+            draw(data);
+            ctx.onDrawn();
+          } else renderPanel();
         })
         .catch((err) => console.error(err));
       loadStateTraffic()
@@ -809,8 +921,8 @@ export function fillNetStateDash(root: HTMLElement, lang: Lang): void {
   const code = root.querySelector<HTMLElement>('[data-state-dash]')?.dataset.stateDash;
   if (!panel || !code) return;
   const name = stateName(code, lang);
-  Promise.all([loadOutageHistory(), loadOutages().catch(() => null), loadStateTraffic().catch(() => null)])
-    .then(([h, d, st]) => {
+  Promise.all([loadOutageHistory(), loadOutages().catch(() => null), loadStateTraffic().catch(() => null), loadDistricts().catch(() => null)])
+    .then(([h, d, st, dist]) => {
       if (!panel.isConnected) return;
       const rows = historyFor(h, code);
       const since = new Date(Date.now() - 365 * 86400000).toISOString().slice(0, 10);
@@ -827,7 +939,10 @@ export function fillNetStateDash(root: HTMLElement, lang: Lang): void {
         : `<p class="net-sd__calm">${esc(TXT.sdNow(name))}</p>`;
       const recent = recentRows
         .slice(0, 5)
-        .map((r) => `<li>${esc(formatDate(r[3]!, lang))}${r[4] ? ` · ${esc(r[4])}` : ''}${r[5] ? ` · ${esc(r[5])}` : ''}</li>`)
+        .map((r) => {
+          const o = orderUrl(h, r);
+          return `<li>${esc(formatDate(r[3]!, lang))}${r[8] ? ` · ${esc(r[8])}` : ''}${r[4] ? ` · ${esc(r[4])}` : ''}${r[5] ? ` · ${esc(r[5])}` : ''}${o ? ` · ${ext(o, TXT.order)}` : ''}</li>`;
+        })
         .join('');
       // The older history in one line: the total since 2012 and the busiest year.
       const perYear = new Map<string, number>();
@@ -845,6 +960,7 @@ export function fillNetStateDash(root: HTMLElement, lang: Lang): void {
           ${now}
           ${recent ? `<p class="livemap__netsub">${esc(TXT.sdRecent)}</p><ul class="net-sd__recent">${recent}</ul>` : ''}
           <p class="net-sd__hist">${esc(summary)}</p>
+          ${dist ? districtMapHtml(rows, code, dist) : ''}
           ${traffic}
           ${h.complete || !h.total ? '' : `<p class="sdash__note">${esc(TXT.partial(h.rows.length, h.total))}</p>`}
           <p class="sdash__note">${esc(TXT.sdNote)} ${esc(TXT.noCause)}</p>
@@ -853,6 +969,88 @@ export function fillNetStateDash(root: HTMLElement, lang: Lang): void {
       panel.hidden = false;
     })
     .catch((err) => console.error(err));
+}
+
+// ---------- districts on the state page
+
+interface DistrictsFile {
+  labels: [string, string, number, number][];
+  topo: Topology;
+}
+let distFile: Promise<DistrictsFile> | null = null;
+function loadDistricts(): Promise<DistrictsFile> {
+  distFile ??= fetch('./data/india-districts.json').then((r) => {
+    if (!r.ok) throw new Error(`india-districts.json: ${r.status}`);
+    return r.json() as Promise<DistrictsFile>;
+  });
+  distFile.catch(() => (distFile = null));
+  return distFile;
+}
+
+const normName = (v: string) => v.toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f]/g, '').replace(/\(.*?\)/g, '').replace(/\b(district|dist)\b/g, '').replace(/[^a-z]/g, '');
+
+/** SFLC.in spellings that differ from our map's names (older spellings, or a place inside a district). Only sure cases. */
+const DIST_ALIAS: Record<string, [string, string]> = {
+  'JK|shupiyan': ['JK', 'Shopiyan'], 'JK|shopian': ['JK', 'Shopiyan'], 'JK|baramula': ['JK', 'Baramulla'], 'JK|badgam': ['JK', 'Budgam'],
+  'JK|bandipore': ['JK', 'Bandipora'], 'JK|poonch': ['JK', 'Punch'], 'JK|leh': ['LA', 'Leh'], 'JK|kargil': ['LA', 'Kargil'],
+  'RJ|jhunjhunun': ['RJ', 'Jhunjhunu'], 'RJ|jalor': ['RJ', 'Jalore'], 'RJ|chittaurgarh': ['RJ', 'Chittorgarh'], 'RJ|dhaulpur': ['RJ', 'Dholpur'],
+  'AR|itanagar': ['AR', 'Papum Pare'], 'PB|sahibzadaajitsinghnagar': ['PB', 'S.A.S. Nagar'], 'PB|firozpur': ['PB', 'Ferozepur'],
+  'PB|srimuktasahib': ['PB', 'Sri Muktsar Sahib'], 'PB|muktsar': ['PB', 'Sri Muktsar Sahib'], 'GJ|mahesana': ['GJ', 'Mehsana'],
+  'GJ|panchmahals': ['GJ', 'Panchmahal'], 'GJ|ahmadabad': ['GJ', 'Ahmedabad'], 'GJ|dohad': ['GJ', 'Dahod'], 'GJ|kachchh': ['GJ', 'Kutch'],
+  'GJ|thedangs': ['GJ', 'Dang'], 'TR|unakoti': ['TR', 'Unokoti'], 'TR|dhalal': ['TR', 'Dhalai'], 'TS|asifabad': ['TS', 'Komaram Bheem'],
+};
+
+/** Counts per district of the state (map index → entries), and the names that could not be matched. */
+function districtCounts(rows: HistoryRow[], code: string, dist: DistrictsFile): { counts: Map<number, number>; unmatched: Map<string, number> } {
+  const index = new Map(dist.labels.map(([name, st], i) => [`${st}|${normName(name)}`, i]));
+  const delhi = dist.labels.findIndex(([, st]) => st === 'DL');
+  const counts = new Map<number, number>();
+  const unmatched = new Map<string, number>();
+  for (const r of rows) {
+    if (!r[8]) continue;
+    const seen = new Set<number>();
+    for (const raw of r[8].split(',')) {
+      const name = raw.trim();
+      if (!name) continue;
+      const key = `${code}|${normName(name)}`;
+      const alias = DIST_ALIAS[key];
+      let i = alias ? index.get(`${alias[0]}|${normName(alias[1])}`) : index.get(key);
+      if (i === undefined && code === 'DL' && delhi >= 0) i = delhi; // our map has Delhi as one district
+      if (i === undefined) unmatched.set(name, (unmatched.get(name) ?? 0) + 1);
+      else seen.add(i);
+    }
+    for (const i of seen) counts.set(i, (counts.get(i) ?? 0) + 1);
+  }
+  return { counts, unmatched };
+}
+
+/** A small map of the state's districts, shaded by how many SFLC.in entries name each. */
+function districtMapHtml(rows: HistoryRow[], code: string, dist: DistrictsFile): string {
+  const { counts, unmatched } = districtCounts(rows, code, dist);
+  if (!counts.size) return '';
+  const all = (feature(dist.topo, dist.topo.objects.districts as never) as unknown as FeatureCollection<Geometry>).features;
+  // The state's own districts, plus any outside it that its entries name (Leh and Kargil in older Jammu and Kashmir entries).
+  const mine = all.map((f, i) => ({ f, i })).filter(({ i }) => dist.labels[i]?.[1] === code || counts.has(i));
+  if (!mine.length) return '';
+  const W = 320;
+  const H = 240;
+  const proj = geoMercator().fitExtent([[4, 4], [W - 4, H - 4]], { type: 'FeatureCollection', features: mine.map((m) => m.f) } as FeatureCollection<Geometry>);
+  const path = geoPath(proj);
+  const max = Math.max(...counts.values());
+  const step = (n: number) => (n ? Math.min(5, 1 + Math.floor((4 * Math.log(n)) / Math.log(Math.max(2, max)))) : 0);
+  const shapes = mine
+    .map(({ f, i }) => {
+      const n = counts.get(i) ?? 0;
+      const name = dist.labels[i]?.[0] ?? '';
+      return `<path class="net-dm ${n ? `net-h--${step(n)}` : 'net-dm--0'}" d="${path(f) ?? ''}"><title>${esc(`${name}: ${n}`)}</title></path>`;
+    })
+    .join('');
+  const top = [...counts].sort((a, b) => b[1] - a[1]).slice(0, 5).map(([i, n]) => `${dist.labels[i][0]} ${n}`).join(' · ');
+  const miss = [...unmatched].sort((a, b) => b[1] - a[1]);
+  return `<p class="livemap__netsub">${esc(TXT.districtsTitle)}</p>
+    <svg class="net-dmap" viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(`${TXT.districtsTitle}: ${top}`)}">${shapes}</svg>
+    <p class="net-sd__hist">${esc(TXT.districtsLegend)}: ${esc(top)}</p>
+    ${miss.length ? `<p class="sdash__note">${esc(TXT.districtsNote(miss.length))} ${esc(miss.slice(0, 6).map(([n, c]) => `${n} (${c})`).join(', '))}${miss.length > 6 ? ' …' : ''}</p>` : ''}`;
 }
 
 // ---------- home page line

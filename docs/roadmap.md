@@ -96,6 +96,8 @@ Follows the build plan in the project draft. Tick items as they are done.
   - [x] Round 2 (29 Dec 2026): English only; SFLC.in "Active" entries over a year old leave the map; Cloudflare network names labelled "Networks affected", SFLC.in's as "Connection"; Cloudflare traffic line (7 days, relative) with verified dips; SFLC.in history since 2012 (`outages-history.json`: all 94 list pages read once, then only new ones) with a bar chart per year and the count in each state's card; "Internet shutdowns" panel on state pages; IODA permission email drafted (`docs/ioda-permission-email.md`)
   - [x] Round 3 (29 Dec 2026): history on the map ("Since 2012" and one year at a time, tap a year bar), split by connection and nature, lengths of shutdowns (all 936 entry pages read once with the owner's OK), traffic chooser (all India, Jio, Airtel, Vi, BSNL, states), state traffic line on state pages
   - [ ] Home page line when a shutdown is ongoing (waiting for the UI session's OK on home.ts and main.ts)
+  - [x] Round 4 (31 Dec 2026): month chart, order links, Cloudflare outages of the last 12 months, speed-test summary, shareable history view + WhatsApp, district map on state pages
+  - [ ] Internet subscribers per 100 people: TRAI asks for permission by email first (draft: `docs/trai-permission-email.md`)
   - [ ] IODA (Georgia Tech): the owner sends the permission email; use its signals only if they say yes
 - [ ] Government updates layer
   - [x] Sources checked (`docs/government-sources.md`): PIB allows reuse but blocks automated readers; Gazette, MyGov not usable; Tripura and Meghalaya allow reuse without asking; most states need emailed permission

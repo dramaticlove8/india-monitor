@@ -121,13 +121,13 @@ jobs:
               echo "Restored outages.json from the data branch"
             fi
             # outages-history.json: SFLC.in's list since 2012; the job adds only new entries to it.
-            # Keep whichever copy has more shutdown lengths (the repo's copy was filled once by hand; the runner has no page cache).
+            # Keep whichever copy has more filled in (lengths, orders, districts: the repo copy was filled once by hand; the runner has no page cache).
             if git show FETCH_HEAD:outages-history.json > /tmp/outages-history.json 2>/dev/null; then
-              if node -e "const f=(p)=>JSON.parse(require('fs').readFileSync(p,'utf8')).rows.filter(r=>r.length>6).length;process.exit(f('/tmp/outages-history.json')>=f('web/public/data/outages-history.json')?0:1)"; then
+              if node -e "const f=(p)=>JSON.parse(require('fs').readFileSync(p,'utf8')).rows.reduce((n,r)=>n+r.length,0);process.exit(f('/tmp/outages-history.json')>=f('web/public/data/outages-history.json')?0:1)"; then
                 cp /tmp/outages-history.json web/public/data/outages-history.json
                 echo "Restored outages-history.json from the data branch"
               else
-                echo "Kept the repo's outages-history.json (more lengths than the data branch copy)"
+                echo "Kept the repo's outages-history.json (more filled in than the data branch copy)"
               fi
             fi
             # outages-traffic.json: Cloudflare traffic per state; kept if a run cannot read it.
