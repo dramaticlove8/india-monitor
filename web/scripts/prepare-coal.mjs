@@ -391,6 +391,13 @@ if (existsSync(CCO_FILE)) {
   for (const [st, v] of Object.entries(c.coal)) {
     if (c.history[st]?.at(-1) !== v || c.history[st]?.at(-2) !== c.coalPrev[st]) throw new Error(`state-production.json: history for ${st} does not end with coalPrev, coal`);
   }
+  // Import countries add up to India's imports; royalty, DMF and pit-head stock by state add up to India's figures.
+  const near = (x, y) => Math.abs(x - y) <= 0.02;
+  if (!near(c.imports.countries.reduce((a, [, v]) => a + v, 0), c.imports.total)) throw new Error('state-production.json: import countries do not add up to imports.total');
+  const roy = Object.entries(c.royalty).filter(([k]) => k !== 'unit');
+  if (!near(roy.reduce((a, [, v]) => a + v[0], 0), c.india.royalty) || !near(roy.reduce((a, [, v]) => a + v[1], 0), c.india.dmf)) throw new Error('state-production.json: royalty or DMF by state does not add up');
+  const stk = Object.values(c.stock);
+  if (!near(stk.reduce((a, v) => a + v[1], 0), c.india.stock) || !near(stk.reduce((a, v) => a + v[0], 0), c.india.stockPrev)) throw new Error('state-production.json: pit-head stock by state does not add up');
   const { _match, ...companies } = c.companies;
   const cil = Object.values(companies).filter((x) => x.cil).reduce((a, x) => a + x.mt, 0);
   if (Math.abs(cil - c.india.cil) > 0.01) throw new Error(`state-production.json: Coal India companies add up to ${cil.toFixed(3)}, not ${c.india.cil}`);

@@ -1,5 +1,5 @@
 {
- "_note": "Typed in from the Coal Directory of India 2024-25 (Coal Controller's Organisation, Ministry of Coal, dated 13 Nov 2025). coal/coking = Statement 3.2 (PDF page 71); coalPrev and history = Table 3.9 'State Wise Raw Coal Production in last Ten Years' (PDF pages 83-84); lignite and ligniteHistory = Table 3.10 (PDF page 85); companies = Statement 3.1 'Raw Coal Production in India by Company' (PDF page 71); ports and imports = Section 8 summary, 'mainly imported through ports such as ...' (PDF page 266; Table 8.5 itself has no text layer). Million tonnes (MT). Meghalaya produced none after 2017-18 in this table (null). prepare-coal.mjs checks that states add up to the all-India totals for every year.",
+ "_note": "Typed in from the Coal Directory of India 2024-25 (Coal Controller's Organisation, Ministry of Coal, dated 13 Nov 2025). coal/coking = Statement 3.2 (PDF page 71); coalPrev and history = Table 3.9 'State Wise Raw Coal Production in last Ten Years' (PDF pages 83-84); lignite and ligniteHistory = Table 3.10 (PDF page 85); companies = Statement 3.1 'Raw Coal Production in India by Company' (PDF page 71); imports.ports = the highlights' 'mainly imported through ports such as ...' (PDF page 35; Table 8.5 itself has no text layer); imports.countries = Statement 8.2 (PDF page 189); royalty = Table 7.2 'State Wise Payment of Royalty, DMF, NMET and other Taxes during 2024-25 (Coal)', columns royalty and DMF, crore rupees (PDF page 183); stock = Table 5.5 'State Wise Pit-Head Closing Stock of Raw Coal during last Ten Years', last two years (PDF page 157). Million tonnes (MT). Meghalaya produced none after 2017-18 in this table (null). prepare-coal.mjs checks that states add up to the all-India totals for every year.",
  "source": {
   "name": "Coal Controller's Organisation, Ministry of Coal",
   "dataset": "Coal Directory of India 2024-25",
@@ -359,6 +359,137 @@
     ],
     "st": "MH"
    }
+  ],
+  "countries": [
+   [
+    "Indonesia",
+    104.651
+   ],
+   [
+    "Australia",
+    33.035
+   ],
+   [
+    "South Africa",
+    31.133
+   ],
+   [
+    "Russia",
+    23.653
+   ],
+   [
+    "USA",
+    20.141
+   ],
+   [
+    "Singapore",
+    10.968
+   ],
+   [
+    "Mozambique",
+    8.362
+   ],
+   [
+    "UAE",
+    3.213
+   ],
+   [
+    "Colombia",
+    2.399
+   ],
+   [
+    "Switzerland",
+    2.094
+   ],
+   [
+    "Others",
+    3.973
+   ]
+  ]
+ },
+ "royalty": {
+  "unit": "crore rupees",
+  "AS": [
+   23.27,
+   6.98
+  ],
+  "CG": [
+   3462.27,
+   894.98
+  ],
+  "JK": [
+   0.0,
+   0.0
+  ],
+  "JH": [
+   5380.92,
+   1609.29
+  ],
+  "MH": [
+   2207.6,
+   626.34
+  ],
+  "MP": [
+   3933.39,
+   1136.22
+  ],
+  "OD": [
+   3686.71,
+   981.19
+  ],
+  "TS": [
+   2997.26,
+   756.28
+  ],
+  "UP": [
+   582.98,
+   180.66
+  ],
+  "WB": [
+   59.57,
+   17.57
+  ]
+ },
+ "stock": {
+  "AS": [
+   0.079,
+   0.016
+  ],
+  "CG": [
+   33.354,
+   30.608
+  ],
+  "JK": [
+   0.005,
+   0.013
+  ],
+  "JH": [
+   25.45,
+   29.509
+  ],
+  "MP": [
+   5.965,
+   7.622
+  ],
+  "MH": [
+   9.291,
+   9.729
+  ],
+  "OD": [
+   25.536,
+   40.272
+  ],
+  "TS": [
+   5.325,
+   9.07
+  ],
+  "UP": [
+   0.319,
+   0.376
+  ],
+  "WB": [
+   3.422,
+   3.673
   ]
  },
  "india": {
@@ -390,6 +521,10 @@
    42.921,
    45.133
   ],
-  "cil": 781.056
+  "cil": 781.056,
+  "royalty": 22333.98,
+  "dmf": 6209.5,
+  "stock": 130.887,
+  "stockPrev": 108.746
  }
 }

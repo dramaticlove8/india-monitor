@@ -117,8 +117,12 @@ export interface CoalData {
     /** Output by company, keyed by GEM's owner name. */
     companies?: Record<string, { short: string; mt: number; cil: boolean }>;
     /** Coal imports: India's total and its ten biggest customs ports (match = terminal port or name). */
-    imports?: { total: number; prev: number; ports: { name: string; mt: number; match: string[]; st: string }[] };
-    india: { coal: number; coalPrev: number; coking: number; lignite: number; cil?: number; history?: number[]; ligniteHistory?: number[] };
+    imports?: { total: number; prev: number; ports: { name: string; mt: number; match: string[]; st: string }[]; countries?: [string, number][] };
+    /** Royalty and District Mineral Foundation money paid for coal, by state: [royalty, DMF], crore rupees. */
+    royalty?: Record<string, [number, number] | string>;
+    /** Pit-head closing stock by state: [previous year, this year], million tonnes. */
+    stock?: Record<string, [number, number]>;
+    india: { coal: number; coalPrev: number; coking: number; lignite: number; cil?: number; history?: number[]; ligniteHistory?: number[]; royalty?: number; dmf?: number; stock?: number; stockPrev?: number };
   };
 }
 
@@ -268,6 +272,10 @@ const S = {
   sdTrendCoal: 'Coal',
   sdTrendLig: 'Lignite',
   sdSince: 'Since {y0}: {chg}.',
+  importsFrom: 'India imported {total} Mt of coal in {y} ({chg} on a year before), mainly from {list} (official, Coal Directory of India).',
+  sdFrom: 'India’s imported coal comes mainly from {list}.',
+  sdRoyalty: 'Paid for this state’s coal in {y}: ₹{roy} crore in royalty to the state, and ₹{dmf} crore to District Mineral Foundations, which spend it in mining areas (official).',
+  sdStock: 'Coal waiting at the mines (pit-head stock) at the end of {y}: {now} Mt, {chg} {prev} Mt a year before (official).',
   sdImports: 'Coal imports through the state’s ports, among India’s ten biggest ({y}, official)',
   sdNote: 'Mines, coalfields and terminals as tracked by Global Energy Monitor, with their latest yearly figures; not live. Only mines and terminals of about 1 million tonnes a year or more are tracked.',
 } as const satisfies Record<string, string>;
@@ -597,6 +605,11 @@ export function createCoalLayer(o: {
     }));
     keyEl.querySelector('.livemap__clsrc')!.innerHTML =
       `${esc(fill(S.asOf, { m: d.source.release, t: d.terminalSource.release }))}<br>${esc(S.layer)}: ${credit(d.source)} · ${credit(d.terminalSource)} · ${d.mines.length} ${esc(S.minesCount)} · ${d.terminals.length} ${esc(S.terminalsCount)}`;
+    const imp = d.official?.imports;
+    if (imp?.countries) {
+      const chg = imp.prev ? `${imp.total < imp.prev ? 'down' : 'up'} ${Math.abs(((imp.total - imp.prev) / imp.prev) * 100).toFixed(1)}%` : '';
+      keyEl.querySelector('.livemap__clsrc')!.insertAdjacentHTML('afterbegin', `${esc(fill(S.importsFrom, { total: nf.format(Math.round(imp.total * 10) / 10), y: d.official!.year, chg, list: countryList(imp.countries, 5) }))}<br>`);
+    }
     forced = null;
     if (o.focus && o.openPop) fillFind(d);
     else findForm?.setAttribute('hidden', '');
@@ -1062,6 +1075,11 @@ export function createCoalLayer(o: {
 
 // ---------- State page panel: the state's coal (filled into [data-sd-coal]) ----------
 
+/** "Indonesia 104.7 Mt, Australia 33 Mt, ..." for the first n countries (not "Others"). */
+function countryList(c: [string, number][], n: number): string {
+  return c.filter(([k]) => k !== 'Others').slice(0, n).map(([k, v]) => `${k} ${nf.format(Math.round(v * 10) / 10)} Mt`).join(', ');
+}
+
 /** Ten years of official coal (or lignite) output for a state, as small bars. */
 function trendHtml(d: CoalData, code: string): string {
   const off = d.official;
@@ -1129,7 +1147,24 @@ export function coalStatePanelHtml(d: CoalData, code: string): string {
       ${fields.length ? `<p class="clsd__line"><span>${esc(S.sdFields)}:</span> ${esc(fields.join(', '))}</p>` : ''}
       ${(() => {
         const ports = off?.imports?.ports.filter((pt) => pt.st === code) ?? [];
-        return off && ports.length ? `<p class="clsd__line"><span>${esc(fill(S.sdImports, { y: off.year }))}:</span> ${esc(ports.map((pt) => `${pt.name} ${nf.format(Math.round(pt.mt * 10) / 10)} Mt`).join(', '))}</p>` : '';
+        const from = off?.imports?.countries ? ` ${fill(S.sdFrom, { list: countryList(off.imports.countries, 4) })}` : '';
+        return off && ports.length ? `<p class="clsd__line"><span>${esc(fill(S.sdImports, { y: off.year }))}:</span> ${esc(ports.map((pt) => `${pt.name} ${nf.format(Math.round(pt.mt * 10) / 10)} Mt`).join(', '))}.${esc(from)}</p>` : '';
+      })()}
+      ${(() => {
+        const r = off?.royalty?.[code];
+        if (!off || !Array.isArray(r) || r[0] < 1) return '';
+        // The table books payments where companies report them: West Bengal shows ₹60 crore for 36 Mt (about ₹17 a tonne,
+        // other states ₹137 or more), so a state whose royalty is under ₹50 a tonne mined is left out rather than shown misleadingly.
+        const mt = off.coal[code] ?? 0;
+        if (mt > 0 && (r[0] * 1e7) / (mt * 1e6) < 50) return '';
+        return `<p class="clsd__line">${esc(fill(S.sdRoyalty, { y: off.year, roy: nf0.format(r[0]), dmf: nf0.format(r[1]) }))}</p>`;
+      })()}
+      ${(() => {
+        const k = off?.stock?.[code];
+        if (!off || !k || k[1] < 0.5) return '';
+        const [prev, now] = k;
+        const r1 = (v: number) => nf.format(Math.round(v * 10) / 10);
+        return `<p class="clsd__line">${esc(fill(S.sdStock, { y: off.year, now: r1(now), chg: now >= prev ? 'up from' : 'down from', prev: r1(prev) }))}</p>`;
       })()}
       ${terms.length ? `<p class="clsd__line"><span>${esc(S.sdTerms)}:</span> ${esc(fill(S.sdTermsLine, { n: String(terms.length), cap: nf0.format(capOp), more: notWorking ? `; ${notWorking} being built or planned` : '' }))}</p>` : ''}
       <p class="sdash__note">${esc(S.sdNote)}</p>
