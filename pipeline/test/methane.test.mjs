@@ -6,7 +6,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { deflateRawSync } from 'node:zlib';
-import { buildMethane, checkColumns, isCoarse, parseCsv, PLUME_COLUMNS, SOURCE_COLUMNS, unzip } from '../methane-lib.mjs';
+import { buildMethane, checkColumns, isCoarse, parseCsv, PLUME_COLUMNS, SOURCE_COLUMNS, sitesKey, unzip } from '../methane-lib.mjs';
 
 /** A minimal zip writer (deflate), enough for unzip() to read back. */
 function makeZip(files) {
@@ -78,6 +78,14 @@ test('checkColumns fails loudly when a column disappears', () => {
   const rows = parseCsv(SOURCES.replace('emission_status', 'status_now'));
   assert.throws(() => checkColumns(rows, SOURCE_COLUMNS, 'sources'), /missing column\(s\) emission_status/);
   assert.doesNotThrow(() => checkColumns(parseCsv(SOURCES), SOURCE_COLUMNS, 'sources'));
+});
+
+test('sitesKey changes when a named site changes, not otherwise', () => {
+  const a = { coal: [{ id: 'M1', name: 'A Mine', owner: 'X Ltd', lat: 23.7, lon: 86.4 }], steel: [] };
+  const b = { coal: [{ id: 'M1', name: 'A Mine', owner: 'Y Ltd', lat: 23.7, lon: 86.4 }], steel: [] };
+  assert.equal(sitesKey(a), sitesKey(structuredClone(a)));
+  assert.notEqual(sitesKey(a), sitesKey(b));
+  assert.match(sitesKey({}), /^[0-9a-f]{8}$/);
 });
 
 test('buildMethane keeps India, sorts plumes, names close sites and lists coarse plumes apart', () => {

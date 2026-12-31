@@ -28,7 +28,7 @@
 // methane.json is therefore also CC BY-NC-SA 4.0.
 
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
-import { buildMethane, checkColumns, iso, km, parseCsv, PLUME_COLUMNS, SOURCE_COLUMNS, unzip } from './methane-lib.mjs';
+import { buildMethane, checkColumns, iso, km, METHANE_FORMAT, parseCsv, PLUME_COLUMNS, SOURCE_COLUMNS, sitesKey, unzip } from './methane-lib.mjs';
 
 const ZIP_URL = 'https://unepazeconomyadlsstorage.blob.core.windows.net/public/unep_methanedata_detected_plumes_csv.zip';
 const PLUMES = 'unep_methanedata_detected_plumes.csv';
@@ -48,6 +48,24 @@ const zipFile = opt('--zip');
 const now = opt('--now') ? Date.parse(opt('--now')) : Date.now();
 const outFile = opt('--out') ?? new URL('web/public/data/methane.json', ROOT);
 
+// ---------- named sites from our other layers (GEM trackers, CC BY 4.0) ----------
+
+const readJson = (name) => {
+  try {
+    return JSON.parse(readFileSync(new URL(`web/public/data/${name}`, ROOT), 'utf8'));
+  } catch {
+    return null;
+  }
+};
+const coalData = readJson('coal.json');
+const industryData = readJson('industry.json');
+const oilGasData = readJson('oil-gas.json');
+const sites = {
+  coal: coalData?.mines ?? [],
+  steel: (industryData?.plants ?? []).filter((p) => p.sector === 'steel'),
+  oilgas: oilGasData?.sites ?? [],
+};
+
 // ---------- get the zip (only when it changed) ----------
 
 let previous = null;
@@ -64,8 +82,12 @@ if (zipFile) {
   if (opt('--file-time')) lastModified = iso(Date.parse(opt('--file-time')));
 } else {
   const headers = { 'User-Agent': USER_AGENT };
-  // A file from before the coarse list was added is read again in full, so it gets one.
-  if (previous?.sourceFileTime && previous.sources?.length && Array.isArray(previous.coarse)) headers['If-Modified-Since'] = new Date(previous.sourceFileTime).toUTCString();
+  // Skip an unchanged IMEO file only when our last file was written by this version of the job
+  // (METHANE_FORMAT) from the same named sites: after a change to the job or to the coal,
+  // industry or oil and gas files, the zip is read again in full so methane.json catches up.
+  const same = previous?.formatVersion === METHANE_FORMAT && previous?.sitesKey === sitesKey(sites);
+  if (same && previous.sourceFileTime && previous.sources?.length) headers['If-Modified-Since'] = new Date(previous.sourceFileTime).toUTCString();
+  else if (previous) console.log('methane.json is from an older job version or other named sites: reading the IMEO file in full.');
   const res = await fetch(ZIP_URL, { headers });
   if (res.status === 304) {
     console.log(`IMEO file unchanged since ${previous.sourceFileTime}; methane.json left as it is.`);
@@ -138,24 +160,6 @@ function districtOf(lon, lat) {
   return best;
 }
 
-// ---------- named sites from our other layers (GEM trackers, CC BY 4.0) ----------
-
-const readJson = (name) => {
-  try {
-    return JSON.parse(readFileSync(new URL(`web/public/data/${name}`, ROOT), 'utf8'));
-  } catch {
-    return null;
-  }
-};
-const coalData = readJson('coal.json');
-const industryData = readJson('industry.json');
-const oilGasData = readJson('oil-gas.json');
-const sites = {
-  coal: coalData?.mines ?? [],
-  steel: (industryData?.plants ?? []).filter((p) => p.sector === 'steel'),
-  oilgas: oilGasData?.sites ?? [],
-};
-
 // ---------- read, check and filter ----------
 
 const plumes = parseCsv(unzip(zip, PLUMES));
@@ -173,6 +177,8 @@ if (!out.length) {
 }
 
 const result = {
+  formatVersion: METHANE_FORMAT,
+  sitesKey: sitesKey(sites),
   generatedAt: iso(now),
   sourceFileTime: lastModified ?? previous?.sourceFileTime ?? null,
   source: {

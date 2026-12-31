@@ -110,6 +110,25 @@ export const isCoarse = (satellite) => /TROPOMI|Sentinel-5/i.test(satellite ?? '
 export const NAME_KM = { steel: 2, coal: 5, oilgas: 5 };
 
 /**
+ * Version of what methane.mjs writes. Raise it whenever the job's output changes (new fields,
+ * other rules), so the next run rebuilds methane.json even if IMEO's file has not changed.
+ * 2: coarse plumes, site names, coal mine id and owner (31 Dec 2026).
+ */
+export const METHANE_FORMAT = 2;
+
+/** Short fingerprint of the named sites a run used (names, positions, owners), to notice when they change. */
+export function sitesKey(sites) {
+  let h = 2166136261; // FNV-1a, 32 bit
+  for (const sector of Object.keys(NAME_KM).sort()) {
+    for (const x of sites[sector] ?? []) {
+      const line = `${sector}|${x.id ?? ''}|${x.name}|${x.lat}|${x.lon}|${sector === 'coal' ? (x.owner ?? '') : ''}\n`;
+      for (let i = 0; i < line.length; i++) h = Math.imul(h ^ line.charCodeAt(i), 16777619);
+    }
+  }
+  return (h >>> 0).toString(16).padStart(8, '0');
+}
+
+/**
  * @param o.plumes, o.sources  IMEO rows (parseCsv)
  * @param o.country            'India'
  * @param o.districtOf         (lon, lat) => { s: { name, st }, km } | null
