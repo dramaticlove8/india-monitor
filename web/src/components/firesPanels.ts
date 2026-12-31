@@ -6,7 +6,7 @@
 import type { Lang } from '../data/types';
 import { esc, formatTime } from '../lib/html';
 import { t, type StringKey } from '../lib/i18n';
-import { HOUR, STRENGTH_KEY, ago, isIndRow, link, loadFires, parkName, stateName, strength, type FiresData } from './firesLayer';
+import { HOUR, STRENGTH_KEY, ago, districtDays, isIndRow, link, loadDistricts, loadFires, parkName, stateName, strength, type FiresData, type FiresDistricts } from './firesLayer';
 
 interface FiresHistory {
   sample?: boolean;
@@ -167,9 +167,15 @@ function barChart(bars: Bar[], label: string, opts: { tall?: boolean; ticks?: nu
     .map((b, i) => ((i % tickEvery === 0 && bars.length - 1 - i >= tickEvery / 2) || i === bars.length - 1 ? `<span style="left:${(((i + 0.5) * step) / W) * 100}%">${esc(shortDate(b.day))}</span>` : ''))
     .join('');
   return `<figure class="fi-ch">
-      <svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" role="img" aria-label="${esc(label)}">${rects}<line class="fi-ch__base" x1="0" x2="${W}" y1="${H}" y2="${H}"/></svg>
-      <figcaption class="fi-ch__ticks">${ticks}</figcaption>
+      <svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" aria-hidden="true">${rects}<line class="fi-ch__base" x1="0" x2="${W}" y1="${H}" y2="${H}"/></svg>
+      <figcaption class="fi-ch__ticks" aria-hidden="true">${ticks}</figcaption>
+      ${srTable(label, bars.map((b) => [shortDate(b.day), b.none ? 'no full data' : `${fmt(b.open)}${b.ind ? ` + ${fmt(b.ind)} industrial` : ''}`]))}
     </figure>`;
+}
+
+/** The numbers of a chart as a plain table that only screen readers read. */
+function srTable(caption: string, rows: [string, string][]): string {
+  return `<table class="visually-hidden"><caption>${esc(caption)}</caption><tbody>${rows.map(([a, b]) => `<tr><th scope="row">${esc(a)}</th><td>${esc(b)}</td></tr>`).join('')}</tbody></table>`;
 }
 
 /** Daily bars for these states from the history: open fires (orange) and likely industrial (grey). */
@@ -269,7 +275,8 @@ function delhiAirBlock(h: FiresHistory, bars: Bar[], lang: Lang): string {
   const src = h.delhiPm25Source;
   return `<p class="fi-ch__title">${esc(t('fiDelhiPm', lang))}</p>
       <figure class="fi-ch">
-        <svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" role="img" aria-label="${esc(t('fiDelhiPm', lang))}"><path class="fi-ch__line" d="${d}"/><line class="fi-ch__base" x1="0" x2="${W}" y1="${H}" y2="${H}"/></svg>
+        <svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" aria-hidden="true"><path class="fi-ch__line" d="${d}"/><line class="fi-ch__base" x1="0" x2="${W}" y1="${H}" y2="${H}"/></svg>
+        ${srTable(t('fiDelhiPm', lang), bars.map((b, i) => [shortDate(b.day), vals[i] == null ? 'no data' : `${Math.round(vals[i]!)} µg/m³`]))}
       </figure>
       <p class="sdash__note">${esc(t('fiDelhiPmPeak', lang).replace('{n}', String(Math.round(max))).replace('{day}', shortDate(bars[peakI].day)))} ${esc(t('fiDelhiPmNote', lang))}${src ? ` ${link(src.url, t('fiDelhiPmCredit', lang))}` : ''}</p>`;
 }
@@ -323,6 +330,31 @@ function calendarBlock(h: FiresHistory, code: string, lang: Lang): string {
       <p class="sdash__note">${esc(t('fiCalBusiest', lang).replace('{month}', name(busiest.key, 'long')).replace('{n}', fmt(busiest.open)))}</p>
     </div>`;
 }
+/**
+ * Districts of one state whose open fires rose (or fell) most in the last 7 whole days against
+ * the 7 before, from fires-districts.json. Shown only with at least 12 of the 14 days covered.
+ */
+function risingBlock(x: FiresDistricts, code: string, lang: Lang): string {
+  const rows: { name: string; now: number; before: number }[] = [];
+  for (const [i, [st, name]] of Object.entries(x.names)) {
+    if (st !== code) continue;
+    const now = districtDays(x, Number(i), 7);
+    const before = districtDays(x, Number(i), 7, 7);
+    if ([...now, ...before].filter((d) => d.open == null).length > 2) return '';
+    const sum = (a: typeof now) => a.reduce((s, d) => s + (d.open ?? 0), 0);
+    rows.push({ name, now: sum(now), before: sum(before) });
+  }
+  const up = rows.filter((r) => r.now >= 10 && r.now >= r.before * 1.5 && r.now - r.before >= 5).sort((a, b) => b.now - b.before - (a.now - a.before)).slice(0, 3);
+  const down = rows.filter((r) => r.before >= 10 && r.now <= r.before * 0.5).sort((a, b) => a.now - a.before - (b.now - b.before)).slice(0, 3);
+  if (!up.length && !down.length) return '';
+  const item = (r: (typeof rows)[number]) => `<span lang="en">${esc(r.name)}</span> ${fmt(r.now)} <span class="fi-rise__was">(${esc(t('fiRiseWas', lang).replace('{n}', fmt(r.before)))})</span>`;
+  return `<div class="fi-rise">
+      <p class="fi-ch__title">${esc(t('fiRiseTitle', lang))}</p>
+      ${up.length ? `<p class="sdash__note"><b class="fi-sd__up">↑ ${esc(t('fiRiseUp', lang))}:</b> ${up.map(item).join(' · ')}</p>` : ''}
+      ${down.length ? `<p class="sdash__note"><b class="fi-sd__down">↓ ${esc(t('fiRiseDown', lang))}:</b> ${down.map(item).join(' · ')}</p>` : ''}
+    </div>`;
+}
+
 /** 1234 → "1.2k", for small calendar cells. */
 const short = (n: number) => (n >= 10000 ? `${Math.round(n / 1000)}k` : n >= 1000 ? `${(n / 1000).toFixed(1)}k` : String(n));
 
@@ -414,8 +446,8 @@ export function fillFiresStateDash(root: HTMLElement, lang: Lang): void {
   const panel = root.querySelector<HTMLElement>('[data-sd-fi]');
   const code = root.querySelector<HTMLElement>('[data-state-dash]')?.dataset.stateDash;
   if (!panel || !code) return;
-  Promise.all([loadFires(), loadHistory(), loadFsi()])
-    .then(([d, h, fsi]) => {
+  Promise.all([loadFires(), loadHistory(), loadFsi(), loadDistricts()])
+    .then(([d, h, fsi, dx]) => {
       if (!panel.isConnected) return;
       const mine = new Map(d.districts.filter((r) => r[0] === code).map((r) => [r[2], r]));
       const fsiHtml = fsiBlock(fsi, code, lang);
@@ -460,7 +492,7 @@ export function fillFiresStateDash(root: HTMLElement, lang: Lang): void {
         <header class="panel__head"><h2 id="sd-fi">${esc(t('fiSdTitle', lang))}</h2>
           <span class="wpanel__count">${d.sample ? '<span class="badge-sample">SAMPLE</span> ' : ''}${fmt(total)}</span></header>
         <div class="panel__body fi-sd">
-          <div class="fi-sd__a">${now48}</div>
+          <div class="fi-sd__a">${now48}${dx ? risingBlock(dx, code, lang) : ''}</div>
           <div class="fi-sd__b">
             ${weekAny ? `<p class="fi-ch__title">${esc(t('fiWeekState', lang))}</p>${barChart(week!, t('fiWeekState', lang))}${chartKey(lang, !!h?.sample)}` : ''}
             ${h ? calendarBlock(h, code, lang) : ''}
@@ -559,7 +591,11 @@ export function fillFiresSearch(root: HTMLElement, query: string, lang: Lang): v
   const box = root.querySelector<HTMLElement>('[data-search-fires]');
   const words = query.toLowerCase().split(/\s+/).filter(Boolean);
   if (!box || !words.length) return;
-  const hit = (s: string) => words.every((w) => s.toLowerCase().includes(w));
+  // Every word of the query must start a word of the name ("gir" finds Gir and Giridih, not Janjgir).
+  const hit = (s: string) => {
+    const parts = s.toLowerCase().split(/[^a-z0-9]+/).filter(Boolean);
+    return words.every((w) => parts.some((p) => p.startsWith(w)));
+  };
   loadFires()
     .then((d) => {
       if (!box.isConnected || d.sample) return;
@@ -586,7 +622,7 @@ export function fillFiresSearch(root: HTMLElement, query: string, lang: Lang): v
         if (!hit(`${name} ${stateName(st, lang)}`) || rows.length >= 12) continue;
         rows.push({
           st,
-          html: `<b lang="en">${esc(name)}</b>, ${esc(stateName(st, lang))} · ${esc(t('fiSearchDistrict', lang).replace('{n}', fmt(n)))} · ${esc(t('fiSdStrongest', lang))}: ${esc(t(STRENGTH_KEY[strength(frp)], lang).replace(/\s*\(.*\)$/, '').toLowerCase())} · ${esc(t('fiSdLast', lang))} ${esc(ago(new Date(last).getTime(), lang))}`,
+          html: `<b lang="en">${esc(name)}</b>, ${esc(stateName(st, lang))} · ${esc(t(n === 1 ? 'fiSearchDistrictOne' : 'fiSearchDistrict', lang).replace('{n}', fmt(n)))} · ${esc(t('fiSdStrongest', lang))}: ${esc(t(STRENGTH_KEY[strength(frp)], lang).replace(/\s*\(.*\)$/, '').toLowerCase())} · ${esc(t('fiSdLast', lang))} ${esc(ago(new Date(last).getTime(), lang))}`,
         });
       }
       if (!rows.length) return;

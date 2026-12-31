@@ -69,6 +69,8 @@ interface Fire {
 interface Bubble {
   st: string;
   name: string;
+  /** district index in our map */
+  i: number;
   n: number;
   frp: number;
   last: string;
@@ -123,6 +125,50 @@ function kmBetween(lat1: number, lon1: number, lat2: number, lon2: number): numb
 function compass(lat1: number, lon1: number, lat2: number, lon2: number): string {
   const deg = (Math.atan2((lon2 - lon1) * Math.cos((lat1 * Math.PI) / 180), lat2 - lat1) * 180) / Math.PI;
   return ['N', 'NE', 'E', 'SE', 'S', 'SW', 'W', 'NW'][Math.round(((deg + 360) % 360) / 45) % 8];
+}
+
+// ---------- district daily counts (fires-districts.json, last 90 days) ----------
+
+export interface FiresDistricts {
+  generatedAt: string;
+  /** district index → [state code, district name] */
+  names: Record<string, [string, string]>;
+  /** IST day → done, st = district index → [all, likely industrial] */
+  days: Record<string, { done: boolean; st: Record<string, [number, number]> }>;
+}
+let districtsPromise: Promise<FiresDistricts | null> | null = null;
+/** Per-district daily counts; null when the file is not there yet. */
+export function loadDistricts(): Promise<FiresDistricts | null> {
+  districtsPromise ??= fetch('./data/fires-districts.json')
+    .then((r) => (r.ok ? (r.json() as Promise<FiresDistricts>) : null))
+    .catch(() => null);
+  return districtsPromise;
+}
+const istDayOf = (ms: number) => new Date(ms + 5.5 * HOUR).toISOString().slice(0, 10);
+/** Open fires (likely industrial left out) for one district over `n` whole days before today; null for a day without full data. */
+export function districtDays(x: FiresDistricts, i: number, n: number, endOffset = 0): { day: string; open: number | null }[] {
+  const out: { day: string; open: number | null }[] = [];
+  const today = Date.now();
+  for (let k = n + endOffset; k > endOffset; k--) {
+    const day = istDayOf(today - k * 24 * HOUR);
+    const rec = x.days[day];
+    const c = rec?.st[String(i)];
+    out.push({ day, open: rec?.done ? (c ? c[0] - c[1] : 0) : null });
+  }
+  return out;
+}
+/** A 7-day mini chart for a district card, with a plain list for screen readers. */
+function districtWeek(x: FiresDistricts, i: number, lang: Lang): string {
+  const days = districtDays(x, i, 7);
+  if (days.filter((d) => d.open == null).length > 2) return '';
+  const max = Math.max(1, ...days.map((d) => d.open ?? 0));
+  const label = (d: string) => new Date(`${d}T00:00:00Z`).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', timeZone: 'UTC' });
+  const bars = days
+    .map((d, k) => (d.open == null ? `<rect class="fi-ch__none" x="${k * 10 + 1}" y="26" width="8" height="4"/>` : `<rect class="fi-ch__open" x="${k * 10 + 1}" y="${(30 - (d.open / max) * 28).toFixed(1)}" width="8" height="${Math.max(d.open ? 1 : 0, (d.open / max) * 28).toFixed(1)}"/>`))
+    .join('');
+  return `<p class="pop__note fi-pop__week"><span>${esc(t('fiWeekDistrict', lang))}</span>
+      <svg viewBox="0 0 70 30" aria-hidden="true">${bars}</svg></p>
+      <ul class="visually-hidden">${days.map((d) => `<li>${esc(label(d.day))}: ${d.open == null ? esc(t('fiCalNoData', lang)) : d.open}</li>`).join('')}</ul>`;
 }
 
 /** Likely industrial: next to a known site, or at a spot hot on many nights over the months. */
@@ -236,6 +282,7 @@ export function createFiresLayer(o: {
 }) {
   const { section, svgEl, project, lang } = o;
   let data: FiresData | null = null;
+  let dist: FiresDistricts | null = null;
   let requested = false;
   let fires: Fire[] = [];
   let bubbles: Bubble[] = [];
@@ -311,7 +358,7 @@ export function createFiresLayer(o: {
     bubbles = rows.map(([st, name, i, n, frp, last], k) => {
       const w = where.get(i)!;
       const el = els[k];
-      return { st, name, n, frp, last, x: w.x / w.n, y: w.y / w.n, el, circle: el.querySelector('circle')!, label: el.querySelector('text')!, r: 0 };
+      return { st, name, i, n, frp, last, x: w.x / w.n, y: w.y / w.n, el, circle: el.querySelector('circle')!, label: el.querySelector('text')!, r: 0 };
     });
     section.querySelector('.livemap__fisrc')!.innerHTML = sourceLine(d, fires.length, rows.length, lang, fires.filter(isInd).length);
     o.redraw();
@@ -325,6 +372,7 @@ export function createFiresLayer(o: {
         if (!section.isConnected) return;
         data = d;
         draw();
+        loadDistricts().then((x) => (dist = x)); // for the 7-day chart in district cards
       })
       .catch((err) => {
         console.error(err);
@@ -552,6 +600,7 @@ export function createFiresLayer(o: {
         ${row('fiStrongest', b.frp ? `${b.frp} ${t('fiMW', lang)}` : '–')}
         ${row('fiLatest', `${formatTime(b.last, lang)} (${ago(new Date(b.last).getTime(), lang)})`)}
       </ul>
+      ${dist ? districtWeek(dist, b.i, lang) : ''}
       <p class="pop__note">${esc(t('fiZoomIn', lang))}</p>
       ${cardEnd(d)}`;
   }

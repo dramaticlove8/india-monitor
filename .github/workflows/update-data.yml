@@ -183,6 +183,11 @@ jobs:
             cp /tmp/fires-hot.json pipeline/data/fires-hot.json
             echo "Restored fires-hot.json from the data branch"
           fi
+          # fires-districts.json: per-district daily counts, 90 days; until the data branch has one, the seed in main is used.
+          if git show FETCH_HEAD:fires-districts.json > /tmp/fires-districts.json 2>/dev/null; then
+            cp /tmp/fires-districts.json web/public/data/fires-districts.json
+            echo "Restored fires-districts.json from the data branch"
+          fi
 
       # Fuel and food prices: start from the last saved file, so the 6-hour gap is kept
       # and a failed source keeps its last prices (with their own dates).
@@ -415,6 +420,7 @@ jobs:
           cp web/public/data/fires.json "$tmp/" # fires layer
           cp web/public/data/fires-history.json "$tmp/" 2>/dev/null || true # fires layer: daily history
           cp pipeline/data/fires-hot.json "$tmp/" 2>/dev/null || true # fires layer: always-hot spots
+          cp web/public/data/fires-districts.json "$tmp/" 2>/dev/null || true # fires layer: district daily counts
           cp web/public/data/port-alerts.json web/public/data/port-sea.json "$tmp/" 2>/dev/null || true # ports layer
           cp web/public/data/port-visits.json "$tmp/" 2>/dev/null || true # ports layer
           cp web/public/data/government.json "$tmp/" 2>/dev/null || true # government updates layer
@@ -439,6 +445,7 @@ jobs:
           git add fires.json # fires layer
           if [ -f fires-history.json ]; then git add fires-history.json; fi # fires layer: daily history
           if [ -f fires-hot.json ]; then git add fires-hot.json; fi # fires layer: always-hot spots
+          if [ -f fires-districts.json ]; then git add fires-districts.json; fi # fires layer: district daily counts
           for f in port-alerts.json port-sea.json port-visits.json; do if [ -f $f ]; then git add $f; fi; done # ports layer
           if [ -f government.json ]; then git add government.json; fi # government updates layer
           if [ -f prices.json ]; then git add prices.json; fi # prices layer

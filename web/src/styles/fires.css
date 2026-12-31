@@ -122,3 +122,12 @@
 /* State panel: map button and share link side by side */
 .fi-sd__actions { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 1rem; }
 .fi-share { color: var(--accent); font-size: 0.9rem; }
+
+/* District card: 7-day mini chart */
+.fi-pop__week { display: flex; align-items: center; gap: 0.5rem; }
+.fi-pop__week svg { width: 70px; height: 30px; flex: none; }
+/* State panel: rising and falling districts */
+.fi-rise { margin-top: 0.6rem; }
+.fi-rise__was { color: var(--muted); }
+.fi-pop__week .fi-ch__open { fill: #f97316; }
+.fi-pop__week .fi-ch__none { fill: var(--line); }

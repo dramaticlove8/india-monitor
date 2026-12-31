@@ -25,7 +25,7 @@
 
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { acqTime, addHot, applyFill, bbox, confidence, districtOf, hotFinder, istDay, istNight, loadSites, mergeHistory, parkFinder, parseCsv, readHistory, readHot, shapes, siteFinder, writeHistory, writeHot } from './fire-common.mjs';
+import { acqTime, addHot, applyFill, bbox, mergeDistricts, readDistricts, writeDistricts, confidence, districtOf, hotFinder, istDay, istNight, loadSites, mergeHistory, parkFinder, parseCsv, readHistory, readHot, shapes, siteFinder, writeHistory, writeHot } from './fire-common.mjs';
 
 const API = 'https://firms.modaps.eosdis.nasa.gov/api/area/csv';
 const ROOT = new URL('..', import.meta.url);
@@ -111,7 +111,7 @@ for (const [si, src] of SOURCES.entries()) {
     }
     const site = siteNear(lat, lon);
     const night = (r.daynight ?? '').toUpperCase() === 'N';
-    histDets.push({ t, st: d.st, ind: site >= 0, lat, lon, night }); // every detection of the fetch counts in the history
+    histDets.push({ t, st: d.st, di: d.i, ind: site >= 0, lat, lon, night }); // every detection of the fetch counts in the history
     if (now - t > KEEP_MS) {
       old++;
       continue;
@@ -221,6 +221,9 @@ if (!failedAll || sample) {
     now,
   );
   if (!offline || sample) writeHistory(hist, out.generatedAt, out.credit, sample);
+  // The same per district, last 90 days (fires-districts.json).
+  const dist = mergeDistricts(readDistricts(), histDets, fetchFrom, now);
+  if (!offline || sample) writeDistricts(dist, out.generatedAt, out.credit);
   const today = hist.days[istDay(now)];
   console.log(`History: ${Object.keys(hist.days).length} days; today so far ${Object.values(today?.st ?? {}).reduce((s, c) => s + c[0], 0)} detections.`);
 } else {

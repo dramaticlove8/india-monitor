@@ -192,6 +192,8 @@ Runs on every workflow run (every 30 minutes).
 
 **Always-hot spots:** each run adds its night detections to `pipeline/data/fires-hot.json` (restored from and saved to the data branch) and marks detections at spots hot on 10+ of the last 90 nights in all three 30-day blocks (column `hot`). Seed it again with `node pipeline/fires-backfill.mjs --hot` (90 days, about 54 requests). Each run also asks Open-Meteo for Delhi's PM2.5 (last 3 days) and copies any missing day from `pipeline/data/fires-history-fill.json` (written by `fires-backfill.mjs --fill --from … --to …`).
 
+**District counts:** each run also adds per-district daily counts to `web/public/data/fires-districts.json` (90 days; restored from and saved to the data branch). Seed it again with `node pipeline/fires-backfill.mjs --districts`.
+
 **Self-check:** `node pipeline/fires-check.mjs` runs after the fires step (workflow step "Fires self-check") and prints `::warning::` lines for anything odd; it reads files only and always exits 0.
 
 **Big-fire rule check (once, by hand):** `node pipeline/fires-cluster-check.mjs` (needs `FIRMS_MAP_KEY`; 6 requests) prints the densest squares of strong detections on three busy past days; it set the status-bar rule in `web/src/components/firesPanels.ts`.

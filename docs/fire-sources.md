@@ -77,6 +77,10 @@ Seeded once by the user (`fires-backfill.mjs --hot`, 29 Dec 2026): 67,181 night 
 
 CPCB keeps no daily history we may reuse (its daily bulletin is copyrighted; see `docs/air-quality-sources.md`). Delhi's page therefore shows, under the stubble-season bars, a line of Delhi's **daily mean PM2.5 from the CAMS global model** (0.4° square over central Delhi) via the **Open-Meteo Air Quality API**, the same source and terms as the air layer's estimates (free for non-profit sites, CC BY 4.0, credited with a link next to the chart). One request on 29 Dec 2026 (approved by the user) gave daily means since 1 Sep 2025 (`pipeline/data/fires-history-fill.json`); the fires job then asks for the last 3 days on every run (1 small request) and stores whole IST days in `fires-history.json` (`delhiPm25`). The note says it is a model estimate (measured levels are often much higher) and that fires and smog rising together do not show how much of the smoke comes from the fires.
 
+## District daily counts (30 Dec 2026)
+
+`web/public/data/fires-districts.json`: the same counts as `fires-history.json`, per district of our map, for the last 90 days (kept on the data branch; seeded once by the user with `fires-backfill.mjs --districts`). Same source, terms and credit as above.
+
 ## Refilling days NASA was missing
 
 `fires-backfill.mjs --fill` writes days to `pipeline/data/fires-history-fill.json`; the live job copies a day from there only when its own history (on the data branch) has none. On 29 Dec 2026 the user ran it for 30 Oct – 5 Nov 2026: NASA still had no MODIS Aqua data for 30 Oct – 3 Nov, so only 5 Nov was filled (2,672 detections, in line with the days around it); 31 Oct – 4 Nov stay gaps. Re-run later to try again.

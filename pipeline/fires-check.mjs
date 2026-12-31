@@ -61,6 +61,14 @@ else {
   if (!pm || pm < istDay(now - 3 * DAY)) warn(`Delhi PM2.5: newest day is ${pm ?? 'none'} (Open-Meteo may be failing).`);
 }
 
+const dist = read('web/public/data/fires-districts.json');
+if (!dist) warn(`fires-districts.json is ${dist === null ? 'missing' : 'not valid JSON'}.`);
+else {
+  const y = istDay(now - DAY);
+  if (!dist.days?.[y]?.done) warn(`fires-districts.json: yesterday (${y}) is not complete.`);
+  if (Object.keys(dist.days ?? {}).length > 92) warn(`fires-districts.json keeps ${Object.keys(dist.days).length} days (90 expected).`);
+}
+
 const hot = read('pipeline/data/fires-hot.json');
 if (!hot) warn(`fires-hot.json is ${hot === null ? 'missing' : 'not valid JSON'}.`);
 else {

@@ -4,12 +4,15 @@
 //   node pipeline/fires-backfill.mjs --from 2025-09-01 [--to 2026-12-27]
 //   node pipeline/fires-backfill.mjs --fill --from 2026-10-30 --to 2026-11-05
 //   node pipeline/fires-backfill.mjs --hot
+//   node pipeline/fires-backfill.mjs --districts
 //
 // --fill writes the days it covers to pipeline/data/fires-history-fill.json instead; the live job
 // copies from it any day its own history (on the data branch) is missing, e.g. days NASA had no
 // data for at the first fill.
 // --hot seeds pipeline/data/fires-hot.json (always-hot spots, see fire-common.mjs) from the night
 // detections of the last 90 days, and leaves the history alone. --from defaults to 90 days ago.
+// --districts seeds web/public/data/fires-districts.json (per-district daily counts, last 90 days)
+// the same way; the live job adds to it from then on.
 //
 // (needs FIRMS_MAP_KEY in your own terminal; never written to a file or printed)
 //
@@ -23,7 +26,7 @@
 // Terms: as pipeline/fires.mjs (docs/fire-sources.md). Days already counted by the live job
 // are rewritten only if this run covers them fully.
 
-import { acqTime, addHot, districtOf, HOT_KEEP, istNight, loadSites, mergeHistory, parseCsv, readFill, readHistory, siteFinder, writeFill, writeHistory, writeHot } from './fire-common.mjs';
+import { acqTime, addHot, districtOf, HOT_KEEP, hotFinder, istNight, readHot, loadSites, mergeDistricts, mergeHistory, parseCsv, readFill, readHistory, siteFinder, writeDistricts, writeFill, writeHistory, writeHot } from './fire-common.mjs';
 import { bbox } from './fire-common.mjs';
 
 const API = 'https://firms.modaps.eosdis.nasa.gov/api';
@@ -44,8 +47,9 @@ const opt = (n) => {
 const DAY = 86400_000;
 const day = (ms) => new Date(ms).toISOString().slice(0, 10);
 const hotMode = args.includes('--hot');
+const distMode = args.includes('--districts');
 const fillMode = args.includes('--fill');
-const from = opt('--from') ?? (hotMode ? day(Date.now() - (HOT_KEEP + 1) * DAY) : undefined);
+const from = opt('--from') ?? (hotMode || distMode ? day(Date.now() - (HOT_KEEP + 1) * DAY) : undefined);
 const to = opt('--to') ?? day(Date.now() - 2 * DAY);
 if (!/^\d{4}-\d{2}-\d{2}$/.test(from ?? '') || !/^\d{4}-\d{2}-\d{2}$/.test(to)) {
   console.error('Usage: node pipeline/fires-backfill.mjs [--fill] --from YYYY-MM-DD [--to YYYY-MM-DD]   or   --hot');
@@ -114,7 +118,7 @@ for (let t = start; t < end; t += 5 * DAY) {
       if (!Number.isFinite(lat) || !Number.isFinite(lon) || !Number.isFinite(at)) continue;
       const dist = districtOf(lon, lat);
       if (!dist) continue;
-      dets.push({ t: at, st: dist.st, ind: siteNear(lat, lon) >= 0, lat, lon, night: (r.daynight ?? '').toUpperCase() === 'N' });
+      dets.push({ t: at, st: dist.st, di: dist.i, ind: siteNear(lat, lon) >= 0, lat, lon, night: (r.daynight ?? '').toUpperCase() === 'N' });
       kept++;
     }
     console.log(`${d0}..${d1} ${id}: ${rows.length} rows, ${kept} in India`);
@@ -129,6 +133,20 @@ if (hotMode) {
   const hot = addHot({ cells: {} }, dets, end);
   writeHot(hot, stamp, istNight(start));
   console.log(`fires-hot.json: ${Object.keys(hot.cells).length} squares from ${dets.filter((d) => d.night).length} night detections, ${from} to ${to}.`);
+  process.exit(0);
+}
+if (distMode) {
+  // Mark always-hot spots as likely industrial too, with the grid the live job uses, so seeded
+  // days and live days count "likely industrial" the same way (else factory districts would
+  // seem to have fewer fires once the live job takes over).
+  const hotAt = hotFinder(readHot(), Date.now());
+  let marked = 0;
+  for (const d of dets) if (!d.ind && hotAt(d.lat, d.lon)) { d.ind = true; marked++; }
+  console.log(`${marked} detections at always-hot spots marked likely industrial.`);
+  const hist = mergeDistricts({ days: {} }, dets, start, end);
+  for (const d of skip) delete hist.days[d];
+  writeDistricts(hist, stamp, CREDIT);
+  console.log(`fires-districts.json: ${Object.keys(hist.days).length} days, ${dets.length} detections, ${from} to ${to}.`);
   process.exit(0);
 }
 if (fillMode) {

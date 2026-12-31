@@ -228,6 +228,30 @@ export function readHistory() {
   return readJson('fires-history.json') ?? { days: {} };
 }
 
+// ---------- district daily counts (web/public/data/fires-districts.json) ----------
+// Like fires-history.json, but per district (our map's district index) for the last 90 days, so
+// state pages can show rising districts and the map's district card a 7-day chart. Same counting.
+
+export const DIST_KEEP = 90;
+export function readDistricts() {
+  return readJson('fires-districts.json') ?? { days: {} };
+}
+export function mergeDistricts(hist, dets, from, to) {
+  return mergeHistory(hist, dets, from, to, (d) => String(d.di), DIST_KEEP);
+}
+export function writeDistricts(hist, generatedAt, credit) {
+  const used = new Set();
+  for (const v of Object.values(hist.days)) for (const k of Object.keys(v.st)) used.add(Number(k));
+  const out = {
+    _note: 'Satellite fire detections per district per day (IST), last 90 days, from NASA FIRMS (VIIRS NOAA-20/21, MODIS Aqua). st here = district index in india-districts.json → [all, likely industrial]; names: index → [state code, district name].',
+    generatedAt,
+    credit,
+    names: Object.fromEntries([...used].sort((a, b) => a - b).map((i) => [i, [shapes[i]?.st ?? '', shapes[i]?.name ?? '']])),
+    days: hist.days,
+  };
+  writeFileSync(DATA('fires-districts.json'), JSON.stringify(out).replace(/("\d{4}-\d{2}-\d{2}":)/g, '\n$1') + '\n');
+}
+
 // pipeline/data/fires-history-fill.json: days the live history (on the data branch) is missing,
 // filled by hand later (fires-backfill.mjs --fill), and Delhi's PM2.5 before the live job had it.
 // The live job copies an entry from here only where its own history has none.
@@ -260,16 +284,17 @@ export function applyFill(hist) {
  * cover: days fully inside are done; the day `to` falls in is partial (unless at its end).
  * Each detection: { t, st, ind } (ind = true next to a known industrial site).
  */
-export function mergeHistory(hist, dets, from, to) {
+export function mergeHistory(hist, dets, from, to, keyOf = (d) => d.st, keepDays = KEEP_DAYS) {
   const counts = new Map();
   for (const d of dets) {
     if (d.t < from || d.t > to) continue;
     const day = istDay(d.t);
     if (!counts.has(day)) counts.set(day, {});
     const c = counts.get(day);
-    c[d.st] ??= [0, 0];
-    c[d.st][0]++;
-    if (d.ind) c[d.st][1]++;
+    const k = keyOf(d);
+    c[k] ??= [0, 0];
+    c[k][0]++;
+    if (d.ind) c[k][1]++;
   }
   for (let day = istDay(from); dayStart(day) <= to; day = istDay(dayStart(day) + DAY + 3600_000)) {
     const start = dayStart(day);
@@ -279,7 +304,7 @@ export function mergeHistory(hist, dets, from, to) {
     if (old?.done && !done) continue;
     hist.days[day] = { done, st: counts.get(day) ?? {} };
   }
-  const keep = Object.keys(hist.days).sort().slice(-KEEP_DAYS);
+  const keep = Object.keys(hist.days).sort().slice(-keepDays);
   hist.days = Object.fromEntries(keep.map((k) => [k, hist.days[k]]));
   if (hist.delhiPm25) {
     const k2 = Object.keys(hist.delhiPm25).sort().slice(-KEEP_DAYS);
