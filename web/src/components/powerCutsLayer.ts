@@ -51,8 +51,10 @@ export interface PowerData {
   states: PowerState[];
   /** The last 30 days, newest first (missing in files written before 29 Dec 2026). */
   history?: { d: string; india: Row; s: Record<string, Row> }[];
-  /** Every figure equals the day before's: the source may not have updated. */
+  /** Every figure equals the last day read before it: the source may not have updated. */
   sameAsDayBefore?: boolean;
+  /** The first day of that run of identical days (files from 31 Dec 2026 on). */
+  sameSince?: string | null;
 }
 
 /** What the shading measures: shortage at peak demand, or energy not supplied over the day. */
@@ -200,11 +202,34 @@ function figuresHtml(s: PowerState, lang: Lang): string {
         <dd><b>${esc(num(s.energyMU, lang, 2))} MU</b> · ${esc(t('pwOfNeed', lang).replace('{p}', pct(s.energyPct, lang)))}</dd>
       </dl>`;
 }
-/** The "same as the day before" note, for a state only if it had figures on both days. */
+type Day = NonNullable<PowerData['history']>[number];
+/** Two days read have the same figures: All India and every state with figures on both. */
+function sameDay(a: Day, b: Day): boolean {
+  const eq = (x?: Row, y?: Row) => !!x && !!y && x.every((v, i) => v === y[i]);
+  const common = Object.keys(a.s).filter((c) => b.s[c]);
+  return eq(a.india, b.india) && common.length > 0 && common.every((c) => eq(a.s[c], b.s[c]));
+}
+/**
+ * How many days read in a row, ending with the newest, have exactly the same figures, and the
+ * first of them. Worked out from the history, so a missed day in between does not hide it.
+ */
+function sameRun(d: PowerData): { days: number; since: string } | null {
+  const h = d.history ?? [];
+  if (h.length < 2) return d.sameAsDayBefore ? { days: 2, since: dayBefore(d.forDate) } : null;
+  let i = 0;
+  while (h[i + 1] && sameDay(h[i], h[i + 1])) i++;
+  return i > 0 ? { days: i + 1, since: h[i].d } : null;
+}
+function sameText(d: PowerData, lang: Lang): string {
+  const run = sameRun(d);
+  if (!run) return '';
+  return t('pwSame', lang).replace('{n}', String(run.days)).replace('{d}', formatDate(run.since, lang));
+}
+/** The repeated-figures note, for a state only if it had figures on the day read before. */
 function sameNote(d: PowerData, code: string, lang: Lang): string {
-  const prev = d.history?.[1];
-  if (!d.sameAsDayBefore || !prev?.s[code]) return '';
-  return `<p class="pw-old-note">${esc(t('pwSame', lang))}</p>`;
+  const text = sameText(d, lang);
+  if (!text || !d.history?.[1]?.s[code]) return '';
+  return `<p class="pw-old-note">${esc(text)}</p>`;
 }
 const creditText = (lang: Lang) => `${t('pwSource', lang)}: ${t('pwCredit', lang)}`;
 
@@ -310,7 +335,8 @@ export function createPowerLayer(o: {
     const none = d.states.filter((s) => !tierOf(s));
     const parts: string[] = [];
     parts.push(`<p class="livemap__pwday"><strong>${esc(t('pwFor', lang))}:</strong> ${esc(dayText(d, lang))}${isOld(d) ? ` <span class="livemap__pwold">${esc(t('pwOld', lang))}</span>` : ''}</p>`);
-    if (d.sameAsDayBefore) parts.push(`<p class="livemap__pwold">${esc(t('pwSame', lang))}</p>`);
+    const same = sameText(d, lang);
+    if (same) parts.push(`<p class="livemap__pwold">${esc(same)}</p>`);
     parts.push(`<p class="livemap__pwindia"><strong>${esc(t('pwIndia', lang))}:</strong>
       ${esc(t('pwPeak', lang))} <b>${esc(num(d.india.peakMW, lang))} MW</b> (${esc(pct(d.india.peakPct, lang))}) ·
       ${esc(t('pwEnergy', lang))} <b>${esc(mu(d.india.energyMU, lang))}</b> (${esc(pct(d.india.energyPct, lang))})</p>`);

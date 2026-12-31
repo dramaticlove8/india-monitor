@@ -732,7 +732,7 @@ const STRINGS = {
   pwTrendPeak: { en: 'Short at peak on {n} of the last {m} days with figures.', hi: 'Short at peak on {n} of the last {m} days with figures.' },
   pwTrendDay: { en: 'Energy short on {n} of the last {m} days with figures.', hi: 'Energy short on {n} of the last {m} days with figures.' },
   pwTrendTop: { en: 'Highest: {p} on {d}.', hi: 'Highest: {p} on {d}.' },
-  pwSame: { en: 'Same figures as the day before (All India and every state with figures on both days). Vidyut PRAVAH may not have updated them.', hi: 'Same figures as the day before (All India and every state with figures on both days). Vidyut PRAVAH may not have updated them.' },
+  pwSame: { en: 'Exactly the same figures on the last {n} days read, since {d} (All India and every state with figures on those days). Vidyut PRAVAH may not have updated them.', hi: 'Exactly the same figures on the last {n} days read, since {d} (All India and every state with figures on those days). Vidyut PRAVAH may not have updated them.' },
   pwTrendGap: { en: 'no figures', hi: 'no figures' },
   pwNewsHead: { en: 'In the news', hi: 'In the news' },
   pwNewsNote: { en: 'Stories from our news sources whose headline or summary mentions power cuts in this state, as the outlet wrote them. They can say where and why; the figures above cannot.', hi: 'Stories from our news sources whose headline or summary mentions power cuts in this state, as the outlet wrote them. They can say where and why; the figures above cannot.' },

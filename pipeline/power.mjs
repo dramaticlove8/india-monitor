@@ -27,7 +27,9 @@
 //      as [peak MW, peak %, energy MU, energy %]. A day the job could not read is simply missing.
 //      The site has no other way to get past days: Vidyut PRAVAH shows only yesterday.
 //   6. Marks `sameAsDayBefore` when every figure (All India and each state read on both days) is
-//      exactly the same as the day before: the source may not have updated, and the site says so.
+//      exactly the same as on the last day read before it, even if days in between were missed:
+//      the source may not have updated, and the site says so. `sameSince` is the first day of that
+//      run of identical days.
 //
 // Where it runs: Vidyut PRAVAH refuses requests from outside India, so GitHub's servers cannot
 // read it. pipeline/power-local.mjs runs this job on the owner's computer (in India) every day
@@ -156,13 +158,18 @@ function history(old, forDate, india, states) {
     .slice(0, HISTORY_DAYS);
 }
 
-/** True when the newest day's figures equal the day before's (All India and every state on both days). */
-function sameAsDayBefore(hist) {
-  const [a, b] = hist;
-  if (!a || !b || b.d !== dayBefore(a.d)) return false;
+/** True when two history days have the same figures (All India and every state read on both days). */
+function sameDay(a, b) {
   const eq = (x, y) => x && y && x.every((v, i) => v === y[i]);
   const common = Object.keys(a.s).filter((c) => b.s[c]);
   return eq(a.india, b.india) && common.length > 0 && common.every((c) => eq(a.s[c], b.s[c]));
+}
+
+/** The first day of the run of identical days that ends with the newest day, or null if it has none. */
+function sameSince(hist) {
+  let i = 0;
+  while (hist[i + 1] && sameDay(hist[i], hist[i + 1])) i++;
+  return i > 0 ? hist[i].d : null;
 }
 
 function readOld() {
@@ -223,10 +230,11 @@ async function main() {
     states: states.sort((a, b) => b.peakPct - a.peakPct || b.energyPct - a.energyPct || a.code.localeCompare(b.code)),
     history: history(old, forDate, india, states),
   };
-  out.sameAsDayBefore = sameAsDayBefore(out.history);
+  out.sameSince = sameSince(out.history);
+  out.sameAsDayBefore = out.sameSince !== null;
   writeFileSync(outFile, JSON.stringify(out, null, 1) + '\n');
   const short = states.filter((s) => s.peakMW > 0 || s.energyMU > 0).length;
-  if (out.sameAsDayBefore) console.warn(`every figure is the same as for ${dayBefore(forDate)}: the source may not have updated`);
+  if (out.sameAsDayBefore) console.warn(`every figure is the same as on ${out.history[1].d} (identical since ${out.sameSince}): the source may not have updated`);
   console.log(`power.json: ${states.length} states for ${forDate}, ${short} with a shortage; All India peak ${india.peakMW} MW (${india.peakPct} %)${failed.length ? `; not read: ${failed.join(', ')}` : ''}`);
 }
 

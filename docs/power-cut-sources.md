@@ -65,6 +65,15 @@ Not used for the map. It could later give a "year-ago" context line if the owner
 
 Vidyut PRAVAH's home page map names Andaman & Nicobar, Lakshadweep, Dadra & Nagar Haveli and Daman & Diu but does not link them. Their pages (`/state-data/andaman-nicobar`, `lakshadweep`, `dadra-nagar-haveli`, and `ladakh`) open, but carry only the line that the figures are "provided by" the place, with no figures; `daman-diu` did not answer. One request each, once. So they stay "no data" on the map.
 
+## 31 December 2026: the figures may not be updating
+
+The reads for 27, 28 and 30 December 2026 (29 December was missed: the computer was asleep) gave
+exactly the same figures: All India 943 MW (0.5 %) short at peak and 45 MU (1.0 %) over the day,
+and every state read on those days unchanged. Real shortages do not repeat like that, so Vidyut
+PRAVAH's state figures look frozen. The job now compares each day with the last day read, even
+across a missed day, and the layer says how many days read in a row had the same figures and since
+when. If this goes on, the layer should go back to "Soon" until the source updates again.
+
 ## Daily update on the owner's computer
 
 `pipeline/power-local.mjs` runs `power.mjs` in its own clone of the repository and saves `power.json` as a new commit on the **`power-data`** branch (a normal push, never forced; only this job writes that branch). The "Update data" workflow takes `power.json` from `power-data` on every run, so the site has it within 30 minutes. Each read is the home page and 32 state pages, 4 seconds apart (about 2–3 minutes). The task starts it several times a day; `power.mjs` stops at once when the file already has every state for yesterday, and nothing is pushed when the file did not change. If the computer is off, the run happens the next time it is on; the site fades figures more than 2 days old and says so. The file keeps the last 30 days (`history`), which the map card and the state page draw as bars; a day the computer was off is a gap. A log is kept in `pipeline/.cache/power-local.log` in that clone.
