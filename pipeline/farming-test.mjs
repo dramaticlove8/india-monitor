@@ -80,6 +80,24 @@ try {
   });
   check('all-India middle', () => assert.ok(d.national.wheat.modal > 2000 && d.national.wheat.states >= 1));
   check('prices-layer crops not in the farming file', () => assert.ok(!JSON.stringify(d.states).includes('onion')));
+
+  // An early read next day: only two MP wheat mandis and the tur rows have reported so far.
+  const next = shifted(-1, 1);
+  const early = [...next.filter((r) => r.commodity === 'Wheat').slice(0, 2), ...next.filter((r) => r.commodity.includes('Tur'))];
+  const e = run(early, out, '2026-12-29');
+  check('early read keeps the states not in it yet', () => {
+    assert.equal(e.states.AS.rice.date, '2026-12-28'); // kept, with its own date
+    assert.ok(e.states.HR.paddy.grades);
+    assert.equal(e.states.MP.wheat.date, '2026-12-29'); // fresh price replaces the kept one
+    assert.equal(e.national.wheat.date, d.national.wheat.date); // thin read: last all-India price kept
+    assert.equal(e.national.wheat.markets, d.national.wheat.markets);
+  });
+  // Eight days on, a price from 28 Dec is too old to keep.
+  const late = run(early.map((r) => ({ ...r, arrival_date: '06/01/2027' })), out, '2027-01-06');
+  check('kept prices drop out after maxAgeDays', () => {
+    assert.equal(late.states.AS, undefined);
+    assert.equal(late.national.wheat.date, '2027-01-06');
+  });
   console.log(`Farming test: ${ok} checks passed.`);
 } catch (err) {
   console.error(`Farming test FAILED after ${ok} checks:`, err.message);

@@ -45,6 +45,8 @@ const MAX_PAGES = 4;
 const GAP_MS = 1500;
 const MIN_GAP_HOURS = 6;
 const MAX_AGE_DAYS = 7;
+/** An all-India price from the last file is kept over a much thinner new one while at most this many days older. */
+const NATIONAL_KEEP_DAYS = 2;
 const TOP_MARKETS = 4;
 const ROOT = new URL('..', import.meta.url);
 const STATES_TS = new URL('web/src/data/states.ts', ROOT);
@@ -463,6 +465,21 @@ for (const [code, crops] of [...byState].sort(([a], [b]) => a.localeCompare(b)))
   if (Object.keys(out).length) states[code] = out;
 }
 
+// A state or crop missing from this read (the source holds the current day's arrivals, so early reads
+// have only the mandis that have reported so far) keeps its last price from the previous file, up to
+// MAX_AGE_DAYS old. Each price keeps its own date, which the site shows and marks when old.
+const freshStates = Object.keys(states).length;
+let carried = 0;
+if (previous?.sample === false) {
+  for (const [code, crops] of Object.entries(previous.states ?? {})) {
+    for (const [id, p] of Object.entries(crops)) {
+      if (!CROPS.some((c) => c.id === id && !c.forPrices) || states[code]?.[id] || !(p?.date >= oldest)) continue;
+      (states[code] ??= {})[id] = p;
+      carried++;
+    }
+  }
+}
+
 // History: one value per day (the middle of that day's mandi prices), kept HISTORY_DAYS days.
 // Days read again later (more mandis reported) are replaced; older days come from the last file.
 for (const code of new Set([...Object.keys(prevHistory), ...daily.keys()])) {
@@ -495,9 +512,18 @@ const national = {};
 for (const c of CROPS) {
   const rows = nationalRows.get(c.id);
   if (!rows?.length) continue;
+  const markets = new Set(rows.map((x) => `${x.code}|${x.district}|${x.market}`)).size;
+  // An early read with far fewer mandis than the last file keeps the last all-India price (with its own
+  // date) while that is at most NATIONAL_KEEP_DAYS older, so a morning read does not swing the shading.
+  const prev = previous?.sample === false ? previous.national?.[c.id] : null;
+  const newestHere = rows.reduce((a, x) => (x.date > a ? x.date : a), '');
+  if (prev && prev.markets >= markets * 2 && prev.date >= addDays(newestHere, -NATIONAL_KEEP_DAYS)) {
+    national[c.id] = prev;
+    continue;
+  }
   national[c.id] = {
     modal: Math.round(median(rows.map((x) => x.modal))),
-    markets: new Set(rows.map((x) => `${x.code}|${x.district}|${x.market}`)).size,
+    markets,
     states: new Set(rows.map((x) => x.code)).size,
     date: rows.reduce((a, x) => (x.date > a ? x.date : a), ''),
   };
@@ -509,15 +535,11 @@ for (const c of CROPS) {
 // and the site leaves out prices older than maxAgeDays).
 const failedIds = new Set(failed);
 if (failedIds.size && previous?.sample === false) {
-  for (const [code, crops] of Object.entries(previous.states ?? {})) {
-    for (const id of failedIds) {
-      if (crops[id] && crops[id].date >= oldest && !states[code]?.[id]) (states[code] ??= {})[id] = crops[id];
-    }
-  }
+  // (Their state prices were already carried over above, with every other missing price.)
   for (const id of failedIds) if (previous.national?.[id] && !national[id]) national[id] = previous.national[id];
 }
 
-if (!offline && Object.keys(states).length === 0) {
+if (!offline && freshStates === 0) {
   console.error(`Farming: no usable crop prices in ${records.length} records; keeping the old file.`);
   process.exit(1);
 }
@@ -550,7 +572,8 @@ writeFileSync(outFile, JSON.stringify(out).replace(/\]?\},"(\w\w)":\{"/g, (m) =>
 
 const cropCount = Object.values(states).reduce((n, s) => n + Object.keys(s).length, 0);
 console.log(
-  `Farming: ${records.length} records → ${Object.keys(states).length} states, ${cropCount} state-crop prices ` +
+  `Farming: ${records.length} records → ${Object.keys(states).length} states, ${cropCount} state-crop prices` +
+    `${carried ? ` (${carried} kept from the last file: not in this read yet)` : ''} ` +
     `(left out: ${left.noPrice} no price, ${left.old} older than ${MAX_AGE_DAYS} days, ${left.noState} unknown state, ${left.other} other crops, ${left.outlier} far off the all-India price).`,
 );
 if (unknownStates.size) console.log('State names not matched:', [...unknownStates].join(', '));
