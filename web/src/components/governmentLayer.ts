@@ -239,6 +239,38 @@ export function governmentLayer(ctx: GovernmentLayerContext): GovernmentLayer {
   let byState = new Map<string, GovItem[]>();
   let requested = false;
   let lastScale = 1;
+  /** Each icon's state centre in map units, before any nudge. */
+  let spots: { el: SVGGElement; x: number; y: number }[] = [];
+
+  /** Nearest two icons may come on screen, in pixels (an icon is about 26 px across). */
+  const GAP_PX = 30;
+
+  /**
+   * Moves icons that would overlap on screen apart along the line between them, each by half of
+   * what is missing, so Meghalaya and Tripura stay apart at India zoom on a phone. When zoomed in
+   * far enough they need no nudge and sit on their state centres again.
+   */
+  function place() {
+    const pos = spots.map((p) => ({ x: p.x, y: p.y }));
+    const gap = GAP_PX * lastScale;
+    for (let pass = 0; pass < 3; pass++) {
+      for (let i = 0; i < pos.length; i++) {
+        for (let j = i + 1; j < pos.length; j++) {
+          let dx = pos[j].x - pos[i].x;
+          let dy = pos[j].y - pos[i].y;
+          let d = Math.hypot(dx, dy);
+          if (d >= gap) continue;
+          if (d < 1e-6) { dx = 1; dy = 0; d = 1; }
+          const push = (gap - d) / 2;
+          const ux = dx / d;
+          const uy = dy / d;
+          pos[i].x -= ux * push; pos[i].y -= uy * push;
+          pos[j].x += ux * push; pos[j].y += uy * push;
+        }
+      }
+    }
+    spots.forEach((p, k) => p.el.setAttribute('transform', `translate(${pos[k].x.toFixed(1)},${pos[k].y.toFixed(1)})`));
+  }
 
   /** Number of releases (language versions of one release count once). */
   const releases = (code: string) => groupGov(byState.get(code) ?? []).length;
@@ -256,10 +288,17 @@ export function governmentLayer(ctx: GovernmentLayerContext): GovernmentLayer {
       const n = releases(code);
       const label = `${stateName(code)}: ${countText(n)}`;
       // Drawn on the state's centre, nudged 6 px down so the internet layer's icon (18 px above the
-      // centre) stays clear. Small states such as Tripura are only a few pixels wide at India zoom.
+      // centre) stays clear. Small states such as Tripura are only a few pixels wide at India zoom;
+      // place() then moves icons that would overlap apart.
       out.push(`<g class="gov-ic${n ? '' : ' gov-ic--none'}" data-gov="${esc(code)}" transform="translate(${x.toFixed(1)},${y.toFixed(1)})" tabindex="0" role="button" aria-label="${esc(label)}"><g class="gov-ic__s" transform="scale(${lastScale})"><g transform="translate(0,6)"><rect class="gov-ic__hit" x="-11" y="-14" width="26" height="26"></rect>${iconSvg(n)}</g></g></g>`);
     }
     group.innerHTML = out.join('');
+    spots = [...group.querySelectorAll<SVGGElement>('.gov-ic')].map((el) => {
+      const f = features.find((g) => g.properties.code === el.getAttribute('data-gov'))!;
+      const [x, y] = path.centroid(f);
+      return { el, x, y };
+    });
+    place();
     const states = [...new Set(d.sources.map((s) => s.state))];
     srcLine.innerHTML = `${d.sample ? '<span class="badge-sample">SAMPLE</span> ' : ''}Government updates: ${states
       .map((st) => `${esc(stateName(st))}: ${sitesHtml(d.sources.filter((s) => s.state === st), true)}`)
@@ -288,6 +327,7 @@ export function governmentLayer(ctx: GovernmentLayerContext): GovernmentLayer {
     resize(scale) {
       lastScale = scale;
       group.querySelectorAll('.gov-ic__s').forEach((el) => el.setAttribute('transform', `scale(${scale})`));
+      place();
     },
     activate(target) {
       const el = target.closest('[data-gov]');
