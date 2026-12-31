@@ -81,7 +81,10 @@ test('checkColumns fails loudly when a column disappears', () => {
 });
 
 test('buildMethane keeps India, sorts plumes, names close sites and lists coarse plumes apart', () => {
-  const sites = { steel: [{ name: 'Test Steel Works', lat: 18.695, lon: 73.03 }, { name: 'Far Steel', lat: 20, lon: 75 }] };
+  const sites = {
+    steel: [{ name: 'Test Steel Works', lat: 18.695, lon: 73.03 }, { name: 'Far Steel', lat: 20, lon: 75 }],
+    coal: [{ id: 'M1', name: 'Test Coal Mine', owner: 'Test Coal Ltd', lat: 18.72, lon: 73.03 }], // ~3 km from the steel source
+  };
   const r = buildMethane({ plumes: parseCsv(PLUMES), sources: parseCsv(SOURCES), country: 'India', districtOf, offshoreKm: 250, sites });
   assert.equal(r.sources.length, 2);
   const [steel, landfill] = r.sources; // biggest first
@@ -89,6 +92,7 @@ test('buildMethane keeps India, sorts plumes, names close sites and lists coarse
   assert.equal(steel.site.name, 'Test Steel Works');
   assert.ok(steel.site.km < 1);
   assert.equal(landfill.site, undefined); // no waste sites to name
+  assert.equal(steel.site.owner, undefined); // only coal mines carry id and owner
   assert.equal(landfill.n, 2);
   assert.equal(landfill.plumes[0][0], '2026-03-04T05:00:00Z'); // newest first
   assert.equal(landfill.plumes[0][2], null); // no rate given

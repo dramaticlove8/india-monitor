@@ -95,3 +95,4 @@
 .mth-sd__row span { font-size: 0.82rem; color: var(--muted, #9a9a9a); }
 .mth-sd .sdash__src a { color: #f472b6; }
 :root[data-theme="light"] .mth-sd .sdash__src a { color: #be185d; }
+.mth-mine { margin: 0.25rem 0 0.4rem; } /* "Show the mine" in a coal source's card */

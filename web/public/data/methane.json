@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-29T16:43:08Z",
+ "generatedAt": "2026-12-29T18:33:05Z",
  "sourceFileTime": "2026-12-28T02:58:26Z",
  "source": {
   "name": "UNEP International Methane Emissions Observatory (IMEO)",
@@ -1553,7 +1553,9 @@
    "site": {
     "name": "Mudidih Coal Mine",
     "km": 1,
-    "layer": "coal"
+    "layer": "coal",
+    "id": "M2598",
+    "owner": "Bharat Coking Coal Ltd"
    },
    "persistency": null,
    "persistencyCat": "undetermined",

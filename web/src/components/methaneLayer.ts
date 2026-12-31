@@ -3,6 +3,7 @@ import { getState } from '../data/states';
 import { esc, formatTime, safeUrl } from '../lib/html';
 import { t } from '../lib/i18n';
 import { layerOn } from './mapLayers';
+import { loadCoal } from './coalLayer';
 import '../styles/methane.css';
 
 // The "Methane plumes" map layer: places in India where satellites saw a big methane
@@ -42,7 +43,7 @@ export interface MthSource {
   n: number;
   maxRate: number | null;
   /** Nearest known site from our other layers (GEM trackers), when one is close. */
-  site?: { name: string; km: number; layer: 'coal' | 'industry' | 'oilgas' };
+  site?: { name: string; km: number; layer: 'coal' | 'industry' | 'oilgas'; id?: string; owner?: string };
   plumes: PlumeRow[];
 }
 
@@ -114,6 +115,10 @@ const S = {
   co2eNote: 'CO₂e: methane × 27 to 30, its warming over 100 years compared with CO₂ (IPCC AR6, as given by the US EPA).',
   site: 'Nearest known site',
   siteNear: '{name} ({km} km)',
+  siteMine: 'Nearest coal mine',
+  siteNearOwner: '{name} ({km} km, {owner})',
+  siteOpen: 'Show the mine',
+  siteOpenHint: 'Turn on the Coal mines layer to see the mine on the map.',
   siteNearField: 'in or near {name} field ({km} km from its middle)',
   siteCredit: 'Site names: Global Energy Monitor trackers (CC BY 4.0)',
   timeline: 'Plumes over time',
@@ -325,6 +330,27 @@ export function createMethaneLayer(o: {
   let cells: Cell[] = [];
   let coarseGroup: SVGGElement | null = null;
   let lastShow = '';
+
+  // "Show the mine" in a coal source's card: fly to the mine and open its card on the Coal mines layer.
+  section.querySelector('.livemap__pop')?.addEventListener('click', (e) => {
+    const id = (e.target as Element).closest<HTMLElement>('[data-mthmine]')?.dataset.mthmine;
+    if (!id) return;
+    loadCoal()
+      .then((cd) => {
+        const i = cd.mines.findIndex((m) => m.id === id);
+        const mine = cd.mines[i];
+        if (!mine || mine.lat == null || mine.lon == null) return;
+        const [x, y] = o.project(mine.lon, mine.lat);
+        o.focus?.(x, y, 8);
+        requestAnimationFrame(() =>
+          requestAnimationFrame(() => {
+            const el = svgEl.querySelector(`.cl-m[data-cm="${i}"]`);
+            if (el) o.open?.(el);
+          }),
+        );
+      })
+      .catch((err) => console.error(err));
+  });
 
   section.querySelector('.livemap__mth')?.addEventListener('click', (e) => {
     const top = (e.target as Element).closest<HTMLButtonElement>('[data-mthgo]');
@@ -641,8 +667,19 @@ export function createMethaneLayer(o: {
   }
   const siteText = (src: MthSource) =>
     src.site
-      ? s(src.site.layer === 'oilgas' ? 'siteNearField' : 'siteNear').replace('{name}', src.site.name).replace('{km}', src.site.km.toLocaleString(loc, { maximumFractionDigits: 1 }))
+      ? s(src.site.layer === 'oilgas' ? 'siteNearField' : src.site.owner ? 'siteNearOwner' : 'siteNear')
+          .replace('{name}', src.site.name)
+          .replace('{km}', src.site.km.toLocaleString(loc, { maximumFractionDigits: 1 }))
+          .replace('{owner}', src.site.owner ?? '')
       : undefined;
+
+  /** Coal sources near a named mine: a button that opens the mine on the Coal mines layer (or a hint to turn it on). */
+  const mineLink = (src: MthSource) => {
+    if (src.site?.layer !== 'coal' || !src.site.id) return '';
+    return layerOn.coal
+      ? `<button type="button" class="wpanel__map mth-mine" data-mthmine="${esc(src.site.id)}">${esc(s('siteOpen'))} →</button>`
+      : `<p class="mth-sub">${esc(s('siteOpenHint'))}</p>`;
+  };
 
   function sourceCard(src: MthSource, d: MethaneData): string {
     const last = src.plumes[0];
@@ -662,7 +699,7 @@ export function createMethaneLayer(o: {
       <h3 class="mth-head"><svg viewBox="-7 -9 26 18" aria-hidden="true"><g class="mth mth--${src.sector}">${markSvg(src, sizeClass(src.maxRate), windAngle(src))}</g></svg><span>${esc(typeName(src))}</span></h3>
       <p class="pop__place">${esc(where(src))}</p>
       <ul class="pop__og">
-        ${row('site', siteText(src))}
+        ${row(src.site?.layer === 'coal' ? 'siteMine' : 'site', siteText(src))}
         ${row('latest', last ? day(last[0]) : undefined)}
         ${row('rate', last ? rateText(last[2], last[3]) : undefined)}
         ${rated && rated !== last ? row('rate', `${rateText(rated[2], rated[3])} (${day(rated[0])})`) : ''}
@@ -676,6 +713,7 @@ export function createMethaneLayer(o: {
         ${notifiedShown ? row('notified', yn(src.notified)) : ''}
         ${notifiedShown && (src.feedback === 'Yes' || src.feedback === 'No') ? row('feedback', yn(src.feedback)) : ''}
       </ul>
+      ${mineLink(src)}
       ${timelineSvg(src)}
       ${hist}
       <p class="pop__note">${esc(s('cardNote'))}${rated ? ` ${esc(s('co2eNote'))}` : ''}</p>

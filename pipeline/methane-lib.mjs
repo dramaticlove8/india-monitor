@@ -107,7 +107,7 @@ export const isCoarse = (satellite) => /TROPOMI|Sentinel-5/i.test(satellite ?? '
  * known site: plants and mines are tight; oil and gas fields are big and GEM puts them
  * at about their middle.
  */
-export const NAME_KM = { steel: 2, coal: 2, oilgas: 5 };
+export const NAME_KM = { steel: 2, coal: 5, oilgas: 5 };
 
 /**
  * @param o.plumes, o.sources  IMEO rows (parseCsv)
@@ -143,7 +143,11 @@ export function buildMethane(o) {
     for (const x of list) {
       if (x.lat == null || x.lon == null) continue;
       const d = km(lon, lat, x.lon, x.lat);
-      if (d <= limit && (!best || d < best.km)) best = { name: x.name, km: Math.round(d * 10) / 10, layer: sector === 'steel' ? 'industry' : sector };
+      if (d <= limit && (!best || d < best.km)) {
+        best = { name: x.name, km: Math.round(d * 10) / 10, layer: sector === 'steel' ? 'industry' : sector };
+        // Coal mines: the mine's id (so the card can open it on the Coal layer) and its owner.
+        if (sector === 'coal') Object.assign(best, x.id ? { id: x.id } : {}, x.owner ? { owner: x.owner } : {});
+      }
     }
     return best;
   };
