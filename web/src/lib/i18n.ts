@@ -593,7 +593,8 @@ const STRINGS = {
   fiSeasonTitle: { en: 'Stubble-burning season {year}: Punjab and Haryana', hi: 'Stubble-burning season {year}: Punjab and Haryana' },
   fiSeasonSoFar: { en: 'Fires {from}–{to}', hi: 'Fires {from}–{to}' },
   fiSeasonTotal: { en: 'Season total ({from}–{to})', hi: 'Season total ({from}–{to})' },
-  fiSeasonVs: { en: 'same dates in {year}: {n}', hi: 'same dates in {year}: {n}' },
+  fiSeasonVs: { en: 'All heat spots, likely industrial included: {now}, against {n} on the same dates of {year}', hi: 'All heat spots, likely industrial included: {now}, against {n} on the same dates of {year}' },
+  fiSeasonGhost: { en: 'Same dates in {year}, all heat spots (7-day average)', hi: 'Same dates in {year}, all heat spots (7-day average)' },
   fiFsiTitle: { en: 'Forest fires per fire season (Nov–June), Forest Survey of India', hi: 'Forest fires per fire season (Nov–June), Forest Survey of India' },
   fiFsiNote: {
     en: 'Official counts of satellite fire detections inside forests (SNPP-VIIRS), including big and repeated fires. Seasons after 2023-24 are given only for the Himalayan and north-eastern states.',

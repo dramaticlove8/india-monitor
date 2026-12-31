@@ -77,6 +77,10 @@ Seeded once by the user (`fires-backfill.mjs --hot`, 29 Dec 2026): 67,181 night 
 
 CPCB keeps no daily history we may reuse (its daily bulletin is copyrighted; see `docs/air-quality-sources.md`). Delhi's page therefore shows, under the stubble-season bars, a line of Delhi's **daily mean PM2.5 from the CAMS global model** (0.4° square over central Delhi) via the **Open-Meteo Air Quality API**, the same source and terms as the air layer's estimates (free for non-profit sites, CC BY 4.0, credited with a link next to the chart). One request on 29 Dec 2026 (approved by the user) gave daily means since 1 Sep 2025 (`pipeline/data/fires-history-fill.json`); the fires job then asks for the last 3 days on every run (1 small request) and stores whole IST days in `fires-history.json` (`delhiPm25`). The note says it is a model estimate (measured levels are often much higher) and that fires and smog rising together do not show how much of the smoke comes from the fires.
 
+## Comparing years
+
+Since 29 Dec 2026, always-hot spots count as likely industrial; days before that never had this marking. So the season charts compare years on all heat spots (likely industrial included), never on open fires alone.
+
 ## District daily counts (30 Dec 2026)
 
 `web/public/data/fires-districts.json`: the same counts as `fires-history.json`, per district of our map, for the last 90 days (kept on the data branch; seeded once by the user with `fires-backfill.mjs --districts`). Same source, terms and credit as above.

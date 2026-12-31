@@ -409,6 +409,7 @@ Switch on **Forest and farm fires** in the map's Layers panel (group "Weather an
 - **Fire calendar** on state pages: open fires per month for the last 12 months, as shaded cells; a month with under half its days covered shows "–".
 - **Share on WhatsApp** on the state fires panel: a short line with the last 24 hours against the 24 hours before, "not confirmed fires", and the page link.
 - **District trends** (`fires-districts.json`, per district per day, last 90 days, on the data branch): state pages list the districts with clearly more or fewer fires this week than last week (only with at least 12 of the 14 days covered), and a district circle's card on the map has a 7-day chart.
+- **Same dates last year:** season charts compare with the same dates a year before, on all heat spots (likely industrial included, because "likely industrial" counts more since always-hot spots were added on 29 Dec 2026), with last year as a dashed 7-day-average line.
 - **Screen readers:** every bar chart and the Delhi air line carry a hidden table of their numbers; the map card's 7-day chart a hidden list.
 - **Search** matches the start of words ("gir" finds Gir and Giridih, not Janjgir).
 - **Self-check:** `pipeline/fires-check.mjs` runs after the fires step and prints GitHub warnings if the files look wrong (old or SAMPLE data, a satellite missing, yesterday incomplete or far below the week before, the hot-spot grid small or stale, no recent Delhi PM2.5). It changes nothing and never fails the run.

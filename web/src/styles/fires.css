@@ -131,3 +131,6 @@
 .fi-rise__was { color: var(--muted); }
 .fi-pop__week .fi-ch__open { fill: #f97316; }
 .fi-pop__week .fi-ch__none { fill: var(--line); }
+/* Season charts: last year on the same dates */
+.fi-ch__ghost { fill: none; stroke: var(--ink); stroke-opacity: 0.7; stroke-width: 1.5; stroke-dasharray: 3 2; vector-effect: non-scaling-stroke; stroke-linejoin: round; }
+.fi-ch__sw--ghost { background: none; border-top: 2px dashed var(--ink); opacity: 0.7; border-radius: 0; height: 0; align-self: center; }

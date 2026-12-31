@@ -142,10 +142,11 @@ interface Bar {
   none?: boolean;
 }
 
-function barChart(bars: Bar[], label: string, opts: { tall?: boolean; ticks?: number } = {}): string {
+function barChart(bars: Bar[], label: string, opts: { tall?: boolean; ticks?: number; ghost?: (number | null)[] } = {}): string {
   const W = 300;
   const H = opts.tall ? 90 : 60;
-  const max = Math.max(1, ...bars.map((b) => b.open + b.ind));
+  const ghost = opts.ghost;
+  const max = Math.max(1, ...bars.map((b) => b.open + b.ind), ...(ghost ?? []).map((v) => v ?? 0));
   const step = W / bars.length;
   const bw = Math.max(1, step * (bars.length > 20 ? 0.8 : 0.66));
   const y = (v: number) => (v / max) * (H - 4);
@@ -162,14 +163,27 @@ function barChart(bars: Bar[], label: string, opts: { tall?: boolean; ticks?: nu
         <rect class="fi-ch__open" x="${x}" y="${(H - hInd - hOpen).toFixed(1)}" width="${bw.toFixed(1)}" height="${Math.max(b.open ? 1 : 0, hOpen).toFixed(1)}"/></g>`;
     })
     .join('');
+  // Last year on the same dates (all heat spots, 7-day average) as a faint dashed line.
+  let ghostPath = '';
+  if (ghost) {
+    let pen = false;
+    ghost.forEach((v, i) => {
+      if (v == null) {
+        pen = false;
+        return;
+      }
+      ghostPath += `${pen ? 'L' : 'M'}${((i + 0.5) * step).toFixed(1)} ${(H - y(v)).toFixed(1)}`;
+      pen = true;
+    });
+  }
   const tickEvery = opts.ticks ?? bars.length;
   const ticks = bars
     .map((b, i) => ((i % tickEvery === 0 && bars.length - 1 - i >= tickEvery / 2) || i === bars.length - 1 ? `<span style="left:${(((i + 0.5) * step) / W) * 100}%">${esc(shortDate(b.day))}</span>` : ''))
     .join('');
   return `<figure class="fi-ch">
-      <svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" aria-hidden="true">${rects}<line class="fi-ch__base" x1="0" x2="${W}" y1="${H}" y2="${H}"/></svg>
+      <svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" aria-hidden="true">${rects}${ghostPath ? `<path class="fi-ch__ghost" d="${ghostPath}"/>` : ''}<line class="fi-ch__base" x1="0" x2="${W}" y1="${H}" y2="${H}"/></svg>
       <figcaption class="fi-ch__ticks" aria-hidden="true">${ticks}</figcaption>
-      ${srTable(label, bars.map((b) => [shortDate(b.day), b.none ? 'no full data' : `${fmt(b.open)}${b.ind ? ` + ${fmt(b.ind)} industrial` : ''}`]))}
+      ${srTable(label, bars.map((b, i) => [shortDate(b.day), `${b.none ? 'no full data' : `${fmt(b.open)}${b.ind ? ` + ${fmt(b.ind)} industrial` : ''}`}${ghost?.[i] != null ? `; last year about ${fmt(Math.round(ghost[i]!))}` : ''}`]))}
     </figure>`;
 }
 
@@ -212,6 +226,22 @@ function chartKey(lang: Lang, sample = false): string {
   return `<p class="fi-ch__key">${sample ? '<span class="badge-sample">SAMPLE</span> ' : ''}<span class="fi-ch__sw fi-ch__sw--open"></span>${esc(t('fiChOpen', lang))}<span class="fi-ch__sw fi-ch__sw--ind"></span>${esc(t('fiChInd', lang))}</p>`;
 }
 
+/** All heat spots per day as a centred 7-day average (null where fewer than 4 of the 7 days have data). */
+function smooth7(bars: Bar[]): (number | null)[] {
+  return bars.map((_, i) => {
+    let s = 0;
+    let n = 0;
+    for (let k = i - 3; k <= i + 3; k++) {
+      const b = bars[k];
+      if (b && !b.none) {
+        s += b.open + b.ind;
+        n++;
+      }
+    }
+    return n >= 4 ? s / n : null;
+  });
+}
+
 /** A season block (stubble or spring): the latest season with data, and the one before it if the history has it. */
 function seasonBlock(h: FiresHistory, lang: Lang, cfg: SeasonCfg = SEASON, opts: { delhi?: boolean; min?: number } = {}): string {
   const today = istToday();
@@ -232,18 +262,22 @@ function seasonBlock(h: FiresHistory, lang: Lang, cfg: SeasonCfg = SEASON, opts:
   // Compare only days both seasons have, so a gap in one does not tilt the comparison.
   const both = (i: number) => !cur.bars[i]?.none && !prev.bars[i]?.none;
   const prevOk = prev.bars.length === cur.bars.length && prev.missing <= prev.bars.length / 10;
-  const prevTotal = prev.bars.reduce((s, b, i) => s + (both(i) ? b.open : 0), 0);
-  const curSame = cur.bars.reduce((s, b, i) => s + (both(i) ? b.open : 0), 0);
+  // All heat spots, likely industrial included: "likely industrial" counts more since always-hot
+  // spots were added (29 Dec 2026), so open-fire counts of two years are not comparable; the total is.
+  const prevTotal = prev.bars.reduce((s, b, i) => s + (both(i) ? b.open + b.ind : 0), 0);
+  const curSame = cur.bars.reduce((s, b, i) => s + (both(i) ? b.open + b.ind : 0), 0);
+  const ghost = prevOk && prevTotal ? smooth7(prev.bars) : undefined;
   const running = to < end;
   const peak = cur.bars.reduce((a, b) => (b.open > a.open ? b : a), cur.bars[0]);
   const compare = prevOk && prevTotal
-    ? `${esc(t('fiSeasonVs', lang).replace('{n}', fmt(prevTotal)).replace('{year}', String(seasonYear - 1)))} ${curSame >= prevTotal ? '↑' : '↓'} ${Math.round((Math.abs(curSame - prevTotal) / prevTotal) * 100)} %${cur.missing ? ` ${t('fiSeasonSameDays', lang)}` : ''}`
+    ? `${esc(t('fiSeasonVs', lang).replace('{now}', fmt(curSame)).replace('{n}', fmt(prevTotal)).replace('{year}', String(seasonYear - 1)))} ${curSame >= prevTotal ? '↑' : '↓'} ${Math.round((Math.abs(curSame - prevTotal) / prevTotal) * 100)} %${cur.missing ? ` ${t('fiSeasonSameDays', lang)}` : ''}`
     : '';
   const title = t(cfg.title, lang).replace('{year}', String(seasonYear));
   return `<div class="fi-season">
       <h3 class="fi-season__title">${h.sample ? '<span class="badge-sample">SAMPLE</span> ' : ''}${esc(title)}</h3>
       <p class="fi-sd__trend"><span>${esc(t(running ? 'fiSeasonSoFar' : 'fiSeasonTotal', lang).replace('{from}', shortDate(from)).replace('{to}', shortDate(to)))}: <b>${fmt(total)}</b></span>${compare ? `<span>${compare}</span>` : ''}</p>
-      ${barChart(cur.bars, title, { tall: true, ticks: days > 100 ? 30 : 15 })}
+      ${barChart(cur.bars, title, { tall: true, ticks: days > 100 ? 30 : 15, ghost })}
+      ${ghost ? `<p class="fi-ch__key"><span class="fi-ch__sw fi-ch__sw--ghost"></span>${esc(t('fiSeasonGhost', lang).replace('{year}', String(seasonYear - 1)))}</p>` : ''}
       <p class="sdash__note">${esc(t('fiSeasonPeak', lang).replace('{day}', shortDate(peak.day)).replace('{n}', fmt(peak.open)))}${cur.missing ? ` ${esc(t('fiSeasonGaps', lang).replace('{n}', String(cur.missing)))}` : ''}</p>
       ${opts.delhi ? delhiAirBlock(h, cur.bars, lang) : ''}
       <p class="sdash__note">${esc(t(cfg.note, lang))}${cfg.stubble ? ` <button type="button" class="fi-linkbtn" data-action="show-air">${esc(t('fiSeasonAir', lang))} →</button>` : ''}</p>

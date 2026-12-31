@@ -259,6 +259,7 @@ Follows the build plan in the project draft. Tick items as they are done.
   - [x] Always-hot spots from our own 90-night grid (seeded 29 Dec 2026), spring fire-season chart, Delhi PM2.5 (CAMS) under the stubble chart, fires in search, 5 Nov refilled (29 Dec 2026)
   - [x] Fires near me, fire calendar (12 months) on state pages, WhatsApp share, self-check after the job (29 Dec 2026)
   - [x] District trends (90-day per-district counts): rising and falling districts on state pages, 7-day chart in district cards; hidden tables for screen readers; search matches word starts (30 Dec 2026)
+  - [x] Season charts: same dates last year on all heat spots, dashed line (31 Dec 2026)
   - [ ] Refill 31 Oct – 4 Nov 2026 (a one-time reminder is set for 15 Jan 2027) once NASA has MODIS data again (`fires-backfill.mjs --fill --from 2026-10-30 --to 2026-11-05`)
   - [ ] More brick kilns: OSM has about 2,850, far from all; a credible open kiln map would help
 - [x] Business news layer (reads `stories.json`; topic economy/business; done 28 Dec 2026)
