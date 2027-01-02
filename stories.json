@@ -1,0 +1,1359 @@
+{
+ "sample": false,
+ "generatedAt": "2027-01-02T21:37:25.805Z",
+ "sources": [
+  {
+   "id": "bbc-india",
+   "name": "BBC News",
+   "url": "https://www.bbc.co.uk/news",
+   "terms": "https://www.bbc.co.uk/usingthebbc/terms/can-i-use-bbc-content/",
+   "kind": "outlet",
+   "lang": "en"
+  },
+  {
+   "id": "rbi",
+   "name": "Reserve Bank of India",
+   "url": "https://www.rbi.org.in/",
+   "terms": "https://www.rbi.org.in/Scripts/Disclaimer.aspx",
+   "kind": "official",
+   "lang": "en"
+  },
+  {
+   "id": "rbi-speeches",
+   "name": "Reserve Bank of India",
+   "url": "https://www.rbi.org.in/",
+   "terms": "https://www.rbi.org.in/Scripts/Disclaimer.aspx",
+   "kind": "official",
+   "lang": "en"
+  },
+  {
+   "id": "pari",
+   "name": "PARI",
+   "url": "https://ruralindiaonline.org/",
+   "terms": "https://ruralindiaonline.org/copyrights",
+   "kind": "outlet",
+   "lang": "en",
+   "licence": {
+    "name": "CC BY-NC-ND 4.0",
+    "url": "https://creativecommons.org/licenses/by-nc-nd/4.0/"
+   }
+  },
+  {
+   "id": "factly",
+   "name": "Factly",
+   "url": "https://factly.in/",
+   "terms": "https://factly.in/",
+   "kind": "outlet",
+   "lang": "en",
+   "licence": {
+    "name": "CC BY 4.0",
+    "url": "https://creativecommons.org/licenses/by/4.0/"
+   }
+  },
+  {
+   "id": "altnews",
+   "name": "Alt News",
+   "url": "https://www.altnews.in/",
+   "terms": "https://www.altnews.in/terms-and-conditions/",
+   "kind": "outlet",
+   "lang": "en",
+   "licence": {
+    "name": "CC BY 3.0",
+    "url": "https://creativecommons.org/licenses/by/3.0/"
+   }
+  },
+  {
+   "id": "boom",
+   "name": "BOOM",
+   "url": "https://www.boomlive.in/",
+   "terms": "https://www.boomlive.in/republishing-guidelines",
+   "kind": "outlet",
+   "lang": "en",
+   "licence": {
+    "name": "CC BY-ND",
+    "url": "https://www.boomlive.in/republishing-guidelines"
+   }
+  }
+ ],
+ "stories": [
+  {
+   "id": "factly-783a7f3e2b",
+   "rank": 1,
+   "state": "national",
+   "topic": "factcheck",
+   "headline": {
+    "en": "This video shows a drug seizure operation in Bangladesh, not women caught hiding RDX in Northeast India",
+    "hi": "This video shows a drug seizure operation in Bangladesh, not women caught hiding RDX in Northeast India"
+   },
+   "summary": {
+    "en": "A video showing police officers searching two burqa-clad women is being shared on social media (here, here) with the claim that they were caught hiding RDX under their burqas in India. Let’s verify the claim made in the post. Claim: A video shows two women being caught by Indian police while hiding RDX explosives under [...]",
+    "hi": "A video showing police officers searching two burqa-clad women is being shared on social media (here, here) with the claim that they were caught hiding RDX under their burqas in India. Let’s verify the claim made in the post. Claim: A video shows two women being caught by Indian police while hiding RDX explosives under [...]"
+   },
+   "lang": "en",
+   "source": {
+    "name": "Factly",
+    "url": "https://factly.in/this-video-shows-a-drug-seizure-operation-in-bangladesh-not-women-caught-hiding-rdx-in-northeast-india/"
+   },
+   "byline": "Sushmitha Ponnala",
+   "licence": {
+    "name": "CC BY 4.0",
+    "url": "https://creativecommons.org/licenses/by/4.0/"
+   },
+   "sourceId": "factly",
+   "sourceKind": "outlet",
+   "outlets": 1,
+   "confirmed": true,
+   "updatedAt": "2027-01-02T11:32:05.000Z"
+  },
+  {
+   "id": "altnews-4628108afe",
+   "rank": 2,
+   "state": "national",
+   "topic": "factcheck",
+   "headline": {
+    "en": "Viral video of woman being touched inappropriately in Delhi bus is AI generated",
+    "hi": "Viral video of woman being touched inappropriately in Delhi bus is AI generated"
+   },
+   "summary": {
+    "en": "A video is viral on social media, showing a woman crammed between two men in what looks like a public bus. Users have shared this clip, calling attention to the fact that the woman looks visibly uncomfortable by the actions of the man behind her, who not only invades her space, but touches her inappropriately. […]",
+    "hi": "A video is viral on social media, showing a woman crammed between two men in what looks like a public bus. Users have shared this clip, calling attention to the fact that the woman looks visibly uncomfortable by the actions of the man behind her, who not only invades her space, but touches her inappropriately. […]"
+   },
+   "lang": "en",
+   "source": {
+    "name": "Alt News",
+    "url": "https://www.altnews.in/viral-video-of-woman-being-touched-inappropriately-in-delhi-bus-is-ai-generated/"
+   },
+   "byline": "Prantik Ali",
+   "licence": {
+    "name": "CC BY 3.0",
+    "url": "https://creativecommons.org/licenses/by/3.0/"
+   },
+   "sourceId": "altnews",
+   "sourceKind": "outlet",
+   "outlets": 1,
+   "confirmed": true,
+   "updatedAt": "2027-01-02T05:34:56.000Z"
+  },
+  {
+   "id": "pari-fc43429fc6",
+   "rank": 3,
+   "state": "national",
+   "topic": "general",
+   "headline": {
+    "en": "In 2026: Gender in PARI stories",
+    "hi": "In 2026: Gender in PARI stories"
+   },
+   "summary": {
+    "en": "The labour and lives of persons across the gender spectrum are central to our stories, not incidental",
+    "hi": "The labour and lives of persons across the gender spectrum are central to our stories, not incidental"
+   },
+   "lang": "en",
+   "source": {
+    "name": "PARI",
+    "url": "https://ruralindiaonline.org/article/in-2026-gender-in-pari-stories"
+   },
+   "twin": "pari-47822",
+   "byline": "Sarbajaya Bhattacharya, Priti David, Binaifer Bharucha",
+   "licence": {
+    "name": "CC BY-NC-ND 4.0",
+    "url": "https://creativecommons.org/licenses/by-nc-nd/4.0/"
+   },
+   "sourceId": "pari",
+   "sourceKind": "outlet",
+   "outlets": 1,
+   "confirmed": true,
+   "updatedAt": "2027-01-02T00:30:00.022Z"
+  },
+  {
+   "id": "bbc-india-19c9dcd23f",
+   "rank": 4,
+   "state": "JK",
+   "topic": "weather",
+   "headline": {
+    "en": "Kashmir's locals become lifeline for tourists stranded in snowfall",
+    "hi": "Kashmir's locals become lifeline for tourists stranded in snowfall"
+   },
+   "summary": {
+    "en": "Tourists stranded by heavy snowfall in Indian-administered Kashmir say they found kindness and support from locals.",
+    "hi": "Tourists stranded by heavy snowfall in Indian-administered Kashmir say they found kindness and support from locals."
+   },
+   "lang": "en",
+   "source": {
+    "name": "BBC News",
+    "url": "https://www.bbc.co.uk/news/articles/c5x220xz21k4o"
+   },
+   "sourceId": "bbc-india",
+   "sourceKind": "outlet",
+   "outlets": 1,
+   "confirmed": true,
+   "updatedAt": "2027-01-01T22:23:24.000Z"
+  },
+  {
+   "id": "bbc-india-a774959378",
+   "rank": 5,
+   "state": "JK",
+   "topic": "general",
+   "headline": {
+    "en": "Kashmir avalanches kill at least 72 people",
+    "hi": "Kashmir avalanches kill at least 72 people"
+   },
+   "summary": {
+    "en": "The death toll is expected to go up as rescue operations continue at the remote village in Indian-administered Kashmir.",
+    "hi": "The death toll is expected to go up as rescue operations continue at the remote village in Indian-administered Kashmir."
+   },
+   "lang": "en",
+   "source": {
+    "name": "BBC News",
+    "url": "https://www.bbc.co.uk/news/articles/cw0778394981o"
+   },
+   "sourceId": "bbc-india",
+   "sourceKind": "outlet",
+   "outlets": 1,
+   "confirmed": true,
+   "updatedAt": "2027-01-01T18:29:39.000Z"
+  },
+  {
+   "id": "bbc-india-f203de9d8d",
+   "rank": 6,
+   "state": "JK",
+   "topic": "transport",
+   "headline": {
+    "en": "Kashmir villagers tell BBC they dug for avalanche survivors for days",
+    "hi": "Kashmir villagers tell BBC they dug for avalanche survivors for days"
+   },
+   "summary": {
+    "en": "Local people were left to search for survivors on their own as mobile networks were down and roads blocked.",
+    "hi": "Local people were left to search for survivors on their own as mobile networks were down and roads blocked."
+   },
+   "lang": "en",
+   "source": {
+    "name": "BBC News",
+    "url": "https://www.bbc.co.uk/news/articles/cmx22q790zl6o"
+   },
+   "sourceId": "bbc-india",
+   "sourceKind": "outlet",
+   "outlets": 1,
+   "confirmed": true,
+   "updatedAt": "2027-01-01T17:37:50.000Z"
+  },
+  {
+   "id": "altnews-6e2df1ef33",
+   "rank": 7,
+   "state": "national",
+   "topic": "factcheck",
+   "headline": {
+    "en": "Noida SSR draft roll: Same photo, multiple voters, different genders; Alt News probe flags discrepancies",
+    "hi": "Noida SSR draft roll: Same photo, multiple voters, different genders; Alt News probe flags discrepancies"
+   },
+   "summary": {
+    "en": "A large number of voters in Uttar Pradesh’s Noida assembly constituency have identical photographs in the Special Summary Revision (SSR) draft roll. An Alt News investigation has flagged these serious discrepancies. The Election Commission published the draft electoral roll of Uttar Pradesh on November 17, following the SSR exercise conducted after the Special Intensive Revision […]",
+    "hi": "A large number of voters in Uttar Pradesh’s Noida assembly constituency have identical photographs in the Special Summary Revision (SSR) draft roll. An Alt News investigation has flagged these serious discrepancies. The Election Commission published the draft electoral roll of Uttar Pradesh on November 17, following the SSR exercise conducted after the Special Intensive Revision […]"
+   },
+   "lang": "en",
+   "source": {
+    "name": "Alt News",
+    "url": "https://www.altnews.in/noida-ssr-draft-roll-same-photo-multiple-voters-different-genders-alt-news-probe-flags-discrepancies/"
+   },
+   "byline": "Anindya Hazra",
+   "licence": {
+    "name": "CC BY 3.0",
+    "url": "https://creativecommons.org/licenses/by/3.0/"
+   },
+   "sourceId": "altnews",
+   "sourceKind": "outlet",
+   "outlets": 1,
+   "confirmed": true,
+   "updatedAt": "2027-01-01T15:15:15.000Z"
+  },
+  {
+   "id": "pari-44c99a7084",
+   "rank": 8,
+   "state": "national",
+   "topic": "technology",
+   "headline": {
+    "en": "PARI Library 2026: Reading rural India afresh",
+    "hi": "PARI Library 2026: Reading rural India afresh"
+   },
+   "summary": {
+    "en": "Libraries remain cherished for their potential to shape people. The Library at PARI is an open-access space which houses texts that help understand rural India – and in 2026, we turned a new page with the launch of an improved version of our website",
+    "hi": "Libraries remain cherished for their potential to shape people. The Library at PARI is an open-access space which houses texts that help understand rural India – and in 2026, we turned a new page with the launch of an improved version of our website"
+   },
+   "lang": "en",
+   "source": {
+    "name": "PARI",
+    "url": "https://ruralindiaonline.org/article/pari-library-2026-reading-rural-india-afresh"
+   },
+   "twin": "pari-47858",
+   "byline": "Dipanjali Singh, Priti David, Binaifer Bharucha",
+   "licence": {
+    "name": "CC BY-NC-ND 4.0",
+    "url": "https://creativecommons.org/licenses/by-nc-nd/4.0/"
+   },
+   "sourceId": "pari",
+   "sourceKind": "outlet",
+   "outlets": 1,
+   "confirmed": true,
+   "updatedAt": "2027-01-01T00:30:00.008Z"
+  },
+  {
+   "id": "boom-6b8afbd512",
+   "rank": 9,
+   "state": "national",
+   "topic": "factcheck",
+   "headline": {
+    "en": "Video Of MEA Spokesperson Regretting Giving Sheikh Hasina Refuge Is AI",
+    "hi": "Video Of MEA Spokesperson Regretting Giving Sheikh Hasina Refuge Is AI"
+   },
+   "summary": {
+    "en": "BOOM found visual inconsistencies in the video, indicating that it was made using artificial intelligence",
+    "hi": "BOOM found visual inconsistencies in the video, indicating that it was made using artificial intelligence"
+   },
+   "lang": "en",
+   "source": {
+    "name": "BOOM",
+    "url": "https://www.boomlive.in/fact-check/video-of-mea-spokesperson-regretting-giving-sheikh-hasina-refuge-is-ai-32756"
+   },
+   "byline": "Amrutha Jaisanker",
+   "licence": {
+    "name": "CC BY-ND",
+    "url": "https://www.boomlive.in/republishing-guidelines"
+   },
+   "sourceId": "boom",
+   "sourceKind": "outlet",
+   "outlets": 1,
+   "confirmed": true,
+   "updatedAt": "2026-12-31T10:34:23.000Z"
+  },
+  {
+   "id": "factly-6f8d782e9c",
+   "rank": 10,
+   "state": "national",
+   "topic": "factcheck",
+   "headline": {
+    "en": "This viral video of MEA S. Jaishankar promoting a Quantum AI scheme promising Rs. 80,000 daily is a deepfake",
+    "hi": "This viral video of MEA S. Jaishankar promoting a Quantum AI scheme promising Rs. 80,000 daily is a deepfake"
+   },
+   "summary": {
+    "en": "A video of External Affairs Minister S. Jaishankar is being shared on social media with the claim that he announced a government scheme called Quantum AI, promising daily earnings of up to Rs 80,000 through automated trading. The video claims that Indian citizens above 30 with at least 10 years of work experience can join [...]",
+    "hi": "A video of External Affairs Minister S. Jaishankar is being shared on social media with the claim that he announced a government scheme called Quantum AI, promising daily earnings of up to Rs 80,000 through automated trading. The video claims that Indian citizens above 30 with at least 10 years of work experience can join [...]"
+   },
+   "lang": "en",
+   "source": {
+    "name": "Factly",
+    "url": "https://factly.in/this-viral-video-of-mea-s-jaishankar-promoting-a-quantum-ai-scheme-promising-rs-80000-daily-is-a-deepfake/"
+   },
+   "byline": "Nitish Kumar Dhonge",
+   "licence": {
+    "name": "CC BY 4.0",
+    "url": "https://creativecommons.org/licenses/by/4.0/"
+   },
+   "sourceId": "factly",
+   "sourceKind": "outlet",
+   "outlets": 1,
+   "confirmed": true,
+   "updatedAt": "2026-12-31T07:44:33.000Z"
+  },
+  {
+   "id": "factly-76943a3ce2",
+   "rank": 11,
+   "state": "national",
+   "topic": "general",
+   "headline": {
+    "en": "Five States Account for Nearly Two-Thirds of Admissions to Nutrition Rehabilitation Centres",
+    "hi": "Five States Account for Nearly Two-Thirds of Admissions to Nutrition Rehabilitation Centres"
+   },
+   "summary": {
+    "en": "TL;DR: India continues to face a substantial child undernutrition burden, with 29.3% of children under five stunted, 19% wasted and 31.8% underweight in 2023-24. However, the nature of undernutrition varies across states, requiring interventions suited to local nutritional needs. The network of functional Nutrition Rehabilitation Centres (NRCs) expanded by about 26% over the decade, reaching [...]",
+    "hi": "TL;DR: India continues to face a substantial child undernutrition burden, with 29.3% of children under five stunted, 19% wasted and 31.8% underweight in 2023-24. However, the nature of undernutrition varies across states, requiring interventions suited to local nutritional needs. The network of functional Nutrition Rehabilitation Centres (NRCs) expanded by about 26% over the decade, reaching [...]"
+   },
+   "lang": "en",
+   "source": {
+    "name": "Factly",
+    "url": "https://factly.in/five-states-account-for-nearly-two-thirds-of-admissions-to-nutrition-rehabilitation-centres/"
+   },
+   "byline": "Sai Krishna Muthyanolla",
+   "licence": {
+    "name": "CC BY 4.0",
+    "url": "https://creativecommons.org/licenses/by/4.0/"
+   },
+   "sourceId": "factly",
+   "sourceKind": "outlet",
+   "outlets": 1,
+   "confirmed": true,
+   "updatedAt": "2026-12-31T01:30:00.000Z"
+  },
+  {
+   "id": "pari-dc5199fabc",
+   "rank": 12,
+   "state": "national",
+   "topic": "general",
+   "headline": {
+    "en": "We refused ‘bonsai-fication’ of our mother tongues",
+    "hi": "We refused ‘bonsai-fication’ of our mother tongues"
+   },
+   "summary": {
+    "en": "In 2026, PARI continued to nurture, build and democratise the documentation of Indian languages",
+    "hi": "In 2026, PARI continued to nurture, build and democratise the documentation of Indian languages"
+   },
+   "lang": "en",
+   "source": {
+    "name": "PARI",
+    "url": "https://ruralindiaonline.org/article/we-refused-bonsai-fication-of-our-mother-tongues"
+   },
+   "twin": "pari-47878",
+   "byline": "Joshua Bodhinetra, Ritu Sharma, Priti David, Binaifer Bharucha",
+   "licence": {
+    "name": "CC BY-NC-ND 4.0",
+    "url": "https://creativecommons.org/licenses/by-nc-nd/4.0/"
+   },
+   "sourceId": "pari",
+   "sourceKind": "outlet",
+   "outlets": 1,
+   "confirmed": true,
+   "updatedAt": "2026-12-31T00:30:00.011Z"
+  },
+  {
+   "id": "bbc-india-a28f488564",
+   "rank": 13,
+   "state": "national",
+   "topic": "culture",
+   "headline": {
+    "en": "The 'quiet' Indian films that made a mark in 2026",
+    "hi": "The 'quiet' Indian films that made a mark in 2026"
+   },
+   "summary": {
+    "en": "Indian cinema saw many smaller films win over audiences in unexpected ways this year.",
+    "hi": "Indian cinema saw many smaller films win over audiences in unexpected ways this year."
+   },
+   "lang": "en",
+   "source": {
+    "name": "BBC News",
+    "url": "https://www.bbc.co.uk/news/articles/c9vgg16xdmm1o"
+   },
+   "sourceId": "bbc-india",
+   "sourceKind": "outlet",
+   "outlets": 1,
+   "confirmed": true,
+   "updatedAt": "2026-12-30T23:17:53.000Z"
+  },
+  {
+   "id": "pari-ffd7320a9a",
+   "rank": 14,
+   "state": "WB",
+   "topic": "business",
+   "headline": {
+    "en": "Chinakuri’s dead miners tell a tale",
+    "hi": "Chinakuri’s dead miners tell a tale"
+   },
+   "summary": {
+    "en": "The December 13, 2026 explosion at West Bengal’s Chinakuri Mine No. 3 leading to the tragic loss of life of many miners could have been averted if mining laws and safeguards were not left to private companies chasing profits",
+    "hi": "The December 13, 2026 explosion at West Bengal’s Chinakuri Mine No. 3 leading to the tragic loss of life of many miners could have been averted if mining laws and safeguards were not left to private companies chasing profits"
+   },
+   "lang": "en",
+   "source": {
+    "name": "PARI",
+    "url": "https://ruralindiaonline.org/article/chinakuri-s-dead-miners-tell-a-tale"
+   },
+   "place": {
+    "name": {
+     "en": "Paschim Bardhaman",
+     "hi": "Paschim Bardhaman"
+    },
+    "lat": 23.666,
+    "lon": 87.157
+   },
+   "twin": "pari-48225",
+   "byline": "Ritayan Mukherjee, Priti David, Binaifer Bharucha",
+   "licence": {
+    "name": "CC BY-NC-ND 4.0",
+    "url": "https://creativecommons.org/licenses/by-nc-nd/4.0/"
+   },
+   "sourceId": "pari",
+   "sourceKind": "outlet",
+   "outlets": 1,
+   "confirmed": true,
+   "updatedAt": "2026-12-30T14:39:12.735Z"
+  },
+  {
+   "id": "factly-c4d695c929",
+   "rank": 15,
+   "state": "national",
+   "topic": "factcheck",
+   "headline": {
+    "en": "This viral video purportedly showing Dhruv Rathee being attacked by Virat Kohli fans is AI-manipulated",
+    "hi": "This viral video purportedly showing Dhruv Rathee being attacked by Virat Kohli fans is AI-manipulated"
+   },
+   "summary": {
+    "en": "YouTuber Dhruv Rathee has sparked controversy by questioning Indian cricketer Virat Kohli and his wife Anushka Sharma’s faith in Neem Karoli Baba. In a video questioning the spiritual guru’s alleged miracles, Rathee reportedly criticised the attribution of Kohli’s return to form after a difficult phase in 2022 to the guru’s blessings. He said Kohli’s comeback [...]",
+    "hi": "YouTuber Dhruv Rathee has sparked controversy by questioning Indian cricketer Virat Kohli and his wife Anushka Sharma’s faith in Neem Karoli Baba. In a video questioning the spiritual guru’s alleged miracles, Rathee reportedly criticised the attribution of Kohli’s return to form after a difficult phase in 2022 to the guru’s blessings. He said Kohli’s comeback [...]"
+   },
+   "lang": "en",
+   "source": {
+    "name": "Factly",
+    "url": "https://factly.in/this-viral-video-purportedly-showing-dhruv-rathee-being-attacked-by-virat-kohli-fans-is-ai-manipulated/"
+   },
+   "byline": "Nitish Kumar Dhonge",
+   "licence": {
+    "name": "CC BY 4.0",
+    "url": "https://creativecommons.org/licenses/by/4.0/"
+   },
+   "sourceId": "factly",
+   "sourceKind": "outlet",
+   "outlets": 1,
+   "confirmed": true,
+   "updatedAt": "2026-12-30T07:34:23.000Z"
+  },
+  {
+   "id": "altnews-62b200cb84",
+   "rank": 16,
+   "state": "national",
+   "topic": "factcheck",
+   "headline": {
+    "en": "Media ran AI generated video as first/exclusive visuals of Sheikh Hasina at Kolkata airport",
+    "hi": "Media ran AI generated video as first/exclusive visuals of Sheikh Hasina at Kolkata airport"
+   },
+   "summary": {
+    "en": "Amid the high drama over former Bangladesh Prime Minister Sheikh Hasina’s proposed return from India, a video went viral on December 28 showing a woman surrounded by security personnel walking briskly inside what appears to be an airport lounge. ABP News, ZEE News and several other media outlets ran it as first visuals of Sheikh […]",
+    "hi": "Amid the high drama over former Bangladesh Prime Minister Sheikh Hasina’s proposed return from India, a video went viral on December 28 showing a woman surrounded by security personnel walking briskly inside what appears to be an airport lounge. ABP News, ZEE News and several other media outlets ran it as first visuals of Sheikh […]"
+   },
+   "lang": "en",
+   "source": {
+    "name": "Alt News",
+    "url": "https://www.altnews.in/ai-video-of-sheikh-hasina-at-kolkata-airport-shared-by-abp-zee-news-republic-bharat-and-many-others/"
+   },
+   "byline": "Pawan Kumar",
+   "licence": {
+    "name": "CC BY 3.0",
+    "url": "https://creativecommons.org/licenses/by/3.0/"
+   },
+   "sourceId": "altnews",
+   "sourceKind": "outlet",
+   "outlets": 1,
+   "confirmed": true,
+   "updatedAt": "2026-12-30T06:19:15.000Z"
+  },
+  {
+   "id": "bbc-india-29519e7833",
+   "rank": 17,
+   "state": "national",
+   "topic": "business",
+   "headline": {
+    "en": "India's biggest corporate feuds that went public in 2026",
+    "hi": "India's biggest corporate feuds that went public in 2026"
+   },
+   "summary": {
+    "en": "Two of India's most respected conglomerates, the Tata and TVS groups, are navigating well-publicised boardroom disputes.",
+    "hi": "Two of India's most respected conglomerates, the Tata and TVS groups, are navigating well-publicised boardroom disputes."
+   },
+   "lang": "en",
+   "source": {
+    "name": "BBC News",
+    "url": "https://www.bbc.co.uk/news/articles/cqdr11k4ge82o"
+   },
+   "sourceId": "bbc-india",
+   "sourceKind": "outlet",
+   "outlets": 1,
+   "confirmed": true,
+   "updatedAt": "2026-12-30T01:40:10.000Z"
+  },
+  {
+   "id": "pari-a8911b133c",
+   "rank": 18,
+   "state": "national",
+   "topic": "general",
+   "headline": {
+    "en": "In 2026: the many faces of India",
+    "hi": "In 2026: the many faces of India"
+   },
+   "summary": {
+    "en": "Every year we add to PARI’s collection of faces from across the country. Here’s a glimpse of the people we met and the stories they shared in 2026",
+    "hi": "Every year we add to PARI’s collection of faces from across the country. Here’s a glimpse of the people we met and the stories they shared in 2026"
+   },
+   "lang": "en",
+   "source": {
+    "name": "PARI",
+    "url": "https://ruralindiaonline.org/article/the-many-faces-of-india"
+   },
+   "twin": "pari-48113",
+   "byline": "Aruna Natarajan, Priti David, Binaifer Bharucha",
+   "licence": {
+    "name": "CC BY-NC-ND 4.0",
+    "url": "https://creativecommons.org/licenses/by-nc-nd/4.0/"
+   },
+   "sourceId": "pari",
+   "sourceKind": "outlet",
+   "outlets": 1,
+   "confirmed": true,
+   "updatedAt": "2026-12-30T00:30:00.019Z"
+  },
+  {
+   "id": "boom-0bc3734ace",
+   "rank": 19,
+   "state": "national",
+   "topic": "factcheck",
+   "headline": {
+    "en": "Slopaganda Goes Mainstream, As AI Takes Over Disinformation in India In 2026",
+    "hi": "Slopaganda Goes Mainstream, As AI Takes Over Disinformation in India In 2026"
+   },
+   "summary": {
+    "en": "AI was behind one in three claims we fact-checked in 2026, from deepfakes built to deceive to slopaganda built to provoke.",
+    "hi": "AI was behind one in three claims we fact-checked in 2026, from deepfakes built to deceive to slopaganda built to provoke."
+   },
+   "lang": "en",
+   "source": {
+    "name": "BOOM",
+    "url": "https://www.boomlive.in/explainers/slopaganda-deepfakes-ai-misinformation-india-2026-32745"
+   },
+   "byline": "Archis Chowdhury",
+   "licence": {
+    "name": "CC BY-ND",
+    "url": "https://www.boomlive.in/republishing-guidelines"
+   },
+   "sourceId": "boom",
+   "sourceKind": "outlet",
+   "outlets": 1,
+   "confirmed": true,
+   "updatedAt": "2026-12-29T13:59:48.000Z"
+  },
+  {
+   "id": "factly-cadb842485",
+   "rank": 20,
+   "state": "national",
+   "topic": "factcheck",
+   "headline": {
+    "en": "This video showing a man being beaten for spitting gutkha on a couple travelling on a bike does not depict a real-life incident",
+    "hi": "This video showing a man being beaten for spitting gutkha on a couple travelling on a bike does not depict a real-life incident"
+   },
+   "summary": {
+    "en": "A video is being shared on social media (here, here, here), claiming that a bus passenger was beaten for spitting gutkha on the clothes of a couple travelling on a bike. Several media organisations have also shared the video (here, here, here). Let us investigate the truth behind this claim. Claim: The video shows a [...]",
+    "hi": "A video is being shared on social media (here, here, here), claiming that a bus passenger was beaten for spitting gutkha on the clothes of a couple travelling on a bike. Several media organisations have also shared the video (here, here, here). Let us investigate the truth behind this claim. Claim: The video shows a [...]"
+   },
+   "lang": "en",
+   "source": {
+    "name": "Factly",
+    "url": "https://factly.in/this-video-showing-a-man-being-beaten-for-spitting-gutkha-on-a-couple-travelling-on-a-bike-does-not-depict-a-real-life-incident/"
+   },
+   "byline": "Sushmitha Ponnala",
+   "licence": {
+    "name": "CC BY 4.0",
+    "url": "https://creativecommons.org/licenses/by/4.0/"
+   },
+   "sourceId": "factly",
+   "sourceKind": "outlet",
+   "outlets": 1,
+   "confirmed": true,
+   "updatedAt": "2026-12-29T10:08:17.000Z"
+  },
+  {
+   "id": "factly-e028ab9867",
+   "rank": 21,
+   "state": "national",
+   "topic": "factcheck",
+   "headline": {
+    "en": "Old and AI-generated videos are falsely linked to former Bangladesh PM Sheikh Hasina’s purported return to Bangladesh",
+    "hi": "Old and AI-generated videos are falsely linked to former Bangladesh PM Sheikh Hasina’s purported return to Bangladesh"
+   },
+   "summary": {
+    "en": "Former Bangladesh Prime Minister Sheikh Hasina, who has been living in India since August 2024 after fleeing the country following her ouster amid a student-led mass uprising, attempted to return to Bangladesh via the Petrapole-Benapole border in West Bengal on 28 December 2026. However, she could not enter the country. Her attempted return comes after [...]",
+    "hi": "Former Bangladesh Prime Minister Sheikh Hasina, who has been living in India since August 2024 after fleeing the country following her ouster amid a student-led mass uprising, attempted to return to Bangladesh via the Petrapole-Benapole border in West Bengal on 28 December 2026. However, she could not enter the country. Her attempted return comes after [...]"
+   },
+   "lang": "en",
+   "source": {
+    "name": "Factly",
+    "url": "https://factly.in/old-and-ai-generated-videos-are-falsely-linked-to-former-bangladesh-pm-sheikh-hasinas-purported-return-to-bangladesh/"
+   },
+   "byline": "Nitish Kumar Dhonge",
+   "licence": {
+    "name": "CC BY 4.0",
+    "url": "https://creativecommons.org/licenses/by/4.0/"
+   },
+   "sourceId": "factly",
+   "sourceKind": "outlet",
+   "outlets": 1,
+   "confirmed": true,
+   "updatedAt": "2026-12-29T09:08:08.000Z"
+  },
+  {
+   "id": "altnews-637c2937ea",
+   "rank": 22,
+   "state": "national",
+   "topic": "factcheck",
+   "headline": {
+    "en": "The curious case of 17 EPICs of Vikas Yadav: Why UP CEO’s explanation does not add up",
+    "hi": "The curious case of 17 EPICs of Vikas Yadav: Why UP CEO’s explanation does not add up"
+   },
+   "summary": {
+    "en": "In a recent interview with Indian Express Hindi, the chief electoral officer (CEO) of Uttar Pradesh, Navdeep Rinwa, was asked about 19-year-old Vikas Yadav from Uttar Pradesh, who had 17 different EPIC numbers in the final SIR roll of the state. We had initially flagged Yadav’s case in November. Yadav is a resident of Azamgarh district. […]",
+    "hi": "In a recent interview with Indian Express Hindi, the chief electoral officer (CEO) of Uttar Pradesh, Navdeep Rinwa, was asked about 19-year-old Vikas Yadav from Uttar Pradesh, who had 17 different EPIC numbers in the final SIR roll of the state. We had initially flagged Yadav’s case in November. Yadav is a resident of Azamgarh district. […]"
+   },
+   "lang": "en",
+   "source": {
+    "name": "Alt News",
+    "url": "https://www.altnews.in/the-curious-case-of-17-epics-of-vikas-yadav-why-up-ceos-explanation-does-not-add-up/"
+   },
+   "byline": "Mohammed Zubair",
+   "licence": {
+    "name": "CC BY 3.0",
+    "url": "https://creativecommons.org/licenses/by/3.0/"
+   },
+   "sourceId": "altnews",
+   "sourceKind": "outlet",
+   "outlets": 1,
+   "confirmed": true,
+   "updatedAt": "2026-12-29T07:40:50.000Z"
+  },
+  {
+   "id": "factly-7a018c554e",
+   "rank": 23,
+   "state": "national",
+   "topic": "factcheck",
+   "headline": {
+    "en": "Old COVID-19 videos falsely linked to December 2026 MERS cases in China",
+    "hi": "Old COVID-19 videos falsely linked to December 2026 MERS cases in China"
+   },
+   "summary": {
+    "en": "According to a Disease Outbreak News update published by the World Health Organisation (WHO) on 20 December 2026, Chinese health authorities notified WHO on 18 December 2026 of three laboratory-confirmed human cases of Middle East Respiratory Syndrome Coronavirus (MERS-CoV), including one death, in Urumqi, Xinjiang. All three patients were adults aged over 50 with underlying [...]",
+    "hi": "According to a Disease Outbreak News update published by the World Health Organisation (WHO) on 20 December 2026, Chinese health authorities notified WHO on 18 December 2026 of three laboratory-confirmed human cases of Middle East Respiratory Syndrome Coronavirus (MERS-CoV), including one death, in Urumqi, Xinjiang. All three patients were adults aged over 50 with underlying [...]"
+   },
+   "lang": "en",
+   "source": {
+    "name": "Factly",
+    "url": "https://factly.in/old-covid-19-videos-falsely-linked-to-december-2026-mers-cases-in-china/"
+   },
+   "byline": "Harshavardhan Konda",
+   "licence": {
+    "name": "CC BY 4.0",
+    "url": "https://creativecommons.org/licenses/by/4.0/"
+   },
+   "sourceId": "factly",
+   "sourceKind": "outlet",
+   "outlets": 1,
+   "confirmed": true,
+   "updatedAt": "2026-12-29T06:09:05.000Z"
+  },
+  {
+   "id": "pari-ee3a2c29e3",
+   "rank": 24,
+   "state": "national",
+   "topic": "education",
+   "headline": {
+    "en": "In 2026: the fight for health and education",
+    "hi": "In 2026: the fight for health and education"
+   },
+   "summary": {
+    "en": "Key markers of a nation’s growth are being ignored in the march towards a ‘developed’ India",
+    "hi": "Key markers of a nation’s growth are being ignored in the march towards a ‘developed’ India"
+   },
+   "lang": "en",
+   "source": {
+    "name": "PARI",
+    "url": "https://ruralindiaonline.org/article/in-2026-the-fight-for-health-and-education"
+   },
+   "twin": "pari-48130",
+   "byline": "Swadesha Sharma, Priti David, Binaifer Bharucha",
+   "licence": {
+    "name": "CC BY-NC-ND 4.0",
+    "url": "https://creativecommons.org/licenses/by-nc-nd/4.0/"
+   },
+   "sourceId": "pari",
+   "sourceKind": "outlet",
+   "outlets": 1,
+   "confirmed": true,
+   "updatedAt": "2026-12-29T00:30:00.255Z"
+  },
+  {
+   "id": "bbc-india-4ee68949cb",
+   "rank": 25,
+   "state": "national",
+   "topic": "politics",
+   "headline": {
+    "en": "Hasina's foiled homecoming tests India's gamble on Bangladesh",
+    "hi": "Hasina's foiled homecoming tests India's gamble on Bangladesh"
+   },
+   "summary": {
+    "en": "Hasina’s failed homecoming exposes India’s risky bet on the Awami League and strains ties with Dhaka.",
+    "hi": "Hasina’s failed homecoming exposes India’s risky bet on the Awami League and strains ties with Dhaka."
+   },
+   "lang": "en",
+   "source": {
+    "name": "BBC News",
+    "url": "https://www.bbc.co.uk/news/articles/c68jj8vmkvpko"
+   },
+   "sourceId": "bbc-india",
+   "sourceKind": "outlet",
+   "outlets": 1,
+   "confirmed": true,
+   "updatedAt": "2026-12-29T00:02:30.000Z"
+  },
+  {
+   "id": "bbc-india-4964422394",
+   "rank": 26,
+   "state": "JK",
+   "topic": "weather",
+   "headline": {
+    "en": "Indian-administered Kashmir sees heaviest snowfall in a decade",
+    "hi": "Indian-administered Kashmir sees heaviest snowfall in a decade"
+   },
+   "summary": {
+    "en": "Snowfall in Indian-administered Kashmir has exceeded the total recorded in any winter over the past decade, the weather department says.",
+    "hi": "Snowfall in Indian-administered Kashmir has exceeded the total recorded in any winter over the past decade, the weather department says."
+   },
+   "lang": "en",
+   "source": {
+    "name": "BBC News",
+    "url": "https://www.bbc.co.uk/news/videos/cqj9914kk88ko"
+   },
+   "sourceId": "bbc-india",
+   "sourceKind": "outlet",
+   "outlets": 1,
+   "confirmed": true,
+   "updatedAt": "2026-12-28T10:32:44.000Z"
+  },
+  {
+   "id": "pari-eeaa8dd2d4",
+   "rank": 27,
+   "state": "national",
+   "topic": "culture",
+   "headline": {
+    "en": "PARI: where a thousand gulars bloom",
+    "hi": "PARI: where a thousand gulars bloom"
+   },
+   "summary": {
+    "en": "Stories and songs published on PARI during the year 2026 have celebrated the unseen and unacknowledged creativity found in the Indian countryside",
+    "hi": "Stories and songs published on PARI during the year 2026 have celebrated the unseen and unacknowledged creativity found in the Indian countryside"
+   },
+   "lang": "en",
+   "source": {
+    "name": "PARI",
+    "url": "https://ruralindiaonline.org/article/pari-where-a-thousand-gulars-bloom"
+   },
+   "twin": "pari-48000",
+   "byline": "Priti David, Binaifer Bharucha, Swarn Kanta, Devesh, Pratishtha Pandya, Labani Jangi",
+   "licence": {
+    "name": "CC BY-NC-ND 4.0",
+    "url": "https://creativecommons.org/licenses/by-nc-nd/4.0/"
+   },
+   "sourceId": "pari",
+   "sourceKind": "outlet",
+   "outlets": 1,
+   "confirmed": true,
+   "updatedAt": "2026-12-28T00:30:00.038Z"
+  },
+  {
+   "id": "bbc-india-054034d381",
+   "rank": 28,
+   "state": "national",
+   "topic": "technology",
+   "headline": {
+    "en": "Indian courts have more than 50 million pending cases - can AI help?",
+    "hi": "Indian courts have more than 50 million pending cases - can AI help?"
+   },
+   "summary": {
+    "en": "Adalat AI, Nyaay AI: Can AI help unclog India's courts and deliver quicker justice?",
+    "hi": "Adalat AI, Nyaay AI: Can AI help unclog India's courts and deliver quicker justice?"
+   },
+   "lang": "en",
+   "source": {
+    "name": "BBC News",
+    "url": "https://www.bbc.co.uk/news/articles/cj93rx4wy4dro"
+   },
+   "sourceId": "bbc-india",
+   "sourceKind": "outlet",
+   "outlets": 1,
+   "confirmed": true,
+   "updatedAt": "2026-12-28T00:20:31.000Z"
+  },
+  {
+   "id": "pari-694f49f9de",
+   "rank": 29,
+   "state": "MH",
+   "topic": "culture",
+   "headline": {
+    "en": "When love overpowers poverty",
+    "hi": "When love overpowers poverty"
+   },
+   "summary": {
+    "en": "Usha and Asha Dighe of Bhambarde village in Mulshi, sing about the power of love, prayer and village deities while surviving poverty",
+    "hi": "Usha and Asha Dighe of Bhambarde village in Mulshi, sing about the power of love, prayer and village deities while surviving poverty"
+   },
+   "lang": "en",
+   "source": {
+    "name": "PARI",
+    "url": "https://ruralindiaonline.org/article/when-love-overpowers-poverty"
+   },
+   "place": {
+    "name": {
+     "en": "Pune",
+     "hi": "पुणे"
+    },
+    "lat": 18.5204,
+    "lon": 73.8567
+   },
+   "twin": "pari-48134",
+   "byline": "Namita Waikar and PARI GSP Team, Binaifer Bharucha",
+   "licence": {
+    "name": "CC BY-NC-ND 4.0",
+    "url": "https://creativecommons.org/licenses/by-nc-nd/4.0/"
+   },
+   "sourceId": "pari",
+   "sourceKind": "outlet",
+   "outlets": 1,
+   "confirmed": true,
+   "updatedAt": "2026-12-27T00:30:00.016Z"
+  },
+  {
+   "id": "pari-a1b37384e2",
+   "rank": 30,
+   "state": "national",
+   "topic": "general",
+   "headline": {
+    "en": "In 2026: More moving pictures",
+    "hi": "In 2026: More moving pictures"
+   },
+   "summary": {
+    "en": "PARI’s audio-visual stories are covering new languages, locations and livelihoods",
+    "hi": "PARI’s audio-visual stories are covering new languages, locations and livelihoods"
+   },
+   "lang": "en",
+   "source": {
+    "name": "PARI",
+    "url": "https://ruralindiaonline.org/article/in-2026-more-moving-pictures"
+   },
+   "twin": "pari-48082",
+   "byline": "Shreya Katyayini, Sinchita Parbat, Urja, Priti David",
+   "licence": {
+    "name": "CC BY-NC-ND 4.0",
+    "url": "https://creativecommons.org/licenses/by-nc-nd/4.0/"
+   },
+   "sourceId": "pari",
+   "sourceKind": "outlet",
+   "outlets": 1,
+   "confirmed": true,
+   "updatedAt": "2026-12-26T00:30:00.022Z"
+  },
+  {
+   "id": "pari-e9c22ef28c",
+   "rank": 31,
+   "state": "TN",
+   "topic": "culture",
+   "headline": {
+    "en": "Making photography ‘equal’",
+    "hi": "Making photography ‘equal’"
+   },
+   "summary": {
+    "en": "PARI’s journalism makes room for voices and experiences that are often left out. Marginalised communities continue to take control of their visual narratives in the 2026 stories we published",
+    "hi": "PARI’s journalism makes room for voices and experiences that are often left out. Marginalised communities continue to take control of their visual narratives in the 2026 stories we published"
+   },
+   "lang": "en",
+   "source": {
+    "name": "PARI",
+    "url": "https://ruralindiaonline.org/article/making-photography-equal"
+   },
+   "place": {
+    "name": {
+     "en": "Chennai",
+     "hi": "चेन्नई"
+    },
+    "lat": 13.0827,
+    "lon": 80.2707
+   },
+   "twin": "pari-48152",
+   "byline": "M. Palani Kumar, Priti David",
+   "licence": {
+    "name": "CC BY-NC-ND 4.0",
+    "url": "https://creativecommons.org/licenses/by-nc-nd/4.0/"
+   },
+   "sourceId": "pari",
+   "sourceKind": "outlet",
+   "outlets": 1,
+   "confirmed": true,
+   "updatedAt": "2026-12-25T00:30:00.021Z"
+  },
+  {
+   "id": "pari-e4e65d5b78",
+   "rank": 32,
+   "state": "national",
+   "topic": "culture",
+   "headline": {
+    "en": "In 2026: Adivasi stories on displacement and resistance",
+    "hi": "In 2026: Adivasi stories on displacement and resistance"
+   },
+   "summary": {
+    "en": "Over a 100 million people belong to Adivasi communities in India. Our coverage this year",
+    "hi": "Over a 100 million people belong to Adivasi communities in India. Our coverage this year"
+   },
+   "lang": "en",
+   "source": {
+    "name": "PARI",
+    "url": "https://ruralindiaonline.org/article/in-2026-adivasi-stories-on-displacement-and-resistance"
+   },
+   "twin": "pari-47819",
+   "byline": "Umesh Kumar Ray, Priti David, Binaifer Bharucha",
+   "licence": {
+    "name": "CC BY-NC-ND 4.0",
+    "url": "https://creativecommons.org/licenses/by-nc-nd/4.0/"
+   },
+   "sourceId": "pari",
+   "sourceKind": "outlet",
+   "outlets": 1,
+   "confirmed": true,
+   "updatedAt": "2026-12-23T00:30:00.016Z"
+  },
+  {
+   "id": "pari-267e9777c8",
+   "rank": 33,
+   "state": "national",
+   "topic": "general",
+   "headline": {
+    "en": "In 2026, the stories from within",
+    "hi": "In 2026, the stories from within"
+   },
+   "summary": {
+    "en": "Many of our stories came from reporters who belong to the communities and regions they write\nabout",
+    "hi": "Many of our stories came from reporters who belong to the communities and regions they write\nabout"
+   },
+   "lang": "en",
+   "source": {
+    "name": "PARI",
+    "url": "https://ruralindiaonline.org/article/in-2026-the-stories-from-within"
+   },
+   "twin": "pari-47951",
+   "byline": "Smita Khator, Ramyani Banerjee, Labani Jangi, Priti David, Binaifer Bharucha",
+   "licence": {
+    "name": "CC BY-NC-ND 4.0",
+    "url": "https://creativecommons.org/licenses/by-nc-nd/4.0/"
+   },
+   "sourceId": "pari",
+   "sourceKind": "outlet",
+   "outlets": 1,
+   "confirmed": true,
+   "updatedAt": "2026-12-22T00:30:00.136Z"
+  },
+  {
+   "id": "pari-dd51be7d20",
+   "rank": 34,
+   "state": "national",
+   "topic": "agriculture",
+   "headline": {
+    "en": "In 2026: farmers’ scars, wounds and resistance",
+    "hi": "In 2026: farmers’ scars, wounds and resistance"
+   },
+   "summary": {
+    "en": "Agrarian struggles brought on by debt, climate devastation and even distant wars, marked this year",
+    "hi": "Agrarian struggles brought on by debt, climate devastation and even distant wars, marked this year"
+   },
+   "lang": "en",
+   "source": {
+    "name": "PARI",
+    "url": "https://ruralindiaonline.org/article/in-2026-farmers-scars-wounds-and-resistance"
+   },
+   "twin": "pari-47876",
+   "byline": "Vishav Bharti, Priti David, Binaifer Bharucha",
+   "licence": {
+    "name": "CC BY-NC-ND 4.0",
+    "url": "https://creativecommons.org/licenses/by-nc-nd/4.0/"
+   },
+   "sourceId": "pari",
+   "sourceKind": "outlet",
+   "outlets": 1,
+   "confirmed": true,
+   "updatedAt": "2026-12-21T00:30:00.034Z"
+  },
+  {
+   "id": "pari-85160fc5ad",
+   "rank": 35,
+   "state": "national",
+   "topic": "culture",
+   "headline": {
+    "en": "Banjaras: one tribe, many identities",
+    "hi": "Banjaras: one tribe, many identities"
+   },
+   "summary": {
+    "en": "Spread across India, Banjaras have struggled to maintain their language. A young woman from the community speaks about her journey to preserve Gormati, her vulnerable mother tongue",
+    "hi": "Spread across India, Banjaras have struggled to maintain their language. A young woman from the community speaks about her journey to preserve Gormati, her vulnerable mother tongue"
+   },
+   "lang": "en",
+   "source": {
+    "name": "PARI",
+    "url": "https://ruralindiaonline.org/article/banjaras-one-tribe-many-identities"
+   },
+   "twin": "pari-48080",
+   "byline": "Aditi Ade, Ritu Sharma, Binaifer Bharucha",
+   "licence": {
+    "name": "CC BY-NC-ND 4.0",
+    "url": "https://creativecommons.org/licenses/by-nc-nd/4.0/"
+   },
+   "sourceId": "pari",
+   "sourceKind": "outlet",
+   "outlets": 1,
+   "confirmed": true,
+   "updatedAt": "2026-12-19T00:30:00.032Z"
+  },
+  {
+   "id": "pari-8779083e63",
+   "rank": 36,
+   "state": "UP",
+   "topic": "culture",
+   "headline": {
+    "en": "Hurry back home my beloved…",
+    "hi": "Hurry back home my beloved…"
+   },
+   "summary": {
+    "en": "While the husband has migrated away to earn a living, relatives cast a greedy eye on the family land and property. In this Bhojpuri folk song, the wife pleads with her husband to come back home as she endures humiliation from her in-laws’ and fights for her rightful share…",
+    "hi": "While the husband has migrated away to earn a living, relatives cast a greedy eye on the family land and property. In this Bhojpuri folk song, the wife pleads with her husband to come back home as she endures humiliation from her in-laws’ and fights for her rightful share…"
+   },
+   "lang": "en",
+   "source": {
+    "name": "PARI",
+    "url": "https://ruralindiaonline.org/article/hurry-back-home-my-beloved"
+   },
+   "place": {
+    "name": {
+     "en": "Varanasi",
+     "hi": "वाराणसी"
+    },
+    "lat": 25.3176,
+    "lon": 82.9739
+   },
+   "twin": "pari-48033",
+   "byline": "Urja, Shreya Katyayini, Himanshu Chutia Saikia, Komal Dhami, Devesh, Swarn Kanta",
+   "licence": {
+    "name": "CC BY-NC-ND 4.0",
+    "url": "https://creativecommons.org/licenses/by-nc-nd/4.0/"
+   },
+   "sourceId": "pari",
+   "sourceKind": "outlet",
+   "outlets": 1,
+   "confirmed": true,
+   "updatedAt": "2026-12-17T00:30:00.127Z"
+  },
+  {
+   "id": "pari-2979c4f187",
+   "rank": 37,
+   "state": "AS",
+   "topic": "weather",
+   "headline": {
+    "en": "Riverine communities in Assam: on the edge",
+    "hi": "Riverine communities in Assam: on the edge"
+   },
+   "summary": {
+    "en": "In flood-impacted Dhubri, the constant fear of erosion of farmland,  and the loss of fishing livelihoods due to climate change, is taking a toll on the mental health of riparian communities",
+    "hi": "In flood-impacted Dhubri, the constant fear of erosion of farmland,  and the loss of fishing livelihoods due to climate change, is taking a toll on the mental health of riparian communities"
+   },
+   "lang": "en",
+   "source": {
+    "name": "PARI",
+    "url": "https://ruralindiaonline.org/article/riverine-communities-in-assam-on-the-edge"
+   },
+   "place": {
+    "name": {
+     "en": "Dhubri",
+     "hi": "Dhubri"
+    },
+    "lat": 26.174,
+    "lon": 90.036
+   },
+   "twin": "pari-47998",
+   "byline": "Mahibul Hoque, Priti David, Binaifer Bharucha",
+   "licence": {
+    "name": "CC BY-NC-ND 4.0",
+    "url": "https://creativecommons.org/licenses/by-nc-nd/4.0/"
+   },
+   "sourceId": "pari",
+   "sourceKind": "outlet",
+   "outlets": 1,
+   "confirmed": true,
+   "updatedAt": "2026-12-15T00:30:00.009Z"
+  },
+  {
+   "id": "pari-359167e2f6",
+   "rank": 38,
+   "state": "WB",
+   "topic": "general",
+   "headline": {
+    "en": "A house of dolls in Medinipur",
+    "hi": "A house of dolls in Medinipur"
+   },
+   "summary": {
+    "en": "Women of patua families make tiny clay dolls popular in this corner of West Bengal",
+    "hi": "Women of patua families make tiny clay dolls popular in this corner of West Bengal"
+   },
+   "lang": "en",
+   "source": {
+    "name": "PARI",
+    "url": "https://ruralindiaonline.org/article/a-house-of-dolls-in-medinipur"
+   },
+   "place": {
+    "name": {
+     "en": "Purba Medinipur",
+     "hi": "Purba Medinipur"
+    },
+    "lat": 22.03,
+    "lon": 87.774
+   },
+   "twin": "pari-47935",
+   "byline": "Sourish Chakraborty, Sarbajaya Bhattacharya, Binaifer Bharucha",
+   "licence": {
+    "name": "CC BY-NC-ND 4.0",
+    "url": "https://creativecommons.org/licenses/by-nc-nd/4.0/"
+   },
+   "sourceId": "pari",
+   "sourceKind": "outlet",
+   "outlets": 1,
+   "confirmed": true,
+   "updatedAt": "2026-12-13T00:30:00.018Z"
+  },
+  {
+   "id": "pari-c92dfffb51",
+   "rank": 39,
+   "state": "JH",
+   "topic": "culture",
+   "headline": {
+    "en": "‘No festival can happen without the mandar’",
+    "hi": "‘No festival can happen without the mandar’"
+   },
+   "summary": {
+    "en": "Gati Nayak, from the Chamar community, makes mandar – a traditional drum used by various Adivasi communities in Jharkhand",
+    "hi": "Gati Nayak, from the Chamar community, makes mandar – a traditional drum used by various Adivasi communities in Jharkhand"
+   },
+   "lang": "en",
+   "source": {
+    "name": "PARI",
+    "url": "https://ruralindiaonline.org/article/no-festival-can-happen-without-the-mandar"
+   },
+   "place": {
+    "name": {
+     "en": "Latehar",
+     "hi": "Latehar"
+    },
+    "lat": 23.715,
+    "lon": 84.44
+   },
+   "twin": "pari-47881",
+   "byline": "Ashwini Kumar Shukla, Sarbajaya Bhattacharya, Binaifer Bharucha",
+   "licence": {
+    "name": "CC BY-NC-ND 4.0",
+    "url": "https://creativecommons.org/licenses/by-nc-nd/4.0/"
+   },
+   "sourceId": "pari",
+   "sourceKind": "outlet",
+   "outlets": 1,
+   "confirmed": true,
+   "updatedAt": "2026-12-12T00:30:00.019Z"
+  },
+  {
+   "id": "pari-13923034d4",
+   "rank": 40,
+   "state": "DL",
+   "topic": "general",
+   "headline": {
+    "en": "When life gives you lemons…",
+    "hi": "When life gives you lemons…"
+   },
+   "summary": {
+    "en": "At the onset of winter, a summer story on Delhi's shikanji sellers",
+    "hi": "At the onset of winter, a summer story on Delhi's shikanji sellers"
+   },
+   "lang": "en",
+   "source": {
+    "name": "PARI",
+    "url": "https://ruralindiaonline.org/article/when-life-gives-you-lemons"
+   },
+   "place": {
+    "name": {
+     "en": "New Delhi",
+     "hi": "नई दिल्ली"
+    },
+    "lat": 28.6139,
+    "lon": 77.209
+   },
+   "twin": "pari-47062",
+   "byline": "Sanskriti Talwar, Monish Upadhyay, Priti David, Urja",
+   "licence": {
+    "name": "CC BY-NC-ND 4.0",
+    "url": "https://creativecommons.org/licenses/by-nc-nd/4.0/"
+   },
+   "sourceId": "pari",
+   "sourceKind": "outlet",
+   "outlets": 1,
+   "confirmed": true,
+   "updatedAt": "2026-12-10T06:35:00.011Z"
+  },
+  {
+   "id": "pari-7a212c82ec",
+   "rank": 41,
+   "state": "TN",
+   "topic": "business",
+   "headline": {
+    "en": "North Chennai’s fisherfolk: out of water",
+    "hi": "North Chennai’s fisherfolk: out of water"
+   },
+   "summary": {
+    "en": "Oil and gas leaks in Chennai’s northern industrial area on the coast are destroying the lives and livelihoods of fisher families who depend on the sea, river and mangroves",
+    "hi": "Oil and gas leaks in Chennai’s northern industrial area on the coast are destroying the lives and livelihoods of fisher families who depend on the sea, river and mangroves"
+   },
+   "lang": "en",
+   "source": {
+    "name": "PARI",
+    "url": "https://ruralindiaonline.org/article/north-chennai-s-fisherfolk-out-of-water"
+   },
+   "place": {
+    "name": {
+     "en": "Chennai",
+     "hi": "चेन्नई"
+    },
+    "lat": 13.0827,
+    "lon": 80.2707
+   },
+   "twin": "pari-47762",
+   "byline": "Noor Nisha.K, Priti David, M. Palani Kumar",
+   "licence": {
+    "name": "CC BY-NC-ND 4.0",
+    "url": "https://creativecommons.org/licenses/by-nc-nd/4.0/"
+   },
+   "sourceId": "pari",
+   "sourceKind": "outlet",
+   "outlets": 1,
+   "confirmed": true,
+   "updatedAt": "2026-12-08T00:30:00.009Z"
+  },
+  {
+   "id": "pari-86baa33742",
+   "rank": 42,
+   "state": "TN",
+   "topic": "environment",
+   "headline": {
+    "en": "Ironman in a city that won’t cool down",
+    "hi": "Ironman in a city that won’t cool down"
+   },
+   "summary": {
+    "en": "Shiva spends his day wielding a coal-fired iron box – a double dose of extreme heat in Chennai",
+    "hi": "Shiva spends his day wielding a coal-fired iron box – a double dose of extreme heat in Chennai"
+   },
+   "lang": "en",
+   "source": {
+    "name": "PARI",
+    "url": "https://ruralindiaonline.org/article/ironman-in-a-city-that-won-t-cool-down"
+   },
+   "place": {
+    "name": {
+     "en": "Chennai",
+     "hi": "चेन्नई"
+    },
+    "lat": 13.0827,
+    "lon": 80.2707
+   },
+   "twin": "pari-47820",
+   "byline": "Achinthya Sriman, Jaideep Hardikar, PARI Desk, Binaifer Bharucha",
+   "licence": {
+    "name": "CC BY-NC-ND 4.0",
+    "url": "https://creativecommons.org/licenses/by-nc-nd/4.0/"
+   },
+   "sourceId": "pari",
+   "sourceKind": "outlet",
+   "outlets": 1,
+   "confirmed": true,
+   "updatedAt": "2026-12-05T00:30:00.181Z"
+  }
+ ]
+}

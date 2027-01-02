@@ -1,0 +1,10 @@
+{
+ "_note": "Official sea and coast alerts that cover a port, for the Ports layer (pipeline/port-alerts.mjs); do not edit by hand. Text exactly as issued. ports = ids from ports.json whose district (or position) the alert covers. Weather warnings are in weather.json.",
+ "sample": false,
+ "updatedAt": "2027-01-03T03:08:39+05:30",
+ "source": {
+  "name": "SACHET, National Disaster Management Authority (official CAP alerts)",
+  "url": "https://sachet.ndma.gov.in/"
+ },
+ "alerts": []
+}

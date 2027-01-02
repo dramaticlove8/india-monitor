@@ -1,0 +1,35 @@
+{
+ "generatedAt": "2027-01-02T21:38:40Z",
+ "sample": false,
+ "box": [
+  55,
+  0,
+  100,
+  38
+ ],
+ "sources": {
+  "gdacs": {
+   "name": "GDACS, Global Disaster Alert and Coordination System (European Union)",
+   "url": "https://www.gdacs.org/",
+   "licence": "CC BY 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+   "terms": "https://www.gdacs.org/About/termofuse.aspx",
+   "ok": true
+  },
+  "sachet": {
+   "name": "SACHET, National Disaster Management Authority (official CAP alerts)",
+   "url": "https://sachet.ndma.gov.in/",
+   "ok": true
+  }
+ },
+"cyclones": [],
+"floods": [],
+"alerts": [
+ {"kind":"avalanche","id":"IN-1798879955947040_40","severity":"Severe","event":{"en":"Avalanche"},"text":{"en":"Avalanche with high danger level is likely to occur above 2800 metres over Kargil in next 24 hours."},"description":{"en":"Highly unsafe conditions."},"instruction":{"en":"Suspend all movement. Evacuate from all settlements near avalanche path."},"issuedBy":"DGRE Chandigarh, via Ladakh SDMA","url":"https://sachet.ndma.gov.in/cap_public_website/FetchXMLFile?identifier=1798879955947040","issuedAt":"2027-01-02T14:31:50+05:30","validFrom":"2027-01-02T17:30:00+05:30","expiresAt":"2027-01-03T17:30:00+05:30","areaDesc":"Kargil district of Ladakh","districts":[["LA","Kargil"]]},
+ {"kind":"avalanche","id":"IN-1798879956437040_40","severity":"Severe","event":{"en":"Avalanche"},"text":{"en":"Avalanche with high danger level is likely to occur above 4200 metres over Leh Ladakh in next 24 hours."},"description":{"en":"Highly unsafe conditions."},"instruction":{"en":"Suspend all movement. Evacuate from all settlements near avalanche path."},"issuedBy":"DGRE Chandigarh, via Ladakh SDMA","url":"https://sachet.ndma.gov.in/cap_public_website/FetchXMLFile?identifier=1798879956437040","issuedAt":"2027-01-02T14:29:30+05:30","validFrom":"2027-01-02T17:30:00+05:30","expiresAt":"2027-01-03T17:30:00+05:30","areaDesc":"Leh Ladakh district of Ladakh","districts":[["LA","Leh"]]},
+ {"kind":"avalanche","id":"IN-1798879952614011_11","severity":"Minor","event":{"en":"Avalanche"},"text":{"en":"Avalanche with low danger level is likely to occur above 2200 metres over Anantnag, Doda, Kishtwar, Kulgam, Poonch, Ramban in next 24 hours."},"description":{"en":"Partly unsafe conditions."},"instruction":{"en":"Valley movement with care. Avoid movement on slopes."},"issuedBy":"DGRE Chandigarh, via Jammu and Kashmir SDMA","url":"https://sachet.ndma.gov.in/cap_public_website/FetchXMLFile?identifier=1798879952614011","issuedAt":"2027-01-02T14:29:11+05:30","validFrom":"2027-01-02T17:30:00+05:30","expiresAt":"2027-01-03T17:30:00+05:30","areaDesc":"6 districts of Jammu and Kashmir","districts":[["JK","Punch"],["JK","Kishtwar"],["JK","Doda"],["JK","Anantnag"],["JK","Kulgam"],["JK","Ramban"]]},
+ {"kind":"avalanche","id":"IN-1798879954091011_11","severity":"Severe","event":{"en":"Avalanche"},"text":{"en":"Avalanche with high danger level is likely to occur above 2200 metres over Bandipora, Baramulla, Ganderbal, Kupwara in next 24 hours."},"description":{"en":"Highly unsafe conditions."},"instruction":{"en":"Suspend all movement. Evacuate from all settlements near avalanche path."},"issuedBy":"DGRE Chandigarh, via Jammu and Kashmir SDMA","url":"https://sachet.ndma.gov.in/cap_public_website/FetchXMLFile?identifier=1798879954091011","issuedAt":"2027-01-02T14:27:42+05:30","validFrom":"2027-01-02T17:30:00+05:30","expiresAt":"2027-01-03T17:30:00+05:30","areaDesc":"4 districts of Jammu and Kashmir","districts":[["JK","Baramulla"],["JK","Kupwara"],["JK","Ganderbal"],["JK","Bandipora"]]},
+ {"kind":"avalanche","id":"IN-1798879430823009_9","severity":"Minor","event":{"en":"Avalanche"},"text":{"en":"Avalanche with low danger level is likely to occur above 2900 metres over Chamoli, Pithoragarh, Rudraprayag, Uttarkashi in next 24 hours."},"description":{"en":"Partly unsafe conditions."},"instruction":{"en":"Valley movement with care. Avoid movement on slopes."},"issuedBy":"DGRE Chandigarh, via Uttarakhand SDMA","url":"https://sachet.ndma.gov.in/cap_public_website/FetchXMLFile?identifier=1798879430823009","issuedAt":"2027-01-02T14:16:41+05:30","validFrom":"2027-01-02T17:30:00+05:30","expiresAt":"2027-01-03T17:30:00+05:30","areaDesc":"4 districts of Uttarakhand","districts":[["UK","Rudraprayag"],["UK","Uttarkashi"],["UK","Pithoragarh"],["UK","Chamoli"]]},
+ {"kind":"avalanche","id":"IN-1798879316055014_102","severity":"Minor","event":{"en":"Avalanche"},"text":{"en":"Avalanche with low danger level is likely to occur above 2700 metres over Chamba, Kinnaur, Kullu, Lahul and Spiti in next 24 hours."},"description":{"en":"Partly unsafe conditions."},"instruction":{"en":"Valley movement with care. Avoid movement on slopes."},"issuedBy":"DGRE Chandigarh","url":"https://sachet.ndma.gov.in/cap_public_website/FetchXMLFile?identifier=1798879316055014","issuedAt":"2027-01-02T14:11:27+05:30","validFrom":"2027-01-02T17:30:00+05:30","expiresAt":"2027-01-03T17:30:00+05:30","areaDesc":"Chamba, Kinnaur, Kullu, Lahul and Spiti districts of Himachal Pradesh","districts":[["HP","Lahaul and Spiti"],["HP","Chamba"],["HP","Kullu"],["HP","Kinnaur"]]}
+]
+}
